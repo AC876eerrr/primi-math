@@ -316,25 +316,6 @@ async function main() {
     })
   );
 
-  app.get(
-    '/api/division-counts',
-    ah(async (req, res) => {
-      const counts = await db.countSignupsByDivision();
-      const countsByGrade = await db.countSignupsByGrade();
-      const total = Object.values(counts).reduce((a, b) => a + b, 0);
-      res.json({
-        total,
-        countsByDivision: db.DIVISIONS.map((d) => ({
-          division: d.id,
-          grades: d.grades,
-          label: d.label,
-          count: counts[d.id] || 0,
-        })),
-        countsByGrade: [3, 4, 5, 6, 7, 8].map((g) => ({ grade: g, count: countsByGrade[g] || 0 })),
-      });
-    })
-  );
-
   // ---------- registration ----------
   const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
   app.post(
