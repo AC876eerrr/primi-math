@@ -1042,7 +1042,7 @@ let orgAuthed = false;
 async function checkOrganizerAuth() {
   try {
     const { data } = await api('/api/organizer/me');
-    return !!(data && (data.ok || data.authenticated || data.organizer));
+    return !!(data && data.organizer);
   } catch (e) { return false; }
 }
 

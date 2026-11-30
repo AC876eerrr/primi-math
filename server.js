@@ -208,6 +208,7 @@ async function main() {
   await bootDb();
   const retryTimer = setInterval(() => {
     if (!db.isReady()) bootDb();
+    else seedIfNeeded();
   }, 10000);
   if (retryTimer.unref) retryTimer.unref();
 
