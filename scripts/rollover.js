@@ -5,8 +5,35 @@
 // Usage: npm run rollover   (or: node scripts/rollover.js)
 // Safe to run any time: when today has not passed the current contest date
 // it changes nothing.
+//
+// What rollover wipes (Nov 30, 2026): ONLY the per-month contest data —
+// problems, cheat_events, test_sessions and contest_entries (the roster).
+// It NEVER touches users (permanent accounts) or mock_purchases /
+// mock_sessions, so a student keeps their login and every mock test
+// they paid for across months. The organizer "Start the next contest"
+// button runs the same wipe via advanceContest().
 const db = require('../db');
 const schedule = require('../schedule');
+
+// Advance to the next contest date, wiping only the per-month data.
+// Used by runRollover (when the date has passed) and by the organizer
+// reset endpoint (which advances on demand).
+async function advanceContest() {
+  const oldKey = await db.getContestKey();
+  const newKey = schedule.contestDatesAfter(oldKey, 1)[0];
+  if (!newKey) throw new Error(`No next contest date after ${oldKey}.`);
+  await db.batch([
+    { sql: 'DELETE FROM problems', args: [] },
+    { sql: 'DELETE FROM cheat_events', args: [] },
+    { sql: 'DELETE FROM test_sessions', args: [] },
+    { sql: 'DELETE FROM contest_entries', args: [] },
+    { sql: "UPDATE settings SET value = '' WHERE key = 'announcement'", args: [] },
+    { sql: "UPDATE settings SET value = '0' WHERE key = 'results_published'", args: [] },
+    { sql: 'UPDATE settings SET value = ? WHERE key = \'contest_key\'', args: [newKey] },
+  ]);
+  console.log(`Rollover: ${oldKey} -> ${newKey}`);
+  return { rolledOver: true, contestDate: newKey, previousContestDate: oldKey };
+}
 
 async function runRollover(todayStr) {
   const today = todayStr || schedule.today();
@@ -14,26 +41,16 @@ async function runRollover(todayStr) {
   if (today <= oldKey) {
     return { rolledOver: false, contestDate: oldKey, today };
   }
-  const newKey = schedule.contestDatesAfter(oldKey, 1)[0];
-  if (!newKey) throw new Error(`No next contest date after ${oldKey}.`);
-  await db.batch([
-    { sql: 'DELETE FROM problems', args: [] },
-    { sql: 'DELETE FROM cheat_events', args: [] },
-    { sql: 'DELETE FROM test_sessions', args: [] },
-    { sql: 'DELETE FROM signups', args: [] },
-    { sql: "UPDATE settings SET value = '' WHERE key = 'announcement'", args: [] },
-    { sql: "UPDATE settings SET value = '0' WHERE key = 'results_published'", args: [] },
-    { sql: 'UPDATE settings SET value = ? WHERE key = \'contest_key\'', args: [newKey] },
-  ]);
-  console.log(`Rollover: ${oldKey} -> ${newKey}`);
-  return { rolledOver: true, contestDate: newKey, previousContestDate: oldKey, today };
+  const result = await advanceContest();
+  return { ...result, today };
 }
 
 async function main() {
   await db.ensureReady();
   const result = await runRollover();
   if (result.rolledOver) {
-    console.log(`Rolled over to contest ${result.contestDate}. Problems, signups, sessions and cheat events were wiped.`);
+    console.log(`Rolled over to contest ${result.contestDate}. Problems, contest entries, sessions and cheat events were wiped.`);
+    console.log('Accounts and mock purchases were kept.');
     console.log('Load next month\'s problems with: node scripts/load-problems.js data/problems-YYYY-MM.json');
   } else {
     console.log(`No rollover needed. Current contest is ${result.contestDate} (today ${result.today}).`);
@@ -47,4 +64,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { runRollover };
+module.exports = { runRollover, advanceContest };
