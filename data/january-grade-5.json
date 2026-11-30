@@ -1,0 +1,185 @@
+{
+ "grade": 5,
+ "problems": [
+  {
+   "grade": 5,
+   "problemNumber": 1,
+   "prompt": "A rope is 9/10 meter long. It is cut into pieces of 3/20 meter each. How many pieces are there?",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "8"
+   ],
+   "correctAnswer": "6"
+  },
+  {
+   "grade": 5,
+   "problemNumber": 2,
+   "prompt": "A box has a volume of 360 cubic cm. Its length is 12 cm and its width is 6 cm. What is its height?",
+   "options": [
+    "4 cm",
+    "5 cm",
+    "6 cm",
+    "8 cm"
+   ],
+   "correctAnswer": "5 cm"
+  },
+  {
+   "grade": 5,
+   "problemNumber": 3,
+   "prompt": "A notebook costs $2.75. Mia buys 6 notebooks and pays with $20. How much change does she get?",
+   "options": [
+    "$3.25",
+    "$3.50",
+    "$3.75",
+    "$4.00"
+   ],
+   "correctAnswer": "$3.50"
+  },
+  {
+   "grade": 5,
+   "problemNumber": 4,
+   "prompt": "What is 2\u2075 \u2212 3\u00b3?",
+   "options": [
+    "3",
+    "5",
+    "7",
+    "9"
+   ],
+   "correctAnswer": "5"
+  },
+  {
+   "grade": 5,
+   "problemNumber": 5,
+   "prompt": "A water tank holds 12.5 liters. 8 identical bottles are filled from it, each holding 1.5 liters. How much water is left in the tank?",
+   "options": [
+    "0.5 liters",
+    "1 liter",
+    "1.5 liters",
+    "2 liters"
+   ],
+   "correctAnswer": "0.5 liters"
+  },
+  {
+   "grade": 5,
+   "problemNumber": 6,
+   "prompt": "How many factors does 48 have?",
+   "options": [
+    "8",
+    "9",
+    "10",
+    "12"
+   ],
+   "correctAnswer": "10"
+  },
+  {
+   "grade": 5,
+   "problemNumber": 7,
+   "prompt": "A point starts at (3, 2). It moves 5 units left and 4 units down, then 2 units right. What are its final coordinates?",
+   "options": [
+    "(0, \u22122)",
+    "(0, 2)",
+    "(\u22122, 0)",
+    "(2, \u22122)"
+   ],
+   "correctAnswer": "(0, \u22122)"
+  },
+  {
+   "grade": 5,
+   "problemNumber": 8,
+   "prompt": "A shirt costs $80. It is on sale for 25% off, and then there is an additional 10% off the sale price. What is the final price?",
+   "options": [
+    "$50",
+    "$52",
+    "$54",
+    "$56"
+   ],
+   "correctAnswer": "$54"
+  },
+  {
+   "grade": 5,
+   "problemNumber": 9,
+   "prompt": "2/5 of a number plus 14 equals 34. What is the number?",
+   "options": [
+    "45",
+    "48",
+    "50",
+    "55"
+   ],
+   "correctAnswer": "50"
+  },
+  {
+   "grade": 5,
+   "problemNumber": 10,
+   "prompt": "How many prime numbers are there between 80 and 100?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "correctAnswer": "3"
+  },
+  {
+   "grade": 5,
+   "problemNumber": 11,
+   "prompt": "A triangle has a base of 16 cm. Its height is 3/4 of its base. What is its area?",
+   "options": [
+    "88 square cm",
+    "92 square cm",
+    "96 square cm",
+    "104 square cm"
+   ],
+   "correctAnswer": "96 square cm"
+  },
+  {
+   "grade": 5,
+   "problemNumber": 12,
+   "prompt": "A car uses 0.8 liters of fuel for every 10 km it drives. How many liters does it use for 150 km?",
+   "options": [
+    "10 liters",
+    "11 liters",
+    "12 liters",
+    "14 liters"
+   ],
+   "correctAnswer": "12 liters"
+  },
+  {
+   "grade": 5,
+   "problemNumber": 13,
+   "prompt": "What is the 20th term of the sequence 3, 7, 11, 15, ...?",
+   "options": [
+    "75",
+    "77",
+    "79",
+    "83"
+   ],
+   "correctAnswer": "79"
+  },
+  {
+   "grade": 5,
+   "problemNumber": 14,
+   "prompt": "A cube has a volume of 125 cubic cm. What is its surface area?",
+   "options": [
+    "120 square cm",
+    "125 square cm",
+    "150 square cm",
+    "175 square cm"
+   ],
+   "correctAnswer": "150 square cm"
+  },
+  {
+   "grade": 5,
+   "problemNumber": 15,
+   "prompt": "A school has 420 students. 2/7 of them ride the bus. How many students do not ride the bus?",
+   "options": [
+    "280",
+    "300",
+    "320",
+    "360"
+   ],
+   "correctAnswer": "300"
+  }
+ ]
+}

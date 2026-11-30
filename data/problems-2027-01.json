@@ -1,0 +1,383 @@
+{
+ "contestDate": "2027-01-16",
+ "divisions": {
+  "division-1": {
+   "grades": [
+    3,
+    4,
+    5
+   ],
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "Two numbers have a product of 240 and a sum of 32. What is the larger number?",
+     "options": [
+      "24",
+      "30",
+      "20",
+      "18"
+     ],
+     "correctAnswer": "20",
+     "working": "List the factor pairs of 240: 1 × 240, 2 × 120, 3 × 80, 4 × 60, 5 × 48, 6 × 40, 8 × 30, 10 × 24, 12 × 20, 15 × 16. Only 12 and 20 add to 32, so the larger number is 20."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "How many prime numbers between 1 and 100 leave a remainder of 1 when divided by 4?",
+     "options": [
+      "12",
+      "11",
+      "9",
+      "10"
+     ],
+     "correctAnswer": "11",
+     "working": "The primes that are 1 more than a multiple of 4 are 5, 13, 17, 29, 37, 41, 53, 61, 73, 89 and 97 — 11 in all."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A rectangle is twice as long as it is wide. Its perimeter is 36 cm. A square has the same perimeter as the rectangle. How much bigger is the area of the square than the area of the rectangle?",
+     "options": [
+      "6 square cm",
+      "9 square cm",
+      "18 square cm",
+      "12 square cm"
+     ],
+     "correctAnswer": "9 square cm",
+     "working": "The rectangle is 6 cm wide and 12 cm long, so its area is 72 square cm. The square has side 36 ÷ 4 = 9 cm, so its area is 81 square cm. The difference is 81 − 72 = 9 square cm."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "How many 3-digit numbers have digits that add up to 12 and a hundreds digit that is twice the units digit?",
+     "options": [
+      "4",
+      "3",
+      "5",
+      "6"
+     ],
+     "correctAnswer": "4",
+     "working": "Let the units digit be u. Then the hundreds digit is 2u and the tens digit is 12 − 3u. So u = 1, 2, 3 or 4, giving 291, 462, 633 and 804 — 4 numbers."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "A rectangle is 16 cm long and 9 cm wide. A square has the same area as the rectangle. What is the perimeter of the square?",
+     "options": [
+      "48 cm",
+      "36 cm",
+      "52 cm",
+      "44 cm"
+     ],
+     "correctAnswer": "48 cm",
+     "working": "The rectangle's area is 16 × 9 = 144 square cm. The square has the same area, so its side is 12 cm (since 12 × 12 = 144). Its perimeter is 4 × 12 = 48 cm."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "What is the smallest perfect square that is divisible by 6, 8 and 9?",
+     "options": [
+      "72",
+      "144",
+      "216",
+      "108"
+     ],
+     "correctAnswer": "144",
+     "working": "LCM(6, 8, 9) = 72, so the number must be a multiple of 72. 72 is not a square, but the next multiple, 144 = 12², is a perfect square."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A train travels 120 km in 2 hours. It then stops for 1 hour. Then it travels 180 km in 2 hours. What is the train's average speed for the whole journey, including the stop?",
+     "options": [
+      "50 km per hour",
+      "55 km per hour",
+      "65 km per hour",
+      "60 km per hour"
+     ],
+     "correctAnswer": "60 km per hour",
+     "working": "The train covers 120 + 180 = 300 km in 2 + 1 + 2 = 5 hours altogether, so its average speed is 300 ÷ 5 = 60 km per hour."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "How many 3-digit numbers are divisible by 4 and have all different digits?",
+     "options": [
+      "180",
+      "160",
+      "168",
+      "150"
+     ],
+     "correctAnswer": "160",
+     "working": "There are 225 multiples of 4 from 100 to 999. Of these, 65 have a repeated digit (444 and 888 have all three digits the same, and 63 have exactly two digits the same), so 225 − 65 = 160 have all different digits."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "How many different rectangles with whole-number side lengths have an area of 120 square cm?",
+     "options": [
+      "6",
+      "7",
+      "8",
+      "10"
+     ],
+     "correctAnswer": "8",
+     "working": "The side lengths must be a factor pair of 120: 1 × 120, 2 × 60, 3 × 40, 4 × 30, 5 × 24, 6 × 20, 8 × 15 and 10 × 12 — 8 rectangles."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "In a class of 40 students, 22 like apples, 18 like bananas and 15 like cherries. 8 like apples and bananas, 6 like apples and cherries, 5 like bananas and cherries, and 3 like all three fruits. How many students like none of the three fruits?",
+     "options": [
+      "1",
+      "3",
+      "2",
+      "0"
+     ],
+     "correctAnswer": "1",
+     "working": "By inclusion–exclusion, the number who like at least one fruit is 22 + 18 + 15 − 8 − 6 − 5 + 3 = 39. So 40 − 39 = 1 student likes none of them."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "How many 4-digit palindromes are divisible by 9?",
+     "options": [
+      "12",
+      "9",
+      "10",
+      "8"
+     ],
+     "correctAnswer": "10",
+     "working": "A palindrome abba has digit sum 2a + 2b, which is divisible by 9 exactly when a + b is 9 or 18. a + b = 9 gives 9 palindromes (1881, 2772, ..., 9009) and a + b = 18 gives 9999 — 10 in all."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "The average of 7 numbers is 30. The average of the smallest 4 numbers is 22, and the average of the largest 4 numbers is 40. What is the middle number?",
+     "options": [
+      "40",
+      "36",
+      "34",
+      "38"
+     ],
+     "correctAnswer": "38",
+     "working": "The 7 numbers add to 7 × 30 = 210. The smallest 4 add to 88 and the largest 4 add to 160. The middle number is counted in both groups, so it is 88 + 160 − 210 = 38."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A square has side 10 cm. A point is marked on each side, 3 cm from one corner, going around the square in the same direction each time. The four points are joined to form a smaller square inside. What is the area of the inner square?",
+     "options": [
+      "49 square cm",
+      "64 square cm",
+      "100 square cm",
+      "58 square cm"
+     ],
+     "correctAnswer": "58 square cm",
+     "working": "The four corner triangles are identical right-angled triangles with legs 3 cm and 7 cm. Each side of the inner square is the hypotenuse, so its square is 3² + 7² = 58. The inner square's area is 58 square cm."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "The numbers 1 to 9 are placed in a 3 by 3 grid, each used once, so that every row, column and diagonal adds to the same total. What number must go in the centre square?",
+     "options": [
+      "3",
+      "9",
+      "5",
+      "7"
+     ],
+     "correctAnswer": "5",
+     "working": "The numbers 1 to 9 add to 45, so each row adds to 45 ÷ 3 = 15. The middle row, middle column and both diagonals all pass through the centre and together add to 4 × 15 = 60. That counts every number once (45) plus the centre three extra times, so the centre is (60 − 45) ÷ 3 = 5."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "A 5-digit number is formed using each of the digits 1, 2, 3, 4, 5 exactly once. The number is divisible by 3, 4 and 6. What is the largest such number?",
+     "options": [
+      "54312",
+      "53412",
+      "53124",
+      "54132"
+     ],
+     "correctAnswer": "54312",
+     "working": "The number must be even and divisible by 4, so its last two digits form a multiple of 4. The largest possible first three digits are 5, 4, 3, leaving 1 and 2 — and 12 is divisible by 4, giving 54312. Its digit sum is 15, so it is divisible by 3 and by 6."
+    }
+   ]
+  },
+  "division-2": {
+   "grades": [
+    6,
+    7,
+    8
+   ],
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "What is the remainder when 3¹⁰⁰ + 5¹⁰⁰ is divided by 8?",
+     "options": [
+      "0",
+      "2",
+      "6",
+      "4"
+     ],
+     "correctAnswer": "2",
+     "working": "3² = 9 ≡ 1 (mod 8), so 3¹⁰⁰ ≡ 1 (mod 8). 5² = 25 ≡ 1 (mod 8), so 5¹⁰⁰ ≡ 1 (mod 8). The sum is ≡ 1 + 1 = 2 (mod 8)."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "How many 4-digit numbers can be formed using the digits 1, 2, 3, 4, 5, each used at most once, if the number must be divisible by 4?",
+     "options": [
+      "30",
+      "18",
+      "36",
+      "24"
+     ],
+     "correctAnswer": "24",
+     "working": "The last two digits must form a multiple of 4 using two different digits from 1 to 5: 12, 24, 32 or 52 — 4 choices. For each, the first two digits can be any 2 of the remaining 3 digits in any order: 3 × 2 = 6 choices. Total: 4 × 6 = 24."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "How many ordered pairs (x, y) of positive integers satisfy x + y = 20 and gcd(x, y) = 4?",
+     "options": [
+      "4",
+      "3",
+      "6",
+      "5"
+     ],
+     "correctAnswer": "4",
+     "working": "Write x = 4a and y = 4b. Then a + b = 5 with gcd(a, b) = 1: (1, 4), (2, 3), (3, 2) and (4, 1) — 4 pairs."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "How many integers between 1 and 500 are NOT divisible by 3, 5, or 7?",
+     "options": [
+      "231",
+      "229",
+      "228",
+      "230"
+     ],
+     "correctAnswer": "229",
+     "working": "By inclusion–exclusion, 166 + 100 + 71 − 33 − 23 − 14 + 4 = 271 numbers are divisible by at least one of 3, 5, 7. So 500 − 271 = 229 are divisible by none of them."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "What is the sum of all three-digit numbers that are palindromes and divisible by 11?",
+     "options": [
+      "4400",
+      "4000",
+      "4440",
+      "4800"
+     ],
+     "correctAnswer": "4400",
+     "working": "A palindrome aba is divisible by 11 exactly when 2a − b is 0 or 11, giving 121, 242, 363, 484, 616, 737, 858 and 979. Their sum is 4400."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "What is the units digit of 2¹ + 2² + ··· + 2²⁰?",
+     "options": [
+      "2",
+      "0",
+      "6",
+      "4"
+     ],
+     "correctAnswer": "0",
+     "working": "The units digits of the powers of 2 repeat 2, 4, 8, 6. Each group of four consecutive powers adds to a number ending in 0 (2 + 4 + 8 + 6 = 20). The 20 powers form 5 such groups, so the total ends in 0."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A committee of 3 people is chosen from 6 men and 4 women. How many committees have at least one man and at least one woman?",
+     "options": [
+      "120",
+      "100",
+      "96",
+      "90"
+     ],
+     "correctAnswer": "96",
+     "working": "There are C(10, 3) = 120 committees in all. Subtract the 20 all-men committees and the 4 all-women committees: 120 − 20 − 4 = 96."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "Find the sum of all positive integers n ≤ 100 such that n² − 1 is divisible by 24.",
+     "options": [
+      "1600",
+      "1633",
+      "1700",
+      "1666"
+     ],
+     "correctAnswer": "1633",
+     "working": "n² ≡ 1 (mod 24) exactly when n is odd and not divisible by 3, that is, when gcd(n, 24) = 1. The 33 such numbers up to 100 add to 1633."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "How many pairs (x, y) of nonnegative integers satisfy x² + y² = 65?",
+     "options": [
+      "6",
+      "2",
+      "8",
+      "4"
+     ],
+     "correctAnswer": "4",
+     "working": "65 = 1² + 8² = 4² + 7², and these are the only ways to write 65 as a sum of two squares. The pairs are (1, 8), (8, 1), (4, 7) and (7, 4)."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "How many real numbers x satisfy |x − 1| + |x − 2| + |x − 3| = 4?",
+     "options": [
+      "4",
+      "1",
+      "2",
+      "3"
+     ],
+     "correctAnswer": "2",
+     "working": "The sum is smallest (2) at x = 2 and is 3 at both x = 1 and x = 3, so the value 4 is reached once on each side: x = 2/3 and x = 10/3. Check: |−1/3| + |−4/3| + |−7/3| = 4, and likewise for 10/3."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A function f satisfies f(1) = 2 and f(n + 1) = 2f(n) + 1 for all positive integers n. What is f(10)?",
+     "options": [
+      "1535",
+      "1023",
+      "2047",
+      "3071"
+     ],
+     "correctAnswer": "1535",
+     "working": "Adding 1 to both sides gives f(n + 1) + 1 = 2(f(n) + 1), so f(n) + 1 = 3 · 2ⁿ⁻¹ and f(n) = 3 · 2ⁿ⁻¹ − 1. Hence f(10) = 3 · 512 − 1 = 1535."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "In triangle ABC, AB = 7, BC = 8 and CA = 9. The angle bisector from A meets BC at D. What is the length of AD?",
+     "options": [
+      "3√5",
+      "7/2",
+      "3√21/2",
+      "2√21"
+     ],
+     "correctAnswer": "3√21/2",
+     "working": "The bisector divides BC in the ratio AB : AC = 7 : 9, so BD = 7/2 and DC = 9/2. By the angle-bisector length formula, AD² = AB · AC − BD · DC = 63 − 63/4 = 189/4, so AD = 3√21/2."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "What is the greatest common divisor of 2¹⁰⁰ − 1 and 2⁶⁰ − 1?",
+     "options": [
+      "1048575",
+      "1048573",
+      "524287",
+      "2097151"
+     ],
+     "correctAnswer": "1048575",
+     "working": "The rule is gcd(2ᵃ − 1, 2ᵇ − 1) = 2ᵐ − 1, where m = gcd(a, b). Since gcd(100, 60) = 20, the answer is 2²⁰ − 1 = 1048575."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "How many integers x satisfy |x² − 5x| < 6?",
+     "options": [
+      "6",
+      "3",
+      "5",
+      "4"
+     ],
+     "correctAnswer": "4",
+     "working": "−6 < x² − 5x < 6 gives −1 < x < 6 from the right-hand inequality, and x < 2 or x > 3 from the left-hand one. The integers are 0, 1, 4 and 5 — 4 in all."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "What is the largest power of 2 that divides 3¹⁰⁰ − 1?",
+     "options": [
+      "64",
+      "8",
+      "16",
+      "32"
+     ],
+     "correctAnswer": "16",
+     "working": "By the lifting-the-exponent lemma, v₂(3¹⁰⁰ − 1) = v₂(3 − 1) + v₂(3 + 1) + v₂(100) − 1 = 1 + 2 + 2 − 1 = 4. So the largest power of 2 dividing it is 2⁴ = 16. (Indeed 3¹⁰⁰ − 1 ≡ 16 mod 32.)"
+    }
+   ]
+  }
+ }
+}

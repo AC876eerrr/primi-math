@@ -1,0 +1,1493 @@
+{
+ "grade": 5,
+ "tests": [
+  {
+   "testNumber": 1,
+   "title": "Grade 5 Mock Test 1",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "Lena had 5/6 of a pizza left. She ate 2/3 of what she had. What fraction of the whole pizza did she eat?",
+     "options": [
+      "2/3",
+      "7/12",
+      "1/2",
+      "5/9"
+     ],
+     "correctAnswer": "5/9",
+     "working": "5/6 x 2/3 = 10/18 = 5/9 of the whole pizza."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Ribbon costs $4.75 per meter. Sara buys 8 meters of ribbon and 3 meters of lace at $2.50 per meter. How much does she pay in total?",
+     "options": [
+      "$45.50",
+      "$46.50",
+      "$44.50",
+      "$45.00"
+     ],
+     "correctAnswer": "$45.50",
+     "working": "The ribbon costs 8 x $4.75 = $38.00 and the lace costs 3 x $2.50 = $7.50, so the total is $45.50."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A box is 8 cm long, 5 cm wide, and 3 cm high. What is its surface area?",
+     "options": [
+      "158 square cm",
+      "150 square cm",
+      "170 square cm",
+      "160 square cm"
+     ],
+     "correctAnswer": "158 square cm",
+     "working": "Surface area = 2(8x5 + 8x3 + 5x3) = 2(40 + 24 + 15) = 158 square cm."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Two buses leave the station together at 9:00 AM. One returns every 12 minutes and the other every 18 minutes. At what time do they next leave together?",
+     "options": [
+      "9:48 AM",
+      "9:24 AM",
+      "9:36 AM",
+      "9:30 AM"
+     ],
+     "correctAnswer": "9:36 AM",
+     "working": "The LCM of 12 and 18 is 36, so they meet again 36 minutes later, at 9:36 AM."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "A bag has 18 red marbles and 24 blue marbles. What is the ratio of red to blue marbles in simplest form?",
+     "options": [
+      "4:3",
+      "9:8",
+      "3:4",
+      "2:3"
+     ],
+     "correctAnswer": "3:4",
+     "working": "18:24 divides by 6 to give 3:4."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "A rectangle has corners at (2, 3), (7, 3), and (7, 6). What are the coordinates of the fourth corner?",
+     "options": [
+      "(3, 7)",
+      "(6, 2)",
+      "(7, 2)",
+      "(2, 6)"
+     ],
+     "correctAnswer": "(2, 6)",
+     "working": "The missing corner shares x = 2 with (2, 3) and y = 6 with (7, 6), so it is (2, 6)."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "Emma's scores on four quizzes are 82, 90, 76, and 88. What must she score on her fifth quiz to have an average of 85?",
+     "options": [
+      "92",
+      "88",
+      "89",
+      "86"
+     ],
+     "correctAnswer": "89",
+     "working": "Five quizzes averaging 85 total 425 points; her four scores total 336, so she needs 425 - 336 = 89."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A store sells a phone for $240 after a 20% discount. What was the original price of the phone?",
+     "options": [
+      "$288",
+      "$320",
+      "$300",
+      "$280"
+     ],
+     "correctAnswer": "$300",
+     "working": "The sale price is 80% of the original, so the original is $240 / 0.8 = $300."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "What is the difference between the product and the sum of 7 and 9?",
+     "options": [
+      "45",
+      "47",
+      "49",
+      "54"
+     ],
+     "correctAnswer": "47",
+     "working": "The product is 7 x 9 = 63 and the sum is 7 + 9 = 16, so the difference is 63 - 16 = 47."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "What is the 12th square number?",
+     "options": [
+      "144",
+      "132",
+      "169",
+      "121"
+     ],
+     "correctAnswer": "144",
+     "working": "The 12th square number is 12 squared = 144."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "3/4 liter of juice is poured equally into 6 cups. How much juice is in each cup?",
+     "options": [
+      "1/8 liter",
+      "1/4 liter",
+      "1/6 liter",
+      "3/8 liter"
+     ],
+     "correctAnswer": "1/8 liter",
+     "working": "3/4 divided by 6 = 3/24 = 1/8 liter per cup."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A rope is 12.6 meters long. 3.45 meters are cut off, and then another 4.8 meters are cut off. How much rope is left?",
+     "options": [
+      "4.35 meters",
+      "4.25 meters",
+      "4.45 meters",
+      "5.35 meters"
+     ],
+     "correctAnswer": "4.35 meters",
+     "working": "12.6 - 3.45 - 4.8 = 4.35 meters."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "What date is 3 weeks after April 10?",
+     "options": [
+      "April 29",
+      "April 30",
+      "May 1",
+      "May 2"
+     ],
+     "correctAnswer": "May 1",
+     "working": "3 weeks is 21 days, and April has 30 days, so 10 + 21 = 31 days into April means May 1."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "What is the smallest multiple of 9 that is greater than 100 and also a multiple of 6?",
+     "options": [
+      "104",
+      "114",
+      "108",
+      "102"
+     ],
+     "correctAnswer": "108",
+     "working": "A number divisible by both 9 and 6 is a multiple of 18, and the first multiple of 18 above 100 is 108."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "In a survey, 45 students chose soccer, 30 chose basketball, 15 chose tennis, and 10 chose swimming. What fraction of the students chose soccer?",
+     "options": [
+      "3/5",
+      "2/5",
+      "1/2",
+      "9/20"
+     ],
+     "correctAnswer": "9/20",
+     "working": "100 students were surveyed and 45 chose soccer, so the fraction is 45/100 = 9/20."
+    }
+   ]
+  },
+  {
+   "testNumber": 2,
+   "title": "Grade 5 Mock Test 2",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A recipe calls for 2/3 cup of flour and 3/4 cup of sugar. How many cups of dry ingredients is that in total?",
+     "options": [
+      "1 7/12 cups",
+      "1 1/12 cups",
+      "1 5/12 cups",
+      "1 2/3 cups"
+     ],
+     "correctAnswer": "1 5/12 cups",
+     "working": "2/3 + 3/4 = 8/12 + 9/12 = 17/12 = 1 5/12 cups."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A fish tank is 10 cm long, 6 cm wide, and 4 cm high. What is its volume?",
+     "options": [
+      "220 cubic cm",
+      "240 cubic cm",
+      "260 cubic cm",
+      "200 cubic cm"
+     ],
+     "correctAnswer": "240 cubic cm",
+     "working": "10 x 6 x 4 = 240 cubic cm."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "Ben buys 3 pens at $2.35 each and a notebook for $4.50. How much does he spend in total?",
+     "options": [
+      "$11.75",
+      "$11.25",
+      "$11.55",
+      "$12.05"
+     ],
+     "correctAnswer": "$11.55",
+     "working": "3 x $2.35 = $7.05, and $7.05 + $4.50 = $11.55."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "What is 3 cubed + 2 to the power of 4?",
+     "options": [
+      "35",
+      "41",
+      "43",
+      "49"
+     ],
+     "correctAnswer": "43",
+     "working": "3 cubed = 27 and 2 to the power of 4 = 16, so 27 + 16 = 43."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "A shop buys a toy for $60 and sells it for $84. What is the percent markup on the toy?",
+     "options": [
+      "140%",
+      "24%",
+      "30%",
+      "40%"
+     ],
+     "correctAnswer": "40%",
+     "working": "The markup is $84 - $60 = $24, and $24 / $60 = 40%."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Which of these numbers has exactly 6 factors?",
+     "options": [
+      "27",
+      "25",
+      "18",
+      "16"
+     ],
+     "correctAnswer": "18",
+     "working": "18 has factors 1, 2, 3, 6, 9, and 18 - six in total."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A point at (4, 3) moves to (4, 9), then to (11, 9). What total distance did it travel?",
+     "options": [
+      "15 units",
+      "13 units",
+      "11 units",
+      "12 units"
+     ],
+     "correctAnswer": "13 units",
+     "working": "It moves 6 units up and then 7 units right, for a total of 13 units."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "The ratio of boys to girls in a club is 5:3. There are 64 members in total. How many girls are there?",
+     "options": [
+      "20",
+      "24",
+      "30",
+      "40"
+     ],
+     "correctAnswer": "24",
+     "working": "Girls are 3/8 of 64, which is 24."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "What is the 6th term of the sequence 2, 6, 18, 54, ...?",
+     "options": [
+      "648",
+      "486",
+      "324",
+      "729"
+     ],
+     "correctAnswer": "486",
+     "working": "Each term is 3 times the previous one, so the terms continue 162, 486."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "How many composite numbers are there strictly between 30 and 40?",
+     "options": [
+      "8",
+      "6",
+      "9",
+      "7"
+     ],
+     "correctAnswer": "7",
+     "working": "The composites are 32, 33, 34, 35, 36, 38, and 39 - seven numbers."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A parallelogram has a base of 12.5 cm and a height of 8 cm. What is its area?",
+     "options": [
+      "100 square cm",
+      "90 square cm",
+      "104 square cm",
+      "96 square cm"
+     ],
+     "correctAnswer": "100 square cm",
+     "working": "Area = 12.5 x 8 = 100 square cm."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A printer prints 45 pages in 3 minutes. How many pages can it print in 20 minutes?",
+     "options": [
+      "270",
+      "300",
+      "315",
+      "330"
+     ],
+     "correctAnswer": "300",
+     "working": "It prints 15 pages per minute, so in 20 minutes it prints 15 x 20 = 300 pages."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A class has 28 students. 3/7 of them are girls. How many more boys than girls are there?",
+     "options": [
+      "8",
+      "2",
+      "6",
+      "4"
+     ],
+     "correctAnswer": "4",
+     "working": "There are 12 girls and 16 boys, so there are 4 more boys than girls."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A cube has an edge length of 7 cm. What is its surface area?",
+     "options": [
+      "294 square cm",
+      "210 square cm",
+      "343 square cm",
+      "252 square cm"
+     ],
+     "correctAnswer": "294 square cm",
+     "working": "Each face is 7 x 7 = 49 square cm, and 6 faces give 6 x 49 = 294 square cm."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "Sara has 36 red beads and 48 blue beads. She makes identical necklaces using all the beads, with the same number of each color in every necklace. What is the greatest number of necklaces she can make?",
+     "options": [
+      "16",
+      "6",
+      "12",
+      "8"
+     ],
+     "correctAnswer": "12",
+     "working": "The GCF of 36 and 48 is 12, so she can make 12 necklaces."
+    }
+   ]
+  },
+  {
+   "testNumber": 3,
+   "title": "Grade 5 Mock Test 3",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "What is 7 1/4 - 2 5/6?",
+     "options": [
+      "4 1/12",
+      "5 5/12",
+      "4 5/12",
+      "4 7/12"
+     ],
+     "correctAnswer": "4 5/12",
+     "working": "7 1/4 = 7 3/12 and 2 5/6 = 2 10/12, so the difference is 4 5/12."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A baker has 9.6 kg of flour. She fills bags holding 0.8 kg each. How many bags can she fill?",
+     "options": [
+      "12",
+      "10",
+      "14",
+      "11"
+     ],
+     "correctAnswer": "12",
+     "working": "9.6 / 0.8 = 12 bags."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "How many 2 cm cubes fit exactly into a box that is 10 cm long, 6 cm wide, and 4 cm high?",
+     "options": [
+      "24",
+      "40",
+      "30",
+      "36"
+     ],
+     "correctAnswer": "30",
+     "working": "The box holds 240 cubic cm and each cube is 8 cubic cm, so 240 / 8 = 30 cubes fit."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "In a class of 25 students, 5 wear glasses. What percent of the class wears glasses?",
+     "options": [
+      "20%",
+      "30%",
+      "15%",
+      "25%"
+     ],
+     "correctAnswer": "20%",
+     "working": "5 out of 25 is 5/25 = 20%."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "What is 48 / (6 + 2) x 3?",
+     "options": [
+      "12",
+      "16",
+      "24",
+      "18"
+     ],
+     "correctAnswer": "18",
+     "working": "48 / 8 = 6, and 6 x 3 = 18."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "A baker packs muffins in boxes of 12 and trays of 16. What is the smallest number of muffins that fills whole boxes and whole trays exactly?",
+     "options": [
+      "48",
+      "36",
+      "96",
+      "60"
+     ],
+     "correctAnswer": "48",
+     "working": "The LCM of 12 and 16 is 48."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "The point (5, 3) is reflected over the x-axis. What are its new coordinates?",
+     "options": [
+      "(5, \u22123)",
+      "(3, 5)",
+      "(\u22125, \u22123)",
+      "(\u22125, 3)"
+     ],
+     "correctAnswer": "(5, \u22123)",
+     "working": "Reflecting over the x-axis flips the sign of the y-coordinate, giving (5, -3)."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "The ratio of cats to dogs at a shelter is 2:5. There are 21 more dogs than cats. How many cats are there?",
+     "options": [
+      "10",
+      "14",
+      "18",
+      "12"
+     ],
+     "correctAnswer": "14",
+     "working": "The difference of 3 parts equals 21, so each part is 7, and cats are 2 x 7 = 14."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "What is the average of the first 10 multiples of 3?",
+     "options": [
+      "16.5",
+      "18",
+      "15",
+      "15.5"
+     ],
+     "correctAnswer": "16.5",
+     "working": "The multiples are 3 through 30, their sum is 165, and 165 / 10 = 16.5."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "Which of these numbers is divisible by both 3 and 5?",
+     "options": [
+      "160",
+      "150",
+      "155",
+      "145"
+     ],
+     "correctAnswer": "150",
+     "working": "150 is divisible by 3 (1 + 5 + 0 = 6) and ends in 0, so it is divisible by 5 too."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A rectangle is 3 1/2 meters long and 2 2/5 meters wide. What is its area?",
+     "options": [
+      "7 4/5 square meters",
+      "8 4/5 square meters",
+      "8 2/5 square meters",
+      "9 1/5 square meters"
+     ],
+     "correctAnswer": "8 2/5 square meters",
+     "working": "7/2 x 12/5 = 84/10 = 8 2/5 square meters."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A train travels 180 km in 2.5 hours. What is its average speed?",
+     "options": [
+      "68 km/h",
+      "75 km/h",
+      "70 km/h",
+      "72 km/h"
+     ],
+     "correctAnswer": "72 km/h",
+     "working": "180 / 2.5 = 72 km/h."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "Tom spent 1/3 of his money on a book and 1/4 of his money on lunch. What fraction of his money is left?",
+     "options": [
+      "5/12",
+      "5/6",
+      "7/12",
+      "1/2"
+     ],
+     "correctAnswer": "5/12",
+     "working": "He spent 1/3 + 1/4 = 7/12, so 1 - 7/12 = 5/12 remains."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A triangular prism has a right-angled triangular base with legs 6 cm and 8 cm and hypotenuse 10 cm. The prism is 12 cm long. What is its total surface area?",
+     "options": [
+      "288 square cm",
+      "312 square cm",
+      "336 square cm",
+      "360 square cm"
+     ],
+     "correctAnswer": "336 square cm",
+     "working": "The two triangular faces total 48 square cm and the three rectangular faces total 72 + 96 + 120 = 288 square cm, so the surface area is 48 + 288 = 336 square cm."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "The scores on a test were 12, 15, 12, 18, 20, 15, and 12. What is the median score?",
+     "options": [
+      "15",
+      "12",
+      "18",
+      "14"
+     ],
+     "correctAnswer": "15",
+     "working": "In order the scores are 12, 12, 12, 15, 15, 18, 20, and the middle value is 15."
+    }
+   ]
+  },
+  {
+   "testNumber": 4,
+   "title": "Grade 5 Mock Test 4",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A recipe needs 3/4 cup of sugar per batch. How much sugar is needed for 5 batches?",
+     "options": [
+      "3 1/2 cups",
+      "3 3/4 cups",
+      "4 cups",
+      "3 1/4 cups"
+     ],
+     "correctAnswer": "3 3/4 cups",
+     "working": "5 x 3/4 = 15/4 = 3 3/4 cups."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A shop sells pencils at $4.80 per dozen. How much do 60 pencils cost?",
+     "options": [
+      "$20.00",
+      "$24.00",
+      "$28.80",
+      "$30.00"
+     ],
+     "correctAnswer": "$24.00",
+     "working": "60 pencils is 5 dozen, so they cost 5 x $4.80 = $24.00."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A cube has an edge length of 9 cm. What is its volume?",
+     "options": [
+      "810 cubic cm",
+      "729 cubic cm",
+      "648 cubic cm",
+      "81 cubic cm"
+     ],
+     "correctAnswer": "729 cubic cm",
+     "working": "9 x 9 x 9 = 729 cubic cm."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A store had 500 shirts. It sold 60% of them. How many shirts are left?",
+     "options": [
+      "300",
+      "180",
+      "200",
+      "240"
+     ],
+     "correctAnswer": "200",
+     "working": "60% of 500 is 300 sold, so 500 - 300 = 200 remain."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "What is 3 x (4 + 5 squared) - 8?",
+     "options": [
+      "71",
+      "83",
+      "76",
+      "79"
+     ],
+     "correctAnswer": "79",
+     "working": "5 squared = 25, so 3 x 29 - 8 = 87 - 8 = 79."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "What is the largest factor of 96 that is less than 30?",
+     "options": [
+      "16",
+      "32",
+      "24",
+      "48"
+     ],
+     "correctAnswer": "24",
+     "working": "The factors of 96 below 30 are 1, 2, 3, 4, 6, 8, 12, 16, and 24, and the largest is 24."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "Points A(2, 4) and B(8, 4) are the ends of a line segment. Point C is exactly halfway between them. What are C's coordinates?",
+     "options": [
+      "(5, 2)",
+      "(6, 4)",
+      "(4, 4)",
+      "(5, 4)"
+     ],
+     "correctAnswer": "(5, 4)",
+     "working": "The midpoint's x-coordinate is (2 + 8) / 2 = 5, so C is (5, 4)."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "On a map, 1 cm represents 25 km. Two cities are 7 cm apart on the map. How far apart are they in real life?",
+     "options": [
+      "200 km",
+      "150 km",
+      "225 km",
+      "175 km"
+     ],
+     "correctAnswer": "175 km",
+     "working": "7 x 25 = 175 km."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "What is the 7th term of the sequence 5, 9, 15, 23, 33, ...?",
+     "options": [
+      "57",
+      "59",
+      "53",
+      "63"
+     ],
+     "correctAnswer": "59",
+     "working": "The differences grow by 2 each time (4, 6, 8, 10, 12), so the terms continue 45, 59."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "How many prime factors does 60 have when counted with repetition?",
+     "options": [
+      "3",
+      "5",
+      "4",
+      "6"
+     ],
+     "correctAnswer": "4",
+     "working": "60 = 2 x 2 x 3 x 5, which is 4 prime factors."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A rectangle is 12 cm long and 8 cm wide. A 3 cm by 3 cm square is cut from one corner. What is the perimeter of the remaining shape?",
+     "options": [
+      "40 cm",
+      "34 cm",
+      "46 cm",
+      "37 cm"
+     ],
+     "correctAnswer": "40 cm",
+     "working": "Cutting a square from a corner adds two edges and removes two equal edges, so the perimeter stays 2(12 + 8) = 40 cm."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "6 apples cost $4.80. How much do 10 apples cost at the same price?",
+     "options": [
+      "$7.60",
+      "$7.20",
+      "$8.00",
+      "$8.40"
+     ],
+     "correctAnswer": "$8.00",
+     "working": "Each apple costs $4.80 / 6 = $0.80, so 10 apples cost $8.00."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A painter uses 2/5 of a can of paint per wall. How many whole walls can he paint with 3 cans?",
+     "options": [
+      "15",
+      "6",
+      "7",
+      "8"
+     ],
+     "correctAnswer": "7",
+     "working": "3 / (2/5) = 7 1/2, so he can finish 7 whole walls."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "What is the average of 2.4, 3.6, 4.2, and 5.8?",
+     "options": [
+      "4.2",
+      "4.4",
+      "4.0",
+      "3.8"
+     ],
+     "correctAnswer": "4.0",
+     "working": "The sum is 16.0, and 16.0 / 4 = 4.0."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "How many days are there in the first six months of a leap year?",
+     "options": [
+      "181",
+      "182",
+      "183",
+      "184"
+     ],
+     "correctAnswer": "182",
+     "working": "January to June have 31 + 29 + 31 + 30 + 31 + 30 = 182 days in a leap year."
+    }
+   ]
+  },
+  {
+   "testNumber": 5,
+   "title": "Grade 5 Mock Test 5",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "Sam read 1/4 of a book on Monday and 2/5 of it on Tuesday. What fraction of the book has he read?",
+     "options": [
+      "11/20",
+      "7/10",
+      "3/5",
+      "13/20"
+     ],
+     "correctAnswer": "13/20",
+     "working": "1/4 + 2/5 = 5/20 + 8/20 = 13/20."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "What is 7.486 rounded to the nearest tenth?",
+     "options": [
+      "7.4",
+      "7.49",
+      "7.48",
+      "7.5"
+     ],
+     "correctAnswer": "7.5",
+     "working": "The hundredths digit is 8, so 7.486 rounds up to 7.5."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A water tank is 20 cm long and 15 cm wide, and the water in it is 8 cm deep. How many liters of water are in the tank?",
+     "options": [
+      "2.04 liters",
+      "2.4 liters",
+      "240 liters",
+      "24 liters"
+     ],
+     "correctAnswer": "2.4 liters",
+     "working": "The volume is 20 x 15 x 8 = 2400 cubic cm, and 1000 cubic cm = 1 liter, so there are 2.4 liters."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A $45 game is 20% off. A coupon takes another $5 off the sale price. What is the final price?",
+     "options": [
+      "$32",
+      "$30",
+      "$31",
+      "$36"
+     ],
+     "correctAnswer": "$31",
+     "working": "The sale price is $45 - $9 = $36, and the coupon makes it $36 - $5 = $31."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "Which of these is the greatest: 2 to the power of 6, 3 to the power of 4, 5 cubed, or 4 cubed?",
+     "options": [
+      "2 to the power of 6",
+      "4 cubed",
+      "5 cubed",
+      "3 to the power of 4"
+     ],
+     "correctAnswer": "5 cubed",
+     "working": "The values are 64, 81, 125, and 64, so 5 cubed = 125 is greatest."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "The point (\u22124, 5) is in which quadrant of the coordinate plane?",
+     "options": [
+      "Quadrant IV",
+      "Quadrant I",
+      "Quadrant II",
+      "Quadrant III"
+     ],
+     "correctAnswer": "Quadrant II",
+     "working": "Its x-coordinate is negative and its y-coordinate is positive, which is Quadrant II."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "The ratio of red to green to blue marbles is 2:3:5. There are 100 marbles in total. How many green marbles are there?",
+     "options": [
+      "25",
+      "30",
+      "20",
+      "35"
+     ],
+     "correctAnswer": "30",
+     "working": "Green marbles are 3/10 of 100, which is 30."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A cyclist rides 12 km in 30 minutes, then 18 km in 1 hour. What is her average speed for the whole ride?",
+     "options": [
+      "20 km/h",
+      "22 km/h",
+      "24 km/h",
+      "18 km/h"
+     ],
+     "correctAnswer": "20 km/h",
+     "working": "She covers 30 km in 1.5 hours, so her average speed is 30 / 1.5 = 20 km/h."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "A farmer has 12 chickens and 7 cows. How many legs do all the animals have in total?",
+     "options": [
+      "46",
+      "50",
+      "52",
+      "56"
+     ],
+     "correctAnswer": "52",
+     "working": "The chickens have 12 x 2 = 24 legs and the cows have 7 x 4 = 28 legs, giving 24 + 28 = 52 legs."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "How many factors of 72 are between 10 and 30?",
+     "options": [
+      "3",
+      "2",
+      "4",
+      "5"
+     ],
+     "correctAnswer": "3",
+     "working": "The factors of 72 in that range are 12, 18, and 24 - three numbers."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A parallelogram has a perimeter of 50 cm. One side is 15 cm long. What is the length of the side next to it?",
+     "options": [
+      "8 cm",
+      "10 cm",
+      "12 cm",
+      "20 cm"
+     ],
+     "correctAnswer": "10 cm",
+     "working": "Half the perimeter is 25 cm, so the adjacent side is 25 - 15 = 10 cm."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A baker uses 3 kg of flour to make 40 muffins. How much flour is needed to make 120 muffins?",
+     "options": [
+      "12 kg",
+      "8 kg",
+      "9 kg",
+      "10 kg"
+     ],
+     "correctAnswer": "9 kg",
+     "working": "120 muffins is 3 times as many as 40, so the flour needed is 3 x 3 = 9 kg."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "Mia had $75. She spent 2/5 of it on a game, then spent half of what was left on lunch. How much money does she have left?",
+     "options": [
+      "$30",
+      "$25",
+      "$22.50",
+      "$20"
+     ],
+     "correctAnswer": "$22.50",
+     "working": "After the game she has $75 x 3/5 = $45, and spending half leaves $22.50."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A swimming pool is 25 meters long, 10 meters wide, and 2 meters deep. What is its volume?",
+     "options": [
+      "400 cubic meters",
+      "450 cubic meters",
+      "550 cubic meters",
+      "500 cubic meters"
+     ],
+     "correctAnswer": "500 cubic meters",
+     "working": "25 x 10 x 2 = 500 cubic meters."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "The high temperatures for five days were 21 degrees C, 23 degrees C, 19 degrees C, 25 degrees C, and 22 degrees C. What is the range of the temperatures?",
+     "options": [
+      "7 degrees C",
+      "5 degrees C",
+      "4 degrees C",
+      "6 degrees C"
+     ],
+     "correctAnswer": "6 degrees C",
+     "working": "The range is 25 - 19 = 6 degrees C."
+    }
+   ]
+  },
+  {
+   "testNumber": 6,
+   "title": "Grade 5 Mock Test 6",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "Which of these is NOT equal to 0.6?",
+     "options": [
+      "3/5",
+      "60%",
+      "6/10",
+      "2/3"
+     ],
+     "correctAnswer": "2/3",
+     "working": "3/5, 60%, and 6/10 all equal 0.6, but 2/3 is about 0.667."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A plumber charges $45 per hour. How much does a job that takes 3.5 hours cost?",
+     "options": [
+      "$162.50",
+      "$157.50",
+      "$175",
+      "$152.50"
+     ],
+     "correctAnswer": "$157.50",
+     "working": "45 x 3.5 = $157.50."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "Two identical boxes, each 5 cm by 4 cm by 3 cm, are stacked together. What is their total volume?",
+     "options": [
+      "110 cubic cm",
+      "120 cubic cm",
+      "100 cubic cm",
+      "140 cubic cm"
+     ],
+     "correctAnswer": "120 cubic cm",
+     "working": "Each box is 5 x 4 x 3 = 60 cubic cm, so two boxes total 120 cubic cm."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A shirt costs $80. After a 25% discount, how much money is saved?",
+     "options": [
+      "$20",
+      "$25",
+      "$30",
+      "$15"
+     ],
+     "correctAnswer": "$20",
+     "working": "25% of $80 is $20, so the discount saves $20."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "What is (5 squared - 3 squared) / 2?",
+     "options": [
+      "8",
+      "6",
+      "10",
+      "16"
+     ],
+     "correctAnswer": "8",
+     "working": "5 squared - 3 squared = 25 - 9 = 16, and 16 / 2 = 8."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "What is the least common multiple of 14 and 21?",
+     "options": [
+      "84",
+      "35",
+      "42",
+      "28"
+     ],
+     "correctAnswer": "42",
+     "working": "The multiples of 21 are 21, 42, 63, ... and 42 is the first that is also a multiple of 14."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A rectangle has vertices at (2, 2), (8, 2), and (8, 5). What is the length of the side from (8, 2) to (8, 5)?",
+     "options": [
+      "5 units",
+      "3 units",
+      "6 units",
+      "2 units"
+     ],
+     "correctAnswer": "3 units",
+     "working": "The side is vertical, so its length is 5 - 2 = 3 units."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "3 kg of apples cost $6.75. How much does 1 kg of apples cost?",
+     "options": [
+      "$2.50",
+      "$2.00",
+      "$2.75",
+      "$2.25"
+     ],
+     "correctAnswer": "$2.25",
+     "working": "$6.75 / 3 = $2.25 per kg."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "A sequence starts 1, 5, 4, 8, 7, 11, ... where the pattern is add 4, then subtract 1, repeating. What is the 10th term?",
+     "options": [
+      "17",
+      "16",
+      "15",
+      "19"
+     ],
+     "correctAnswer": "17",
+     "working": "Continuing the pattern gives 10, 14, 13, 17, so the 10th term is 17."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "What is the sum of the first 5 prime numbers?",
+     "options": [
+      "26",
+      "30",
+      "32",
+      "28"
+     ],
+     "correctAnswer": "28",
+     "working": "2 + 3 + 5 + 7 + 11 = 28."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "What is the product of all the factors of 8?",
+     "options": [
+      "32",
+      "48",
+      "64",
+      "128"
+     ],
+     "correctAnswer": "64",
+     "working": "The factors of 8 are 1, 2, 4, and 8, and 1 x 2 x 4 x 8 = 64."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "How long does it take to drive 210 km at a speed of 70 km/h?",
+     "options": [
+      "3 hours",
+      "4 hours",
+      "3.5 hours",
+      "2.5 hours"
+     ],
+     "correctAnswer": "3 hours",
+     "working": "210 / 70 = 3 hours."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A tank is 3/5 full. When 24 liters are added, it becomes 4/5 full. What is the tank's full capacity?",
+     "options": [
+      "120 liters",
+      "108 liters",
+      "144 liters",
+      "96 liters"
+     ],
+     "correctAnswer": "120 liters",
+     "working": "24 liters is 1/5 of the tank, so the full capacity is 24 x 5 = 120 liters."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A rectangular box is 10 cm long, 8 cm wide, and 5 cm high. How much wrapping paper is needed to cover it completely?",
+     "options": [
+      "340 square cm",
+      "320 square cm",
+      "360 square cm",
+      "330 square cm"
+     ],
+     "correctAnswer": "340 square cm",
+     "working": "The surface area is 2(10x8 + 10x5 + 8x5) = 2(80 + 50 + 40) = 340 square cm."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "Five numbers have a mean of 20 and a range of 14. The smallest number is 12. What is the largest number?",
+     "options": [
+      "24",
+      "26",
+      "30",
+      "28"
+     ],
+     "correctAnswer": "26",
+     "working": "The range is largest minus smallest, so the largest is 12 + 14 = 26."
+    }
+   ]
+  },
+  {
+   "testNumber": 7,
+   "title": "Grade 5 Mock Test 7",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A ribbon is 96 cm long. 3/8 of it is used for a bow, and the rest is cut into 6 equal strips. How long is each strip?",
+     "options": [
+      "9 cm",
+      "8 cm",
+      "12 cm",
+      "10 cm"
+     ],
+     "correctAnswer": "10 cm",
+     "working": "After using 36 cm for the bow, 60 cm remains, and 60 / 6 = 10 cm per strip."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A taxi charges $2.50 per kilometer plus a $3 booking fee. How much does a 6.4 km ride cost?",
+     "options": [
+      "$20.00",
+      "$18.40",
+      "$19.00",
+      "$17.50"
+     ],
+     "correctAnswer": "$19.00",
+     "working": "6.4 x $2.50 = $16.00, plus the $3 fee gives $19.00."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A cube has an edge length of 6 cm. What is the total length of all its edges?",
+     "options": [
+      "60 cm",
+      "66 cm",
+      "72 cm",
+      "78 cm"
+     ],
+     "correctAnswer": "72 cm",
+     "working": "A cube has 12 edges, so the total length is 12 x 6 = 72 cm."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "In a class of 40 students, 15% are left-handed. How many students are left-handed?",
+     "options": [
+      "4",
+      "5",
+      "6",
+      "8"
+     ],
+     "correctAnswer": "6",
+     "working": "15% of 40 is 0.15 x 40 = 6."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "What is 6 + 2 x 5 squared?",
+     "options": [
+      "52",
+      "64",
+      "56",
+      "60"
+     ],
+     "correctAnswer": "56",
+     "working": "5 squared = 25, so 6 + 2 x 25 = 6 + 50 = 56."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "What fraction of a week is 2 days and 12 hours?",
+     "options": [
+      "1/3",
+      "5/14",
+      "5/12",
+      "2/7"
+     ],
+     "correctAnswer": "5/14",
+     "working": "2 days 12 hours is 60 hours and a week is 168 hours, so the fraction is 60/168 = 5/14."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A rectangle has corners at (1, 2), (6, 2), (6, 4), and (1, 4). What is its area in square units?",
+     "options": [
+      "14",
+      "10",
+      "8",
+      "12"
+     ],
+     "correctAnswer": "10",
+     "working": "The length is 5 units and the width is 2 units, so the area is 10 square units."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "The ratio of blue pens to red pens is 7:4. There are 28 blue pens. How many red pens are there?",
+     "options": [
+      "14",
+      "12",
+      "16",
+      "20"
+     ],
+     "correctAnswer": "16",
+     "working": "28 / 7 = 4 pens per part, so red pens number 4 x 4 = 16."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "What is the sum of the first 8 even numbers?",
+     "options": [
+      "80",
+      "70",
+      "72",
+      "64"
+     ],
+     "correctAnswer": "72",
+     "working": "2 + 4 + 6 + 8 + 10 + 12 + 14 + 16 = 72."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "What is the smallest 3-digit number divisible by 9?",
+     "options": [
+      "105",
+      "102",
+      "108",
+      "117"
+     ],
+     "correctAnswer": "108",
+     "working": "100 is not divisible by 9, and the first 3-digit multiple of 9 is 108."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A triangle has angles of 90 degrees and 35 degrees. What is the third angle?",
+     "options": [
+      "45 degrees",
+      "55 degrees",
+      "75 degrees",
+      "65 degrees"
+     ],
+     "correctAnswer": "55 degrees",
+     "working": "The angles sum to 180 degrees, so the third is 180 - 90 - 35 = 55 degrees."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A bottle holds 2.5 liters of water. How many milliliters is that?",
+     "options": [
+      "25000 mL",
+      "25 mL",
+      "250 mL",
+      "2500 mL"
+     ],
+     "correctAnswer": "2500 mL",
+     "working": "1 liter = 1000 mL, so 2.5 liters = 2500 mL."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "What is 7/8 divided by 1/4?",
+     "options": [
+      "4",
+      "3",
+      "3 1/2",
+      "7/32"
+     ],
+     "correctAnswer": "3 1/2",
+     "working": "7/8 / (1/4) = 7/8 x 4 = 28/8 = 3 1/2."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "The average of 8 numbers is 12.5. What is their sum?",
+     "options": [
+      "90",
+      "100",
+      "104",
+      "96"
+     ],
+     "correctAnswer": "100",
+     "working": "The sum is 8 x 12.5 = 100."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "A regular hexagon and a regular pentagon have the same side length of 9 cm. What is the difference between their perimeters?",
+     "options": [
+      "6 cm",
+      "9 cm",
+      "12 cm",
+      "18 cm"
+     ],
+     "correctAnswer": "9 cm",
+     "working": "The hexagon's perimeter is 6 x 9 = 54 cm and the pentagon's is 5 x 9 = 45 cm, so the difference is 54 - 45 = 9 cm."
+    }
+   ]
+  },
+  {
+   "testNumber": 8,
+   "title": "Grade 5 Mock Test 8",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A baker has 5 kg of sugar. She uses 2/5 of it for a cake, then buys 1 kg more. How much sugar does she have now?",
+     "options": [
+      "3 kg",
+      "4.5 kg",
+      "4 kg",
+      "3.5 kg"
+     ],
+     "correctAnswer": "4 kg",
+     "working": "Using 2/5 of 5 kg removes 2 kg, leaving 3 kg, and buying 1 kg more gives 4 kg."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A baker needs 2.5 kg of flour for a cake and 1.75 kg for cookies. She buys a 5 kg bag. How much flour is left?",
+     "options": [
+      "0.75 kg",
+      "0.65 kg",
+      "1.25 kg",
+      "0.85 kg"
+     ],
+     "correctAnswer": "0.75 kg",
+     "working": "She uses 2.5 + 1.75 = 4.25 kg, so 5 - 4.25 = 0.75 kg is left."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A rectangular tank is 8 cm long, 5 cm wide, and 6 cm high. It is half full of water. How much water is in it?",
+     "options": [
+      "110 cubic cm",
+      "120 cubic cm",
+      "140 cubic cm",
+      "100 cubic cm"
+     ],
+     "correctAnswer": "120 cubic cm",
+     "working": "The tank holds 8 x 5 x 6 = 240 cubic cm, and half of that is 120 cubic cm."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A $60 ticket price increases by 15%. What is the new price?",
+     "options": [
+      "$72",
+      "$69",
+      "$68",
+      "$66"
+     ],
+     "correctAnswer": "$69",
+     "working": "15% of $60 is $9, so the new price is $60 + $9 = $69."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "Which number equals 3 x 10 squared + 4 x 10 + 5?",
+     "options": [
+      "354",
+      "435",
+      "305",
+      "345"
+     ],
+     "correctAnswer": "345",
+     "working": "3 x 100 + 4 x 10 + 5 = 300 + 40 + 5 = 345."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "What is the greatest factor of 84 that is a multiple of 7?",
+     "options": [
+      "42",
+      "56",
+      "28",
+      "84"
+     ],
+     "correctAnswer": "84",
+     "working": "84 itself is a factor of 84 and 84 / 7 = 12, so the greatest such factor is 84."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "The points (3, 1) and (3, 7) are adjacent corners of a square. What is the square's area in square units?",
+     "options": [
+      "36",
+      "24",
+      "42",
+      "30"
+     ],
+     "correctAnswer": "36",
+     "working": "The side length is 7 - 1 = 6 units, so the area is 6 x 6 = 36 square units."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A recipe uses flour and sugar in the ratio 5:2. If 350 g of flour is used, how much sugar is needed?",
+     "options": [
+      "140 g",
+      "120 g",
+      "130 g",
+      "150 g"
+     ],
+     "correctAnswer": "140 g",
+     "working": "350 / 5 = 70 g per part, so sugar is 2 x 70 = 140 g."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "What is the 15th odd number?",
+     "options": [
+      "27",
+      "33",
+      "31",
+      "29"
+     ],
+     "correctAnswer": "29",
+     "working": "The nth odd number is 2n - 1, so the 15th is 2 x 15 - 1 = 29."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "What is the largest prime number less than 60?",
+     "options": [
+      "58",
+      "57",
+      "53",
+      "59"
+     ],
+     "correctAnswer": "59",
+     "working": "59 is prime, and 58 is even while 57 = 3 x 19, so 59 is the largest prime below 60."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A rectangle has an area of 96 square cm and a length of 12 cm. What is its width?",
+     "options": [
+      "6 cm",
+      "8 cm",
+      "9 cm",
+      "7 cm"
+     ],
+     "correctAnswer": "8 cm",
+     "working": "Width = 96 / 12 = 8 cm."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A hose fills 18 liters in 4 minutes. How many liters will it fill in 30 minutes?",
+     "options": [
+      "140 liters",
+      "130 liters",
+      "120 liters",
+      "135 liters"
+     ],
+     "correctAnswer": "135 liters",
+     "working": "It fills 4.5 liters per minute, so in 30 minutes it fills 4.5 x 30 = 135 liters."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "In a class of 30 students, 1/3 play soccer, 1/5 play basketball, and the rest play neither sport. How many students play neither sport?",
+     "options": [
+      "13",
+      "16",
+      "12",
+      "14"
+     ],
+     "correctAnswer": "14",
+     "working": "10 play soccer and 6 play basketball, so 30 - 10 - 6 = 14 play neither."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "An open-top box (with no lid) is 6 cm long, 4 cm wide, and 3 cm high. What is its total surface area?",
+     "options": [
+      "80 square cm",
+      "76 square cm",
+      "90 square cm",
+      "84 square cm"
+     ],
+     "correctAnswer": "84 square cm",
+     "working": "The base is 24, the two long sides total 36, and the two short sides total 24, giving 24 + 36 + 24 = 84 square cm."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "In a survey of 200 people, 80 like tea, 70 like coffee, and 50 like both. How many people like neither?",
+     "options": [
+      "100",
+      "110",
+      "90",
+      "120"
+     ],
+     "correctAnswer": "100",
+     "working": "80 + 70 - 50 = 100 people like at least one, so 200 - 100 = 100 like neither."
+    }
+   ]
+  }
+ ]
+}

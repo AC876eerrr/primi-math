@@ -1,0 +1,1493 @@
+{
+ "grade": 8,
+ "tests": [
+  {
+   "problems": [
+    {
+     "correctAnswer": "343",
+     "options": [
+      "349",
+      "343",
+      "325",
+      "337"
+     ],
+     "problemNumber": 1,
+     "prompt": "If a + b = 5 and ab = 3, what is a\u2074 + b\u2074?",
+     "working": "a\u00b2 + b\u00b2 = (a+b)\u00b2 \u2212 2ab = 25 \u2212 6 = 19, so a\u2074 + b\u2074 = 19\u00b2 \u2212 2(ab)\u00b2 = 361 \u2212 18 = 343."
+    },
+    {
+     "correctAnswer": "401",
+     "options": [
+      "395",
+      "407",
+      "401",
+      "399"
+     ],
+     "problemNumber": 2,
+     "prompt": "How many positive integers up to 1000 are divisible by 3 or 5 but not by 7?",
+     "working": "Divisible by 3 or 5: 333 + 200 \u2212 66 = 467. Among these, divisible by 7: 47 + 28 \u2212 9 = 66, so 467 \u2212 66 = 401."
+    },
+    {
+     "correctAnswer": "10\u00b0",
+     "options": [
+      "10\u00b0",
+      "25\u00b0",
+      "35\u00b0",
+      "20\u00b0"
+     ],
+     "problemNumber": 3,
+     "prompt": "In triangle ABC, AB = AC and angle A = 20\u00b0. Point D lies on AB such that angle DCB = 20\u00b0, and point E lies on AC such that angle EBC = 50\u00b0. What is the measure of angle DEB?",
+     "working": "With AB = AC = 1, the law of sines gives AD = 0.879 and AE = 0.653, and coordinates give angle EDB = 140 degrees. Since angle DBE = 80 - 50 = 30 degrees, angle DEB = 180 - 140 - 30 = 10 degrees."
+    },
+    {
+     "correctAnswer": "5",
+     "options": [
+      "5",
+      "6",
+      "4",
+      "9"
+     ],
+     "problemNumber": 4,
+     "prompt": "How many pairs (x, y) of positive integers with x \u2264 y satisfy 1/x + 1/y = 1/6?",
+     "working": "Clearing denominators gives (x \u2212 6)(y \u2212 6) = 36. With x \u2264 y, x \u2212 6 can be 1, 2, 3, 4, or 6, giving 5 pairs."
+    },
+    {
+     "correctAnswer": "7/75",
+     "options": [
+      "1/12",
+      "2/25",
+      "7/90",
+      "7/75"
+     ],
+     "problemNumber": 5,
+     "prompt": "A random three-digit number is chosen. What is the probability that its digits are strictly increasing?",
+     "working": "Strictly increasing digits are determined by choosing 3 distinct nonzero digits, C(9,3) = 84 choices out of 900 numbers, giving 84/900 = 7/75."
+    },
+    {
+     "correctAnswer": "1023",
+     "options": [
+      "1024",
+      "2047",
+      "511",
+      "1023"
+     ],
+     "problemNumber": 6,
+     "prompt": "A sequence is defined by a\u2081 = 1 and a\u2099\u208a\u2081 = 2a\u2099 + 1. What is a\u2081\u2080?",
+     "working": "Adding 1 to each term gives b\u2099 = a\u2099 + 1 with b\u2099\u208a\u2081 = 2b\u2099 and b\u2081 = 2, so b\u2081\u2080 = 2\u00b9\u2070 = 1024 and a\u2081\u2080 = 1023."
+    },
+    {
+     "correctAnswer": "25",
+     "options": [
+      "15",
+      "20",
+      "25",
+      "30"
+     ],
+     "problemNumber": 7,
+     "prompt": "A function f satisfies f(x + y) = f(x) + f(y) + 2xy for all real x and y, and f(1) = 1. What is f(5)?",
+     "working": "Let g(x) = f(x) \u2212 x\u00b2; then g(x + y) = g(x) + g(y) and g(1) = 0, so g(5) = 5g(1) = 0 and f(5) = 25."
+    },
+    {
+     "correctAnswer": "2\u221a15",
+     "options": [
+      "4\u221a3",
+      "2\u221a14",
+      "2\u221a15",
+      "6"
+     ],
+     "problemNumber": 8,
+     "prompt": "Two circles of radii 3 and 5 are tangent externally. What is the length of a common external tangent segment between the points of tangency?",
+     "working": "The centers are 8 apart and the radii differ by 2, so the tangent length is \u221a(8\u00b2 \u2212 2\u00b2) = \u221a60 = 2\u221a15."
+    },
+    {
+     "correctAnswer": "66",
+     "options": [
+      "64",
+      "68",
+      "66",
+      "70"
+     ],
+     "problemNumber": 9,
+     "prompt": "How many three-digit numbers have digits that add up to 12?",
+     "working": "Counting solutions to a + b + c = 12 with a from 1 to 9 and b, c from 0 to 9 gives 66 numbers."
+    },
+    {
+     "correctAnswer": "4\u221a2",
+     "options": [
+      "6",
+      "\u221a34",
+      "4\u221a2",
+      "5"
+     ],
+     "problemNumber": 10,
+     "prompt": "What is the minimum value of \u221a(x\u00b2 + 1) + \u221a((x \u2212 4)\u00b2 + 9) over all real x?",
+     "working": "This is the distance from (0, 1) to (4, 3) via a point on the x-axis; reflecting (0, 1) to (0, \u22121) gives a straight-line distance of \u221a(16 + 16) = 4\u221a2."
+    },
+    {
+     "correctAnswer": "12",
+     "options": [
+      "16",
+      "8",
+      "6",
+      "12"
+     ],
+     "problemNumber": 11,
+     "prompt": "Five people sit around a round table. In how many seatings are A and B not adjacent?",
+     "working": "There are (5 \u2212 1)! = 24 seatings in total; fixing A, B is adjacent in 2 of the 4 remaining seats, so half the seatings, 12, have A and B apart."
+    },
+    {
+     "correctAnswer": "7",
+     "options": [
+      "9",
+      "1",
+      "5",
+      "7"
+     ],
+     "problemNumber": 12,
+     "prompt": "What is the units digit of 3\u00b9\u2070\u2070 + 4\u00b9\u2070\u2070?",
+     "working": "Powers of 3 cycle with period 4, so 3\u00b9\u2070\u2070 ends in 1; even powers of 4 end in 6, so the sum ends in 7."
+    },
+    {
+     "correctAnswer": "8\u221a2/3",
+     "options": [
+      "16/3",
+      "4\u221a2",
+      "8\u221a2/3",
+      "2\u221a2"
+     ],
+     "problemNumber": 13,
+     "prompt": "A regular octahedron has edge length 2. What is its volume?",
+     "working": "A regular octahedron of edge a has volume (\u221a2/3)a\u00b3, so with a = 2 the volume is (\u221a2/3)\u00b78 = 8\u221a2/3."
+    },
+    {
+     "correctAnswer": "330",
+     "options": [
+      "330",
+      "385",
+      "420",
+      "440"
+     ],
+     "problemNumber": 14,
+     "prompt": "What is 1\u00b72 + 2\u00b73 + 3\u00b74 + \u00b7\u00b7\u00b7 + 9\u00b710?",
+     "working": "The sum is \u03a3(k\u00b2 + k) for k = 1 to 9, which is 285 + 45 = 330."
+    },
+    {
+     "correctAnswer": "14",
+     "options": [
+      "14",
+      "13",
+      "12",
+      "16"
+     ],
+     "problemNumber": 15,
+     "prompt": "How many integers from 1 to 50 are coprime to 30?",
+     "working": "Eight numbers from 1 to 30 are coprime to 30, and from 31 to 50 the coprime ones are 31, 37, 41, 43, 47, 49, for 8 + 6 = 14."
+    }
+   ],
+   "testNumber": 1,
+   "title": "Grade 8 Mock Test 1"
+  },
+  {
+   "problems": [
+    {
+     "correctAnswer": "7/4",
+     "options": [
+      "7/8",
+      "7/4",
+      "3/2",
+      "2"
+     ],
+     "problemNumber": 1,
+     "prompt": "The numbers 1, 2, and 4 are the roots of the cubic t\u00b3 \u2212 7t\u00b2 + 14t \u2212 8 = 0. What is the sum of the reciprocals of the roots?",
+     "working": "The sum of pairwise products is 2 + 8 + 4 = 14 and the product is 8, so the sum of reciprocals is 14/8 = 7/4."
+    },
+    {
+     "correctAnswer": "48",
+     "options": [
+      "47",
+      "50",
+      "49",
+      "48"
+     ],
+     "problemNumber": 2,
+     "prompt": "What is the largest power of 3 that divides 100! ?",
+     "working": "By Legendre's formula the exponent is \u230a100/3\u230b + \u230a100/9\u230b + \u230a100/27\u230b + \u230a100/81\u230b = 33 + 11 + 3 + 1 = 48."
+    },
+    {
+     "correctAnswer": "9/5",
+     "options": [
+      "12/5",
+      "2",
+      "9/5",
+      "16/5"
+     ],
+     "problemNumber": 3,
+     "prompt": "In right triangle ABC, the right angle is at C, AC = 3, BC = 4, and AB = 5. Let D be the foot of the altitude from C to AB. What is the length of AD?",
+     "working": "In a right triangle AC\u00b2 = AD\u00b7AB, so 9 = 5\u00b7AD and AD = 9/5."
+    },
+    {
+     "correctAnswer": "265",
+     "options": [
+      "240",
+      "265",
+      "264",
+      "720"
+     ],
+     "problemNumber": 4,
+     "prompt": "How many permutations of the numbers 1, 2, 3, 4, 5, 6 have no number in its original position?",
+     "working": "By inclusion-exclusion, the number of derangements of 6 is 6!(1 \u2212 1/1! + 1/2! \u2212 1/3! + 1/4! \u2212 1/5! + 1/6!) = 265."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "What is the sum of the coefficients in the expansion of (2x - 3)⁵?",
+     "options": [
+      "-1",
+      "1",
+      "-32",
+      "32"
+     ],
+     "correctAnswer": "-1",
+     "working": "The sum of the coefficients is the polynomial evaluated at x = 1: (2 - 3)⁵ = (-1)⁵ = -1."
+    },
+    {
+     "correctAnswer": "56",
+     "options": [
+      "56",
+      "46",
+      "66",
+      "55"
+     ],
+     "problemNumber": 6,
+     "prompt": "A sequence is defined by a\u2081 = 1 and a\u2099\u208a\u2081 = a\u2099 + n\u00b2. What is a\u2086?",
+     "working": "a\u2086 = 1 + 1\u00b2 + 2\u00b2 + 3\u00b2 + 4\u00b2 + 5\u00b2 = 1 + 1 + 4 + 9 + 16 + 25 = 56."
+    },
+    {
+     "correctAnswer": "2",
+     "options": [
+      "2",
+      "4",
+      "1",
+      "3"
+     ],
+     "problemNumber": 7,
+     "prompt": "Let f(x) = (x + 1)/(x \u2212 1). What is f(f(2))?",
+     "working": "f(2) = 3 and f(3) = 4/2 = 2, so f(f(2)) = 2."
+    },
+    {
+     "correctAnswer": "8",
+     "options": [
+      "6",
+      "12",
+      "9",
+      "8"
+     ],
+     "problemNumber": 8,
+     "prompt": "Two chords AB and CD of a circle intersect at a point P inside the circle. If AP = 4, PB = 6, and CP = 3, what is PD?",
+     "working": "By the intersecting chords theorem AP\u00b7PB = CP\u00b7PD, so 24 = 3\u00b7PD and PD = 8."
+    },
+    {
+     "correctAnswer": "328",
+     "options": [
+      "330",
+      "322",
+      "328",
+      "326"
+     ],
+     "problemNumber": 9,
+     "prompt": "What is the sum of all prime numbers less than 50?",
+     "working": "The primes are 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, and their sum is 328."
+    },
+    {
+     "correctAnswer": "5\u221a2",
+     "options": [
+      "10",
+      "5\u221a2",
+      "7",
+      "5"
+     ],
+     "problemNumber": 10,
+     "prompt": "If x\u00b2 + y\u00b2 = 25, what is the maximum possible value of x + y?",
+     "working": "By Cauchy-Schwarz, (x + y)\u00b2 \u2264 2(x\u00b2 + y\u00b2) = 50, so x + y \u2264 5\u221a2, attained at x = y = 5/\u221a2."
+    },
+    {
+     "correctAnswer": "8",
+     "options": [
+      "10",
+      "6",
+      "8",
+      "12"
+     ],
+     "problemNumber": 11,
+     "prompt": "How many paths from (0, 0) to (3, 3) using only steps right or up avoid the point (1, 1)?",
+     "working": "There are C(6,3) = 20 paths in total; C(2,1)\u00b7C(4,2) = 12 pass through (1, 1), leaving 20 \u2212 12 = 8."
+    },
+    {
+     "correctAnswer": "11",
+     "options": [
+      "10",
+      "11",
+      "12",
+      "13"
+     ],
+     "problemNumber": 12,
+     "prompt": "How many digits does the number 2\u00b9\u00b2 \u00d7 5\u00b9\u2070 have?",
+     "working": "2\u00b9\u00b2 \u00d7 5\u00b9\u2070 = 4 \u00d7 10\u00b9\u2070 = 40000000000, which has 11 digits."
+    },
+    {
+     "correctAnswer": "60\u03c0",
+     "options": [
+      "48\u03c0",
+      "36\u03c0",
+      "60\u03c0",
+      "80\u03c0"
+     ],
+     "problemNumber": 13,
+     "prompt": "A right circular cone has base radius 6 and height 8. What is its lateral surface area?",
+     "working": "The slant height is \u221a(6\u00b2 + 8\u00b2) = 10, so the lateral area is \u03c0\u00b76\u00b710 = 60\u03c0."
+    },
+    {
+     "correctAnswer": "9/10",
+     "options": [
+      "9/11",
+      "1",
+      "9/10",
+      "10/11"
+     ],
+     "problemNumber": 14,
+     "prompt": "What is 1/(1\u00b72) + 1/(2\u00b73) + 1/(3\u00b74) + \u00b7\u00b7\u00b7 + 1/(9\u00b710)?",
+     "working": "Each term is 1/k \u2212 1/(k+1), so the sum telescopes to 1 \u2212 1/10 = 9/10."
+    },
+    {
+     "correctAnswer": "31",
+     "options": [
+      "28",
+      "30",
+      "31",
+      "32"
+     ],
+     "problemNumber": 15,
+     "prompt": "How many pairs (a, b) of positive integers with a < b \u2264 10 satisfy gcd(a, b) = 1?",
+     "working": "Checking all 45 pairs with a < b \u2264 10, exactly 31 of them are coprime."
+    }
+   ],
+   "testNumber": 2,
+   "title": "Grade 8 Mock Test 2"
+  },
+  {
+   "problems": [
+    {
+     "correctAnswer": "4",
+     "options": [
+      "3",
+      "4",
+      "6",
+      "5"
+     ],
+     "problemNumber": 1,
+     "prompt": "What is the value of x satisfying log\u2082 x + log\u2082(x \u2212 2) = 3?",
+     "working": "Combining logs gives x(x \u2212 2) = 8, so x\u00b2 \u2212 2x \u2212 8 = 0 and x = 4 (the root \u22122 is rejected since x > 2)."
+    },
+    {
+     "correctAnswer": "16",
+     "options": [
+      "12",
+      "14",
+      "16",
+      "18"
+     ],
+     "problemNumber": 2,
+     "prompt": "How many positive divisors of 720 are multiples of 6?",
+     "working": "720 = 2\u2074\u00b73\u00b2\u00b75; a divisor divisible by 6 needs a 2-exponent of at least 1 (4 choices), a 3-exponent of at least 1 (2 choices), and any 5-exponent (2 choices), giving 4\u00b72\u00b72 = 16."
+    },
+    {
+     "correctAnswer": "8",
+     "options": [
+      "8",
+      "6",
+      "10",
+      "12"
+     ],
+     "problemNumber": 3,
+     "prompt": "Square ABCD has side length 4, with A = (0, 0), B = (4, 0), C = (4, 4), D = (0, 4). Point E = (4, 2) is the midpoint of BC. What is the area of triangle ADE?",
+     "working": "By the shoelace formula on (0, 0), (0, 4), (4, 2), the area is |0\u00b74 + 0\u00b72 + 4\u00b70 \u2212 (0\u00b70 + 4\u00b74 + 2\u00b70)|/2 = 8."
+    },
+    {
+     "correctAnswer": "56",
+     "options": [
+      "60",
+      "72",
+      "56",
+      "48"
+     ],
+     "problemNumber": 4,
+     "prompt": "How many ways are there to choose 3 numbers from 1 to 10 so that no two chosen numbers are consecutive?",
+     "working": "Choosing 3 non-consecutive numbers from 10 is equivalent to choosing 3 from 8, giving C(8,3) = 56."
+    },
+    {
+     "correctAnswer": "17/50",
+     "options": [
+      "1/3",
+      "7/20",
+      "17/50",
+      "9/25"
+     ],
+     "problemNumber": 5,
+     "prompt": "An integer is chosen at random from 1 to 100. What is the probability that it is divisible by 4 or by 9?",
+     "working": "There are 25 multiples of 4 and 11 multiples of 9, with 2 multiples of both, so (25 + 11 \u2212 2)/100 = 34/100 = 17/50."
+    },
+    {
+     "correctAnswer": "29",
+     "options": [
+      "27",
+      "31",
+      "24",
+      "29"
+     ],
+     "problemNumber": 6,
+     "prompt": "A sequence is defined by a\u2081 = 1, a\u2082 = 3, and a\u2099 = a\u2099\u208b\u2081 + a\u2099\u208b\u2082 for n \u2265 3. What is a\u2087?",
+     "working": "The terms are 1, 3, 4, 7, 11, 18, 29, so a\u2087 = 29."
+    },
+    {
+     "correctAnswer": "-1",
+     "options": [
+      "0",
+      "-1",
+      "1",
+      "2"
+     ],
+     "problemNumber": 7,
+     "prompt": "What is the remainder when x\u00b9\u2070\u00b9 is divided by x + 1?",
+     "working": "By the remainder theorem the remainder is (\u22121)\u00b9\u2070\u00b9 = \u22121."
+    },
+    {
+     "correctAnswer": "30\u00b0",
+     "options": [
+      "30\u00b0",
+      "45\u00b0",
+      "60\u00b0",
+      "90\u00b0"
+     ],
+     "problemNumber": 8,
+     "prompt": "A chord of a circle is equal in length to the radius of the circle. What is the measure of the inscribed angle subtending the minor arc cut off by the chord?",
+     "working": "The chord and two radii form an equilateral triangle, so the central angle is 60\u00b0 and the inscribed angle is half of it, 30\u00b0."
+    },
+    {
+     "correctAnswer": "11",
+     "options": [
+      "12",
+      "11",
+      "13",
+      "10"
+     ],
+     "problemNumber": 9,
+     "prompt": "How many integers from 1 to 100 are multiples of 6 but not multiples of 9?",
+     "working": "There are \u230a100/6\u230b = 16 multiples of 6 and \u230a100/18\u230b = 5 multiples of both 6 and 9, so 16 \u2212 5 = 11."
+    },
+    {
+     "correctAnswer": "12",
+     "options": [
+      "11",
+      "10",
+      "13",
+      "12"
+     ],
+     "problemNumber": 10,
+     "prompt": "For x > 0, what is the minimum value of 4x + 9/x?",
+     "working": "By AM-GM, 4x + 9/x \u2265 2\u221a(4x\u00b79/x) = 2\u221a36 = 12, with equality at x = 3/2."
+    },
+    {
+     "correctAnswer": "12",
+     "options": [
+      "6",
+      "8",
+      "12",
+      "16"
+     ],
+     "problemNumber": 11,
+     "prompt": "Four distinct books are arranged in a row. In how many arrangements is book A to the left of book B?",
+     "working": "By symmetry, A is left of B in exactly half of the 4! = 24 arrangements, giving 12."
+    },
+    {
+     "correctAnswer": "2",
+     "options": [
+      "1",
+      "3",
+      "2",
+      "4"
+     ],
+     "problemNumber": 12,
+     "prompt": "What is the value of x satisfying 4\u02e3 \u2212 2\u02e3\u207a\u00b9 = 8?",
+     "working": "Let y = 2\u02e3; then y\u00b2 \u2212 2y \u2212 8 = 0, so y = 4 and x = 2."
+    },
+    {
+     "correctAnswer": "60",
+     "options": [
+      "30",
+      "50",
+      "120",
+      "60"
+     ],
+     "problemNumber": 13,
+     "prompt": "A right triangular prism has a 3-4-5 right triangle as its base and length 10. What is its volume?",
+     "working": "The base area is (3\u00b74)/2 = 6, so the volume is 6\u00b710 = 60."
+    },
+    {
+     "correctAnswer": "1/2",
+     "options": [
+      "1/3",
+      "2/3",
+      "1/2",
+      "3/4"
+     ],
+     "problemNumber": 14,
+     "prompt": "What is the value of 1/3 + 1/9 + 1/27 + \u00b7\u00b7\u00b7, continuing forever?",
+     "working": "This infinite geometric series has first term 1/3 and ratio 1/3, so its sum is (1/3)/(1 \u2212 1/3) = 1/2."
+    },
+    {
+     "correctAnswer": "37",
+     "options": [
+      "31",
+      "37",
+      "41",
+      "13"
+     ],
+     "problemNumber": 15,
+     "prompt": "What is the largest prime factor of 999?",
+     "working": "999 = 3\u00b3 \u00d7 37, so its largest prime factor is 37."
+    }
+   ],
+   "testNumber": 3,
+   "title": "Grade 8 Mock Test 3"
+  },
+  {
+   "problems": [
+    {
+     "correctAnswer": "3",
+     "options": [
+      "1",
+      "3",
+      "7",
+      "5"
+     ],
+     "problemNumber": 1,
+     "prompt": "If x + y = 7 and xy = 10, what is |x \u2212 y|?",
+     "working": "(x \u2212 y)\u00b2 = (x + y)\u00b2 \u2212 4xy = 49 \u2212 40 = 9, so |x \u2212 y| = 3."
+    },
+    {
+     "correctAnswer": "12",
+     "options": [
+      "13",
+      "10",
+      "11",
+      "12"
+     ],
+     "problemNumber": 2,
+     "prompt": "How many trailing zeros does 50! have?",
+     "working": "The number of factors of 5 in 50! is \u230a50/5\u230b + \u230a50/25\u230b = 10 + 2 = 12."
+    },
+    {
+     "correctAnswer": "5",
+     "options": [
+      "4",
+      "6",
+      "5",
+      "7"
+     ],
+     "problemNumber": 3,
+     "prompt": "A rhombus has diagonals of lengths 6 and 8. What is its side length?",
+     "working": "The diagonals bisect each other at right angles, so a side is the hypotenuse of a 3-4-5 right triangle, giving 5."
+    },
+    {
+     "correctAnswer": "120",
+     "options": [
+      "150",
+      "120",
+      "100",
+      "90"
+     ],
+     "problemNumber": 4,
+     "prompt": "How many three-digit numbers have digits in strictly decreasing order from left to right?",
+     "working": "Any choice of 3 distinct digits from 0 to 9 can be arranged in exactly one decreasing order, giving C(10,3) = 120."
+    },
+    {
+     "correctAnswer": "4/9",
+     "options": [
+      "1/2",
+      "5/9",
+      "1/3",
+      "4/9"
+     ],
+     "problemNumber": 5,
+     "prompt": "Two distinct numbers are chosen at random from 1 to 10. What is the probability that their sum is even?",
+     "working": "An even sum needs two odds or two evens: C(5,2) + C(5,2) = 20 favorable pairs out of C(10,2) = 45, giving 20/45 = 4/9."
+    },
+    {
+     "correctAnswer": "330",
+     "options": [
+      "300",
+      "315",
+      "345",
+      "330"
+     ],
+     "problemNumber": 6,
+     "prompt": "What is the sum of the first 15 terms of the arithmetic sequence 1, 4, 7, 10, ...?",
+     "working": "The 15th term is 1 + 14\u00b73 = 43, so the sum is 15\u00b7(1 + 43)/2 = 330."
+    },
+    {
+     "correctAnswer": "5/2",
+     "options": [
+      "2",
+      "7/2",
+      "3",
+      "5/2"
+     ],
+     "problemNumber": 7,
+     "prompt": "Let f(x) = 2x + 1. What is the value of x such that f(f(x)) = 13?",
+     "working": "f(f(x)) = 2(2x + 1) + 1 = 4x + 3, and 4x + 3 = 13 gives x = 5/2."
+    },
+    {
+     "correctAnswer": "18",
+     "options": [
+      "12",
+      "18",
+      "9",
+      "36"
+     ],
+     "problemNumber": 8,
+     "prompt": "What is the area of the region in the coordinate plane satisfying |x| + |y| \u2264 3?",
+     "working": "The region is a diamond with vertices (\u00b13, 0) and (0, \u00b13), so its diagonals are both 6 and its area is (6\u00b76)/2 = 18."
+    },
+    {
+     "correctAnswer": "29",
+     "options": [
+      "23",
+      "29",
+      "31",
+      "27"
+     ],
+     "problemNumber": 9,
+     "prompt": "What is the 10th prime number?",
+     "working": "The primes in order are 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, so the 10th is 29."
+    },
+    {
+     "correctAnswer": "50",
+     "options": [
+      "40",
+      "50",
+      "100",
+      "25"
+     ],
+     "problemNumber": 10,
+     "prompt": "If x + y = 10, what is the minimum possible value of x\u00b2 + y\u00b2?",
+     "working": "x\u00b2 + y\u00b2 is minimized when x = y = 5, giving 25 + 25 = 50."
+    },
+    {
+     "correctAnswer": "168",
+     "options": [
+      "168",
+      "56",
+      "112",
+      "224"
+     ],
+     "problemNumber": 11,
+     "prompt": "How many ways are there to choose a committee of 3 people from 8 people and then choose one of the 3 to be president?",
+     "working": "Choose the president first in 8 ways, then choose 2 more members in C(7,2) = 21 ways, giving 8\u00b721 = 168."
+    },
+    {
+     "correctAnswer": "4",
+     "options": [
+      "4",
+      "2",
+      "5",
+      "1"
+     ],
+     "problemNumber": 12,
+     "prompt": "What is the smallest positive integer x satisfying 3x \u2261 5 (mod 7)?",
+     "working": "The inverse of 3 mod 7 is 5, so x \u2261 5\u00b75 = 25 \u2261 4 (mod 7)."
+    },
+    {
+     "correctAnswer": "128\u03c0/3",
+     "options": [
+      "64\u03c0/3",
+      "32\u03c0",
+      "128\u03c0",
+      "128\u03c0/3"
+     ],
+     "problemNumber": 13,
+     "prompt": "What is the volume of a hemisphere of radius 4?",
+     "working": "A full sphere of radius 4 has volume (4/3)\u03c0\u00b764 = 256\u03c0/3, so half of it is 128\u03c0/3."
+    },
+    {
+     "correctAnswer": "16",
+     "options": [
+      "32",
+      "4",
+      "8",
+      "16"
+     ],
+     "problemNumber": 14,
+     "prompt": "If 3\u02e3 = 81, what is the value of 2\u02e3?",
+     "working": "3\u02e3 = 81 gives x = 4, so 2\u02e3 = 2\u2074 = 16."
+    },
+    {
+     "correctAnswer": "180",
+     "options": [
+      "90",
+      "180",
+      "360",
+      "120"
+     ],
+     "problemNumber": 15,
+     "prompt": "What is the least common multiple of 12, 18, and 20?",
+     "working": "The prime factorizations give lcm = 2\u00b2\u00b73\u00b2\u00b75 = 180."
+    }
+   ],
+   "testNumber": 4,
+   "title": "Grade 8 Mock Test 4"
+  },
+  {
+   "problems": [
+    {
+     "correctAnswer": "91",
+     "options": [
+      "84",
+      "96",
+      "99",
+      "91"
+     ],
+     "problemNumber": 1,
+     "prompt": "The sum of two numbers is 20 and their difference is 6. What is their product?",
+     "working": "The numbers are (20+6)/2 = 13 and (20-6)/2 = 7, so their product is 13\u00b77 = 91."
+    },
+    {
+     "correctAnswer": "0",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+     ],
+     "problemNumber": 2,
+     "prompt": "What is the remainder when 3\u00b9 + 3\u00b2 + \u00b7\u00b7\u00b7 + 3\u00b9\u2070 is divided by 4?",
+     "working": "Powers of 3 alternate between 3 and 1 mod 4, so the sum has five 3s and five 1s, totaling 20, which is divisible by 4."
+    },
+    {
+     "correctAnswer": "25/2",
+     "options": [
+      "12",
+      "25",
+      "25/2",
+      "13"
+     ],
+     "problemNumber": 3,
+     "prompt": "A triangle has side lengths 7, 24, and 25. What is its circumradius?",
+     "working": "Since 7\u00b2 + 24\u00b2 = 25\u00b2, the triangle is right with hypotenuse 25, and the circumradius is half the hypotenuse, 25/2."
+    },
+    {
+     "correctAnswer": "2500",
+     "options": [
+      "2500",
+      "2000",
+      "5000",
+      "4500"
+     ],
+     "problemNumber": 4,
+     "prompt": "How many four-digit numbers have an odd first digit and an even last digit?",
+     "working": "There are 5 choices for the first digit, 10 for each middle digit, and 5 for the last, giving 5\u00b710\u00b710\u00b75 = 2500."
+    },
+    {
+     "correctAnswer": "25/72",
+     "options": [
+      "25/216",
+      "25/72",
+      "1/6",
+      "5/36"
+     ],
+     "problemNumber": 5,
+     "prompt": "A fair die is rolled three times. What is the probability of rolling exactly one 6?",
+     "working": "Choose which roll is the 6 in 3 ways; the probability is 3\u00b7(1/6)\u00b7(5/6)\u00b2 = 25/72."
+    },
+    {
+     "correctAnswer": "35",
+     "options": [
+      "38",
+      "32",
+      "35",
+      "29"
+     ],
+     "problemNumber": 6,
+     "prompt": "A sequence is defined by a\u2081 = 5 and a\u2099\u208a\u2081 = a\u2099 + 3n. What is a\u2085?",
+     "working": "The terms are 5, 8, 14, 23, 35, adding 3, 6, 9, 12 in turn."
+    },
+    {
+     "correctAnswer": "2",
+     "options": [
+      "-2",
+      "5",
+      "2",
+      "0"
+     ],
+     "problemNumber": 7,
+     "prompt": "The roots of x\u00b3 \u2212 2x\u00b2 \u2212 5x + 6 = 0 are 1, \u22122, and 3. What is the sum of the roots?",
+     "working": "By Vieta's formulas the sum of the roots is 2, the coefficient of x\u00b2 with sign changed; indeed 1 + (\u22122) + 3 = 2."
+    },
+    {
+     "correctAnswer": "\u221a13",
+     "options": [
+      "\u221a13",
+      "4",
+      "6",
+      "5"
+     ],
+     "problemNumber": 8,
+     "prompt": "A circle has diameter with endpoints (1, 2) and (7, 6). What is the radius of the circle?",
+     "working": "The diameter is sqrt((7-1)² + (6-2)²) = sqrt(52) = 2 sqrt(13), so the radius is half the diameter: sqrt(13)."
+    },
+    {
+     "correctAnswer": "6",
+     "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+     ],
+     "problemNumber": 9,
+     "prompt": "How many pairs of twin primes (p, p + 2) are there with p \u2264 50?",
+     "working": "The twin prime pairs are (3, 5), (5, 7), (11, 13), (17, 19), (29, 31), and (41, 43), a total of 6."
+    },
+    {
+     "correctAnswer": "12",
+     "options": [
+      "8",
+      "10",
+      "12",
+      "16"
+     ],
+     "problemNumber": 10,
+     "prompt": "How many pairs (x, y) of integers satisfy x\u00b2 + y\u00b2 = 25?",
+     "working": "The solutions are (\u00b15, 0), (0, \u00b15), (\u00b13, \u00b14), and (\u00b14, \u00b13), giving 4 + 8 = 12 pairs."
+    },
+    {
+     "correctAnswer": "240",
+     "options": [
+      "360",
+      "120",
+      "720",
+      "240"
+     ],
+     "problemNumber": 11,
+     "prompt": "Six people stand in a line. In how many arrangements are A and B standing next to each other?",
+     "working": "Treat A and B as a block: there are 5! arrangements of the block and others, times 2 orders within the block, giving 2\u00b7120 = 240."
+    },
+    {
+     "correctAnswer": "2",
+     "options": [
+      "1",
+      "4",
+      "2",
+      "3"
+     ],
+     "problemNumber": 12,
+     "prompt": "What is the value of x satisfying 3\u02e3\u207a\u00b9 = 27\u02e3\u207b\u00b9?",
+     "working": "Writing 27 as 3\u00b3 gives 3\u02e3\u207a\u00b9 = 3\u00b3\u02e3\u207b\u00b3, so x + 1 = 3x \u2212 3 and x = 2."
+    },
+    {
+     "correctAnswer": "94",
+     "options": [
+      "47",
+      "120",
+      "94",
+      "60"
+     ],
+     "problemNumber": 13,
+     "prompt": "A rectangular prism has side lengths 3, 4, and 5. What is its surface area?",
+     "working": "The surface area is 2(3\u00b74 + 4\u00b75 + 3\u00b75) = 2(12 + 20 + 15) = 94."
+    },
+    {
+     "correctAnswer": "6",
+     "options": [
+      "4",
+      "5",
+      "6",
+      "8"
+     ],
+     "problemNumber": 14,
+     "prompt": "A sphere has volume 288\u03c0. What is its radius?",
+     "working": "From (4/3)\u03c0r\u00b3 = 288\u03c0, we get r\u00b3 = 216, so r = 6."
+    },
+    {
+     "correctAnswer": "9",
+     "options": [
+      "11",
+      "9",
+      "10",
+      "8"
+     ],
+     "problemNumber": 15,
+     "prompt": "How many integers x satisfy |x \u2212 3| < 5?",
+     "working": "The inequality is \u22122 < x < 8, so x = \u22121, 0, 1, 2, 3, 4, 5, 6, 7, a total of 9 integers."
+    }
+   ],
+   "testNumber": 5,
+   "title": "Grade 8 Mock Test 5"
+  },
+  {
+   "problems": [
+    {
+     "correctAnswer": "4",
+     "options": [
+      "-1",
+      "3",
+      "5",
+      "4"
+     ],
+     "problemNumber": 1,
+     "prompt": "What is the value of x satisfying \u221a(x + 5) = x \u2212 1?",
+     "working": "Squaring gives x + 5 = x\u00b2 \u2212 2x + 1, so x\u00b2 \u2212 3x \u2212 4 = 0; x = 4 checks, while x = \u22121 is extraneous."
+    },
+    {
+     "correctAnswer": "7",
+     "options": [
+      "1",
+      "2",
+      "4",
+      "7"
+     ],
+     "problemNumber": 2,
+     "prompt": "What is the remainder when 2\u00b9\u2070\u2070 is divided by 9?",
+     "working": "2\u2076 = 64 \u2261 1 (mod 9) and 100 \u2261 4 (mod 6), so 2\u00b9\u2070\u2070 \u2261 2\u2074 = 16 \u2261 7 (mod 9)."
+    },
+    {
+     "correctAnswer": "30",
+     "options": [
+      "40",
+      "20",
+      "50",
+      "30"
+     ],
+     "problemNumber": 3,
+     "prompt": "An isosceles trapezoid has bases 6 and 14 and legs of length 5. What is its area?",
+     "working": "Dropping altitudes splits off 3-4-5 triangles, so the height is 3 and the area is (6 + 14)/2 \u00b7 3 = 30."
+    },
+    {
+     "correctAnswer": "35",
+     "options": [
+      "35",
+      "42",
+      "21",
+      "28"
+     ],
+     "problemNumber": 4,
+     "prompt": "How many subsets of {1, 2, 3, 4, 5, 6, 7} have exactly 3 elements?",
+     "working": "The number of 3-element subsets is C(7,3) = 35."
+    },
+    {
+     "correctAnswer": "1/10",
+     "options": [
+      "1/9",
+      "1/10",
+      "2/15",
+      "9/100"
+     ],
+     "problemNumber": 5,
+     "prompt": "A random two-digit number is chosen. What is the probability that its two digits are the same?",
+     "working": "The doubles are 11, 22, ..., 99, nine numbers out of 90 two-digit numbers, giving 9/90 = 1/10."
+    },
+    {
+     "correctAnswer": "162",
+     "options": [
+      "54",
+      "162",
+      "486",
+      "-162"
+     ],
+     "problemNumber": 6,
+     "prompt": "A geometric sequence starts 2, \u22126, 18, \u221254, ... What is the fifth term?",
+     "working": "The common ratio is \u22123, so the fifth term is 2\u00b7(\u22123)\u2074 = 162."
+    },
+    {
+     "correctAnswer": "12",
+     "options": [
+      "12",
+      "14",
+      "10",
+      "8"
+     ],
+     "problemNumber": 7,
+     "prompt": "Let f(x) = x\u00b2 \u2212 3x + 2. What is f(5)?",
+     "working": "f(5) = 25 \u2212 15 + 2 = 12."
+    },
+    {
+     "correctAnswer": "2\u03c0",
+     "options": [
+      "2\u03c0",
+      "4\u03c0",
+      "\u03c0",
+      "3\u03c0"
+     ],
+     "problemNumber": 8,
+     "prompt": "A circle has radius 9. What is the length of the arc cut off by a central angle of 40\u00b0?",
+     "working": "The arc length is 9\u00b7(40\u03c0/180) = 2\u03c0."
+    },
+    {
+     "correctAnswer": "3",
+     "options": [
+      "2",
+      "3",
+      "4",
+      "6"
+     ],
+     "problemNumber": 9,
+     "prompt": "How many positive divisors of 100 are odd?",
+     "working": "100 = 2\u00b2\u00b75\u00b2, so its odd divisors use only the factor 5: they are 1, 5, and 25, a total of 3."
+    },
+    {
+     "correctAnswer": "9",
+     "options": [
+      "7",
+      "10",
+      "9",
+      "8"
+     ],
+     "problemNumber": 10,
+     "prompt": "How many integers x satisfy x\u00b2 < 20?",
+     "working": "The inequality holds for \u22124 \u2264 x \u2264 4, which is 9 integers."
+    },
+    {
+     "correctAnswer": "144\u00b0",
+     "options": [
+      "120\u00b0",
+      "135\u00b0",
+      "144\u00b0",
+      "150\u00b0"
+     ],
+     "problemNumber": 11,
+     "prompt": "What is the measure of each interior angle of a regular decagon?",
+     "working": "The interior angles of a decagon sum to (10 \u2212 2)\u00b7180\u00b0 = 1440\u00b0, so each angle is 1440\u00b0/10 = 144\u00b0."
+    },
+    {
+     "correctAnswer": "4",
+     "options": [
+      "1",
+      "4",
+      "2",
+      "3"
+     ],
+     "problemNumber": 12,
+     "prompt": "What is the remainder when 3\u2075\u2070 is divided by 5?",
+     "working": "3\u2074 = 81 \u2261 1 (mod 5) and 50 \u2261 2 (mod 4), so 3\u2075\u2070 \u2261 3\u00b2 = 9 \u2261 4 (mod 5)."
+    },
+    {
+     "correctAnswer": "48\u03c0",
+     "options": [
+      "30\u03c0",
+      "60\u03c0",
+      "45\u03c0",
+      "48\u03c0"
+     ],
+     "problemNumber": 13,
+     "prompt": "What is the total surface area of a right circular cylinder with radius 3 and height 5?",
+     "working": "The surface area is 2\u03c0r(r + h) = 2\u03c0\u00b73\u00b78 = 48\u03c0."
+    },
+    {
+     "correctAnswer": "3775",
+     "options": [
+      "3725",
+      "3800",
+      "3775",
+      "3750"
+     ],
+     "problemNumber": 14,
+     "prompt": "What is 100 + 99 + 98 + \u00b7\u00b7\u00b7 + 51?",
+     "working": "There are 50 terms averaging (100 + 51)/2 = 75.5, so the sum is 50\u00b775.5 = 3775."
+    },
+    {
+     "correctAnswer": "17",
+     "options": [
+      "22",
+      "17",
+      "27",
+      "12"
+     ],
+     "problemNumber": 15,
+     "prompt": "What is the smallest positive integer that leaves remainder 2 upon division by 5 and remainder 3 upon division by 7?",
+     "working": "Numbers \u2261 2 (mod 5) are 2, 7, 12, 17, ...; the first that is \u2261 3 (mod 7) is 17."
+    }
+   ],
+   "testNumber": 6,
+   "title": "Grade 8 Mock Test 6"
+  },
+  {
+   "problems": [
+    {
+     "correctAnswer": "-1",
+     "options": [
+      "-1",
+      "0",
+      "1",
+      "7"
+     ],
+     "problemNumber": 1,
+     "prompt": "What is the sum of all real solutions of |x \u2212 2| + |x + 3| = 7?",
+     "working": "The equation has solutions x = \u22124 and x = 3, whose sum is \u22121."
+    },
+    {
+     "correctAnswer": "3",
+     "options": [
+      "11",
+      "7",
+      "5",
+      "3"
+     ],
+     "problemNumber": 2,
+     "prompt": "Find the prime number p such that p + 10 and p + 14 are also prime.",
+     "working": "For p = 3, the numbers are 3, 13, 17, all prime; for any other prime p, one of p, p + 10, p + 14 is divisible by 3 and larger than 3."
+    },
+    {
+     "correctAnswer": "2\u221a7",
+     "options": [
+      "\u221a30",
+      "4",
+      "2\u221a7",
+      "2\u221a6"
+     ],
+     "problemNumber": 3,
+     "prompt": "In triangle ABC, AB = 5, AC = 7, and BC = 6. Let D be the midpoint of BC. What is the length of the median AD?",
+     "working": "By Apollonius's theorem, AD\u00b2 = (2\u00b75\u00b2 + 2\u00b77\u00b2 \u2212 6\u00b2)/4 = 28, so AD = 2\u221a7."
+    },
+    {
+     "correctAnswer": "14",
+     "options": [
+      "14",
+      "15",
+      "12",
+      "13"
+     ],
+     "problemNumber": 4,
+     "prompt": "How many positive integers up to 200 are perfect squares?",
+     "working": "The squares are 1\u00b2 through 14\u00b2 = 196, and 15\u00b2 = 225 exceeds 200, so there are 14."
+    },
+    {
+     "correctAnswer": "3/64",
+     "options": [
+      "1/16",
+      "3/64",
+      "1/32",
+      "5/64"
+     ],
+     "problemNumber": 5,
+     "prompt": "A spinner with 8 equal sectors numbered 1 to 8 is spun twice. What is the probability that the sum of the two numbers is greater than 14?",
+     "working": "The only pairs summing to more than 14 are (7, 8), (8, 7), and (8, 8), which is 3 out of 64 equally likely outcomes."
+    },
+    {
+     "correctAnswer": "101",
+     "options": [
+      "99",
+      "101",
+      "100",
+      "121"
+     ],
+     "problemNumber": 6,
+     "prompt": "A sequence is defined by a\u2099 = n\u00b2 + 1. What is a\u2081\u2080?",
+     "working": "a\u2081\u2080 = 10\u00b2 + 1 = 101."
+    },
+    {
+     "correctAnswer": "12",
+     "options": [
+      "6",
+      "24",
+      "8",
+      "12"
+     ],
+     "problemNumber": 7,
+     "prompt": "What is the coefficient of x in the expansion of (x + 2)\u00b3?",
+     "working": "The x term is C(3,1)\u00b7x\u00b72\u00b2 = 3\u00b74x = 12x, so the coefficient is 12."
+    },
+    {
+     "correctAnswer": "48/5",
+     "options": [
+      "8",
+      "24/5",
+      "12",
+      "48/5"
+     ],
+     "problemNumber": 8,
+     "prompt": "Two circles of radii 6 and 8 have centers 10 apart and intersect at two points. What is the length of their common chord?",
+     "working": "The line of centers meets the chord at distance (100 + 36 \u2212 64)/20 = 3.6 from the first center, so half the chord is \u221a(36 \u2212 3.6\u00b2) = 4.8 and the chord is 9.6 = 48/5."
+    },
+    {
+     "correctAnswer": "5",
+     "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "problemNumber": 9,
+     "prompt": "How many distinct prime factors does 2310 have?",
+     "working": "2310 = 2\u00b73\u00b75\u00b77\u00b711, which has 5 distinct prime factors."
+    },
+    {
+     "correctAnswer": "8",
+     "options": [
+      "6",
+      "12",
+      "10",
+      "8"
+     ],
+     "problemNumber": 10,
+     "prompt": "How many integers between 1 and 100 are divisible by both 4 and 6?",
+     "working": "Divisible by both 4 and 6 means divisible by lcm(4, 6) = 12, and \u230a100/12\u230b = 8."
+    },
+    {
+     "correctAnswer": "30",
+     "options": [
+      "15",
+      "60",
+      "30",
+      "20"
+     ],
+     "problemNumber": 11,
+     "prompt": "How many distinct arrangements are there of the letters in the word LEVEL?",
+     "working": "There are 5 letters with L and E each repeated twice, giving 5!/(2!\u00b72!) = 30 arrangements."
+    },
+    {
+     "correctAnswer": "2048",
+     "options": [
+      "1024",
+      "2048",
+      "512",
+      "4096"
+     ],
+     "problemNumber": 12,
+     "prompt": "What is the value of (2\u00b9\u2070 \u00b7 4\u2075) / 8\u00b3?",
+     "working": "Writing everything as powers of 2 gives 2\u00b9\u2070\u00b72\u00b9\u2070/2\u2079 = 2\u00b9\u00b9 = 2048."
+    },
+    {
+     "correctAnswer": "48",
+     "options": [
+      "72",
+      "48",
+      "96",
+      "36"
+     ],
+     "problemNumber": 13,
+     "prompt": "A square pyramid has base side length 6 and height 4. What is its volume?",
+     "working": "The volume is (1/3)\u00b7(base area)\u00b7(height) = (1/3)\u00b736\u00b74 = 48."
+    },
+    {
+     "correctAnswer": "210",
+     "options": [
+      "231",
+      "210",
+      "200",
+      "190"
+     ],
+     "problemNumber": 14,
+     "prompt": "What is the 20th triangular number, 1 + 2 + \u00b7\u00b7\u00b7 + 20?",
+     "working": "The 20th triangular number is 20\u00b721/2 = 210."
+    },
+    {
+     "correctAnswer": "2",
+     "options": [
+      "1",
+      "4",
+      "3",
+      "2"
+     ],
+     "problemNumber": 15,
+     "prompt": "What is the smallest positive integer n such that n\u00b2 + 1 is divisible by 5?",
+     "working": "2\u00b2 + 1 = 5 is divisible by 5, and 1\u00b2 + 1 = 2 is not, so n = 2."
+    }
+   ],
+   "testNumber": 7,
+   "title": "Grade 8 Mock Test 7"
+  },
+  {
+   "problems": [
+    {
+     "correctAnswer": "11",
+     "options": [
+      "8",
+      "11",
+      "10",
+      "12"
+     ],
+     "problemNumber": 1,
+     "prompt": "What is the value of x satisfying \u221a(2x + 3) = 5?",
+     "working": "Squaring gives 2x + 3 = 25, so 2x = 22 and x = 11."
+    },
+    {
+     "correctAnswer": "6",
+     "options": [
+      "2",
+      "3",
+      "6",
+      "12"
+     ],
+     "problemNumber": 2,
+     "prompt": "What is the greatest common divisor of all the numbers n\u00b3 \u2212 n, as n ranges over all positive integers?",
+     "working": "n\u00b3 \u2212 n = (n \u2212 1)n(n + 1) is a product of three consecutive integers, so it is always divisible by 6, and n = 2 gives 6, so the gcd over all n is 6."
+    },
+    {
+     "correctAnswer": "36/5",
+     "options": [
+      "8",
+      "36/5",
+      "6",
+      "18/5"
+     ],
+     "problemNumber": 3,
+     "prompt": "A right triangle has legs 9 and 12. What is the distance from the right-angle vertex to the hypotenuse?",
+     "working": "The area is (9\u00b712)/2 = 54 and the hypotenuse is 15, so the altitude is 2\u00b754/15 = 36/5."
+    },
+    {
+     "correctAnswer": "66",
+     "options": [
+      "45",
+      "55",
+      "78",
+      "66"
+     ],
+     "problemNumber": 4,
+     "prompt": "In how many ways can 10 identical balls be distributed into 3 distinct boxes (boxes may be empty)?",
+     "working": "By stars and bars, the number is C(10 + 3 \u2212 1, 3 \u2212 1) = C(12,2) = 66."
+    },
+    {
+     "correctAnswer": "169/425",
+     "options": [
+      "2/5",
+      "1/3",
+      "169/425",
+      "13/34"
+     ],
+     "problemNumber": 5,
+     "prompt": "Three cards are drawn at random from a standard 52-card deck. What is the probability that all three cards are of different suits?",
+     "working": "Choose 3 of the 4 suits and one card from each: 4\u00b713\u00b3 = 8788 favorable draws out of C(52,3) = 22100, giving 8788/22100 = 169/425."
+    },
+    {
+     "correctAnswer": "58",
+     "options": [
+      "62",
+      "60",
+      "58",
+      "56"
+     ],
+     "problemNumber": 6,
+     "prompt": "A sequence is defined by a\u2099 = 2\u207f \u2212 n. What is a\u2086?",
+     "working": "a\u2086 = 2\u2076 \u2212 6 = 64 \u2212 6 = 58."
+    },
+    {
+     "correctAnswer": "1/3",
+     "options": [
+      "1/3",
+      "1",
+      "2/3",
+      "1/2"
+     ],
+     "problemNumber": 7,
+     "prompt": "Let f(x) = (1 \u2212 x)/(1 + x). What is f(1/2)?",
+     "working": "f(1/2) = (1 \u2212 1/2)/(1 + 1/2) = (1/2)/(3/2) = 1/3."
+    },
+    {
+     "correctAnswer": "4",
+     "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "problemNumber": 8,
+     "prompt": "A triangle has side lengths 13, 14, and 15. What is its inradius?",
+     "working": "By Heron the area is 84 and the semiperimeter is 21, so the inradius is 84/21 = 4."
+    },
+    {
+     "correctAnswer": "64",
+     "options": [
+      "36",
+      "27",
+      "81",
+      "64"
+     ],
+     "problemNumber": 9,
+     "prompt": "What is the smallest integer greater than 1 that is both a perfect square and a perfect cube?",
+     "working": "A number that is both a square and a cube is a sixth power; the smallest sixth power greater than 1 is 2\u2076 = 64."
+    },
+    {
+     "correctAnswer": "6",
+     "options": [
+      "7",
+      "4",
+      "5",
+      "6"
+     ],
+     "problemNumber": 10,
+     "prompt": "How many integers x satisfy x\u00b2 \u2212 3x \u2212 10 < 0?",
+     "working": "The inequality factors as (x \u2212 5)(x + 2) < 0, so \u22122 < x < 5, giving x = \u22121, 0, 1, 2, 3, 4, a total of 6 integers."
+    },
+    {
+     "correctAnswer": "56",
+     "options": [
+      "48",
+      "64",
+      "56",
+      "40"
+     ],
+     "problemNumber": 11,
+     "prompt": "How many triangles can be formed by choosing 3 vertices of 8 points on a circle, no three of which are collinear?",
+     "working": "Any 3 of the 8 points form a triangle, giving C(8,3) = 56."
+    },
+    {
+     "correctAnswer": "3",
+     "options": [
+      "1",
+      "3",
+      "2",
+      "6"
+     ],
+     "problemNumber": 12,
+     "prompt": "What is the smallest positive integer x such that 2\u02e3 \u2261 1 (mod 7)?",
+     "working": "2\u00b9 = 2, 2\u00b2 = 4, and 2\u00b3 = 8 \u2261 1 (mod 7), so x = 3."
+    },
+    {
+     "correctAnswer": "144\u03c0",
+     "options": [
+      "72\u03c0",
+      "36\u03c0",
+      "144\u03c0",
+      "216\u03c0"
+     ],
+     "problemNumber": 13,
+     "prompt": "What is the surface area of a sphere of radius 6?",
+     "working": "The surface area is 4\u03c0r\u00b2 = 4\u03c0\u00b736 = 144\u03c0."
+    },
+    {
+     "correctAnswer": "385",
+     "options": [
+      "350",
+      "385",
+      "400",
+      "415"
+     ],
+     "problemNumber": 14,
+     "prompt": "What is 1\u00b2 + 2\u00b2 + 3\u00b2 + \u00b7\u00b7\u00b7 + 10\u00b2?",
+     "working": "By the formula n(n + 1)(2n + 1)/6 with n = 10, the sum is 10\u00b711\u00b721/6 = 385."
+    },
+    {
+     "correctAnswer": "11",
+     "options": [
+      "9",
+      "12",
+      "11",
+      "10"
+     ],
+     "problemNumber": 15,
+     "prompt": "The product of two consecutive positive integers is 132. What is the smaller integer?",
+     "working": "11\u00b712 = 132, so the smaller integer is 11."
+    }
+   ],
+   "testNumber": 8,
+   "title": "Grade 8 Mock Test 8"
+  }
+ ]
+}

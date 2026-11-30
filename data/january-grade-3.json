@@ -1,0 +1,185 @@
+{
+ "grade": 3,
+ "problems": [
+  {
+   "grade": 3,
+   "problemNumber": 1,
+   "prompt": "A box holds 6 cupcakes. Sara bakes 5 boxes of cupcakes and gives away 14 cupcakes. How many cupcakes does she have left?",
+   "options": [
+    "14",
+    "16",
+    "18",
+    "20"
+   ],
+   "correctAnswer": "16"
+  },
+  {
+   "grade": 3,
+   "problemNumber": 2,
+   "prompt": "What is the next number in this pattern? 5, 8, 14, 23, 35, ...",
+   "options": [
+    "47",
+    "48",
+    "50",
+    "53"
+   ],
+   "correctAnswer": "50"
+  },
+  {
+   "grade": 3,
+   "problemNumber": 3,
+   "prompt": "A rectangle is 9 cm long and has a perimeter of 30 cm. What is its area?",
+   "options": [
+    "48 square cm",
+    "54 square cm",
+    "60 square cm",
+    "63 square cm"
+   ],
+   "correctAnswer": "54 square cm"
+  },
+  {
+   "grade": 3,
+   "problemNumber": 4,
+   "prompt": "Tom has $50. He buys 3 notebooks at $6 each and 2 pens at $4 each. How much money does he have left?",
+   "options": [
+    "$22",
+    "$24",
+    "$26",
+    "$28"
+   ],
+   "correctAnswer": "$24"
+  },
+  {
+   "grade": 3,
+   "problemNumber": 5,
+   "prompt": "What is the smallest 3-digit number that is divisible by both 3 and 4?",
+   "options": [
+    "102",
+    "104",
+    "108",
+    "112"
+   ],
+   "correctAnswer": "108"
+  },
+  {
+   "grade": 3,
+   "problemNumber": 6,
+   "prompt": "Which fraction is closest to 1/2?",
+   "options": [
+    "3/7",
+    "5/9",
+    "2/5",
+    "7/12"
+   ],
+   "correctAnswer": "5/9"
+  },
+  {
+   "grade": 3,
+   "problemNumber": 7,
+   "prompt": "A movie starts at 3:10 PM. It is 1 hour 50 minutes long, and there is a 15-minute break in the middle. What time does it end?",
+   "options": [
+    "5:00 PM",
+    "5:10 PM",
+    "5:15 PM",
+    "5:25 PM"
+   ],
+   "correctAnswer": "5:15 PM"
+  },
+  {
+   "grade": 3,
+   "problemNumber": 8,
+   "prompt": "A library has 634 books. On Monday 158 books are checked out, and on Tuesday 96 more are checked out. Then 75 books are returned. How many books are out of the library now?",
+   "options": [
+    "175",
+    "179",
+    "183",
+    "254"
+   ],
+   "correctAnswer": "179"
+  },
+  {
+   "grade": 3,
+   "problemNumber": 9,
+   "prompt": "A square garden has a perimeter of 48 meters. Fencing costs $4 per meter. How much does it cost to fence the whole garden?",
+   "options": [
+    "$184",
+    "$192",
+    "$196",
+    "$200"
+   ],
+   "correctAnswer": "$192"
+  },
+  {
+   "grade": 3,
+   "problemNumber": 10,
+   "prompt": "The sum of two numbers is 96. One number is 5 times the other. What is the larger number?",
+   "options": [
+    "72",
+    "76",
+    "80",
+    "84"
+   ],
+   "correctAnswer": "80"
+  },
+  {
+   "grade": 3,
+   "problemNumber": 11,
+   "prompt": "Emma reads 15 pages every day. After 6 days, she still has 38 pages left in her book. How many pages does the book have in all?",
+   "options": [
+    "120",
+    "124",
+    "128",
+    "132"
+   ],
+   "correctAnswer": "128"
+  },
+  {
+   "grade": 3,
+   "problemNumber": 12,
+   "prompt": "A parking lot has 18 rows with 24 cars in each row. Then 37 cars leave. How many cars are left?",
+   "options": [
+    "385",
+    "390",
+    "395",
+    "400"
+   ],
+   "correctAnswer": "395"
+  },
+  {
+   "grade": 3,
+   "problemNumber": 13,
+   "prompt": "There are 36 students in a class. 1/4 of them ride the bus and 1/3 of them walk to school. How many students do neither?",
+   "options": [
+    "12",
+    "15",
+    "18",
+    "21"
+   ],
+   "correctAnswer": "15"
+  },
+  {
+   "grade": 3,
+   "problemNumber": 14,
+   "prompt": "A red light blinks every 8 seconds and a blue light blinks every 12 seconds. They blink together right now. In how many seconds will they blink together again?",
+   "options": [
+    "16",
+    "20",
+    "24",
+    "36"
+   ],
+   "correctAnswer": "24"
+  },
+  {
+   "grade": 3,
+   "problemNumber": 15,
+   "prompt": "A teacher has 137 stickers. She gives each of her 9 students the same number of stickers and keeps the rest. How many stickers does each student get?",
+   "options": [
+    "14",
+    "15",
+    "16",
+    "17"
+   ],
+   "correctAnswer": "15"
+  }
+ ]
+}

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificate — Primi Math</title>
+<meta name="description" content="Your Primi Math certificate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<!--
+  Primi Math certificate — four tiers:
+    participation (yellow), 3rd place (bronze), 2nd place (silver),
+    1st place (gold). Top-3 certificates are more elaborate than the
+    participation certificate: a medal, a tier-coloured border and badge,
+    and a top-three line. Data comes from /api/certificate (own
+    certificate, student login) or /api/organizer/certificate/:signupId
+    (organizer, ?signup=<id>). The tier is driven by the API's
+    certificateType + place fields; to change top-3 wording or styling,
+    edit the TIERS block in the script below and the .cert--* CSS rules.
+
+  SPONSOR CREDIT: the certificate carries "Sponsored by AoPS" with the
+  official AoPS logo (self-hosted at /aops-logo.svg, downloaded from
+  artofproblemsolving.com). The site launch waits on sponsor agreement;
+  nothing about that changes this page.
+
+  SIGNATURE: the page looks for /signature.png first. To use Anderson's
+  real scanned signature, drop the image at public/signature.png and it
+  is used automatically. Otherwise the cursive "Anderson Cheng" text
+  (Great Vibes script font) is shown as the signature.
+-->
+<style>
+  :root{
+    --bg:#070B14;
+    --panel:#0D1524;
+    --border:#22304A;
+    --lime:#C6F24E;
+    --gold:#E8C468;
+    --text:#F3F4F6;
+    --muted:#9AA7B8;
+    --ivory:#FDFBF3;
+    --navy-ink:#0D1524;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .page{max-width:1080px;margin:0 auto;padding:24px 20px 64px}
+  .toolbar{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:24px}
+  .btn{
+    display:inline-block;border:1px solid var(--lime);background:var(--lime);color:#0A1005;
+    font-weight:700;font-size:1rem;padding:12px 22px;text-decoration:none;border-radius:0;
+    font-family:inherit;cursor:pointer;
+  }
+  .btn:hover{background:#D8FF7A;border-color:#D8FF7A}
+  .btn.ghost{background:transparent;color:var(--lime)}
+  .btn.ghost:hover{background:rgba(198,242,78,.1)}
+  .status{
+    border:1px solid var(--border);background:var(--panel);
+    padding:20px 22px;color:var(--muted);max-width:640px;margin:0 auto;
+  }
+  .status strong{color:var(--text)}
+  .hidden{display:none !important}
+
+  /* ---------- certificate ---------- */
+  .cert{
+    background:var(--ivory);
+    color:var(--navy-ink);
+    border:3px solid var(--navy-ink);
+    outline:1px solid #F6D743;
+    outline-offset:-14px;
+    max-width:1000px;
+    margin:0 auto;
+    padding:56px 64px 44px;
+    text-align:center;
+    position:relative;
+    box-shadow:0 24px 60px rgba(0,0,0,.5);
+  }
+  .cert-spiral{position:absolute;top:18px;right:22px;width:74px;opacity:.16;pointer-events:none}
+  .cert-spiral img{width:100%;height:auto;display:block}
+  .cert-brand{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.05rem;
+    letter-spacing:.14em;color:var(--navy-ink);
+  }
+  .cert-brand span{color:#7A9B1E}
+  .cert-rule{width:120px;height:3px;background:#F6D743;margin:18px auto 26px}
+  /* Tier accents: participation yellow, bronze, silver, gold. */
+  .cert--participant{outline-color:#F6D743}
+  .cert--participant .cert-rule{background:#F6D743}
+  .cert--bronze{outline-color:#CD7F32}
+  .cert--bronze .cert-rule{background:#CD7F32}
+  .cert--silver{outline-color:#A8B0BC}
+  .cert--silver .cert-rule{background:#A8B0BC}
+  .cert--gold{outline-color:#D4AF37;outline-width:2px}
+  .cert--gold .cert-rule{background:#D4AF37}
+  .medal{
+    width:68px;height:68px;border-radius:50%;margin:0 auto 18px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.9rem;
+    border:3px solid rgba(13,21,36,.3);outline:2px solid currentColor;outline-offset:3px;
+  }
+  .medal.gold{background:#D4AF37;color:#241A05}
+  .medal.silver{background:#C0C0C0;color:#1A2436}
+  .medal.bronze{background:#CD7F32;color:#fff}
+  .place-badge{
+    display:inline-block;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1rem;
+    letter-spacing:.1em;text-transform:uppercase;
+    padding:8px 20px;margin-bottom:20px;
+  }
+  .place-badge.gold{background:#D4AF37;color:#241A05}
+  .place-badge.silver{background:#C0C0C0;color:#1A2436}
+  .place-badge.bronze{background:#CD7F32;color:#fff}
+  .cert-kicker{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+    font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.1;color:var(--navy-ink);
+    margin-bottom:22px;
+  }
+  .cert-presented{font-size:.95rem;letter-spacing:.18em;text-transform:uppercase;color:#5A6B84}
+  .cert-name{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;
+    font-size:clamp(2.2rem,6.5vw,3.6rem);line-height:1.1;color:var(--navy-ink);
+    margin:14px 0 20px;
+  }
+  .cert-reason{max-width:640px;margin:0 auto 8px;font-size:1.08rem;color:#2A3A55;line-height:1.6}
+  .cert-details{font-size:.98rem;color:#5A6B84;margin-top:16px}
+  .cert-details strong{color:var(--navy-ink)}
+  .top3-extra{margin-top:18px;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.05rem;color:#2A3A55}
+  .top3-flourish{margin-top:12px;letter-spacing:.6em;color:#8A97AB;font-size:.9rem}
+  .cert-foot{
+    display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;
+    margin-top:48px;text-align:left;
+  }
+  .cert-sig,.cert-date{flex:1 1 240px}
+  .cert-date{text-align:right}
+  .sig-mark{min-height:64px;display:flex;align-items:flex-end}
+  .sig-script{
+    font-family:"Great Vibes",cursive;font-size:2.6rem;line-height:1;
+    color:var(--navy-ink);transform:rotate(-2deg);display:inline-block;
+  }
+  .sig-img{max-height:64px;width:auto;display:block}
+  .sig-line{border-top:1px solid #8A97AB;margin-top:6px;padding-top:8px}
+  .sig-caption{font-size:.85rem;color:#5A6B84;line-height:1.5}
+  .sig-caption strong{color:var(--navy-ink)}
+  .cert-sponsor{margin-top:40px;font-size:.82rem;letter-spacing:.24em;text-transform:uppercase;color:#5A6B84}
+  .cert-sponsor-logo{display:block;margin:14px auto 0;height:44px;width:auto}
+  .cert-note{
+    max-width:640px;margin:22px auto 0;text-align:center;color:var(--muted);font-size:.9rem;
+  }
+  @media(max-width:640px){
+    .cert{padding:40px 22px 32px}
+    .cert-date{text-align:left}
+    .cert-spiral{width:52px}
+    .cert-sponsor-logo{height:36px}
+  }
+  @media print{
+    @page{size:landscape;margin:10mm}
+    body{background:#fff}
+    .page{max-width:none;padding:0}
+    .toolbar,.status,.cert-note{display:none !important}
+    .cert{box-shadow:none;margin:0;max-width:none}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="toolbar">
+    <a class="btn ghost" href="/">&larr; Back to Primi Math</a>
+    <button class="btn" id="print-btn" type="button">Print / Save as PDF</button>
+  </div>
+
+  <div class="status" id="status">Loading your certificate&hellip;</div>
+
+  <div class="cert hidden" id="cert">
+    <div class="cert-spiral" aria-hidden="true"><img src="/prime-spiral.svg" alt=""></div>
+    <p class="cert-brand">PRIMI <span>MATH</span></p>
+    <div class="cert-rule"></div>
+    <div id="medal-slot"></div>
+    <div id="place-badge-slot"></div>
+    <h1 class="cert-kicker" id="cert-kicker">Certificate of Participation</h1>
+    <p class="cert-presented">This certificate is proudly presented to</p>
+    <h2 class="cert-name" id="cert-name"></h2>
+    <p class="cert-reason" id="cert-reason"></p>
+    <p class="cert-details" id="cert-details"></p>
+    <p class="top3-extra hidden" id="top3-extra"></p>
+    <p class="top3-flourish hidden" id="top3-flourish">&#9670; &#9670; &#9670;</p>
+    <div class="cert-foot">
+      <div class="cert-sig">
+        <div class="sig-mark" id="sig-mark"><span class="sig-script">Anderson Cheng</span></div>
+        <div class="sig-line"></div>
+        <div class="sig-caption"><strong>Anderson Cheng</strong><br>Founder, Primi Math</div>
+      </div>
+      <div class="cert-date">
+        <div class="sig-mark" style="align-items:flex-end;justify-content:flex-end"><span id="cert-date-text" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.15rem"></span></div>
+        <div class="sig-line"></div>
+        <div class="sig-caption">Date of contest</div>
+      </div>
+    </div>
+    <p class="cert-sponsor">Sponsored by AoPS</p>
+    <img class="cert-sponsor-logo" src="/aops-logo.svg" alt="Art of Problem Solving logo">
+  </div>
+
+  <p class="cert-note" id="cert-note"></p>
+</div>
+
+<script>
+'use strict';
+/* Certificate page — fetches its data, then renders.
+   Own certificate: /api/certificate (student login).
+   Organizer view: /api/organizer/certificate/:signupId (?signup=<id>).
+   Top-3 certificates depend on the standings, so the place shown is the
+   live place at download time and is final once contest day ends. */
+
+/* Four tiers: participation (yellow), 3rd bronze, 2nd silver, 1st gold.
+   Top-3 tiers get a medal, a tier-coloured badge and border, and a
+   top-three line — the participation certificate stays simpler. */
+const TIERS = {
+  participant: { kicker: 'Certificate of Participation', badge: null, medal: null },
+  bronze: { kicker: 'Third Place', badge: 'Third Place', medal: '3' },
+  silver: { kicker: 'Second Place', badge: 'Second Place', medal: '2' },
+  gold: { kicker: 'First Place', badge: 'First Place', medal: '1' },
+};
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  }[c]));
+}
+
+function fmtLong(dateStr) {
+  if (!dateStr) return '';
+  const parts = String(dateStr).split('-').map(Number);
+  return new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1).toLocaleDateString('en-US', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+  });
+}
+
+function placeWord(place) {
+  return place === 1 ? 'First Place' : place === 2 ? 'Second Place' : place === 3 ? 'Third Place' : null;
+}
+
+/* Signature: use a scanned signature image when one is present at
+   /signature.png; otherwise keep the cursive name (Great Vibes). */
+function loadSignature() {
+  const img = new Image();
+  img.onload = function () {
+    const mark = document.getElementById('sig-mark');
+    mark.innerHTML = '';
+    img.alt = 'Signature of Anderson Cheng';
+    img.className = 'sig-img';
+    mark.appendChild(img);
+  };
+  img.onerror = function () { /* keep the cursive text fallback */ };
+  img.src = '/signature.png';
+}
+
+function showStatus(html) {
+  const el = document.getElementById('status');
+  el.innerHTML = html;
+  el.classList.remove('hidden');
+  document.getElementById('cert').classList.add('hidden');
+  document.getElementById('cert-note').textContent = '';
+}
+
+function render(data) {
+  document.getElementById('status').classList.add('hidden');
+  const tierName = TIERS[data.certificateType] ? data.certificateType : 'participant';
+  const tier = TIERS[tierName];
+  const isTop3 = tierName === 'gold' || tierName === 'silver' || tierName === 'bronze';
+  const word = isTop3 ? placeWord(data.place) : null;
+
+  const certEl = document.getElementById('cert');
+  certEl.className = 'cert cert--' + tierName;
+  document.getElementById('medal-slot').innerHTML = tier.medal
+    ? '<div class="medal ' + esc(tierName) + '">' + esc(tier.medal) + '</div>'
+    : '';
+  document.getElementById('place-badge-slot').innerHTML = tier.badge
+    ? '<span class="place-badge ' + esc(tierName) + '">' + esc(tier.badge) + '</span>'
+    : '';
+  const divLabel = data.divisionLabel || (data.division === 'division-1' ? 'Division 1' : data.division === 'division-2' ? 'Division 2' : '');
+  const gradesText = data.divisionGrades ? 'Grades ' + data.divisionGrades.join('–') : ('Grade ' + data.grade);
+  document.getElementById('cert-kicker').textContent = isTop3
+    ? tier.kicker + ' — ' + divLabel + ' Division'
+    : tier.kicker;
+  document.getElementById('cert-name').textContent = data.fullName;
+  document.getElementById('cert-reason').textContent = word
+    ? 'for finishing in ' + word.toLowerCase() + ' in the ' + divLabel + ' Division (' + gradesText + ') of the Primi Math monthly mathematics competition.'
+    : 'for participating in the Primi Math monthly mathematics competition.';
+  document.getElementById('cert-details').innerHTML =
+    divLabel + ' Division (' + esc(gradesText) + ') &nbsp;·&nbsp; ' + esc(fmtLong(data.contestDate))
+    + ' &nbsp;·&nbsp; Score <strong>' + esc(data.score) + ' / ' + esc(data.total || 15) + '</strong>';
+  const extra = document.getElementById('top3-extra');
+  const flourish = document.getElementById('top3-flourish');
+  if (isTop3) {
+    extra.textContent = 'A top-three finish in the ' + divLabel + ' Division.';
+    extra.classList.remove('hidden');
+    flourish.classList.remove('hidden');
+  } else {
+    extra.classList.add('hidden');
+    flourish.classList.add('hidden');
+  }
+  document.getElementById('cert-date-text').textContent = fmtLong(data.contestDate);
+  document.getElementById('cert-note').textContent =
+    'Keep this certificate safe — download or print it before the next contest, when the site rolls over to a new competition.'
+    + (isTop3 ? ' Your place is final once contest day ends.' : '');
+  loadSignature();
+}
+
+async function load() {
+  const params = new URLSearchParams(window.location.search);
+  const signupId = params.get('signup');
+  const url = signupId
+    ? '/api/organizer/certificate/' + encodeURIComponent(signupId)
+    : '/api/certificate';
+  let res;
+  try {
+    res = await fetch(url);
+  } catch (e) {
+    showStatus('<strong>Could not reach the server.</strong> Please check your connection and try again.');
+    return;
+  }
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (!res.ok || !data || !data.ok) {
+    if (data && data.error === 'not-submitted') {
+      showStatus('<strong>Your certificate is not ready yet.</strong> Certificates are issued after you complete the contest — finish your test, then come back here.');
+    } else if (res.status === 401) {
+      showStatus('<strong>Please sign in first.</strong> <a href="/#portal">Sign in to the testing portal</a>, then open your certificate from your result page. Organizers: sign in to the organizer panel first.');
+    } else if (res.status === 404) {
+      showStatus('<strong>Certificate not found.</strong> This student has no submitted test for the current contest.');
+    } else {
+      showStatus('<strong>Could not load the certificate.</strong> Please try again.');
+    }
+    return;
+  }
+  render(data);
+}
+
+document.getElementById('print-btn').addEventListener('click', function () {
+  window.print();
+});
+document.addEventListener('DOMContentLoaded', load);
+</script>
+</body>
+</html>

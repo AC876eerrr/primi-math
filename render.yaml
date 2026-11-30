@@ -1,0 +1,45 @@
+# Render hosting blueprint — $0 path: free web service + Turso (free hosted SQLite).
+# No persistent disk: all data lives in Turso, so accounts survive restarts,
+# redeploys, and the free tier's 15-minute sleep spin-downs.
+# Apply via the Render dashboard ("New +" → "Blueprint").
+#
+# The site intentionally stays on its free Render address
+# (https://primi-math.onrender.com). olympiadmath.xyz stays untouched
+# for the Olympiad Math Trainer — there is no custom domain for this site.
+services:
+  - type: web
+    name: primi-math
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Pinned to a patched release per Render's Oct 21, 2026 Node.js
+      # security advisory (TLS hostname-check bypass, Brotli RCE).
+      # Takes precedence over package.json engines for native runtimes.
+      - key: NODE_VERSION
+        value: 24.22.1
+      - key: BASE_URL
+        value: https://primi-math.onrender.com
+      - key: SESSION_SECRET
+        generateValue: true
+      # Turso — free hosted SQLite. Create at turso.tech, then paste:
+      #   TURSO_DATABASE_URL = libsql://<your-db>-<org>.turso.io
+      #   TURSO_AUTH_TOKEN   = token from `turso db tokens create <db-name>`
+      # Until set, the app falls back to a local SQLite file (data is lost
+      # on redeploy — set these before going live).
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      # Organizer (admin) password — set in the Render dashboard.
+      # Until set, organizer login always fails with 503.
+      - key: ORGANIZER_PASSWORD
+        sync: false
+      # Cron secret — Render generates it. Copy it from the Render dashboard
+      # into the daily cron caller (the caller sends it as x-cron-secret).
+      - key: CRON_SECRET
+        generateValue: true

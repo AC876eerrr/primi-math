@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mock test purchase — Primi Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="org-login" style="max-width:560px">
+  <div class="form-card" style="max-width:560px">
+    <p class="sec-num">Primi Math</p>
+    <h2 class="sec-title" id="success-title" style="margin-top:0">Thanks for your purchase!</h2>
+    <p class="sec-sub" id="success-text">Recording your mock test…</p>
+    <p class="form-error" id="success-error" role="alert"></p>
+    <div id="success-actions" class="hidden">
+      <a class="btn block" href="/#mock-tests" id="success-start">Go to my mock tests</a>
+      <p class="hint mt">Your purchase is yours to keep — take any mock test any time, as many times as you like.</p>
+    </div>
+    <div id="success-login" class="hidden">
+      <p class="sec-sub">Please sign in with the same portal account you bought with, then come back here to finish.</p>
+      <a class="btn block" href="/#portal">Go to the testing portal to sign in</a>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var testId = params.get('test') || '';
+  var errorBox = document.getElementById('success-error');
+  var text = document.getElementById('success-text');
+  var title = document.getElementById('success-title');
+
+  function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.classList.add('show');
+    text.textContent = '';
+  }
+
+  if (!testId) {
+    title.textContent = 'Something went wrong';
+    showError('No mock test was named in this link. Go back to the shop and try again.');
+    return;
+  }
+
+  var isBundle = testId === 'bundle-d1' || testId === 'bundle-d2';
+  var bundleDivision = testId === 'bundle-d1' ? 'Division 1 (grades 3–5)' : testId === 'bundle-d2' ? 'Division 2 (grades 6–8)' : '';
+  if (isBundle) {
+    document.getElementById('success-start').textContent = 'Go to my mock tests';
+  }
+
+  fetch('/api/mock-tests/' + encodeURIComponent(testId) + '/confirm', { method: 'POST' })
+    .then(function (res) { return res.json().then(function (data) { return { status: res.status, data: data }; }); })
+    .then(function (r) {
+      if (r.status === 401 || (r.data && r.data.error && /log in/i.test(r.data.error))) {
+        title.textContent = 'Almost done — sign in first';
+        text.textContent = '';
+        document.getElementById('success-login').classList.remove('hidden');
+        return;
+      }
+      if (!r.data || !r.data.ok) {
+        title.textContent = 'Something went wrong';
+        showError((r.data && r.data.error) || 'Your purchase could not be recorded. Please email primimath@gmail.com with your receipt.');
+        return;
+      }
+      text.textContent = isBundle
+        ? 'All 10 ' + bundleDivision + ' mock tests are ready. You can take any of them any time, as many times as you like — your answers and the correct solutions are shown after each attempt.'
+        : 'Your mock test is ready. You can take it any time, as many times as you like — your answers and the correct solutions are shown after each attempt.';
+      document.getElementById('success-actions').classList.remove('hidden');
+    })
+    .catch(function () {
+      title.textContent = 'Something went wrong';
+      showError('Could not reach the server. Your payment went through — please email primimath@gmail.com with your receipt and we will add the test to your account.');
+    });
+})();
+</script>
+</body>
+</html>

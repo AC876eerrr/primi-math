@@ -1,0 +1,1493 @@
+{
+ "grade": 4,
+ "tests": [
+  {
+   "testNumber": 1,
+   "title": "Grade 4 Mock Test 1",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "Lena has $50. She buys 3 notebooks at $4.25 each and a pen set for $6.50. How much money does she have left?",
+     "options": [
+      "$32.75",
+      "$30.75",
+      "$31.25",
+      "$28.75"
+     ],
+     "correctAnswer": "$30.75",
+     "working": "The notebooks cost 3 x $4.25 = $12.75. Adding the pen set gives $19.25, so $50 - $19.25 = $30.75."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A playground is made of two rectangles joined together. One rectangle is 12 meters by 5 meters and the other is 8 meters by 4 meters. What is the total area of the playground?",
+     "options": [
+      "96 square meters",
+      "92 square meters",
+      "88 square meters",
+      "84 square meters"
+     ],
+     "correctAnswer": "92 square meters",
+     "working": "The first rectangle is 12 x 5 = 60 square meters and the second is 8 x 4 = 32 square meters. Together they are 60 + 32 = 92 square meters."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A jar has 72 marbles. One third of them are red, one fourth of them are blue, and the rest are green. How many green marbles are in the jar?",
+     "options": [
+      "30",
+      "36",
+      "24",
+      "28"
+     ],
+     "correctAnswer": "30",
+     "working": "There are 72 / 3 = 24 red marbles and 72 / 4 = 18 blue marbles. That leaves 72 - 24 - 18 = 30 green marbles."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A box is 6 cm long, 4 cm wide, and 5 cm tall. How many 1-cm cubes are needed to fill the box completely?",
+     "options": [
+      "110",
+      "120",
+      "100",
+      "130"
+     ],
+     "correctAnswer": "120",
+     "working": "The volume is 6 x 4 x 5 = 120 cubic cm, so 120 cubes of 1 cubic cm each fill it."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "A train leaves at 10:45 AM and arrives at 2:20 PM. How long is the train trip?",
+     "options": [
+      "3 hours 25 minutes",
+      "3 hours 45 minutes",
+      "4 hours 35 minutes",
+      "3 hours 35 minutes"
+     ],
+     "correctAnswer": "3 hours 35 minutes",
+     "working": "From 10:45 AM to 12:45 PM is 2 hours, and from 12:45 PM to 2:20 PM is 1 hour 35 minutes. Altogether that is 3 hours 35 minutes."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "What is the greatest factor of 84 that is less than 84 itself?",
+     "options": [
+      "36",
+      "42",
+      "48",
+      "28"
+     ],
+     "correctAnswer": "42",
+     "working": "The factors of 84 include 42, and 84 / 42 = 2. No factor between 42 and 84 divides 84, so 42 is the greatest factor less than 84."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A plant is 3 cm tall. Each week its height doubles. How tall is the plant after 5 weeks?",
+     "options": [
+      "84 cm",
+      "72 cm",
+      "120 cm",
+      "96 cm"
+     ],
+     "correctAnswer": "96 cm",
+     "working": "The height doubles each week: 3, 6, 12, 24, 48, 96. After 5 doublings it is 96 cm tall."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A teacher has 250 stickers. She gives each of 28 students 8 stickers. How many stickers does she have left?",
+     "options": [
+      "28",
+      "24",
+      "30",
+      "26"
+     ],
+     "correctAnswer": "26",
+     "working": "She gives away 28 x 8 = 224 stickers. That leaves 250 - 224 = 26 stickers."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "Which decimal is between 0.47 and 0.52?",
+     "options": [
+      "0.49",
+      "0.58",
+      "0.53",
+      "0.45"
+     ],
+     "correctAnswer": "0.49",
+     "working": "0.49 is greater than 0.47 and less than 0.52. The other choices are all outside that range."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "A regular octagon has a perimeter of 96 cm. How long is each side?",
+     "options": [
+      "14 cm",
+      "10 cm",
+      "12 cm",
+      "11 cm"
+     ],
+     "correctAnswer": "12 cm",
+     "working": "A regular octagon has 8 equal sides, so each side is 96 / 8 = 12 cm."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A school orders 14 boxes of pencils with 24 pencils in each box. They give away 96 pencils to another school. How many pencils are left?",
+     "options": [
+      "240",
+      "220",
+      "230",
+      "250"
+     ],
+     "correctAnswer": "240",
+     "working": "They order 14 x 24 = 336 pencils. After giving away 96, they have 336 - 96 = 240 pencils left."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "Sam ran 2 3/4 miles on Saturday and 1 1/2 miles on Sunday. How many miles did he run in all?",
+     "options": [
+      "4 3/4 miles",
+      "4 1/2 miles",
+      "3 3/4 miles",
+      "4 1/4 miles"
+     ],
+     "correctAnswer": "4 1/4 miles",
+     "working": "Convert to quarters: 2 3/4 + 1 2/4 = 3 5/4 = 4 1/4 miles."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A movie starts at 6:40 PM and lasts 1 hour 55 minutes. After a 15-minute break, a second movie lasting 1 hour 30 minutes begins. What time does the second movie end?",
+     "options": [
+      "10:10 PM",
+      "10:00 PM",
+      "10:30 PM",
+      "10:20 PM"
+     ],
+     "correctAnswer": "10:20 PM",
+     "working": "The first movie ends at 8:35 PM, the break ends at 8:50 PM, and adding 1 hour 30 minutes gives 10:20 PM."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A sandwich shop offers 4 kinds of bread and 5 kinds of filling. A sandwich uses one kind of bread and one kind of filling. How many different sandwiches can be made?",
+     "options": [
+      "20",
+      "9",
+      "24",
+      "18"
+     ],
+     "correctAnswer": "20",
+     "working": "Each of the 4 breads can pair with each of the 5 fillings, so there are 4 x 5 = 20 different sandwiches."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "Round 4,873 to the nearest hundred, then subtract 600. What is the result?",
+     "options": [
+      "4,500",
+      "4,300",
+      "4,400",
+      "4,200"
+     ],
+     "correctAnswer": "4,300",
+     "working": "4,873 rounds to 4,900 to the nearest hundred. Then 4,900 - 600 = 4,300."
+    }
+   ]
+  },
+  {
+   "testNumber": 2,
+   "title": "Grade 4 Mock Test 2",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A square garden has a perimeter of 48 meters. What is its area?",
+     "options": [
+      "156 square meters",
+      "120 square meters",
+      "144 square meters",
+      "132 square meters"
+     ],
+     "correctAnswer": "144 square meters",
+     "working": "Each side is 48 / 4 = 12 meters. The area is 12 x 12 = 144 square meters."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Adult tickets cost $12.50 and child tickets cost $7.25. A family buys 2 adult tickets and 3 child tickets and pays with $60. How much change do they get?",
+     "options": [
+      "$14.25",
+      "$13.25",
+      "$12.25",
+      "$15.25"
+     ],
+     "correctAnswer": "$13.25",
+     "working": "The tickets cost 2 x $12.50 + 3 x $7.25 = $25 + $21.75 = $46.75. The change is $60 - $46.75 = $13.25."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A pizza is cut into 12 equal slices. Tom eats 1/4 of the pizza, Ana eats 1/3 of the pizza, and Ben eats 2 slices. How many slices are left?",
+     "options": [
+      "4",
+      "2",
+      "3",
+      "5"
+     ],
+     "correctAnswer": "3",
+     "working": "Tom eats 12 / 4 = 3 slices and Ana eats 12 / 3 = 4 slices. Together with Ben's 2 slices, 9 are eaten, so 12 - 9 = 3 slices are left."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Mia thinks of a number. She multiplies it by 7, then adds 15, and gets 92. What number did Mia think of?",
+     "options": [
+      "9",
+      "11",
+      "12",
+      "13"
+     ],
+     "correctAnswer": "11",
+     "working": "Work backwards: undo the +15 first, 92 - 15 = 77, then undo the x7, 77 / 7 = 11. Check: 11 x 7 + 15 = 92."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "Maya starts reading at 3:50 PM and stops at 5:15 PM, but she takes a 20-minute break in the middle. How many minutes does she actually spend reading?",
+     "options": [
+      "60 minutes",
+      "65 minutes",
+      "70 minutes",
+      "55 minutes"
+     ],
+     "correctAnswer": "65 minutes",
+     "working": "From 3:50 PM to 5:15 PM is 85 minutes. Subtracting the 20-minute break leaves 85 - 20 = 65 minutes of reading."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Sara buys 3 packs of markers at $3.85 each and an eraser for $2.40. How much does she spend in all?",
+     "options": [
+      "$14.95",
+      "$13.55",
+      "$14.15",
+      "$13.95"
+     ],
+     "correctAnswer": "$13.95",
+     "working": "The markers cost 3 x $3.85 = $11.55. Adding the eraser gives $11.55 + $2.40 = $13.95."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "Figure 1 is made of 4 tiles, Figure 2 is made of 7 tiles, and Figure 3 is made of 10 tiles. Each figure adds 3 tiles to the one before it. How many tiles are in Figure 9?",
+     "options": [
+      "25",
+      "28",
+      "26",
+      "31"
+     ],
+     "correctAnswer": "28",
+     "working": "Figure n has 4 + 3(n - 1) tiles. For Figure 9 that is 4 + 3 x 8 = 28 tiles."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A farmer packs 648 apples into crates of 12. The crates are then sold in groups of 6 crates. How many groups of crates are there?",
+     "options": [
+      "11",
+      "8",
+      "10",
+      "9"
+     ],
+     "correctAnswer": "9",
+     "working": "There are 648 / 12 = 54 crates. Grouping them by 6 gives 54 / 6 = 9 groups."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "A picture frame is 30 cm long and 22 cm wide. How many centimeters of wood are needed to make the frame?",
+     "options": [
+      "96 cm",
+      "104 cm",
+      "100 cm",
+      "108 cm"
+     ],
+     "correctAnswer": "104 cm",
+     "working": "The wood must go all the way around, so the length needed is the perimeter: 2 x (30 + 22) = 104 cm."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "A strip of paper is 96 cm long. It is folded in half, then folded in half again, then folded in half a third time. How long is each piece after the third fold?",
+     "options": [
+      "12 cm",
+      "16 cm",
+      "24 cm",
+      "8 cm"
+     ],
+     "correctAnswer": "12 cm",
+     "working": "Each fold halves the length: 96 cm becomes 48 cm, then 24 cm, then 12 cm after the third fold."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A baker makes 8 trays with 36 muffins on each tray. Then he sells 150 muffins. How many muffins does he have left?",
+     "options": [
+      "128",
+      "138",
+      "158",
+      "148"
+     ],
+     "correctAnswer": "138",
+     "working": "He makes 8 x 36 = 288 muffins. After selling 150, he has 288 - 150 = 138 muffins left."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A rope is 3.6 meters long. How many centimeters long is the rope?",
+     "options": [
+      "36 centimeters",
+      "360 centimeters",
+      "36,000 centimeters",
+      "3,600 centimeters"
+     ],
+     "correctAnswer": "360 centimeters",
+     "working": "There are 100 centimeters in a meter, so 3.6 x 100 = 360 centimeters."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "What is the sum of all the odd numbers from 11 to 29?",
+     "options": [
+      "200",
+      "180",
+      "190",
+      "210"
+     ],
+     "correctAnswer": "200",
+     "working": "The odd numbers are 11, 13, 15, 17, 19, 21, 23, 25, 27, 29. Pairing first with last gives five pairs of 40, so the sum is 5 x 40 = 200."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "Using the digits 2, 5, 7, and 8 exactly once each, what is the largest even 4-digit number you can make?",
+     "options": [
+      "8,758",
+      "8,572",
+      "8,752",
+      "7,852"
+     ],
+     "correctAnswer": "8,752",
+     "working": "The number must end in an even digit, so the last digit is 2 or 8. Putting the largest digits first with 2 at the end gives 8,752, which beats 7,852."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "A library counts the books borrowed each day: Monday 45, Tuesday 60, Wednesday 35, Thursday 70, Friday 55. How many more books were borrowed on the two busiest days than on the two quietest days?",
+     "options": [
+      "40",
+      "45",
+      "50",
+      "55"
+     ],
+     "correctAnswer": "50",
+     "working": "The two busiest days are Thursday (70) and Tuesday (60), totaling 130. The two quietest are Wednesday (35) and Monday (45), totaling 80. The difference is 130 - 80 = 50."
+    }
+   ]
+  },
+  {
+   "testNumber": 3,
+   "title": "Grade 4 Mock Test 3",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "What is the smallest number greater than 50 that is a multiple of both 4 and 6?",
+     "options": [
+      "52",
+      "64",
+      "60",
+      "56"
+     ],
+     "correctAnswer": "60",
+     "working": "A number that is a multiple of both 4 and 6 must be a multiple of 12. The multiples of 12 are 48, 60, 72, so the smallest one greater than 50 is 60."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Jake saves $3.25 every week. How many weeks will it take him to save enough to buy a game that costs $26?",
+     "options": [
+      "6",
+      "9",
+      "8",
+      "7"
+     ],
+     "correctAnswer": "8",
+     "working": "He needs $26 / $3.25 = 8 weeks of saving to reach exactly $26."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A rectangular lawn is 12 meters long and 8 meters wide. A rectangular piece 5 meters by 4 meters is cut out of one corner to make a flower bed. What is the perimeter of the remaining L-shaped lawn?",
+     "options": [
+      "40 meters",
+      "36 meters",
+      "44 meters",
+      "32 meters"
+     ],
+     "correctAnswer": "40 meters",
+     "working": "Cutting out the corner removes 5 m and 4 m from the outer edges but adds the same two lengths as new inner edges, so the perimeter is unchanged: 2 x (12 + 8) = 40 meters."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A recipe needs 3/4 cup of sugar for one batch of cookies. How many cups of sugar are needed for 5 batches?",
+     "options": [
+      "3 1/2 cups",
+      "4 1/4 cups",
+      "3 1/4 cups",
+      "3 3/4 cups"
+     ],
+     "correctAnswer": "3 3/4 cups",
+     "working": "Five batches need 5 x 3/4 = 15/4 = 3 3/4 cups of sugar."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "A flight departs at 9:25 AM and the journey takes 2 hours 40 minutes. What time does the flight land?",
+     "options": [
+      "12:25 PM",
+      "11:55 AM",
+      "12:05 PM",
+      "12:15 PM"
+     ],
+     "correctAnswer": "12:05 PM",
+     "working": "Adding 2 hours to 9:25 AM gives 11:25 AM, and adding 40 more minutes gives 12:05 PM."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "A cube is built from 27 small cubes, 3 cubes along each edge. The outside of the big cube is painted blue. How many of the small cubes have paint on exactly one face?",
+     "options": [
+      "4",
+      "6",
+      "8",
+      "12"
+     ],
+     "correctAnswer": "6",
+     "working": "Only the small cube in the middle of each face of the big cube has exactly one painted face. There are 6 faces, so there are 6 such cubes."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A fish tank is 10 cm long, 8 cm wide, and 6 cm tall. How many cubic centimeters of water does it hold when it is completely full?",
+     "options": [
+      "420 cubic cm",
+      "460 cubic cm",
+      "520 cubic cm",
+      "480 cubic cm"
+     ],
+     "correctAnswer": "480 cubic cm",
+     "working": "The volume is 10 x 8 x 6 = 480 cubic cm."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A baker has 427 cookies. He packs 9 cookies in each bag. How many bags does he need to pack all the cookies?",
+     "options": [
+      "46",
+      "48",
+      "47",
+      "49"
+     ],
+     "correctAnswer": "48",
+     "working": "427 / 9 = 47 remainder 4, so 47 full bags are not enough. He needs one more bag for the last 4 cookies, making 48 bags."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "An equilateral triangle and a square have the same perimeter. The side of the square is 9 cm. What is the length of each side of the triangle?",
+     "options": [
+      "10 cm",
+      "12 cm",
+      "15 cm",
+      "9 cm"
+     ],
+     "correctAnswer": "12 cm",
+     "working": "The square's perimeter is 4 x 9 = 36 cm, so the triangle's perimeter is also 36 cm. Each of its 3 equal sides is 36 / 3 = 12 cm."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "A ribbon is 12.6 meters long. Sara cuts off 4.85 meters. How much ribbon is left?",
+     "options": [
+      "8.75 meters",
+      "7.75 meters",
+      "7.25 meters",
+      "8.25 meters"
+     ],
+     "correctAnswer": "7.75 meters",
+     "working": "Subtract the decimals: 12.60 - 4.85 = 7.75 meters."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A shop sells 26 boxes with 18 crayons in each box, and 15 boxes with 24 crayons in each box. How many crayons are there in all?",
+     "options": [
+      "848",
+      "808",
+      "788",
+      "828"
+     ],
+     "correctAnswer": "828",
+     "working": "The first boxes hold 26 x 18 = 468 crayons and the second hold 15 x 24 = 360 crayons. In all there are 468 + 360 = 828 crayons."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "How many days are there from March 12 to April 5, not counting March 12 but counting April 5? (March has 31 days.)",
+     "options": [
+      "22",
+      "23",
+      "24",
+      "25"
+     ],
+     "correctAnswer": "24",
+     "working": "From March 13 to March 31 is 31 - 12 = 19 days, and April 1 to April 5 is 5 days. In all there are 19 + 5 = 24 days."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A regular hexagon and a square are drawn side by side. How many lines of symmetry do the two shapes have in all?",
+     "options": [
+      "8",
+      "9",
+      "10",
+      "12"
+     ],
+     "correctAnswer": "10",
+     "working": "A regular hexagon has 6 lines of symmetry and a square has 4 lines of symmetry. Together they have 6 + 4 = 10 lines."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "School ends at 3:15 PM. Ben walks home for 25 minutes, then does homework for 1 hour 10 minutes. What time does he finish his homework?",
+     "options": [
+      "5:00 PM",
+      "4:50 PM",
+      "5:10 PM",
+      "4:40 PM"
+     ],
+     "correctAnswer": "4:50 PM",
+     "working": "He gets home at 3:40 PM. Adding 1 hour 10 minutes of homework gives 4:50 PM."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "How many 2-digit numbers are multiples of both 3 and 4?",
+     "options": [
+      "7",
+      "8",
+      "9",
+      "6"
+     ],
+     "correctAnswer": "8",
+     "working": "A number that is a multiple of both 3 and 4 is a multiple of 12. The 2-digit multiples of 12 are 12, 24, 36, 48, 60, 72, 84, and 96, which is 8 numbers."
+    }
+   ]
+  },
+  {
+   "testNumber": 4,
+   "title": "Grade 4 Mock Test 4",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A toy costs $18.75. Sara pays with a $25 bill. With the change she gets, she buys a snack for $4.50. How much money does she have left?",
+     "options": [
+      "$2.25",
+      "$1.25",
+      "$2.75",
+      "$1.75"
+     ],
+     "correctAnswer": "$1.75",
+     "working": "Her change from $25 is $25 - $18.75 = $6.25. After buying the $4.50 snack, she has $6.25 - $4.50 = $1.75 left."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A rectangle's length is twice its width. Its width is 9 cm. What is the area of the rectangle?",
+     "options": [
+      "153 square cm",
+      "162 square cm",
+      "144 square cm",
+      "171 square cm"
+     ],
+     "correctAnswer": "162 square cm",
+     "working": "The length is 2 x 9 = 18 cm. The area is 18 x 9 = 162 square cm."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A class has 28 students. Three sevenths of them walk to school, one fourth of them ride bikes, and the rest take the bus. How many students take the bus?",
+     "options": [
+      "7",
+      "8",
+      "10",
+      "9"
+     ],
+     "correctAnswer": "9",
+     "working": "There are 3/7 x 28 = 12 walkers and 1/4 x 28 = 7 bike riders. That leaves 28 - 12 - 7 = 9 students who take the bus."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A factory makes 1,248 toys in 6 days, making the same number each day. How many toys does it make in 4 days?",
+     "options": [
+      "832",
+      "852",
+      "812",
+      "872"
+     ],
+     "correctAnswer": "832",
+     "working": "The factory makes 1,248 / 6 = 208 toys per day. In 4 days it makes 4 x 208 = 832 toys."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "A race starts at 8:05 AM. The winner finishes at 9:47 AM, and the last runner finishes 38 minutes after the winner. What time does the last runner finish?",
+     "options": [
+      "10:25 AM",
+      "10:35 AM",
+      "10:45 AM",
+      "10:15 AM"
+     ],
+     "correctAnswer": "10:25 AM",
+     "working": "Adding 38 minutes to 9:47 AM gives 10:25 AM."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "It rained 0.75 cm on Monday, 1.8 cm on Tuesday, and 2.45 cm on Wednesday. How many centimeters of rain fell in all over the three days?",
+     "options": [
+      "4.9 cm",
+      "5.2 cm",
+      "5.1 cm",
+      "5.0 cm"
+     ],
+     "correctAnswer": "5.0 cm",
+     "working": "Add the decimals: 0.75 + 1.8 + 2.45 = 5.00 cm."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A number pattern starts 2, 5, 11, 23, 47, ... Each term is twice the previous term plus 1. What is the 6th term?",
+     "options": [
+      "97",
+      "93",
+      "95",
+      "91"
+     ],
+     "correctAnswer": "95",
+     "working": "Following the rule, the 6th term is 2 x 47 + 1 = 95."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A pentagon has sides of 12 cm, 15 cm, 12 cm, 15 cm, and 20 cm. What is its perimeter?",
+     "options": [
+      "74 cm",
+      "76 cm",
+      "70 cm",
+      "72 cm"
+     ],
+     "correctAnswer": "74 cm",
+     "working": "Add the sides: 12 + 15 + 12 + 15 + 20 = 74 cm."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "A fish tank is 9 cm long, 5 cm wide, and 3 cm tall. It is filled with water up to a height of 2 cm. How many cubic centimeters of water are in the tank?",
+     "options": [
+      "80 cubic cm",
+      "85 cubic cm",
+      "95 cubic cm",
+      "90 cubic cm"
+     ],
+     "correctAnswer": "90 cubic cm",
+     "working": "The water forms a box 9 cm by 5 cm by 2 cm, so its volume is 9 x 5 x 2 = 90 cubic cm."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "Lily has 5 1/3 cups of flour. She uses 2 3/4 cups to bake a cake. How much flour does she have left?",
+     "options": [
+      "3 7/12 cups",
+      "2 7/12 cups",
+      "2 1/2 cups",
+      "3 1/12 cups"
+     ],
+     "correctAnswer": "2 7/12 cups",
+     "working": "Convert to twelfths: 5 4/12 - 2 9/12 = 4 16/12 - 2 9/12 = 2 7/12 cups."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "Four friends share the cost of a pizza equally. The pizza costs $46.80 and they also leave a $4 tip to split equally. How much does each friend pay?",
+     "options": [
+      "$12.20",
+      "$12.70",
+      "$11.70",
+      "$13.20"
+     ],
+     "correctAnswer": "$12.70",
+     "working": "The total is $46.80 + $4 = $50.80. Split among 4 friends, each pays $50.80 / 4 = $12.70."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "How many 3-digit numbers have all three digits the same?",
+     "options": [
+      "9",
+      "10",
+      "8",
+      "12"
+     ],
+     "correctAnswer": "9",
+     "working": "The numbers are 111, 222, 333, 444, 555, 666, 777, 888, and 999. That is 9 numbers."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "Which of these numbers is a multiple of 7 and also a factor of 84?",
+     "options": [
+      "20",
+      "26",
+      "35",
+      "14"
+     ],
+     "correctAnswer": "14",
+     "working": "14 is a multiple of 7 (7 x 2) and 84 / 14 = 6, so it is also a factor of 84. None of 20, 26, or 35 is both."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A baker puts bread in the oven at 11:20 AM. It bakes for 55 minutes and then cools for 30 minutes. What time is the bread ready to eat?",
+     "options": [
+      "12:45 PM",
+      "12:55 PM",
+      "1:05 PM",
+      "12:35 PM"
+     ],
+     "correctAnswer": "12:45 PM",
+     "working": "The bread finishes baking at 12:15 PM. After 30 more minutes of cooling, it is ready at 12:45 PM."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "A square has an area of 196 square cm. What is its perimeter?",
+     "options": [
+      "60 cm",
+      "52 cm",
+      "48 cm",
+      "56 cm"
+     ],
+     "correctAnswer": "56 cm",
+     "working": "The side length is 14 cm because 14 x 14 = 196. The perimeter is 4 x 14 = 56 cm."
+    }
+   ]
+  },
+  {
+   "testNumber": 5,
+   "title": "Grade 4 Mock Test 5",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "Four books cost $39.80 in all. If all the books cost the same, how much does one book cost?",
+     "options": [
+      "$9.95",
+      "$10.15",
+      "$10.05",
+      "$9.85"
+     ],
+     "correctAnswer": "$9.95",
+     "working": "Divide the total by 4: $39.80 / 4 = $9.95 per book."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A baker has 24 kg of flour. Each cake uses 3/4 kg of flour. How many cakes can the baker make?",
+     "options": [
+      "30",
+      "28",
+      "32",
+      "36"
+     ],
+     "correctAnswer": "32",
+     "working": "Divide 24 by 3/4: 24 x 4/3 = 32 cakes."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A rectangle is 3 times as long as it is wide. Its width is 7 cm. What is the perimeter of the rectangle?",
+     "options": [
+      "56 cm",
+      "52 cm",
+      "60 cm",
+      "64 cm"
+     ],
+     "correctAnswer": "56 cm",
+     "working": "The length is 3 x 7 = 21 cm. The perimeter is 2 x (21 + 7) = 56 cm."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Which of these numbers is the smallest?",
+     "options": [
+      "0.795",
+      "0.81",
+      "0.79",
+      "0.8"
+     ],
+     "correctAnswer": "0.79",
+     "working": "Writing them with three decimal places gives 0.800, 0.790, 0.810, and 0.795. The smallest is 0.790, which is 0.79."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "A TV show starts at 7:35 PM and ends at 9:10 PM. It has two ad breaks of 10 minutes each. How long is the actual show without the ads?",
+     "options": [
+      "1 hour 25 minutes",
+      "1 hour 5 minutes",
+      "1 hour 15 minutes",
+      "1 hour 35 minutes"
+     ],
+     "correctAnswer": "1 hour 15 minutes",
+     "working": "From 7:35 PM to 9:10 PM is 95 minutes. Subtracting the two 10-minute ad breaks leaves 95 - 20 = 75 minutes, which is 1 hour 15 minutes."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "A farmer collects 1,152 eggs in 4 days, the same number each day. He packs the eggs into cartons of 12. How many cartons does he fill each day?",
+     "options": [
+      "24",
+      "28",
+      "22",
+      "26"
+     ],
+     "correctAnswer": "24",
+     "working": "He collects 1,152 / 4 = 288 eggs per day. That fills 288 / 12 = 24 cartons each day."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A stack of books is built in layers. Layer 1 has 4 books, layer 2 has 9 books, layer 3 has 16 books, and layer 4 has 25 books. The pattern continues the same way. How many books are in layer 7?",
+     "options": [
+      "49",
+      "64",
+      "56",
+      "81"
+     ],
+     "correctAnswer": "64",
+     "working": "The layers are square numbers: 2 x 2, 3 x 3, 4 x 4, 5 x 5. Layer 7 has 8 x 8 = 64 books."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "Add up every factor of 24. What total do you get?",
+     "options": [
+      "54",
+      "56",
+      "60",
+      "64"
+     ],
+     "correctAnswer": "60",
+     "working": "The factors of 24 are 1, 2, 3, 4, 6, 8, 12, and 24. Adding them gives 1 + 2 + 3 + 4 + 6 + 8 + 12 + 24 = 60."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "A swimming pool is 12 meters long, 5 meters wide, and 2 meters deep. How many cubic meters of water are needed to fill it completely?",
+     "options": [
+      "100 cubic meters",
+      "110 cubic meters",
+      "130 cubic meters",
+      "120 cubic meters"
+     ],
+     "correctAnswer": "120 cubic meters",
+     "working": "The volume is 12 x 5 x 2 = 120 cubic meters."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "Mia read 1/6 of a book on Monday and 2/9 of the book on Tuesday. What fraction of the book has she read in all?",
+     "options": [
+      "5/12",
+      "3/15",
+      "1/3",
+      "7/18"
+     ],
+     "correctAnswer": "7/18",
+     "working": "Convert to eighteenths: 1/6 = 3/18 and 2/9 = 4/18. Adding gives 3/18 + 4/18 = 7/18."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "Adult tickets cost $14.75 and child tickets cost $8.50. How much do 3 adult tickets and 2 child tickets cost in all?",
+     "options": [
+      "$61.25",
+      "$59.25",
+      "$63.25",
+      "$65.25"
+     ],
+     "correctAnswer": "$61.25",
+     "working": "The adults cost 3 x $14.75 = $44.25 and the children cost 2 x $8.50 = $17. Together that is $44.25 + $17 = $61.25."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A code is made of 2 letters. Each letter can be A, B, C, or D, and letters may be repeated. How many different codes are possible?",
+     "options": [
+      "16",
+      "8",
+      "12",
+      "20"
+     ],
+     "correctAnswer": "16",
+     "working": "There are 4 choices for the first letter and 4 choices for the second letter, so there are 4 x 4 = 16 different codes."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A bus leaves at 4:50 PM and the trip takes 1 hour 35 minutes. The bus arrives 15 minutes late. What time does the bus arrive?",
+     "options": [
+      "6:30 PM",
+      "6:40 PM",
+      "7:00 PM",
+      "6:50 PM"
+     ],
+     "correctAnswer": "6:40 PM",
+     "working": "Without the delay it would arrive at 6:25 PM. Adding the 15-minute delay gives 6:40 PM."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A floor is 12 feet long and 9 feet wide. Square tiles measuring 3 feet by 3 feet are used to cover the floor. How many tiles are needed?",
+     "options": [
+      "10",
+      "14",
+      "12",
+      "36"
+     ],
+     "correctAnswer": "12",
+     "working": "The floor area is 12 x 9 = 108 square feet and each tile covers 3 x 3 = 9 square feet. So 108 / 9 = 12 tiles are needed."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "In the number 48,392, the digit 8 is worth how much more than the digit 3?",
+     "options": [
+      "8,000",
+      "4,700",
+      "7,700",
+      "7,970"
+     ],
+     "correctAnswer": "7,700",
+     "working": "The 8 is in the thousands place, so it is worth 8,000. The 3 is in the hundreds place, so it is worth 300. The difference is 8,000 - 300 = 7,700."
+    }
+   ]
+  },
+  {
+   "testNumber": 6,
+   "title": "Grade 4 Mock Test 6",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "Emma has $80. She buys a game for $27.99 and two snacks at $3.50 each. How much money does she have left?",
+     "options": [
+      "$46.01",
+      "$45.01",
+      "$44.01",
+      "$47.01"
+     ],
+     "correctAnswer": "$45.01",
+     "working": "The game and snacks cost $27.99 + 2 x $3.50 = $34.99. She has $80 - $34.99 = $45.01 left."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A water tank is 5/8 full. After 60 liters are added, the tank is completely full. How many liters does the tank hold in all?",
+     "options": [
+      "160 liters",
+      "140 liters",
+      "150 liters",
+      "180 liters"
+     ],
+     "correctAnswer": "160 liters",
+     "working": "The empty part is 1 - 5/8 = 3/8 of the tank, and that equals 60 liters. So the whole tank holds 60 / 3 x 8 = 160 liters."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A square and a rectangle have the same perimeter. The rectangle is 14 cm long and 6 cm wide. What is the length of each side of the square?",
+     "options": [
+      "12 cm",
+      "8 cm",
+      "9 cm",
+      "10 cm"
+     ],
+     "correctAnswer": "10 cm",
+     "working": "The rectangle's perimeter is 2 x (14 + 6) = 40 cm. The square's side is 40 / 4 = 10 cm."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A snail crawls 1.25 meters in the morning and 2.4 meters in the afternoon. How far does it crawl in all?",
+     "options": [
+      "3.75 meters",
+      "3.65 meters",
+      "3.55 meters",
+      "3.85 meters"
+     ],
+     "correctAnswer": "3.65 meters",
+     "working": "Add the decimals: 1.25 + 2.40 = 3.65 meters."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "A train journey takes 3 hours 20 minutes. The train leaves at 6:45 AM but is delayed by 25 minutes on the way. What time does the train arrive?",
+     "options": [
+      "10:20 AM",
+      "10:30 AM",
+      "10:50 AM",
+      "10:40 AM"
+     ],
+     "correctAnswer": "10:30 AM",
+     "working": "Without the delay it would arrive at 10:05 AM. Adding the 25-minute delay gives 10:30 AM."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "A library has 9 shelves with 48 books on each shelf. Then 137 books are checked out. How many books remain on the shelves?",
+     "options": [
+      "315",
+      "285",
+      "305",
+      "295"
+     ],
+     "correctAnswer": "295",
+     "working": "The shelves start with 9 x 48 = 432 books. After 137 are checked out, 432 - 137 = 295 books remain."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A number pattern starts 2, 6, 12, 20, 30, ... What is the 7th term?",
+     "options": [
+      "60",
+      "50",
+      "56",
+      "54"
+     ],
+     "correctAnswer": "56",
+     "working": "The terms are 1 x 2, 2 x 3, 3 x 4, 4 x 5, 5 x 6, so the 6th term is 42 and the 7th term is 7 x 8 = 56."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A school has 486 students. Each classroom holds 27 students. How many classrooms are needed for all the students?",
+     "options": [
+      "19",
+      "17",
+      "18",
+      "16"
+     ],
+     "correctAnswer": "18",
+     "working": "Divide 486 by 27: 27 x 18 = 486, so exactly 18 classrooms are needed."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "Which of these numbers is NOT a factor of 120?",
+     "options": [
+      "15",
+      "18",
+      "40",
+      "24"
+     ],
+     "correctAnswer": "18",
+     "working": "120 / 15 = 8, 120 / 24 = 5, and 120 / 40 = 3, so those are factors. But 120 / 18 is not a whole number, so 18 is not a factor."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "A farmer has 250 apples. He sells 3/5 of them on Monday. On Tuesday he sells 1/4 of the apples that are left. How many apples does he have left after Tuesday?",
+     "options": [
+      "65",
+      "75",
+      "70",
+      "80"
+     ],
+     "correctAnswer": "75",
+     "working": "On Monday he sells 3/5 x 250 = 150 apples, leaving 100. On Tuesday he sells 1/4 x 100 = 25 more, leaving 100 - 25 = 75 apples."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A jacket costs $45.00 and a hat costs $12.50. How much do 2 jackets and 3 hats cost in all?",
+     "options": [
+      "$125.50",
+      "$132.50",
+      "$129.50",
+      "$127.50"
+     ],
+     "correctAnswer": "$127.50",
+     "working": "The jackets cost 2 x $45 = $90 and the hats cost 3 x $12.50 = $37.50. Together that is $90 + $37.50 = $127.50."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A 3 by 3 grid is made of 9 small squares. How many squares of all sizes are in the grid?",
+     "options": [
+      "14",
+      "16",
+      "9",
+      "12"
+     ],
+     "correctAnswer": "14",
+     "working": "There are 9 small 1 by 1 squares, 4 squares of 2 by 2, and 1 big 3 by 3 square. In all there are 9 + 4 + 1 = 14 squares."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "Lunch starts at 12:10 PM and recess ends at 1:20 PM. Lunch lasts 45 minutes, and recess starts right after lunch. How long is recess?",
+     "options": [
+      "25 minutes",
+      "20 minutes",
+      "30 minutes",
+      "35 minutes"
+     ],
+     "correctAnswer": "25 minutes",
+     "working": "From 12:10 PM to 1:20 PM is 70 minutes in all. Subtracting the 45-minute lunch leaves 70 - 45 = 25 minutes for recess."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A rectangular field is 40 meters long and has an area of 1,200 square meters. What is the width of the field?",
+     "options": [
+      "32 meters",
+      "30 meters",
+      "28 meters",
+      "25 meters"
+     ],
+     "correctAnswer": "30 meters",
+     "working": "The width is the area divided by the length: 1,200 / 40 = 30 meters."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "A gardener plants 6 rows of plants. Row 1 has 6 plants, row 2 has 11 plants, row 3 has 16 plants, and each row has 5 more plants than the row before it. How many plants are there in all 6 rows?",
+     "options": [
+      "116",
+      "101",
+      "106",
+      "111"
+     ],
+     "correctAnswer": "111",
+     "working": "The rows have 6, 11, 16, 21, 26, and 31 plants. Adding them gives 6 + 11 + 16 + 21 + 26 + 31 = 111 plants."
+    }
+   ]
+  },
+  {
+   "testNumber": 7,
+   "title": "Grade 4 Mock Test 7",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A family buys 6 movie tickets at $8.75 each and a popcorn bucket for $6.25. How much do they spend in all?",
+     "options": [
+      "$57.75",
+      "$60.75",
+      "$59.75",
+      "$58.75"
+     ],
+     "correctAnswer": "$58.75",
+     "working": "The tickets cost 6 x $8.75 = $52.50. Adding the popcorn gives $52.50 + $6.25 = $58.75."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A ribbon is 5/6 meter long. A second ribbon is 2/3 meter longer than the first ribbon. How long is the second ribbon?",
+     "options": [
+      "1 2/3 meters",
+      "1 1/3 meters",
+      "1 1/2 meters",
+      "1 1/6 meters"
+     ],
+     "correctAnswer": "1 1/2 meters",
+     "working": "Convert to sixths: 5/6 + 2/3 = 5/6 + 4/6 = 9/6 = 1 1/2 meters."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A fence is built around a rectangular plot that is 26 meters long and 18 meters wide, but a 4-meter section is left open for a gate. How many meters of fence are needed?",
+     "options": [
+      "80 meters",
+      "88 meters",
+      "84 meters",
+      "82 meters"
+     ],
+     "correctAnswer": "84 meters",
+     "working": "The perimeter is 2 x (26 + 18) = 88 meters. Leaving 4 meters open for the gate gives 88 - 4 = 84 meters of fence."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A jug holds 3.5 liters of water. First 1.75 liters are poured out, then 0.6 liters are poured back in. How much water is in the jug now?",
+     "options": [
+      "2.45 liters",
+      "2.35 liters",
+      "2.55 liters",
+      "2.15 liters"
+     ],
+     "correctAnswer": "2.35 liters",
+     "working": "After pouring out, 3.5 - 1.75 = 1.75 liters remain. Adding 0.6 liters gives 1.75 + 0.6 = 2.35 liters."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "A show ends at 9:20 PM. It lasts 2 hours 45 minutes, including a 20-minute intermission. What time did the show start?",
+     "options": [
+      "6:35 PM",
+      "6:55 PM",
+      "6:45 PM",
+      "6:25 PM"
+     ],
+     "correctAnswer": "6:35 PM",
+     "working": "Count back 2 hours 45 minutes from 9:20 PM: back 2 hours is 7:20 PM, and back 45 more minutes is 6:35 PM."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Notebooks are sold in packs of 8. A school needs 250 notebooks. How many notebooks will be left over after the school buys enough packs and uses 250 of them?",
+     "options": [
+      "10",
+      "8",
+      "4",
+      "6"
+     ],
+     "correctAnswer": "6",
+     "working": "250 / 8 = 31 remainder 2, so 32 packs are needed, giving 32 x 8 = 256 notebooks. After using 250, 256 - 250 = 6 are left over."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A number pattern starts 3, 8, 15, 24, 35, ... What is the 8th term?",
+     "options": [
+      "72",
+      "76",
+      "84",
+      "80"
+     ],
+     "correctAnswer": "80",
+     "working": "The terms are one less than square numbers: 4 - 1, 9 - 1, 16 - 1, 25 - 1, 36 - 1. Continuing, the 8th term is 81 - 1 = 80."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A box is 8 cm long, 6 cm wide, and 4 cm tall. It is filled halfway with water. How many cubic centimeters of water are in the box?",
+     "options": [
+      "96 cubic cm",
+      "104 cubic cm",
+      "92 cubic cm",
+      "86 cubic cm"
+     ],
+     "correctAnswer": "96 cubic cm",
+     "working": "The full box holds 8 x 6 x 4 = 192 cubic cm. Half of that is 192 / 2 = 96 cubic cm."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "What is the greatest common factor of 48 and 72?",
+     "options": [
+      "12",
+      "16",
+      "24",
+      "36"
+     ],
+     "correctAnswer": "24",
+     "working": "The factors of 48 include 24, and 72 / 24 = 3. No number larger than 24 divides both 48 and 72, so the greatest common factor is 24."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "A class has 40 students. One fourth of them like soccer best, three eighths of them like basketball best, and the rest like tennis best. How many students like tennis best?",
+     "options": [
+      "15",
+      "14",
+      "12",
+      "18"
+     ],
+     "correctAnswer": "15",
+     "working": "There are 1/4 x 40 = 10 soccer fans and 3/8 x 40 = 15 basketball fans. That leaves 40 - 10 - 15 = 15 tennis fans."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A store sells pencils for $0.75 each, or 4 pencils for $2.50. How much money does Mia save by buying 8 pencils as two packs of 4 instead of buying 8 single pencils?",
+     "options": [
+      "$0.50",
+      "$0.75",
+      "$1.00",
+      "$1.50"
+     ],
+     "correctAnswer": "$1.00",
+     "working": "Eight single pencils cost 8 x $0.75 = $6.00, while two packs cost 2 x $2.50 = $5.00. She saves $6.00 - $5.00 = $1.00."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A pizza shop offers 3 sizes and 4 toppings. A customer picks one size and two different toppings. How many different pizzas can the customer make?",
+     "options": [
+      "18",
+      "15",
+      "24",
+      "12"
+     ],
+     "correctAnswer": "18",
+     "working": "There are 6 ways to choose 2 different toppings from 4. With 3 sizes to choose from, that gives 3 x 6 = 18 different pizzas."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A hike starts at 9:15 AM. The hikers walk for 1 hour 50 minutes, rest for 30 minutes, and then walk for 1 hour 20 minutes. What time do they finish the hike?",
+     "options": [
+      "12:55 PM",
+      "12:35 PM",
+      "12:45 PM",
+      "1:05 PM"
+     ],
+     "correctAnswer": "12:55 PM",
+     "working": "After the first walk it is 11:05 AM, after the rest it is 11:35 AM, and after the second walk it is 12:55 PM."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A rectangular room is 7 meters long and 5 meters wide. Carpet costs $12 per square meter. How much does the carpet for the whole room cost?",
+     "options": [
+      "$400",
+      "$440",
+      "$380",
+      "$420"
+     ],
+     "correctAnswer": "$420",
+     "working": "The room's area is 7 x 5 = 35 square meters. At $12 per square meter, the carpet costs 35 x $12 = $420."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "Using the digits 1, 3, 5, 7, and 9 exactly once each, what is the largest 5-digit number you can make?",
+     "options": [
+      "97,351",
+      "95,731",
+      "97,513",
+      "97,531"
+     ],
+     "correctAnswer": "97,531",
+     "working": "To make the largest number, put the digits in decreasing order: 9, 7, 5, 3, 1, giving 97,531."
+    }
+   ]
+  },
+  {
+   "testNumber": 8,
+   "title": "Grade 4 Mock Test 8",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A toy shop sells a doll for $16.40 and a ball for $7.85. How much change would you get from $50 if you buy one doll and one ball?",
+     "options": [
+      "$26.75",
+      "$24.75",
+      "$25.25",
+      "$25.75"
+     ],
+     "correctAnswer": "$25.75",
+     "working": "The doll and ball cost $16.40 + $7.85 = $24.25. The change from $50 is $50 - $24.25 = $25.75."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A recipe uses 2/3 cup of flour for one batch of muffins. How many batches can be made with 6 cups of flour?",
+     "options": [
+      "9",
+      "10",
+      "7",
+      "8"
+     ],
+     "correctAnswer": "9",
+     "working": "Divide 6 by 2/3: 6 x 3/2 = 9 batches."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "An isosceles triangle has a perimeter of 63 cm. Its base is 19 cm long. How long is each of the two equal sides?",
+     "options": [
+      "21 cm",
+      "24 cm",
+      "22 cm",
+      "20 cm"
+     ],
+     "correctAnswer": "22 cm",
+     "working": "The two equal sides total 63 - 19 = 44 cm. Each one is 44 / 2 = 22 cm."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A rope is 2.75 meters long. It is cut into 5 equal pieces. How long is each piece?",
+     "options": [
+      "0.55 meters",
+      "0.6 meters",
+      "0.5 meters",
+      "0.45 meters"
+     ],
+     "correctAnswer": "0.55 meters",
+     "working": "Divide 2.75 by 5: 2.75 / 5 = 0.55 meters per piece."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "A flight takes 2 hours 15 minutes and lands at 3:40 PM. What time did the flight take off?",
+     "options": [
+      "1:25 PM",
+      "1:15 PM",
+      "1:35 PM",
+      "1:45 PM"
+     ],
+     "correctAnswer": "1:25 PM",
+     "working": "Count back 2 hours 15 minutes from 3:40 PM: back 2 hours is 1:40 PM, and back 15 more minutes is 1:25 PM."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "A baker bakes 6 trays with 28 cookies on each tray, and 4 trays with 35 cookies on each tray. How many cookies does the baker bake in all?",
+     "options": [
+      "308",
+      "318",
+      "288",
+      "298"
+     ],
+     "correctAnswer": "308",
+     "working": "The first trays hold 6 x 28 = 168 cookies and the second hold 4 x 35 = 140 cookies. In all there are 168 + 140 = 308 cookies."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A number pattern starts 1, 2, 4, 7, 11, 16, ... Each new difference is 1 more than the last difference. What is the 9th term?",
+     "options": [
+      "37",
+      "33",
+      "35",
+      "39"
+     ],
+     "correctAnswer": "37",
+     "working": "The differences are 1, 2, 3, 4, 5, 6, 7, 8, so the terms are 1, 2, 4, 7, 11, 16, 22, 29, 37. The 9th term is 37."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A teacher has 315 pencils to share equally among 15 students. How many pencils does each student get?",
+     "options": [
+      "21",
+      "20",
+      "19",
+      "22"
+     ],
+     "correctAnswer": "21",
+     "working": "Divide 315 by 15: 15 x 21 = 315, so each student gets 21 pencils."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "How many numbers between 1 and 50 are multiples of 8?",
+     "options": [
+      "8",
+      "5",
+      "6",
+      "7"
+     ],
+     "correctAnswer": "6",
+     "working": "The multiples of 8 up to 50 are 8, 16, 24, 32, 40, and 48. That is 6 numbers."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "A farmer picks 96 apples. He gives 2/3 of them to his neighbor and keeps the rest. How many apples does he keep?",
+     "options": [
+      "28",
+      "30",
+      "32",
+      "36"
+     ],
+     "correctAnswer": "32",
+     "working": "He gives away 2/3 x 96 = 64 apples. He keeps 96 - 64 = 32 apples."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A concert ticket costs $23.50. A family of 4 buys one ticket each. How much do they pay in all?",
+     "options": [
+      "$92.00",
+      "$98.00",
+      "$94.00",
+      "$96.00"
+     ],
+     "correctAnswer": "$94.00",
+     "working": "Four tickets cost 4 x $23.50 = $94.00."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A rectangular prism has faces, edges, and vertices. How many faces, edges, and vertices does it have in total?",
+     "options": [
+      "24",
+      "25",
+      "26",
+      "28"
+     ],
+     "correctAnswer": "26",
+     "working": "A rectangular prism has 6 faces, 12 edges, and 8 vertices. In total that is 6 + 12 + 8 = 26."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A marathon runner starts at 7:30 AM and finishes the race in 4 hours 12 minutes. What time does she finish?",
+     "options": [
+      "12:02 PM",
+      "11:52 AM",
+      "11:42 AM",
+      "11:32 AM"
+     ],
+     "correctAnswer": "11:42 AM",
+     "working": "Adding 4 hours to 7:30 AM gives 11:30 AM, and adding 12 more minutes gives 11:42 AM."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A square garden has an area of 324 square meters. What is its perimeter?",
+     "options": [
+      "76 meters",
+      "68 meters",
+      "72 meters",
+      "70 meters"
+     ],
+     "correctAnswer": "72 meters",
+     "working": "The side length is 18 meters because 18 x 18 = 324. The perimeter is 4 x 18 = 72 meters."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "In a survey, 120 children chose a favorite fruit. One third chose apples, one fourth chose bananas, and the rest chose oranges. How many children chose oranges?",
+     "options": [
+      "40",
+      "45",
+      "50",
+      "55"
+     ],
+     "correctAnswer": "50",
+     "working": "There are 1/3 x 120 = 40 apple choosers and 1/4 x 120 = 30 banana choosers. That leaves 120 - 40 - 30 = 50 children who chose oranges."
+    }
+   ]
+  }
+ ]
+}

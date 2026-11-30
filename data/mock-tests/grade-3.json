@@ -1,0 +1,1493 @@
+{
+ "grade": 3,
+ "tests": [
+  {
+   "testNumber": 1,
+   "title": "Grade 3 Mock Test 1",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A garden has 6 rows of carrots with 13 carrots in each row. The gardener plants 4 more rows of 13 carrots. How many carrots are there now?",
+     "options": [
+      "118",
+      "126",
+      "130",
+      "134"
+     ],
+     "correctAnswer": "130",
+     "working": "There are 6 + 4 = 10 rows, and 10 x 13 = 130 carrots."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "What number should come after 63 in this pattern? 3, 7, 15, 31, 63, ...",
+     "options": [
+      "120",
+      "127",
+      "129",
+      "131"
+     ],
+     "correctAnswer": "127",
+     "working": "The gaps double each time: 4, 8, 16, 32, so the next gap is 64 and 63 + 64 = 127."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A rectangle has an area of 84 square cm and a length of 12 cm. What is its perimeter?",
+     "options": [
+      "38 cm",
+      "34 cm",
+      "36 cm",
+      "40 cm"
+     ],
+     "correctAnswer": "38 cm",
+     "working": "The width is 84 / 12 = 7 cm, so the perimeter is 12 + 7 + 12 + 7 = 38 cm."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A store sells pencils for $3 each and erasers for $2 each. Ben buys 7 pencils and 5 erasers and pays with a $40 bill. How much change does he get?",
+     "options": [
+      "$7",
+      "$8",
+      "$11",
+      "$9"
+     ],
+     "correctAnswer": "$9",
+     "working": "The pencils cost 7 x $3 = $21 and the erasers cost 5 x $2 = $10, so $40 - $31 = $9 change."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "How many numbers between 100 and 130 are divisible by 6?",
+     "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "correctAnswer": "5",
+     "working": "The multiples of 6 in that range are 102, 108, 114, 120, and 126, which is 5 numbers."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Sara eats 2/5 of a cake and her brother eats 1/4 of the same cake. What fraction of the cake is left?",
+     "options": [
+      "5/20",
+      "6/20",
+      "8/20",
+      "7/20"
+     ],
+     "correctAnswer": "7/20",
+     "working": "Together they eat 8/20 + 5/20 = 13/20 of the cake, so 20/20 - 13/20 = 7/20 is left."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A movie starts at 3:10 PM and ends at 5:25 PM. It has a 15-minute break in the middle. How long is the movie itself?",
+     "options": [
+      "2 hours",
+      "1 hour 45 minutes",
+      "2 hours 15 minutes",
+      "2 hours 30 minutes"
+     ],
+     "correctAnswer": "2 hours",
+     "working": "From 3:10 PM to 5:25 PM is 2 hours 15 minutes, and taking out the 15-minute break leaves 2 hours."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A store sells 158 books on Monday and 96 books on Tuesday. At the end of Tuesday it has 380 books left. How many books did it start with?",
+     "options": [
+      "624",
+      "630",
+      "634",
+      "640"
+     ],
+     "correctAnswer": "634",
+     "working": "It sold 158 + 96 = 254 books, so it started with 380 + 254 = 634 books."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "A square garden has a side of 15 meters. Fencing costs $4 per meter, and the gate costs $25 extra. How much does it cost to fence the garden?",
+     "options": [
+      "$255",
+      "$265",
+      "$260",
+      "$270"
+     ],
+     "correctAnswer": "$265",
+     "working": "The perimeter is 4 x 15 = 60 meters, so the fence costs 60 x $4 = $240, plus $25 for the gate is $265."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "One number is 3 times another number. The larger number is 48 more than the smaller. What is the smaller number?",
+     "options": [
+      "20",
+      "22",
+      "26",
+      "24"
+     ],
+     "correctAnswer": "24",
+     "working": "The larger number is 2 parts more than the smaller, so each part is 48 / 2 = 24."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "Noah reads 18 pages every night. After 5 nights, he has read exactly half of his book. How many pages does the book have?",
+     "options": [
+      "180",
+      "160",
+      "170",
+      "190"
+     ],
+     "correctAnswer": "180",
+     "working": "He reads 5 x 18 = 90 pages, which is half the book, so the whole book has 90 x 2 = 180 pages."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A school orders 18 boxes with 24 crayons in each box. The crayons are shared equally among 6 classrooms. Each classroom gives 10 crayons to the art room. How many crayons does each classroom have now?",
+     "options": [
+      "58",
+      "60",
+      "62",
+      "64"
+     ],
+     "correctAnswer": "62",
+     "working": "There are 18 x 24 = 432 crayons, so each classroom gets 432 / 6 = 72, and 72 - 10 = 62 are left."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "There are 48 students in a class. 1/4 of them ride the bus. Of the rest, 1/3 walk to school. How many students walk to school?",
+     "options": [
+      "10",
+      "12",
+      "11",
+      "14"
+     ],
+     "correctAnswer": "12",
+     "working": "12 students ride the bus, leaving 36, and 1/3 of 36 is 12 students who walk."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A red light blinks every 6 seconds and a yellow light blinks every 10 seconds. They blink together at 10:00:00. At what time do they blink together for the fourth time after that?",
+     "options": [
+      "10:01:30",
+      "10:01:50",
+      "10:02:10",
+      "10:02:00"
+     ],
+     "correctAnswer": "10:02:00",
+     "working": "They blink together every 30 seconds, so the fourth time after is 4 x 30 = 120 seconds later, at 10:02:00."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "A rectangular garden is 24 m long and 16 m wide. Fence posts are put every 4 meters around the garden, with a post at each corner. How many posts are needed?",
+     "options": [
+      "18",
+      "20",
+      "22",
+      "24"
+     ],
+     "correctAnswer": "20",
+     "working": "The perimeter is 2 x (24 + 16) = 80 meters, and 80 / 4 = 20 posts."
+    }
+   ]
+  },
+  {
+   "testNumber": 2,
+   "title": "Grade 3 Mock Test 2",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A farmer has 96 apples. He packs them into bags of 8 apples. He sells 7 bags. How many apples does he have left?",
+     "options": [
+      "40",
+      "32",
+      "36",
+      "44"
+     ],
+     "correctAnswer": "40",
+     "working": "96 / 8 = 12 bags, and 12 - 7 = 5 bags are left, which is 5 x 8 = 40 apples."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Find the next term: 100, 92, 79, 61, 38, ...",
+     "options": [
+      "8",
+      "12",
+      "10",
+      "15"
+     ],
+     "correctAnswer": "10",
+     "working": "The drops grow by 5 each time: 8, 13, 18, 23, so the next drop is 28 and 38 - 28 = 10."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A rectangle is 13 cm long and 7 cm wide. Its length is doubled and its width stays the same. What is the area of the new rectangle?",
+     "options": [
+      "172 square cm",
+      "182 square cm",
+      "178 square cm",
+      "188 square cm"
+     ],
+     "correctAnswer": "182 square cm",
+     "working": "The new length is 13 x 2 = 26 cm, so the area is 26 x 7 = 182 square cm."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Ben has $60. He buys 5 notebooks at $7 each. He gives the rest of his money to his sister. How much money does his sister get?",
+     "options": [
+      "$20",
+      "$22",
+      "$28",
+      "$25"
+     ],
+     "correctAnswer": "$25",
+     "working": "The notebooks cost 5 x $7 = $35, so Ben has $60 - $35 = $25 left to give away."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "Which of these numbers is divisible by 9?",
+     "options": [
+      "243",
+      "138",
+      "352",
+      "471"
+     ],
+     "correctAnswer": "243",
+     "working": "2 + 4 + 3 = 9, which is divisible by 9, so 243 is divisible by 9."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Which of these fractions is greater than 3/4?",
+     "options": [
+      "5/8",
+      "2/3",
+      "7/9",
+      "11/16"
+     ],
+     "correctAnswer": "7/9",
+     "working": "7/9 is about 0.78, which is greater than 3/4, while the others are all less than 3/4."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A month has 30 days. The 1st of the month is a Monday. What day of the week is the 22nd of the month?",
+     "options": [
+      "Monday",
+      "Tuesday",
+      "Friday",
+      "Sunday"
+     ],
+     "correctAnswer": "Monday",
+     "working": "The 1st, 8th, 15th, and 22nd are all Mondays, because each date is 7 days after the last one."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A warehouse starts with 918 boxes. It ships 347 boxes on Monday. On Tuesday it ships 61 fewer boxes than on Monday. How many boxes are left?",
+     "options": [
+      "275",
+      "280",
+      "290",
+      "285"
+     ],
+     "correctAnswer": "285",
+     "working": "Tuesday's shipment is 347 - 61 = 286 boxes, so 918 - 347 - 286 = 285 boxes are left."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "What number multiplied by itself equals 144?",
+     "options": [
+      "11",
+      "12",
+      "13",
+      "14"
+     ],
+     "correctAnswer": "12",
+     "working": "12 x 12 = 144."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "A rectangle's length is 4 times its width. Its perimeter is 40 cm. What is its length?",
+     "options": [
+      "12 cm",
+      "14 cm",
+      "16 cm",
+      "18 cm"
+     ],
+     "correctAnswer": "16 cm",
+     "working": "The length and width add to 40 / 2 = 20 cm, and 4 parts + 1 part = 5 parts, so the width is 20 / 5 = 4 cm and the length is 4 x 4 = 16 cm."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "Mia saves $9 each week. She wants to buy a $90 game. After how many weeks can she buy it?",
+     "options": [
+      "8 weeks",
+      "10 weeks",
+      "9 weeks",
+      "11 weeks"
+     ],
+     "correctAnswer": "10 weeks",
+     "working": "$90 / $9 = 10 weeks."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A theater has 21 rows with 18 seats in each row. How many more seats are needed to seat 400 people?",
+     "options": [
+      "18",
+      "20",
+      "24",
+      "22"
+     ],
+     "correctAnswer": "22",
+     "working": "The theater has 21 x 18 = 378 seats, so 400 - 378 = 22 more seats are needed."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "Liam has 60 marbles. 1/3 of them are red. He gives away half of his red marbles. How many red marbles does he have left?",
+     "options": [
+      "10",
+      "8",
+      "9",
+      "12"
+     ],
+     "correctAnswer": "10",
+     "working": "1/3 of 60 is 20 red marbles, and half of 20 is 10."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A green light flashes every 10 seconds. Starting right after one flash, how many more times does it flash in the next 2 minutes?",
+     "options": [
+      "10",
+      "11",
+      "12",
+      "14"
+     ],
+     "correctAnswer": "12",
+     "working": "2 minutes is 120 seconds. After the starting flash, flashes come at 10, 20, ..., 120 seconds - 120 / 10 = 12 flashes."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "A teacher has 213 stickers. She gives 25 stickers to each of 8 students. How many more stickers would she need to give each student 26?",
+     "options": [
+      "6",
+      "8",
+      "7",
+      "9"
+     ],
+     "correctAnswer": "8",
+     "working": "Each student needs 1 more sticker, and there are 8 students, so she needs 8 more stickers."
+    }
+   ]
+  },
+  {
+   "testNumber": 3,
+   "title": "Grade 3 Mock Test 3",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A shop sells packs of 6 pens. Sara buys 9 packs and 4 single pens. How many pens does she have in all?",
+     "options": [
+      "54",
+      "56",
+      "60",
+      "58"
+     ],
+     "correctAnswer": "58",
+     "working": "9 packs hold 9 x 6 = 54 pens, plus 4 single pens is 58 pens."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Find the missing number: 2, 6, 18, 54, ___",
+     "options": [
+      "162",
+      "108",
+      "150",
+      "180"
+     ],
+     "correctAnswer": "162",
+     "working": "Each number is 3 times the one before it, so the next number is 54 x 3 = 162."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A rectangle is 12 cm long and has an area of 96 square cm. Its width is doubled. What is the new area?",
+     "options": [
+      "180 square cm",
+      "186 square cm",
+      "192 square cm",
+      "198 square cm"
+     ],
+     "correctAnswer": "192 square cm",
+     "working": "The width is 96 / 12 = 8 cm, and doubling it gives 16 cm, so the new area is 12 x 16 = 192 square cm."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Ben has $20. He buys 3 toy cars at $4 each. He then buys a ball that costs $1 more than one toy car. How much money does he have left?",
+     "options": [
+      "$2",
+      "$3",
+      "$4",
+      "$5"
+     ],
+     "correctAnswer": "$3",
+     "working": "The cars cost 3 x $4 = $12 and the ball costs $4 + $1 = $5, so he spends $17 and has $20 - $17 = $3 left."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "Which of these numbers can be shared equally among 4 friends with nothing left over?",
+     "options": [
+      "117",
+      "226",
+      "334",
+      "448"
+     ],
+     "correctAnswer": "448",
+     "working": "448 / 4 = 112, while the other numbers leave a remainder when divided by 4."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "What is 3/5 of 45?",
+     "options": [
+      "27",
+      "24",
+      "25",
+      "30"
+     ],
+     "correctAnswer": "27",
+     "working": "1/5 of 45 is 9, so 3/5 of 45 is 3 x 9 = 27."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A bus ride starts at 8:05 AM and ends at 10:50 AM. The bus stops for 15 minutes halfway. How long is the bus actually moving?",
+     "options": [
+      "2 hours 15 minutes",
+      "2 hours 45 minutes",
+      "2 hours 30 minutes",
+      "3 hours"
+     ],
+     "correctAnswer": "2 hours 30 minutes",
+     "working": "The whole trip is 2 hours 45 minutes, and taking out the 15-minute stop leaves 2 hours 30 minutes of moving."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A school has 856 students. 219 are in third grade and 305 are in fourth grade. The fifth grade has 28 more students than the third grade. How many fifth graders are there?",
+     "options": [
+      "237",
+      "247",
+      "242",
+      "252"
+     ],
+     "correctAnswer": "247",
+     "working": "The fifth grade has 219 + 28 = 247 students."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "A rectangular garden is 14 m long and 9 m wide. How much longer is the perimeter than the length?",
+     "options": [
+      "28 m",
+      "30 m",
+      "34 m",
+      "32 m"
+     ],
+     "correctAnswer": "32 m",
+     "working": "The perimeter is 2 x (14 + 9) = 46 meters, which is 46 - 14 = 32 meters longer than the length."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "Tom has 6 times as many stickers as Ana. Ana has 9 stickers. How many stickers do they have together?",
+     "options": [
+      "63",
+      "57",
+      "60",
+      "66"
+     ],
+     "correctAnswer": "63",
+     "working": "Tom has 6 x 9 = 54 stickers, so together they have 54 + 9 = 63 stickers."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A printer prints 25 pages per minute. How many pages does it print in 8 minutes if it stops for 2 minutes in the middle?",
+     "options": [
+      "125",
+      "175",
+      "150",
+      "200"
+     ],
+     "correctAnswer": "150",
+     "working": "It prints for 8 - 2 = 6 minutes, and 6 x 25 = 150 pages."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "There are 16 shelves with 35 books on each shelf. How many shelves are needed to hold 700 books?",
+     "options": [
+      "18",
+      "20",
+      "19",
+      "21"
+     ],
+     "correctAnswer": "20",
+     "working": "700 / 35 = 20 shelves are needed."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "Liam eats 1/4 of a pizza with 12 slices. His sister eats 1/3 of the pizza. Who eats more, and by how many slices?",
+     "options": [
+      "Liam by 1 slice",
+      "Liam by 2 slices",
+      "Sister by 2 slices",
+      "Sister by 1 slice"
+     ],
+     "correctAnswer": "Sister by 1 slice",
+     "working": "Liam eats 1/4 of 12 = 3 slices and his sister eats 1/3 of 12 = 4 slices, so his sister eats 1 more slice."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A bus comes every 12 minutes. Starting right after one bus, how many more buses come in the next 3 hours?",
+     "options": [
+      "15",
+      "13",
+      "14",
+      "16"
+     ],
+     "correctAnswer": "15",
+     "working": "3 hours is 180 minutes, and 180 / 12 = 15 buses after the starting one."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "A teacher has 103 pencils. She puts 15 pencils in each of 6 boxes. How many pencils are left?",
+     "options": [
+      "11",
+      "12",
+      "13",
+      "15"
+     ],
+     "correctAnswer": "13",
+     "working": "She uses 6 x 15 = 90 pencils, so 103 - 90 = 13 pencils are left."
+    }
+   ]
+  },
+  {
+   "testNumber": 4,
+   "title": "Grade 3 Mock Test 4",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A baker makes 11 trays of 8 muffins. He packs them into boxes of 4. How many boxes does he fill?",
+     "options": [
+      "20",
+      "22",
+      "21",
+      "24"
+     ],
+     "correctAnswer": "22",
+     "working": "He makes 11 x 8 = 88 muffins, and 88 / 4 = 22 boxes."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Which number comes next in this sequence? 1, 4, 9, 16, 25, ...",
+     "options": [
+      "32",
+      "35",
+      "40",
+      "36"
+     ],
+     "correctAnswer": "36",
+     "working": "The numbers are 1x1, 2x2, 3x3, 4x4, 5x5, so the next is 6x6 = 36."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A rectangle has a perimeter of 36 cm. Its length is 4 cm more than its width. What is its area?",
+     "options": [
+      "77 square cm",
+      "70 square cm",
+      "73 square cm",
+      "80 square cm"
+     ],
+     "correctAnswer": "77 square cm",
+     "working": "The length and width add to 36 / 2 = 18 cm, so the width is 7 cm and the length is 11 cm, giving an area of 11 x 7 = 77 square cm."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Ana has $35. She buys 2 books at $9 each. She then earns $6 doing chores. How much money does she have now?",
+     "options": [
+      "$21",
+      "$22",
+      "$23",
+      "$25"
+     ],
+     "correctAnswer": "$23",
+     "working": "The books cost 2 x $9 = $18, so she has $35 - $18 = $17, and $17 + $6 = $23."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "What number is 7 more than 9 times 8?",
+     "options": [
+      "75",
+      "79",
+      "77",
+      "81"
+     ],
+     "correctAnswer": "79",
+     "working": "9 x 8 = 72, and 72 + 7 = 79."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Which of these fractions is less than 2/3?",
+     "options": [
+      "3/4",
+      "7/10",
+      "5/6",
+      "5/8"
+     ],
+     "correctAnswer": "5/8",
+     "working": "5/8 is 0.625, which is less than 2/3, while 3/4, 7/10, and 5/6 are all greater than 2/3."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A piano lesson ends at 6:25 PM. Dinner is at 7:00 PM. Liam takes a 20-minute break first. How many minutes does he have left before dinner?",
+     "options": [
+      "15 minutes",
+      "10 minutes",
+      "20 minutes",
+      "25 minutes"
+     ],
+     "correctAnswer": "15 minutes",
+     "working": "From 6:25 PM to 7:00 PM is 35 minutes, and 35 - 20 = 15 minutes are left after the break."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A parking garage has 640 spaces. Cars fill 3 floors with 120 cars on each floor. How many spaces are still empty?",
+     "options": [
+      "270",
+      "275",
+      "280",
+      "285"
+     ],
+     "correctAnswer": "280",
+     "working": "3 x 120 = 360 spaces are taken, so 640 - 360 = 280 spaces are empty."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "A square rug has a perimeter of 36 feet. Its side is doubled. What is the area of the new rug?",
+     "options": [
+      "300 square feet",
+      "324 square feet",
+      "312 square feet",
+      "336 square feet"
+     ],
+     "correctAnswer": "324 square feet",
+     "working": "Each side is 36 / 4 = 9 feet, and doubling it gives 18 feet, so the new area is 18 x 18 = 324 square feet."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "One number is 5 times another number. The smaller number is 12. What is their sum?",
+     "options": [
+      "66",
+      "68",
+      "76",
+      "72"
+     ],
+     "correctAnswer": "72",
+     "working": "The larger number is 5 x 12 = 60, so their sum is 60 + 12 = 72."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "Jake reads a 150-page book. He reads 12 pages on Monday and 18 pages on Tuesday. He reads the same number of pages each day from Wednesday to Friday to finish the book. How many pages does he read each day from Wednesday to Friday?",
+     "options": [
+      "40",
+      "35",
+      "38",
+      "42"
+     ],
+     "correctAnswer": "40",
+     "working": "He has 150 - 12 - 18 = 120 pages left, and 120 / 3 = 40 pages per day."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A farmer plants 19 rows of 15 tomato plants. How many plants are there in 7 of the rows?",
+     "options": [
+      "95",
+      "100",
+      "105",
+      "110"
+     ],
+     "correctAnswer": "105",
+     "working": "7 rows hold 7 x 15 = 105 plants."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "Sara has $48. She spends $12 on lunch. Then she spends 1/3 of what is left on a book. How much money does she have left?",
+     "options": [
+      "$20",
+      "$24",
+      "$22",
+      "$26"
+     ],
+     "correctAnswer": "$24",
+     "working": "After lunch she has $48 - $12 = $36, then she spends 1/3 of $36 = $12 on a book, leaving $24."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A bell rings every 20 minutes. It rings at 8:00 AM, 8:20 AM, and so on. What time is the 10th ring?",
+     "options": [
+      "10:40 AM",
+      "10:50 AM",
+      "11:20 AM",
+      "11:00 AM"
+     ],
+     "correctAnswer": "11:00 AM",
+     "working": "The 10th ring comes 9 gaps after the first, and 9 x 20 = 180 minutes, so it rings at 11:00 AM."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "There are 145 apples to share equally among 9 baskets. The farmer adds 8 more apples so each basket has the same number. How many apples are in each basket now?",
+     "options": [
+      "17",
+      "15",
+      "16",
+      "18"
+     ],
+     "correctAnswer": "17",
+     "working": "There are 145 + 8 = 153 apples, and 153 / 9 = 17 apples per basket."
+    }
+   ]
+  },
+  {
+   "testNumber": 5,
+   "title": "Grade 3 Mock Test 5",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A class buys 12 boxes of crayons with 8 crayons in each box. The class already has 15 crayons. How many crayons does the class have now?",
+     "options": [
+      "101",
+      "106",
+      "111",
+      "116"
+     ],
+     "correctAnswer": "111",
+     "working": "12 x 8 = 96 new crayons, and 96 + 15 = 111 crayons in all."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "What comes next in this number pattern? 7, 14, 28, 56, ...",
+     "options": [
+      "98",
+      "112",
+      "104",
+      "120"
+     ],
+     "correctAnswer": "112",
+     "working": "Each number is double the one before it, so the next is 56 x 2 = 112."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A rectangle's length is 15 cm and its width is 9 cm less than its length. What is its area?",
+     "options": [
+      "75 square cm",
+      "85 square cm",
+      "95 square cm",
+      "90 square cm"
+     ],
+     "correctAnswer": "90 square cm",
+     "working": "The width is 15 - 9 = 6 cm, so the area is 15 x 6 = 90 square cm."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Tom has $100. He buys 4 games at $15 each. How many $11 posters can he buy with the money he has left?",
+     "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "correctAnswer": "3",
+     "working": "The games cost 4 x $15 = $60, leaving $40, and $40 / $11 = 3 posters with $7 left over."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "How many multiples of 9 are there between 30 and 90?",
+     "options": [
+      "5",
+      "7",
+      "6",
+      "8"
+     ],
+     "correctAnswer": "6",
+     "working": "The multiples are 36, 45, 54, 63, 72, and 81, which is 6 numbers."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Which of these fractions is equal to 3/4?",
+     "options": [
+      "6/9",
+      "9/12",
+      "8/10",
+      "12/15"
+     ],
+     "correctAnswer": "9/12",
+     "working": "9/12 simplifies to 3/4, while the others do not."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "Maya works on homework for 1 hour 20 minutes, takes a 15-minute break, then works 25 more minutes. How long is she busy with homework in all, counting the break?",
+     "options": [
+      "1 hour 45 minutes",
+      "2 hours 15 minutes",
+      "2 hours 30 minutes",
+      "2 hours"
+     ],
+     "correctAnswer": "2 hours",
+     "working": "80 + 15 + 25 = 120 minutes, which is 2 hours."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A store has 1,000 pencils. It sells 385 on Friday. On Saturday it sells 96 fewer pencils than on Friday. How many pencils are left?",
+     "options": [
+      "326",
+      "316",
+      "321",
+      "331"
+     ],
+     "correctAnswer": "326",
+     "working": "Saturday's sales are 385 - 96 = 289 pencils, so 1,000 - 385 - 289 = 326 pencils are left."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "A rectangular pool is 18 m long and 10 m wide. How many meters of fence are needed to go around it twice?",
+     "options": [
+      "102 m",
+      "108 m",
+      "112 m",
+      "116 m"
+     ],
+     "correctAnswer": "112 m",
+     "working": "One lap around is 2 x (18 + 10) = 56 meters, so two laps need 56 x 2 = 112 meters."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "A rectangle's length is 5 times its width. The length is 36 cm more than the width. What is the width?",
+     "options": [
+      "7 cm",
+      "9 cm",
+      "8 cm",
+      "10 cm"
+     ],
+     "correctAnswer": "9 cm",
+     "working": "The length is 4 parts more than the width, so each part is 36 / 4 = 9 cm, which is the width."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A bus can carry 48 students. How many buses are needed for 200 students?",
+     "options": [
+      "4",
+      "6",
+      "7",
+      "5"
+     ],
+     "correctAnswer": "5",
+     "working": "200 / 48 = 4 with 8 students left over, so a 5th bus is needed."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A gym has 17 rows of chairs with 24 chairs in each row. 4 rows are moved to another room. How many chairs are left in the gym?",
+     "options": [
+      "312",
+      "302",
+      "308",
+      "318"
+     ],
+     "correctAnswer": "312",
+     "working": "17 - 4 = 13 rows are left, and 13 x 24 = 312 chairs."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "There are 72 cookies. 1/6 are eaten at lunch. At dinner, twice as many cookies are eaten as at lunch. How many cookies are left?",
+     "options": [
+      "32",
+      "34",
+      "36",
+      "38"
+     ],
+     "correctAnswer": "36",
+     "working": "1/6 of 72 is 12 cookies at lunch, and 2 x 12 = 24 at dinner, so 72 - 12 - 24 = 36 cookies are left."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A sprinkler waters every 8 minutes. It waters 6 times in a row. How many minutes pass from the first watering to the sixth?",
+     "options": [
+      "32",
+      "40",
+      "48",
+      "56"
+     ],
+     "correctAnswer": "40",
+     "working": "There are 5 gaps of 8 minutes between the first and sixth watering, and 5 x 8 = 40 minutes."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "A coach has 183 tennis balls. He fills 7 bags with the same number of balls and has 1 ball left over. How many balls are in each bag?",
+     "options": [
+      "24",
+      "25",
+      "27",
+      "26"
+     ],
+     "correctAnswer": "26",
+     "working": "He packs 183 - 1 = 182 balls, and 182 / 7 = 26 balls per bag."
+    }
+   ]
+  },
+  {
+   "testNumber": 6,
+   "title": "Grade 3 Mock Test 6",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A grocer has 6 crates with 14 oranges in each crate. He sells 29 oranges in the morning and 18 in the afternoon. How many oranges are left?",
+     "options": [
+      "33",
+      "37",
+      "35",
+      "39"
+     ],
+     "correctAnswer": "37",
+     "working": "He has 6 x 14 = 84 oranges and sells 29 + 18 = 47, so 84 - 47 = 37 are left."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Continue the pattern: 5, 11, 23, 47, 95, ...",
+     "options": [
+      "191",
+      "181",
+      "189",
+      "195"
+     ],
+     "correctAnswer": "191",
+     "working": "Each number is double the last one plus 1, so the next is 95 x 2 + 1 = 191."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A rectangle has a width of 8 cm. Its length is 1 cm more than its width. What is its area?",
+     "options": [
+      "64 square cm",
+      "70 square cm",
+      "72 square cm",
+      "80 square cm"
+     ],
+     "correctAnswer": "72 square cm",
+     "working": "The length is 8 + 1 = 9 cm, so the area is 9 x 8 = 72 square cm."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Lily has $50. She buys 3 scarves at $8 each and 2 hats at $7 each. She pays with a $50 bill and gets change. She then uses her change to buy $3 snacks. How many snacks can she buy?",
+     "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "correctAnswer": "4",
+     "working": "The scarves and hats cost 3 x $8 + 2 x $7 = $38, so her change is $50 - $38 = $12, and $12 / $3 = 4 snacks."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "What is the 5th multiple of 7?",
+     "options": [
+      "35",
+      "28",
+      "30",
+      "42"
+     ],
+     "correctAnswer": "35",
+     "working": "The multiples of 7 are 7, 14, 21, 28, 35, so the 5th one is 35."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Sara has 36 stickers. She gives 1/4 of them to her friend. How many stickers does Sara keep?",
+     "options": [
+      "24",
+      "25",
+      "27",
+      "30"
+     ],
+     "correctAnswer": "27",
+     "working": "She gives away 1/4 of 36 = 9 stickers, so she keeps 36 - 9 = 27 stickers."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A movie starts at 7:20 PM. It lasts 2 hours 10 minutes, not counting a 15-minute break. The break happens exactly halfway through the movie. What time does the break start?",
+     "options": [
+      "8:15 PM",
+      "8:25 PM",
+      "8:20 PM",
+      "8:30 PM"
+     ],
+     "correctAnswer": "8:25 PM",
+     "working": "Half of 2 hours 10 minutes is 1 hour 5 minutes, and 7:20 PM + 1 hour 5 minutes = 8:25 PM."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A library shelf holds 487 books. 156 are borrowed. The librarian puts 89 books back on the shelf. How many books are missing from the shelf now?",
+     "options": [
+      "57",
+      "62",
+      "72",
+      "67"
+     ],
+     "correctAnswer": "67",
+     "working": "156 - 89 = 67 books are still out, so 67 books are missing from the shelf."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "A square yard has a side of 12 meters. A fence goes around it, but one side already has a wall, so it needs fencing on only 3 sides. How many meters of fencing are needed?",
+     "options": [
+      "36 m",
+      "32 m",
+      "34 m",
+      "38 m"
+     ],
+     "correctAnswer": "36 m",
+     "working": "3 sides need fencing, and 3 x 12 = 36 meters."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "Two numbers add up to 108. One number is 5 times the other. The larger number is shared equally among 6 friends. How much does each friend get?",
+     "options": [
+      "13",
+      "14",
+      "15",
+      "16"
+     ],
+     "correctAnswer": "15",
+     "working": "The larger number is 5/6 of 108 = 90, and 90 / 6 = 15 per friend."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A water tank holds 240 liters. A pump fills 17 liters per minute. How many full minutes does it take before the tank has at least 200 liters?",
+     "options": [
+      "11",
+      "12",
+      "13",
+      "14"
+     ],
+     "correctAnswer": "12",
+     "working": "After 11 minutes there are 11 x 17 = 187 liters, which is not enough, and after 12 minutes there are 204 liters, so it takes 12 minutes."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A school orders 23 boxes with 12 markers in each box. 58 markers are broken and 14 new markers are bought. How many good markers are there?",
+     "options": [
+      "222",
+      "227",
+      "237",
+      "232"
+     ],
+     "correctAnswer": "232",
+     "working": "23 x 12 = 276 markers, and 276 - 58 + 14 = 232 good markers."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A rope is 36 meters long. 1/4 is cut off and then 1/3 of what is left is cut off. How long is the rope now?",
+     "options": [
+      "18 m",
+      "15 m",
+      "16 m",
+      "20 m"
+     ],
+     "correctAnswer": "18 m",
+     "working": "1/4 of 36 is 9 meters, leaving 27 meters, and 1/3 of 27 is 9 meters, so 27 - 9 = 18 meters are left."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "Two trains pass a station every 14 minutes and every 21 minutes. Both trains pass together at 10:00 AM. At what time do they next pass together after 10:00 AM?",
+     "options": [
+      "10:35 AM",
+      "10:49 AM",
+      "10:42 AM",
+      "11:03 AM"
+     ],
+     "correctAnswer": "10:42 AM",
+     "working": "They pass together every 42 minutes, which is the least common multiple of 14 and 21, so the next time is 10:42 AM."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "A baker shares 256 cookies equally among 8 trays. He then eats 4 cookies from each tray. How many cookies are on each tray now?",
+     "options": [
+      "26",
+      "28",
+      "27",
+      "30"
+     ],
+     "correctAnswer": "28",
+     "working": "Each tray starts with 256 / 8 = 32 cookies, and 32 - 4 = 28 cookies are left."
+    }
+   ]
+  },
+  {
+   "testNumber": 7,
+   "title": "Grade 3 Mock Test 7",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A teacher buys 9 packs of pencils with 12 pencils in each pack. She gives 24 pencils to one class and shares the rest equally among 7 groups. How many pencils does each group get?",
+     "options": [
+      "10",
+      "11",
+      "14",
+      "12"
+     ],
+     "correctAnswer": "12",
+     "working": "She has 9 x 12 = 108 pencils, and 108 - 24 = 84 are shared, so each group gets 84 / 7 = 12 pencils."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Find the next number: 90, 81, 72, 63, ...",
+     "options": [
+      "54",
+      "50",
+      "52",
+      "56"
+     ],
+     "correctAnswer": "54",
+     "working": "Each number is 9 less than the one before it, so the next is 63 - 9 = 54."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A juice shop sells bottles of juice for $3 each. The shop has a special offer: buy 2 bottles, get 1 bottle free. Mia takes home 12 bottles. How much does she pay?",
+     "options": [
+      "$18",
+      "$24",
+      "$30",
+      "$36"
+     ],
+     "correctAnswer": "$24",
+     "working": "12 bottles make 4 groups of 3, so she pays for 4 x 2 = 8 bottles, and 8 x $3 = $24."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Sam has $25. He buys a sandwich for $7 and a drink for $3. He then buys a snack that costs twice as much as the drink. How much money does he have left?",
+     "options": [
+      "$7",
+      "$9",
+      "$8",
+      "$11"
+     ],
+     "correctAnswer": "$9",
+     "working": "The snack costs 2 x $3 = $6, so he spends $7 + $3 + $6 = $16, and $25 - $16 = $9 is left."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "Which of these numbers can be divided evenly by both 6 and 8?",
+     "options": [
+      "54",
+      "60",
+      "66",
+      "48"
+     ],
+     "correctAnswer": "48",
+     "working": "48 / 6 = 8 and 48 / 8 = 6, while the other numbers are not divisible by 8."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Which fraction is the largest?",
+     "options": [
+      "5/12",
+      "3/8",
+      "2/5",
+      "7/18"
+     ],
+     "correctAnswer": "5/12",
+     "working": "5/12 is about 0.417, which is larger than 3/8 (0.375), 2/5 (0.4), and 7/18 (about 0.389)."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A train leaves at 9:15 AM and arrives at 12:05 PM. It travels at the same speed the whole way. How long does it take to travel half the distance?",
+     "options": [
+      "1 hour 15 minutes",
+      "1 hour 35 minutes",
+      "1 hour 25 minutes",
+      "1 hour 45 minutes"
+     ],
+     "correctAnswer": "1 hour 25 minutes",
+     "working": "The whole trip is 2 hours 50 minutes, and half of that is 1 hour 25 minutes."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A shop sells 184 toys in the morning and 227 toys in the afternoon. It ends the day with 324 toys. How many toys did it start with?",
+     "options": [
+      "725",
+      "735",
+      "730",
+      "740"
+     ],
+     "correctAnswer": "735",
+     "working": "It sold 184 + 227 = 411 toys, so it started with 324 + 411 = 735 toys."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "A rectangular yard is 20 m long and 12 m wide. Edging is sold in 8-meter rolls that cost $10 each. How many rolls are needed to edge the whole yard?",
+     "options": [
+      "6",
+      "7",
+      "9",
+      "8"
+     ],
+     "correctAnswer": "8",
+     "working": "The perimeter is 2 x (20 + 12) = 64 meters, and 64 / 8 = 8 rolls."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "Two numbers add up to 150. One number is 50 more than the other. What is the smaller number?",
+     "options": [
+      "50",
+      "45",
+      "48",
+      "55"
+     ],
+     "correctAnswer": "50",
+     "working": "Taking away the extra 50 leaves 100, and half of 100 is 50, which is the smaller number."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A cyclist rides 16 miles each day. He wants to ride 200 miles. After 9 days, how many miles does he still need to ride?",
+     "options": [
+      "46",
+      "51",
+      "56",
+      "61"
+     ],
+     "correctAnswer": "56",
+     "working": "After 9 days he has ridden 9 x 16 = 144 miles, so 200 - 144 = 56 miles are left."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A parking lot has 25 rows with 16 cars in each row. The lot is expanded with 5 more rows of 16 cars. How many cars can the lot hold now?",
+     "options": [
+      "460",
+      "480",
+      "470",
+      "490"
+     ],
+     "correctAnswer": "480",
+     "working": "There are 25 + 5 = 30 rows, and 30 x 16 = 480 cars."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "There are 90 students. 1/3 ride the bus and 1/5 walk. How many more students ride the bus than walk?",
+     "options": [
+      "10",
+      "11",
+      "14",
+      "12"
+     ],
+     "correctAnswer": "12",
+     "working": "1/3 of 90 is 30 students on the bus and 1/5 of 90 is 18 students who walk, so 30 - 18 = 12 more ride the bus."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A red light flashes every 9 seconds. Starting right after one flash, how many more times does it flash in the next 1 minute?",
+     "options": [
+      "6",
+      "5",
+      "7",
+      "8"
+     ],
+     "correctAnswer": "6",
+     "working": "1 minute is 60 seconds, and 60 / 9 = 6 with 6 seconds left over, so it flashes 6 more times."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "A class has 167 beads. The teacher puts them into bags of 8. How many full bags can she make?",
+     "options": [
+      "19",
+      "21",
+      "20",
+      "22"
+     ],
+     "correctAnswer": "20",
+     "working": "167 / 8 = 20 with 7 beads left over, so she can make 20 full bags."
+    }
+   ]
+  },
+  {
+   "testNumber": 8,
+   "title": "Grade 3 Mock Test 8",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A florist makes 8 bouquets with 11 flowers in each bouquet. She uses 6 extra flowers for decoration. How many flowers does she use in all?",
+     "options": [
+      "88",
+      "94",
+      "90",
+      "96"
+     ],
+     "correctAnswer": "94",
+     "working": "The bouquets use 8 x 11 = 88 flowers, and 88 + 6 = 94 flowers in all."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "What number comes next? 5, 9, 17, 33, 65, ...",
+     "options": [
+      "121",
+      "125",
+      "133",
+      "129"
+     ],
+     "correctAnswer": "129",
+     "working": "Each number is double the last one minus 1, so the next is 65 x 2 - 1 = 129."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A rectangle has a length of 16 cm and a width of 5 cm. Both the length and the width are doubled. What is the area of the new rectangle?",
+     "options": [
+      "320 square cm",
+      "300 square cm",
+      "310 square cm",
+      "330 square cm"
+     ],
+     "correctAnswer": "320 square cm",
+     "working": "The new rectangle is 32 cm by 10 cm, so its area is 32 x 10 = 320 square cm."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Emma has $80. She buys 5 shirts at $9 each. She uses a $10 coupon. How much money does she have left?",
+     "options": [
+      "$40",
+      "$42",
+      "$45",
+      "$48"
+     ],
+     "correctAnswer": "$45",
+     "working": "The shirts cost 5 x $9 = $45, and the coupon takes off $10, so she pays $35 and has $80 - $35 = $45 left."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "Which of these numbers is a multiple of both 3 and 5?",
+     "options": [
+      "52",
+      "45",
+      "63",
+      "70"
+     ],
+     "correctAnswer": "45",
+     "working": "45 / 3 = 15 and 45 / 5 = 9, while the others fail at least one test."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Which of these fractions is between 1/2 and 3/4?",
+     "options": [
+      "1/3",
+      "4/5",
+      "7/9",
+      "5/8"
+     ],
+     "correctAnswer": "5/8",
+     "working": "5/8 is 0.625, which is between 1/2 and 3/4, while the others are outside that range."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A bake sale starts at 10:30 AM. It is open for 2 hours 15 minutes, not counting a 30-minute lunch break. What time does it end?",
+     "options": [
+      "1:15 PM",
+      "12:45 PM",
+      "1:00 PM",
+      "1:30 PM"
+     ],
+     "correctAnswer": "1:15 PM",
+     "working": "The sale runs for 2 hours 15 minutes plus a 30-minute break, which is 2 hours 45 minutes, so it ends at 1:15 PM."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A museum has 812 visitors in a day. 347 visit in the morning. In the afternoon, 62 fewer visit than in the morning. How many visit in the evening?",
+     "options": [
+      "170",
+      "175",
+      "180",
+      "185"
+     ],
+     "correctAnswer": "180",
+     "working": "The afternoon has 347 - 62 = 285 visitors, so the evening has 812 - 347 - 285 = 180 visitors."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "A square sandbox has a perimeter of 44 feet. What is the length of one side?",
+     "options": [
+      "10 feet",
+      "11 feet",
+      "12 feet",
+      "13 feet"
+     ],
+     "correctAnswer": "11 feet",
+     "working": "44 / 4 = 11 feet per side."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "Two numbers add up to 140. The larger number is 6 times the smaller. What is the difference between the two numbers?",
+     "options": [
+      "90",
+      "95",
+      "105",
+      "100"
+     ],
+     "correctAnswer": "100",
+     "working": "The smaller number is 140 / 7 = 20 and the larger is 6 x 20 = 120, so the difference is 120 - 20 = 100."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A rope is 180 cm long. Sara cuts it into pieces that are 12 cm long. How many pieces does she get?",
+     "options": [
+      "15",
+      "13",
+      "14",
+      "16"
+     ],
+     "correctAnswer": "15",
+     "working": "180 / 12 = 15 pieces."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A factory makes 28 toys every hour. How many toys does it make in 9 hours if it stops for 1 hour for lunch?",
+     "options": [
+      "208",
+      "216",
+      "224",
+      "232"
+     ],
+     "correctAnswer": "224",
+     "working": "It works for 9 - 1 = 8 hours, and 8 x 28 = 224 toys."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A pizza has 16 slices. Jake eats 3/8 of the pizza. His friend eats 2 more slices than Jake. How many slices are left?",
+     "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "correctAnswer": "2",
+     "working": "Jake eats 3/8 of 16 = 6 slices and his friend eats 8 slices, so 16 - 6 - 8 = 2 slices are left."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A bell rings every 18 minutes and a whistle blows every 24 minutes. They sound together at noon. How many minutes pass before the whistle has blown 4 times after noon?",
+     "options": [
+      "72",
+      "84",
+      "108",
+      "96"
+     ],
+     "correctAnswer": "96",
+     "working": "The whistle blows at 24, 48, 72, and 96 minutes after noon, so the 4th blow is 96 minutes later."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "There are 219 crayons to share equally among 6 boxes. How many crayons are left over after filling the boxes equally?",
+     "options": [
+      "3",
+      "2",
+      "4",
+      "5"
+     ],
+     "correctAnswer": "3",
+     "working": "219 / 6 = 36 with 3 left over, so 3 crayons are left over."
+    }
+   ]
+  }
+ ]
+}

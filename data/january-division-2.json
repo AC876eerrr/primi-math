@@ -1,0 +1,182 @@
+[
+ {
+  "problemNumber": 1,
+  "prompt": "What is the remainder when 3¹⁰⁰ + 5¹⁰⁰ is divided by 8?",
+  "options": [
+   "0",
+   "2",
+   "6",
+   "4"
+  ],
+  "correctAnswer": "2",
+  "working": "3² = 9 ≡ 1 (mod 8), so 3¹⁰⁰ ≡ 1 (mod 8). 5² = 25 ≡ 1 (mod 8), so 5¹⁰⁰ ≡ 1 (mod 8). The sum is ≡ 1 + 1 = 2 (mod 8)."
+ },
+ {
+  "problemNumber": 2,
+  "prompt": "How many 4-digit numbers can be formed using the digits 1, 2, 3, 4, 5, each used at most once, if the number must be divisible by 4?",
+  "options": [
+   "30",
+   "18",
+   "36",
+   "24"
+  ],
+  "correctAnswer": "24",
+  "working": "The last two digits must form a multiple of 4 using two different digits from 1 to 5: 12, 24, 32 or 52 — 4 choices. For each, the first two digits can be any 2 of the remaining 3 digits in any order: 3 × 2 = 6 choices. Total: 4 × 6 = 24."
+ },
+ {
+  "problemNumber": 3,
+  "prompt": "How many ordered pairs (x, y) of positive integers satisfy x + y = 20 and gcd(x, y) = 4?",
+  "options": [
+   "4",
+   "3",
+   "6",
+   "5"
+  ],
+  "correctAnswer": "4",
+  "working": "Write x = 4a and y = 4b. Then a + b = 5 with gcd(a, b) = 1: (1, 4), (2, 3), (3, 2) and (4, 1) — 4 pairs."
+ },
+ {
+  "problemNumber": 4,
+  "prompt": "How many integers between 1 and 500 are NOT divisible by 3, 5, or 7?",
+  "options": [
+   "231",
+   "229",
+   "228",
+   "230"
+  ],
+  "correctAnswer": "229",
+  "working": "By inclusion–exclusion, 166 + 100 + 71 − 33 − 23 − 14 + 4 = 271 numbers are divisible by at least one of 3, 5, 7. So 500 − 271 = 229 are divisible by none of them."
+ },
+ {
+  "problemNumber": 5,
+  "prompt": "What is the sum of all three-digit numbers that are palindromes and divisible by 11?",
+  "options": [
+   "4400",
+   "4000",
+   "4440",
+   "4800"
+  ],
+  "correctAnswer": "4400",
+  "working": "A palindrome aba is divisible by 11 exactly when 2a − b is 0 or 11, giving 121, 242, 363, 484, 616, 737, 858 and 979. Their sum is 4400."
+ },
+ {
+  "problemNumber": 6,
+  "prompt": "What is the units digit of 2¹ + 2² + ··· + 2²⁰?",
+  "options": [
+   "2",
+   "0",
+   "6",
+   "4"
+  ],
+  "correctAnswer": "0",
+  "working": "The units digits of the powers of 2 repeat 2, 4, 8, 6. Each group of four consecutive powers adds to a number ending in 0 (2 + 4 + 8 + 6 = 20). The 20 powers form 5 such groups, so the total ends in 0."
+ },
+ {
+  "problemNumber": 7,
+  "prompt": "A committee of 3 people is chosen from 6 men and 4 women. How many committees have at least one man and at least one woman?",
+  "options": [
+   "120",
+   "100",
+   "96",
+   "90"
+  ],
+  "correctAnswer": "96",
+  "working": "There are C(10, 3) = 120 committees in all. Subtract the 20 all-men committees and the 4 all-women committees: 120 − 20 − 4 = 96."
+ },
+ {
+  "problemNumber": 8,
+  "prompt": "Find the sum of all positive integers n ≤ 100 such that n² − 1 is divisible by 24.",
+  "options": [
+   "1600",
+   "1633",
+   "1700",
+   "1666"
+  ],
+  "correctAnswer": "1633",
+  "working": "n² ≡ 1 (mod 24) exactly when n is odd and not divisible by 3, that is, when gcd(n, 24) = 1. The 33 such numbers up to 100 add to 1633."
+ },
+ {
+  "problemNumber": 9,
+  "prompt": "How many pairs (x, y) of nonnegative integers satisfy x² + y² = 65?",
+  "options": [
+   "6",
+   "2",
+   "8",
+   "4"
+  ],
+  "correctAnswer": "4",
+  "working": "65 = 1² + 8² = 4² + 7², and these are the only ways to write 65 as a sum of two squares. The pairs are (1, 8), (8, 1), (4, 7) and (7, 4)."
+ },
+ {
+  "problemNumber": 10,
+  "prompt": "How many real numbers x satisfy |x − 1| + |x − 2| + |x − 3| = 4?",
+  "options": [
+   "4",
+   "1",
+   "2",
+   "3"
+  ],
+  "correctAnswer": "2",
+  "working": "The sum is smallest (2) at x = 2 and is 3 at both x = 1 and x = 3, so the value 4 is reached once on each side: x = 2/3 and x = 10/3. Check: |−1/3| + |−4/3| + |−7/3| = 4, and likewise for 10/3."
+ },
+ {
+  "problemNumber": 11,
+  "prompt": "A function f satisfies f(1) = 2 and f(n + 1) = 2f(n) + 1 for all positive integers n. What is f(10)?",
+  "options": [
+   "1535",
+   "1023",
+   "2047",
+   "3071"
+  ],
+  "correctAnswer": "1535",
+  "working": "Adding 1 to both sides gives f(n + 1) + 1 = 2(f(n) + 1), so f(n) + 1 = 3 · 2ⁿ⁻¹ and f(n) = 3 · 2ⁿ⁻¹ − 1. Hence f(10) = 3 · 512 − 1 = 1535."
+ },
+ {
+  "problemNumber": 12,
+  "prompt": "In triangle ABC, AB = 7, BC = 8 and CA = 9. The angle bisector from A meets BC at D. What is the length of AD?",
+  "options": [
+   "3√5",
+   "7/2",
+   "3√21/2",
+   "2√21"
+  ],
+  "correctAnswer": "3√21/2",
+  "working": "The bisector divides BC in the ratio AB : AC = 7 : 9, so BD = 7/2 and DC = 9/2. By the angle-bisector length formula, AD² = AB · AC − BD · DC = 63 − 63/4 = 189/4, so AD = 3√21/2."
+ },
+ {
+  "problemNumber": 13,
+  "prompt": "What is the greatest common divisor of 2¹⁰⁰ − 1 and 2⁶⁰ − 1?",
+  "options": [
+   "1048575",
+   "1048573",
+   "524287",
+   "2097151"
+  ],
+  "correctAnswer": "1048575",
+  "working": "The rule is gcd(2ᵃ − 1, 2ᵇ − 1) = 2ᵐ − 1, where m = gcd(a, b). Since gcd(100, 60) = 20, the answer is 2²⁰ − 1 = 1048575."
+ },
+ {
+  "problemNumber": 14,
+  "prompt": "How many integers x satisfy |x² − 5x| < 6?",
+  "options": [
+   "6",
+   "3",
+   "5",
+   "4"
+  ],
+  "correctAnswer": "4",
+  "working": "−6 < x² − 5x < 6 gives −1 < x < 6 from the right-hand inequality, and x < 2 or x > 3 from the left-hand one. The integers are 0, 1, 4 and 5 — 4 in all."
+ },
+ {
+  "problemNumber": 15,
+  "prompt": "What is the largest power of 2 that divides 3¹⁰⁰ − 1?",
+  "options": [
+   "64",
+   "8",
+   "16",
+   "32"
+  ],
+  "correctAnswer": "16",
+  "working": "By the lifting-the-exponent lemma, v₂(3¹⁰⁰ − 1) = v₂(3 − 1) + v₂(3 + 1) + v₂(100) − 1 = 1 + 2 + 2 − 1 = 4. So the largest power of 2 dividing it is 2⁴ = 16. (Indeed 3¹⁰⁰ − 1 ≡ 16 mod 32.)"
+ }
+]

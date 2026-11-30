@@ -1,0 +1,185 @@
+{
+ "grade": 7,
+ "problems": [
+  {
+   "grade": 7,
+   "problemNumber": 1,
+   "prompt": "What is the units digit of 3^2027 + 7^2027?",
+   "options": [
+    "0",
+    "2",
+    "4",
+    "6"
+   ],
+   "correctAnswer": "0"
+  },
+  {
+   "grade": 7,
+   "problemNumber": 2,
+   "prompt": "How many 3-digit numbers have digits that multiply to 12?",
+   "options": [
+    "12",
+    "15",
+    "18",
+    "21"
+   ],
+   "correctAnswer": "15"
+  },
+  {
+   "grade": 7,
+   "problemNumber": 3,
+   "prompt": "A triangle has sides 5, 7, and 8. What is the length of the median drawn to the side of length 8?",
+   "options": [
+    "\u221a19",
+    "\u221a21",
+    "\u221a23",
+    "5"
+   ],
+   "correctAnswer": "\u221a21"
+  },
+  {
+   "grade": 7,
+   "problemNumber": 4,
+   "prompt": "How many pairs of positive integers (a, b) satisfy 1/a + 1/b = 1/6?",
+   "options": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "correctAnswer": "9"
+  },
+  {
+   "grade": 7,
+   "problemNumber": 5,
+   "prompt": "How many positive integers n make n\u00b2 + 3n + 2 a prime number?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "correctAnswer": "0"
+  },
+  {
+   "grade": 7,
+   "problemNumber": 6,
+   "prompt": "A fair coin is flipped repeatedly until the first head appears. What is the probability that it takes an odd number of flips?",
+   "options": [
+    "1/2",
+    "2/3",
+    "3/4",
+    "5/8"
+   ],
+   "correctAnswer": "2/3"
+  },
+  {
+   "grade": 7,
+   "problemNumber": 7,
+   "prompt": "A rectangle is cut along a diagonal into two right triangles with legs 5 and 12. What is the area of the largest circle that can fit inside one of these triangles?",
+   "options": [
+    "2\u03c0",
+    "4\u03c0",
+    "6\u03c0",
+    "9\u03c0"
+   ],
+   "correctAnswer": "4\u03c0"
+  },
+  {
+   "grade": 7,
+   "problemNumber": 8,
+   "prompt": "What is the sum of the first 50 terms of the sequence 1, 4, 9, 16, 25, ...?",
+   "options": [
+    "42,925",
+    "42,750",
+    "43,100",
+    "42,500"
+   ],
+   "correctAnswer": "42,925"
+  },
+  {
+   "grade": 7,
+   "problemNumber": 9,
+   "prompt": "How many positive integers less than 1000 are divisible by 6, 10, or 15?",
+   "options": [
+    "260",
+    "265",
+    "270",
+    "275"
+   ],
+   "correctAnswer": "265"
+  },
+  {
+   "grade": 7,
+   "problemNumber": 10,
+   "prompt": "What is the value of \u221a(6 + \u221a(6 + \u221a(6 + ...))), where the square roots continue forever?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "6"
+   ],
+   "correctAnswer": "3"
+  },
+  {
+   "grade": 7,
+   "problemNumber": 11,
+   "prompt": "In triangle ABC, AB = AC = 10 and BC = 12. What is the radius of the circle passing through A, B, and C?",
+   "options": [
+    "6",
+    "25/4",
+    "13/2",
+    "7"
+   ],
+   "correctAnswer": "25/4"
+  },
+  {
+   "grade": 7,
+   "problemNumber": 12,
+   "prompt": "How many 5-digit numbers have digits in non-decreasing order (each digit is at least as large as the one before it)?",
+   "options": [
+    "1287",
+    "1260",
+    "1320",
+    "1001"
+   ],
+   "correctAnswer": "1287"
+  },
+  {
+   "grade": 7,
+   "problemNumber": 13,
+   "prompt": "What is the units digit of 1! + 2! + 3! + ... + 100!?",
+   "options": [
+    "0",
+    "3",
+    "5",
+    "7"
+   ],
+   "correctAnswer": "3"
+  },
+  {
+   "grade": 7,
+   "problemNumber": 14,
+   "prompt": "What is the smallest positive integer that leaves a remainder of 2 when divided by 3, a remainder of 3 when divided by 5, and a remainder of 2 when divided by 7?",
+   "options": [
+    "23",
+    "37",
+    "44",
+    "58"
+   ],
+   "correctAnswer": "23"
+  },
+  {
+   "grade": 7,
+   "problemNumber": 15,
+   "prompt": "The sum of the first n terms of the sequence 2, 5, 8, 11, ... is 610. What is n?",
+   "options": [
+    "18",
+    "19",
+    "20",
+    "21"
+   ],
+   "correctAnswer": "20"
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "grade": 6,
+ "problems": [
+  {
+   "grade": 6,
+   "problemNumber": 1,
+   "prompt": "The ratio of red to blue marbles is 4:7. There are 55 marbles in all. How many more blue marbles than red marbles are there?",
+   "options": [
+    "10",
+    "12",
+    "15",
+    "20"
+   ],
+   "correctAnswer": "15"
+  },
+  {
+   "grade": 6,
+   "problemNumber": 2,
+   "prompt": "What is the value of (\u22128) \u00d7 3 \u2212 (\u22124) \u00d7 (\u22125)?",
+   "options": [
+    "\u221244",
+    "\u22124",
+    "4",
+    "44"
+   ],
+   "correctAnswer": "\u221244"
+  },
+  {
+   "grade": 6,
+   "problemNumber": 3,
+   "prompt": "Solve for x: 5x \u2212 9 = 2x + 12.",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "correctAnswer": "7"
+  },
+  {
+   "grade": 6,
+   "problemNumber": 4,
+   "prompt": "A car uses 9 gallons of gas to travel 315 miles. How far can it travel on 14 gallons?",
+   "options": [
+    "460 miles",
+    "475 miles",
+    "490 miles",
+    "505 miles"
+   ],
+   "correctAnswer": "490 miles"
+  },
+  {
+   "grade": 6,
+   "problemNumber": 5,
+   "prompt": "A circle has a circumference of 88 cm. What is its area? Use \u03c0 \u2248 22/7.",
+   "options": [
+    "600 square cm",
+    "616 square cm",
+    "624 square cm",
+    "640 square cm"
+   ],
+   "correctAnswer": "616 square cm"
+  },
+  {
+   "grade": 6,
+   "problemNumber": 6,
+   "prompt": "3/7 of a number is 45. What is 5/7 of the same number?",
+   "options": [
+    "65",
+    "70",
+    "75",
+    "80"
+   ],
+   "correctAnswer": "75"
+  },
+  {
+   "grade": 6,
+   "problemNumber": 7,
+   "prompt": "Three buses leave together. One returns every 18 minutes, one every 24 minutes, and one every 30 minutes. After how many minutes do they all meet again?",
+   "options": [
+    "240 minutes",
+    "300 minutes",
+    "360 minutes",
+    "420 minutes"
+   ],
+   "correctAnswer": "360 minutes"
+  },
+  {
+   "grade": 6,
+   "problemNumber": 8,
+   "prompt": "In a triangle, the angles are in the ratio 1:2:3. What is the largest angle?",
+   "options": [
+    "60\u00b0",
+    "75\u00b0",
+    "90\u00b0",
+    "120\u00b0"
+   ],
+   "correctAnswer": "90\u00b0"
+  },
+  {
+   "grade": 6,
+   "problemNumber": 9,
+   "prompt": "What is the value of 3 \u00d7 (2\u2074 \u2212 6) \u00f7 5?",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "8"
+   ],
+   "correctAnswer": "6"
+  },
+  {
+   "grade": 6,
+   "problemNumber": 10,
+   "prompt": "A jacket costs $120. The price is increased by 15% and then reduced by 15%. What is the final price?",
+   "options": [
+    "$117.30",
+    "$118",
+    "$120",
+    "$121.50"
+   ],
+   "correctAnswer": "$117.30"
+  },
+  {
+   "grade": 6,
+   "problemNumber": 11,
+   "prompt": "How many integers between \u221212 and 12 are divisible by 5?",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "correctAnswer": "5"
+  },
+  {
+   "grade": 6,
+   "problemNumber": 12,
+   "prompt": "The mean of 6 numbers is 30. Five of the numbers are 22, 28, 34, 36, and 40. What is the sixth number?",
+   "options": [
+    "18",
+    "20",
+    "22",
+    "24"
+   ],
+   "correctAnswer": "20"
+  },
+  {
+   "grade": 6,
+   "problemNumber": 13,
+   "prompt": "A rectangular prism has a length of 9 cm, a width of 8 cm, and a volume of 432 cubic cm. What is its height?",
+   "options": [
+    "5 cm",
+    "6 cm",
+    "7 cm",
+    "8 cm"
+   ],
+   "correctAnswer": "6 cm"
+  },
+  {
+   "grade": 6,
+   "problemNumber": 14,
+   "prompt": "If 6 machines can finish a job in 10 hours, how long would 15 machines take at the same rate?",
+   "options": [
+    "3 hours",
+    "4 hours",
+    "5 hours",
+    "6 hours"
+   ],
+   "correctAnswer": "4 hours"
+  },
+  {
+   "grade": 6,
+   "problemNumber": 15,
+   "prompt": "What is the sum of all the multiples of 7 from 7 to 70?",
+   "options": [
+    "350",
+    "365",
+    "385",
+    "420"
+   ],
+   "correctAnswer": "385"
+  }
+ ]
+}

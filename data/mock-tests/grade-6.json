@@ -1,0 +1,1493 @@
+{
+ "grade": 6,
+ "tests": [
+  {
+   "testNumber": 1,
+   "title": "Grade 6 Mock Test 1",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "The ratio of red to blue to green marbles in a bag is 2:3:5. There are 200 marbles in all. How many green marbles are there?",
+     "options": [
+      "60",
+      "100",
+      "80",
+      "120"
+     ],
+     "correctAnswer": "100",
+     "working": "The parts total 2+3+5=10, so each part is 200/10=20 marbles. Green is 5 parts: 5x20=100."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "The temperature at midnight was -4\u00b0C. It dropped by 9 degrees overnight and then rose by 5 degrees in the morning. What was the temperature in the morning?",
+     "options": [
+      "-10\u00b0C",
+      "-8\u00b0C",
+      "-6\u00b0C",
+      "0\u00b0C"
+     ],
+     "correctAnswer": "-8\u00b0C",
+     "working": "-4-9=-13, and -13+5=-8, so the morning temperature was -8\u00b0C."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "Solve for x: 3(x + 5) = 42.",
+     "options": [
+      "7",
+      "11",
+      "9",
+      "12"
+     ],
+     "correctAnswer": "9",
+     "working": "Divide both sides by 3 to get x+5=14, so x=14-5=9."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Pack A has 12 pens for $9.60 and Pack B has 20 pens for $15.00. How much cheaper is one pen from Pack B than one pen from Pack A?",
+     "options": [
+      "$0.10",
+      "$0.05",
+      "$0.20",
+      "$0.02"
+     ],
+     "correctAnswer": "$0.05",
+     "working": "Pack A costs $9.60/12=$0.80 per pen and Pack B costs $15.00/20=$0.75 per pen, a difference of $0.80-$0.75=$0.05."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "What is the area of a semicircle with radius 7 cm? Use \u03c0 \u2248 22/7.",
+     "options": [
+      "70 square cm",
+      "77 square cm",
+      "154 square cm",
+      "84 square cm"
+     ],
+     "correctAnswer": "77 square cm",
+     "working": "A full circle has area (22/7)x7x7=154 square cm, so half of it is 154/2=77 square cm."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Maya has $96. She spends 3/8 of it on a book, then gives 1/3 of what remains to her brother. How much money does she have left?",
+     "options": [
+      "$36",
+      "$40",
+      "$32",
+      "$48"
+     ],
+     "correctAnswer": "$40",
+     "working": "She spends (3/8)x96=$36, leaving $60. She gives (1/3)x60=$20 away, leaving $60-$20=$40."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A rectangular floor is 48 cm long and 36 cm wide. It is to be covered with identical square tiles with no cutting. What is the greatest possible side length of a tile?",
+     "options": [
+      "6 cm",
+      "12 cm",
+      "9 cm",
+      "18 cm"
+     ],
+     "correctAnswer": "12 cm",
+     "working": "The tile side must divide both 48 and 36, and the greatest common divisor of 48 and 36 is 12 cm."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "In an isosceles triangle, the vertex angle is 50\u00b0. What is the measure of each base angle?",
+     "options": [
+      "50\u00b0",
+      "65\u00b0",
+      "80\u00b0",
+      "60\u00b0"
+     ],
+     "correctAnswer": "65\u00b0",
+     "working": "The base angles are equal and sum with the vertex angle to 180\u00b0, so each is (180-50)/2=65\u00b0."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "What is the value of 2⁵ - 3 \u00d7 4 + 9?",
+     "options": [
+      "23",
+      "29",
+      "27",
+      "35"
+     ],
+     "correctAnswer": "29",
+     "working": "2⁵=32 and 3x4=12, so the expression is 32-12+9=29."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "After a 20% discount, a pair of shoes costs $64. What was the original price?",
+     "options": [
+      "$72",
+      "$80",
+      "$76",
+      "$84"
+     ],
+     "correctAnswer": "$80",
+     "working": "The sale price is 80% of the original, so the original is $64/0.80=$80."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "What is the distance between -18 and 7 on a number line?",
+     "options": [
+      "26",
+      "11",
+      "25",
+      "18"
+     ],
+     "correctAnswer": "25",
+     "working": "The distance is 7-(-18)=7+18=25 units."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "What is the median of 7, 12, 9, 15, 11, 8, and 14?",
+     "options": [
+      "9",
+      "11",
+      "10",
+      "12"
+     ],
+     "correctAnswer": "11",
+     "working": "In order the numbers are 7, 8, 9, 11, 12, 14, 15, and the middle value is 11."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A rectangular prism is 5 cm long, 4 cm wide, and 3 cm high. What is its surface area?",
+     "options": [
+      "82 square cm",
+      "94 square cm",
+      "120 square cm",
+      "90 square cm"
+     ],
+     "correctAnswer": "94 square cm",
+     "working": "The surface area is 2(5x4+4x3+5x3)=2(20+12+15)=2x47=94 square cm."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A recipe uses 4 cups of flour to make 24 muffins. How many muffins can be made with 7 cups of flour at the same rate?",
+     "options": [
+      "36",
+      "42",
+      "40",
+      "48"
+     ],
+     "correctAnswer": "42",
+     "working": "Each cup makes 24/4=6 muffins, so 7 cups make 7x6=42 muffins."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "Liam deposits $600 in a savings account that pays 4% simple interest per year. How much interest will he earn in 5 years?",
+     "options": [
+      "$100",
+      "$120",
+      "$140",
+      "$240"
+     ],
+     "correctAnswer": "$120",
+     "working": "Simple interest is $600 x 0.04 x 5 = $120."
+    }
+   ]
+  },
+  {
+   "testNumber": 2,
+   "title": "Grade 6 Mock Test 2",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "The ratio of red to blue counters is 3:5. There are 16 more blue counters than red counters. How many counters are there in all?",
+     "options": [
+      "56",
+      "64",
+      "60",
+      "72"
+     ],
+     "correctAnswer": "64",
+     "working": "The difference is 5-3=2 parts, equal to 16, so each part is 8. The total is 3+5=8 parts, or 8x8=64."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "What is the value of (-6)² - 2³ \u00d7 3?",
+     "options": [
+      "6",
+      "18",
+      "12",
+      "24"
+     ],
+     "correctAnswer": "12",
+     "working": "(-6)²=36 and 2³ˣ³=8x3=24, so the value is 36-24=12."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "Solve for x: x/4 + 7 = 13.",
+     "options": [
+      "20",
+      "24",
+      "22",
+      "28"
+     ],
+     "correctAnswer": "24",
+     "working": "Subtract 7 to get x/4=6, then multiply by 4 to get x=24."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A train travels 240 km in 3 hours. At the same speed, how long will it take to travel 400 km?",
+     "options": [
+      "4 hours",
+      "5 hours",
+      "6 hours",
+      "4.5 hours"
+     ],
+     "correctAnswer": "5 hours",
+     "working": "The speed is 240/3=80 km/h, so 400 km takes 400/80=5 hours."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "A circle has a diameter of 14 cm. What is its circumference? Use \u03c0 \u2248 22/7.",
+     "options": [
+      "38 cm",
+      "42 cm",
+      "44 cm",
+      "48 cm"
+     ],
+     "correctAnswer": "44 cm",
+     "working": "The circumference is \u03c0d=(22/7)x14=44 cm."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Apples cost $2.75 per kilogram. How much do 4.8 kilograms cost?",
+     "options": [
+      "$13.20",
+      "$12.80",
+      "$13.60",
+      "$14.00"
+     ],
+     "correctAnswer": "$13.20",
+     "working": "4.8x2.75=13.20, so the cost is $13.20."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A bag of rice lasts 18 days for 6 people. At the same rate, how many days will the same bag last for 9 people?",
+     "options": [
+      "10 days",
+      "12 days",
+      "14 days",
+      "27 days"
+     ],
+     "correctAnswer": "12 days",
+     "working": "The rice provides 6x18=108 person-days of food, so for 9 people it lasts 108/9=12 days."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A parallelogram has an area of 96 square cm and a base of 16 cm. What is its height?",
+     "options": [
+      "5 cm",
+      "7 cm",
+      "6 cm",
+      "8 cm"
+     ],
+     "correctAnswer": "6 cm",
+     "working": "Area = base x height, so height = 96/16=6 cm."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "What is the value of (3³ - 2⁴) \u00d7 2 + 5?",
+     "options": [
+      "21",
+      "27",
+      "32",
+      "25"
+     ],
+     "correctAnswer": "27",
+     "working": "3³=27 and 2⁴=16, so (27-16)x2+5=11x2+5=27."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "A town's population of 2,500 increases by 12%. What is the new population?",
+     "options": [
+      "2,700",
+      "2,800",
+      "2,750",
+      "2,900"
+     ],
+     "correctAnswer": "2,800",
+     "working": "The increase is 12% of 2,500, which is 300, so the new population is 2,500+300=2,800."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A diver is 32 metres below sea level. She rises 18 metres and then descends 7 metres. What is her final position relative to sea level?",
+     "options": [
+      "-25 m",
+      "-18 m",
+      "-21 m",
+      "-7 m"
+     ],
+     "correctAnswer": "-21 m",
+     "working": "Her position is -32+18-7=-21, so she is 21 metres below sea level."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "The mean of 5 test scores is 80. A sixth test score is 92. What is the mean of all 6 scores?",
+     "options": [
+      "80",
+      "82",
+      "84",
+      "81"
+     ],
+     "correctAnswer": "82",
+     "working": "The first 5 scores total 5x80=400. Adding 92 gives 492, and 492/6=82."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A box is 4.5 cm long, 2 cm wide, and 3 cm high. What is its volume?",
+     "options": [
+      "27 cubic cm",
+      "24 cubic cm",
+      "25.5 cubic cm",
+      "30 cubic cm"
+     ],
+     "correctAnswer": "27 cubic cm",
+     "working": "Volume = 4.5x2x3=27 cubic cm."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "On a map, 1 cm represents 8 km. How far apart are two towns that are 5.5 cm apart on the map?",
+     "options": [
+      "40 km",
+      "44 km",
+      "48 km",
+      "42 km"
+     ],
+     "correctAnswer": "44 km",
+     "working": "5.5x8=44, so the towns are 44 km apart."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "What is the largest two-digit number divisible by both 3 and 7?",
+     "options": [
+      "77",
+      "91",
+      "84",
+      "98"
+     ],
+     "correctAnswer": "84",
+     "working": "A number divisible by both 3 and 7 is a multiple of 21. The multiples are 21, 42, 63, 84, and the largest two-digit one is 84."
+    }
+   ]
+  },
+  {
+   "testNumber": 3,
+   "title": "Grade 6 Mock Test 3",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A rectangle has length to width in the ratio 5:3 and a perimeter of 64 m. What is its length?",
+     "options": [
+      "16 m",
+      "20 m",
+      "24 m",
+      "18 m"
+     ],
+     "correctAnswer": "20 m",
+     "working": "The perimeter is 2x(5+3)=16 parts, so each part is 64/16=4 m and the length is 5x4=20 m."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "What is the value of |-15| + |8| - |-3|?",
+     "options": [
+      "10",
+      "23",
+      "20",
+      "26"
+     ],
+     "correctAnswer": "20",
+     "working": "|-15|=15, |8|=8 and |-3|=3, so the value is 15+8-3=20."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "Solve for x: 6x - 17 = 25.",
+     "options": [
+      "5",
+      "7",
+      "9",
+      "6"
+     ],
+     "correctAnswer": "7",
+     "working": "Add 17 to get 6x=42, then divide by 6 to get x=7."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Car A travels 180 km in 2.5 hours and Car B travels 210 km in 3 hours. By how many km/h is the faster car faster?",
+     "options": [
+      "1 km/h",
+      "3 km/h",
+      "2 km/h",
+      "5 km/h"
+     ],
+     "correctAnswer": "2 km/h",
+     "working": "Car A travels at 180/2.5=72 km/h and Car B at 210/3=70 km/h, so A is faster by 72-70=2 km/h."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "A trapezoid has bases of 8 cm and 14 cm and a height of 6 cm. What is its area?",
+     "options": [
+      "66 square cm",
+      "60 square cm",
+      "72 square cm",
+      "84 square cm"
+     ],
+     "correctAnswer": "66 square cm",
+     "working": "The area is (8+14)/2 x 6 = 11x6=66 square cm."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "How many bags of 2/5 kg can be filled from 6 kg of rice?",
+     "options": [
+      "12",
+      "18",
+      "15",
+      "20"
+     ],
+     "correctAnswer": "15",
+     "working": "6 divided by 2/5 is 6x5/2=15 bags."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "In the number 5_2, the missing digit makes the number divisible by 3. What is the smallest possible missing digit?",
+     "options": [
+      "2",
+      "1",
+      "4",
+      "5"
+     ],
+     "correctAnswer": "2",
+     "working": "The digit sum 5+d+2 must be a multiple of 3, so d can be 2, 5, or 8, and the smallest is 2."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "An angle measures 38\u00b0. By how much does its supplement exceed its complement?",
+     "options": [
+      "80\u00b0",
+      "90\u00b0",
+      "95\u00b0",
+      "85\u00b0"
+     ],
+     "correctAnswer": "90\u00b0",
+     "working": "Its supplement is 180-38=142\u00b0 and its complement is 90-38=52\u00b0, so the difference is 142-52=90\u00b0."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "What is the value of 12.5 - 2.5 \u00d7 3 + 4?",
+     "options": [
+      "7",
+      "9",
+      "11",
+      "8"
+     ],
+     "correctAnswer": "9",
+     "working": "Multiply first: 2.5x3=7.5, so the value is 12.5-7.5+4=9."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "What is 65% of 340?",
+     "options": [
+      "221",
+      "204",
+      "212",
+      "238"
+     ],
+     "correctAnswer": "221",
+     "working": "65% of 340 is 0.65x340=221."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "What is the value of (-6) \u00d7 4 - (-8)?",
+     "options": [
+      "-32",
+      "-16",
+      "-8",
+      "-24"
+     ],
+     "correctAnswer": "-16",
+     "working": "(-6)x4=-24 and subtracting -8 adds 8, so -24+8=-16."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "What is the mode of 12, 18, 15, 21, 18, 24, 15, and 18?",
+     "options": [
+      "15",
+      "21",
+      "18",
+      "24"
+     ],
+     "correctAnswer": "18",
+     "working": "18 appears three times, more often than any other value, so it is the mode."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A rectangle has a perimeter of 54 cm and a length of 17 cm. What is its width?",
+     "options": [
+      "8 cm",
+      "10 cm",
+      "12 cm",
+      "9 cm"
+     ],
+     "correctAnswer": "10 cm",
+     "working": "Half the perimeter is 54/2=27 cm, so the width is 27-17=10 cm."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A tank holds 180 litres. Water flows in at 15 litres per minute. How many minutes does it take to fill the tank?",
+     "options": [
+      "10 minutes",
+      "14 minutes",
+      "12 minutes",
+      "15 minutes"
+     ],
+     "correctAnswer": "12 minutes",
+     "working": "180/15=12, so it takes 12 minutes."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "What is the value of 2⁶ \u00f7 4 + 3²?",
+     "options": [
+      "20",
+      "25",
+      "28",
+      "23"
+     ],
+     "correctAnswer": "25",
+     "working": "2⁶=64, so 64/4=16, and 3²=9, giving 16+9=25."
+    }
+   ]
+  },
+  {
+   "testNumber": 4,
+   "title": "Grade 6 Mock Test 4",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "The ratio of apples to oranges in a basket is 3:2. If there are 18 apples, how many oranges are there?",
+     "options": [
+      "9",
+      "15",
+      "12",
+      "18"
+     ],
+     "correctAnswer": "12",
+     "working": "Each ratio part is 18/3=6 fruit, so the oranges are 2x6=12."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "What is the value of (-3)³ + (-2)⁴?",
+     "options": [
+      "11",
+      "-11",
+      "43",
+      "-43"
+     ],
+     "correctAnswer": "-11",
+     "working": "(-3)³=-27 and (-2)⁴=16, so the sum is -27+16=-11."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "Evaluate 4m - 3n when m = 7 and n = 5.",
+     "options": [
+      "13",
+      "11",
+      "15",
+      "19"
+     ],
+     "correctAnswer": "13",
+     "working": "4x7-3x5=28-15=13."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "8 notebooks cost $20. How much do 15 notebooks cost at the same rate?",
+     "options": [
+      "$35",
+      "$37.50",
+      "$40",
+      "$36.50"
+     ],
+     "correctAnswer": "$37.50",
+     "working": "Each notebook costs $20/8=$2.50, so 15 cost 15x$2.50=$37.50."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "A circle has a radius of 10 cm. What is its area? Use \u03c0 \u2248 3.14.",
+     "options": [
+      "300 square cm",
+      "320 square cm",
+      "314 square cm",
+      "628 square cm"
+     ],
+     "correctAnswer": "314 square cm",
+     "working": "The area is 3.14x10x10=314 square cm."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "What is 5/6 of 72 minus 1/4 of 72?",
+     "options": [
+      "36",
+      "40",
+      "48",
+      "42"
+     ],
+     "correctAnswer": "42",
+     "working": "5/6 of 72 is 60 and 1/4 of 72 is 18, so 60-18=42."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "What is the sum of all the prime numbers between 10 and 30?",
+     "options": [
+      "112",
+      "98",
+      "104",
+      "120"
+     ],
+     "correctAnswer": "112",
+     "working": "The primes are 11, 13, 17, 19, 23, and 29, and their sum is 11+13+17+19+23+29=112."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "Three angles on a straight line measure 65\u00b0, 48\u00b0, and x\u00b0. What is x?",
+     "options": [
+      "57\u00b0",
+      "63\u00b0",
+      "72\u00b0",
+      "67\u00b0"
+     ],
+     "correctAnswer": "67\u00b0",
+     "working": "Angles on a straight line sum to 180\u00b0, so x=180-65-48=67."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "What is the value of 5 \u00d7 (18 - 3²) \u00f7 3?",
+     "options": [
+      "12",
+      "18",
+      "15",
+      "21"
+     ],
+     "correctAnswer": "15",
+     "working": "3²=9, so 18-9=9, and 5x9/3=45/3=15."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "A jacket costs $250. Its price is reduced by 18%. What is the new price?",
+     "options": [
+      "$195",
+      "$200",
+      "$215",
+      "$205"
+     ],
+     "correctAnswer": "$205",
+     "working": "The reduction is 18% of $250, which is $45, so the new price is $250-$45=$205."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "What is the distance between the points (2, 5) and (2, -3) on a coordinate plane?",
+     "options": [
+      "8 units",
+      "2 units",
+      "6 units",
+      "10 units"
+     ],
+     "correctAnswer": "8 units",
+     "working": "The points share x=2, so the distance is |5-(-3)|=8 units."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A square card of side 10 cm has a circle of radius 5 cm cut out of its centre. What is the area of the remaining card? Use \u03c0 \u2248 3.14.",
+     "options": [
+      "20.5 square cm",
+      "21.5 square cm",
+      "22.5 square cm",
+      "31.5 square cm"
+     ],
+     "correctAnswer": "21.5 square cm",
+     "working": "The square is 10x10=100 square cm and the circle is 3.14x5x5=78.5 square cm, so the remaining area is 100-78.5=21.5 square cm."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A triangular prism has a triangular base of 8 cm and height 6 cm, and the prism is 10 cm long. What is its volume?",
+     "options": [
+      "240 cubic cm",
+      "200 cubic cm",
+      "220 cubic cm",
+      "260 cubic cm"
+     ],
+     "correctAnswer": "240 cubic cm",
+     "working": "The triangle has area (8x6)/2=24 square cm, and 24x10=240 cubic cm."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A 2 m pole casts a 3 m shadow. At the same time, a tree casts a 12 m shadow. How tall is the tree?",
+     "options": [
+      "6 m",
+      "7 m",
+      "9 m",
+      "8 m"
+     ],
+     "correctAnswer": "8 m",
+     "working": "The shadow is 12/3=4 times as long, so the tree is 2x4=8 m tall."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "What is the greatest common divisor of 54 and 72?",
+     "options": [
+      "18",
+      "6",
+      "9",
+      "12"
+     ],
+     "correctAnswer": "18",
+     "working": "The common divisors are 1, 2, 3, 6, 9, and 18, so the greatest is 18."
+    }
+   ]
+  },
+  {
+   "testNumber": 5,
+   "title": "Grade 6 Mock Test 5",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "Two squares have side lengths in the ratio 2:3. What is the ratio of their areas?",
+     "options": [
+      "2:3",
+      "9:4",
+      "3:2",
+      "4:9"
+     ],
+     "correctAnswer": "4:9",
+     "working": "If the sides are 2 and 3 units, the areas are 4 and 9 square units, so the area ratio is 4:9."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "What is the value of (-8) \u00d7 5 \u00f7 (-4) + (-3)?",
+     "options": [
+      "5",
+      "10",
+      "7",
+      "13"
+     ],
+     "correctAnswer": "7",
+     "working": "(-8)x5=-40, and -40/(-4)=10, so 10+(-3)=7."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "Evaluate a² + 2b when a = 6 and b = 7.",
+     "options": [
+      "44",
+      "46",
+      "52",
+      "50"
+     ],
+     "correctAnswer": "50",
+     "working": "6²+2x7=36+14=50."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A cyclist rides 84 km at a steady speed of 28 km/h. How long does the ride take?",
+     "options": [
+      "2.5 hours",
+      "3.5 hours",
+      "3 hours",
+      "4 hours"
+     ],
+     "correctAnswer": "3 hours",
+     "working": "Time = distance/speed = 84/28=3 hours."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "What is the area of a quarter circle with radius 8 cm? Use \u03c0 \u2248 3.14.",
+     "options": [
+      "50.24 square cm",
+      "48.16 square cm",
+      "52.32 square cm",
+      "100.48 square cm"
+     ],
+     "correctAnswer": "50.24 square cm",
+     "working": "A full circle has area 3.14x8x8=200.96 square cm, and a quarter of that is 200.96/4=50.24 square cm."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "What is 2 3/4 + 1 5/6?",
+     "options": [
+      "4 1/12",
+      "4 2/3",
+      "4 7/12",
+      "5 1/12"
+     ],
+     "correctAnswer": "4 7/12",
+     "working": "2 3/4=33/12 and 1 5/6=22/12, so the sum is 55/12=4 7/12."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "What is the largest perfect square less than 200?",
+     "options": [
+      "169",
+      "180",
+      "199",
+      "196"
+     ],
+     "correctAnswer": "196",
+     "working": "14²=196 and 15²=225, so the largest perfect square below 200 is 196."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A quadrilateral has angles of 85\u00b0, 95\u00b0, and 110\u00b0. What is the fourth angle?",
+     "options": [
+      "70\u00b0",
+      "60\u00b0",
+      "65\u00b0",
+      "80\u00b0"
+     ],
+     "correctAnswer": "70\u00b0",
+     "working": "The angles of a quadrilateral sum to 360\u00b0, so the fourth is 360-85-95-110=70\u00b0."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "What is the value of (48 - 12) \u00f7 6 + 7 \u00d7 3?",
+     "options": [
+      "24",
+      "25",
+      "30",
+      "27"
+     ],
+     "correctAnswer": "27",
+     "working": "(48-12)/6=6 and 7x3=21, so the value is 6+21=27."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "A number increases from 80 to 100. What is the percent increase?",
+     "options": [
+      "20%",
+      "30%",
+      "25%",
+      "80%"
+     ],
+     "correctAnswer": "25%",
+     "working": "The increase is 20, and 20/80=0.25, which is 25%."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "What is the next term in the sequence -8, -3, 2, 7, ...?",
+     "options": [
+      "10",
+      "11",
+      "14",
+      "12"
+     ],
+     "correctAnswer": "12",
+     "working": "Each term increases by 5, so the next term is 7+5=12."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "The mean of 5 numbers is 24. What is the sum of the 5 numbers?",
+     "options": [
+      "120",
+      "100",
+      "110",
+      "125"
+     ],
+     "correctAnswer": "120",
+     "working": "The sum is the mean times the count: 24x5=120."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "What is the volume of a cube with side length 6 cm?",
+     "options": [
+      "36 cubic cm",
+      "108 cubic cm",
+      "324 cubic cm",
+      "216 cubic cm"
+     ],
+     "correctAnswer": "216 cubic cm",
+     "working": "The volume is 6x6x6=216 cubic cm."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "6 workers can build 24 metres of fence in a day. How many metres can 10 workers build in a day at the same rate?",
+     "options": [
+      "40 m",
+      "36 m",
+      "38 m",
+      "44 m"
+     ],
+     "correctAnswer": "40 m",
+     "working": "Each worker builds 24/6=4 metres, so 10 workers build 10x4=40 metres."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "Sara has 4 shirts, 3 pairs of pants, and 2 hats. How many different outfits of one shirt, one pair of pants, and one hat can she make?",
+     "options": [
+      "24",
+      "9",
+      "12",
+      "18"
+     ],
+     "correctAnswer": "24",
+     "working": "By the counting principle, the number of outfits is 4x3x2=24."
+    }
+   ]
+  },
+  {
+   "testNumber": 6,
+   "title": "Grade 6 Mock Test 6",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "The ratio of red counters to all counters in a box is 5:12. If there are 30 red counters, how many counters are there in all?",
+     "options": [
+      "60",
+      "66",
+      "80",
+      "72"
+     ],
+     "correctAnswer": "72",
+     "working": "Each part is 30/5=6 counters, so all 12 parts total 12x6=72 counters."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "What is the value of (-7) \u00d7 (-6) - (-5) \u00d7 4?",
+     "options": [
+      "62",
+      "22",
+      "42",
+      "82"
+     ],
+     "correctAnswer": "62",
+     "working": "(-7)x(-6)=42 and (-5)x4=-20, so 42-(-20)=42+20=62."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "Three concert tickets plus a $5 booking fee cost $47 in total. How much does one ticket cost?",
+     "options": [
+      "$12",
+      "$13",
+      "$16",
+      "$14"
+     ],
+     "correctAnswer": "$14",
+     "working": "The tickets alone cost $47-$5=$42, so one ticket costs $42/3=$14."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Ben reads 180 pages in 4.5 hours. At the same rate, how many pages can he read in 7 hours?",
+     "options": [
+      "280",
+      "260",
+      "270",
+      "300"
+     ],
+     "correctAnswer": "280",
+     "working": "His rate is 180/4.5=40 pages per hour, so in 7 hours he reads 7x40=280 pages."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "A circle has an area of 154 square cm. What is its circumference? Use \u03c0 \u2248 22/7.",
+     "options": [
+      "40 cm",
+      "42 cm",
+      "48 cm",
+      "44 cm"
+     ],
+     "correctAnswer": "44 cm",
+     "working": "From area \u03c0r²=154, r²=49 so r=7 cm, and the circumference is 2x(22/7)x7=44 cm."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "What is 2/3 of 3/4 of 48?",
+     "options": [
+      "24",
+      "18",
+      "20",
+      "28"
+     ],
+     "correctAnswer": "24",
+     "working": "3/4 of 48 is 36, and 2/3 of 36 is 24."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "The prime factorization of 360 is 2³ \u00d7 3² \u00d7 5¹. What is the sum of the exponents in this factorization?",
+     "options": [
+      "5",
+      "7",
+      "6",
+      "8"
+     ],
+     "correctAnswer": "6",
+     "working": "The exponents are 3, 2, and 1, and 3+2+1=6."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A shape is made of a rectangle 10 cm by 6 cm with a triangle of base 10 cm and height 4 cm on top of it. What is the total area?",
+     "options": [
+      "70 square cm",
+      "75 square cm",
+      "90 square cm",
+      "80 square cm"
+     ],
+     "correctAnswer": "80 square cm",
+     "working": "The rectangle is 10x6=60 square cm and the triangle is (10x4)/2=20 square cm, for a total of 80 square cm."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "What is the value of (2/3 + 1/6) \u00d7 12?",
+     "options": [
+      "8",
+      "9",
+      "12",
+      "10"
+     ],
+     "correctAnswer": "10",
+     "working": "2/3+1/6=5/6, and (5/6)x12=10."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "A restaurant bill is $60. Maya leaves a 15% tip. What is the total amount she pays?",
+     "options": [
+      "$69",
+      "$66",
+      "$68",
+      "$72"
+     ],
+     "correctAnswer": "$69",
+     "working": "The tip is 15% of $60, which is $9, so the total is $60+$9=$69."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "The temperature in one city is -12\u00b0C and in another it is 18\u00b0C. What is the difference between the two temperatures?",
+     "options": [
+      "6\u00b0",
+      "18\u00b0",
+      "32\u00b0",
+      "30\u00b0"
+     ],
+     "correctAnswer": "30\u00b0",
+     "working": "The difference is 18-(-12)=18+12=30 degrees."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A bag contains 5 red, 3 blue, and 4 green marbles. What is the probability of picking a red marble at random?",
+     "options": [
+      "1/3",
+      "5/7",
+      "5/12",
+      "1/2"
+     ],
+     "correctAnswer": "5/12",
+     "working": "There are 5 red marbles out of 5+3+4=12 in total, so the probability is 5/12."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A rectangle on a coordinate plane has vertices (1, 2), (7, 2), (7, 5), and (1, 5). What is its perimeter?",
+     "options": [
+      "18 units",
+      "16 units",
+      "20 units",
+      "24 units"
+     ],
+     "correctAnswer": "18 units",
+     "working": "The length is 7-1=6 units and the width is 5-2=3 units, so the perimeter is 2(6+3)=18 units."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A painter paints 3 rooms in 5 hours. At the same rate, how long will it take to paint 9 rooms?",
+     "options": [
+      "12 hours",
+      "14 hours",
+      "18 hours",
+      "15 hours"
+     ],
+     "correctAnswer": "15 hours",
+     "working": "9 rooms is 3 times as many as 3 rooms, so it takes 3x5=15 hours."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "Mia can paint a fence in 6 hours and Noah can paint the same fence in 3 hours. Working together, how long will it take them to paint the fence?",
+     "options": [
+      "2 hours",
+      "3 hours",
+      "4 hours",
+      "4.5 hours"
+     ],
+     "correctAnswer": "2 hours",
+     "working": "In one hour Mia paints 1/6 of the fence and Noah paints 1/3, so together they paint 1/6+1/3=1/2 of it per hour, taking 2 hours."
+    }
+   ]
+  },
+  {
+   "testNumber": 7,
+   "title": "Grade 6 Mock Test 7",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "Two numbers are in the ratio 3:4 and their product is 48. What is the larger number?",
+     "options": [
+      "6",
+      "10",
+      "8",
+      "12"
+     ],
+     "correctAnswer": "8",
+     "working": "Write the numbers as 3k and 4k. Then 3k x 4k = 12k² = 48, so k²=4, k=2, and the larger number is 4x2=8."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Which of these values is the largest: -3², (-3)², 2³, or -2⁴?",
+     "options": [
+      "-3\u00b2",
+      "2\u00b3",
+      "-2\u2074",
+      "(-3)\u00b2"
+     ],
+     "correctAnswer": "(-3)\u00b2",
+     "working": "-3²=-9, (-3)²=9, 2³=8, and -2⁴=-16, so the largest is (-3)²=9."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A rectangle has length 3x cm and width x cm. Its perimeter is 48 cm. What is x?",
+     "options": [
+      "4",
+      "5",
+      "8",
+      "6"
+     ],
+     "correctAnswer": "6",
+     "working": "The perimeter is 2(3x+x)=8x, so 8x=48 and x=6."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A cyclist rides 60 km to a town at 30 km/h and returns the same 60 km at 20 km/h. What is the average speed for the whole trip?",
+     "options": [
+      "25 km/h",
+      "30 km/h",
+      "24 km/h",
+      "40 km/h"
+     ],
+     "correctAnswer": "24 km/h",
+     "working": "The trip takes 60/30=2 hours one way and 60/20=3 hours back, so the average speed is 120 km/5 hours=24 km/h."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "What is the perimeter of a semicircle with radius 7 cm? Use \u03c0 \u2248 22/7.",
+     "options": [
+      "36 cm",
+      "33 cm",
+      "44 cm",
+      "50 cm"
+     ],
+     "correctAnswer": "36 cm",
+     "working": "Half the circumference is (1/2)x2x(22/7)x7=22 cm, and adding the diameter of 14 cm gives 22+14=36 cm."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "A ribbon 12.6 metres long is cut into pieces of 0.6 metres each. How many pieces are there?",
+     "options": [
+      "19",
+      "20",
+      "23",
+      "21"
+     ],
+     "correctAnswer": "21",
+     "working": "12.6/0.6=21 pieces."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "What is the value of 5³ - 4³?",
+     "options": [
+      "61",
+      "51",
+      "57",
+      "65"
+     ],
+     "correctAnswer": "61",
+     "working": "5³=125 and 4³=64, so 125-64=61."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "An angle's supplement is three times its complement. What is the angle?",
+     "options": [
+      "36\u00b0",
+      "54\u00b0",
+      "45\u00b0",
+      "60\u00b0"
+     ],
+     "correctAnswer": "45\u00b0",
+     "working": "If the angle is x, then 180-x=3(90-x). Solving gives 2x=90, so x=45\u00b0."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "Simplify 5x + 3x - 2x and evaluate it when x = 4.",
+     "options": [
+      "20",
+      "22",
+      "28",
+      "24"
+     ],
+     "correctAnswer": "24",
+     "working": "5x+3x-2x=6x, and 6x4=24."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "A salesperson earns an 8% commission on $1,250 of sales. How much commission does she earn?",
+     "options": [
+      "$100",
+      "$80",
+      "$90",
+      "$120"
+     ],
+     "correctAnswer": "$100",
+     "working": "8% of $1,250 is 0.08x1,250=$100."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "On a number line, point A is at -14. Point B is 9 units to the right of A, and point C is 20 units to the right of B. Where is point C?",
+     "options": [
+      "5",
+      "11",
+      "20",
+      "15"
+     ],
+     "correctAnswer": "15",
+     "working": "B is at -14+9=-5, and C is at -5+20=15."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A shop sold 12, 18, 15, 21, and 24 notebooks from Monday to Friday. How many notebooks did it sell in total that week?",
+     "options": [
+      "90",
+      "84",
+      "88",
+      "96"
+     ],
+     "correctAnswer": "90",
+     "working": "12+18+15+21+24=90 notebooks."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A rectangle is 15 cm long and 9 cm wide. If its length is increased by 3 cm, by how much does its area increase?",
+     "options": [
+      "27 square cm",
+      "24 square cm",
+      "30 square cm",
+      "36 square cm"
+     ],
+     "correctAnswer": "27 square cm",
+     "working": "The original area is 15 x 9 = 135 square cm. The new length is 18 cm, so the new area is 18 x 9 = 162 square cm. The increase is 162 - 135 = 27 square cm."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A triangle has sides 6 cm, 8 cm, and 10 cm. A similar triangle has a shortest side of 9 cm. What is its longest side?",
+     "options": [
+      "12 cm",
+      "14 cm",
+      "18 cm",
+      "15 cm"
+     ],
+     "correctAnswer": "15 cm",
+     "working": "The scale factor is 9/6=1.5, so the longest side is 10x1.5=15 cm."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "What is the product of the first five prime numbers?",
+     "options": [
+      "1155",
+      "2730",
+      "2310",
+      "3003"
+     ],
+     "correctAnswer": "2310",
+     "working": "The first five primes are 2, 3, 5, 7, and 11, and 2x3x5x7x11=2310."
+    }
+   ]
+  },
+  {
+   "testNumber": 8,
+   "title": "Grade 6 Mock Test 8",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "The ratio of red to blue to green beads is 2:3:4. There are 12 more green beads than red beads. How many beads are there in all?",
+     "options": [
+      "45",
+      "48",
+      "60",
+      "54"
+     ],
+     "correctAnswer": "54",
+     "working": "Green exceeds red by 4-2=2 parts, equal to 12, so each part is 6. The total is 2+3+4=9 parts, or 9x6=54."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "What is the value of (-8) \u00d7 3 + (-5) \u00d7 (-6)?",
+     "options": [
+      "6",
+      "-6",
+      "0",
+      "30"
+     ],
+     "correctAnswer": "6",
+     "working": "(-8)x3=-24 and (-5)x(-6)=30, so -24+30=6."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "The sum of three consecutive whole numbers is 51. What is the smallest of the three?",
+     "options": [
+      "15",
+      "17",
+      "16",
+      "18"
+     ],
+     "correctAnswer": "16",
+     "working": "The middle number is 51/3=17, so the three numbers are 16, 17, and 18, and the smallest is 16."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A film starts at 2:45 PM and ends at 5:20 PM. How long is the film?",
+     "options": [
+      "2 hours 25 minutes",
+      "2 hours 30 minutes",
+      "2 hours 45 minutes",
+      "2 hours 35 minutes"
+     ],
+     "correctAnswer": "2 hours 35 minutes",
+     "working": "From 2:45 PM to 5:00 PM is 2 hours 15 minutes, plus 20 more minutes to 5:20 PM, giving 2 hours 35 minutes."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "A shopkeeper buys 12 pens for $36 and sells each pen for $4. How much profit does he make in total?",
+     "options": [
+      "$8",
+      "$10",
+      "$12",
+      "$16"
+     ],
+     "correctAnswer": "$12",
+     "working": "He sells the pens for 12x$4=$48, so his profit is $48-$36=$12."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Solve for x: 2/3 x = 24.",
+     "options": [
+      "30",
+      "32",
+      "40",
+      "36"
+     ],
+     "correctAnswer": "36",
+     "working": "Multiply both sides by 3/2: x=24x3/2=36."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "What is the sum of all the factors of 12?",
+     "options": [
+      "28",
+      "24",
+      "26",
+      "30"
+     ],
+     "correctAnswer": "28",
+     "working": "The factors are 1, 2, 3, 4, 6, and 12, and their sum is 1+2+3+4+6+12=28."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "In triangle ABC, angle C is 90\u00b0 and angle A is twice angle B. What is the measure of angle A?",
+     "options": [
+      "45\u00b0",
+      "55\u00b0",
+      "75\u00b0",
+      "60\u00b0"
+     ],
+     "correctAnswer": "60\u00b0",
+     "working": "Angles A and B sum to 90\u00b0, and A=2B, so 3B=90, B=30\u00b0 and A=60\u00b0."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "Solve for x: 2.5x = 17.5.",
+     "options": [
+      "7",
+      "5",
+      "6",
+      "8"
+     ],
+     "correctAnswer": "7",
+     "working": "Divide both sides by 2.5: x=17.5/2.5=7."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "Leo spends 35% of his $240 allowance. How much does he have left?",
+     "options": [
+      "$144",
+      "$152",
+      "$168",
+      "$156"
+     ],
+     "correctAnswer": "$156",
+     "working": "He keeps 100%-35%=65% of $240, which is 0.65x240=$156."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "The numbers -5, 2, -9, 0, and 7 are arranged in order from smallest to largest. What is the middle number?",
+     "options": [
+      "-5",
+      "2",
+      "0",
+      "7"
+     ],
+     "correctAnswer": "0",
+     "working": "In order they are -9, -5, 0, 2, 7, and the middle value is 0."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "Two fair dice are rolled. What is the probability that the sum is 7?",
+     "options": [
+      "1/6",
+      "1/9",
+      "5/36",
+      "7/36"
+     ],
+     "correctAnswer": "1/6",
+     "working": "There are 6 ways to get a sum of 7 out of 36 equally likely outcomes, so the probability is 6/36=1/6."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "The sum of two numbers is 84 and their difference is 16. What is the larger number?",
+     "options": [
+      "48",
+      "50",
+      "52",
+      "58"
+     ],
+     "correctAnswer": "50",
+     "working": "The larger number is (84+16)/2=100/2=50."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A cyclist rides 18 km in 45 minutes. What is her speed in km/h?",
+     "options": [
+      "24 km/h",
+      "20 km/h",
+      "22 km/h",
+      "27 km/h"
+     ],
+     "correctAnswer": "24 km/h",
+     "working": "45 minutes is 0.75 hours, so the speed is 18/0.75=24 km/h."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "Six people are at a party. If every pair shakes hands exactly once, how many handshakes are there?",
+     "options": [
+      "12",
+      "18",
+      "15",
+      "21"
+     ],
+     "correctAnswer": "15",
+     "working": "Each of the 6 people shakes hands with 5 others, giving 6x5=30, but each handshake is counted twice, so there are 30/2=15 handshakes."
+    }
+   ]
+  }
+ ]
+}

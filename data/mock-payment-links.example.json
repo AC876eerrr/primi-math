@@ -1,0 +1,56 @@
+// Example Stripe Payment Links for the mock tests.
+// Copy this file to mock-payment-links.json and replace each value with the
+// real Payment Link URL for that test (from the Stripe dashboard:
+// Products > Payment Links > Create payment link).
+//   cp data/mock-payment-links.example.json data/mock-payment-links.json
+//
+// The shop sells 20 division mock tests at $2.99 each (10 per division)
+// plus TWO $25 bundles, one per division — 22 Payment Links in total:
+//   - 20 x $2.99, one per test: d1-m1 … d1-m10 (Division 1, grades 3-5),
+//     d2-m1 … d2-m10 (Division 2, grades 6-8)
+//   - 2 x $25.00, the bundles: "bundle-d1" (all 10 Division 1 tests),
+//     "bundle-d2" (all 10 Division 2 tests)
+//
+// Rules:
+// - Only https://buy.stripe.com/... or https://checkout.stripe.com/...
+//   URLs are accepted; anything else is ignored (the test stays on
+//   "Payment setup coming soon").
+// - Each Payment Link's "After payment" confirmation page MUST point at:
+//     <BASE_URL>/mock-success.html?test=<test id>
+//   e.g. https://primi-math.onrender.com/mock-success.html?test=d1-m1
+//   and for the bundles:
+//     https://primi-math.onrender.com/mock-success.html?test=bundle-d1
+//     https://primi-math.onrender.com/mock-success.html?test=bundle-d2
+//   That page records the purchase when the buyer returns from Stripe.
+//   (A bundle return records the bundle AND all 10 tests in that
+//   division on the account.)
+// - A test (or a bundle) with no entry here cannot be bought: its Buy
+//   button shows "Payment setup coming soon" and no charge can happen.
+// - Links are read fresh on every shop/buy request, so adding a link
+//   takes effect without restarting the server.
+// - Do NOT commit mock-payment-links.json (it is git-ignored). Only this
+//   example file is committed.
+{
+  "d1-m1": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "d1-m2": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "d1-m3": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "d1-m4": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "d1-m5": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "d1-m6": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "d1-m7": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "d1-m8": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "d1-m9": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "d1-m10": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "d2-m1": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "d2-m2": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "d2-m3": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "d2-m4": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "d2-m5": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "d2-m6": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "d2-m7": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "d2-m8": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "d2-m9": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "d2-m10": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "bundle-d1": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "bundle-d2": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK"
+}

@@ -1,0 +1,185 @@
+{
+ "grade": 4,
+ "problems": [
+  {
+   "grade": 4,
+   "problemNumber": 1,
+   "prompt": "Two ropes are 36 meters and 48 meters long. They are cut into equal pieces as long as possible, with no rope left over. How long is each piece?",
+   "options": [
+    "8 meters",
+    "10 meters",
+    "12 meters",
+    "16 meters"
+   ],
+   "correctAnswer": "12 meters"
+  },
+  {
+   "grade": 4,
+   "problemNumber": 2,
+   "prompt": "A rectangular garden has an area of 480 square meters and a length of 30 meters. What is its perimeter?",
+   "options": [
+    "88 meters",
+    "90 meters",
+    "92 meters",
+    "96 meters"
+   ],
+   "correctAnswer": "92 meters"
+  },
+  {
+   "grade": 4,
+   "problemNumber": 3,
+   "prompt": "A jug holds 5/6 liter of juice. Mia pours out 2/5 of it. How much juice is left in the jug?",
+   "options": [
+    "1/3 liter",
+    "1/2 liter",
+    "2/3 liter",
+    "5/12 liter"
+   ],
+   "correctAnswer": "1/2 liter"
+  },
+  {
+   "grade": 4,
+   "problemNumber": 4,
+   "prompt": "A baker packs 1,000 cookies into boxes of 16. How many full boxes can he pack?",
+   "options": [
+    "60",
+    "61",
+    "62",
+    "63"
+   ],
+   "correctAnswer": "62"
+  },
+  {
+   "grade": 4,
+   "problemNumber": 5,
+   "prompt": "Buses leave every 15 minutes and trains leave every 20 minutes. They leave together at 8:00 AM. When do they next leave together?",
+   "options": [
+    "8:45 AM",
+    "9:00 AM",
+    "9:15 AM",
+    "9:30 AM"
+   ],
+   "correctAnswer": "9:00 AM"
+  },
+  {
+   "grade": 4,
+   "problemNumber": 6,
+   "prompt": "A ribbon is 12.5 meters long. Sara cuts off 3 pieces, each 2.4 meters long. How much ribbon is left?",
+   "options": [
+    "5.1 meters",
+    "5.3 meters",
+    "5.5 meters",
+    "5.7 meters"
+   ],
+   "correctAnswer": "5.3 meters"
+  },
+  {
+   "grade": 4,
+   "problemNumber": 7,
+   "prompt": "What is the sum of the first 12 even numbers: 2 + 4 + 6 + ... + 24?",
+   "options": [
+    "144",
+    "150",
+    "156",
+    "168"
+   ],
+   "correctAnswer": "156"
+  },
+  {
+   "grade": 4,
+   "problemNumber": 8,
+   "prompt": "437 students are going on a trip. Each bus holds 45 students. How many buses are needed?",
+   "options": [
+    "9",
+    "10",
+    "11",
+    "12"
+   ],
+   "correctAnswer": "10"
+  },
+  {
+   "grade": 4,
+   "problemNumber": 9,
+   "prompt": "What is 13\u00b2 \u2212 7\u00b2?",
+   "options": [
+    "110",
+    "120",
+    "130",
+    "140"
+   ],
+   "correctAnswer": "120"
+  },
+  {
+   "grade": 4,
+   "problemNumber": 10,
+   "prompt": "A clock shows 2:15. What time will it be in 3 hours 50 minutes?",
+   "options": [
+    "5:55",
+    "6:05",
+    "6:15",
+    "6:25"
+   ],
+   "correctAnswer": "6:05"
+  },
+  {
+   "grade": 4,
+   "problemNumber": 11,
+   "prompt": "A rectangle has a perimeter of 54 cm and a length of 17 cm. What is its area?",
+   "options": [
+    "160 square cm",
+    "170 square cm",
+    "180 square cm",
+    "190 square cm"
+   ],
+   "correctAnswer": "170 square cm"
+  },
+  {
+   "grade": 4,
+   "problemNumber": 12,
+   "prompt": "3/5 of 85 is how much more than 1/4 of 60?",
+   "options": [
+    "32",
+    "34",
+    "36",
+    "38"
+   ],
+   "correctAnswer": "36"
+  },
+  {
+   "grade": 4,
+   "problemNumber": 13,
+   "prompt": "Which is the largest?",
+   "options": [
+    "0.65",
+    "2/3",
+    "7/10",
+    "0.6"
+   ],
+   "correctAnswer": "7/10"
+  },
+  {
+   "grade": 4,
+   "problemNumber": 14,
+   "prompt": "A cyclist rides 18 miles in 2 hours, then 30 miles in 3 hours. What is her average speed for the whole trip?",
+   "options": [
+    "9 mph",
+    "9.5 mph",
+    "9.6 mph",
+    "10 mph"
+   ],
+   "correctAnswer": "9.6 mph"
+  },
+  {
+   "grade": 4,
+   "problemNumber": 15,
+   "prompt": "How many 3-digit numbers can be made using the digits 1, 4, 6, and 9 if each digit can be used only once and the number must be even?",
+   "options": [
+    "10",
+    "12",
+    "16",
+    "24"
+   ],
+   "correctAnswer": "12"
+  }
+ ]
+}
