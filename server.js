@@ -20,7 +20,8 @@ const bcrypt = require('bcryptjs');
 const db = require('./db');
 const schedule = require('./schedule');
 const { createSessionStore } = require('./session-store');
-const { runRollover } = require('./scripts/rollover');
+const { runRollover, advanceContest } = require('./scripts/rollover');
+const email = require('./lib/email');
 const { loadProblemData, DEFAULT_FILE } = require('./scripts/seed-problems');
 const { loadAllMockFiles, MOCK_DIR } = require('./scripts/seed-mock-tests');
 
@@ -138,10 +139,10 @@ function submittedResult(sess) {
 }
 
 // Auto-submit an in-progress session whose time ran out (or a manual submit).
-async function autoSubmit(sess, signup) {
+async function autoSubmit(sess, user) {
   const answers = parseAnswersJson(sess.answers_json);
   const divisionProblems = await db.getProblemsByDivision(
-    signup.division || db.divisionForGrade(signup.grade)
+    user.division || db.divisionForGrade(user.grade)
   );
   const score = scoreAnswers(answers, divisionProblems);
   const startedMs = Date.parse(sess.started_at);
@@ -244,26 +245,30 @@ async function main() {
   });
   app.use('/api/register', authLimiter);
   app.use('/api/portal/login', authLimiter);
+  app.use('/api/portal/resend-confirmation', authLimiter);
+  app.use('/api/portal/forgot-username', authLimiter);
+  app.use('/api/portal/forgot-password', authLimiter);
+  app.use('/api/portal/reset-password', authLimiter);
   app.use('/api/organizer/login', authLimiter);
 
   // ---------- auth helpers ----------
-  async function currentSignup(req) {
+  async function currentUser(req) {
     const id = req.session && req.session.signupId;
     if (!id) return null;
-    return db.findSignupById(id);
+    return db.findUserById(id);
   }
   const requireLogin = ah(async (req, res, next) => {
-    const signup = await currentSignup(req);
-    if (!signup) return fail(res, 401, 'Please log in first.');
-    req.signup = signup;
+    const user = await currentUser(req);
+    if (!user) return fail(res, 401, 'Please log in first.');
+    req.user = user;
     next();
   });
   const requireOrganizer = (req, res, next) => {
     if (!req.session || !req.session.organizer) return fail(res, 401, 'Organizer login required.');
     next();
   };
-  async function testStatusFor(signup) {
-    const sess = await db.findSessionBySignup(signup.id);
+  async function testStatusFor(user) {
+    const sess = await db.findSessionBySignup(user.id);
     if (!sess) return null;
     if (sess.submitted_at) {
       return {
@@ -280,15 +285,15 @@ async function main() {
       prizeDisqualified: sess.prize_disqualified ? 1 : 0,
     };
   }
-  function publicStudent(signup) {
-    const division = signup.division || db.divisionForGrade(signup.grade);
+  function publicStudent(user) {
+    const division = user.division || db.divisionForGrade(user.grade);
     return {
-      id: signup.id,
-      studentName: signup.student_name,
-      grade: signup.grade,
+      id: user.id,
+      studentName: user.student_name,
+      grade: user.grade,
       division,
       divisionLabel: division === 'division-1' ? 'Division 1' : 'Division 2',
-      username: signup.username,
+      username: user.username,
     };
   }
 
@@ -318,13 +323,49 @@ async function main() {
 
   // ---------- registration ----------
   const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  // Whole years of age on dateStr (YYYY-MM-DD); null for bad input.
+  function ageOnDate(birthdate, dateStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(birthdate || ''));
+    if (!m) return null;
+    const by = Number(m[1]);
+    const bm = Number(m[2]);
+    const bd = Number(m[3]);
+    if (bm < 1 || bm > 12 || bd < 1 || bd > 31) return null;
+    const [y, mo, d] = String(dateStr).split('-').map(Number);
+    const born = new Date(Date.UTC(by, bm - 1, bd));
+    if (born.getUTCFullYear() !== by || born.getUTCMonth() !== bm - 1 || born.getUTCDate() !== bd) return null;
+    let age = y - by;
+    if (mo < bm || (mo === bm && d < bd)) age--;
+    return age;
+  }
+  // Grade g is normally age g+5 on contest day (grade 3 is about 8,
+  // grade 8 is about 13); allow one year either side so a young or old
+  // student for their grade still passes. This is a sanity check against
+  // a high-schooler registering as a 3rd grader — grade proof at prize
+  // time (see grade verification) is the real enforcement.
+  function gradeMatchesAge(grade, birthdate, contestDate) {
+    const age = ageOnDate(birthdate, contestDate);
+    if (age == null || age < 5 || age > 18) return false;
+    const expected = grade + 5;
+    return age >= expected - 1 && age <= expected + 1;
+  }
+  function fmtLongDate(dateStr) {
+    const [y, m, d] = String(dateStr).split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
+    });
+  }
   app.post(
     '/api/register',
     ah(async (req, res) => {
       const body = req.body || {};
       const studentName = String(body.studentName || '').trim();
       const grade = Number(body.grade);
-      const email = String(body.email || '').trim();
+      const parentEmail = String(body.parentEmail || '').trim();
+      const studentEmail = String(body.studentEmail || '').trim();
+      const birthdate = String(body.birthdate || '').trim();
+      const school = String(body.school || '').trim();
       const username = String(body.username || '').trim();
       const password = String(body.password || '');
       const nameParts = studentName.split(/\s+/).filter(Boolean);
@@ -334,8 +375,21 @@ async function main() {
       if (!Number.isInteger(grade) || grade < 3 || grade > 8) {
         return fail(res, 400, 'Grade must be a whole number from 3 to 8.');
       }
-      if (email !== '' && !email.includes('@')) {
-        return fail(res, 400, 'Email must contain "@" — or leave it blank.');
+      if (!EMAIL_RE.test(parentEmail)) {
+        return fail(res, 400, 'Parent email: please enter a valid email address.');
+      }
+      if (!EMAIL_RE.test(studentEmail)) {
+        return fail(res, 400, 'Student email: please enter a valid email address. It can be the same as the parent email.');
+      }
+      if (!birthdate || ageOnDate(birthdate, await db.getContestKey()) == null) {
+        return fail(res, 400, 'Birthdate: please enter a valid date.');
+      }
+      const contestDate = await db.getContestKey();
+      if (!gradeMatchesAge(grade, birthdate, contestDate)) {
+        return fail(res, 400, 'That grade does not match the birthdate — please check both. (Grade 3 is about age 8, grade 8 is about age 13 on contest day.)');
+      }
+      if (school.length < 1 || school.length > 120) {
+        return fail(res, 400, 'School: please enter your school name (homeschoolers can type "Homeschool").');
       }
       if (!USERNAME_RE.test(username)) {
         return fail(res, 400, 'Username must be 3-20 characters: lowercase letters, numbers, and underscores only.');
@@ -343,15 +397,33 @@ async function main() {
       if (password.length < 6 || password.length > 72) {
         return fail(res, 400, 'Password must be 6-72 characters.');
       }
-      if (await db.findSignupByUsername(username)) {
+      if (await db.findUserByUsername(username)) {
         return fail(res, 400, 'That username is already taken.');
       }
       try {
         const hash = await bcrypt.hash(password, 10);
         // Grade maps to a division: grades 3-5 -> Division 1, 6-8 -> Division 2.
         const division = db.divisionForGrade(grade);
-        const signup = await db.createSignup(studentName, grade, division, email, username, hash);
-        res.status(201).json({ ok: true, id: signup.id, username: signup.username, division });
+        const user = await db.createUser(studentName, grade, division, parentEmail, studentEmail, birthdate, school, username, hash);
+        await db.registerForContest(user.id, contestDate);
+        // Emails are best-effort: registration succeeds even if mail is
+        // down or not configured yet — the parent can ask for a new
+        // confirmation link from the portal (resend-confirmation).
+        const divisionLabel = division === 'division-1' ? 'Division 1 (Grades 3–5)' : 'Division 2 (Grades 6–8)';
+        const confirmToken = await db.createEmailToken(user.id, 'parent-confirm', 24);
+        const confirmUrl = email.baseUrl() + '/confirm-email.html?token=' + confirmToken;
+        email.sendMail({
+          to: parentEmail,
+          ...email.parentConfirmationEmail({ studentName, confirmUrl }),
+        }).catch(() => {});
+        email.sendMail({
+          to: [parentEmail, studentEmail],
+          ...email.registrationDetailsEmail({
+            studentName, grade, divisionLabel, username,
+            contestDate, contestDateLong: fmtLongDate(contestDate),
+          }),
+        }).catch(() => {});
+        res.status(201).json({ ok: true, id: user.id, username: user.username, division, registeredForContest: true, parentEmailConfirmed: false });
       } catch (e) {
         if (/UNIQUE constraint failed/i.test(e.message)) {
           return fail(res, 400, 'That username is already taken.');
@@ -362,6 +434,95 @@ async function main() {
     })
   );
 
+  // ---------- email confirmation + password reset ----------
+  // Parent clicks the link in the confirmation email. The token is
+  // single-use and expires after 24 hours.
+  app.get(
+    '/api/portal/confirm-email',
+    ah(async (req, res) => {
+      const token = String(req.query.token || '');
+      const userId = token ? await db.consumeEmailToken(token, 'parent-confirm') : null;
+      if (!userId) return res.json({ ok: false, error: 'That confirmation link is invalid or has expired. Ask for a new one from the portal.' });
+      await db.setParentEmailConfirmed(userId);
+      res.json({ ok: true });
+    })
+  );
+
+  // Send a fresh confirmation link to the parent email.
+  app.post(
+    '/api/portal/resend-confirmation',
+    requireLogin,
+    ah(async (req, res) => {
+      const user = req.user;
+      if (user.parent_email_confirmed) return res.json({ ok: true, alreadyConfirmed: true });
+      const token = await db.createEmailToken(user.id, 'parent-confirm', 24);
+      const confirmUrl = email.baseUrl() + '/confirm-email.html?token=' + token;
+      await email.sendMail({
+        to: user.parent_email,
+        ...email.parentConfirmationEmail({ studentName: user.student_name, confirmUrl }),
+      });
+      res.json({ ok: true });
+    })
+  );
+
+  // Forgot username: email the username to the PARENT email. Always
+  // answers ok — never reveals whether the email is on file.
+  app.post(
+    '/api/portal/forgot-username',
+    ah(async (req, res) => {
+      const parentEmail = String((req.body && req.body.email) || '').trim();
+      if (parentEmail) {
+        const user = await db.findUserByParentEmail(parentEmail);
+        if (user) {
+          await email.sendMail({
+            to: parentEmail,
+            ...email.forgotUsernameEmail({ studentName: user.student_name, username: user.username }),
+          });
+        }
+      }
+      res.json({ ok: true });
+    })
+  );
+
+  // Forgot password: email a 1-hour reset link to the PARENT email.
+  // Always answers ok — never reveals whether the email is on file.
+  app.post(
+    '/api/portal/forgot-password',
+    ah(async (req, res) => {
+      const parentEmail = String((req.body && req.body.email) || '').trim();
+      if (parentEmail) {
+        const user = await db.findUserByParentEmail(parentEmail);
+        if (user) {
+          const token = await db.createEmailToken(user.id, 'password-reset', 1);
+          const resetUrl = email.baseUrl() + '/reset-password.html?token=' + token;
+          await email.sendMail({
+            to: parentEmail,
+            ...email.passwordResetEmail({ studentName: user.student_name, resetUrl }),
+          });
+        }
+      }
+      res.json({ ok: true });
+    })
+  );
+
+  app.post(
+    '/api/portal/reset-password',
+    ah(async (req, res) => {
+      const token = String((req.body && req.body.token) || '');
+      const password = String((req.body && req.body.password) || '');
+      if (password.length < 6 || password.length > 72) {
+        return fail(res, 400, 'Password must be 6-72 characters.');
+      }
+      const userId = token ? await db.consumeEmailToken(token, 'password-reset') : null;
+      if (!userId) {
+        return fail(res, 400, 'That reset link is invalid or has expired. Ask for a new one from the portal.');
+      }
+      const hash = await bcrypt.hash(password, 10);
+      await db.setPasswordHash(userId, hash);
+      res.json({ ok: true });
+    })
+  );
+
   // ---------- student portal ----------
   app.post(
     '/api/portal/login',
@@ -369,21 +530,41 @@ async function main() {
       const body = req.body || {};
       const username = String(body.username || '').trim();
       const password = String(body.password || '');
-      const signup = await db.findSignupByUsername(username);
-      const ok = signup && (await bcrypt.compare(password, signup.password_hash));
+      const user = await db.findUserByUsername(username);
+      const ok = user && (await bcrypt.compare(password, user.password_hash));
       if (!ok) return fail(res, 401, 'Wrong username or password.');
       await new Promise((resolve, reject) => req.session.regenerate((e) => (e ? reject(e) : resolve())));
-      req.session.signupId = signup.id;
-      res.json({ ok: true, student: publicStudent(signup), test: await testStatusFor(signup) });
+      req.session.signupId = user.id;
+      const contestDate = await db.getContestKey();
+      const student = publicStudent(user);
+      student.registeredForContest = await db.isRegisteredForContest(user.id, contestDate);
+      student.parentEmailConfirmed = !!user.parent_email_confirmed;
+      res.json({ ok: true, student, test: await testStatusFor(user) });
     })
   );
 
   app.get(
     '/api/portal/me',
     ah(async (req, res) => {
-      const signup = await currentSignup(req);
-      if (!signup) return fail(res, 401, 'Please log in first.');
-      res.json({ ok: true, student: publicStudent(signup), test: await testStatusFor(signup) });
+      const user = await currentUser(req);
+      if (!user) return fail(res, 401, 'Please log in first.');
+      const contestDate = await db.getContestKey();
+      const student = publicStudent(user);
+      student.registeredForContest = await db.isRegisteredForContest(user.id, contestDate);
+      student.parentEmailConfirmed = !!user.parent_email_confirmed;
+      res.json({ ok: true, student, test: await testStatusFor(user) });
+    })
+  );
+
+  // A returning student registers for the current contest with one click.
+  // (New accounts are registered automatically at user.) Idempotent.
+  app.post(
+    '/api/portal/register-contest',
+    requireLogin,
+    ah(async (req, res) => {
+      const contestDate = await db.getContestKey();
+      await db.registerForContest(req.user.id, contestDate);
+      res.json({ ok: true, registered: true, contestDate });
     })
   );
 
@@ -413,27 +594,37 @@ async function main() {
       if (today !== contestDate) {
         return res.status(403).json({ ok: false, error: 'locked', contestDate });
       }
-      let sess = await db.findSessionBySignup(req.signup.id);
+      // Contest entry: only students registered for THIS contest may start.
+      if (!(await db.isRegisteredForContest(req.user.id, contestDate))) {
+        return res.status(403).json({ ok: false, error: 'not-registered', contestDate });
+      }
+      // Parent email confirmation: the account works unconfirmed (login,
+      // mock tests) but the contest test stays locked until the parent
+      // clicks the confirmation link.
+      if (!req.user.parent_email_confirmed) {
+        return res.status(403).json({ ok: false, error: 'email-not-confirmed', contestDate });
+      }
+      let sess = await db.findSessionBySignup(req.user.id);
       if (sess && sess.submitted_at) return res.json(submittedResult(sess));
       const now = new Date();
       if (sess && Date.parse(sess.ends_at) <= now.getTime()) {
         // Time ran out while away — auto-submit with saved answers.
-        sess = await autoSubmit(sess, req.signup);
+        sess = await autoSubmit(sess, req.user);
         return res.json(submittedResult(sess));
       }
       if (!sess) {
         const startedAt = now.toISOString();
         const endsAt = new Date(now.getTime() + TEST_SECONDS * 1000).toISOString();
-        sess = await db.createTestSession(req.signup.id, startedAt, endsAt);
+        sess = await db.createTestSession(req.user.id, startedAt, endsAt);
       }
       const divisionProblems = await db.getProblemsByDivision(
-        req.signup.division || db.divisionForGrade(req.signup.grade)
+        req.user.division || db.divisionForGrade(req.user.grade)
       );
       const remainingSeconds = Math.max(0, Math.floor((Date.parse(sess.ends_at) - Date.now()) / 1000));
       res.json({
         ok: true,
         sessionId: sess.id,
-        division: req.signup.division || db.divisionForGrade(req.signup.grade),
+        division: req.user.division || db.divisionForGrade(req.user.grade),
         problems: publicProblems(divisionProblems),
         startedAt: sess.started_at,
         endsAt: sess.ends_at,
@@ -447,12 +638,12 @@ async function main() {
     '/api/test/answers',
     requireLogin,
     ah(async (req, res) => {
-      const sess = await db.findSessionBySignup(req.signup.id);
+      const sess = await db.findSessionBySignup(req.user.id);
       if (!sess || sess.submitted_at) {
         return fail(res, 400, 'No test in progress.');
       }
       if (Date.parse(sess.ends_at) <= Date.now()) {
-        const done = await autoSubmit(sess, req.signup);
+        const done = await autoSubmit(sess, req.user);
         return res.json(submittedResult(done));
       }
       const saved = parseAnswersJson(sess.answers_json);
@@ -466,13 +657,13 @@ async function main() {
     '/api/test/submit',
     requireLogin,
     ah(async (req, res) => {
-      const sess = await db.findSessionBySignup(req.signup.id);
+      const sess = await db.findSessionBySignup(req.user.id);
       if (!sess || sess.submitted_at) {
         return fail(res, 400, 'No test in progress.');
       }
       const saved = parseAnswersJson(sess.answers_json);
       Object.assign(saved, cleanAnswers(req.body && req.body.answers));
-      const done = await autoSubmit({ ...sess, answers_json: JSON.stringify(saved) }, req.signup);
+      const done = await autoSubmit({ ...sess, answers_json: JSON.stringify(saved) }, req.user);
       res.json({
         ok: true,
         score: done.score,
@@ -487,14 +678,14 @@ async function main() {
     '/api/test/cheat',
     requireLogin,
     ah(async (req, res) => {
-      const sess = await db.findSessionBySignup(req.signup.id);
+      const sess = await db.findSessionBySignup(req.user.id);
       if (!sess) return fail(res, 400, 'No test session yet.');
       const body = req.body || {};
       let type = String(body.type || '').trim();
       const detail = String(body.detail || '').slice(0, 500);
       if (!type) return fail(res, 400, 'Cheat event type is required.');
       if (type === 'window-blur') type = 'focus-loss';
-      await db.logCheatEvent(sess.id, req.signup.id, type, detail);
+      await db.logCheatEvent(sess.id, req.user.id, type, detail);
       let prizeDisqualified = sess.prize_disqualified ? 1 : 0;
       if (type === 'tab-switch' || type === 'focus-loss') {
         await db.disqualifySession(sess.id);
@@ -509,7 +700,7 @@ async function main() {
     '/api/test/result',
     requireLogin,
     ah(async (req, res) => {
-      const sess = await db.findSessionBySignup(req.signup.id);
+      const sess = await db.findSessionBySignup(req.user.id);
       if (!sess || !sess.submitted_at) {
         return fail(res, 404, 'not-submitted');
       }
@@ -585,10 +776,10 @@ async function main() {
       await seedMocksIfNeeded();
       const tests = await db.getAllMockTests();
       const links = readPaymentLinks();
-      const signup = await currentSignup(req);
+      const user = await currentUser(req);
       const owned = new Set();
-      if (signup) {
-        for (const id of await db.getOwnedMockTestIds(signup.username)) owned.add(id);
+      if (user) {
+        for (const id of await db.getOwnedMockTestIds(user.username)) owned.add(id);
       }
       const bundles = await Promise.all(db.BUNDLES.map(async (b) => ({
         id: b.id,
@@ -596,7 +787,7 @@ async function main() {
         title: b.title,
         testCount: b.testCount,
         priceCents: db.BUNDLE_PRICE_CENTS,
-        owned: signup ? await db.hasBundlePurchase(signup.username, b.division) : false,
+        owned: user ? await db.hasBundlePurchase(user.username, b.division) : false,
         paymentReady: Boolean(links[b.id]),
       })));
       res.json({
@@ -624,18 +815,18 @@ async function main() {
     '/api/mock-tests/mine',
     requireLogin,
     ah(async (req, res) => {
-      const purchases = await db.getMockPurchasesByUsername(req.signup.username);
+      const purchases = await db.getMockPurchasesByUsername(req.user.username);
       const out = [];
       // A bundle purchase owns its division's 10 tests even if the
       // per-test rows were recorded before the bundle existed: expand it here.
-      const ownedIds = new Set(await db.getOwnedMockTestIds(req.signup.username));
+      const ownedIds = new Set(await db.getOwnedMockTestIds(req.user.username));
       const purchaseById = new Map(purchases.map((p) => [p.mock_test_id, p]));
       const allTests = await db.getAllMockTests();
       for (const test of allTests) {
         if (!ownedIds.has(test.id)) continue;
         const p = purchaseById.get(test.id) || purchaseById.get(db.bundleIdForDivision(test.division));
         if (!p) continue;
-        const attempts = await db.getMockAttempts(req.signup.username, test.id);
+        const attempts = await db.getMockAttempts(req.user.username, test.id);
         const latest = attempts[0] || null;
         out.push({
           id: test.id,
@@ -651,7 +842,7 @@ async function main() {
       }
       const bundlesOwned = {};
       for (const b of db.BUNDLES) {
-        bundlesOwned[b.id] = await db.hasBundlePurchase(req.signup.username, b.division);
+        bundlesOwned[b.id] = await db.hasBundlePurchase(req.user.username, b.division);
       }
       res.json({ ok: true, tests: out, bundlesOwned, bundleOwned: Object.values(bundlesOwned).some(Boolean) });
     })
@@ -669,7 +860,7 @@ async function main() {
       const id = String(req.params.id);
       const bundle = db.bundleForId(id);
       if (bundle) {
-        if (await db.hasBundlePurchase(req.signup.username, bundle.division)) {
+        if (await db.hasBundlePurchase(req.user.username, bundle.division)) {
           return res.json({ ok: true, owned: true, mockTestId: id, bundle: true });
         }
         const link = readPaymentLinks()[id];
@@ -680,7 +871,7 @@ async function main() {
       }
       const test = await db.findMockTest(id);
       if (!test) return fail(res, 404, 'Mock test not found.');
-      if (await db.ownsMockTest(req.signup.username, id)) {
+      if (await db.ownsMockTest(req.user.username, id)) {
         return res.json({ ok: true, owned: true, mockTestId: id });
       }
       const link = readPaymentLinks()[id];
@@ -704,8 +895,8 @@ async function main() {
       const id = String(req.params.id);
       const link = readPaymentLinks()[id] || '';
       if (db.isBundleId(id)) {
-        const purchase = await db.recordBundlePurchase(req.signup.id, req.signup.username, id, link);
-        const owned = await db.getOwnedMockTestIds(req.signup.username);
+        const purchase = await db.recordBundlePurchase(req.user.id, req.user.username, id, link);
+        const owned = await db.getOwnedMockTestIds(req.user.username);
         return res.json({
           ok: true,
           owned: true,
@@ -717,7 +908,7 @@ async function main() {
       }
       const test = await db.findMockTest(id);
       if (!test) return fail(res, 404, 'Mock test not found.');
-      const purchase = await db.recordMockPurchase(req.signup.id, req.signup.username, id, link);
+      const purchase = await db.recordMockPurchase(req.user.id, req.user.username, id, link);
       res.json({ ok: true, owned: true, mockTestId: id, purchasedAt: purchase.purchased_at });
     })
   );
@@ -731,10 +922,10 @@ async function main() {
       const id = String(req.params.id);
       const test = await db.findMockTest(id);
       if (!test) return fail(res, 404, 'Mock test not found.');
-      if (!(await db.ownsMockTest(req.signup.username, id))) {
+      if (!(await db.ownsMockTest(req.user.username, id))) {
         return fail(res, 403, 'Buy this mock test first — it costs $2.99 (or $25 for your division bundle, all 10 tests).');
       }
-      let sess = await db.findMockSession(req.signup.username, id, true);
+      let sess = await db.findMockSession(req.user.username, id, true);
       if (sess && Date.parse(sess.ends_at) <= Date.now()) {
         sess = await autoSubmitMock(sess, id);
         const problems = await db.getMockProblems(id);
@@ -743,8 +934,8 @@ async function main() {
       if (!sess) {
         const now = new Date();
         sess = await db.createMockSession(
-          req.signup.id,
-          req.signup.username,
+          req.user.id,
+          req.user.username,
           id,
           now.toISOString(),
           new Date(now.getTime() + TEST_SECONDS * 1000).toISOString()
@@ -771,7 +962,7 @@ async function main() {
     requireLogin,
     ah(async (req, res) => {
       const id = String(req.params.id);
-      let sess = await db.findMockSession(req.signup.username, id, true);
+      let sess = await db.findMockSession(req.user.username, id, true);
       if (!sess) return fail(res, 400, 'No mock test in progress.');
       if (Date.parse(sess.ends_at) <= Date.now()) {
         const done = await autoSubmitMock(sess, id);
@@ -790,7 +981,7 @@ async function main() {
     requireLogin,
     ah(async (req, res) => {
       const id = String(req.params.id);
-      const sess = await db.findMockSession(req.signup.username, id, true);
+      const sess = await db.findMockSession(req.user.username, id, true);
       if (!sess) return fail(res, 400, 'No mock test in progress.');
       const saved = parseAnswersJson(sess.answers_json);
       Object.assign(saved, cleanAnswers(req.body && req.body.answers));
@@ -805,11 +996,11 @@ async function main() {
     requireLogin,
     ah(async (req, res) => {
       const id = String(req.params.id);
-      const sess = await db.findMockSession(req.signup.username, id, false);
+      const sess = await db.findMockSession(req.user.username, id, false);
       if (!sess || !sess.submitted_at) return fail(res, 404, 'not-submitted');
       const problems = await db.getMockProblems(id);
       const payload = mockResultPayload(sess, problems);
-      const attempts = await db.getMockAttempts(req.signup.username, id);
+      const attempts = await db.getMockAttempts(req.user.username, id);
       payload.attempts = attempts.length;
       res.json(payload);
     })
@@ -838,16 +1029,16 @@ async function main() {
   // To change the top-3 treatment (wording, medals, prize mentions), edit
   // the TIERS block in public/certificate.html and this helper — nothing
   // else needs to change.
-  async function buildCertificate(signup) {
-    const sess = await db.findSessionBySignup(signup.id);
+  async function buildCertificate(user) {
+    const sess = await db.findSessionBySignup(user.id);
     if (!sess || !sess.submitted_at) return null;
     // Place among prize-eligible submitted students in this division only.
-    // Division is stored on the signup; fall back to grade for legacy rows.
-    const division = signup.division || db.divisionForGrade(signup.grade);
+    // Division is stored on the user; fall back to grade for legacy rows.
+    const division = user.division || db.divisionForGrade(user.grade);
     const rows = await db.getAll(
       `SELECT s.id AS signupId, t.score, t.elapsed_seconds AS elapsedSeconds
        FROM test_sessions t
-       JOIN signups s ON s.id = t.signup_id
+       JOIN users s ON s.id = t.signup_id
        WHERE t.submitted_at IS NOT NULL
          AND t.prize_disqualified = 0
          AND (s.division = ? OR (s.division IS NULL AND
@@ -864,27 +1055,34 @@ async function main() {
       } else {
         currentPlace = i + 1;
       }
-      if (r.signupId === signup.id) place = currentPlace;
+      if (r.signupId === user.id) place = currentPlace;
       prev = r;
     });
     const disqualified = !!sess.prize_disqualified;
     // Gold/silver/bronze stay hidden until the organizer publishes the
     // results for this contest. Until then everyone is a participant and
     // no place is revealed, so a top-3 student sees no hint of a tier.
+    // Even after publishing, a top-3 certificate needs GRADE PROOF:
+    // Anderson must have marked the student grade-verified (teacher
+    // email, report card or school ID), and a student flagged for a
+    // random audit needs the same proof. Unverified top-3 students stay
+    // at participation until the proof is marked.
     const published = (await db.getSetting('results_published')) === '1';
+    const verification = await db.getEntryVerification(user.id, await db.getContestKey());
+    const gradeVerified = !!verification.gradeVerified;
     const certificateType = !published ? 'participant'
-      : !disqualified && place === 1 ? 'gold'
-      : !disqualified && place === 2 ? 'silver'
-      : !disqualified && place === 3 ? 'bronze'
+      : !disqualified && gradeVerified && place === 1 ? 'gold'
+      : !disqualified && gradeVerified && place === 2 ? 'silver'
+      : !disqualified && gradeVerified && place === 3 ? 'bronze'
       : 'participant';
     return {
       ok: true,
-      fullName: signup.student_name,
-      grade: signup.grade,
+      fullName: user.student_name,
+      grade: user.grade,
       division,
       divisionLabel: division === 'division-1' ? 'Division 1' : 'Division 2',
       divisionGrades: db.divisionGrades(division),
-      username: signup.username,
+      username: user.username,
       contestDate: await db.getContestKey(),
       score: sess.score,
       total: 15,
@@ -893,6 +1091,8 @@ async function main() {
       certificateType,
       resultsPublished: published ? 1 : 0,
       prizeDisqualified: disqualified ? 1 : 0,
+      gradeVerified: gradeVerified ? 1 : 0,
+      auditFlagged: verification.auditFlagged ? 1 : 0,
     };
   }
 
@@ -901,7 +1101,7 @@ async function main() {
     '/api/certificate',
     requireLogin,
     ah(async (req, res) => {
-      const cert = await buildCertificate(req.signup);
+      const cert = await buildCertificate(req.user);
       if (!cert) return res.status(404).json({ ok: false, error: 'not-submitted' });
       res.json(cert);
     })
@@ -913,12 +1113,61 @@ async function main() {
     requireOrganizer,
     ah(async (req, res) => {
       const id = Number(req.params.signupId);
-      if (!Number.isInteger(id)) return fail(res, 400, 'Invalid signup id.');
-      const signup = await db.findSignupById(id);
-      if (!signup) return fail(res, 404, 'Signup not found.');
-      const cert = await buildCertificate(signup);
+      if (!Number.isInteger(id)) return fail(res, 400, 'Invalid user id.');
+      const user = await db.findUserById(id);
+      if (!user) return fail(res, 404, 'Signup not found.');
+      const cert = await buildCertificate(user);
       if (!cert) return res.status(404).json({ ok: false, error: 'not-submitted' });
       res.json(cert);
+    })
+  );
+
+  // ---------- public standings ----------
+  // Standings for the current contest, visible to everyone — but ONLY
+  // after the organizer publishes the results, so nobody sees the top 3
+  // early. Each entry shows name, school, grade, score and place, per
+  // division. Before publishing, the response says so and lists nothing.
+  app.get(
+    '/api/standings',
+    ah(async (req, res) => {
+      const published = (await db.getSetting('results_published')) === '1';
+      const contestDate = await db.getContestKey();
+      if (!published) return res.json({ ok: true, published: false, contestDate });
+      const rows = await db.getAll(
+        `SELECT u.student_name AS studentName, u.school, u.grade, u.division,
+                t.score, t.elapsed_seconds AS elapsedSeconds,
+                t.prize_disqualified AS prizeDisqualified
+         FROM test_sessions t
+         JOIN users u ON u.id = t.signup_id
+         WHERE t.submitted_at IS NOT NULL
+         ORDER BY u.division ASC, t.score DESC, t.elapsed_seconds ASC`
+      );
+      const divisions = db.DIVISIONS.map((d) => {
+        const entries = rows
+          .filter((r) => (r.division || db.divisionForGrade(r.grade)) === d.id)
+          .map((r) => ({
+            studentName: r.studentName,
+            school: r.school || '',
+            grade: r.grade,
+            score: r.score,
+            total: 15,
+            elapsedSeconds: r.elapsedSeconds,
+            prizeDisqualified: r.prizeDisqualified ? 1 : 0,
+          }));
+        let place = 0;
+        let prev = null;
+        entries.forEach((e, i) => {
+          if (prev && e.score === prev.score && e.elapsedSeconds === prev.elapsedSeconds) {
+            e.place = place;
+          } else {
+            place = i + 1;
+            e.place = place;
+          }
+          prev = e;
+        });
+        return { division: d.id, grades: d.grades, label: d.label, entries };
+      });
+      res.json({ ok: true, published: true, contestDate, divisions });
     })
   );
 
@@ -950,15 +1199,16 @@ async function main() {
     '/api/organizer/signups',
     requireOrganizer,
     ah(async (req, res) => {
-      const signups = await db.getAll('SELECT * FROM signups ORDER BY created_at DESC, id DESC');
+      const contestDate = await db.getContestKey();
+      const entries = await db.getContestEntries(contestDate);
       const sessions = await db.getAll('SELECT * FROM test_sessions');
       const sessionBySignup = new Map(sessions.map((s) => [s.signup_id, s]));
       const cheatRows = await db.getAll(
         'SELECT signup_id, COUNT(*) AS n FROM cheat_events GROUP BY signup_id'
       );
       const violationsBySignup = new Map(cheatRows.map((r) => [r.signup_id, Number(r.n)]));
-      const counts = await db.countSignupsByDivision();
-      const countsByGrade = await db.countSignupsByGrade();
+      const counts = await db.countEntriesByDivision(contestDate);
+      const countsByGrade = await db.countEntriesByGrade(contestDate);
       const total = Object.values(counts).reduce((a, b) => a + b, 0);
       res.json({
         total,
@@ -966,7 +1216,7 @@ async function main() {
           division: d.id, grades: d.grades, label: d.label, count: counts[d.id] || 0,
         })),
         countsByGrade: [3, 4, 5, 6, 7, 8].map((g) => ({ grade: g, count: countsByGrade[g] || 0 })),
-        signups: signups.map((s) => {
+        signups: entries.map((s) => {
           const sess = sessionBySignup.get(s.id);
           const division = s.division || db.divisionForGrade(s.grade);
           return {
@@ -974,9 +1224,15 @@ async function main() {
             studentName: s.student_name,
             grade: s.grade,
             division,
-            email: s.email,
+            school: s.school || '',
+            parentEmail: s.parent_email,
+            studentEmail: s.student_email,
+            email: s.parent_email,
+            parentEmailConfirmed: s.parent_email_confirmed ? 1 : 0,
+            gradeVerified: s.gradeVerified ? 1 : 0,
+            auditFlagged: s.auditFlagged ? 1 : 0,
             username: s.username,
-            createdAt: s.created_at,
+            createdAt: s.registered_at,
             sessionStatus: !sess ? 'not-started' : sess.submitted_at ? 'submitted' : 'in-progress',
             violations: violationsBySignup.get(s.id) || 0,
             prizeDisqualified: sess && sess.prize_disqualified ? 1 : 0,
@@ -991,10 +1247,13 @@ async function main() {
     requireOrganizer,
     ah(async (req, res) => {
       const id = Number(req.params.id);
-      if (!Number.isInteger(id)) return fail(res, 400, 'Invalid signup id.');
-      const signup = await db.findSignupById(id);
-      if (!signup) return fail(res, 404, 'Signup not found.');
-      await db.deleteSignup(id);
+      if (!Number.isInteger(id)) return fail(res, 400, 'Invalid user id.');
+      const user = await db.findUserById(id);
+      if (!user) return fail(res, 404, 'Signup not found.');
+      // Removes the student from THIS contest's roster only (plus their
+      // test session and cheat events for it). The account and mock
+      // purchases are kept — the student can still log in.
+      await db.removeFromContest(id, await db.getContestKey());
       res.json({ ok: true });
     })
   );
@@ -1072,7 +1331,7 @@ async function main() {
         `SELECT c.id, c.event_type AS eventType, c.detail, c.created_at AS createdAt,
                 s.student_name AS studentName, s.username, s.grade, s.division
          FROM cheat_events c
-         LEFT JOIN signups s ON s.id = c.signup_id
+         LEFT JOIN users s ON s.id = c.signup_id
          ORDER BY c.created_at DESC, c.id DESC
          LIMIT 200`
       );
@@ -1080,7 +1339,7 @@ async function main() {
         `SELECT t.signup_id AS signupId, s.student_name AS studentName, s.username,
                 t.prize_disqualified AS prizeDisqualified
          FROM test_sessions t
-         LEFT JOIN signups s ON s.id = t.signup_id`
+         LEFT JOIN users s ON s.id = t.signup_id`
       );
       const cheatRows = await db.getAll(
         'SELECT signup_id, COUNT(*) AS n FROM cheat_events GROUP BY signup_id'
@@ -1113,11 +1372,11 @@ async function main() {
     requireOrganizer,
     ah(async (req, res) => {
       const rows = await db.getAll(
-        `SELECT s.id AS signupId, s.grade, s.division, s.student_name AS studentName, s.username,
+        `SELECT s.id AS signupId, s.grade, s.division, s.student_name AS studentName, s.username, s.school,
                 t.score, t.elapsed_seconds AS elapsedSeconds,
                 t.prize_disqualified AS prizeDisqualified
          FROM test_sessions t
-         JOIN signups s ON s.id = t.signup_id
+         JOIN users s ON s.id = t.signup_id
          WHERE t.submitted_at IS NOT NULL
          ORDER BY s.division ASC, t.score DESC, t.elapsed_seconds ASC`
       );
@@ -1131,6 +1390,7 @@ async function main() {
           username: r.username,
           grade: r.grade,
           division,
+          school: r.school || '',
           score: r.score,
           total: 15,
           elapsedSeconds: r.elapsedSeconds,
@@ -1166,15 +1426,21 @@ async function main() {
   // both divisions together. The flag resets at rollover, so each
   // contest starts unpublished.
   async function top3PerDivision() {
+    const contestDate = await db.getContestKey();
     const rows = await db.getAll(
       `SELECT s.id AS signupId, s.student_name AS studentName, s.username,
-              s.grade, s.division,
-              t.score, t.elapsed_seconds AS elapsedSeconds
+              s.grade, s.division, s.school,
+              t.score, t.elapsed_seconds AS elapsedSeconds,
+              COALESCE(e.grade_verified, 0) AS gradeVerified,
+              COALESCE(e.audit_flagged, 0) AS auditFlagged,
+              COALESCE(e.grade_proof_note, '') AS proofNote
        FROM test_sessions t
-       JOIN signups s ON s.id = t.signup_id
+       JOIN users s ON s.id = t.signup_id
+       LEFT JOIN contest_entries e ON e.user_id = s.id AND e.contest_key = ?
        WHERE t.submitted_at IS NOT NULL
          AND t.prize_disqualified = 0
-       ORDER BY t.score DESC, t.elapsed_seconds ASC`
+       ORDER BY t.score DESC, t.elapsed_seconds ASC`,
+      [contestDate]
     );
     return db.DIVISIONS.map((d) => {
       const entries = rows
@@ -1185,9 +1451,13 @@ async function main() {
           username: r.username,
           grade: r.grade,
           division: d.id,
+          school: r.school || '',
           score: r.score,
           total: 15,
           elapsedSeconds: r.elapsedSeconds,
+          gradeVerified: r.gradeVerified ? 1 : 0,
+          auditFlagged: r.auditFlagged ? 1 : 0,
+          proofNote: r.proofNote || '',
         }));
       // Places: exact ties on BOTH score and elapsedSeconds share a place;
       // the next place skips accordingly (1, 1, 3, ...).
@@ -1229,14 +1499,71 @@ async function main() {
   // After this, the gold, silver and bronze certificates appear on
   // those students' results pages. Idempotent — publishing twice is a
   // no-op.
+  // Publishing REQUIRES grade proof for every top-3 student: if any
+  // top-3 student in either division is not yet marked grade-verified,
+  // publishing is refused and the response names who still needs proof.
   app.post(
     '/api/organizer/publish-results',
     requireOrganizer,
     ah(async (req, res) => {
-      await db.setSetting('results_published', '1');
       const divisions = await top3PerDivision();
+      const unverified = [];
+      for (const d of divisions) {
+        for (const e of d.top3) {
+          if (!e.gradeVerified) {
+            unverified.push({
+              division: d.id, place: e.place,
+              studentName: e.studentName, username: e.username,
+              auditFlagged: e.auditFlagged ? 1 : 0,
+            });
+          }
+        }
+      }
+      if (unverified.length) {
+        const names = unverified.map((u) => `${u.studentName || u.username} (${u.place === 1 ? 'gold' : u.place === 2 ? 'silver' : 'bronze'})`).join(', ');
+        return res.status(400).json({
+          ok: false,
+          error: `Grade proof is still needed before publishing: ${names}. Mark each one grade-verified in the Results tab first.`,
+          unverified,
+        });
+      }
+      await db.setSetting('results_published', '1');
       console.log(`Results published for contest ${await db.getContestKey()}`);
       res.json({ ok: true, published: true, contestDate: await db.getContestKey(), divisions });
+    })
+  );
+
+  // Mark a top-3 (or any) student grade-verified for the current
+  // contest, after seeing proof: a teacher email, or a report card /
+  // school ID sent by the parent. `verified: false` un-marks. `note`
+  // records what the proof was (free text, shown in the Results tab).
+  app.post(
+    '/api/organizer/verify-grade',
+    requireOrganizer,
+    ah(async (req, res) => {
+      const userId = Number((req.body && (req.body.userId ?? req.body.signupId)) || 0);
+      const verified = (req.body && req.body.verified) !== false;
+      const note = String((req.body && req.body.note) || '').slice(0, 500);
+      const user = await db.findUserById(userId);
+      if (!user) return fail(res, 404, 'Student not found.');
+      await db.setGradeVerified(userId, await db.getContestKey(), verified, note);
+      res.json({ ok: true, verified });
+    })
+  );
+
+  // Flag (or un-flag) a student for a random grade audit. A flagged
+  // student needs the same grade proof as a top-3 student before any
+  // top-3 certificate publishes for them.
+  app.post(
+    '/api/organizer/flag-audit',
+    requireOrganizer,
+    ah(async (req, res) => {
+      const userId = Number((req.body && (req.body.userId ?? req.body.signupId)) || 0);
+      const flagged = (req.body && req.body.flagged) !== false;
+      const user = await db.findUserById(userId);
+      if (!user) return fail(res, 404, 'Student not found.');
+      await db.setAuditFlagged(userId, await db.getContestKey(), flagged);
+      res.json({ ok: true, flagged });
     })
   );
 
@@ -1244,20 +1571,9 @@ async function main() {
     '/api/organizer/reset',
     requireOrganizer,
     ah(async (req, res) => {
-      const current = await db.getContestKey();
-      const next = schedule.contestDatesAfter(current, 1)[0];
-      if (!next) return fail(res, 500, `No next contest date after ${current}.`);
-      await db.batch([
-        { sql: 'DELETE FROM problems', args: [] },
-        { sql: 'DELETE FROM cheat_events', args: [] },
-        { sql: 'DELETE FROM test_sessions', args: [] },
-        { sql: 'DELETE FROM signups', args: [] },
-        { sql: "UPDATE settings SET value = '' WHERE key = 'announcement'", args: [] },
-        { sql: "UPDATE settings SET value = '0' WHERE key = 'results_published'", args: [] },
-        { sql: 'UPDATE settings SET value = ? WHERE key = \'contest_key\'', args: [next] },
-      ]);
-      console.log(`Organizer reset: ${current} -> ${next}`);
-      res.json({ ok: true, contestDate: next });
+      const result = await advanceContest();
+      console.log(`Organizer reset: ${result.previousContestDate} -> ${result.contestDate}`);
+      res.json({ ok: true, contestDate: result.contestDate });
     })
   );
 

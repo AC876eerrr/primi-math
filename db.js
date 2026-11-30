@@ -1,7 +1,14 @@
 // db.js — async data layer over @libsql/client (SQLite dialect).
 // Uses remote Turso when TURSO_DATABASE_URL (+ optional TURSO_AUTH_TOKEN) is
 // set; otherwise falls back to a local SQLite file (local dev).
-// Tables: settings, signups, problems, test_sessions, cheat_events, sessions.
+// Tables: settings, users, contest_entries, problems, test_sessions,
+// cheat_events, mock_tests, mock_problems, mock_purchases, mock_sessions,
+// sessions.
+// Accounts live in `users` FOREVER — the monthly rollover never touches
+// them. The per-month contest roster is `contest_entries` (one row per
+// user per contest); rollover wipes contest_entries, problems,
+// test_sessions and cheat_events only. Mock purchases are keyed by
+// username and also survive rollover.
 // All queries are parameterized. SQL is plain SQLite — identical on Turso.
 const fs = require('fs');
 const path = require('path');
@@ -16,14 +23,66 @@ const SCHEMA = [
     key TEXT PRIMARY KEY,
     value TEXT
   )`,
-  `CREATE TABLE IF NOT EXISTS signups (
+  // ---- Permanent student accounts (Nov 30, 2026) ----
+  // `users` is the account: one row per student, kept forever. The
+  // monthly rollover NEVER deletes from this table, so a student who
+  // registered for January can still log in after rollover to February,
+  // with their mock purchases intact. Replaces the old `signups` table,
+  // which held accounts and the roster in one table and was wiped every
+  // rollover. Two emails are collected at signup (both required, and
+  // they may be identical): parent_email (password resets go here) and
+  // student_email (registration confirmations go here).
+  // birthdate is required at signup and checked server-side against the
+  // grade (age on contest day must match the grade within about a year).
+  // school is required free text ("Homeschool" is fine) and is shown on
+  // the public standings. parent_email_confirmed is 0 until the parent
+  // clicks the confirmation link in the email we send at signup.
+  // Grade can never be changed after signup — there is no update path.
+  `CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT UNIQUE NOT NULL,
+    password_hash TEXT NOT NULL,
     student_name TEXT NOT NULL,
     grade INTEGER NOT NULL,
     division TEXT,
-    email TEXT NOT NULL DEFAULT '',
-    username TEXT UNIQUE NOT NULL,
-    password_hash TEXT NOT NULL,
+    parent_email TEXT NOT NULL DEFAULT '',
+    student_email TEXT NOT NULL DEFAULT '',
+    birthdate TEXT NOT NULL DEFAULT '',
+    school TEXT NOT NULL DEFAULT '',
+    parent_email_confirmed INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
+  // ---- Per-month contest roster (Nov 30, 2026) ----
+  // One row per user per contest (contest_key is the contest date,
+  // e.g. '2027-01-16'). Registering for a contest creates a row here;
+  // rollover deletes ALL rows here and nothing else about the student.
+  // The organizer roster reads from this table.
+  // grade_verified: 1 once Anderson has seen grade proof (teacher email,
+  // report card or school ID) for this student for this contest.
+  // audit_flagged: 1 when Anderson flags the student for a random audit;
+  // a flagged student needs grade proof before any top-3 certificate
+  // publishes, same as an unverified top-3 student.
+  `CREATE TABLE IF NOT EXISTS contest_entries (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    contest_key TEXT NOT NULL,
+    grade_verified INTEGER NOT NULL DEFAULT 0,
+    audit_flagged INTEGER NOT NULL DEFAULT 0,
+    grade_proof_note TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE (user_id, contest_key)
+  )`,
+  // ---- One-time email tokens (parent confirmation + password reset) ----
+  // Only the sha256 hash is stored; the raw token travels in the email
+  // link. A token is single-use and expires (24h for parent confirmation,
+  // 1h for password reset). purpose is 'parent-confirm' or 'password-reset'.
+  `CREATE TABLE IF NOT EXISTS email_tokens (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    purpose TEXT NOT NULL,
+    token_hash TEXT UNIQUE NOT NULL,
+    expires_at TEXT NOT NULL,
+    used_at TEXT,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   )`,
   // Contest problems are PER DIVISION (2 divisions x 15 problems):
@@ -38,9 +97,11 @@ const SCHEMA = [
     correct_answer TEXT NOT NULL,
     PRIMARY KEY (division, problem_number)
   )`,
+  // signup_id references users(id) — the permanent account. A test
+  // session belongs to the current contest only; rollover deletes it.
   `CREATE TABLE IF NOT EXISTS test_sessions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    signup_id INTEGER UNIQUE NOT NULL REFERENCES signups(id) ON DELETE CASCADE,
+    signup_id INTEGER UNIQUE NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     started_at TEXT NOT NULL,
     ends_at TEXT NOT NULL,
     submitted_at TEXT,
@@ -54,10 +115,11 @@ const SCHEMA = [
   // Mock tests live in data files (data/mock-tests/division-N.json) and are
   // loaded into these tables at boot, mirroring the January contest seed.
   // They are intentionally separate from the contest tables: the monthly
-  // rollover wipes problems/test_sessions/signups but NEVER touches these
-  // tables, so a paid purchase survives rollover. Purchases and sessions
-  // are keyed by username (unique, stable across re-registration) with
-  // signup_id kept for reference.
+  // rollover wipes problems/test_sessions/contest_entries but NEVER touches
+  // these tables or users, so a paid purchase survives rollover and the
+  // buyer can still log in to use it. Purchases and sessions are keyed
+  // by username (unique, stable) with signup_id (a users.id) kept for
+  // reference.
   // 20 mock tests: 10 per division (division-1 = grades 3-5,
   // division-2 = grades 6-8), ids d1-m1..d1-m10, d2-m1..d2-m10.
   // The $25 division bundles ("bundle-d1" = all 10 Division 1 tests,
@@ -158,7 +220,6 @@ async function ensureReady() {
     // Old tables keyed by grade cannot hold division data, so they are
     // dropped and recreated empty from the new SCHEMA above; the server
     // boot seed (server.js) then reloads them from the division files.
-    // signups keeps its rows: division is added and backfilled from grade.
     async function tableColumns(name) {
       try {
         const r = await client.execute(`PRAGMA table_info(${name})`);
@@ -167,12 +228,35 @@ async function ensureReady() {
         return [];
       }
     }
+    // Seed default settings (INSERT OR IGNORE keeps existing values).
+    await client.execute(
+      "INSERT OR IGNORE INTO settings (key, value) VALUES ('contest_key', '2027-01-16'), ('announcement', ''), ('results_published', '0')"
+    );
+    // --- Nov 30, 2026 migration: signups -> users + contest_entries ---
+    // The old `signups` table held accounts AND the roster in one table
+    // and was wiped at every rollover, so students lost their logins.
+    // Migrate each row into the permanent `users` table (the single old
+    // email becomes parent_email; student_email starts empty for those
+    // legacy rows) and give each migrated user a contest entry for the
+    // current contest, then drop the old table. Idempotent: after the
+    // first run there is no `signups` table left, so this is a no-op.
     const signupCols = await tableColumns('signups');
-    if (signupCols.length && !signupCols.includes('division')) {
-      await client.execute('ALTER TABLE signups ADD COLUMN division TEXT');
+    if (signupCols.length) {
+      const divisionExpr = signupCols.includes('division')
+        ? 'division'
+        : "CASE WHEN grade <= 5 THEN 'division-1' ELSE 'division-2' END";
       await client.execute(
-        "UPDATE signups SET division = CASE WHEN grade <= 5 THEN 'division-1' ELSE 'division-2' END WHERE division IS NULL OR division = ''"
+        `INSERT OR IGNORE INTO users (username, password_hash, student_name, grade, division, parent_email, student_email, created_at)
+         SELECT username, password_hash, student_name, grade, ${divisionExpr}, email, '', created_at FROM signups`
       );
+      const contestKey = await getContestKey();
+      await client.execute(
+        `INSERT OR IGNORE INTO contest_entries (user_id, contest_key)
+         SELECT u.id, ? FROM users u JOIN signups s ON s.username = u.username`,
+        [contestKey]
+      );
+      await client.execute('DROP TABLE signups');
+      console.log('Migrated signups -> users + contest_entries.');
     }
     const problemCols = await tableColumns('problems');
     if (problemCols.length && !problemCols.includes('division')) {
@@ -186,10 +270,6 @@ async function ensureReady() {
       await client.execute(SCHEMA.find((s) => s.includes('CREATE TABLE IF NOT EXISTS mock_tests')));
       await client.execute(SCHEMA.find((s) => s.includes('CREATE TABLE IF NOT EXISTS mock_problems')));
     }
-    // Seed default settings (INSERT OR IGNORE keeps existing values).
-    await client.execute(
-      "INSERT OR IGNORE INTO settings (key, value) VALUES ('contest_key', '2027-01-16'), ('announcement', ''), ('results_published', '0')"
-    );
     ready = true;
     console.log(`Database ready — ${backendLabel}`);
   } catch (e) {
@@ -272,49 +352,145 @@ function divisionGrades(division) {
   return d ? d.grades.slice() : [];
 }
 
-// ---- signups ----
-async function createSignup(studentName, grade, division, email, username, passwordHash) {
+// ---- users (permanent accounts) + contest_entries (per-month roster) ----
+// A user is created once and kept forever. Registering for a contest
+// adds a contest_entries row for that contest's date; rollover deletes
+// the entry rows only. `signup_id` columns elsewhere (test_sessions,
+// cheat_events, mock_purchases, mock_sessions) hold a users.id.
+async function createUser(studentName, grade, division, parentEmail, studentEmail, birthdate, school, username, passwordHash) {
   const info = await run(
-    'INSERT INTO signups (student_name, grade, division, email, username, password_hash) VALUES (?, ?, ?, ?, ?, ?)',
-    [studentName, grade, division || divisionForGrade(grade), email, username, passwordHash]
+    'INSERT INTO users (student_name, grade, division, parent_email, student_email, birthdate, school, username, password_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+    [studentName, grade, division || divisionForGrade(grade), parentEmail, studentEmail, birthdate, school, username, passwordHash]
   );
-  return findSignupById(Number(info.lastInsertRowid));
+  return findUserById(Number(info.lastInsertRowid));
 }
-async function findSignupById(id) {
-  return (await getOne('SELECT * FROM signups WHERE id = ?', [id])) || null;
+async function findUserById(id) {
+  return (await getOne('SELECT * FROM users WHERE id = ?', [id])) || null;
 }
-async function findSignupByUsername(username) {
-  return (await getOne('SELECT * FROM signups WHERE username = ?', [username])) || null;
+async function findUserByUsername(username) {
+  return (await getOne('SELECT * FROM users WHERE username = ?', [username])) || null;
 }
-async function countSignupsByGrade() {
-  const rows = await getAll('SELECT grade, COUNT(*) AS n FROM signups GROUP BY grade ORDER BY grade ASC');
+// Register a user for a contest (idempotent — registering twice is a no-op).
+async function registerForContest(userId, contestKey) {
+  await run(
+    'INSERT OR IGNORE INTO contest_entries (user_id, contest_key) VALUES (?, ?)',
+    [userId, contestKey]
+  );
+  return isRegisteredForContest(userId, contestKey);
+}
+async function isRegisteredForContest(userId, contestKey) {
+  const row = await getOne(
+    'SELECT id FROM contest_entries WHERE user_id = ? AND contest_key = ?',
+    [userId, contestKey]
+  );
+  return !!row;
+}
+// The organizer roster for one contest: the users registered for it,
+// newest first, with each entry's registration time.
+async function getContestEntries(contestKey) {
+  return getAll(
+    `SELECT u.*, e.created_at AS registered_at,
+            e.grade_verified AS gradeVerified, e.audit_flagged AS auditFlagged,
+            e.grade_proof_note AS proofNote
+     FROM contest_entries e
+     JOIN users u ON u.id = e.user_id
+     WHERE e.contest_key = ?
+     ORDER BY e.created_at DESC, e.id DESC`,
+    [contestKey]
+  );
+}
+async function countEntriesByGrade(contestKey) {
+  const rows = await getAll(
+    `SELECT u.grade, COUNT(*) AS n FROM contest_entries e
+     JOIN users u ON u.id = e.user_id WHERE e.contest_key = ? GROUP BY u.grade ORDER BY u.grade ASC`,
+    [contestKey]
+  );
   const counts = {};
   for (let g = 3; g <= 8; g++) counts[g] = 0;
   for (const r of rows) counts[r.grade] = Number(r.n);
   return counts;
 }
-async function countSignupsByDivision() {
-  const legacy = await getOne("SELECT COUNT(*) AS n FROM signups WHERE division IS NULL OR division = ''");
-  if (Number((legacy && legacy.n) || 0) > 0) {
-    // Safety net for pre-migration rows: derive divisions from grade.
-    const byGrade = await countSignupsByGrade();
-    return {
-      'division-1': (byGrade[3] || 0) + (byGrade[4] || 0) + (byGrade[5] || 0),
-      'division-2': (byGrade[6] || 0) + (byGrade[7] || 0) + (byGrade[8] || 0),
-    };
-  }
-  const rows = await getAll('SELECT division, COUNT(*) AS n FROM signups GROUP BY division');
+async function countEntriesByDivision(contestKey) {
+  const rows = await getAll(
+    `SELECT u.division, u.grade, COUNT(*) AS n FROM contest_entries e
+     JOIN users u ON u.id = e.user_id WHERE e.contest_key = ? GROUP BY u.division, u.grade`,
+    [contestKey]
+  );
   const counts = { 'division-1': 0, 'division-2': 0 };
   for (const r of rows) {
-    if (r.division === 'division-1' || r.division === 'division-2') counts[r.division] = Number(r.n);
+    const d = r.division || divisionForGrade(r.grade);
+    if (d === 'division-1' || d === 'division-2') counts[d] = Number(r.n);
   }
   return counts;
 }
-async function deleteSignup(id) {
-  // Explicit deletes (do not rely on FK cascades — Turso/local may differ).
-  await run('DELETE FROM cheat_events WHERE signup_id = ?', [id]);
-  await run('DELETE FROM test_sessions WHERE signup_id = ?', [id]);
-  await run('DELETE FROM signups WHERE id = ?', [id]);
+// Remove a student from one contest's roster (organizer "Remove").
+// Deletes their test session and cheat events for that contest and
+// their entry row. The ACCOUNT and mock purchases are untouched — the
+// student can still log in and can re-register for a later contest.
+async function removeFromContest(userId, contestKey) {
+  await run('DELETE FROM cheat_events WHERE signup_id = ?', [userId]);
+  await run('DELETE FROM test_sessions WHERE signup_id = ?', [userId]);
+  await run('DELETE FROM contest_entries WHERE user_id = ? AND contest_key = ?', [userId, contestKey]);
+}
+
+// ---- grade verification + audits (per contest entry) ----
+async function setGradeVerified(userId, contestKey, verified, note) {
+  await run(
+    'UPDATE contest_entries SET grade_verified = ?, grade_proof_note = ? WHERE user_id = ? AND contest_key = ?',
+    [verified ? 1 : 0, note || '', userId, contestKey]
+  );
+}
+async function setAuditFlagged(userId, contestKey, flagged) {
+  await run(
+    'UPDATE contest_entries SET audit_flagged = ? WHERE user_id = ? AND contest_key = ?',
+    [flagged ? 1 : 0, userId, contestKey]
+  );
+}
+async function getEntryVerification(userId, contestKey) {
+  const row = await getOne(
+    'SELECT grade_verified AS gradeVerified, audit_flagged AS auditFlagged, grade_proof_note AS proofNote FROM contest_entries WHERE user_id = ? AND contest_key = ?',
+    [userId, contestKey]
+  );
+  return row || { gradeVerified: 0, auditFlagged: 0, proofNote: '' };
+}
+
+// ---- one-time email tokens ----
+const crypto = require('crypto');
+function hashToken(rawToken) {
+  return crypto.createHash('sha256').update(String(rawToken)).digest('hex');
+}
+// Create a token for a purpose; returns the RAW token (only the hash is
+// stored). Old unused tokens for the same user+purpose are deleted first.
+async function createEmailToken(userId, purpose, ttlHours) {
+  const raw = crypto.randomBytes(32).toString('hex');
+  const expiresAt = new Date(Date.now() + (ttlHours || 24) * 60 * 60 * 1000).toISOString();
+  await run('DELETE FROM email_tokens WHERE user_id = ? AND purpose = ? AND used_at IS NULL', [userId, purpose]);
+  await run(
+    'INSERT INTO email_tokens (user_id, purpose, token_hash, expires_at) VALUES (?, ?, ?, ?)',
+    [userId, purpose, hashToken(raw), expiresAt]
+  );
+  return raw;
+}
+// Verify + consume a token. Returns the user_id, or null when the token
+// is unknown, expired, already used, or for the wrong purpose.
+async function consumeEmailToken(rawToken, purpose) {
+  const row = await getOne(
+    'SELECT * FROM email_tokens WHERE token_hash = ? AND purpose = ? AND used_at IS NULL',
+    [hashToken(rawToken), purpose]
+  );
+  if (!row) return null;
+  if (Date.parse(row.expires_at) <= Date.now()) return null;
+  await run("UPDATE email_tokens SET used_at = datetime('now') WHERE id = ?", [row.id]);
+  return row.user_id;
+}
+async function setParentEmailConfirmed(userId) {
+  await run('UPDATE users SET parent_email_confirmed = 1 WHERE id = ?', [userId]);
+}
+async function setPasswordHash(userId, passwordHash) {
+  await run('UPDATE users SET password_hash = ? WHERE id = ?', [passwordHash, userId]);
+}
+async function findUserByParentEmail(email) {
+  return (await getOne('SELECT * FROM users WHERE LOWER(parent_email) = LOWER(?) ORDER BY id DESC LIMIT 1', [email])) || null;
 }
 
 // ---- problems (per division: division-1 / division-2, 15 each) ----
@@ -562,12 +738,23 @@ module.exports = {
   BUNDLE_PRICE_CENTS,
   divisionForGrade,
   divisionGrades,
-  createSignup,
-  findSignupById,
-  findSignupByUsername,
-  countSignupsByGrade,
-  countSignupsByDivision,
-  deleteSignup,
+  createUser,
+  findUserById,
+  findUserByUsername,
+  registerForContest,
+  isRegisteredForContest,
+  getContestEntries,
+  countEntriesByGrade,
+  countEntriesByDivision,
+  removeFromContest,
+  setGradeVerified,
+  setAuditFlagged,
+  getEntryVerification,
+  createEmailToken,
+  consumeEmailToken,
+  setParentEmailConfirmed,
+  setPasswordHash,
+  findUserByParentEmail,
   countProblems,
   getProblemsByDivision,
   getAllProblems,
