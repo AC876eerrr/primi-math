@@ -14,7 +14,6 @@ const SCHEDULE_FLOOR = '2027-01-16';
 
 const state = {
   settings: null,
-  counts: null,
   portalStudent: null,
   portalTest: null,
   test: null,          // { sessionId, problems, endsAt, answers }
@@ -185,31 +184,6 @@ function renderSchedule() {
   }).join('');
 }
 
-/* ---------- division counts ---------- */
-async function loadDivisionCounts() {
-  const grid = $('#division-grid');
-  try {
-    const { data } = await api('/api/division-counts');
-    state.counts = data;
-    const byDivision = {};
-    (data.countsByDivision || []).forEach((row) => { byDivision[row.division] = row; });
-    const defs = [
-      { division: 'division-1', grades: [3, 4, 5], label: 'Division 1', sub: 'Grades 3–5' },
-      { division: 'division-2', grades: [6, 7, 8], label: 'Division 2', sub: 'Grades 6–8' },
-    ];
-    grid.innerHTML = defs.map((d) => {
-      const count = (byDivision[d.division] && byDivision[d.division].count) || 0;
-      const label = count === 0 ? '0 registered yet'
-        : count === 1 ? '1 student registered'
-        : count + ' students registered';
-      return '<div class="div-tile"><span class="grade-tag">' + esc(d.label) + '</span><h3>' + esc(d.sub) + '</h3>'
-        + '<div class="count">' + count + '</div><div class="count-label">' + esc(label) + '</div></div>';
-    }).join('');
-  } catch (e) {
-    $$('.div-tile .count-label', grid).forEach((el) => { el.textContent = 'Count unavailable'; });
-  }
-}
-
 /* ---------- registration ---------- */
 function readDraft() {
   try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}'); } catch (e) { return {}; }
@@ -311,7 +285,6 @@ async function handleRegisterSubmit(event) {
       $('#register-success').classList.remove('hidden');
       $('#register-success').scrollIntoView({ behavior: 'smooth', block: 'center' });
       $('#portal-username').value = username;
-      loadDivisionCounts();
       return;
     }
     const message = (data && data.error) ? String(data.error) : 'Registration failed. Please try again.';
@@ -1140,7 +1113,6 @@ async function loadRoster() {
         if (!window.confirm('Remove ' + name + ' from the roster? This cannot be undone.')) return;
         await api('/api/organizer/signups/' + encodeURIComponent(btn.getAttribute('data-remove-id')) + '/remove', { method: 'POST' });
         loadRoster();
-        loadDivisionCounts();
       });
     });
   } catch (e) {
@@ -1480,7 +1452,6 @@ async function handleReset() {
     await api('/api/organizer/reset', { method: 'POST', body: JSON.stringify({}) });
     await loadSettings();
     loadOrganizerAll();
-    loadDivisionCounts();
     window.alert('The site has rolled over to the next contest.');
   } catch (e) {
     window.alert('Reset failed. Please try again.');
@@ -1583,7 +1554,6 @@ function init() {
 
   // Initial data
   loadSettings();
-  loadDivisionCounts();
   loadMockShop();
   restorePortalSession();
 }
