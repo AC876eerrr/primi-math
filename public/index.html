@@ -103,6 +103,39 @@
       </div>
     </section>
 
+    <!-- Free sample problems -->
+    <section class="block" id="samples">
+      <div class="wrap">
+        <h2 class="sec-title">Try two free sample problems</h2>
+        <p class="sec-sub">One from each division, free for everyone — no sign-up needed. These are samples only and will never appear in a real contest.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-n">Division 1 · Grades 3–5</div>
+            <h3>Sample problem 1</h3>
+            <p>A train leaves at 2:15 PM and arrives at 5:45 PM. The journey is 210 miles. What is the train&rsquo;s average speed in miles per hour?</p>
+            <p class="sample-options">A. 70 mph &nbsp; B. 60 mph &nbsp; C. 55 mph &nbsp; D. 65 mph</p>
+            <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: B — 60 mph.</strong> The trip takes 5:45 − 2:15 = 3&frac12; hours. 210 &divide; 3.5 = 60 miles per hour.</p></details>
+          </div>
+          <div class="step">
+            <div class="step-n">Division 2 · Grades 6–8</div>
+            <h3>Sample problem 2</h3>
+            <p>The sum of the first 20 positive integers is 210. What is the sum of the first 20 positive even integers?</p>
+            <p class="sample-options">A. 400 &nbsp; B. 210 &nbsp; C. 420 &nbsp; D. 440</p>
+            <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: C — 420.</strong> The first 20 even integers are 2, 4, …, 40, which is 2 &times; (1 + 2 + … + 20) = 2 &times; 210 = 420.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Standings -->
+    <section class="block" id="standings">
+      <div class="wrap">
+        <h2 class="sec-title">Standings</h2>
+        <p class="sec-sub">Standings for the latest contest appear here after the organizer publishes the results.</p>
+        <div id="public-standings"><p class="muted">Loading standings…</p></div>
+      </div>
+    </section>
+
     <!-- 04 Register -->
     <section class="block" id="register">
       <div class="wrap">
@@ -132,10 +165,28 @@
             <p class="field-error" id="err-grade"></p>
           </div>
           <div class="field">
-            <label for="reg-email">Parent / guardian email</label>
-            <input type="email" id="reg-email" name="email" autocomplete="email" placeholder="parent@example.com">
-            <p class="hint">Optional — prize announcements only.</p>
-            <p class="field-error" id="err-email"></p>
+            <label for="reg-parent-email">Parent / guardian email</label>
+            <input type="email" id="reg-parent-email" name="parentEmail" autocomplete="email" placeholder="parent@example.com">
+            <p class="hint">Required — we email the parent to confirm this address, and password resets go here.</p>
+            <p class="field-error" id="err-parent-email"></p>
+          </div>
+          <div class="field">
+            <label for="reg-student-email">Student email</label>
+            <input type="email" id="reg-student-email" name="studentEmail" autocomplete="email" placeholder="student@example.com">
+            <p class="hint">Required — your registration details go here. It can be the same as the parent email.</p>
+            <p class="field-error" id="err-student-email"></p>
+          </div>
+          <div class="field">
+            <label for="reg-birthdate">Birthdate</label>
+            <input type="date" id="reg-birthdate" name="birthdate">
+            <p class="hint">Required — we check that your grade matches your age.</p>
+            <p class="field-error" id="err-birthdate"></p>
+          </div>
+          <div class="field">
+            <label for="reg-school">School</label>
+            <input type="text" id="reg-school" name="school" autocomplete="organization" placeholder="Your school name">
+            <p class="hint">Required — shown on the public standings. Homeschoolers can type &ldquo;Homeschool&rdquo;.</p>
+            <p class="field-error" id="err-school"></p>
           </div>
           <fieldset class="fieldset-box">
             <div class="legend">Testing portal login — chosen now, used on contest day</div>
@@ -187,6 +238,18 @@
               </div>
               <button type="submit" class="btn block">Sign in</button>
             </form>
+            <p class="muted small" style="margin-top:12px">
+              <a href="#" id="forgot-username-link">Forgot username?</a> &middot;
+              <a href="#" id="forgot-password-link">Forgot password?</a>
+            </p>
+            <div class="hidden" id="forgot-box" style="margin-top:12px">
+              <div class="field">
+                <label for="forgot-email">Parent / guardian email</label>
+                <input type="email" id="forgot-email" autocomplete="email" placeholder="parent@example.com">
+              </div>
+              <button type="button" class="btn dark block" id="forgot-submit">Send</button>
+              <p class="muted small" id="forgot-note"></p>
+            </div>
           </div>
 
           <!-- Logged-in: rules / waiting / test / result -->
@@ -202,6 +265,16 @@
             <!-- Rules -->
             <div id="portal-rules">
               <div class="notice hidden" id="portal-opens-notice"></div>
+              <div class="notice hidden" id="portal-register-notice">
+                <strong>You are not registered for the <span id="portal-register-date"></span> contest yet.</strong>
+                <button type="button" class="btn" id="register-contest-btn">Register for this contest — free</button>
+                <span class="muted small" id="register-contest-note"></span>
+              </div>
+              <div class="notice hidden" id="portal-confirm-notice">
+                <strong>Your parent hasn&rsquo;t confirmed their email yet.</strong> You can sign in and use practice tests, but you cannot start the contest test until they click the confirmation link we emailed them.
+                <button type="button" class="btn dark" id="resend-confirm-btn">Resend confirmation email</button>
+                <span class="muted small" id="resend-confirm-note"></span>
+              </div>
               <div class="rules">
                 <h4>How the test works</h4>
                 <ul>
@@ -476,7 +549,7 @@
       </div>
       <div class="danger-zone">
         <h3>Start the next contest now</h3>
-        <p>This wipes the problems, roster, sessions and integrity log, and rolls the site over to the next contest date. This cannot be undone.</p>
+        <p>This wipes the problems, roster, sessions and integrity log, and rolls the site over to the next contest date. Student accounts and mock test purchases are kept — only this contest&rsquo;s entries are cleared. This cannot be undone.</p>
         <button type="button" class="btn danger" id="reset-btn">Start the next contest now</button>
       </div>
     </div>

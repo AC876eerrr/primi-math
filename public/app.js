@@ -8,6 +8,7 @@ const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 
 const DRAFT_KEY = 'ptm-register-draft';
 const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /* The earliest contest date the schedule may ever show. */
 const SCHEDULE_FLOOR = '2027-01-16';
@@ -193,7 +194,10 @@ function saveDraft() {
   const draft = {
     studentName: $('#reg-name').value,
     grade: (document.querySelector('input[name="grade"]:checked') || {}).value || '',
-    email: $('#reg-email').value,
+    parentEmail: $('#reg-parent-email').value,
+    studentEmail: $('#reg-student-email').value,
+    birthdate: $('#reg-birthdate').value,
+    school: $('#reg-school').value,
     username: $('#reg-username').value,
   };
   try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch (e) { /* storage unavailable */ }
@@ -202,7 +206,11 @@ function saveDraft() {
 function restoreDraft() {
   const d = readDraft();
   if (d.studentName) $('#reg-name').value = d.studentName;
-  if (d.email) $('#reg-email').value = d.email;
+  if (d.parentEmail) $('#reg-parent-email').value = d.parentEmail;
+  else if (d.email) $('#reg-parent-email').value = d.email; // old single-email draft
+  if (d.studentEmail) $('#reg-student-email').value = d.studentEmail;
+  if (d.birthdate) $('#reg-birthdate').value = d.birthdate;
+  if (d.school) $('#reg-school').value = d.school;
   if (d.username) $('#reg-username').value = d.username;
   if (d.grade) {
     const radio = document.querySelector('input[name="grade"][value="' + d.grade + '"]');
@@ -223,7 +231,7 @@ function setFieldError(fieldId, errId, message) {
 }
 
 function clearRegisterErrors() {
-  ['name', 'grade', 'email', 'username', 'password'].forEach((f) => setFieldError('reg-' + f, 'err-' + f, ''));
+  ['name', 'grade', 'parent-email', 'student-email', 'birthdate', 'school', 'username', 'password'].forEach((f) => setFieldError('reg-' + f, 'err-' + f, ''));
   const fe = $('#register-form-error');
   fe.textContent = '';
   fe.classList.remove('show');
@@ -243,7 +251,10 @@ async function handleRegisterSubmit(event) {
   const name = $('#reg-name').value.trim();
   const gradeEl = document.querySelector('input[name="grade"]:checked');
   const grade = gradeEl ? Number(gradeEl.value) : null;
-  const email = $('#reg-email').value.trim();
+  const parentEmail = $('#reg-parent-email').value.trim();
+  const studentEmail = $('#reg-student-email').value.trim();
+  const birthdate = $('#reg-birthdate').value;
+  const school = $('#reg-school').value.trim();
   const username = $('#reg-username').value.trim();
   const password = $('#reg-password').value;
 
@@ -254,9 +265,21 @@ async function handleRegisterSubmit(event) {
     err.textContent = 'Please choose a grade.'; err.classList.add('show');
     firstBad = firstBad || 'reg-name';
   }
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    setFieldError('reg-email', 'err-email', 'That email address does not look right.');
-    firstBad = firstBad || 'reg-email';
+  if (!EMAIL_RE.test(parentEmail)) {
+    setFieldError('reg-parent-email', 'err-parent-email', 'Please enter a valid parent email address.');
+    firstBad = firstBad || 'reg-parent-email';
+  }
+  if (!EMAIL_RE.test(studentEmail)) {
+    setFieldError('reg-student-email', 'err-student-email', 'Please enter a valid student email address. It can be the same as the parent email.');
+    firstBad = firstBad || 'reg-student-email';
+  }
+  if (!birthdate) {
+    setFieldError('reg-birthdate', 'err-birthdate', 'Please enter your birthdate.');
+    firstBad = firstBad || 'reg-birthdate';
+  }
+  if (!school) {
+    setFieldError('reg-school', 'err-school', 'Please enter your school name (homeschoolers can type "Homeschool").');
+    firstBad = firstBad || 'reg-school';
   }
   if (!USERNAME_RE.test(username)) {
     setFieldError('reg-username', 'err-username', 'Username must be 3–20 characters: lowercase letters, numbers and underscores only.');
@@ -274,14 +297,15 @@ async function handleRegisterSubmit(event) {
   try {
     const { status, data } = await api('/api/register', {
       method: 'POST',
-      body: JSON.stringify({ studentName: name, grade, email: email || undefined, username, password }),
+      body: JSON.stringify({ studentName: name, grade, parentEmail, studentEmail, birthdate, school, username, password }),
     });
     if (status === 201 || data.ok) {
       try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ }
       $('#register-form').classList.add('hidden');
       $('#register-success-title').textContent = "You're in, " + name + '!';
       $('#register-success-text').innerHTML = 'Your portal username is <strong>@' + esc(username) + '</strong>. '
-        + 'You are in <strong>' + esc(data.division === 'division-1' ? 'Division 1 (Grades 3–5)' : 'Division 2 (Grades 6–8)') + '</strong>.';
+        + 'You are in <strong>' + esc(data.division === 'division-1' ? 'Division 1 (Grades 3–5)' : 'Division 2 (Grades 6–8)') + '</strong>. '
+        + 'We emailed your parent a confirmation link — the contest test stays locked until they click it.';
       $('#register-success').classList.remove('hidden');
       $('#register-success').scrollIntoView({ behavior: 'smooth', block: 'center' });
       $('#portal-username').value = username;
@@ -291,7 +315,11 @@ async function handleRegisterSubmit(event) {
     const lower = message.toLowerCase();
     let target = null;
     if (lower.indexOf('username') !== -1) { setFieldError('reg-username', 'err-username', message); target = 'reg-username'; }
-    else if (lower.indexOf('email') !== -1) { setFieldError('reg-email', 'err-email', message); target = 'reg-email'; }
+    else if (lower.indexOf('parent email') !== -1) { setFieldError('reg-parent-email', 'err-parent-email', message); target = 'reg-parent-email'; }
+    else if (lower.indexOf('student email') !== -1) { setFieldError('reg-student-email', 'err-student-email', message); target = 'reg-student-email'; }
+    else if (lower.indexOf('email') !== -1) { setFieldError('reg-parent-email', 'err-parent-email', message); target = 'reg-parent-email'; }
+    else if (lower.indexOf('birthdate') !== -1) { setFieldError('reg-birthdate', 'err-birthdate', message); target = 'reg-birthdate'; }
+    else if (lower.indexOf('school') !== -1) { setFieldError('reg-school', 'err-school', message); target = 'reg-school'; }
     else if (lower.indexOf('password') !== -1) { setFieldError('reg-password', 'err-password', message); target = 'reg-password'; }
     else if (lower.indexOf('grade') !== -1) {
       const err = $('#err-grade'); err.textContent = message; err.classList.add('show'); target = 'reg-name';
@@ -309,6 +337,40 @@ async function handleRegisterSubmit(event) {
   } finally {
     btn.disabled = false;
     btn.textContent = 'Register — free entry';
+  }
+}
+
+/* ---------- forgot username / password ---------- */
+let forgotMode = null; // 'username' | 'password'
+
+function showForgot(mode) {
+  forgotMode = mode;
+  $('#forgot-box').classList.remove('hidden');
+  $('#forgot-note').textContent = mode === 'username'
+    ? 'We will email your portal username to your parent email address.'
+    : 'We will email a password reset link to your parent email address.';
+  $('#forgot-email').focus();
+}
+
+async function handleForgotSubmit() {
+  const emailVal = $('#forgot-email').value.trim();
+  const note = $('#forgot-note');
+  if (!EMAIL_RE.test(emailVal)) { note.textContent = 'Please enter a valid email address.'; return; }
+  if (!forgotMode) forgotMode = 'password';
+  const btn = $('#forgot-submit');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+  try {
+    await api(forgotMode === 'username' ? '/api/portal/forgot-username' : '/api/portal/forgot-password', {
+      method: 'POST',
+      body: JSON.stringify({ email: emailVal }),
+    });
+    note.textContent = 'If that email is on file, we just sent a message to it. Check the inbox (and spam folder).';
+  } catch (e) {
+    note.textContent = 'Could not reach the server. Please try again.';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Send';
   }
 }
 
@@ -334,7 +396,62 @@ function portalShowRules() {
   $('#portal-mock-result').classList.add('hidden');
   $('#portal-mocks').classList.remove('hidden');
   updatePortalOpensNotice();
+  updatePortalNotices();
+}
+
+function updatePortalNotices() {
+  const s = state.portalStudent;
+  const regNotice = $('#portal-register-notice');
+  const confNotice = $('#portal-confirm-notice');
+  if (!s) {
+    regNotice.classList.add('hidden');
+    confNotice.classList.add('hidden');
+    return;
+  }
+  const registered = !!s.registeredForContest;
+  regNotice.classList.toggle('hidden', registered);
+  if (!registered && state.settings) {
+    $('#portal-register-date').textContent = fmtLong(state.settings.contestDate);
+  }
+  confNotice.classList.toggle('hidden', !!s.parentEmailConfirmed);
   updateStartButton();
+}
+
+async function handleRegisterContest() {
+  const note = $('#register-contest-note');
+  const btn = $('#register-contest-btn');
+  note.textContent = '';
+  btn.disabled = true;
+  try {
+    const { data } = await api('/api/portal/register-contest', { method: 'POST', body: JSON.stringify({}) });
+    if (data && data.ok) {
+      if (state.portalStudent) state.portalStudent.registeredForContest = true;
+      note.textContent = 'You are registered for this contest.';
+      updatePortalNotices();
+    } else {
+      note.textContent = 'Could not register. Please try again.';
+      btn.disabled = false;
+    }
+  } catch (e) {
+    note.textContent = 'Could not reach the server. Please try again.';
+    btn.disabled = false;
+  }
+}
+
+async function handleResendConfirm() {
+  const note = $('#resend-confirm-note');
+  const btn = $('#resend-confirm-btn');
+  note.textContent = '';
+  btn.disabled = true;
+  try {
+    const { data } = await api('/api/portal/resend-confirmation', { method: 'POST', body: JSON.stringify({}) });
+    note.textContent = (data && data.alreadyConfirmed)
+      ? 'Already confirmed.'
+      : 'Sent — ask your parent to check their inbox (and spam folder).';
+  } catch (e) {
+    note.textContent = 'Could not reach the server. Please try again.';
+    btn.disabled = false;
+  }
 }
 
 function updatePortalOpensNotice() {
@@ -354,8 +471,12 @@ function updateStartButton() {
   const btn = $('#start-test-btn');
   const agreed = $('#rules-agree').checked;
   const open = !!(state.settings && state.settings.testOpen);
-  btn.disabled = !(agreed && open);
-  btn.textContent = open ? 'Start test' : 'Start test (opens on contest day)';
+  const registered = !!(state.portalStudent && state.portalStudent.registeredForContest);
+  const confirmed = !!(state.portalStudent && state.portalStudent.parentEmailConfirmed);
+  btn.disabled = !(agreed && open && registered && confirmed);
+  btn.textContent = !registered ? 'Register for this contest first'
+    : !confirmed ? 'Start test (waiting for parent email confirmation)'
+    : open ? 'Start test' : 'Start test (opens on contest day)';
 }
 
 function showResult(result) {
@@ -467,8 +588,16 @@ async function handleStartTest() {
   btn.textContent = 'Starting…';
   try {
     const { status, data } = await api('/api/test/start', { method: 'POST', body: JSON.stringify({}) });
-    if (status === 403 || (data && data.error === 'locked')) {
-      errBox.textContent = 'The test is locked. It opens on ' + fmtLong(data.contestDate || (state.settings && state.settings.contestDate)) + '.';
+    if (status === 403 || (data && data.error)) {
+      if (data.error === 'not-registered') {
+        errBox.textContent = 'You are not registered for this contest yet. Use the "Register for this contest" button above.';
+      } else if (data.error === 'email-not-confirmed') {
+        errBox.textContent = 'Your parent has not confirmed their email yet. Ask them to click the confirmation link we emailed them (or resend it from above).';
+      } else if (data.error === 'locked') {
+        errBox.textContent = 'The test is locked. It opens on ' + fmtLong(data.contestDate || (state.settings && state.settings.contestDate)) + '.';
+      } else {
+        errBox.textContent = 'The test could not be started. Please try again.';
+      }
       errBox.classList.add('show');
       btn.disabled = false;
       updateStartButton();
@@ -1009,6 +1138,41 @@ function showMockResult(data) {
   $('#portal-mock-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+/* ---------- public standings ---------- */
+async function loadPublicStandings() {
+  const wrap = $('#public-standings');
+  try {
+    const { data } = await api('/api/standings');
+    if (!data || !data.ok) { wrap.innerHTML = '<p class="muted">Could not load standings.</p>'; return; }
+    if (!data.published) {
+      wrap.innerHTML = '<p class="muted">No standings yet — they will be posted here after the '
+        + esc(fmtLong(data.contestDate)) + ' contest, once the organizer publishes the results.</p>';
+      return;
+    }
+    const divisions = (data.divisions || []).filter((d) => d.entries && d.entries.length);
+    if (!divisions.length) { wrap.innerHTML = '<p class="muted">No results yet.</p>'; return; }
+    wrap.innerHTML = '';
+    divisions.forEach((div) => {
+      const h = document.createElement('h3');
+      h.textContent = (div.label || div.division) + (div.grades ? ' — Grades ' + div.grades.join('–') : '');
+      h.style.margin = '18px 0 10px';
+      wrap.appendChild(h);
+      const scroll = document.createElement('div');
+      scroll.className = 'table-scroll';
+      scroll.innerHTML = '<table><thead><tr><th>Place</th><th>Name</th><th>School</th><th>Grade</th><th>Score</th></tr></thead><tbody>'
+        + div.entries.map((r) => '<tr><td>' + esc(r.place) + '</td>'
+          + '<td>' + esc(r.studentName || '') + '</td>'
+          + '<td>' + esc(r.school || '—') + '</td>'
+          + '<td>' + esc(r.grade) + '</td>'
+          + '<td>' + esc(r.score != null ? r.score : '—') + ' / 15</td></tr>').join('')
+        + '</tbody></table>';
+      wrap.appendChild(scroll);
+    });
+  } catch (e) {
+    wrap.innerHTML = '<p class="muted">Could not load standings.</p>';
+  }
+}
+
 /* ---------- organizer ---------- */
 let orgAuthed = false;
 
@@ -1095,7 +1259,7 @@ async function loadRoster() {
         + '<td>' + esc(r.grade) + '</td>'
         + '<td>' + esc(r.division === 'division-1' ? 'Division 1' : r.division === 'division-2' ? 'Division 2' : '—') + '</td>'
         + '<td>@' + esc(r.username || '') + '</td>'
-        + '<td>' + esc(r.parentEmail || r.email || '') + '</td>'
+        + '<td>' + esc(r.parentEmail || r.email || '') + (r.parentEmailConfirmed ? '<br><span class="flag-ok">Parent email confirmed</span>' : '<br><span class="flag-noprizes">Parent email not confirmed</span>') + (r.auditFlagged ? '<br><span class="flag-noprizes">Audit flagged</span>' : '') + '</td>'
         + '<td>' + esc(status) + '</td>'
         + '<td>' + esc(violations) + '</td>'
         + '<td><button type="button" class="btn dark small" data-cert-id="' + esc(r.id) + '">Certificate</button> '
@@ -1323,7 +1487,7 @@ async function loadStandings() {
           const dq = !!(r.prizeDisqualified || r.disqualified);
           const secs = r.elapsedSeconds != null ? r.elapsedSeconds : (r.timeSeconds != null ? r.timeSeconds : (r.submissionTimeSeconds || 0));
           return '<tr><td>' + esc(r.place || r.rank || (i + 1)) + '</td>'
-            + '<td>' + esc(r.studentName || r.name || r.username || '') + '</td>'
+            + '<td>' + esc(r.studentName || r.name || r.username || '') + (r.school ? '<br><span class="muted small">' + esc(r.school) + '</span>' : '') + '</td>'
             + '<td>' + esc(r.score != null ? r.score : '—') + ' / ' + esc(r.total || 15) + '</td>'
             + '<td>' + esc(fmtMMSS(secs)) + '</td>'
             + '<td>' + (dq ? '<span class="flag-noprizes">NO PRIZES</span>' : '<span class="flag-ok">Eligible</span>') + '</td>'
@@ -1357,7 +1521,7 @@ async function loadResults() {
     if (published) {
       html += '<p class="notice lime"><strong>Results published.</strong> The gold, silver and bronze certificates are now visible on those students\u2019 results pages.</p>';
     } else {
-      html += '<p class="muted">Check the top 3 in each division below. Until you publish, every student sees only a participation certificate — no one sees a gold, silver or bronze certificate, and no one is told they are in the top 3. Publish only after the contest has ended and every student has finished.</p>';
+      html += '<p class="muted">Check the top 3 in each division below. Until you publish, every student sees only a participation certificate — no one sees a gold, silver or bronze certificate, and no one is told they are in the top 3. Publish only after the contest has ended and every student has finished. Top-3 certificates also need grade proof: mark each top-3 student grade-verified below (proof = a teacher email, or a report card / school ID sent by the parent) before publishing — the publish step refuses until all top-3 students are verified.</p>';
     }
     const anyEntries = divisions.some((d) => (d.submittedEligible || 0) > 0);
     if (!anyEntries) {
@@ -1373,12 +1537,13 @@ async function loadResults() {
         html += '<p class="muted">No prize-eligible submissions in this division yet.</p>';
         return;
       }
-      html += '<div class="table-scroll"><table><thead><tr><th>Place</th><th>Certificate</th><th>Name</th><th>Score</th><th>Submission time</th></tr></thead><tbody>'
+      html += '<div class="table-scroll"><table><thead><tr><th>Place</th><th>Certificate</th><th>Name</th><th>Score</th><th>Submission time</th><th>Grade proof</th></tr></thead><tbody>'
         + top3.map((r) => '<tr><td>' + esc(r.place) + '</td>'
           + '<td>' + esc(medal[r.place] || '—') + '</td>'
           + '<td>' + esc(r.studentName || r.username || '') + '</td>'
           + '<td>' + esc(r.score != null ? r.score : '—') + ' / ' + esc(r.total || 15) + '</td>'
-          + '<td>' + esc(fmtMMSS(r.elapsedSeconds || 0)) + '</td></tr>').join('')
+          + '<td>' + esc(fmtMMSS(r.elapsedSeconds || 0)) + '</td>'
+          + '<td>' + (r.gradeVerified ? '<span class="flag-ok">Grade verified</span>' + (r.proofNote ? ' — ' + esc(r.proofNote) : '') : '<button type="button" class="btn dark small" data-verify-id="' + esc(r.signupId) + '">Mark grade-verified</button>') + (r.auditFlagged ? ' <span class="flag-noprizes">Audit flagged</span>' : '') + '</td></tr>').join('')
         + '</tbody></table></div>';
     });
     html += '<p class="muted small">Students marked NO PRIZES in the Standings tab (tab switch / focus loss) can never receive a gold, silver or bronze certificate — they are not listed above.</p>';
@@ -1386,6 +1551,23 @@ async function loadResults() {
       html += '<button type="button" class="btn" id="publish-results-btn">Publish results</button> <span class="muted small" id="publish-results-note"></span>';
     }
     wrap.innerHTML = html;
+    $$('[data-verify-id]', wrap).forEach((vBtn) => {
+      vBtn.addEventListener('click', async () => {
+        const note = window.prompt('Grade proof seen — what was it? (teacher email, report card, school ID)', '');
+        if (note === null) return; // cancelled
+        vBtn.disabled = true;
+        try {
+          const { data: r } = await api('/api/organizer/verify-grade', {
+            method: 'POST',
+            body: JSON.stringify({ userId: Number(vBtn.getAttribute('data-verify-id')), verified: true, note: note || '' }),
+          });
+          if (r && r.ok) loadResults();
+          else vBtn.disabled = false;
+        } catch (e) {
+          vBtn.disabled = false;
+        }
+      });
+    });
     const btn = $('#publish-results-btn');
     if (btn) {
       btn.addEventListener('click', async () => {
@@ -1404,7 +1586,7 @@ async function loadResults() {
             loadResults();
             loadStandings();
           } else {
-            if (note) note.textContent = 'Could not publish — please try again.';
+            if (note) note.textContent = (r && r.error) || 'Could not publish — please try again.';
             btn.disabled = false;
           }
         } catch (e) {
@@ -1447,7 +1629,7 @@ async function saveAnnouncement() {
 }
 
 async function handleReset() {
-  if (!window.confirm('Start the next contest now? This wipes the problems, roster, sessions and integrity log, and rolls the site over to the next contest date. This cannot be undone.')) return;
+  if (!window.confirm('Start the next contest now? This wipes the problems, roster, sessions and integrity log, and rolls the site over to the next contest date. Student accounts and mock test purchases are kept. This cannot be undone.')) return;
   try {
     await api('/api/organizer/reset', { method: 'POST', body: JSON.stringify({}) });
     await loadSettings();
@@ -1462,7 +1644,7 @@ async function handleReset() {
 function init() {
   // Registration draft
   restoreDraft();
-  ['reg-name', 'reg-email', 'reg-username'].forEach((id) => {
+  ['reg-name', 'reg-parent-email', 'reg-student-email', 'reg-birthdate', 'reg-school', 'reg-username'].forEach((id) => {
     document.getElementById(id).addEventListener('input', saveDraft);
   });
   $$('input[name="grade"]').forEach((r) => r.addEventListener('change', saveDraft));
@@ -1474,6 +1656,11 @@ function init() {
 
   // Portal
   $('#portal-login-form').addEventListener('submit', handlePortalLogin);
+  $('#forgot-username-link').addEventListener('click', (e) => { e.preventDefault(); showForgot('username'); });
+  $('#forgot-password-link').addEventListener('click', (e) => { e.preventDefault(); showForgot('password'); });
+  $('#forgot-submit').addEventListener('click', handleForgotSubmit);
+  $('#register-contest-btn').addEventListener('click', handleRegisterContest);
+  $('#resend-confirm-btn').addEventListener('click', handleResendConfirm);
   $('#portal-logout').addEventListener('click', handlePortalLogout);
   $('#rules-agree').addEventListener('change', updateStartButton);
   $('#start-test-btn').addEventListener('click', handleStartTest);
@@ -1554,6 +1741,7 @@ function init() {
 
   // Initial data
   loadSettings();
+  loadPublicStandings();
   loadMockShop();
   restorePortalSession();
 }

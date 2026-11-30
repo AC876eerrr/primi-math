@@ -315,3 +315,9 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 .muted{color:var(--muted)}
 .small{font-size:.88rem}
 .mt{margin-top:16px}
+
+/* Free sample problems (landing page) */
+.sample-options{font-weight:600;margin:10px 0}
+.sample-answer{margin-top:10px}
+.sample-answer summary{cursor:pointer;color:var(--lime);font-weight:600}
+.sample-answer p{margin-top:8px}

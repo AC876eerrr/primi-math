@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confirm your email — Primi Math</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap" style="max-width:640px;padding-top:64px">
+  <p class="eyebrow">Primi Math</p>
+  <h1 class="sec-title">Confirming your email…</h1>
+  <p class="sec-sub" id="confirm-message">Please wait a moment.</p>
+  <p><a class="btn" href="/">Back to Primi Math</a></p>
+</div>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var token = params.get('token') || '';
+  var msg = document.getElementById('confirm-message');
+  var title = document.querySelector('.sec-title');
+  if (!token) {
+    title.textContent = 'That link is missing something.';
+    msg.textContent = 'This page needs a confirmation link from the email we sent. Ask for a new one from the testing portal.';
+    return;
+  }
+  fetch('/api/portal/confirm-email?token=' + encodeURIComponent(token))
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      if (data && data.ok) {
+        title.textContent = 'Email confirmed!';
+        msg.textContent = 'Thank you — the parent email is now confirmed. The student can now start the contest test on contest day.';
+      } else {
+        title.textContent = 'That link did not work.';
+        msg.textContent = (data && data.error) || 'The link is invalid or has expired. Ask for a new one from the testing portal.';
+      }
+    })
+    .catch(function () {
+      title.textContent = 'Could not reach the server.';
+      msg.textContent = 'Please check your connection and try the link again.';
+    });
+})();
+</script>
+</body>
+</html>
