@@ -1301,7 +1301,8 @@ async function loadRoster() {
         + '<td>' + esc(status) + '</td>'
         + '<td>' + esc(violations) + '</td>'
         + '<td><button type="button" class="btn dark small" data-cert-id="' + esc(r.id) + '">Certificate</button> '
-        + '<button type="button" class="btn danger small" data-remove-id="' + esc(r.id) + '" data-remove-name="' + esc(r.studentName || r.name || r.username || '') + '">Remove</button></td>';
+        + '<button type="button" class="btn danger small" data-remove-id="' + esc(r.id) + '" data-remove-name="' + esc(r.studentName || r.name || r.username || '') + '">Remove from contest</button> '
+        + '<button type="button" class="btn danger small" data-delete-id="' + esc(r.id) + '" data-delete-name="' + esc(r.studentName || r.name || r.username || '') + '" data-delete-username="' + esc(r.username || '') + '">Delete account</button></td>';
       body.appendChild(tr);
     });
     $$('[data-cert-id]', body).forEach((btn) => {
@@ -1314,6 +1315,19 @@ async function loadRoster() {
         const name = btn.getAttribute('data-remove-name') || 'this student';
         if (!window.confirm('Remove ' + name + ' from the roster? This cannot be undone.')) return;
         await api('/api/organizer/signups/' + encodeURIComponent(btn.getAttribute('data-remove-id')) + '/remove', { method: 'POST' });
+        loadRoster();
+      });
+    });
+    $$('[data-delete-id]', body).forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const name = btn.getAttribute('data-delete-name') || 'this student';
+        const username = btn.getAttribute('data-delete-username') || '';
+        if (!window.confirm('Delete the account for ' + name + (username ? ' (@' + username + ')' : '') + ' PERMANENTLY? This removes the account, contest entries, mock purchases, and everything else for this student. The username frees up and they can no longer log in. This cannot be undone.')) return;
+        const res = await api('/api/organizer/signups/' + encodeURIComponent(btn.getAttribute('data-delete-id')) + '/delete-account', { method: 'POST' });
+        if (!res.ok) {
+          window.alert((res.data && res.data.error) || 'Could not delete the account. Please try again.');
+          return;
+        }
         loadRoster();
       });
     });
