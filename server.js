@@ -379,7 +379,10 @@ async function main() {
         return fail(res, 400, 'Parent email: please enter a valid email address.');
       }
       if (!EMAIL_RE.test(studentEmail)) {
-        return fail(res, 400, 'Student email: please enter a valid email address. It can be the same as the parent email.');
+        return fail(res, 400, 'Student email: please enter a valid email address.');
+      }
+      if (parentEmail.toLowerCase() === studentEmail.toLowerCase()) {
+        return fail(res, 400, 'Parent and student email must be different. Please use a different email address for the student.');
       }
       if (!birthdate || ageOnDate(birthdate, await db.getContestKey()) == null) {
         return fail(res, 400, 'Birthdate: please enter a valid date.');
