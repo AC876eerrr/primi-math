@@ -41,6 +41,7 @@
           <a class="btn" href="#register">Register — free entry</a>
           <a class="btn ghost" href="#portal">Testing portal</a>
           <a class="btn ghost" href="#mock-tests">Mock tests — $2.99</a>
+          <a class="btn ghost" href="#faq">FAQ</a>
         </div>
       </div>
     </section>
@@ -119,9 +120,9 @@
           <div class="step">
             <div class="step-n">Division 2 · Grades 6–8</div>
             <h3>Sample problem 2</h3>
-            <p>The sum of the first 20 positive integers is 210. What is the sum of the first 20 positive even integers?</p>
-            <p class="sample-options">A. 400 &nbsp; B. 210 &nbsp; C. 420 &nbsp; D. 440</p>
-            <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: C — 420.</strong> The first 20 even integers are 2, 4, …, 40, which is 2 &times; (1 + 2 + … + 20) = 2 &times; 210 = 420.</p></details>
+            <p>Find the sum of all prime numbers p such that p&sup2; + 2 is also prime.</p>
+            <p class="sample-options">A. 5 &nbsp; B. 11 &nbsp; C. 14 &nbsp; D. 3</p>
+            <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: D — 3.</strong> If p = 2, then p&sup2; + 2 = 6, not prime. If p = 3, then p&sup2; + 2 = 11, prime. If p &gt; 3, then p is not divisible by 3, so p&sup2; leaves remainder 1 on division by 3, and p&sup2; + 2 is divisible by 3 and bigger than 3, so it is not prime. The only such prime is 3, so the sum is 3.</p></details>
           </div>
         </div>
       </div>
@@ -173,7 +174,7 @@
           <div class="field">
             <label for="reg-student-email">Student email</label>
             <input type="email" id="reg-student-email" name="studentEmail" autocomplete="email" placeholder="student@example.com">
-            <p class="hint">Required — your registration details go here. It can be the same as the parent email.</p>
+            <p class="hint">Required — your registration details go here. It must be different from the parent email.</p>
             <p class="field-error" id="err-student-email"></p>
           </div>
           <div class="field">
@@ -298,6 +299,8 @@
                   <li><strong>No DevTools.</strong></li>
                   <li>A tab switch or focus loss means <strong>NO PRIZES</strong>, and the organizer is notified.</li>
                 </ul>
+                <div class="notice lime"><strong>Before you start:</strong> close all other tabs, silence notifications, and use full-screen. Keep this window in front for the whole test — do not click outside it.</div>
+                <div class="notice"><strong>If your page refreshes or your Wi-Fi drops:</strong> refreshing does NOT count as cheating. Sign back in and you will pick up where you left off — your saved answers stay, and the 30-minute clock keeps running from when you started. If your Wi-Fi drops, the clock keeps running, and any answer you clicked while offline may not have saved — reconnect and re-click it before submitting.</div>
               </div>
               <label class="check-row">
                 <input type="checkbox" id="rules-agree">
@@ -439,12 +442,33 @@
         <div id="mock-shop-grid"><p class="muted">Loading mock tests…</p></div>
       </div>
     </section>
+    <!-- 08 FAQ -->
+    <section class="block" id="faq">
+      <div class="wrap">
+        <p class="sec-num">08</p>
+        <h2 class="sec-title">Frequently asked questions</h2>
+        <p class="sec-sub">Tap a question to see the answer.</p>
+        <details class="sample-answer faq-item"><summary>What is Primi Math?</summary><p>A free monthly online math competition for students in grades 3–8, with two divisions: Division 1 for grades 3–5 and Division 2 for grades 6–8. Every problem is written by Anderson Cheng, an AIME qualifier.</p></details>
+        <details class="sample-answer faq-item"><summary>When is the contest?</summary><p>The 3rd Saturday of every month, August through May (we skip June and July). The first contest is Saturday, January 16, 2027. The test is open all day on contest day — take it any time that works for you.</p></details>
+        <details class="sample-answer faq-item"><summary>What is the format?</summary><p>15 multiple-choice questions in 30 minutes. No calculators — scratch paper and pencils are encouraged.</p></details>
+        <details class="sample-answer faq-item"><summary>How do I sign up?</summary><p>Create an account on the site with a username and password, plus a parent email address and a student email address. The student email must be different from the parent email. You will get a confirmation email with your registration details.</p></details>
+        <details class="sample-answer faq-item"><summary>Do I have to re-register every month?</summary><p>No. Your account stays yours month to month, and so do any mock tests you bought. Only each month's contest results reset.</p></details>
+        <details class="sample-answer faq-item"><summary>What if I forget my username or password?</summary><p>Use the "Forgot username / password" link on the login page. We will send a reset link to your parent's email address.</p></details>
+        <details class="sample-answer faq-item"><summary>What happens if my page refreshes or my Wi-Fi drops during the test?</summary><p>Log back in and you will pick up where you left off — your answers are saved and the timer keeps running from when you started, so refreshing does not give you extra time. If your Wi-Fi drops, the timer keeps running, so reconnect quickly and double-check your answers before submitting.</p></details>
+        <details class="sample-answer faq-item"><summary>What are the rules during the test?</summary><p>No calculators. Do not switch tabs, open other apps, or click outside the test window — losing focus means you cannot win prizes. No copying, pasting, or opening developer tools. Before you start, close other tabs, silence notifications, and go full-screen.</p></details>
+        <details class="sample-answer faq-item"><summary>How are ties broken?</summary><p>Your score comes first. If two students in the same division have the same score, the one who submitted faster wins.</p></details>
+        <details class="sample-answer faq-item"><summary>What do I win?</summary><p>Every participant gets a certificate with their full name on it. The top 3 in each division get gold (1st), silver (2nd), and bronze (3rd) certificates, published after the organizer reviews the results. Other prizes, like sponsor coupons, depend on sponsorship.</p></details>
+        <details class="sample-answer faq-item"><summary>What are mock tests?</summary><p>Full 15-question, 30-minute practice sets you can take any time in the Mock Tests section. They cost $2.99 each, or $25 for all 10 tests in one division, and you can retake them as many times as you like.</p></details>
+        <details class="sample-answer faq-item"><summary>Who runs Primi Math?</summary><p>Anderson Cheng, an AIME qualifier, writes every problem and runs the competition. Questions? Email primimath@gmail.com.</p></details>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="wrap foot-inner">
       <div class="foot-wordmark"><span class="primi-trigger" id="primi-trigger" title="Organizer">PRIMI</span> <span class="accent">MATH</span></div>
       <p class="foot-contact">Questions? Contact us at <a href="mailto:primimath@gmail.com">primimath@gmail.com</a></p>
+      <p class="foot-contact"><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="#faq">FAQ</a></p>
     </div>
   </footer>
 </div>
