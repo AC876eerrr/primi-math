@@ -1261,6 +1261,23 @@ async function main() {
     })
   );
 
+  // Delete a student ACCOUNT entirely (organizer "Delete account").
+  // Different from /remove above (roster-only): this wipes the account
+  // plus contest entries, email tokens, test session, cheat events and
+  // mock purchases/sessions, so the username frees up and the student
+  // can no longer log in or re-register for a contest.
+  app.post(
+    '/api/organizer/signups/:id/delete-account',
+    requireOrganizer,
+    ah(async (req, res) => {
+      const id = Number(req.params.id);
+      if (!Number.isInteger(id)) return fail(res, 400, 'Invalid user id.');
+      const deleted = await db.deleteUserAccount(id);
+      if (!deleted) return fail(res, 404, 'Signup not found.');
+      res.json({ ok: true, deleted: true, username: deleted.username });
+    })
+  );
+
   app.get(
     '/api/organizer/problems',
     requireOrganizer,

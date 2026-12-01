@@ -433,6 +433,31 @@ async function removeFromContest(userId, contestKey) {
   await run('DELETE FROM contest_entries WHERE user_id = ? AND contest_key = ?', [userId, contestKey]);
 }
 
+// Delete a student ACCOUNT entirely (organizer "Delete account").
+// Unlike removeFromContest (roster-only), this removes the user row and
+// every row that references the account, so the username frees up and
+// the student can no longer log in or re-register for a contest.
+// Mock purchases/sessions are keyed by username (no FK), so they are
+// cleaned by username as well as by signup_id. Runs as one transaction
+// (batch) so a failure deletes nothing halfway. Returns the deleted
+// account's id/username, or null when no such user exists. A stale
+// login session for the deleted user becomes inert on its own:
+// currentUser looks the id up in users and finds nothing.
+async function deleteUserAccount(userId) {
+  const user = await findUserById(userId);
+  if (!user) return null;
+  await batch([
+    { sql: 'DELETE FROM cheat_events WHERE signup_id = ?', args: [userId] },
+    { sql: 'DELETE FROM test_sessions WHERE signup_id = ?', args: [userId] },
+    { sql: 'DELETE FROM mock_sessions WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
+    { sql: 'DELETE FROM mock_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
+    { sql: 'DELETE FROM email_tokens WHERE user_id = ?', args: [userId] },
+    { sql: 'DELETE FROM contest_entries WHERE user_id = ?', args: [userId] },
+    { sql: 'DELETE FROM users WHERE id = ?', args: [userId] },
+  ]);
+  return { id: user.id, username: user.username };
+}
+
 // ---- grade verification + audits (per contest entry) ----
 async function setGradeVerified(userId, contestKey, verified, note) {
   await run(
@@ -747,6 +772,7 @@ module.exports = {
   countEntriesByGrade,
   countEntriesByDivision,
   removeFromContest,
+  deleteUserAccount,
   setGradeVerified,
   setAuditFlagged,
   getEntryVerification,
