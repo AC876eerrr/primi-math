@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://primi-math.onrender.com/sitemap.xml
