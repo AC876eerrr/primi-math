@@ -270,7 +270,11 @@ async function handleRegisterSubmit(event) {
     firstBad = firstBad || 'reg-parent-email';
   }
   if (!EMAIL_RE.test(studentEmail)) {
-    setFieldError('reg-student-email', 'err-student-email', 'Please enter a valid student email address. It can be the same as the parent email.');
+    setFieldError('reg-student-email', 'err-student-email', 'Please enter a valid student email address.');
+    firstBad = firstBad || 'reg-student-email';
+  }
+  if (EMAIL_RE.test(parentEmail) && EMAIL_RE.test(studentEmail) && parentEmail.toLowerCase() === studentEmail.toLowerCase()) {
+    setFieldError('reg-student-email', 'err-student-email', 'Parent and student email must be different. Please use a different email address for the student.');
     firstBad = firstBad || 'reg-student-email';
   }
   if (!birthdate) {
@@ -773,10 +777,30 @@ async function logCheat(type, detail) {
   } catch (e) { /* log failed; keep testing */ }
 }
 
+// A refresh (or closing the tab) fires visibilitychange/blur right before
+// the page unloads, which used to log a tab-switch/focus-loss cheat event
+// and disqualify the student from prizes. So visibility/blur events are
+// held for a short grace window (CHEAT_GRACE_MS) and cancelled if the page
+// unloads (pagehide/beforeunload) inside that window. A real tab switch or
+// focus loss has no unload after it, so it still logs — just 1s later.
+const CHEAT_GRACE_MS = 1000;
+let cheatTimers = {};
+let pageUnloading = false;
+
+function scheduleCheat(type, detail) {
+  if (pageUnloading) return;
+  if (cheatTimers[type]) return; // one pending event per type
+  cheatTimers[type] = setTimeout(() => {
+    delete cheatTimers[type];
+    if (!pageUnloading) logCheat(type, detail);
+  }, CHEAT_GRACE_MS);
+}
+
 function attachAntiCheat() {
   detachAntiCheat();
-  const onVisibility = () => { if (document.hidden) logCheat('tab-switch', 'Tab hidden during test'); };
-  const onBlur = () => logCheat('focus-loss', 'Window lost focus during test');
+  pageUnloading = false;
+  const onVisibility = () => { if (document.hidden) scheduleCheat('tab-switch', 'Tab hidden during test'); };
+  const onBlur = () => scheduleCheat('focus-loss', 'Window lost focus during test');
   const onCopy = (e) => { e.preventDefault(); logCheat('copy', 'Copy attempt blocked'); };
   const onPaste = (e) => { e.preventDefault(); logCheat('paste', 'Paste attempt blocked'); };
   const onContext = (e) => { e.preventDefault(); logCheat('copy', 'Right-click menu blocked'); };
@@ -786,23 +810,37 @@ function attachAntiCheat() {
       || ((e.ctrlKey || e.metaKey) && e.key.toUpperCase() === 'U');
     if (devtools) { e.preventDefault(); logCheat('devtools', 'DevTools shortcut blocked: ' + e.key); }
   };
+  // The page is going away (refresh, close, navigate): cancel any
+  // visibility/blur event still inside its grace window, so a refresh
+  // logs nothing. No prompt is ever shown, so this always means unload.
+  const onPageHide = () => {
+    pageUnloading = true;
+    Object.values(cheatTimers).forEach(clearTimeout);
+    cheatTimers = {};
+  };
   document.addEventListener('visibilitychange', onVisibility);
   window.addEventListener('blur', onBlur);
+  window.addEventListener('pagehide', onPageHide);
+  window.addEventListener('beforeunload', onPageHide);
   document.addEventListener('copy', onCopy);
   document.addEventListener('paste', onPaste);
   document.addEventListener('contextmenu', onContext);
   document.addEventListener('keydown', onKey);
-  cheatHandlers = { onVisibility, onBlur, onCopy, onPaste, onContext, onKey };
+  cheatHandlers = { onVisibility, onBlur, onCopy, onPaste, onContext, onKey, onPageHide };
 }
 
 function detachAntiCheat() {
   if (!cheatHandlers) return;
   document.removeEventListener('visibilitychange', cheatHandlers.onVisibility);
   window.removeEventListener('blur', cheatHandlers.onBlur);
+  window.removeEventListener('pagehide', cheatHandlers.onPageHide);
+  window.removeEventListener('beforeunload', cheatHandlers.onPageHide);
   document.removeEventListener('copy', cheatHandlers.onCopy);
   document.removeEventListener('paste', cheatHandlers.onPaste);
   document.removeEventListener('contextmenu', cheatHandlers.onContext);
   document.removeEventListener('keydown', cheatHandlers.onKey);
+  Object.values(cheatTimers).forEach(clearTimeout);
+  cheatTimers = {};
   cheatHandlers = null;
 }
 

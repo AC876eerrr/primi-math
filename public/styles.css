@@ -321,3 +321,6 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 .sample-answer{margin-top:10px}
 .sample-answer summary{cursor:pointer;color:var(--lime);font-weight:600}
 .sample-answer p{margin-top:8px}
+.faq-item{margin-bottom:14px}
+.faq-item summary{font-size:1.05rem}
+.faq-item p{color:var(--muted);font-size:.96rem}
