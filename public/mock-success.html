@@ -63,7 +63,7 @@
       }
       if (!r.data || !r.data.ok) {
         title.textContent = 'Something went wrong';
-        showError((r.data && r.data.error) || 'Your purchase could not be recorded. Please email primimath@gmail.com with your receipt.');
+        showError((r.data && r.data.error) || 'Your purchase could not be recorded. Please email help@primimath.com with your receipt.');
         return;
       }
       text.textContent = isBundle
@@ -73,7 +73,7 @@
     })
     .catch(function () {
       title.textContent = 'Something went wrong';
-      showError('Could not reach the server. Your payment went through — please email primimath@gmail.com with your receipt and we will add the test to your account.');
+      showError('Could not reach the server. Your payment went through — please email help@primimath.com with your receipt and we will add the test to your account.');
     });
 })();
 </script>
