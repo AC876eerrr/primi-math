@@ -1511,6 +1511,27 @@ async function main() {
     })
   );
 
+  // Reload the current contest's problems from the repo file
+  // (data/problems-YYYY-MM.json, matched to the current contest
+  // date). File edits alone never reach the live problems table —
+  // only the mock catalog reloads on boot — and the free tier has
+  // no shell access, so the organizer reloads from the panel
+  // instead. Replaces the problems for the current contest only;
+  // never touches entries, sessions, or results.
+  app.post(
+    '/api/organizer/problems/reload-from-file',
+    requireOrganizer,
+    ah(async (req, res) => {
+      const key = await db.getContestKey();
+      const ym = String(key || '').slice(0, 7);
+      const file = path.join(__dirname, 'data', 'problems-' + ym + '.json');
+      if (!fs.existsSync(file)) return fail(res, 404, 'No problem file for contest ' + key + ' yet.');
+      const { loadProblemsFile } = require('./scripts/load-problems');
+      const result = await loadProblemsFile(file);
+      res.json({ ok: true, loaded: result.loaded, contestDate: result.contestDate });
+    })
+  );
+
   app.get(
     '/api/organizer/cheat-log',
     requireOrganizer,
