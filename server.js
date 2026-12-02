@@ -95,7 +95,7 @@ const TEST_SECONDS = TEST_MINUTES * 60;
 function ah(fn) {
   return (req, res, next) => {
     if (!db.isReady()) {
-      return res.status(503).json({ ok: false, error: 'The database is waking up — please try again in a moment.' });
+      return res.status(503).json({ ok: false, error: 'The database is waking up, please try again in a moment.' });
     }
     Promise.resolve(fn(req, res, next)).catch(next);
   };
@@ -269,6 +269,20 @@ async function main() {
   // ---------- app ----------
   const app = express();
   app.set('trust proxy', 1);
+  // primimath.com is the real address. The old platform address
+  // (primi-math.onrender.com) still serves this same app, but the
+  // Stripe Payment Links created before the Dec 1 move still point
+  // their success URLs there, so buyers land on the old address
+  // after paying. Redirect page visits to primimath.com so the old
+  // address is never seen. API calls and the Stripe webhook are left
+  // alone (they work fine on either host), and the staging service
+  // (primi-math-test.onrender.com) is never redirected.
+  app.use((req, res, next) => {
+    if (req.hostname === 'primi-math.onrender.com' && req.method === 'GET' && !req.path.startsWith('/api/')) {
+      return res.redirect(301, 'https://primimath.com' + req.originalUrl);
+    }
+    next();
+  });
   app.use(helmet({ contentSecurityPolicy: false }));
 
   // ---------- Stripe webhook (mock-test purchases) ----------
@@ -355,7 +369,7 @@ async function main() {
     max: 20,
     standardHeaders: true,
     legacyHeaders: false,
-    handler: (req, res) => fail(res, 429, 'Too many attempts — please wait a minute and try again.'),
+    handler: (req, res) => fail(res, 429, 'Too many attempts. Please wait a minute and try again.'),
   });
   app.use('/api/register', authLimiter);
   app.use('/api/portal/login', authLimiter);
@@ -484,7 +498,7 @@ async function main() {
       const password = String(body.password || '');
       const nameParts = studentName.split(/\s+/).filter(Boolean);
       if (studentName.length < 1 || studentName.length > 80 || nameParts.length < 2) {
-        return fail(res, 400, 'Please enter your full name (first and last name) — this is the name printed on your certificate.');
+        return fail(res, 400, 'Please enter your full name (first and last name), this is the name printed on your certificate.');
       }
       if (!Number.isInteger(grade) || grade < 3 || grade > 8) {
         return fail(res, 400, 'Grade must be a whole number from 3 to 8.');
@@ -503,7 +517,7 @@ async function main() {
       }
       const contestDate = await db.getContestKey();
       if (!gradeMatchesAge(grade, birthdate, contestDate)) {
-        return fail(res, 400, 'That grade does not match the birthdate — please check both. (Grade 3 is about age 8, grade 8 is about age 13 on contest day.)');
+        return fail(res, 400, 'That grade does not match the birthdate, please check both. (Grade 3 is about age 8, grade 8 is about age 13 on contest day.)');
       }
       if (school.length < 1 || school.length > 120) {
         return fail(res, 400, 'School: please enter your school name (homeschoolers can type "Homeschool").');
@@ -526,7 +540,7 @@ async function main() {
         // Emails are best-effort: registration succeeds even if mail is
         // down or not configured yet — the parent can ask for a new
         // confirmation link from the portal (resend-confirmation).
-        const divisionLabel = division === 'division-1' ? 'Division 1 (Grades 3–5)' : 'Division 2 (Grades 6–8)';
+        const divisionLabel = division === 'division-1' ? 'Division 1 (Grades 3 to 5)' : 'Division 2 (Grades 6 to 8)';
         const confirmToken = await db.createEmailToken(user.id, 'parent-confirm', 24);
         const confirmUrl = email.baseUrl() + '/confirm-email.html?token=' + confirmToken;
         email.sendMail({
@@ -998,7 +1012,7 @@ async function main() {
         }
         const link = readPaymentLinks()[id];
         if (!link) {
-          return fail(res, 503, 'Payment setup is coming soon — mock test purchases are not open yet. Check back shortly.');
+          return fail(res, 503, 'Payment setup is coming soon, mock test purchases are not open yet. Check back shortly.');
         }
         return res.json({ ok: true, mockTestId: id, bundle: true, redirectUrl: paymentLinkForUser(link, req.user.username) });
       }
@@ -1009,7 +1023,7 @@ async function main() {
       }
       const link = readPaymentLinks()[id];
       if (!link) {
-        return fail(res, 503, 'Payment setup is coming soon — mock test purchases are not open yet. Check back shortly.');
+        return fail(res, 503, 'Payment setup is coming soon, mock test purchases are not open yet. Check back shortly.');
       }
       res.json({ ok: true, mockTestId: id, redirectUrl: paymentLinkForUser(link, req.user.username) });
     })
@@ -1056,7 +1070,7 @@ async function main() {
       const test = await db.findMockTest(id);
       if (!test) return fail(res, 404, 'Mock test not found.');
       if (!(await db.ownsMockTest(req.user.username, id))) {
-        return fail(res, 403, 'Buy this mock test first — it costs $2.99 (or $25 for your division bundle, all 10 tests).');
+        return fail(res, 403, 'Buy this mock test first, it costs $2.99 (or $25 for your division bundle, all 10 tests).');
       }
       let sess = await db.findMockSession(req.user.username, id, true);
       if (sess && Date.parse(sess.ends_at) <= Date.now()) {
@@ -1309,7 +1323,7 @@ async function main() {
     if (!ORGANIZER_PASSWORD) {
       return res
         .status(503)
-        .json({ ok: false, error: 'Organizer password is not configured yet — set ORGANIZER_PASSWORD in Render.' });
+        .json({ ok: false, error: 'Organizer password is not configured yet, set ORGANIZER_PASSWORD in Render.' });
     }
     const password = String((req.body && req.body.password) || '');
     if (!password || !safeEqual(password, ORGANIZER_PASSWORD)) {

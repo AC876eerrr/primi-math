@@ -282,7 +282,7 @@ async function ensureReady() {
 
 function isReady() { return ready; }
 function getClient() {
-  if (!client) throw new Error('Database not initialized — call ensureReady() first');
+  if (!client) throw new Error('Database not initialized. Call ensureReady() first');
   return client;
 }
 function describeBackend() { return backendLabel; }
@@ -330,8 +330,8 @@ const DIVISIONS = [
 // Two $25 bundles, one per division: each grants all 10 mock tests in
 // that division only (Nov 29, 2026 — Anderson: $25 for 10 tests).
 const BUNDLES = [
-  { id: 'bundle-d1', division: 'division-1', title: 'Division 1 Bundle — all 10 mock tests', testCount: 10 },
-  { id: 'bundle-d2', division: 'division-2', title: 'Division 2 Bundle — all 10 mock tests', testCount: 10 },
+  { id: 'bundle-d1', division: 'division-1', title: 'Division 1 Bundle: all 10 mock tests', testCount: 10 },
+  { id: 'bundle-d2', division: 'division-2', title: 'Division 2 Bundle: all 10 mock tests', testCount: 10 },
 ];
 const BUNDLE_PRICE_CENTS = 2500;
 function isBundleId(id) {
