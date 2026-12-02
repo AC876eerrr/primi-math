@@ -1263,6 +1263,14 @@ function asArray(data, keys) {
 }
 
 /* Roster */
+function dupLabel(f) {
+  const others = (f.others || []).map((u) => '@' + u).join(', ');
+  if (f.type === 'student-email') return 'Possible duplicate: same student email as ' + others;
+  if (f.type === 'name-birthdate') return 'Possible duplicate: same name + birthdate as ' + others;
+  if (f.type === 'parent-email') return 'Same parent email as ' + others + ' (could be siblings)';
+  return 'Possible duplicate: ' + others;
+}
+
 async function loadRoster() {
   const body = $('#roster-body');
   try {
@@ -1276,9 +1284,11 @@ async function loadRoster() {
       const d = r.division || (r.grade <= 5 ? 'division-1' : 'division-2');
       byDivision[d] = (byDivision[d] || 0) + 1;
     });
+    const dupCount = rows.filter((r) => (r.duplicateFlags || []).length).length;
     $('#roster-stats').innerHTML = [['division-1', 'Division 1 (3–5)'], ['division-2', 'Division 2 (6–8)']].map(([d, label]) =>
       '<div class="stat"><div class="stat-num">' + (byDivision[d] || 0) + '</div><div class="stat-lbl">' + esc(label) + '</div></div>').join('')
-      + '<div class="stat"><div class="stat-num">' + rows.length + '</div><div class="stat-lbl">Total registered</div></div>';
+      + '<div class="stat"><div class="stat-num">' + rows.length + '</div><div class="stat-lbl">Total registered</div></div>'
+      + '<div class="stat"><div class="stat-num">' + dupCount + '</div><div class="stat-lbl">Possible duplicates</div></div>';
     if (!rows.length) {
       body.innerHTML = '<tr><td colspan="8" class="muted">No sign-ups yet.</td></tr>';
       return;
@@ -1297,7 +1307,7 @@ async function loadRoster() {
         + '<td>' + esc(r.grade) + '</td>'
         + '<td>' + esc(r.division === 'division-1' ? 'Division 1' : r.division === 'division-2' ? 'Division 2' : '—') + '</td>'
         + '<td>@' + esc(r.username || '') + '</td>'
-        + '<td>' + esc(r.parentEmail || r.email || '') + (r.parentEmailConfirmed ? '<br><span class="flag-ok">Parent email confirmed</span>' : '<br><span class="flag-noprizes">Parent email not confirmed</span>') + (r.auditFlagged ? '<br><span class="flag-noprizes">Audit flagged</span>' : '') + '</td>'
+        + '<td>' + esc(r.parentEmail || r.email || '') + (r.parentEmailConfirmed ? '<br><span class="flag-ok">Parent email confirmed</span>' : '<br><span class="flag-noprizes">Parent email not confirmed</span>') + (r.auditFlagged ? '<br><span class="flag-noprizes">Audit flagged</span>' : '') + ((r.duplicateFlags || []).map((f) => '<br><span class="flag-noprizes">' + esc(dupLabel(f)) + '</span>').join('')) + '</td>'
         + '<td>' + esc(status) + '</td>'
         + '<td>' + esc(violations) + '</td>'
         + '<td><button type="button" class="btn dark small" data-cert-id="' + esc(r.id) + '">Certificate</button> '
