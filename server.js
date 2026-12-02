@@ -16,6 +16,13 @@ const session = require('express-session');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const bcrypt = require('bcryptjs');
+// Stripe SDK — used ONLY to verify webhook signatures (constructEvent
+// makes no API calls, so no live secret key is needed here; the dummy
+// key below is never sent anywhere). The real secret that matters is
+// STRIPE_WEBHOOK_SECRET (the webhook signing secret from Stripe).
+const stripe = require('stripe')(
+  process.env.STRIPE_SECRET_KEY || 'sk_test_webhook_verify_only'
+);
 
 const db = require('./db');
 const schedule = require('./schedule');
@@ -36,10 +43,12 @@ const { loadAllMockFiles, MOCK_DIR } = require('./scripts/seed-mock-tests');
 // Each Payment Link's "after payment" page must point at
 //   <BASE_URL>/mock-success.html?test=<mock test id>
 // (for a bundle, ?test=bundle-d1 or ?test=bundle-d2) so the buyer lands
-// back here and the purchase is recorded.
-// Purchases are recorded on the return from Stripe — the organizer should
-// verify sales in the Stripe dashboard. A webhook is the future hardening
-// step; see README.md.
+// back here and can see their purchase.
+// Purchases are recorded ONLY by the Stripe webhook
+// (POST /api/stripe/webhook, verified with STRIPE_WEBHOOK_SECRET):
+// the success page only CHECKS ownership, it never grants it —
+// trusting the return from Stripe let anyone claim every mock test
+// free without paying (fixed Dec 1, 2026). See README.md.
 const MOCK_PAYMENT_LINKS_FILE = path.join(__dirname, 'data', 'mock-payment-links.json');
 function readPaymentLinks() {
   // Two sources, env var wins: on Render the links come from the
@@ -74,6 +83,11 @@ const BASE_URL = (process.env.BASE_URL || `http://localhost:${PORT}`).replace(/\
 const SESSION_SECRET = process.env.SESSION_SECRET || 'dev-only-secret-change-me-in-production';
 const ORGANIZER_PASSWORD = process.env.ORGANIZER_PASSWORD || '';
 const CRON_SECRET = process.env.CRON_SECRET || '';
+// Signing secret for the Stripe webhook (POST /api/stripe/webhook).
+// Comes from the Stripe dashboard webhook endpoint — NOT the API key.
+// Required for mock-test purchases to be recorded; if unset, the
+// webhook answers 503 and no purchase is ever granted.
+const STRIPE_WEBHOOK_SECRET = (process.env.STRIPE_WEBHOOK_SECRET || '').trim();
 const TEST_MINUTES = 30;
 const TEST_SECONDS = TEST_MINUTES * 60;
 
@@ -106,6 +120,27 @@ function parseAnswersJson(raw) {
   } catch (_) {
     return {};
   }
+}
+
+// The test/bundle id a Payment Link was configured with, read from its
+// "after payment" URL: <BASE_URL>/mock-success.html?test=<id>. The
+// Stripe webhook reads this off the checkout session's success_url.
+function testIdFromSuccessUrl(successUrl) {
+  try {
+    const u = new URL(String(successUrl || ''));
+    return (u.searchParams.get('test') || '').trim();
+  } catch (_) {
+    return '';
+  }
+}
+
+// A Payment Link URL with the buyer's portal username attached, so the
+// Stripe webhook can tell whose account the payment belongs to
+// (client_reference_id on the checkout session). Payment Links accept
+// client_reference_id as a URL query parameter.
+function paymentLinkForUser(link, username) {
+  const sep = link.includes('?') ? '&' : '?';
+  return link + sep + 'client_reference_id=' + encodeURIComponent(username);
 }
 
 // Keep only answers for problem numbers 1-15 with string values.
@@ -217,6 +252,67 @@ async function main() {
   const app = express();
   app.set('trust proxy', 1);
   app.use(helmet({ contentSecurityPolicy: false }));
+
+  // ---------- Stripe webhook (mock-test purchases) ----------
+  // POST /api/stripe/webhook — Stripe calls this when a Payment Link
+  // checkout completes. This is the ONLY place mock-test ownership is
+  // ever granted. The success page (mock-success.html) only CHECKS
+  // ownership; it never records a purchase.
+  // Mounted BEFORE express.json(): Stripe's signature check needs the
+  // raw request body, and a parsed JSON object would fail verification.
+  app.post(
+    '/api/stripe/webhook',
+    express.raw({ type: 'application/json' }),
+    ah(async (req, res) => {
+      if (!STRIPE_WEBHOOK_SECRET) {
+        console.error('STRIPE WEBHOOK: STRIPE_WEBHOOK_SECRET is not set — ignoring event.');
+        return res.status(503).json({ ok: false, error: 'Webhook not configured.' });
+      }
+      const signature = req.headers['stripe-signature'] || '';
+      let event;
+      try {
+        event = stripe.webhooks.constructEvent(req.body, signature, STRIPE_WEBHOOK_SECRET);
+      } catch (err) {
+        console.error('STRIPE WEBHOOK: bad signature —', err.message);
+        return res.status(400).json({ ok: false, error: 'Bad signature.' });
+      }
+      // Only completed checkouts grant anything. Other event types
+      // (payment_intent.*, charge.*, ...) are acknowledged and ignored.
+      if (event.type !== 'checkout.session.completed') {
+        return res.json({ ok: true, received: true, ignored: event.type });
+      }
+      const session = (event.data && event.data.object) || {};
+      const username = String(session.client_reference_id || '').trim();
+      const testId = testIdFromSuccessUrl(session.success_url);
+      if (!username || !testId) {
+        console.error('STRIPE WEBHOOK: checkout.session.completed without username/test id —', {
+          sessionId: session.id || null,
+          username: username || null,
+          successUrl: session.success_url || null,
+        });
+        return res.json({ ok: true, received: true, ignored: 'missing-reference' });
+      }
+      const user = await db.findUserByUsername(username);
+      if (!user) {
+        console.error('STRIPE WEBHOOK: unknown username —', username);
+        return res.json({ ok: true, received: true, ignored: 'unknown-user' });
+      }
+      if (db.isBundleId(testId)) {
+        await db.recordBundlePurchase(user.id, user.username, testId, '');
+        console.log(`STRIPE WEBHOOK: bundle ${testId} recorded for ${user.username} (session ${session.id}).`);
+      } else {
+        const test = await db.findMockTest(testId);
+        if (!test) {
+          console.error('STRIPE WEBHOOK: unknown test id —', testId);
+          return res.json({ ok: true, received: true, ignored: 'unknown-test' });
+        }
+        await db.recordMockPurchase(user.id, user.username, testId, '');
+        console.log(`STRIPE WEBHOOK: mock test ${testId} recorded for ${user.username} (session ${session.id}).`);
+      }
+      res.json({ ok: true, received: true });
+    })
+  );
+
   app.use(express.json({ limit: '256kb' }));
 
   // ---------- sessions (DB store — never MemoryStore; survives restarts) ----------
@@ -863,7 +959,10 @@ async function main() {
   // Payment Link when configured. Until a link is configured, this
   // reports payment-not-configured and nothing is charged or recorded.
   // Buying a single test after owning its division's bundle is a no-op
-  // (already owned).
+  // (already owned). The redirect carries the buyer's portal username
+  // as ?client_reference_id= so the Stripe webhook can tell whose
+  // account the payment belongs to — ownership is granted ONLY by the
+  // webhook (POST /api/stripe/webhook), never by the return page.
   app.post(
     '/api/mock-tests/:id/buy',
     requireLogin,
@@ -878,7 +977,7 @@ async function main() {
         if (!link) {
           return fail(res, 503, 'Payment setup is coming soon — mock test purchases are not open yet. Check back shortly.');
         }
-        return res.json({ ok: true, mockTestId: id, bundle: true, redirectUrl: link });
+        return res.json({ ok: true, mockTestId: id, bundle: true, redirectUrl: paymentLinkForUser(link, req.user.username) });
       }
       const test = await db.findMockTest(id);
       if (!test) return fail(res, 404, 'Mock test not found.');
@@ -889,38 +988,38 @@ async function main() {
       if (!link) {
         return fail(res, 503, 'Payment setup is coming soon — mock test purchases are not open yet. Check back shortly.');
       }
-      res.json({ ok: true, mockTestId: id, redirectUrl: link });
+      res.json({ ok: true, mockTestId: id, redirectUrl: paymentLinkForUser(link, req.user.username) });
     })
   );
 
-  // Record a purchase after the buyer returns from Stripe. Idempotent:
-  // returning twice (or refreshing the success page) records nothing new.
-  // A bundle confirm grants all 10 tests in that division at once (plus
-  // the bundle row).
-  // This trusts the return from Stripe; the organizer verifies sales in
-  // the Stripe dashboard. See README.md.
+  // CHECK-ONLY: after the buyer returns from Stripe, this reports
+  // whether the logged-in user owns this test/bundle. It NEVER records
+  // a purchase — ownership is granted ONLY by the Stripe webhook
+  // (POST /api/stripe/webhook) after Stripe confirms the payment.
+  // (Before Dec 1, 2026 this endpoint recorded the purchase on the
+  // return from Stripe, which let anyone claim every mock test free
+  // without paying just by visiting the success page.)
   app.post(
     '/api/mock-tests/:id/confirm',
     requireLogin,
     ah(async (req, res) => {
       const id = String(req.params.id);
-      const link = readPaymentLinks()[id] || '';
       if (db.isBundleId(id)) {
-        const purchase = await db.recordBundlePurchase(req.user.id, req.user.username, id, link);
-        const owned = await db.getOwnedMockTestIds(req.user.username);
+        const bundle = db.bundleForId(id);
+        const owned = await db.hasBundlePurchase(req.user.username, bundle.division);
+        const ownedIds = await db.getOwnedMockTestIds(req.user.username);
         return res.json({
           ok: true,
-          owned: true,
+          owned,
           mockTestId: id,
           bundle: true,
-          purchasedAt: purchase.purchased_at,
-          testsOwned: owned.length,
+          testsOwned: ownedIds.length,
         });
       }
       const test = await db.findMockTest(id);
       if (!test) return fail(res, 404, 'Mock test not found.');
-      const purchase = await db.recordMockPurchase(req.user.id, req.user.username, id, link);
-      res.json({ ok: true, owned: true, mockTestId: id, purchasedAt: purchase.purchased_at });
+      const owned = await db.ownsMockTest(req.user.username, id);
+      res.json({ ok: true, owned, mockTestId: id });
     })
   );
 
