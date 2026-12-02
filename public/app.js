@@ -33,6 +33,28 @@ const state = {
   orgProblemsDivision: 'division-1',
 };
 
+/* ---------- Light / Dark toggle (choice saved for the next visit) ---------- */
+(function initTheme() {
+  const root = document.documentElement;
+  const btn = $('#theme-toggle');
+  if (!btn) return;
+  let saved = null;
+  try { saved = window.localStorage.getItem('primi-theme'); } catch (e) { saved = null; }
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  function paint() {
+    const dark = root.getAttribute('data-theme') !== 'light';
+    btn.textContent = dark ? '☀ Light' : '☾ Dark';
+    btn.setAttribute('aria-pressed', dark ? 'false' : 'true');
+  }
+  paint();
+  btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { window.localStorage.setItem('primi-theme', next); } catch (e) { /* private mode */ }
+    paint();
+  });
+})();
+
 /* ---------- helpers ---------- */
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
