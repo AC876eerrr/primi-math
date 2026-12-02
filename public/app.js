@@ -1483,6 +1483,28 @@ async function saveProblems() {
   }
 }
 
+async function reloadProblemsFromFile() {
+  const errBox = $('#problems-error');
+  errBox.textContent = '';
+  errBox.classList.remove('show');
+  const btn = $('#problems-reload-btn');
+  if (!window.confirm('Reload all 30 problems for this contest from the file? This replaces what is in the slots now. Entries and results are not touched.')) return;
+  btn.disabled = true;
+  btn.textContent = 'Reloading…';
+  try {
+    const { data } = await api('/api/organizer/problems/reload-from-file', { method: 'POST', body: JSON.stringify({}) });
+    if (!data || data.ok === false) throw new Error((data && data.error) || 'Reload failed');
+    $('#problems-save-note').textContent = 'Reloaded ' + data.loaded + ' problems for ' + data.contestDate + ' from the file.';
+    await loadProblems();
+  } catch (e) {
+    errBox.textContent = (e && e.message) || 'Could not reload the problems. Please try again.';
+    errBox.classList.add('show');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Reload problems from file';
+  }
+}
+
 /* Integrity */
 async function loadCheatLog() {
   const body = $('#cheat-log-body');
@@ -1834,6 +1856,7 @@ function init() {
     buildProblemSlots();
   });
   $('#problems-save-btn').addEventListener('click', saveProblems);
+  $('#problems-reload-btn').addEventListener('click', reloadProblemsFromFile);
   $('#announcement-save-btn').addEventListener('click', saveAnnouncement);
   $('#reset-btn').addEventListener('click', handleReset);
 
