@@ -14,7 +14,7 @@
   <div class="form-card" style="max-width:560px">
     <p class="sec-num">Primi Math</p>
     <h2 class="sec-title" id="success-title" style="margin-top:0">Thanks for your purchase!</h2>
-    <p class="sec-sub" id="success-text">Recording your mock test…</p>
+    <p class="sec-sub" id="success-text">Confirming your payment…</p>
     <p class="form-error" id="success-error" role="alert"></p>
     <div id="success-actions" class="hidden">
       <a class="btn block" href="/#mock-tests" id="success-start">Go to my mock tests</a>
@@ -52,29 +52,69 @@
     document.getElementById('success-start').textContent = 'Go to my mock tests';
   }
 
-  fetch('/api/mock-tests/' + encodeURIComponent(testId) + '/confirm', { method: 'POST' })
-    .then(function (res) { return res.json().then(function (data) { return { status: res.status, data: data }; }); })
-    .then(function (r) {
-      if (r.status === 401 || (r.data && r.data.error && /log in/i.test(r.data.error))) {
-        title.textContent = 'Almost done — sign in first';
-        text.textContent = '';
-        document.getElementById('success-login').classList.remove('hidden');
-        return;
-      }
-      if (!r.data || !r.data.ok) {
-        title.textContent = 'Something went wrong';
-        showError((r.data && r.data.error) || 'Your purchase could not be recorded. Please email help@primimath.com with your receipt.');
-        return;
-      }
-      text.textContent = isBundle
-        ? 'All 10 ' + bundleDivision + ' mock tests are ready. You can take any of them any time, as many times as you like — your answers and the correct solutions are shown after each attempt.'
-        : 'Your mock test is ready. You can take it any time, as many times as you like — your answers and the correct solutions are shown after each attempt.';
-      document.getElementById('success-actions').classList.remove('hidden');
-    })
-    .catch(function () {
-      title.textContent = 'Something went wrong';
-      showError('Could not reach the server. Your payment went through — please email help@primimath.com with your receipt and we will add the test to your account.');
-    });
+  // Ownership is granted ONLY by the Stripe webhook, which can take a
+  // few seconds to arrive after the buyer lands here. So this page does
+  // NOT record anything itself — it polls the check-only confirm
+  // endpoint (up to ~60 seconds) until the purchase shows up, and only
+  // then says the test is ready.
+  var MAX_TRIES = 20;
+  var POLL_MS = 3000;
+  var tries = 0;
+
+  function showReady() {
+    text.textContent = isBundle
+      ? 'All 10 ' + bundleDivision + ' mock tests are ready. You can take any of them any time, as many times as you like — your answers and the correct solutions are shown after each attempt.'
+      : 'Your mock test is ready. You can take it any time, as many times as you like — your answers and the correct solutions are shown after each attempt.';
+    document.getElementById('success-actions').classList.remove('hidden');
+  }
+
+  function showStillProcessing() {
+    title.textContent = 'Still processing';
+    text.textContent = 'Your payment is still being confirmed — check My mock tests in a few minutes, or email help@primimath.com with your receipt if it does not appear.';
+    document.getElementById('success-actions').classList.remove('hidden');
+  }
+
+  function checkOnce() {
+    tries++;
+    fetch('/api/mock-tests/' + encodeURIComponent(testId) + '/confirm', { method: 'POST' })
+      .then(function (res) { return res.json().then(function (data) { return { status: res.status, data: data }; }); })
+      .then(function (r) {
+        if (r.status === 401 || (r.data && r.data.error && /log in/i.test(r.data.error))) {
+          title.textContent = 'Almost done — sign in first';
+          text.textContent = '';
+          document.getElementById('success-login').classList.remove('hidden');
+          return;
+        }
+        if (!r.data || !r.data.ok) {
+          title.textContent = 'Something went wrong';
+          showError((r.data && r.data.error) || 'Your purchase could not be confirmed. Please email help@primimath.com with your receipt.');
+          return;
+        }
+        if (r.data.owned) {
+          showReady();
+          return;
+        }
+        if (tries >= MAX_TRIES) {
+          showStillProcessing();
+          return;
+        }
+        text.textContent = 'Confirming your payment…';
+        setTimeout(checkOnce, POLL_MS);
+      })
+      .catch(function () {
+        // A blip in the network should not end the wait — keep polling
+        // until the time is up, then say so plainly.
+        if (tries >= MAX_TRIES) {
+          title.textContent = 'Something went wrong';
+          showError('Could not reach the server. Your payment may still have gone through — check My mock tests, or email help@primimath.com with your receipt.');
+          return;
+        }
+        text.textContent = 'Confirming your payment…';
+        setTimeout(checkOnce, POLL_MS);
+      });
+  }
+
+  checkOnce();
 })();
 </script>
 </body>
