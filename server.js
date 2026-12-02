@@ -636,6 +636,11 @@ async function main() {
         endsAt: sess.ends_at,
         remainingSeconds,
         answers: parseAnswersJson(sess.answers_json),
+        // Resume must carry the flag: without it, beginTest() resets
+        // state.disqualified to false and the NO PRIZES banner vanishes
+        // on refresh even though the server still has the student
+        // disqualified.
+        prizeDisqualified: sess.prize_disqualified ? 1 : 0,
       });
     })
   );
