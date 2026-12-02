@@ -1,1870 +1,1870 @@
 {
- "division": "division-2",
- "grades": [
-  6,
-  7,
-  8
- ],
- "tests": [
-  {
-   "testNumber": 1,
-   "title": "Division 2 Mock Test 1",
-   "problems": [
+  "division": "division-2",
+  "grades": [
+    6,
+    7,
+    8
+  ],
+  "tests": [
     {
-     "problemNumber": 1,
-     "prompt": "What is the largest prime factor of 2¹² − 1?",
-     "options": [
-      "13",
-      "7",
-      "3",
-      "5"
-     ],
-     "correctAnswer": "13",
-     "working": "2¹² − 1 = 4095 = 3² · 5 · 7 · 13, so the largest prime factor is 13."
+      "testNumber": 1,
+      "title": "Division 2 Mock Test 1",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "What is the largest prime factor of 2¹² − 1?",
+          "options": [
+            "13",
+            "7",
+            "3",
+            "5"
+          ],
+          "correctAnswer": "13",
+          "working": "2¹² − 1 = 4095 = 3² · 5 · 7 · 13, so the largest prime factor is 13."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "What is the sum of all three-digit numbers that are divisible by 11?",
+          "options": [
+            "44000",
+            "45000",
+            "44550",
+            "44440"
+          ],
+          "correctAnswer": "44550",
+          "working": "The multiples of 11 from 110 to 990 form an arithmetic sequence with 81 terms averaging 550, so their sum is 81·550 = 44550."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "A circle has diameter 10. What is the area of the largest square that fits inside it?",
+          "options": [
+            "40",
+            "50",
+            "25",
+            "100"
+          ],
+          "correctAnswer": "50",
+          "working": "The square's diagonal is the circle's diameter, 10. A square with diagonal d has area d²/2, so the area is 100/2 = 50."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "A number leaves a remainder of 3 when divided by 7 and a remainder of 5 when divided by 11. What is the smallest positive integer with this property?",
+          "options": [
+            "31",
+            "38",
+            "45",
+            "52"
+          ],
+          "correctAnswer": "38",
+          "working": "Numbers ≡ 3 (mod 7) are 3, 10, 17, 24, 31, 38, ...; the first that is ≡ 5 (mod 11) is 38."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "What is the value of √(2 + √(2 + √(2 + ···))), continuing forever?",
+          "options": [
+            "3",
+            "√3",
+            "1",
+            "2"
+          ],
+          "correctAnswer": "2",
+          "working": "Let the value be x. Then x = √(2 + x), so x² − x − 2 = 0, giving x = 2 (the positive root)."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "Find the number of positive integers n ≤ 500 that are divisible by 4 but not by 6?",
+          "options": [
+            "80",
+            "83",
+            "84",
+            "85"
+          ],
+          "correctAnswer": "84",
+          "working": "There are 125 multiples of 4 up to 500. Of these, 41 are multiples of 12 and so also divisible by 6, leaving 125 − 41 = 84."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "In triangle ABC, AB = 8, AC = 10, and angle A = 60°. What is the length of BC?",
+          "options": [
+            "2√21",
+            "2√19",
+            "6",
+            "√84"
+          ],
+          "correctAnswer": "2√21",
+          "working": "By the law of cosines, BC² = 8² + 10² − 2·8·10·cos 60° = 64 + 100 − 80 = 84, so BC = √84 = 2√21."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "Find the sum of all real numbers x satisfying (x² − 5x + 5)⁽ˣ²⁻⁹ˣ⁺²⁰⁾ = 1.",
+          "options": [
+            "10",
+            "9",
+            "12",
+            "15"
+          ],
+          "correctAnswer": "15",
+          "working": "Either the exponent is 0 (x = 4 or 5), the base is 1 (x = 1 or 4), or the base is −1 with an even exponent (x = 2 or 3, exponents 6 and 2). The distinct values are 1, 2, 3, 4, 5, summing to 15."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "How many three-digit numbers are divisible by 6 and have an even first digit?",
+          "options": [
+            "66",
+            "75",
+            "60",
+            "72"
+          ],
+          "correctAnswer": "66",
+          "working": "The first digit is 2, 4, 6, or 8. Counting the multiples of 6 in each corresponding hundred-block gives 66 numbers in all."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "How many two-digit numbers have digits that add up to an even number?",
+          "options": [
+            "55",
+            "45",
+            "40",
+            "50"
+          ],
+          "correctAnswer": "45",
+          "working": "The sum is even when both digits have the same parity: 5·5 odd–odd pairs plus 4·5 even–even pairs gives 45."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "The numbers 1, 2, and 4 are the roots of the cubic t³ − 7t² + 14t − 8 = 0. What is the sum of the squares of the reciprocals of the roots?",
+          "options": [
+            "7/4",
+            "5/4",
+            "21/16",
+            "13/8"
+          ],
+          "correctAnswer": "21/16",
+          "working": "Sum of reciprocals = 7/4 and sum of pairwise products of reciprocals = 7/8, so the sum of squares is (7/4)² − 2·(7/8) = 49/16 − 28/16 = 21/16."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "How many integers x satisfy |x − 2| + |x + 5| < 12?",
+          "options": [
+            "13",
+            "10",
+            "11",
+            "12"
+          ],
+          "correctAnswer": "12",
+          "working": "The sum is 7 between −5 and 2 (8 integers), and it grows by 2 per step outside: x = −7, −6 on the left and x = 3, 4 on the right also work, for 8 + 2 + 2 = 12."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "How many positive integers n ≤ 1000 satisfy that n² + 3n is divisible by 5?",
+          "options": [
+            "200",
+            "400",
+            "600",
+            "333"
+          ],
+          "correctAnswer": "400",
+          "working": "n² + 3n = n(n + 3) is divisible by 5 exactly when n ≡ 0 or 2 (mod 5), which is 2 out of every 5 integers: 400 up to 1000."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "Four fair dice are rolled. What is the probability that the sum is 20?",
+          "options": [
+            "7/324",
+            "1/36",
+            "35/1296",
+            "5/216"
+          ],
+          "correctAnswer": "35/1296",
+          "working": "Counting the ordered quadruples of 1–6 summing to 20 gives 35 outcomes out of 6⁴ = 1296."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "What is the smallest positive integer n such that 2ⁿ − 1 is divisible by 49?",
+          "options": [
+            "21",
+            "42",
+            "14",
+            "28"
+          ],
+          "correctAnswer": "21",
+          "working": "The order of 2 modulo 49 is 21: 2⁷ ≡ 30, 2²¹ ≡ 30³ ≡ 1 (mod 49), and no smaller positive exponent works."
+        }
+      ]
     },
     {
-     "problemNumber": 2,
-     "prompt": "What is the sum of all three-digit numbers that are divisible by 11?",
-     "options": [
-      "44000",
-      "45000",
-      "44550",
-      "44440"
-     ],
-     "correctAnswer": "44550",
-     "working": "The multiples of 11 from 110 to 990 form an arithmetic sequence with 81 terms averaging 550, so their sum is 81·550 = 44550."
+      "testNumber": 2,
+      "title": "Division 2 Mock Test 2",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "What is the units digit of 7 raised to the power 7⁷?",
+          "options": [
+            "3",
+            "7",
+            "9",
+            "1"
+          ],
+          "correctAnswer": "3",
+          "working": "The exponent 7⁷ is odd, so 7⁷ ≡ 3 (mod 4). Powers of 7 end in 7, 9, 3, 1, so an exponent ≡ 3 (mod 4) gives units digit 3."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "How many positive divisors of 2⁵ · 3⁴ · 5² are perfect cubes?",
+          "options": [
+            "6",
+            "3",
+            "8",
+            "4"
+          ],
+          "correctAnswer": "4",
+          "working": "A divisor is a cube when every exponent in it is a multiple of 3: the 2-exponent can be 0 or 3, the 3-exponent 0 or 3, and the 5-exponent only 0, giving 2·2·1 = 4."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "What is the value of log₂(1/8) + log₃(81) − log₅(1/25)?",
+          "options": [
+            "2",
+            "4",
+            "3",
+            "1"
+          ],
+          "correctAnswer": "3",
+          "working": "log₂(1/8) = −3, log₃(81) = 4, and log₅(1/25) = −2, so the value is −3 + 4 − (−2) = 3."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "What is the sum of all two-digit numbers that are multiples of 9?",
+          "options": [
+            "594",
+            "585",
+            "567",
+            "576"
+          ],
+          "correctAnswer": "585",
+          "working": "The multiples are 18, 27, ..., 99 — ten numbers averaging 58.5, summing to 585."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "What is the sum of all three-digit numbers formed using the digits 1, 2, 3, and 4, each used at most once?",
+          "options": [
+            "6660",
+            "7770",
+            "5550",
+            "6000"
+          ],
+          "correctAnswer": "6660",
+          "working": "There are 24 such numbers; each digit appears 6 times in each place, so the sum is 6·(1 + 2 + 3 + 4)·111 = 6660."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "Find the smallest integer n > 1 such that n² − 1 is divisible by 100.",
+          "options": [
+            "26",
+            "24",
+            "49",
+            "51"
+          ],
+          "correctAnswer": "49",
+          "working": "n² ≡ 1 (mod 25) forces n ≡ ±1 (mod 25), and n² ≡ 1 (mod 4) forces n odd. The candidates are 1, 24, 26, 49, ...; 24 and 26 are even, so the smallest n > 1 is 49."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "How many positive integers n ≤ 100 satisfy that (n + 1)(n + 2) is divisible by 7?",
+          "options": [
+            "28",
+            "27",
+            "30",
+            "29"
+          ],
+          "correctAnswer": "28",
+          "working": "(n + 1)(n + 2) is divisible by 7 exactly when n ≡ 5 or 6 (mod 7); there are 14 of each up to 100, for 28 in all."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "A three-digit number is chosen at random. What is the probability that all three of its digits are even?",
+          "options": [
+            "1/10",
+            "1/9",
+            "1/8",
+            "2/9"
+          ],
+          "correctAnswer": "1/9",
+          "working": "The first digit is even with probability 4/9 and each other digit with probability 1/2, so the probability is (4/9)·(1/2)·(1/2) = 1/9."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "In how many ways can 4 different books be arranged on a shelf so that book A is not first?",
+          "options": [
+            "12",
+            "24",
+            "6",
+            "18"
+          ],
+          "correctAnswer": "18",
+          "working": "Book A can occupy any of the 3 non-first positions, and the other 3 books arrange in 3! = 6 ways, giving 3·6 = 18."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "How many ordered pairs (a, b) of positive integers with a ≤ b satisfy lcm(a, b) = 72?",
+          "options": [
+            "12",
+            "18",
+            "15",
+            "24"
+          ],
+          "correctAnswer": "18",
+          "working": "Write a = 2ᵅ·3ᵝ and b = 2ᵞ·3ᵟ with max(α, γ) = 3 and max(β, δ) = 2. Counting the exponent pairs with a ≤ b gives 18 pairs."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "What is the remainder when 1! + 2! + ··· + 50! is divided by 12?",
+          "options": [
+            "0",
+            "3",
+            "6",
+            "9"
+          ],
+          "correctAnswer": "9",
+          "working": "1! + 2! + 3! = 9, and every factorial from 4! on is divisible by 12, so the remainder is 9."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "Find the number of positive integers n ≤ 100 such that lcm(n, 12) = 60.",
+          "options": [
+            "5",
+            "7",
+            "6",
+            "4"
+          ],
+          "correctAnswer": "6",
+          "working": "n must divide 60, and lcm(n, 12) = 60 exactly for n = 5, 10, 15, 20, 30, 60: six values."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "What is the sum of the first 12 terms of the sequence 2, 5, 10, 17, 26, ...?",
+          "options": [
+            "630",
+            "674",
+            "662",
+            "650"
+          ],
+          "correctAnswer": "662",
+          "working": "The nth term is n² + 1, so the sum is (1² + ··· + 12²) + 12 = 650 + 12 = 662."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "How many positive integers n ≤ 500 satisfy that n² + n is divisible by 7?",
+          "options": [
+            "142",
+            "140",
+            "143",
+            "141"
+          ],
+          "correctAnswer": "142",
+          "working": "n² + n = n(n + 1) is divisible by 7 exactly when n ≡ 0 or 6 (mod 7); there are 71 of each up to 500, for 142 in all."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "For real numbers x and y with 3x + 4y = 25, what is the minimum possible value of x² + y²?",
+          "options": [
+            "20",
+            "25",
+            "30",
+            "35"
+          ],
+          "correctAnswer": "25",
+          "working": "By Cauchy–Schwarz, (3x + 4y)² ≤ (3² + 4²)(x² + y²), so 625 ≤ 25(x² + y²) and x² + y² ≥ 25, attained at x = 3, y = 4."
+        }
+      ]
     },
     {
-     "problemNumber": 3,
-     "prompt": "A circle has diameter 10. What is the area of the largest square that fits inside it?",
-     "options": [
-      "40",
-      "50",
-      "25",
-      "100"
-     ],
-     "correctAnswer": "50",
-     "working": "The square's diagonal is the circle's diameter, 10. A square with diagonal d has area d²/2, so the area is 100/2 = 50."
+      "testNumber": 3,
+      "title": "Division 2 Mock Test 3",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "How many integers from 1 to 200 are divisible by 6 and by 8?",
+          "options": [
+            "9",
+            "16",
+            "8",
+            "12"
+          ],
+          "correctAnswer": "8",
+          "working": "Divisible by both 6 and 8 means divisible by lcm(6, 8) = 24. The multiples of 24 up to 200 are 24, 48, ..., 192: 8 numbers."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "If x + y = 6 and x² + y² = 20, with x > y, what is x³ − y³?",
+          "options": [
+            "64",
+            "56",
+            "48",
+            "52"
+          ],
+          "correctAnswer": "56",
+          "working": "xy = (36 − 20)/2 = 8 and (x − y)² = 20 − 2·8 = 4, so x − y = 2. Then x³ − y³ = (x − y)³ + 3xy(x − y) = 8 + 48 = 56."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "What is the sum of the digits of 3¹⁰?",
+          "options": [
+            "18",
+            "21",
+            "27",
+            "24"
+          ],
+          "correctAnswer": "27",
+          "working": "3¹⁰ = 59049, and 5 + 9 + 0 + 4 + 9 = 27."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "How many five-digit numbers contain exactly two 7s?",
+          "options": [
+            "7290",
+            "6804",
+            "8100",
+            "5832"
+          ],
+          "correctAnswer": "6804",
+          "working": "Choose the two positions for the 7s and fill the other three digits from the remaining choices, avoiding a leading zero; counting all cases gives 6804."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "Find x if √(x + 3) + √(x − 2) = 5.",
+          "options": [
+            "5",
+            "11",
+            "6",
+            "7"
+          ],
+          "correctAnswer": "6",
+          "working": "Isolating and squaring twice gives √((x + 3)(x − 2)) = 12 − x, hence x² + x − 6 = 144 − 24x + x², so x = 6, which checks: 3 + 2 = 5."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "A circle has radius 5. Two parallel chords of lengths 8 and 6 lie on opposite sides of the center. What is the distance between the chords?",
+          "options": [
+            "1",
+            "12",
+            "7",
+            "5"
+          ],
+          "correctAnswer": "7",
+          "working": "The chords are 3 and 4 units from the center (3-4-5 triangles), and on opposite sides, so they are 3 + 4 = 7 apart."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "What is the coefficient of x² in the expansion of (1 + 2x)³(1 − x)²?",
+          "options": [
+            "2",
+            "0",
+            "−1",
+            "1"
+          ],
+          "correctAnswer": "1",
+          "working": "(1 + 2x)³ = 1 + 6x + 12x² + 8x³ and (1 − x)² = 1 − 2x + x²; the x² coefficient is 12·1 + 6·(−2) + 1·1 = 1."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "How many positive integers n ≤ 100 satisfy that 2ⁿ + 3ⁿ is divisible by 5?",
+          "options": [
+            "50",
+            "40",
+            "25",
+            "60"
+          ],
+          "correctAnswer": "50",
+          "working": "Modulo 5, 2ⁿ + 3ⁿ is divisible by 5 exactly when n is odd: 50 values up to 100."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "Two fair dice are rolled. What is the probability that their product is a perfect square?",
+          "options": [
+            "5/18",
+            "2/9",
+            "1/4",
+            "1/6"
+          ],
+          "correctAnswer": "2/9",
+          "working": "The pairs (a, b) with ab a perfect square are (1,1), (1,4), (2,2), (3,3), (4,1), (4,4), (5,5), (6,6): 8 out of 36, giving 2/9."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "How many positive integers n ≤ 1000 have exactly 6 divisors?",
+          "options": [
+            "110",
+            "108",
+            "112",
+            "100"
+          ],
+          "correctAnswer": "110",
+          "working": "A number has 6 divisors exactly when it is p⁵ or p²q for distinct primes p, q. Counting both forms up to 1000 gives 110 numbers."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "Find the smallest positive integer n such that 1 + 2 + ··· + n is divisible by 11.",
+          "options": [
+            "10",
+            "5",
+            "9",
+            "11"
+          ],
+          "correctAnswer": "10",
+          "working": "The sums for n = 1, ..., 9 are 1, 3, 6, 10, 15, 21, 28, 36, 45, none divisible by 11; for n = 10 the sum is 55, which is divisible by 11."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "Two unit circles have centers 1 unit apart. What is the area of the region common to both circles?",
+          "options": [
+            "2π/3 − √3/4",
+            "2π/3 − √3/2",
+            "π/3 − √3/4",
+            "π/2 − √3/2"
+          ],
+          "correctAnswer": "2π/3 − √3/2",
+          "working": "Each circle contributes a sector of angle 120°, area π/3, minus a triangle of area √3/4; doubling gives 2π/3 − √3/2."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "Find the sum of all integers n with 1 ≤ n ≤ 100 such that 2n − 1 is prime.",
+          "options": [
+            "2323",
+            "2275",
+            "2401",
+            "2135"
+          ],
+          "correctAnswer": "2135",
+          "working": "The values of n with 2n − 1 prime are those for which 2n − 1 is an odd prime up to 199; summing those n gives 2135."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "What is the product of all the real roots of x⁴ − 5x² + 4 = 0?",
+          "options": [
+            "4",
+            "16",
+            "−4",
+            "1"
+          ],
+          "correctAnswer": "4",
+          "working": "The roots are 1, −1, 2, −2, whose product is 4."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "How many positive integers n ≤ 1000 satisfy that n³ − n is divisible by 120?",
+          "options": [
+            "250",
+            "333",
+            "400",
+            "375"
+          ],
+          "correctAnswer": "375",
+          "working": "n³ − n is always divisible by 6; it is divisible by 120 exactly when it is also divisible by 20, which happens for 375 values of n up to 1000."
+        }
+      ]
     },
     {
-     "problemNumber": 4,
-     "prompt": "A number leaves a remainder of 3 when divided by 7 and a remainder of 5 when divided by 11. What is the smallest positive integer with this property?",
-     "options": [
-      "31",
-      "38",
-      "45",
-      "52"
-     ],
-     "correctAnswer": "38",
-     "working": "Numbers ≡ 3 (mod 7) are 3, 10, 17, 24, 31, 38, ...; the first that is ≡ 5 (mod 11) is 38."
+      "testNumber": 4,
+      "title": "Division 2 Mock Test 4",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "Find the sum of all positive integers n ≤ 100 that are divisible by 7 or by 11?",
+          "options": [
+            "1153",
+            "1150",
+            "1230",
+            "1076"
+          ],
+          "correctAnswer": "1153",
+          "working": "The multiples of 7 sum to 735 and the multiples of 11 sum to 495, but the multiple of 77 has been counted twice, so the total is 735 + 495 − 77 = 1153."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "How many integers n with 1 ≤ n ≤ 300 satisfy that (n − 1)² is divisible by 9?",
+          "options": [
+            "99",
+            "150",
+            "66",
+            "100"
+          ],
+          "correctAnswer": "100",
+          "working": "(n − 1)² is divisible by 9 exactly when n − 1 is divisible by 3, i.e. n ≡ 1 (mod 3); there are 100 such n up to 300."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "If a + b = 12 and a² + b² = 80, what is a³ + b³?",
+          "options": [
+            "432",
+            "576",
+            "864",
+            "720"
+          ],
+          "correctAnswer": "576",
+          "working": "ab = (144 − 80)/2 = 32, so a³ + b³ = (a + b)³ − 3ab(a + b) = 1728 − 1152 = 576."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "How many ways are there to choose 3 numbers from 1 to 12 whose sum is 20?",
+          "options": [
+            "12",
+            "18",
+            "15",
+            "21"
+          ],
+          "correctAnswer": "15",
+          "working": "Listing the triples in increasing order — (1,7,12), (1,8,11), (1,9,10), (2,6,12), (2,7,11), (2,8,10), (3,5,12), (3,6,11), (3,7,10), (3,8,9), (4,5,11), (4,6,10), (4,7,9), (5,6,9), (5,7,8) — gives 15."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "Find the sum of all real solutions of x² − 2x = √(x² − 2x + 3) − 1.",
+          "options": [
+            "1",
+            "3",
+            "0",
+            "2"
+          ],
+          "correctAnswer": "2",
+          "working": "Let t = x² − 2x. Then t + 1 = √(t + 3), so t² + t − 2 = 0, giving t = 1 or t = −2. t = −2 has no real solutions, and t = 1 gives x = 1 ± √2, whose sum is 2."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "A line passes through the points (1, 3) and (5, 11). What is the area of the triangle formed by this line and the coordinate axes?",
+          "options": [
+            "1",
+            "3/4",
+            "1/2",
+            "1/4"
+          ],
+          "correctAnswer": "1/4",
+          "working": "The line has slope 2 and equation y = 2x + 1, so it meets the axes at (−1/2, 0) and (0, 1). The triangle has base 1/2 and height 1, so its area is 1/4."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "How many three-digit numbers have all different digits and are divisible by 5?",
+          "options": [
+            "136",
+            "128",
+            "144",
+            "120"
+          ],
+          "correctAnswer": "136",
+          "working": "The last digit is 0 or 5. If it is 0, there are 9·8 = 72 choices for the first two digits; if it is 5, there are 8·8 = 64 choices, for 136 in all."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "Let f(x) = x² − 4x + 7. What is the minimum value of f(x) + f(1/x) for x > 0?",
+          "options": [
+            "10",
+            "8",
+            "12",
+            "6"
+          ],
+          "correctAnswer": "8",
+          "working": "f(x) + f(1/x) = (x² + 1/x²) − 4(x + 1/x) + 14. With t = x + 1/x ≥ 2 this is t² − 4t + 12 = (t − 2)² + 8, minimized at 8 when x = 1."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "What is the measure, in degrees, of the smaller angle between the hands of a clock at 7:38?",
+          "options": [
+            "1",
+            "11",
+            "29",
+            "19"
+          ],
+          "correctAnswer": "1",
+          "working": "The angle is |11·38 − 60·7|/2 = |418 − 420|/2 = 1 degree."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "In how many ways can 5 people be seated in a row so that two particular people, A and B, are at opposite ends?",
+          "options": [
+            "24",
+            "48",
+            "12",
+            "6"
+          ],
+          "correctAnswer": "12",
+          "working": "A and B can occupy the two ends in 2 orders, and the other 3 people arrange in 3! = 6 ways, for 2·6 = 12."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "How many lattice points (x, y) satisfy x² + y² ≤ 25?",
+          "options": [
+            "69",
+            "89",
+            "81",
+            "77"
+          ],
+          "correctAnswer": "81",
+          "working": "For each x, the allowed y values number 11 for x = 0; 9 for x = ±1, ±2, ±3; 7 for x = ±4; and 1 for x = ±5. Summing gives 11 + 18 + 18 + 18 + 14 + 2 = 81 points."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "How many integers k with |k| ≤ 20 are there such that the equation x² + kx + 12 = 0 has integer roots?",
+          "options": [
+            "8",
+            "10",
+            "6",
+            "4"
+          ],
+          "correctAnswer": "6",
+          "working": "Integer roots r, s must satisfy rs = 12 and k = −(r + s), giving k = ±7, ±8, ±13 — six values within the bound."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "Find the smallest positive integer n such that n² + n + 1 is divisible by 13?",
+          "options": [
+            "3",
+            "9",
+            "4",
+            "2"
+          ],
+          "correctAnswer": "3",
+          "working": "Checking n = 1 and n = 2 gives 3 and 7, neither divisible by 13; for n = 3 the value is 9 + 3 + 1 = 13, which is divisible by 13."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "Find the sum of all positive integers n ≤ 100 such that n² + n is divisible by 5.",
+          "options": [
+            "2000",
+            "2080",
+            "1950",
+            "2100"
+          ],
+          "correctAnswer": "2080",
+          "working": "n² + n = n(n + 1) is divisible by 5 exactly when n ≡ 0 or 4 (mod 5). Those n up to 100 sum to (5 + 10 + ··· + 100) + (4 + 9 + ··· + 99) = 1050 + 1030 = 2080."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "Two positive integers a and b satisfy a + b = 36 and lcm(a, b) = 80. What is ab?",
+          "options": [
+            "400",
+            "320",
+            "360",
+            "256"
+          ],
+          "correctAnswer": "320",
+          "working": "Since lcm(a, b) = 80 = 16·5, one of a, b is a multiple of 16 and the other a multiple of 5. With a + b = 36 the only possibility is {16, 20}, so ab = 320."
+        }
+      ]
     },
     {
-     "problemNumber": 5,
-     "prompt": "What is the value of √(2 + √(2 + √(2 + ···))), continuing forever?",
-     "options": [
-      "3",
-      "√3",
-      "1",
-      "2"
-     ],
-     "correctAnswer": "2",
-     "working": "Let the value be x. Then x = √(2 + x), so x² − x − 2 = 0, giving x = 2 (the positive root)."
+      "testNumber": 5,
+      "title": "Division 2 Mock Test 5",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "How many three-digit numbers have digits that add up to an odd number?",
+          "options": [
+            "425",
+            "450",
+            "400",
+            "500"
+          ],
+          "correctAnswer": "450",
+          "working": "The digit sum is odd when the number of odd digits is 1 or 3: 325 numbers have exactly one odd digit and 125 have three, for 450 in all."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "Let a = √3 + √2 and b = √3 − √2. What is a³ + b³?",
+          "options": [
+            "18√3",
+            "6√3",
+            "12√3",
+            "24√3"
+          ],
+          "correctAnswer": "18√3",
+          "working": "a + b = 2√3 and ab = 1, so a³ + b³ = (a + b)³ − 3ab(a + b) = 24√3 − 6√3 = 18√3."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "What is the remainder when 2¹ · 2² · ··· · 2¹⁰ is divided by 7?",
+          "options": [
+            "0",
+            "4",
+            "2",
+            "1"
+          ],
+          "correctAnswer": "2",
+          "working": "The product is 2⁵⁵. Since 2³ ≡ 1 (mod 7) and 55 ≡ 1 (mod 3), the remainder is 2."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "How many four-digit numbers have all different digits and digit sum 10?",
+          "options": [
+            "120",
+            "96",
+            "108",
+            "84"
+          ],
+          "correctAnswer": "96",
+          "working": "Counting the sets of four distinct digits summing to 10 with a nonzero leading digit, and all their orderings, gives 96 numbers."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "How many ordered pairs (x, y) of positive integers satisfy xy = 60?",
+          "options": [
+            "10",
+            "12",
+            "8",
+            "16"
+          ],
+          "correctAnswer": "12",
+          "working": "Each pair corresponds to a divisor of 60, and 60 has 12 positive divisors."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "What is the area of a regular octagon with side length 2?",
+          "options": [
+            "8√2",
+            "16 + 8√2",
+            "16√2",
+            "8 + 8√2"
+          ],
+          "correctAnswer": "8 + 8√2",
+          "working": "The area of a regular octagon of side s is 2(1 + √2)s², so for s = 2 it is 8(1 + √2) = 8 + 8√2."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "What is the 20th term of the sequence 3, 7, 13, 21, 31, ...?",
+          "options": [
+            "421",
+            "431",
+            "411",
+            "401"
+          ],
+          "correctAnswer": "421",
+          "working": "The differences are 4, 6, 8, 10, ..., so the nth term is n² + n + 1, and the 20th term is 400 + 20 + 1 = 421."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "What is the minimum value of x⁴ − 4x² + 6 over all real x?",
+          "options": [
+            "1",
+            "3",
+            "6",
+            "2"
+          ],
+          "correctAnswer": "2",
+          "working": "Let t = x² ≥ 0. Then the expression is t² − 4t + 6 = (t − 2)² + 2, minimized at 2 when t = 2."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "A committee of 4 is chosen from 6 teachers and 5 students. How many committees have at least 3 teachers?",
+          "options": [
+            "115",
+            "90",
+            "125",
+            "100"
+          ],
+          "correctAnswer": "115",
+          "working": "Exactly 3 teachers: C(6, 3)·C(5, 1) = 100. Exactly 4 teachers: C(6, 4) = 15. Total: 115."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "A box contains 6 red balls and 4 blue balls. Three balls are drawn without replacement. What is the probability that all three are the same color?",
+          "options": [
+            "2/15",
+            "1/6",
+            "1/5",
+            "1/4"
+          ],
+          "correctAnswer": "1/5",
+          "working": "Favourable draws: C(6, 3) + C(4, 3) = 20 + 4 = 24 out of C(10, 3) = 120, giving 24/120 = 1/5."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "Let α and β be the roots of x² − 5x + 3 = 0. What is α³ + β³?",
+          "options": [
+            "95",
+            "80",
+            "110",
+            "65"
+          ],
+          "correctAnswer": "80",
+          "working": "α + β = 5 and αβ = 3, so α³ + β³ = (α + β)³ − 3αβ(α + β) = 125 − 45 = 80."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "A three-digit number is chosen at random. What is the probability that exactly one of its digits is 5?",
+          "options": [
+            "1/5",
+            "2/9",
+            "3/10",
+            "1/4"
+          ],
+          "correctAnswer": "1/4",
+          "working": "There are 225 three-digit numbers with exactly one digit 5 out of 900, giving 225/900 = 1/4."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "Find the exponent k such that 2ᵏ is the largest power of 2 dividing 100! − 99!.",
+          "options": [
+            "94",
+            "96",
+            "95",
+            "97"
+          ],
+          "correctAnswer": "95",
+          "working": "100! − 99! = 99!·99, and 99 is odd. The exponent of 2 in 99! is 49 + 24 + 12 + 6 + 3 + 1 = 95."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "In triangle ABC, angle A = 90°, AB = 6, and AC = 8. Point D lies on BC such that AD bisects angle A. What is the length of BD?",
+          "options": [
+            "24/7",
+            "15/4",
+            "30/7",
+            "10/3"
+          ],
+          "correctAnswer": "30/7",
+          "working": "BC = 10, and by the angle bisector theorem BD/DC = AB/AC = 3/4, so BD = (3/7)·10 = 30/7."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "How many positive integers n ≤ 1000 satisfy φ(n) = 24, where φ is Euler's totient function?",
+          "options": [
+            "10",
+            "12",
+            "8",
+            "16"
+          ],
+          "correctAnswer": "10",
+          "working": "φ(n) = 24 forces n to be built from primes 2, 3, 5, 7, 13 with restricted exponents; the values are 35, 39, 45, 52, 56, 70, 72, 78, 84, 90 — ten in all."
+        }
+      ]
     },
     {
-     "problemNumber": 6,
-     "prompt": "Find the number of positive integers n ≤ 500 that are divisible by 4 but not by 6?",
-     "options": [
-      "80",
-      "83",
-      "84",
-      "85"
-     ],
-     "correctAnswer": "84",
-     "working": "There are 125 multiples of 4 up to 500. Of these, 41 are multiples of 12 and so also divisible by 6, leaving 125 − 41 = 84."
+      "testNumber": 6,
+      "title": "Division 2 Mock Test 6",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "Find the number of positive integers n ≤ 100 such that n³ + 1 is divisible by 7?",
+          "options": [
+            "56",
+            "28",
+            "42",
+            "43"
+          ],
+          "correctAnswer": "42",
+          "working": "Modulo 7, the cubes are 0, 1, 1, 6, 1, 6, 6, so n³ ≡ −1 exactly when n ≡ 3, 5, or 6 (mod 7): 14 of each up to 100, for 42 in all."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "How many positive integers n ≤ 500 satisfy that n² + 1 is divisible by 5?",
+          "options": [
+            "200",
+            "250",
+            "150",
+            "100"
+          ],
+          "correctAnswer": "200",
+          "working": "n² ≡ −1 (mod 5) exactly when n ≡ 2 or 3 (mod 5), which is 2 out of every 5 integers: 200 up to 500."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "If 2ˣ · 4ʸ = 128 and x + y = 5, what is x?",
+          "options": [
+            "2",
+            "1",
+            "4",
+            "3"
+          ],
+          "correctAnswer": "3",
+          "working": "2ˣ·4ʸ = 2 raised to x + 2y, which equals 2⁷, so x + 2y = 7. With x + y = 5, subtracting gives y = 2 and x = 3."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "A committee of 5 is chosen from 7 men and 5 women. How many committees have exactly 3 men?",
+          "options": [
+            "175",
+            "350",
+            "420",
+            "210"
+          ],
+          "correctAnswer": "350",
+          "working": "Choose 3 men from 7 and 2 women from 5: C(7, 3)·C(5, 2) = 35·10 = 350."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "What is the value of x² + 2x + 2 when x = 3 − √2?",
+          "options": [
+            "19 + 8√2",
+            "19 − 8√2",
+            "11 − 4√2",
+            "17 − 6√2"
+          ],
+          "correctAnswer": "19 − 8√2",
+          "working": "x² + 2x + 2 = (x + 1)² + 1, and x + 1 = 4 − √2, so the value is (4 − √2)² + 1 = 19 − 8√2."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "How many three-digit numbers starting with the digit 3 are multiples of 7?",
+          "options": [
+            "16",
+            "15",
+            "13",
+            "14"
+          ],
+          "correctAnswer": "15",
+          "working": "The multiples of 7 from 300 to 399 are 301, 308, ..., 392: (392 − 301)/7 + 1 = 15."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "How many integers n with 1 ≤ n ≤ 100 satisfy that (n − 2)(n − 3) is divisible by 7?",
+          "options": [
+            "27",
+            "28",
+            "30",
+            "29"
+          ],
+          "correctAnswer": "29",
+          "working": "(n − 2)(n − 3) is divisible by 7 exactly when n ≡ 2 or 3 (mod 7). Up to 100 there are 15 values ≡ 2 and 14 values ≡ 3 (mod 7), totalling 29."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "In how many ways can 8 people be arranged in a row so that A and B are not adjacent and C is at an end?",
+          "options": [
+            "7200",
+            "8640",
+            "10080",
+            "5760"
+          ],
+          "correctAnswer": "7200",
+          "working": "C has 2 choices of end. The other 7 people can be arranged in 7! = 5040 ways, of which 2·6! = 1440 have A and B adjacent, leaving 3600. Total: 2·3600 = 7200."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "How many positive integers n ≤ 100 satisfy that n(n + 1)/2 is a perfect square?",
+          "options": [
+            "3",
+            "1",
+            "2",
+            "4"
+          ],
+          "correctAnswer": "3",
+          "working": "The triangular numbers that are perfect squares up to n = 100 are 1 (n = 1), 36 (n = 8), and 1225 (n = 49): three values."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "How many integers x satisfy |2x − 7| ≤ 9 and x is prime?",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "correctAnswer": "4",
+          "working": "|2x − 7| ≤ 9 gives −1 ≤ x ≤ 8. The primes in that range are 2, 3, 5, 7: four of them."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "What is the largest power of 3 that divides 100! ?",
+          "options": [
+            "50",
+            "48",
+            "47",
+            "49"
+          ],
+          "correctAnswer": "48",
+          "working": "By Legendre's formula the exponent is ⌊100/3⌋ + ⌊100/9⌋ + ⌊100/27⌋ + ⌊100/81⌋ = 33 + 11 + 3 + 1 = 48."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "Two circles have radii 4 and 6, and their centers are 12 units apart. What is the length of their common internal tangent segment?",
+          "options": [
+            "√40",
+            "4√3",
+            "2√11",
+            "2√35"
+          ],
+          "correctAnswer": "2√11",
+          "working": "For an internal tangent, the length is √(d² − (r₁ + r₂)²) = √(144 − 100) = √44 = 2√11."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "How many five-digit numbers are divisible by 11 and have digits that add up to 20?",
+          "options": [
+            "492",
+            "500",
+            "480",
+            "486"
+          ],
+          "correctAnswer": "486",
+          "working": "Counting the five-digit numbers whose digits sum to 20 and satisfy the alternating-sum test for 11 gives 486 numbers."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "How many positive integers n ≤ 1000 satisfy that n and 2n + 1 are both prime?",
+          "options": [
+            "37",
+            "40",
+            "35",
+            "32"
+          ],
+          "correctAnswer": "37",
+          "working": "Such n are the Sophie Germain primes (as the smaller prime) up to 1000; counting them gives 37."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "How many positive integers n ≤ 100 satisfy that n³ + 2n² + n is a perfect square?",
+          "options": [
+            "9",
+            "11",
+            "10",
+            "8"
+          ],
+          "correctAnswer": "10",
+          "working": "n³ + 2n² + n = n(n + 1)², which is a perfect square exactly when n is a perfect square. There are 10 perfect squares up to 100."
+        }
+      ]
     },
     {
-     "problemNumber": 7,
-     "prompt": "In triangle ABC, AB = 8, AC = 10, and angle A = 60°. What is the length of BC?",
-     "options": [
-      "2√21",
-      "2√19",
-      "6",
-      "√84"
-     ],
-     "correctAnswer": "2√21",
-     "working": "By the law of cosines, BC² = 8² + 10² − 2·8·10·cos 60° = 64 + 100 − 80 = 84, so BC = √84 = 2√21."
+      "testNumber": 7,
+      "title": "Division 2 Mock Test 7",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "How many three-digit numbers are divisible by 15?",
+          "options": [
+            "66",
+            "59",
+            "61",
+            "60"
+          ],
+          "correctAnswer": "60",
+          "working": "The multiples of 15 from 105 to 990 are (990 − 105)/15 + 1 = 60 in number."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "What is the product of all the positive divisors of 12?",
+          "options": [
+            "1728",
+            "144",
+            "864",
+            "20736"
+          ],
+          "correctAnswer": "1728",
+          "working": "The divisors of 12 are 1, 2, 3, 4, 6, 12, which pair up to multiply to 12, so their product is 12³ = 1728."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "A right triangle has legs 5 and 12. What is the distance from the right-angle vertex to the midpoint of the hypotenuse?",
+          "options": [
+            "12",
+            "13/2",
+            "5",
+            "6"
+          ],
+          "correctAnswer": "13/2",
+          "working": "The hypotenuse is 13, and the median to the hypotenuse of a right triangle is half the hypotenuse: 13/2."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "What is the value of (1 + √2)⁴ + (1 − √2)⁴?",
+          "options": [
+            "32",
+            "34",
+            "36",
+            "38"
+          ],
+          "correctAnswer": "34",
+          "working": "Let a = 1 + √2 and b = 1 − √2. Then a² + b² = 6 and ab = −1, so a⁴ + b⁴ = (a² + b²)² − 2a²b² = 36 − 2 = 34."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "How many integers n with 1 ≤ n ≤ 100 satisfy that n³ + 2n is divisible by 3?",
+          "options": [
+            "100",
+            "99",
+            "33",
+            "67"
+          ],
+          "correctAnswer": "100",
+          "working": "Modulo 3, n³ ≡ n, so n³ + 2n ≡ 3n ≡ 0 (mod 3) for every n. All 100 values work."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "How many three-digit numbers have digits in strictly increasing order from left to right and are even?",
+          "options": [
+            "42",
+            "34",
+            "30",
+            "36"
+          ],
+          "correctAnswer": "34",
+          "working": "Choose 3 distinct digits from 1 to 9 with the largest even: for last digit 2, 4, 6, 8 the counts are C(1,2)=0, C(3,2)=3, C(5,2)=10, C(7,2)=21, totalling 34."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "How many three-digit numbers have digits in non-increasing order from left to right?",
+          "options": [
+            "220",
+            "210",
+            "200",
+            "219"
+          ],
+          "correctAnswer": "219",
+          "working": "Choose 3 digits from 0 to 9 with repetition: C(12, 3) = 220 choices, of which only 000 is not a three-digit number, leaving 219."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "How many real solutions does the equation |x² − 4| = 3x have?",
+          "options": [
+            "4",
+            "1",
+            "2",
+            "3"
+          ],
+          "correctAnswer": "2",
+          "working": "If x² − 4 = 3x, then x = 4 or x = −1; only x = 4 checks. If x² − 4 = −3x, then x = 1 or x = −4; only x = 1 checks. So there are 2 solutions."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "The radius of a circle is increased by 10%. By what percent does the area increase?",
+          "options": [
+            "20%",
+            "11%",
+            "21%",
+            "10%"
+          ],
+          "correctAnswer": "21%",
+          "working": "The area is multiplied by 1.10² = 1.21, an increase of 21%."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "How many four-digit numbers have exactly two odd digits?",
+          "options": [
+            "3000",
+            "3200",
+            "3600",
+            "3375"
+          ],
+          "correctAnswer": "3375",
+          "working": "Choose the two positions for the odd digits (6 ways) and fill them with odd digits (5 choices each) and the other two positions with even digits, taking care with the leading digit; counting all cases gives 3375."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "What is the value of √(11 + 2√30) + √(11 − 2√30)?",
+          "options": [
+            "√30",
+            "2√6",
+            "√11",
+            "2√5"
+          ],
+          "correctAnswer": "2√6",
+          "working": "√(11 + 2√30) = √6 + √5 and √(11 − 2√30) = √6 − √5, so the sum is 2√6."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "How many permutations of the numbers 1, 2, 3, 4, 5, 6 have no number in its original position?",
+          "options": [
+            "265",
+            "264",
+            "240",
+            "720"
+          ],
+          "correctAnswer": "265",
+          "working": "By inclusion-exclusion, the number of derangements of 6 is 6!(1 − 1/1! + 1/2! − 1/3! + 1/4! − 1/5! + 1/6!) = 265."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "Three cards are drawn at random from a standard 52-card deck. What is the probability that all three cards are of different suits?",
+          "options": [
+            "169/425",
+            "13/34",
+            "2/5",
+            "1/3"
+          ],
+          "correctAnswer": "169/425",
+          "working": "Choose 3 of the 4 suits and one card from each: 4·13³ = 8788 favorable draws out of C(52,3) = 22100, giving 8788/22100 = 169/425."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "Find the smallest positive integer n such that (n + 2)(n + 3) is divisible by 24.",
+          "options": [
+            "9",
+            "13",
+            "6",
+            "5"
+          ],
+          "correctAnswer": "6",
+          "working": "Checking n = 1, 2, 3, 4, 5 gives products 12, 20, 30, 42, 56, none divisible by 24; for n = 6 the product is 8·9 = 72, which is divisible by 24."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "How many four-digit numbers are divisible by 9 and start with the digit 5?",
+          "options": [
+            "112",
+            "110",
+            "111",
+            "100"
+          ],
+          "correctAnswer": "111",
+          "working": "The multiples of 9 from 5004 to 5994 are 9·556 through 9·666: 666 − 556 + 1 = 111 numbers."
+        }
+      ]
     },
     {
-     "problemNumber": 8,
-     "prompt": "Find the sum of all real numbers x satisfying (x² − 5x + 5)⁽ˣ²⁻⁹ˣ⁺²⁰⁾ = 1.",
-     "options": [
-      "10",
-      "9",
-      "12",
-      "15"
-     ],
-     "correctAnswer": "15",
-     "working": "Either the exponent is 0 (x = 4 or 5), the base is 1 (x = 1 or 4), or the base is −1 with an even exponent (x = 2 or 3, exponents 6 and 2). The distinct values are 1, 2, 3, 4, 5, summing to 15."
+      "testNumber": 8,
+      "title": "Division 2 Mock Test 8",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "Two fair dice are rolled. What is the probability that the larger of the two numbers rolled is 5?",
+          "options": [
+            "1/4",
+            "5/18",
+            "1/6",
+            "1/3"
+          ],
+          "correctAnswer": "1/4",
+          "working": "The pairs with maximum 5 are (1,5), (2,5), (3,5), (4,5), (5,5), (5,4), (5,3), (5,2), (5,1): 9 out of 36, giving 1/4."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "A fair die is rolled 4 times. What is the probability that all four rolls are different?",
+          "options": [
+            "1/4",
+            "5/18",
+            "1/6",
+            "5/36"
+          ],
+          "correctAnswer": "5/18",
+          "working": "The outcomes with all four different number 6·5·4·3 = 360 out of 6⁴ = 1296, giving 360/1296 = 5/18."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "How many positive integers n ≤ 100 satisfy that n³ is divisible by 12?",
+          "options": [
+            "20",
+            "17",
+            "16",
+            "15"
+          ],
+          "correctAnswer": "16",
+          "working": "n³ is divisible by 12 = 2²·3 exactly when n is divisible by 2 and by 3, i.e. by 6: 16 values up to 100."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "A bag contains 4 red and 6 blue marbles. Two are drawn without replacement. What is the probability that at least one is red?",
+          "options": [
+            "2/3",
+            "7/15",
+            "3/5",
+            "1/2"
+          ],
+          "correctAnswer": "2/3",
+          "working": "The probability that neither is red is C(6, 2)/C(10, 2) = 15/45 = 1/3, so the probability that at least one is red is 1 − 1/3 = 2/3."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "A fair coin is flipped 6 times. What is the probability of getting exactly 3 heads and having the first flip be heads?",
+          "options": [
+            "5/16",
+            "5/32",
+            "1/8",
+            "3/16"
+          ],
+          "correctAnswer": "5/32",
+          "working": "The first flip must be heads, and exactly 2 of the remaining 5 flips must be heads: (1/2)·C(5, 2)/32 = 5/32."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "A rhombus has side length 10 and one diagonal of length 12. What is its area?",
+          "options": [
+            "120",
+            "60",
+            "48",
+            "96"
+          ],
+          "correctAnswer": "96",
+          "working": "The diagonals bisect each other at right angles, so half the other diagonal is √(10² − 6²) = 8, the other diagonal is 16, and the area is (12·16)/2 = 96."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "How many four-digit numbers have digits whose product is 24?",
+          "options": [
+            "60",
+            "72",
+            "64",
+            "48"
+          ],
+          "correctAnswer": "64",
+          "working": "The digit multisets with product 24 are {1,1,4,6}, {1,1,3,8}, {1,2,2,6}, {1,2,3,4}, {2,2,2,3}, with 12 + 12 + 12 + 24 + 4 = 64 orderings."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "Find the sum of all positive integers n ≤ 50 such that (n − 1)(n − 2) is a perfect square.",
+          "options": [
+            "3",
+            "0",
+            "1",
+            "5"
+          ],
+          "correctAnswer": "3",
+          "working": "For n > 2, (n − 1)(n − 2) lies strictly between (n − 2)² and (n − 1)², so it is never a perfect square. Only n = 1 and n = 2 work, and the sum is 3."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "A cube of side 6 is painted on all faces and then cut into 27 small cubes of side 2. How many of the small cubes have exactly two faces painted?",
+          "options": [
+            "18",
+            "8",
+            "6",
+            "12"
+          ],
+          "correctAnswer": "12",
+          "working": "The cubes with exactly two painted faces are the middle cube of each of the 12 edges: 12 cubes."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "How many positive integers n ≤ 100 have the property that n! ends in exactly two zeros?",
+          "options": [
+            "10",
+            "6",
+            "4",
+            "5"
+          ],
+          "correctAnswer": "5",
+          "working": "The number of trailing zeros of n! is the exponent of 5 in n!, which equals 2 exactly for n = 10, 11, 12, 13, 14: five values."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "How many positive integers n ≤ 1000 satisfy that φ(n) is odd, where φ is Euler's totient function?",
+          "options": [
+            "0",
+            "2",
+            "3",
+            "1"
+          ],
+          "correctAnswer": "2",
+          "working": "φ(n) is even for every n ≥ 3, so only n = 1 and n = 2 work: two values."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "The sequence 1, 11, 111, 1111, ... continues with repunits. What is the remainder when the 20th term is divided by 9?",
+          "options": [
+            "5",
+            "1",
+            "2",
+            "0"
+          ],
+          "correctAnswer": "2",
+          "working": "A repunit's remainder mod 9 is the sum of its digits mod 9, which is its number of digits mod 9. The 20th term has 20 digits, so the remainder is 20 mod 9 = 2."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "A regular octahedron has edge length 2. What is its volume?",
+          "options": [
+            "2√2",
+            "8√2/3",
+            "16/3",
+            "4√2"
+          ],
+          "correctAnswer": "8√2/3",
+          "working": "A regular octahedron of edge a has volume (√2/3)a³, so with a = 2 the volume is (√2/3)·8 = 8√2/3."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "Two circles of radii 6 and 8 have centers 10 apart and intersect at two points. What is the length of their common chord?",
+          "options": [
+            "48/5",
+            "12",
+            "8",
+            "24/5"
+          ],
+          "correctAnswer": "48/5",
+          "working": "The line of centers meets the chord at distance (100 + 36 − 64)/20 = 3.6 from the first center, so half the chord is √(36 − 3.6²) = 4.8 and the chord is 9.6 = 48/5."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "How many positive integers n ≤ 500 satisfy 2ⁿ ≡ 1 (mod 15)?",
+          "options": [
+            "120",
+            "100",
+            "125",
+            "150"
+          ],
+          "correctAnswer": "125",
+          "working": "The order of 2 modulo 15 is 4, so 2ⁿ ≡ 1 (mod 15) exactly when 4 divides n; there are 125 multiples of 4 up to 500."
+        }
+      ]
     },
     {
-     "problemNumber": 9,
-     "prompt": "How many three-digit numbers are divisible by 6 and have an even first digit?",
-     "options": [
-      "66",
-      "75",
-      "60",
-      "72"
-     ],
-     "correctAnswer": "66",
-     "working": "The first digit is 2, 4, 6, or 8. Counting the multiples of 6 in each corresponding hundred-block gives 66 numbers in all."
+      "testNumber": 9,
+      "title": "Division 2 Mock Test 9",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "What is the sum of all even numbers from 2 to 100 that are not divisible by 4?",
+          "options": [
+            "1200",
+            "1250",
+            "1150",
+            "1300"
+          ],
+          "correctAnswer": "1250",
+          "working": "These are the numbers ≡ 2 (mod 4): 2, 6, ..., 98 — 25 numbers averaging 50, summing to 1250."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "A regular hexagon has side length 4. What is the area of the largest triangle that can be formed using three of its vertices?",
+          "options": [
+            "8√3",
+            "24",
+            "12√3",
+            "16√3"
+          ],
+          "correctAnswer": "12√3",
+          "working": "The largest such triangle joins every second vertex, forming an equilateral triangle of side 4√3, whose area is (√3/4)·48 = 12√3."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "How many three-digit numbers have at least one digit equal to 0?",
+          "options": [
+            "180",
+            "190",
+            "171",
+            "162"
+          ],
+          "correctAnswer": "171",
+          "working": "There are 900 three-digit numbers; 9·9·9 = 729 have no zero digit, so 900 − 729 = 171 have at least one zero."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "What is the coefficient of x⁴ in the expansion of (1 + x + x²)⁵?",
+          "options": [
+            "30",
+            "45",
+            "50",
+            "40"
+          ],
+          "correctAnswer": "45",
+          "working": "Write the exponents as (k, j) for the numbers of x² and x factors, with 2k + j = 4: (k, j) = (0, 4) gives C(5, 4) = 5, (1, 2) gives 5·6 = 30, and (2, 0) gives C(5, 2) = 10, totalling 45."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "How many positive integers n ≤ 200 satisfy that 3n + 1 is a perfect square?",
+          "options": [
+            "14",
+            "13",
+            "15",
+            "16"
+          ],
+          "correctAnswer": "15",
+          "working": "3n + 1 = k² requires k² ≡ 1 (mod 3), so 3 does not divide k, and k² ≤ 601. The values k = 2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23 give 15 values of n."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "What is the area of the triangle formed by the lines x + y = 6, x − y = 2, and y = 0?",
+          "options": [
+            "4",
+            "2",
+            "8",
+            "6"
+          ],
+          "correctAnswer": "4",
+          "working": "The lines meet at (6, 0), (2, 0), and (4, 2), forming a triangle with base 4 and height 2, area 4."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "How many three-digit palindromes are divisible by 7?",
+          "options": [
+            "10",
+            "14",
+            "11",
+            "12"
+          ],
+          "correctAnswer": "12",
+          "working": "Checking the 90 three-digit palindromes, exactly 12 are divisible by 7."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "Let a, b, c be positive real numbers with a + b + c = 6. What is the maximum possible value of ab + bc + ca?",
+          "options": [
+            "9",
+            "18",
+            "11",
+            "12"
+          ],
+          "correctAnswer": "12",
+          "working": "ab + bc + ca ≤ (a + b + c)²/3 = 12, with equality at a = b = c = 2."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "Find the smallest positive integer divisible by 12, 18, and 20 whose digit sum is 9.",
+          "options": [
+            "90",
+            "360",
+            "270",
+            "180"
+          ],
+          "correctAnswer": "180",
+          "working": "The least common multiple of 12, 18, and 20 is 180, and 180 already has digit sum 9, so it is the smallest such number."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "A fair coin is flipped 5 times. What is the probability that the number of heads is greater than the number of tails?",
+          "options": [
+            "1/2",
+            "3/8",
+            "5/16",
+            "11/32"
+          ],
+          "correctAnswer": "1/2",
+          "working": "Heads exceeds tails exactly when there are 3, 4, or 5 heads: (C(5,3) + C(5,4) + C(5,5))/32 = 16/32 = 1/2."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "What is the value of log₂ 3 · log₃ 4 · log₄ 5 · ··· · log₆₃ 64?",
+          "options": [
+            "6",
+            "5",
+            "4",
+            "8"
+          ],
+          "correctAnswer": "6",
+          "working": "Each log_b a = ln a / ln b, so the product telescopes to log₂ 64 = 6."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "In triangle ABC, AB = 5, AC = 7, and BC = 6. Let D be the midpoint of BC. What is the length of the median AD?",
+          "options": [
+            "4",
+            "2√7",
+            "2√6",
+            "√30"
+          ],
+          "correctAnswer": "2√7",
+          "working": "By Apollonius's theorem, AD² = (2·5² + 2·7² − 6²)/4 = 28, so AD = 2√7."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "How many positive integers n ≤ 200 satisfy that n² − n is divisible by 10?",
+          "options": [
+            "80",
+            "40",
+            "60",
+            "100"
+          ],
+          "correctAnswer": "80",
+          "working": "n(n − 1) is divisible by 10 exactly when n ≡ 0, 1, 5, or 6 (mod 10), which is 4 out of every 10 integers: 80 up to 200."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "What is the minimum value of √(x² + 1) + √((x − 4)² + 9) over all real x?",
+          "options": [
+            "√34",
+            "4√2",
+            "5",
+            "6"
+          ],
+          "correctAnswer": "4√2",
+          "working": "This is the distance from (0, 1) to (4, 3) via a point on the x-axis; reflecting (0, 1) to (0, −1) gives a straight-line distance of √(16 + 16) = 4√2."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "How many ordered triples (a, b, c) of positive integers satisfy a + b + c = 12 and a < b < c?",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "correctAnswer": "7",
+          "working": "The triples with a < b < c summing to 12 are (1,2,9), (1,3,8), (1,4,7), (1,5,6), (2,3,7), (2,4,6), (3,4,5): 7 triples. Since a < b < c already fixes the order, there is no extra factor of 6."
+        }
+      ]
     },
     {
-     "problemNumber": 10,
-     "prompt": "How many two-digit numbers have digits that add up to an even number?",
-     "options": [
-      "55",
-      "45",
-      "40",
-      "50"
-     ],
-     "correctAnswer": "45",
-     "working": "The sum is even when both digits have the same parity: 5·5 odd–odd pairs plus 4·5 even–even pairs gives 45."
-    },
-    {
-     "problemNumber": 11,
-     "prompt": "The numbers 1, 2, and 4 are the roots of the cubic t³ − 7t² + 14t − 8 = 0. What is the sum of the squares of the reciprocals of the roots?",
-     "options": [
-      "7/4",
-      "5/4",
-      "21/16",
-      "13/8"
-     ],
-     "correctAnswer": "21/16",
-     "working": "Sum of reciprocals = 7/4 and sum of pairwise products of reciprocals = 7/8, so the sum of squares is (7/4)² − 2·(7/8) = 49/16 − 28/16 = 21/16."
-    },
-    {
-     "problemNumber": 12,
-     "prompt": "How many integers x satisfy |x − 2| + |x + 5| < 12?",
-     "options": [
-      "13",
-      "10",
-      "11",
-      "12"
-     ],
-     "correctAnswer": "12",
-     "working": "The sum is 7 between −5 and 2 (8 integers), and it grows by 2 per step outside: x = −7, −6 on the left and x = 3, 4 on the right also work, for 8 + 2 + 2 = 12."
-    },
-    {
-     "problemNumber": 13,
-     "prompt": "How many positive integers n ≤ 1000 satisfy that n² + 3n is divisible by 5?",
-     "options": [
-      "200",
-      "400",
-      "600",
-      "333"
-     ],
-     "correctAnswer": "400",
-     "working": "n² + 3n = n(n + 3) is divisible by 5 exactly when n ≡ 0 or 2 (mod 5), which is 2 out of every 5 integers: 400 up to 1000."
-    },
-    {
-     "problemNumber": 14,
-     "prompt": "Four fair dice are rolled. What is the probability that the sum is 20?",
-     "options": [
-      "7/324",
-      "1/36",
-      "35/1296",
-      "5/216"
-     ],
-     "correctAnswer": "35/1296",
-     "working": "Counting the ordered quadruples of 1–6 summing to 20 gives 35 outcomes out of 6⁴ = 1296."
-    },
-    {
-     "problemNumber": 15,
-     "prompt": "What is the smallest positive integer n such that 2ⁿ − 1 is divisible by 49?",
-     "options": [
-      "21",
-      "42",
-      "14",
-      "28"
-     ],
-     "correctAnswer": "21",
-     "working": "The order of 2 modulo 49 is 21: 2⁷ ≡ 30, 2²¹ ≡ 30³ ≡ 1 (mod 49), and no smaller positive exponent works."
+      "testNumber": 10,
+      "title": "Division 2 Mock Test 10",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "What is the remainder when 1³ + 2³ + ··· + 20³ is divided by 7?",
+          "options": [
+            "6",
+            "2",
+            "1",
+            "0"
+          ],
+          "correctAnswer": "0",
+          "working": "The sum of the first 20 cubes is (20·21/2)² = 210² = 44100, which is divisible by 7."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "Find the sum of all positive integers n ≤ 1000 that are divisible by 9 but not by 6.",
+          "options": [
+            "28224",
+            "28080",
+            "27720",
+            "28350"
+          ],
+          "correctAnswer": "28224",
+          "working": "A multiple of 9 fails to be a multiple of 6 exactly when it is odd. The odd multiples of 9 up to 1000 are 9, 27, ..., 999 — 56 numbers averaging 504, summing to 28224."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "If the sum of the first n terms of the sequence 3, 7, 11, 15, ... is 465, what is n?",
+          "options": [
+            "16",
+            "15",
+            "17",
+            "14"
+          ],
+          "correctAnswer": "15",
+          "working": "The sum is n(2·3 + (n − 1)·4)/2 = 2n² + n. Setting 2n² + n = 465 gives n = 15, since 2·15² + 15 = 465."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "How many positive integers n ≤ 100 satisfy that 2ⁿ − 1 is prime?",
+          "options": [
+            "8",
+            "10",
+            "7",
+            "9"
+          ],
+          "correctAnswer": "10",
+          "working": "2ⁿ − 1 can be prime only when n is prime. Checking the prime exponents up to 100, the values 2, 3, 5, 7, 13, 17, 19, 31, 61, 89 give primes: ten values."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "In how many ways can 6 people be arranged in a circle so that A and B are opposite each other?",
+          "options": [
+            "48",
+            "60",
+            "24",
+            "120"
+          ],
+          "correctAnswer": "24",
+          "working": "Fix A's seat. B must take the seat directly opposite A, and the other 4 people arrange in 4! = 24 ways."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "In how many ways can 6 different books be arranged on a shelf so that books A and B have exactly one book between them?",
+          "options": [
+            "192",
+            "120",
+            "144",
+            "240"
+          ],
+          "correctAnswer": "192",
+          "working": "Choose the book between them (4 choices) and the order of A and B (2 ways); the block of 3 plus the 3 other books arrange in 4! = 24 ways, for 4·2·24 = 192."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "Find the sum of all positive integers n ≤ 20 such that 2ⁿ + 3ⁿ is divisible by 7.",
+          "options": [
+            "27",
+            "21",
+            "30",
+            "24"
+          ],
+          "correctAnswer": "27",
+          "working": "Modulo 7, 2ⁿ + 3ⁿ ≡ 0 exactly when n ≡ 3 (mod 6). Up to 20 those n are 3, 9, 15, summing to 27."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "A point inside a circle of radius 10 is 6 units from the center. What is the length of the shortest chord through that point?",
+          "options": [
+            "20",
+            "12",
+            "16",
+            "8"
+          ],
+          "correctAnswer": "16",
+          "working": "The shortest chord through the point is perpendicular to the radius through it, with length 2√(10² − 6²) = 16."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "A bag contains 4 red, 3 blue, and 2 green marbles. Three marbles are drawn without replacement. What is the probability that all three are of different colors?",
+          "options": [
+            "1/3",
+            "2/7",
+            "2/9",
+            "1/4"
+          ],
+          "correctAnswer": "2/7",
+          "working": "There are 4·3·2 = 24 favourable draws out of C(9, 3) = 84, giving 24/84 = 2/7."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "What is the smallest positive integer n such that n² + n + 41 is composite?",
+          "options": [
+            "41",
+            "39",
+            "40",
+            "38"
+          ],
+          "correctAnswer": "40",
+          "working": "For n < 40 the expression is prime, but 40² + 40 + 41 = 41², which is composite."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "How many integers x with 0 ≤ x ≤ 10 satisfy (x − 2)(x − 5)(x − 8) < 0?",
+          "options": [
+            "5",
+            "4",
+            "6",
+            "3"
+          ],
+          "correctAnswer": "4",
+          "working": "The product is negative when x < 2 or 5 < x < 8. Within 0 ≤ x ≤ 10 that gives x = 0, 1, 6, 7: four values."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "How many four-digit numbers have digits that add up to 6?",
+          "options": [
+            "48",
+            "54",
+            "60",
+            "56"
+          ],
+          "correctAnswer": "56",
+          "working": "Write the digits as a, b, c, d with a ≥ 1 and a + b + c + d = 6. Setting a' = a − 1, the number of solutions to a' + b + c + d = 5 is C(8, 3) = 56."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "What is the greatest common divisor of all the numbers n³ − n, as n ranges over all positive integers?",
+          "options": [
+            "2",
+            "3",
+            "6",
+            "12"
+          ],
+          "correctAnswer": "6",
+          "working": "n³ − n = (n − 1)n(n + 1) is a product of three consecutive integers, so it is always divisible by 6, and n = 2 gives 6, so the gcd over all n is 6."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "In triangle ABC, AB = 10, AC = 14, and BC = 12. What is the area of the triangle formed by the feet of the altitudes of triangle ABC?",
+          "options": [
+            "912√6/175",
+            "12√6/5",
+            "48√6/7",
+            "912√6/245"
+          ],
+          "correctAnswer": "912√6/245",
+          "working": "The 10-12-14 triangle has area 24√6. Its angles satisfy cos A = 19/35, cos B = 1/5, cos C = 5/7, and the orthic triangle's area is 2·K·cos A·cos B·cos C = 912√6/245."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "In triangle ABC, AB = AC and angle A = 20°. Point D lies on AB such that angle DCB = 20°, and point E lies on AC such that angle EBC = 50°. What is the measure of angle DEB?",
+          "options": [
+            "10°",
+            "35°",
+            "20°",
+            "25°"
+          ],
+          "correctAnswer": "10°",
+          "working": "With AB = AC = 1, the law of sines gives AD = 0.879 and AE = 0.653, and coordinates give angle EDB = 140 degrees. Since angle DBE = 80 - 50 = 30 degrees, angle DEB = 180 - 140 - 30 = 10 degrees."
+        }
+      ]
     }
-   ]
-  },
-  {
-   "testNumber": 2,
-   "title": "Division 2 Mock Test 2",
-   "problems": [
-    {
-     "problemNumber": 1,
-     "prompt": "What is the units digit of 7 raised to the power 7⁷?",
-     "options": [
-      "3",
-      "7",
-      "9",
-      "1"
-     ],
-     "correctAnswer": "3",
-     "working": "The exponent 7⁷ is odd, so 7⁷ ≡ 3 (mod 4). Powers of 7 end in 7, 9, 3, 1, so an exponent ≡ 3 (mod 4) gives units digit 3."
-    },
-    {
-     "problemNumber": 2,
-     "prompt": "How many positive divisors of 2⁵ · 3⁴ · 5² are perfect cubes?",
-     "options": [
-      "6",
-      "3",
-      "8",
-      "4"
-     ],
-     "correctAnswer": "4",
-     "working": "A divisor is a cube when every exponent in it is a multiple of 3: the 2-exponent can be 0 or 3, the 3-exponent 0 or 3, and the 5-exponent only 0, giving 2·2·1 = 4."
-    },
-    {
-     "problemNumber": 3,
-     "prompt": "What is the value of log₂(1/8) + log₃(81) − log₅(1/25)?",
-     "options": [
-      "2",
-      "4",
-      "3",
-      "1"
-     ],
-     "correctAnswer": "3",
-     "working": "log₂(1/8) = −3, log₃(81) = 4, and log₅(1/25) = −2, so the value is −3 + 4 − (−2) = 3."
-    },
-    {
-     "problemNumber": 4,
-     "prompt": "What is the sum of all two-digit numbers that are multiples of 9?",
-     "options": [
-      "594",
-      "585",
-      "567",
-      "576"
-     ],
-     "correctAnswer": "585",
-     "working": "The multiples are 18, 27, ..., 99 — ten numbers averaging 58.5, summing to 585."
-    },
-    {
-     "problemNumber": 5,
-     "prompt": "What is the sum of all three-digit numbers formed using the digits 1, 2, 3, and 4, each used at most once?",
-     "options": [
-      "6660",
-      "7770",
-      "5550",
-      "6000"
-     ],
-     "correctAnswer": "6660",
-     "working": "There are 24 such numbers; each digit appears 6 times in each place, so the sum is 6·(1 + 2 + 3 + 4)·111 = 6660."
-    },
-    {
-     "problemNumber": 6,
-     "prompt": "Find the smallest integer n > 1 such that n² − 1 is divisible by 100.",
-     "options": [
-      "26",
-      "24",
-      "49",
-      "51"
-     ],
-     "correctAnswer": "49",
-     "working": "n² ≡ 1 (mod 25) forces n ≡ ±1 (mod 25), and n² ≡ 1 (mod 4) forces n odd. The candidates are 1, 24, 26, 49, ...; 24 and 26 are even, so the smallest n > 1 is 49."
-    },
-    {
-     "problemNumber": 7,
-     "prompt": "How many positive integers n ≤ 100 satisfy that (n + 1)(n + 2) is divisible by 7?",
-     "options": [
-      "28",
-      "27",
-      "30",
-      "29"
-     ],
-     "correctAnswer": "28",
-     "working": "(n + 1)(n + 2) is divisible by 7 exactly when n ≡ 5 or 6 (mod 7); there are 14 of each up to 100, for 28 in all."
-    },
-    {
-     "problemNumber": 8,
-     "prompt": "A three-digit number is chosen at random. What is the probability that all three of its digits are even?",
-     "options": [
-      "1/10",
-      "1/9",
-      "1/8",
-      "2/9"
-     ],
-     "correctAnswer": "1/9",
-     "working": "The first digit is even with probability 4/9 and each other digit with probability 1/2, so the probability is (4/9)·(1/2)·(1/2) = 1/9."
-    },
-    {
-     "problemNumber": 9,
-     "prompt": "In how many ways can 4 different books be arranged on a shelf so that book A is not first?",
-     "options": [
-      "12",
-      "24",
-      "6",
-      "18"
-     ],
-     "correctAnswer": "18",
-     "working": "Book A can occupy any of the 3 non-first positions, and the other 3 books arrange in 3! = 6 ways, giving 3·6 = 18."
-    },
-    {
-     "problemNumber": 10,
-     "prompt": "How many ordered pairs (a, b) of positive integers with a ≤ b satisfy lcm(a, b) = 72?",
-     "options": [
-      "12",
-      "18",
-      "15",
-      "24"
-     ],
-     "correctAnswer": "18",
-     "working": "Write a = 2ᵅ·3ᵝ and b = 2ᵞ·3ᵟ with max(α, γ) = 3 and max(β, δ) = 2. Counting the exponent pairs with a ≤ b gives 18 pairs."
-    },
-    {
-     "problemNumber": 11,
-     "prompt": "What is the remainder when 1! + 2! + ··· + 50! is divided by 12?",
-     "options": [
-      "0",
-      "3",
-      "6",
-      "9"
-     ],
-     "correctAnswer": "9",
-     "working": "1! + 2! + 3! = 9, and every factorial from 4! on is divisible by 12, so the remainder is 9."
-    },
-    {
-     "problemNumber": 12,
-     "prompt": "Find the number of positive integers n ≤ 100 such that lcm(n, 12) = 60.",
-     "options": [
-      "5",
-      "7",
-      "6",
-      "4"
-     ],
-     "correctAnswer": "6",
-     "working": "n must divide 60, and lcm(n, 12) = 60 exactly for n = 5, 10, 15, 20, 30, 60: six values."
-    },
-    {
-     "problemNumber": 13,
-     "prompt": "What is the sum of the first 12 terms of the sequence 2, 5, 10, 17, 26, ...?",
-     "options": [
-      "630",
-      "674",
-      "662",
-      "650"
-     ],
-     "correctAnswer": "662",
-     "working": "The nth term is n² + 1, so the sum is (1² + ··· + 12²) + 12 = 650 + 12 = 662."
-    },
-    {
-     "problemNumber": 14,
-     "prompt": "How many positive integers n ≤ 500 satisfy that n² + n is divisible by 7?",
-     "options": [
-      "142",
-      "140",
-      "143",
-      "141"
-     ],
-     "correctAnswer": "142",
-     "working": "n² + n = n(n + 1) is divisible by 7 exactly when n ≡ 0 or 6 (mod 7); there are 71 of each up to 500, for 142 in all."
-    },
-    {
-     "problemNumber": 15,
-     "prompt": "For real numbers x and y with 3x + 4y = 25, what is the minimum possible value of x² + y²?",
-     "options": [
-      "20",
-      "25",
-      "30",
-      "35"
-     ],
-     "correctAnswer": "25",
-     "working": "By Cauchy–Schwarz, (3x + 4y)² ≤ (3² + 4²)(x² + y²), so 625 ≤ 25(x² + y²) and x² + y² ≥ 25, attained at x = 3, y = 4."
-    }
-   ]
-  },
-  {
-   "testNumber": 3,
-   "title": "Division 2 Mock Test 3",
-   "problems": [
-    {
-     "problemNumber": 1,
-     "prompt": "How many integers from 1 to 200 are divisible by 6 and by 8?",
-     "options": [
-      "9",
-      "16",
-      "8",
-      "12"
-     ],
-     "correctAnswer": "8",
-     "working": "Divisible by both 6 and 8 means divisible by lcm(6, 8) = 24. The multiples of 24 up to 200 are 24, 48, ..., 192: 8 numbers."
-    },
-    {
-     "problemNumber": 2,
-     "prompt": "If x + y = 6 and x² + y² = 20, with x > y, what is x³ − y³?",
-     "options": [
-      "64",
-      "56",
-      "48",
-      "52"
-     ],
-     "correctAnswer": "56",
-     "working": "xy = (36 − 20)/2 = 8 and (x − y)² = 20 − 2·8 = 4, so x − y = 2. Then x³ − y³ = (x − y)³ + 3xy(x − y) = 8 + 48 = 56."
-    },
-    {
-     "problemNumber": 3,
-     "prompt": "What is the sum of the digits of 3¹⁰?",
-     "options": [
-      "18",
-      "21",
-      "27",
-      "24"
-     ],
-     "correctAnswer": "27",
-     "working": "3¹⁰ = 59049, and 5 + 9 + 0 + 4 + 9 = 27."
-    },
-    {
-     "problemNumber": 4,
-     "prompt": "How many five-digit numbers contain exactly two 7s?",
-     "options": [
-      "7290",
-      "6804",
-      "8100",
-      "5832"
-     ],
-     "correctAnswer": "6804",
-     "working": "Choose the two positions for the 7s and fill the other three digits from the remaining choices, avoiding a leading zero; counting all cases gives 6804."
-    },
-    {
-     "problemNumber": 5,
-     "prompt": "Find x if √(x + 3) + √(x − 2) = 5.",
-     "options": [
-      "5",
-      "11",
-      "6",
-      "7"
-     ],
-     "correctAnswer": "6",
-     "working": "Isolating and squaring twice gives √((x + 3)(x − 2)) = 12 − x, hence x² + x − 6 = 144 − 24x + x², so x = 6, which checks: 3 + 2 = 5."
-    },
-    {
-     "problemNumber": 6,
-     "prompt": "A circle has radius 5. Two parallel chords of lengths 8 and 6 lie on opposite sides of the center. What is the distance between the chords?",
-     "options": [
-      "1",
-      "12",
-      "7",
-      "5"
-     ],
-     "correctAnswer": "7",
-     "working": "The chords are 3 and 4 units from the center (3-4-5 triangles), and on opposite sides, so they are 3 + 4 = 7 apart."
-    },
-    {
-     "problemNumber": 7,
-     "prompt": "What is the coefficient of x² in the expansion of (1 + 2x)³(1 − x)²?",
-     "options": [
-      "2",
-      "0",
-      "−1",
-      "1"
-     ],
-     "correctAnswer": "1",
-     "working": "(1 + 2x)³ = 1 + 6x + 12x² + 8x³ and (1 − x)² = 1 − 2x + x²; the x² coefficient is 12·1 + 6·(−2) + 1·1 = 1."
-    },
-    {
-     "problemNumber": 8,
-     "prompt": "How many positive integers n ≤ 100 satisfy that 2ⁿ + 3ⁿ is divisible by 5?",
-     "options": [
-      "50",
-      "40",
-      "25",
-      "60"
-     ],
-     "correctAnswer": "50",
-     "working": "Modulo 5, 2ⁿ + 3ⁿ is divisible by 5 exactly when n is odd: 50 values up to 100."
-    },
-    {
-     "problemNumber": 9,
-     "prompt": "Two fair dice are rolled. What is the probability that their product is a perfect square?",
-     "options": [
-      "5/18",
-      "2/9",
-      "1/4",
-      "1/6"
-     ],
-     "correctAnswer": "2/9",
-     "working": "The pairs (a, b) with ab a perfect square are (1,1), (1,4), (2,2), (3,3), (4,1), (4,4), (5,5), (6,6): 8 out of 36, giving 2/9."
-    },
-    {
-     "problemNumber": 10,
-     "prompt": "How many positive integers n ≤ 1000 have exactly 6 divisors?",
-     "options": [
-      "110",
-      "108",
-      "112",
-      "100"
-     ],
-     "correctAnswer": "110",
-     "working": "A number has 6 divisors exactly when it is p⁵ or p²q for distinct primes p, q. Counting both forms up to 1000 gives 110 numbers."
-    },
-    {
-     "problemNumber": 11,
-     "prompt": "Find the smallest positive integer n such that 1 + 2 + ··· + n is divisible by 11.",
-     "options": [
-      "10",
-      "5",
-      "9",
-      "11"
-     ],
-     "correctAnswer": "10",
-     "working": "The sums for n = 1, ..., 9 are 1, 3, 6, 10, 15, 21, 28, 36, 45, none divisible by 11; for n = 10 the sum is 55, which is divisible by 11."
-    },
-    {
-     "problemNumber": 12,
-     "prompt": "Two unit circles have centers 1 unit apart. What is the area of the region common to both circles?",
-     "options": [
-      "2π/3 − √3/4",
-      "2π/3 − √3/2",
-      "π/3 − √3/4",
-      "π/2 − √3/2"
-     ],
-     "correctAnswer": "2π/3 − √3/2",
-     "working": "Each circle contributes a sector of angle 120°, area π/3, minus a triangle of area √3/4; doubling gives 2π/3 − √3/2."
-    },
-    {
-     "problemNumber": 13,
-     "prompt": "Find the sum of all integers n with 1 ≤ n ≤ 100 such that 2n − 1 is prime.",
-     "options": [
-      "2323",
-      "2275",
-      "2401",
-      "2135"
-     ],
-     "correctAnswer": "2135",
-     "working": "The values of n with 2n − 1 prime are those for which 2n − 1 is an odd prime up to 199; summing those n gives 2135."
-    },
-    {
-     "problemNumber": 14,
-     "prompt": "What is the product of all the real roots of x⁴ − 5x² + 4 = 0?",
-     "options": [
-      "4",
-      "16",
-      "−4",
-      "1"
-     ],
-     "correctAnswer": "4",
-     "working": "The roots are 1, −1, 2, −2, whose product is 4."
-    },
-    {
-     "problemNumber": 15,
-     "prompt": "How many positive integers n ≤ 1000 satisfy that n³ − n is divisible by 120?",
-     "options": [
-      "250",
-      "333",
-      "400",
-      "375"
-     ],
-     "correctAnswer": "375",
-     "working": "n³ − n is always divisible by 6; it is divisible by 120 exactly when it is also divisible by 20, which happens for 375 values of n up to 1000."
-    }
-   ]
-  },
-  {
-   "testNumber": 4,
-   "title": "Division 2 Mock Test 4",
-   "problems": [
-    {
-     "problemNumber": 1,
-     "prompt": "Find the sum of all positive integers n ≤ 100 that are divisible by 7 or by 11?",
-     "options": [
-      "1153",
-      "1150",
-      "1230",
-      "1076"
-     ],
-     "correctAnswer": "1153",
-     "working": "The multiples of 7 sum to 735 and the multiples of 11 sum to 495, but the multiple of 77 has been counted twice, so the total is 735 + 495 − 77 = 1153."
-    },
-    {
-     "problemNumber": 2,
-     "prompt": "How many integers n with 1 ≤ n ≤ 300 satisfy that (n − 1)² is divisible by 9?",
-     "options": [
-      "99",
-      "150",
-      "66",
-      "100"
-     ],
-     "correctAnswer": "100",
-     "working": "(n − 1)² is divisible by 9 exactly when n − 1 is divisible by 3, i.e. n ≡ 1 (mod 3); there are 100 such n up to 300."
-    },
-    {
-     "problemNumber": 3,
-     "prompt": "If a + b = 12 and a² + b² = 80, what is a³ + b³?",
-     "options": [
-      "432",
-      "576",
-      "864",
-      "720"
-     ],
-     "correctAnswer": "576",
-     "working": "ab = (144 − 80)/2 = 32, so a³ + b³ = (a + b)³ − 3ab(a + b) = 1728 − 1152 = 576."
-    },
-    {
-     "problemNumber": 4,
-     "prompt": "How many ways are there to choose 3 numbers from 1 to 12 whose sum is 20?",
-     "options": [
-      "12",
-      "18",
-      "15",
-      "21"
-     ],
-     "correctAnswer": "15",
-     "working": "Listing the triples in increasing order — (1,7,12), (1,8,11), (1,9,10), (2,6,12), (2,7,11), (2,8,10), (3,5,12), (3,6,11), (3,7,10), (3,8,9), (4,5,11), (4,6,10), (4,7,9), (5,6,9), (5,7,8) — gives 15."
-    },
-    {
-     "problemNumber": 5,
-     "prompt": "Find the sum of all real solutions of x² − 2x = √(x² − 2x + 3) − 1.",
-     "options": [
-      "1",
-      "3",
-      "0",
-      "2"
-     ],
-     "correctAnswer": "2",
-     "working": "Let t = x² − 2x. Then t + 1 = √(t + 3), so t² + t − 2 = 0, giving t = 1 or t = −2. t = −2 has no real solutions, and t = 1 gives x = 1 ± √2, whose sum is 2."
-    },
-    {
-     "problemNumber": 6,
-     "prompt": "A line passes through the points (1, 3) and (5, 11). What is the area of the triangle formed by this line and the coordinate axes?",
-     "options": [
-      "1",
-      "3/4",
-      "1/2",
-      "1/4"
-     ],
-     "correctAnswer": "1/4",
-     "working": "The line has slope 2 and equation y = 2x + 1, so it meets the axes at (−1/2, 0) and (0, 1). The triangle has base 1/2 and height 1, so its area is 1/4."
-    },
-    {
-     "problemNumber": 7,
-     "prompt": "How many three-digit numbers have all different digits and are divisible by 5?",
-     "options": [
-      "136",
-      "128",
-      "144",
-      "120"
-     ],
-     "correctAnswer": "136",
-     "working": "The last digit is 0 or 5. If it is 0, there are 9·8 = 72 choices for the first two digits; if it is 5, there are 8·8 = 64 choices, for 136 in all."
-    },
-    {
-     "problemNumber": 8,
-     "prompt": "Let f(x) = x² − 4x + 7. What is the minimum value of f(x) + f(1/x) for x > 0?",
-     "options": [
-      "10",
-      "8",
-      "12",
-      "6"
-     ],
-     "correctAnswer": "8",
-     "working": "f(x) + f(1/x) = (x² + 1/x²) − 4(x + 1/x) + 14. With t = x + 1/x ≥ 2 this is t² − 4t + 12 = (t − 2)² + 8, minimized at 8 when x = 1."
-    },
-    {
-     "problemNumber": 9,
-     "prompt": "What is the measure, in degrees, of the smaller angle between the hands of a clock at 7:38?",
-     "options": [
-      "1",
-      "11",
-      "29",
-      "19"
-     ],
-     "correctAnswer": "1",
-     "working": "The angle is |11·38 − 60·7|/2 = |418 − 420|/2 = 1 degree."
-    },
-    {
-     "problemNumber": 10,
-     "prompt": "In how many ways can 5 people be seated in a row so that two particular people, A and B, are at opposite ends?",
-     "options": [
-      "24",
-      "48",
-      "12",
-      "6"
-     ],
-     "correctAnswer": "12",
-     "working": "A and B can occupy the two ends in 2 orders, and the other 3 people arrange in 3! = 6 ways, for 2·6 = 12."
-    },
-    {
-     "problemNumber": 11,
-     "prompt": "How many lattice points (x, y) satisfy x² + y² ≤ 25?",
-     "options": [
-      "69",
-      "89",
-      "81",
-      "77"
-     ],
-     "correctAnswer": "81",
-     "working": "For each x, the allowed y values number 11 for x = 0; 9 for x = ±1, ±2, ±3; 7 for x = ±4; and 1 for x = ±5. Summing gives 11 + 18 + 18 + 18 + 14 + 2 = 81 points."
-    },
-    {
-     "problemNumber": 12,
-     "prompt": "How many integers k with |k| ≤ 20 are there such that the equation x² + kx + 12 = 0 has integer roots?",
-     "options": [
-      "8",
-      "10",
-      "6",
-      "4"
-     ],
-     "correctAnswer": "6",
-     "working": "Integer roots r, s must satisfy rs = 12 and k = −(r + s), giving k = ±7, ±8, ±13 — six values within the bound."
-    },
-    {
-     "problemNumber": 13,
-     "prompt": "Find the smallest positive integer n such that n² + n + 1 is divisible by 13?",
-     "options": [
-      "3",
-      "9",
-      "4",
-      "2"
-     ],
-     "correctAnswer": "3",
-     "working": "Checking n = 1 and n = 2 gives 3 and 7, neither divisible by 13; for n = 3 the value is 9 + 3 + 1 = 13, which is divisible by 13."
-    },
-    {
-     "problemNumber": 14,
-     "prompt": "Find the sum of all positive integers n ≤ 100 such that n² + n is divisible by 5.",
-     "options": [
-      "2000",
-      "2080",
-      "1950",
-      "2100"
-     ],
-     "correctAnswer": "2080",
-     "working": "n² + n = n(n + 1) is divisible by 5 exactly when n ≡ 0 or 4 (mod 5). Those n up to 100 sum to (5 + 10 + ··· + 100) + (4 + 9 + ··· + 99) = 1050 + 1030 = 2080."
-    },
-    {
-     "problemNumber": 15,
-     "prompt": "Two positive integers a and b satisfy a + b = 36 and lcm(a, b) = 80. What is ab?",
-     "options": [
-      "400",
-      "320",
-      "360",
-      "256"
-     ],
-     "correctAnswer": "320",
-     "working": "Since lcm(a, b) = 80 = 16·5, one of a, b is a multiple of 16 and the other a multiple of 5. With a + b = 36 the only possibility is {16, 20}, so ab = 320."
-    }
-   ]
-  },
-  {
-   "testNumber": 5,
-   "title": "Division 2 Mock Test 5",
-   "problems": [
-    {
-     "problemNumber": 1,
-     "prompt": "How many three-digit numbers have digits that add up to an odd number?",
-     "options": [
-      "425",
-      "450",
-      "400",
-      "500"
-     ],
-     "correctAnswer": "450",
-     "working": "The digit sum is odd when the number of odd digits is 1 or 3: 325 numbers have exactly one odd digit and 125 have three, for 450 in all."
-    },
-    {
-     "problemNumber": 2,
-     "prompt": "Let a = √3 + √2 and b = √3 − √2. What is a³ + b³?",
-     "options": [
-      "18√3",
-      "6√3",
-      "12√3",
-      "24√3"
-     ],
-     "correctAnswer": "18√3",
-     "working": "a + b = 2√3 and ab = 1, so a³ + b³ = (a + b)³ − 3ab(a + b) = 24√3 − 6√3 = 18√3."
-    },
-    {
-     "problemNumber": 3,
-     "prompt": "What is the remainder when 2¹ · 2² · ··· · 2¹⁰ is divided by 7?",
-     "options": [
-      "0",
-      "4",
-      "2",
-      "1"
-     ],
-     "correctAnswer": "2",
-     "working": "The product is 2⁵⁵. Since 2³ ≡ 1 (mod 7) and 55 ≡ 1 (mod 3), the remainder is 2."
-    },
-    {
-     "problemNumber": 4,
-     "prompt": "How many four-digit numbers have all different digits and digit sum 10?",
-     "options": [
-      "120",
-      "96",
-      "108",
-      "84"
-     ],
-     "correctAnswer": "96",
-     "working": "Counting the sets of four distinct digits summing to 10 with a nonzero leading digit, and all their orderings, gives 96 numbers."
-    },
-    {
-     "problemNumber": 5,
-     "prompt": "How many ordered pairs (x, y) of positive integers satisfy xy = 60?",
-     "options": [
-      "10",
-      "12",
-      "8",
-      "16"
-     ],
-     "correctAnswer": "12",
-     "working": "Each pair corresponds to a divisor of 60, and 60 has 12 positive divisors."
-    },
-    {
-     "problemNumber": 6,
-     "prompt": "What is the area of a regular octagon with side length 2?",
-     "options": [
-      "8√2",
-      "16 + 8√2",
-      "16√2",
-      "8 + 8√2"
-     ],
-     "correctAnswer": "8 + 8√2",
-     "working": "The area of a regular octagon of side s is 2(1 + √2)s², so for s = 2 it is 8(1 + √2) = 8 + 8√2."
-    },
-    {
-     "problemNumber": 7,
-     "prompt": "What is the 20th term of the sequence 3, 7, 13, 21, 31, ...?",
-     "options": [
-      "421",
-      "431",
-      "411",
-      "401"
-     ],
-     "correctAnswer": "421",
-     "working": "The differences are 4, 6, 8, 10, ..., so the nth term is n² + n + 1, and the 20th term is 400 + 20 + 1 = 421."
-    },
-    {
-     "problemNumber": 8,
-     "prompt": "What is the minimum value of x⁴ − 4x² + 6 over all real x?",
-     "options": [
-      "1",
-      "3",
-      "6",
-      "2"
-     ],
-     "correctAnswer": "2",
-     "working": "Let t = x² ≥ 0. Then the expression is t² − 4t + 6 = (t − 2)² + 2, minimized at 2 when t = 2."
-    },
-    {
-     "problemNumber": 9,
-     "prompt": "A committee of 4 is chosen from 6 teachers and 5 students. How many committees have at least 3 teachers?",
-     "options": [
-      "115",
-      "90",
-      "125",
-      "100"
-     ],
-     "correctAnswer": "115",
-     "working": "Exactly 3 teachers: C(6, 3)·C(5, 1) = 100. Exactly 4 teachers: C(6, 4) = 15. Total: 115."
-    },
-    {
-     "problemNumber": 10,
-     "prompt": "A box contains 6 red balls and 4 blue balls. Three balls are drawn without replacement. What is the probability that all three are the same color?",
-     "options": [
-      "2/15",
-      "1/6",
-      "1/5",
-      "1/4"
-     ],
-     "correctAnswer": "1/5",
-     "working": "Favourable draws: C(6, 3) + C(4, 3) = 20 + 4 = 24 out of C(10, 3) = 120, giving 24/120 = 1/5."
-    },
-    {
-     "problemNumber": 11,
-     "prompt": "Let α and β be the roots of x² − 5x + 3 = 0. What is α³ + β³?",
-     "options": [
-      "95",
-      "80",
-      "110",
-      "65"
-     ],
-     "correctAnswer": "80",
-     "working": "α + β = 5 and αβ = 3, so α³ + β³ = (α + β)³ − 3αβ(α + β) = 125 − 45 = 80."
-    },
-    {
-     "problemNumber": 12,
-     "prompt": "A three-digit number is chosen at random. What is the probability that exactly one of its digits is 5?",
-     "options": [
-      "1/5",
-      "2/9",
-      "3/10",
-      "1/4"
-     ],
-     "correctAnswer": "1/4",
-     "working": "There are 225 three-digit numbers with exactly one digit 5 out of 900, giving 225/900 = 1/4."
-    },
-    {
-     "problemNumber": 13,
-     "prompt": "Find the exponent k such that 2ᵏ is the largest power of 2 dividing 100! − 99!.",
-     "options": [
-      "94",
-      "96",
-      "95",
-      "97"
-     ],
-     "correctAnswer": "95",
-     "working": "100! − 99! = 99!·99, and 99 is odd. The exponent of 2 in 99! is 49 + 24 + 12 + 6 + 3 + 1 = 95."
-    },
-    {
-     "problemNumber": 14,
-     "prompt": "In triangle ABC, angle A = 90°, AB = 6, and AC = 8. Point D lies on BC such that AD bisects angle A. What is the length of BD?",
-     "options": [
-      "24/7",
-      "15/4",
-      "30/7",
-      "10/3"
-     ],
-     "correctAnswer": "30/7",
-     "working": "BC = 10, and by the angle bisector theorem BD/DC = AB/AC = 3/4, so BD = (3/7)·10 = 30/7."
-    },
-    {
-     "problemNumber": 15,
-     "prompt": "How many positive integers n ≤ 1000 satisfy φ(n) = 24, where φ is Euler's totient function?",
-     "options": [
-      "10",
-      "12",
-      "8",
-      "16"
-     ],
-     "correctAnswer": "10",
-     "working": "φ(n) = 24 forces n to be built from primes 2, 3, 5, 7, 13 with restricted exponents; the values are 35, 39, 45, 52, 56, 70, 72, 78, 84, 90 — ten in all."
-    }
-   ]
-  },
-  {
-   "testNumber": 6,
-   "title": "Division 2 Mock Test 6",
-   "problems": [
-    {
-     "problemNumber": 1,
-     "prompt": "Find the number of positive integers n ≤ 100 such that n³ + 1 is divisible by 7?",
-     "options": [
-      "56",
-      "28",
-      "42",
-      "43"
-     ],
-     "correctAnswer": "42",
-     "working": "Modulo 7, the cubes are 0, 1, 1, 6, 1, 6, 6, so n³ ≡ −1 exactly when n ≡ 3, 5, or 6 (mod 7): 14 of each up to 100, for 42 in all."
-    },
-    {
-     "problemNumber": 2,
-     "prompt": "How many positive integers n ≤ 500 satisfy that n² + 1 is divisible by 5?",
-     "options": [
-      "200",
-      "250",
-      "150",
-      "100"
-     ],
-     "correctAnswer": "200",
-     "working": "n² ≡ −1 (mod 5) exactly when n ≡ 2 or 3 (mod 5), which is 2 out of every 5 integers: 200 up to 500."
-    },
-    {
-     "problemNumber": 3,
-     "prompt": "If 2ˣ · 4ʸ = 128 and x + y = 5, what is x?",
-     "options": [
-      "2",
-      "1",
-      "4",
-      "3"
-     ],
-     "correctAnswer": "3",
-     "working": "2ˣ·4ʸ = 2 raised to x + 2y, which equals 2⁷, so x + 2y = 7. With x + y = 5, subtracting gives y = 2 and x = 3."
-    },
-    {
-     "problemNumber": 4,
-     "prompt": "A committee of 5 is chosen from 7 men and 5 women. How many committees have exactly 3 men?",
-     "options": [
-      "175",
-      "350",
-      "420",
-      "210"
-     ],
-     "correctAnswer": "350",
-     "working": "Choose 3 men from 7 and 2 women from 5: C(7, 3)·C(5, 2) = 35·10 = 350."
-    },
-    {
-     "problemNumber": 5,
-     "prompt": "What is the value of x² + 2x + 2 when x = 3 − √2?",
-     "options": [
-      "19 + 8√2",
-      "19 − 8√2",
-      "11 − 4√2",
-      "17 − 6√2"
-     ],
-     "correctAnswer": "19 − 8√2",
-     "working": "x² + 2x + 2 = (x + 1)² + 1, and x + 1 = 4 − √2, so the value is (4 − √2)² + 1 = 19 − 8√2."
-    },
-    {
-     "problemNumber": 6,
-     "prompt": "How many three-digit numbers starting with the digit 3 are multiples of 7?",
-     "options": [
-      "16",
-      "15",
-      "13",
-      "14"
-     ],
-     "correctAnswer": "15",
-     "working": "The multiples of 7 from 300 to 399 are 301, 308, ..., 392: (392 − 301)/7 + 1 = 15."
-    },
-    {
-     "problemNumber": 7,
-     "prompt": "How many integers n with 1 ≤ n ≤ 100 satisfy that (n − 2)(n − 3) is divisible by 7?",
-     "options": [
-      "27",
-      "28",
-      "30",
-      "29"
-     ],
-     "correctAnswer": "29",
-     "working": "(n − 2)(n − 3) is divisible by 7 exactly when n ≡ 2 or 3 (mod 7). Up to 100 there are 15 values ≡ 2 and 14 values ≡ 3 (mod 7), totalling 29."
-    },
-    {
-     "problemNumber": 8,
-     "prompt": "In how many ways can 8 people be arranged in a row so that A and B are not adjacent and C is at an end?",
-     "options": [
-      "7200",
-      "8640",
-      "10080",
-      "5760"
-     ],
-     "correctAnswer": "7200",
-     "working": "C has 2 choices of end. The other 7 people can be arranged in 7! = 5040 ways, of which 2·6! = 1440 have A and B adjacent, leaving 3600. Total: 2·3600 = 7200."
-    },
-    {
-     "problemNumber": 9,
-     "prompt": "How many positive integers n ≤ 100 satisfy that n(n + 1)/2 is a perfect square?",
-     "options": [
-      "3",
-      "1",
-      "2",
-      "4"
-     ],
-     "correctAnswer": "3",
-     "working": "The triangular numbers that are perfect squares up to n = 100 are 1 (n = 1), 36 (n = 8), and 1225 (n = 49): three values."
-    },
-    {
-     "problemNumber": 10,
-     "prompt": "How many integers x satisfy |2x − 7| ≤ 9 and x is prime?",
-     "options": [
-      "2",
-      "3",
-      "4",
-      "5"
-     ],
-     "correctAnswer": "4",
-     "working": "|2x − 7| ≤ 9 gives −1 ≤ x ≤ 8. The primes in that range are 2, 3, 5, 7: four of them."
-    },
-    {
-     "problemNumber": 11,
-     "prompt": "What is the largest power of 3 that divides 100! ?",
-     "options": [
-      "50",
-      "48",
-      "47",
-      "49"
-     ],
-     "correctAnswer": "48",
-     "working": "By Legendre's formula the exponent is ⌊100/3⌋ + ⌊100/9⌋ + ⌊100/27⌋ + ⌊100/81⌋ = 33 + 11 + 3 + 1 = 48."
-    },
-    {
-     "problemNumber": 12,
-     "prompt": "Two circles have radii 4 and 6, and their centers are 12 units apart. What is the length of their common internal tangent segment?",
-     "options": [
-      "√40",
-      "4√3",
-      "2√11",
-      "2√35"
-     ],
-     "correctAnswer": "2√11",
-     "working": "For an internal tangent, the length is √(d² − (r₁ + r₂)²) = √(144 − 100) = √44 = 2√11."
-    },
-    {
-     "problemNumber": 13,
-     "prompt": "How many five-digit numbers are divisible by 11 and have digits that add up to 20?",
-     "options": [
-      "492",
-      "500",
-      "480",
-      "486"
-     ],
-     "correctAnswer": "486",
-     "working": "Counting the five-digit numbers whose digits sum to 20 and satisfy the alternating-sum test for 11 gives 486 numbers."
-    },
-    {
-     "problemNumber": 14,
-     "prompt": "How many positive integers n ≤ 1000 satisfy that n and 2n + 1 are both prime?",
-     "options": [
-      "37",
-      "40",
-      "35",
-      "32"
-     ],
-     "correctAnswer": "37",
-     "working": "Such n are the Sophie Germain primes (as the smaller prime) up to 1000; counting them gives 37."
-    },
-    {
-     "problemNumber": 15,
-     "prompt": "How many positive integers n ≤ 100 satisfy that n³ + 2n² + n is a perfect square?",
-     "options": [
-      "9",
-      "11",
-      "10",
-      "8"
-     ],
-     "correctAnswer": "10",
-     "working": "n³ + 2n² + n = n(n + 1)², which is a perfect square exactly when n is a perfect square. There are 10 perfect squares up to 100."
-    }
-   ]
-  },
-  {
-   "testNumber": 7,
-   "title": "Division 2 Mock Test 7",
-   "problems": [
-    {
-     "problemNumber": 1,
-     "prompt": "How many three-digit numbers are divisible by 15?",
-     "options": [
-      "66",
-      "59",
-      "61",
-      "60"
-     ],
-     "correctAnswer": "60",
-     "working": "The multiples of 15 from 105 to 990 are (990 − 105)/15 + 1 = 60 in number."
-    },
-    {
-     "problemNumber": 2,
-     "prompt": "What is the product of all the positive divisors of 12?",
-     "options": [
-      "1728",
-      "144",
-      "864",
-      "20736"
-     ],
-     "correctAnswer": "1728",
-     "working": "The divisors of 12 are 1, 2, 3, 4, 6, 12, which pair up to multiply to 12, so their product is 12³ = 1728."
-    },
-    {
-     "problemNumber": 3,
-     "prompt": "A right triangle has legs 5 and 12. What is the distance from the right-angle vertex to the midpoint of the hypotenuse?",
-     "options": [
-      "12",
-      "13/2",
-      "5",
-      "6"
-     ],
-     "correctAnswer": "13/2",
-     "working": "The hypotenuse is 13, and the median to the hypotenuse of a right triangle is half the hypotenuse: 13/2."
-    },
-    {
-     "problemNumber": 4,
-     "prompt": "What is the value of (1 + √2)⁴ + (1 − √2)⁴?",
-     "options": [
-      "32",
-      "34",
-      "36",
-      "38"
-     ],
-     "correctAnswer": "34",
-     "working": "Let a = 1 + √2 and b = 1 − √2. Then a² + b² = 6 and ab = −1, so a⁴ + b⁴ = (a² + b²)² − 2a²b² = 36 − 2 = 34."
-    },
-    {
-     "problemNumber": 5,
-     "prompt": "How many integers n with 1 ≤ n ≤ 100 satisfy that n³ + 2n is divisible by 3?",
-     "options": [
-      "100",
-      "99",
-      "33",
-      "67"
-     ],
-     "correctAnswer": "100",
-     "working": "Modulo 3, n³ ≡ n, so n³ + 2n ≡ 3n ≡ 0 (mod 3) for every n. All 100 values work."
-    },
-    {
-     "problemNumber": 6,
-     "prompt": "How many three-digit numbers have digits in strictly increasing order from left to right and are even?",
-     "options": [
-      "42",
-      "34",
-      "30",
-      "36"
-     ],
-     "correctAnswer": "34",
-     "working": "Choose 3 distinct digits from 1 to 9 with the largest even: for last digit 2, 4, 6, 8 the counts are C(1,2)=0, C(3,2)=3, C(5,2)=10, C(7,2)=21, totalling 34."
-    },
-    {
-     "problemNumber": 7,
-     "prompt": "How many three-digit numbers have digits in non-increasing order from left to right?",
-     "options": [
-      "220",
-      "210",
-      "200",
-      "219"
-     ],
-     "correctAnswer": "219",
-     "working": "Choose 3 digits from 0 to 9 with repetition: C(12, 3) = 220 choices, of which only 000 is not a three-digit number, leaving 219."
-    },
-    {
-     "problemNumber": 8,
-     "prompt": "How many real solutions does the equation |x² − 4| = 3x have?",
-     "options": [
-      "4",
-      "1",
-      "2",
-      "3"
-     ],
-     "correctAnswer": "2",
-     "working": "If x² − 4 = 3x, then x = 4 or x = −1; only x = 4 checks. If x² − 4 = −3x, then x = 1 or x = −4; only x = 1 checks. So there are 2 solutions."
-    },
-    {
-     "problemNumber": 9,
-     "prompt": "The radius of a circle is increased by 10%. By what percent does the area increase?",
-     "options": [
-      "20%",
-      "11%",
-      "21%",
-      "10%"
-     ],
-     "correctAnswer": "21%",
-     "working": "The area is multiplied by 1.10² = 1.21, an increase of 21%."
-    },
-    {
-     "problemNumber": 10,
-     "prompt": "How many four-digit numbers have exactly two odd digits?",
-     "options": [
-      "3000",
-      "3200",
-      "3600",
-      "3375"
-     ],
-     "correctAnswer": "3375",
-     "working": "Choose the two positions for the odd digits (6 ways) and fill them with odd digits (5 choices each) and the other two positions with even digits, taking care with the leading digit; counting all cases gives 3375."
-    },
-    {
-     "problemNumber": 11,
-     "prompt": "What is the value of √(11 + 2√30) + √(11 − 2√30)?",
-     "options": [
-      "√30",
-      "2√6",
-      "√11",
-      "2√5"
-     ],
-     "correctAnswer": "2√6",
-     "working": "√(11 + 2√30) = √6 + √5 and √(11 − 2√30) = √6 − √5, so the sum is 2√6."
-    },
-    {
-     "problemNumber": 12,
-     "prompt": "How many permutations of the numbers 1, 2, 3, 4, 5, 6 have no number in its original position?",
-     "options": [
-      "265",
-      "264",
-      "240",
-      "720"
-     ],
-     "correctAnswer": "265",
-     "working": "By inclusion-exclusion, the number of derangements of 6 is 6!(1 − 1/1! + 1/2! − 1/3! + 1/4! − 1/5! + 1/6!) = 265."
-    },
-    {
-     "problemNumber": 13,
-     "prompt": "Three cards are drawn at random from a standard 52-card deck. What is the probability that all three cards are of different suits?",
-     "options": [
-      "169/425",
-      "13/34",
-      "2/5",
-      "1/3"
-     ],
-     "correctAnswer": "169/425",
-     "working": "Choose 3 of the 4 suits and one card from each: 4·13³ = 8788 favorable draws out of C(52,3) = 22100, giving 8788/22100 = 169/425."
-    },
-    {
-     "problemNumber": 14,
-     "prompt": "Find the smallest positive integer n such that (n + 2)(n + 3) is divisible by 24.",
-     "options": [
-      "9",
-      "13",
-      "6",
-      "5"
-     ],
-     "correctAnswer": "6",
-     "working": "Checking n = 1, 2, 3, 4, 5 gives products 12, 20, 30, 42, 56, none divisible by 24; for n = 6 the product is 8·9 = 72, which is divisible by 24."
-    },
-    {
-     "problemNumber": 15,
-     "prompt": "How many four-digit numbers are divisible by 9 and start with the digit 5?",
-     "options": [
-      "112",
-      "110",
-      "111",
-      "100"
-     ],
-     "correctAnswer": "111",
-     "working": "The multiples of 9 from 5004 to 5994 are 9·556 through 9·666: 666 − 556 + 1 = 111 numbers."
-    }
-   ]
-  },
-  {
-   "testNumber": 8,
-   "title": "Division 2 Mock Test 8",
-   "problems": [
-    {
-     "problemNumber": 1,
-     "prompt": "Two fair dice are rolled. What is the probability that the larger of the two numbers rolled is 5?",
-     "options": [
-      "1/4",
-      "5/18",
-      "1/6",
-      "1/3"
-     ],
-     "correctAnswer": "1/4",
-     "working": "The pairs with maximum 5 are (1,5), (2,5), (3,5), (4,5), (5,5), (5,4), (5,3), (5,2), (5,1): 9 out of 36, giving 1/4."
-    },
-    {
-     "problemNumber": 2,
-     "prompt": "A fair die is rolled 4 times. What is the probability that all four rolls are different?",
-     "options": [
-      "1/4",
-      "5/18",
-      "1/6",
-      "5/36"
-     ],
-     "correctAnswer": "5/18",
-     "working": "The outcomes with all four different number 6·5·4·3 = 360 out of 6⁴ = 1296, giving 360/1296 = 5/18."
-    },
-    {
-     "problemNumber": 3,
-     "prompt": "How many positive integers n ≤ 100 satisfy that n³ is divisible by 12?",
-     "options": [
-      "20",
-      "17",
-      "16",
-      "15"
-     ],
-     "correctAnswer": "16",
-     "working": "n³ is divisible by 12 = 2²·3 exactly when n is divisible by 2 and by 3, i.e. by 6: 16 values up to 100."
-    },
-    {
-     "problemNumber": 4,
-     "prompt": "A bag contains 4 red and 6 blue marbles. Two are drawn without replacement. What is the probability that at least one is red?",
-     "options": [
-      "2/3",
-      "7/15",
-      "3/5",
-      "1/2"
-     ],
-     "correctAnswer": "2/3",
-     "working": "The probability that neither is red is C(6, 2)/C(10, 2) = 15/45 = 1/3, so the probability that at least one is red is 1 − 1/3 = 2/3."
-    },
-    {
-     "problemNumber": 5,
-     "prompt": "A fair coin is flipped 6 times. What is the probability of getting exactly 3 heads and having the first flip be heads?",
-     "options": [
-      "5/16",
-      "5/32",
-      "1/8",
-      "3/16"
-     ],
-     "correctAnswer": "5/32",
-     "working": "The first flip must be heads, and exactly 2 of the remaining 5 flips must be heads: (1/2)·C(5, 2)/32 = 5/32."
-    },
-    {
-     "problemNumber": 6,
-     "prompt": "A rhombus has side length 10 and one diagonal of length 12. What is its area?",
-     "options": [
-      "120",
-      "60",
-      "48",
-      "96"
-     ],
-     "correctAnswer": "96",
-     "working": "The diagonals bisect each other at right angles, so half the other diagonal is √(10² − 6²) = 8, the other diagonal is 16, and the area is (12·16)/2 = 96."
-    },
-    {
-     "problemNumber": 7,
-     "prompt": "How many four-digit numbers have digits whose product is 24?",
-     "options": [
-      "60",
-      "72",
-      "64",
-      "48"
-     ],
-     "correctAnswer": "64",
-     "working": "The digit multisets with product 24 are {1,1,4,6}, {1,1,3,8}, {1,2,2,6}, {1,2,3,4}, {2,2,2,3}, with 12 + 12 + 12 + 24 + 4 = 64 orderings."
-    },
-    {
-     "problemNumber": 8,
-     "prompt": "Find the sum of all positive integers n ≤ 50 such that (n − 1)(n − 2) is a perfect square.",
-     "options": [
-      "3",
-      "0",
-      "1",
-      "5"
-     ],
-     "correctAnswer": "3",
-     "working": "For n > 2, (n − 1)(n − 2) lies strictly between (n − 2)² and (n − 1)², so it is never a perfect square. Only n = 1 and n = 2 work, and the sum is 3."
-    },
-    {
-     "problemNumber": 9,
-     "prompt": "A cube of side 6 is painted on all faces and then cut into 27 small cubes of side 2. How many of the small cubes have exactly two faces painted?",
-     "options": [
-      "18",
-      "8",
-      "6",
-      "12"
-     ],
-     "correctAnswer": "12",
-     "working": "The cubes with exactly two painted faces are the middle cube of each of the 12 edges: 12 cubes."
-    },
-    {
-     "problemNumber": 10,
-     "prompt": "How many positive integers n ≤ 100 have the property that n! ends in exactly two zeros?",
-     "options": [
-      "10",
-      "6",
-      "4",
-      "5"
-     ],
-     "correctAnswer": "5",
-     "working": "The number of trailing zeros of n! is the exponent of 5 in n!, which equals 2 exactly for n = 10, 11, 12, 13, 14: five values."
-    },
-    {
-     "problemNumber": 11,
-     "prompt": "How many positive integers n ≤ 1000 satisfy that φ(n) is odd, where φ is Euler's totient function?",
-     "options": [
-      "0",
-      "2",
-      "3",
-      "1"
-     ],
-     "correctAnswer": "2",
-     "working": "φ(n) is even for every n ≥ 3, so only n = 1 and n = 2 work: two values."
-    },
-    {
-     "problemNumber": 12,
-     "prompt": "The sequence 1, 11, 111, 1111, ... continues with repunits. What is the remainder when the 20th term is divided by 9?",
-     "options": [
-      "5",
-      "1",
-      "2",
-      "0"
-     ],
-     "correctAnswer": "2",
-     "working": "A repunit's remainder mod 9 is the sum of its digits mod 9, which is its number of digits mod 9. The 20th term has 20 digits, so the remainder is 20 mod 9 = 2."
-    },
-    {
-     "problemNumber": 13,
-     "prompt": "A regular octahedron has edge length 2. What is its volume?",
-     "options": [
-      "2√2",
-      "8√2/3",
-      "16/3",
-      "4√2"
-     ],
-     "correctAnswer": "8√2/3",
-     "working": "A regular octahedron of edge a has volume (√2/3)a³, so with a = 2 the volume is (√2/3)·8 = 8√2/3."
-    },
-    {
-     "problemNumber": 14,
-     "prompt": "Two circles of radii 6 and 8 have centers 10 apart and intersect at two points. What is the length of their common chord?",
-     "options": [
-      "48/5",
-      "12",
-      "8",
-      "24/5"
-     ],
-     "correctAnswer": "48/5",
-     "working": "The line of centers meets the chord at distance (100 + 36 − 64)/20 = 3.6 from the first center, so half the chord is √(36 − 3.6²) = 4.8 and the chord is 9.6 = 48/5."
-    },
-    {
-     "problemNumber": 15,
-     "prompt": "How many positive integers n ≤ 500 satisfy 2ⁿ ≡ 1 (mod 15)?",
-     "options": [
-      "120",
-      "100",
-      "125",
-      "150"
-     ],
-     "correctAnswer": "125",
-     "working": "The order of 2 modulo 15 is 4, so 2ⁿ ≡ 1 (mod 15) exactly when 4 divides n; there are 125 multiples of 4 up to 500."
-    }
-   ]
-  },
-  {
-   "testNumber": 9,
-   "title": "Division 2 Mock Test 9",
-   "problems": [
-    {
-     "problemNumber": 1,
-     "prompt": "What is the sum of all even numbers from 2 to 100 that are not divisible by 4?",
-     "options": [
-      "1200",
-      "1250",
-      "1150",
-      "1300"
-     ],
-     "correctAnswer": "1250",
-     "working": "These are the numbers ≡ 2 (mod 4): 2, 6, ..., 98 — 25 numbers averaging 50, summing to 1250."
-    },
-    {
-     "problemNumber": 2,
-     "prompt": "A regular hexagon has side length 4. What is the area of the largest triangle that can be formed using three of its vertices?",
-     "options": [
-      "8√3",
-      "24",
-      "12√3",
-      "16√3"
-     ],
-     "correctAnswer": "12√3",
-     "working": "The largest such triangle joins every second vertex, forming an equilateral triangle of side 4√3, whose area is (√3/4)·48 = 12√3."
-    },
-    {
-     "problemNumber": 3,
-     "prompt": "How many three-digit numbers have at least one digit equal to 0?",
-     "options": [
-      "180",
-      "190",
-      "171",
-      "162"
-     ],
-     "correctAnswer": "171",
-     "working": "There are 900 three-digit numbers; 9·9·9 = 729 have no zero digit, so 900 − 729 = 171 have at least one zero."
-    },
-    {
-     "problemNumber": 4,
-     "prompt": "What is the coefficient of x⁴ in the expansion of (1 + x + x²)⁵?",
-     "options": [
-      "30",
-      "45",
-      "50",
-      "40"
-     ],
-     "correctAnswer": "45",
-     "working": "Write the exponents as (k, j) for the numbers of x² and x factors, with 2k + j = 4: (k, j) = (0, 4) gives C(5, 4) = 5, (1, 2) gives 5·6 = 30, and (2, 0) gives C(5, 2) = 10, totalling 45."
-    },
-    {
-     "problemNumber": 5,
-     "prompt": "How many positive integers n ≤ 200 satisfy that 3n + 1 is a perfect square?",
-     "options": [
-      "14",
-      "13",
-      "15",
-      "16"
-     ],
-     "correctAnswer": "15",
-     "working": "3n + 1 = k² requires k² ≡ 1 (mod 3), so 3 does not divide k, and k² ≤ 601. The values k = 2, 4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23 give 15 values of n."
-    },
-    {
-     "problemNumber": 6,
-     "prompt": "What is the area of the triangle formed by the lines x + y = 6, x − y = 2, and y = 0?",
-     "options": [
-      "4",
-      "2",
-      "8",
-      "6"
-     ],
-     "correctAnswer": "4",
-     "working": "The lines meet at (6, 0), (2, 0), and (4, 2), forming a triangle with base 4 and height 2, area 4."
-    },
-    {
-     "problemNumber": 7,
-     "prompt": "How many three-digit palindromes are divisible by 7?",
-     "options": [
-      "10",
-      "14",
-      "11",
-      "12"
-     ],
-     "correctAnswer": "12",
-     "working": "Checking the 90 three-digit palindromes, exactly 12 are divisible by 7."
-    },
-    {
-     "problemNumber": 8,
-     "prompt": "Let a, b, c be positive real numbers with a + b + c = 6. What is the maximum possible value of ab + bc + ca?",
-     "options": [
-      "9",
-      "18",
-      "11",
-      "12"
-     ],
-     "correctAnswer": "12",
-     "working": "ab + bc + ca ≤ (a + b + c)²/3 = 12, with equality at a = b = c = 2."
-    },
-    {
-     "problemNumber": 9,
-     "prompt": "Find the smallest positive integer divisible by 12, 18, and 20 whose digit sum is 9.",
-     "options": [
-      "90",
-      "360",
-      "270",
-      "180"
-     ],
-     "correctAnswer": "180",
-     "working": "The least common multiple of 12, 18, and 20 is 180, and 180 already has digit sum 9, so it is the smallest such number."
-    },
-    {
-     "problemNumber": 10,
-     "prompt": "A fair coin is flipped 5 times. What is the probability that the number of heads is greater than the number of tails?",
-     "options": [
-      "1/2",
-      "3/8",
-      "5/16",
-      "11/32"
-     ],
-     "correctAnswer": "1/2",
-     "working": "Heads exceeds tails exactly when there are 3, 4, or 5 heads: (C(5,3) + C(5,4) + C(5,5))/32 = 16/32 = 1/2."
-    },
-    {
-     "problemNumber": 11,
-     "prompt": "What is the value of log₂ 3 · log₃ 4 · log₄ 5 · ··· · log₆₃ 64?",
-     "options": [
-      "6",
-      "5",
-      "4",
-      "8"
-     ],
-     "correctAnswer": "6",
-     "working": "Each log_b a = ln a / ln b, so the product telescopes to log₂ 64 = 6."
-    },
-    {
-     "problemNumber": 12,
-     "prompt": "In triangle ABC, AB = 5, AC = 7, and BC = 6. Let D be the midpoint of BC. What is the length of the median AD?",
-     "options": [
-      "4",
-      "2√7",
-      "2√6",
-      "√30"
-     ],
-     "correctAnswer": "2√7",
-     "working": "By Apollonius's theorem, AD² = (2·5² + 2·7² − 6²)/4 = 28, so AD = 2√7."
-    },
-    {
-     "problemNumber": 13,
-     "prompt": "How many positive integers n ≤ 200 satisfy that n² − n is divisible by 10?",
-     "options": [
-      "80",
-      "40",
-      "60",
-      "100"
-     ],
-     "correctAnswer": "80",
-     "working": "n(n − 1) is divisible by 10 exactly when n ≡ 0, 1, 5, or 6 (mod 10), which is 4 out of every 10 integers: 80 up to 200."
-    },
-    {
-     "problemNumber": 14,
-     "prompt": "What is the minimum value of √(x² + 1) + √((x − 4)² + 9) over all real x?",
-     "options": [
-      "√34",
-      "4√2",
-      "5",
-      "6"
-     ],
-     "correctAnswer": "4√2",
-     "working": "This is the distance from (0, 1) to (4, 3) via a point on the x-axis; reflecting (0, 1) to (0, −1) gives a straight-line distance of √(16 + 16) = 4√2."
-    },
-    {
-     "problemNumber": 15,
-     "prompt": "How many ordered triples (a, b, c) of positive integers satisfy a + b + c = 12 and a < b < c?",
-     "options": [
-      "55",
-      "48",
-      "42",
-      "36"
-     ],
-     "correctAnswer": "42",
-     "working": "The unordered triples with distinct parts summing to 12 are (1,2,9), (1,3,8), (1,4,7), (1,5,6), (2,3,7), (2,4,6), (3,4,5): 7 triples, each with 6 orderings, for 42."
-    }
-   ]
-  },
-  {
-   "testNumber": 10,
-   "title": "Division 2 Mock Test 10",
-   "problems": [
-    {
-     "problemNumber": 1,
-     "prompt": "What is the remainder when 1³ + 2³ + ··· + 20³ is divided by 7?",
-     "options": [
-      "6",
-      "2",
-      "1",
-      "0"
-     ],
-     "correctAnswer": "0",
-     "working": "The sum of the first 20 cubes is (20·21/2)² = 210² = 44100, which is divisible by 7."
-    },
-    {
-     "problemNumber": 2,
-     "prompt": "Find the sum of all positive integers n ≤ 1000 that are divisible by 9 but not by 6.",
-     "options": [
-      "28224",
-      "28080",
-      "27720",
-      "28350"
-     ],
-     "correctAnswer": "28224",
-     "working": "A multiple of 9 fails to be a multiple of 6 exactly when it is odd. The odd multiples of 9 up to 1000 are 9, 27, ..., 999 — 56 numbers averaging 504, summing to 28224."
-    },
-    {
-     "problemNumber": 3,
-     "prompt": "If the sum of the first n terms of the sequence 3, 7, 11, 15, ... is 510, what is n?",
-     "options": [
-      "16",
-      "15",
-      "17",
-      "14"
-     ],
-     "correctAnswer": "15",
-     "working": "The sum is n(2·3 + (n − 1)·4)/2 = 2n² + 4n. Setting 2n² + 4n = 510 gives n² + 2n − 255 = 0, so n = 15."
-    },
-    {
-     "problemNumber": 4,
-     "prompt": "How many positive integers n ≤ 100 satisfy that 2ⁿ − 1 is prime?",
-     "options": [
-      "8",
-      "10",
-      "7",
-      "9"
-     ],
-     "correctAnswer": "10",
-     "working": "2ⁿ − 1 can be prime only when n is prime. Checking the prime exponents up to 100, the values 2, 3, 5, 7, 13, 17, 19, 31, 61, 89 give primes: ten values."
-    },
-    {
-     "problemNumber": 5,
-     "prompt": "In how many ways can 6 people be arranged in a circle so that A and B are opposite each other?",
-     "options": [
-      "48",
-      "60",
-      "24",
-      "120"
-     ],
-     "correctAnswer": "24",
-     "working": "Fix A's seat. B must take the seat directly opposite A, and the other 4 people arrange in 4! = 24 ways."
-    },
-    {
-     "problemNumber": 6,
-     "prompt": "In how many ways can 6 different books be arranged on a shelf so that books A and B have exactly one book between them?",
-     "options": [
-      "192",
-      "120",
-      "144",
-      "240"
-     ],
-     "correctAnswer": "192",
-     "working": "Choose the book between them (4 choices) and the order of A and B (2 ways); the block of 3 plus the 3 other books arrange in 4! = 24 ways, for 4·2·24 = 192."
-    },
-    {
-     "problemNumber": 7,
-     "prompt": "Find the sum of all positive integers n ≤ 20 such that 2ⁿ + 3ⁿ is divisible by 7.",
-     "options": [
-      "27",
-      "21",
-      "30",
-      "24"
-     ],
-     "correctAnswer": "27",
-     "working": "Modulo 7, 2ⁿ + 3ⁿ ≡ 0 exactly when n ≡ 3 (mod 6). Up to 20 those n are 3, 9, 15, summing to 27."
-    },
-    {
-     "problemNumber": 8,
-     "prompt": "A point inside a circle of radius 10 is 6 units from the center. What is the length of the shortest chord through that point?",
-     "options": [
-      "20",
-      "12",
-      "16",
-      "8"
-     ],
-     "correctAnswer": "16",
-     "working": "The shortest chord through the point is perpendicular to the radius through it, with length 2√(10² − 6²) = 16."
-    },
-    {
-     "problemNumber": 9,
-     "prompt": "A bag contains 4 red, 3 blue, and 2 green marbles. Three marbles are drawn without replacement. What is the probability that all three are of different colors?",
-     "options": [
-      "1/3",
-      "2/7",
-      "2/9",
-      "1/4"
-     ],
-     "correctAnswer": "2/7",
-     "working": "There are 4·3·2 = 24 favourable draws out of C(9, 3) = 84, giving 24/84 = 2/7."
-    },
-    {
-     "problemNumber": 10,
-     "prompt": "What is the smallest positive integer n such that n² + n + 41 is composite?",
-     "options": [
-      "41",
-      "39",
-      "40",
-      "38"
-     ],
-     "correctAnswer": "40",
-     "working": "For n < 40 the expression is prime, but 40² + 40 + 41 = 41², which is composite."
-    },
-    {
-     "problemNumber": 11,
-     "prompt": "How many integers x with 0 ≤ x ≤ 10 satisfy (x − 2)(x − 5)(x − 8) < 0?",
-     "options": [
-      "5",
-      "4",
-      "6",
-      "3"
-     ],
-     "correctAnswer": "4",
-     "working": "The product is negative when x < 2 or 5 < x < 8. Within 0 ≤ x ≤ 10 that gives x = 0, 1, 6, 7: four values."
-    },
-    {
-     "problemNumber": 12,
-     "prompt": "How many four-digit numbers have digits that add up to 6?",
-     "options": [
-      "48",
-      "54",
-      "60",
-      "56"
-     ],
-     "correctAnswer": "56",
-     "working": "Write the digits as a, b, c, d with a ≥ 1 and a + b + c + d = 6. Setting a' = a − 1, the number of solutions to a' + b + c + d = 5 is C(8, 3) = 56."
-    },
-    {
-     "problemNumber": 13,
-     "prompt": "What is the greatest common divisor of all the numbers n³ − n, as n ranges over all positive integers?",
-     "options": [
-      "2",
-      "3",
-      "6",
-      "12"
-     ],
-     "correctAnswer": "6",
-     "working": "n³ − n = (n − 1)n(n + 1) is a product of three consecutive integers, so it is always divisible by 6, and n = 2 gives 6, so the gcd over all n is 6."
-    },
-    {
-     "problemNumber": 14,
-     "prompt": "In triangle ABC, AB = 10, AC = 14, and BC = 12. What is the area of the triangle formed by the feet of the altitudes of triangle ABC?",
-     "options": [
-      "912√6/175",
-      "12√6/5",
-      "48√6/7",
-      "912√6/245"
-     ],
-     "correctAnswer": "912√6/245",
-     "working": "The 10-12-14 triangle has area 24√6. Its angles satisfy cos A = 19/35, cos B = 1/5, cos C = 5/7, and the orthic triangle's area is 2·K·cos A·cos B·cos C = 912√6/245."
-    },
-    {
-     "problemNumber": 15,
-     "prompt": "In triangle ABC, AB = AC and angle A = 20°. Point D lies on AB such that angle DCB = 20°, and point E lies on AC such that angle EBC = 50°. What is the measure of angle DEB?",
-     "options": [
-      "10°",
-      "35°",
-      "20°",
-      "25°"
-     ],
-     "correctAnswer": "10°",
-     "working": "With AB = AC = 1, the law of sines gives AD = 0.879 and AE = 0.653, and coordinates give angle EDB = 140 degrees. Since angle DBE = 80 - 50 = 30 degrees, angle DEB = 180 - 140 - 30 = 10 degrees."
-    }
-   ]
-  }
- ]
+  ]
 }
