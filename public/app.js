@@ -974,7 +974,17 @@ async function loadMyMocks() {
       const row = document.createElement('div');
       row.className = 'mock-owned-row';
       const last = t.lastScore != null ? ('Last score: <strong>' + t.lastScore + ' / 15</strong>') : 'Not taken yet';
-      row.innerHTML = '<div><strong>' + esc(t.title) + '</strong><div class="muted small">' + last + ' · ' + t.attempts + ' attempt' + (t.attempts === 1 ? '' : 's') + '</div></div>'
+      const history = (t.history || []);
+      const histHtml = history.length
+        ? '<details class="mock-attempts"><summary>Past attempts (' + history.length + ')</summary><ul>'
+          + history.map((a) => {
+              const d = a.submittedAt ? new Date(String(a.submittedAt).replace(' ', 'T')) : null;
+              const when = (d && !isNaN(d)) ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : (a.submittedAt || '');
+              return '<li>' + esc(when) + ' · <strong>' + a.score + ' / 15</strong> · ' + fmtMMSS(a.elapsedSeconds || 0) + '</li>';
+            }).join('')
+          + '</ul></details>'
+        : '';
+      row.innerHTML = '<div><strong>' + esc(t.title) + '</strong><div class="muted small">' + last + ' · ' + t.attempts + ' attempt' + (t.attempts === 1 ? '' : 's') + '</div>' + histHtml + '</div>'
         + '<button type="button" class="btn small" data-mock-start="' + esc(t.id) + '">' + (t.attempts ? 'Retake' : 'Take test') + '</button>';
       list.appendChild(row);
     });
