@@ -21,7 +21,7 @@
    "10"
   ],
   "correctAnswer": "11",
-  "working": "The primes that are 1 more than a multiple of 4 are 5, 13, 17, 29, 37, 41, 53, 61, 73, 89 and 97 — 11 in all."
+  "working": "The primes that are 1 more than a multiple of 4 are 5, 13, 17, 29, 37, 41, 53, 61, 73, 89 and 97, 11 in all."
  },
  {
   "problemNumber": 3,
@@ -45,7 +45,7 @@
    "6"
   ],
   "correctAnswer": "4",
-  "working": "Let the units digit be u. Then the hundreds digit is 2u and the tens digit is 12 − 3u. So u = 1, 2, 3 or 4, giving 291, 462, 633 and 804 — 4 numbers."
+  "working": "Let the units digit be u. Then the hundreds digit is 2u and the tens digit is 12 − 3u. So u = 1, 2, 3 or 4, giving 291, 462, 633 and 804, 4 numbers."
  },
  {
   "problemNumber": 5,
@@ -105,7 +105,7 @@
    "10"
   ],
   "correctAnswer": "8",
-  "working": "The side lengths must be a factor pair of 120: 1 × 120, 2 × 60, 3 × 40, 4 × 30, 5 × 24, 6 × 20, 8 × 15 and 10 × 12 — 8 rectangles."
+  "working": "The side lengths must be a factor pair of 120: 1 × 120, 2 × 60, 3 × 40, 4 × 30, 5 × 24, 6 × 20, 8 × 15 and 10 × 12, 8 rectangles."
  },
  {
   "problemNumber": 10,
@@ -117,7 +117,7 @@
    "0"
   ],
   "correctAnswer": "1",
-  "working": "By inclusion–exclusion, the number who like at least one fruit is 22 + 18 + 15 − 8 − 6 − 5 + 3 = 39. So 40 − 39 = 1 student likes none of them."
+  "working": "By inclusion-exclusion, the number who like at least one fruit is 22 + 18 + 15 − 8 − 6 − 5 + 3 = 39. So 40 − 39 = 1 student likes none of them."
  },
  {
   "problemNumber": 11,
@@ -129,7 +129,7 @@
    "8"
   ],
   "correctAnswer": "10",
-  "working": "A palindrome abba has digit sum 2a + 2b, which is divisible by 9 exactly when a + b is 9 or 18. a + b = 9 gives 9 palindromes (1881, 2772, ..., 9009) and a + b = 18 gives 9999 — 10 in all."
+  "working": "A palindrome abba has digit sum 2a + 2b, which is divisible by 9 exactly when a + b is 9 or 18. a + b = 9 gives 9 palindromes (1881, 2772, ..., 9009) and a + b = 18 gives 9999, 10 in all."
  },
  {
   "problemNumber": 12,
@@ -177,6 +177,6 @@
    "54132"
   ],
   "correctAnswer": "54312",
-  "working": "The number must be even and divisible by 4, so its last two digits form a multiple of 4. The largest possible first three digits are 5, 4, 3, leaving 1 and 2 — and 12 is divisible by 4, giving 54312. Its digit sum is 15, so it is divisible by 3 and by 6."
+  "working": "The number must be even and divisible by 4, so its last two digits form a multiple of 4. The largest possible first three digits are 5, 4, 3, leaving 1 and 2. 12 is divisible by 4, giving 54312. Its digit sum is 15, so it is divisible by 3 and by 6."
  }
 ]

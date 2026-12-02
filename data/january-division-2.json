@@ -21,7 +21,7 @@
    "24"
   ],
   "correctAnswer": "24",
-  "working": "The last two digits must form a multiple of 4 using two different digits from 1 to 5: 12, 24, 32 or 52 — 4 choices. For each, the first two digits can be any 2 of the remaining 3 digits in any order: 3 × 2 = 6 choices. Total: 4 × 6 = 24."
+  "working": "The last two digits must form a multiple of 4 using two different digits from 1 to 5: 12, 24, 32 or 52, 4 choices. For each, the first two digits can be any 2 of the remaining 3 digits in any order: 3 × 2 = 6 choices. Total: 4 × 6 = 24."
  },
  {
   "problemNumber": 3,
@@ -33,7 +33,7 @@
    "5"
   ],
   "correctAnswer": "4",
-  "working": "Write x = 4a and y = 4b. Then a + b = 5 with gcd(a, b) = 1: (1, 4), (2, 3), (3, 2) and (4, 1) — 4 pairs."
+  "working": "Write x = 4a and y = 4b. Then a + b = 5 with gcd(a, b) = 1: (1, 4), (2, 3), (3, 2) and (4, 1), 4 pairs."
  },
  {
   "problemNumber": 4,
@@ -45,7 +45,7 @@
    "230"
   ],
   "correctAnswer": "229",
-  "working": "By inclusion–exclusion, 166 + 100 + 71 − 33 − 23 − 14 + 4 = 271 numbers are divisible by at least one of 3, 5, 7. So 500 − 271 = 229 are divisible by none of them."
+  "working": "By inclusion-exclusion, 166 + 100 + 71 − 33 − 23 − 14 + 4 = 271 numbers are divisible by at least one of 3, 5, 7. So 500 − 271 = 229 are divisible by none of them."
  },
  {
   "problemNumber": 5,
@@ -165,7 +165,7 @@
    "4"
   ],
   "correctAnswer": "4",
-  "working": "−6 < x² − 5x < 6 gives −1 < x < 6 from the right-hand inequality, and x < 2 or x > 3 from the left-hand one. The integers are 0, 1, 4 and 5 — 4 in all."
+  "working": "−6 < x² − 5x < 6 gives −1 < x < 6 from the right-hand inequality, and x < 2 or x > 3 from the left-hand one. The integers are 0, 1, 4 and 5, 4 in all."
  },
  {
   "problemNumber": 15,
