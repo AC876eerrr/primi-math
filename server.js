@@ -1221,6 +1221,29 @@ async function main() {
       const counts = await db.countEntriesByDivision(contestDate);
       const countsByGrade = await db.countEntriesByGrade(contestDate);
       const total = Object.values(counts).reduce((a, b) => a + b, 0);
+      // Duplicate flags (review only — nothing is blocked at signup):
+      // same student email, same name + birthdate, or same parent email
+      // as another account. Parent email alone often just means siblings.
+      const norm = (v) => String(v || '').trim().toLowerCase();
+      const normName = (v) => norm(v).replace(/\s+/g, ' ');
+      const flagsById = new Map();
+      for (const s of entries) {
+        const flags = [];
+        const others = entries.filter((o) => o.id !== s.id);
+        const byStudentEmail = others
+          .filter((o) => norm(o.student_email) && norm(o.student_email) === norm(s.student_email))
+          .map((o) => o.username);
+        if (byStudentEmail.length) flags.push({ type: 'student-email', others: byStudentEmail });
+        const byNameBirth = others
+          .filter((o) => String(s.birthdate || '') !== '' && normName(o.student_name) === normName(s.student_name) && String(o.birthdate || '') === String(s.birthdate || ''))
+          .map((o) => o.username);
+        if (byNameBirth.length) flags.push({ type: 'name-birthdate', others: byNameBirth });
+        const byParentEmail = others
+          .filter((o) => norm(o.parent_email) && norm(o.parent_email) === norm(s.parent_email))
+          .map((o) => o.username);
+        if (byParentEmail.length) flags.push({ type: 'parent-email', others: byParentEmail });
+        if (flags.length) flagsById.set(s.id, flags);
+      }
       res.json({
         total,
         countsByDivision: db.DIVISIONS.map((d) => ({
@@ -1247,6 +1270,7 @@ async function main() {
             sessionStatus: !sess ? 'not-started' : sess.submitted_at ? 'submitted' : 'in-progress',
             violations: violationsBySignup.get(s.id) || 0,
             prizeDisqualified: sess && sess.prize_disqualified ? 1 : 0,
+            duplicateFlags: flagsById.get(s.id) || [],
           };
         }),
       });
