@@ -324,3 +324,9 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 .faq-item{margin-bottom:14px}
 .faq-item summary{font-size:1.05rem}
 .faq-item p{color:var(--muted);font-size:.96rem}
+
+/* AoPS sponsor row in the Prizes section (Dec 1, 2026). The AoPS logo
+   is dark, so it sits on a white chip to read on the dark panel. */
+.sponsor-row{display:flex;align-items:center;gap:12px;margin:16px 0}
+.sponsor-row span{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sponsor-logo{height:34px;width:auto;background:#fff;padding:6px 10px;border-radius:8px}
