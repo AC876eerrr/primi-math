@@ -216,6 +216,24 @@ async function main() {
     }
   }
 
+  // Mock tests: the files in data/mock-tests/division-N.json are the
+  // source of truth. Reload them on every boot so a corrected answer
+  // key or problem in the files reaches the live shop on the next
+  // deploy (the old code only seeded when the tables were empty, so
+  // fixes to the files never reached a live database). All-or-nothing:
+  // the loader validates both files before deleting anything, so a
+  // bad file can never wipe the catalog. This runs ONLY at boot —
+  // the catalog route below still uses the cheap seed-if-empty guard.
+  async function reloadMockCatalog() {
+    try {
+      if (!fs.existsSync(MOCK_DIR)) return;
+      const result = await loadAllMockFiles(MOCK_DIR);
+      console.log(`Reloaded mock catalog from files: ${result.loaded} mock problems across ${result.tests} mock tests.`);
+    } catch (e) {
+      console.error('Mock catalog reload skipped:', e.message);
+    }
+  }
+
   // Mock tests: load from data/mock-tests/division-N.json when the tables
   // are empty. All-or-nothing (the loader requires both division files),
   // so a partial write never lands half a catalog. Safe to retry: if the
@@ -235,7 +253,7 @@ async function main() {
     try {
       await db.ensureReady();
       await seedIfNeeded();
-      await seedMocksIfNeeded();
+      await reloadMockCatalog();
     } catch (_) {
       // Keep retrying in the background; API routes answer 503 until ready.
     }
