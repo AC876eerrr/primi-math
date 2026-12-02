@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Confirm your email — Primi Math</title>
+<title>Confirm your email: Primi Math</title>
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -29,7 +29,7 @@
     .then(function (data) {
       if (data && data.ok) {
         title.textContent = 'Email confirmed!';
-        msg.textContent = 'Thank you — the parent email is now confirmed. The student can now start the contest test on contest day.';
+        msg.textContent = 'Thank you! The parent email is now confirmed. The student can now start the contest test on contest day.';
       } else {
         title.textContent = 'That link did not work.';
         msg.textContent = (data && data.error) || 'The link is invalid or has expired. Ask for a new one from the testing portal.';

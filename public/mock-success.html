@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mock test purchase — Primi Math</title>
+<title>Mock test purchase: Primi Math</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
     <p class="form-error" id="success-error" role="alert"></p>
     <div id="success-actions" class="hidden">
       <a class="btn block" href="/#mock-tests" id="success-start">Go to my mock tests</a>
-      <p class="hint mt">Your purchase is yours to keep — take any mock test any time, as many times as you like.</p>
+      <p class="hint mt">Your purchase is yours to keep, take any mock test any time, as many times as you like.</p>
     </div>
     <div id="success-login" class="hidden">
       <p class="sec-sub">Please sign in with the same portal account you bought with, then come back here to finish.</p>
@@ -47,7 +47,7 @@
   }
 
   var isBundle = testId === 'bundle-d1' || testId === 'bundle-d2';
-  var bundleDivision = testId === 'bundle-d1' ? 'Division 1 (grades 3–5)' : testId === 'bundle-d2' ? 'Division 2 (grades 6–8)' : '';
+  var bundleDivision = testId === 'bundle-d1' ? 'Division 1 (grades 3 to 5)' : testId === 'bundle-d2' ? 'Division 2 (grades 6 to 8)' : '';
   if (isBundle) {
     document.getElementById('success-start').textContent = 'Go to my mock tests';
   }
@@ -63,14 +63,14 @@
 
   function showReady() {
     text.textContent = isBundle
-      ? 'All 10 ' + bundleDivision + ' mock tests are ready. You can take any of them any time, as many times as you like — your answers and the correct solutions are shown after each attempt.'
-      : 'Your mock test is ready. You can take it any time, as many times as you like — your answers and the correct solutions are shown after each attempt.';
+      ? 'All 10 ' + bundleDivision + ' mock tests are ready. You can take any of them any time, as many times as you like, your answers and the correct solutions are shown after each attempt.'
+      : 'Your mock test is ready. You can take it any time, as many times as you like, your answers and the correct solutions are shown after each attempt.';
     document.getElementById('success-actions').classList.remove('hidden');
   }
 
   function showStillProcessing() {
     title.textContent = 'Still processing';
-    text.textContent = 'Your payment is still being confirmed — check My mock tests in a few minutes, or email help@primimath.com with your receipt if it does not appear.';
+    text.textContent = 'Your payment is still being confirmed, check My mock tests in a few minutes, or email help@primimath.com with your receipt if it does not appear.';
     document.getElementById('success-actions').classList.remove('hidden');
   }
 
@@ -80,7 +80,7 @@
       .then(function (res) { return res.json().then(function (data) { return { status: res.status, data: data }; }); })
       .then(function (r) {
         if (r.status === 401 || (r.data && r.data.error && /log in/i.test(r.data.error))) {
-          title.textContent = 'Almost done — sign in first';
+          title.textContent = 'Almost done: sign in first';
           text.textContent = '';
           document.getElementById('success-login').classList.remove('hidden');
           return;
@@ -106,7 +106,7 @@
         // until the time is up, then say so plainly.
         if (tries >= MAX_TRIES) {
           title.textContent = 'Something went wrong';
-          showError('Could not reach the server. Your payment may still have gone through — check My mock tests, or email help@primimath.com with your receipt.');
+          showError('Could not reach the server. Your payment may still have gone through, check My mock tests, or email help@primimath.com with your receipt.');
           return;
         }
         text.textContent = 'Confirming your payment…';

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Certificate — Primi Math</title>
+<title>Certificate: Primi Math</title>
 <meta name="description" content="Your Primi Math certificate.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -282,21 +282,21 @@ function render(data) {
     ? '<span class="place-badge ' + esc(tierName) + '">' + esc(tier.badge) + '</span>'
     : '';
   const divLabel = data.divisionLabel || (data.division === 'division-1' ? 'Division 1' : data.division === 'division-2' ? 'Division 2' : '');
-  const gradesText = data.divisionGrades ? 'Grades ' + data.divisionGrades.join('–') : ('Grade ' + data.grade);
+  const gradesText = data.divisionGrades ? 'Grades ' + data.divisionGrades[0] + ' to ' + data.divisionGrades[data.divisionGrades.length - 1] : ('Grade ' + data.grade);
   document.getElementById('cert-kicker').textContent = isTop3
-    ? tier.kicker + ' — ' + divLabel + ' Division'
+    ? tier.kicker + ', ' + divLabel
     : tier.kicker;
   document.getElementById('cert-name').textContent = data.fullName;
   document.getElementById('cert-reason').textContent = word
-    ? 'for finishing in ' + word.toLowerCase() + ' in the ' + divLabel + ' Division (' + gradesText + ') of the Primi Math monthly mathematics competition.'
+    ? 'for finishing in ' + word.toLowerCase() + ' in the ' + divLabel + ' (' + gradesText + ') of the Primi Math monthly mathematics competition.'
     : 'for participating in the Primi Math monthly mathematics competition.';
   document.getElementById('cert-details').innerHTML =
-    divLabel + ' Division (' + esc(gradesText) + ') &nbsp;·&nbsp; ' + esc(fmtLong(data.contestDate))
+    divLabel + ' (' + esc(gradesText) + ') &nbsp;·&nbsp; ' + esc(fmtLong(data.contestDate))
     + ' &nbsp;·&nbsp; Score <strong>' + esc(data.score) + ' / ' + esc(data.total || 15) + '</strong>';
   const extra = document.getElementById('top3-extra');
   const flourish = document.getElementById('top3-flourish');
   if (isTop3) {
-    extra.textContent = 'A top-three finish in the ' + divLabel + ' Division.';
+    extra.textContent = 'A top-three finish in the ' + divLabel + '.';
     extra.classList.remove('hidden');
     flourish.classList.remove('hidden');
   } else {
@@ -305,7 +305,7 @@ function render(data) {
   }
   document.getElementById('cert-date-text').textContent = fmtLong(data.contestDate);
   document.getElementById('cert-note').textContent =
-    'Keep this certificate safe — download or print it before the next contest, when the site rolls over to a new competition.'
+    'Keep this certificate safe, download or print it before the next contest, when the site rolls over to a new competition.'
     + (isTop3 ? ' Your place is final once contest day ends.' : '');
   loadSignature();
 }
@@ -327,7 +327,7 @@ async function load() {
   try { data = await res.json(); } catch (e) { data = null; }
   if (!res.ok || !data || !data.ok) {
     if (data && data.error === 'not-submitted') {
-      showStatus('<strong>Your certificate is not ready yet.</strong> Certificates are issued after you complete the contest — finish your test, then come back here.');
+      showStatus('<strong>Your certificate is not ready yet.</strong> Certificates are issued after you complete the contest, finish your test, then come back here.');
     } else if (res.status === 401) {
       showStatus('<strong>Please sign in first.</strong> <a href="/#portal">Sign in to the testing portal</a>, then open your certificate from your result page. Organizers: sign in to the organizer panel first.');
     } else if (res.status === 404) {
