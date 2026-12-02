@@ -963,6 +963,11 @@ async function main() {
           attempts: attempts.length,
           lastScore: latest ? latest.score : null,
           lastElapsedSeconds: latest ? latest.elapsedSeconds : null,
+          history: attempts.map((a) => ({
+            submittedAt: a.submittedAt,
+            score: a.score,
+            elapsedSeconds: a.elapsedSeconds,
+          })),
         });
       }
       const bundlesOwned = {};
