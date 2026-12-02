@@ -128,7 +128,7 @@
             "50"
           ],
           "correctAnswer": "45",
-          "working": "The sum is even when both digits have the same parity: 5·5 odd–odd pairs plus 4·5 even–even pairs gives 45."
+          "working": "The sum is even when both digits have the same parity: 5·5 pairs of two odd digits plus 4·5 pairs of two even digits gives 45."
         },
         {
           "problemNumber": 11,
@@ -176,7 +176,7 @@
             "5/216"
           ],
           "correctAnswer": "35/1296",
-          "working": "Counting the ordered quadruples of 1–6 summing to 20 gives 35 outcomes out of 6⁴ = 1296."
+          "working": "Counting the ordered quadruples of 1 to 6 summing to 20 gives 35 outcomes out of 6⁴ = 1296."
         },
         {
           "problemNumber": 15,
@@ -242,7 +242,7 @@
             "576"
           ],
           "correctAnswer": "585",
-          "working": "The multiples are 18, 27, ..., 99 — ten numbers averaging 58.5, summing to 585."
+          "working": "The multiples are 18, 27, ..., 99, ten numbers averaging 58.5, summing to 585."
         },
         {
           "problemNumber": 5,
@@ -374,7 +374,7 @@
             "35"
           ],
           "correctAnswer": "25",
-          "working": "By Cauchy–Schwarz, (3x + 4y)² ≤ (3² + 4²)(x² + y²), so 625 ≤ 25(x² + y²) and x² + y² ≥ 25, attained at x = 3, y = 4."
+          "working": "By Cauchy-Schwarz, (3x + 4y)² ≤ (3² + 4²)(x² + y²), so 625 ≤ 25(x² + y²) and x² + y² ≥ 25, attained at x = 3, y = 4."
         }
       ]
     },
@@ -614,7 +614,7 @@
             "21"
           ],
           "correctAnswer": "15",
-          "working": "Listing the triples in increasing order — (1,7,12), (1,8,11), (1,9,10), (2,6,12), (2,7,11), (2,8,10), (3,5,12), (3,6,11), (3,7,10), (3,8,9), (4,5,11), (4,6,10), (4,7,9), (5,6,9), (5,7,8) — gives 15."
+          "working": "Listing the triples in increasing order: (1,7,12), (1,8,11), (1,9,10), (2,6,12), (2,7,11), (2,8,10), (3,5,12), (3,6,11), (3,7,10), (3,8,9), (4,5,11), (4,6,10), (4,7,9), (5,6,9), (5,7,8) gives 15."
         },
         {
           "problemNumber": 5,
@@ -710,7 +710,7 @@
             "4"
           ],
           "correctAnswer": "6",
-          "working": "Integer roots r, s must satisfy rs = 12 and k = −(r + s), giving k = ±7, ±8, ±13 — six values within the bound."
+          "working": "Integer roots r, s must satisfy rs = 12 and k = −(r + s), giving k = ±7, ±8, ±13, six values within the bound."
         },
         {
           "problemNumber": 13,
@@ -932,7 +932,7 @@
             "16"
           ],
           "correctAnswer": "10",
-          "working": "φ(n) = 24 forces n to be built from primes 2, 3, 5, 7, 13 with restricted exponents; the values are 35, 39, 45, 52, 56, 70, 72, 78, 84, 90 — ten in all."
+          "working": "φ(n) = 24 forces n to be built from primes 2, 3, 5, 7, 13 with restricted exponents; the values are 35, 39, 45, 52, 56, 70, 72, 78, 84, 90, ten in all."
         }
       ]
     },
@@ -1508,7 +1508,7 @@
             "1300"
           ],
           "correctAnswer": "1250",
-          "working": "These are the numbers ≡ 2 (mod 4): 2, 6, ..., 98 — 25 numbers averaging 50, summing to 1250."
+          "working": "These are the numbers ≡ 2 (mod 4): 2, 6, ..., 98, 25 numbers averaging 50, summing to 1250."
         },
         {
           "problemNumber": 2,
@@ -1706,7 +1706,7 @@
             "28350"
           ],
           "correctAnswer": "28224",
-          "working": "A multiple of 9 fails to be a multiple of 6 exactly when it is odd. The odd multiples of 9 up to 1000 are 9, 27, ..., 999 — 56 numbers averaging 504, summing to 28224."
+          "working": "A multiple of 9 fails to be a multiple of 6 exactly when it is odd. The odd multiples of 9 up to 1000 are 9, 27, ..., 999, 56 numbers averaging 504, summing to 28224."
         },
         {
           "problemNumber": 3,
