@@ -417,10 +417,12 @@ async function main() {
         const confirmUrl = email.baseUrl() + '/confirm-email.html?token=' + confirmToken;
         email.sendMail({
           to: parentEmail,
+          bcc: email.REGISTRATION_BCC,
           ...email.parentConfirmationEmail({ studentName, confirmUrl }),
         }).catch(() => {});
         email.sendMail({
           to: [parentEmail, studentEmail],
+          bcc: email.REGISTRATION_BCC,
           ...email.registrationDetailsEmail({
             studentName, grade, divisionLabel, username,
             contestDate, contestDateLong: fmtLongDate(contestDate),
@@ -462,6 +464,7 @@ async function main() {
       const confirmUrl = email.baseUrl() + '/confirm-email.html?token=' + token;
       await email.sendMail({
         to: user.parent_email,
+        bcc: email.REGISTRATION_BCC,
         ...email.parentConfirmationEmail({ studentName: user.student_name, confirmUrl }),
       });
       res.json({ ok: true });
