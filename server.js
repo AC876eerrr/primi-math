@@ -364,9 +364,14 @@ async function main() {
   );
 
   // ---------- rate limiting ----------
+  // Only failed attempts count toward the limit, so a whole classroom
+  // logging in successfully from one shared school IP is never blocked
+  // (successful logins return 2xx and are skipped). Password guessing
+  // is still blocked after 20 failures a minute from one IP.
   const authLimiter = rateLimit({
     windowMs: 60 * 1000,
     max: 20,
+    skipSuccessfulRequests: true,
     standardHeaders: true,
     legacyHeaders: false,
     handler: (req, res) => fail(res, 429, 'Too many attempts. Please wait a minute and try again.'),
