@@ -1490,7 +1490,7 @@ async function loadRoster() {
       + '<div class="stat"><div class="stat-num">' + rows.length + '</div><div class="stat-lbl">Total registered</div></div>'
       + '<div class="stat"><div class="stat-num">' + dupCount + '</div><div class="stat-lbl">Possible duplicates</div></div>';
     if (!rows.length) {
-      body.innerHTML = '<tr><td colspan="8" class="muted">No sign-ups yet.</td></tr>';
+      body.innerHTML = '<tr><td colspan="10" class="muted">No sign-ups yet.</td></tr>';
       return;
     }
     const sorted = rows.slice().sort((a, b) => {
@@ -1505,9 +1505,11 @@ async function loadRoster() {
       const violations = (r.violations != null ? r.violations : (r.violationCount != null ? r.violationCount : (r.test && r.test.violations) || 0));
       tr.innerHTML = '<td>' + esc(r.studentName || r.name || '') + '</td>'
         + '<td>' + esc(r.grade) + '</td>'
-        + '<td>' + esc(r.division === 'division-1' ? 'Division 1' : r.division === 'division-2' ? 'Division 2' : 'Unknown') + '</td>'
+        + '<td>' + esc(r.division === 'division-1' ? 'Division 1' : r.division === 'division-2' ? 'Division 2' : 'Unknown') + '</td>'        
+         + '<td>' + esc(r.school || '') + '</td>'
         + '<td>@' + esc(r.username || '') + '</td>'
-        + '<td>' + esc(r.parentEmail || r.email || '') + (r.parentEmailConfirmed ? '<br><span class="flag-ok">Parent email confirmed</span>' : '<br><span class="flag-noprizes">Parent email not confirmed</span>') + (r.auditFlagged ? '<br><span class="flag-noprizes">Audit flagged</span>' : '') + ((r.duplicateFlags || []).map((f) => '<br><span class="flag-noprizes">' + esc(dupLabel(f)) + '</span>').join('')) + '</td>'
+        + '<td>' + esc(r.parentEmail || r.email || '') + (r.parentEmailConfirmed ? '<br><span class="flag-ok">Parent email confirmed</span>' : '<br><span class="flag-noprizes">Parent email not confirmed</span>') + (r.auditFlagged ? '<br><span class="flag-noprizes">Audit flagged</span>' : '') + ((r.duplicateFlags || []).map((f) => '<br><span class="flag-noprizes">' + esc(dupLabel(f)) + '</span>').join('')) + '</td>' 
+         + '<td>' + esc(r.studentEmail || '') + '</td>'
         + '<td>' + esc(status) + '</td>'
         + '<td>' + esc(violations) + '</td>'
         + '<td><button type="button" class="btn dark small" data-cert-id="' + esc(r.id) + '">Certificate</button> '
@@ -1546,7 +1548,7 @@ async function loadRoster() {
       });
     });
   } catch (e) {
-    body.innerHTML = '<tr><td colspan="8" class="muted">Could not load the roster.</td></tr>';
+    body.innerHTML = '<tr><td colspan="10" class="muted">Could not load the roster.</td></tr>';
   }
 }
 
