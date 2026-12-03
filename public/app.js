@@ -903,31 +903,65 @@ function mockExpiryText(t, bundleExpiries) {
   return t.expiresAt ? 'Access until ' + fmtAccessDate(t.expiresAt) : '';
 }
 
-function mockCardHtml(t, loggedIn, bundleExpiries) {
+/* Version month for a shop item ("January 2027"): prefer the server's
+   versionMonth, else strip the trailing " set" from versionLabel. */
+function versionMonthOf(item, fallback) {
+  if (item && item.versionMonth) return String(item.versionMonth);
+  if (item && item.versionLabel) return String(item.versionLabel).replace(/\s+set\s*$/i, '');
+  return fallback || '';
+}
+
+/* "You own the January 2027 set" note for an older owned version, with its
+   access-until date when the server sent one. Empty when no older version.
+   For bundles the expiry reads "Bundle access until ...". */
+function olderVersionNote(older, fallbackExpiry, isBundle) {
+  if (!older) return '';
+  const label = older.versionLabel || (older.versionMonth ? older.versionMonth + ' set' : '');
+  if (!label) return '';
+  const exp = older.expiresAt || fallbackExpiry;
+  const word = isBundle ? 'Bundle access until ' : 'Access until ';
+  return 'You own the ' + esc(label) + (exp ? ' · <span class="mock-expiry">' + word + esc(fmtAccessDate(exp)) + '</span>' : '');
+}
+
+function mockCardHtml(t, loggedIn, bundleExpiries, topVersionMonth) {
   const price = mockPriceLabel(t.priceCents);
+  /* ownedCurrent means the version for sale. When the server has not added
+     the field yet, the old owned flag means the same thing. */
+  const ownedCurrent = t.ownedCurrent != null ? !!t.ownedCurrent : !!t.owned;
+  const vm = versionMonthOf(t, topVersionMonth);
+  const buyLabel = vm ? 'Buy ' + vm + ' set - ' + price : 'Buy: ' + price;
+  const olderNote = (!ownedCurrent && t.olderVersion) ? olderVersionNote(t.olderVersion) : '';
   let action = '';
-  if (t.owned) {
+  if (ownedCurrent) {
     action = '<button type="button" class="btn small" data-mock-start="' + esc(t.id) + '">Take test</button>';
   } else if (!loggedIn) {
     action = '<button type="button" class="btn ghost small" data-mock-signin="1">Sign in to buy</button>';
   } else if (!t.paymentReady) {
     action = '<button type="button" class="btn dark small" disabled>Payment setup coming soon</button>';
   } else {
-    action = '<button type="button" class="btn small" data-mock-buy="' + esc(t.id) + '">Buy: ' + price + '</button>';
+    action = '<button type="button" class="btn small" data-mock-buy="' + esc(t.id) + '">' + esc(buyLabel) + '</button>';
   }
   const divLabel = t.division === 'division-1' ? 'Division 1 · Grades 3 to 5' : t.division === 'division-2' ? 'Division 2 · Grades 6 to 8' : '';
-  const expiry = mockExpiryText(t, bundleExpiries);
+  const expiry = ownedCurrent ? mockExpiryText(t, bundleExpiries) : '';
   return '<div class="div-tile mock-card"><span class="grade-tag">Mock test</span><h3>' + esc(t.title) + '</h3>'
     + '<div class="mock-meta">15 problems · 30 minutes' + (divLabel ? ' · ' + esc(divLabel) : '') + (expiry ? ' · <span class="mock-expiry">' + esc(expiry) + '</span>' : '') + '</div>'
+    + (olderNote ? '<div class="mock-meta">' + olderNote + '</div>' : '')
     + '<div class="mock-price">' + price + '</div>'
     + '<div class="mock-action">' + action + '</div></div>';
 }
 
-function bundleCardHtml(bundle, loggedIn) {
+function bundleCardHtml(bundle, loggedIn, topVersionMonth) {
   if (!bundle) return '';
   const price = mockPriceLabel(bundle.priceCents);
+  /* ownedCurrent means the version for sale; fall back to the old owned
+     flag when the server has not added the new field yet. */
+  const ownedCurrent = bundle.ownedCurrent != null ? !!bundle.ownedCurrent : !!bundle.owned;
+  const vm = versionMonthOf(bundle, topVersionMonth);
+  const buyLabel = vm ? 'Buy ' + vm + ' bundle - ' + price : 'Buy bundle: ' + price;
+  const olderNote = (!ownedCurrent && bundle.olderVersion)
+    ? olderVersionNote(bundle.olderVersion, bundle.bundleExpiresAt || bundle.expiresAt, true) : '';
   let action = '';
-  if (bundle.owned) {
+  if (ownedCurrent) {
     const exp = bundle.bundleExpiresAt || bundle.expiresAt;
     action = '<span class="mock-meta">You own all 10 mock tests in this division.' + (exp ? ' <span class="mock-expiry">Bundle access until ' + esc(fmtAccessDate(exp)) + '</span>' : '') + '</span>';
   } else if (!loggedIn) {
@@ -935,10 +969,11 @@ function bundleCardHtml(bundle, loggedIn) {
   } else if (!bundle.paymentReady) {
     action = '<button type="button" class="btn dark small" disabled>Payment setup coming soon</button>';
   } else {
-    action = '<button type="button" class="btn small" data-mock-buy="' + esc(bundle.id) + '">Buy bundle: ' + price + '</button>';
+    action = '<button type="button" class="btn small" data-mock-buy="' + esc(bundle.id) + '">' + esc(buyLabel) + '</button>';
   }
   return '<div class="div-tile mock-card"><span class="grade-tag">Best value</span><h3>' + esc(bundle.title) + '</h3>'
     + '<div class="mock-meta">All 10 mock tests in this division · 15 problems · 30 minutes each</div>'
+    + (olderNote ? '<div class="mock-meta">' + olderNote + '</div>' : '')
     + '<div class="mock-price">' + price + ' <span class="muted small">($2.99 each separately)</span></div>'
     + '<div class="mock-action">' + action + '</div></div>';
 }
@@ -968,7 +1003,7 @@ async function loadMockShop() {
     if (bundles.length) {
       const bundleWrap = document.createElement('div');
       bundleWrap.className = 'shop-grade';
-      bundleWrap.innerHTML = '<h3>Bundles: $25 per division</h3><div class="div-grid">' + bundles.map((b) => bundleCardHtml(b, loggedIn)).join('') + '</div>';
+      bundleWrap.innerHTML = '<h3>Bundles: $25 per division</h3><div class="div-grid">' + bundles.map((b) => bundleCardHtml(b, loggedIn, data.versionMonth)).join('') + '</div>';
       grid.appendChild(bundleWrap);
     }
     [['division-1', 'Division 1, Grades 3 to 5'], ['division-2', 'Division 2, Grades 6 to 8']].forEach(([div, heading]) => {
@@ -978,7 +1013,7 @@ async function loadMockShop() {
       group.className = 'shop-grade';
       const mine = loggedIn && state.portalStudent.division === div;
       group.innerHTML = '<h3>' + esc(heading) + (mine ? ' <span class="your-grade">· Your division</span>' : '') + '</h3>'
-        + '<div class="div-grid">' + list.map((t) => mockCardHtml(t, loggedIn, bundleExpiries)).join('') + '</div>';
+        + '<div class="div-grid">' + list.map((t) => mockCardHtml(t, loggedIn, bundleExpiries, data.versionMonth)).join('') + '</div>';
       grid.appendChild(group);
     });
     $$('[data-mock-buy]', grid).forEach((btn) => btn.addEventListener('click', () => handleMockBuy(btn.getAttribute('data-mock-buy'), btn)));
@@ -1036,11 +1071,11 @@ async function loadMyMocks() {
       return;
     }
     list.innerHTML = '';
-    const ownedBundles = ((data && data.bundles) || []).filter((b) => b.owned && (b.bundleExpiresAt || b.expiresAt));
+    const ownedBundles = ((data && data.bundles) || []).filter((b) => (b.owned == null || b.owned) && (b.bundleExpiresAt || b.expiresAt));
     if (ownedBundles.length) {
       const bundleNote = document.createElement('p');
       bundleNote.className = 'muted small';
-      bundleNote.innerHTML = ownedBundles.map((b) => esc(b.title || b.id || 'Bundle') + ': bundle access until ' + esc(fmtAccessDate(b.bundleExpiresAt || b.expiresAt))).join('<br>');
+      bundleNote.innerHTML = ownedBundles.map((b) => esc(b.title || b.id || 'Bundle') + (b.versionLabel ? ' · ' + esc(b.versionLabel) : '') + ': bundle access until ' + esc(fmtAccessDate(b.bundleExpiresAt || b.expiresAt))).join('<br>');
       list.appendChild(bundleNote);
     }
     tests.forEach((t) => {
@@ -1048,6 +1083,7 @@ async function loadMyMocks() {
       row.className = 'mock-owned-row';
       const last = t.lastScore != null ? ('Last score: <strong>' + t.lastScore + ' / 15</strong>') : 'Not taken yet';
       const expiry = mockExpiryText(t, bundleExpiries);
+      const vLabel = t.versionLabel ? esc(t.versionLabel) : '';
       const history = (t.history || []);
       const histHtml = history.length
         ? '<details class="mock-attempts"><summary>Past attempts (' + history.length + ')</summary><ul>'
@@ -1061,7 +1097,7 @@ async function loadMyMocks() {
             }).join('')
           + '</ul></details>'
         : '';
-      row.innerHTML = '<div><strong>' + esc(t.title) + '</strong><div class="muted small">' + last + ' · ' + t.attempts + ' attempt' + (t.attempts === 1 ? '' : 's') + (expiry ? ' · <span class="mock-expiry">' + esc(expiry) + '</span>' : '') + '</div>' + histHtml + '</div>'
+      row.innerHTML = '<div><strong>' + esc(t.title) + '</strong><div class="muted small">' + last + ' · ' + t.attempts + ' attempt' + (t.attempts === 1 ? '' : 's') + (vLabel ? ' · ' + vLabel : '') + (expiry ? ' · <span class="mock-expiry">' + esc(expiry) + '</span>' : '') + '</div>' + histHtml + '</div>'
         + '<button type="button" class="btn small" data-mock-start="' + esc(t.id) + '">' + (t.attempts ? 'Retake' : 'Take test') + '</button>';
       list.appendChild(row);
     });
