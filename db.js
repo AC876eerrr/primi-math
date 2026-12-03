@@ -216,6 +216,14 @@ async function ensureReady() {
     for (const stmt of SCHEMA) {
       await client.execute(stmt);
     }
+    // --- Dec 2, 2026 backfill: mock access expiry needs purchased_at. ---
+    // Rows with no usable purchased_at get today, so their expiry is 1
+    // month (single test) or 6 months (bundle) from the day this code
+    // first runs. The column default is datetime('now'), so in practice
+    // this only catches legacy rows written before the column existed.
+    await client.execute(
+      "UPDATE mock_purchases SET purchased_at = datetime('now') WHERE purchased_at IS NULL OR purchased_at = ''"
+    );
     // --- Nov 29, 2026 migration: per-grade (6 divisions) -> 2 divisions ---
     // Old tables keyed by grade cannot hold division data, so they are
     // dropped and recreated empty from the new SCHEMA above; the server
@@ -665,6 +673,68 @@ async function hasBundlePurchase(username, division) {
   }
   return false;
 }
+// ---- mock access expiry (Dec 2, 2026) ----
+// A single mock purchase gives 1 month of access from the moment that
+// specific test was bought; a bundle purchase gives 6 months from
+// purchase. Bundles record a bundle row ('bundle-d1'/'bundle-d2') AND
+// one row per test in the division, so a test's expiry is the LATER of
+// (its own row + 1 month) and (its division bundle row + 6 months, when
+// a bundle is owned). purchased_at is recorded by the Stripe webhook
+// grant path (recordMockPurchase / recordBundlePurchase insert without
+// naming purchased_at, so the column default datetime('now') applies);
+// ensureReady() backfills any row with no usable value to today.
+// Expiry is about access TIME, not catalog content: the monthly mock
+// refresh replacing the catalog never expires a bought test early.
+function parsePurchaseAt(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return null;
+  const ms = Date.parse(raw.includes('T') ? raw : raw.replace(' ', 'T') + 'Z');
+  return Number.isFinite(ms) ? new Date(ms) : null;
+}
+function addMonths(date, months) {
+  const d = new Date(date.getTime());
+  d.setUTCMonth(d.getUTCMonth() + months);
+  return d;
+}
+function isoDateOnly(date) {
+  return date.toISOString().slice(0, 10);
+}
+// { expiresAt (YYYY-MM-DD), accessType ('single'|'bundle'), expiresAtMs }
+// or null when the student owns the test but no usable purchase date
+// exists (callers fail open in that case). Null also when the test id
+// is unknown.
+async function mockAccessExpiry(username, mockTestId) {
+  const test = await findMockTest(mockTestId);
+  if (!test) return null;
+  const purchases = await getMockPurchasesByUsername(username);
+  const byId = new Map(purchases.map((p) => [p.mock_test_id, p]));
+  let best = null;
+  const single = byId.get(mockTestId);
+  const singleAt = single ? parsePurchaseAt(single.purchased_at) : null;
+  if (singleAt) best = { expiresAtMs: addMonths(singleAt, 1).getTime(), accessType: 'single' };
+  const bundleId = bundleIdForDivision(test.division);
+  const bundle = bundleId ? byId.get(bundleId) : null;
+  const bundleAt = bundle ? parsePurchaseAt(bundle.purchased_at) : null;
+  if (bundleAt) {
+    const bundleMs = addMonths(bundleAt, 6).getTime();
+    if (!best || bundleMs >= best.expiresAtMs) best = { expiresAtMs: bundleMs, accessType: 'bundle' };
+  }
+  if (!best) return null;
+  return {
+    expiresAt: isoDateOnly(new Date(best.expiresAtMs)),
+    accessType: best.accessType,
+    expiresAtMs: best.expiresAtMs,
+  };
+}
+// Bundle expiry as a YYYY-MM-DD date, or null when the bundle is not
+// owned or has no usable purchase date.
+async function mockBundleExpiry(username, bundleId) {
+  const row = await findMockPurchase(username, bundleId);
+  if (!row) return null;
+  const at = parsePurchaseAt(row.purchased_at);
+  if (!at) return null;
+  return isoDateOnly(addMonths(at, 6));
+}
 // True when the student owns this test outright or via its division's bundle.
 async function ownsMockTest(username, mockTestId) {
   if (await findMockPurchase(username, mockTestId)) return true;
@@ -797,6 +867,8 @@ module.exports = {
   recordMockPurchase,
   recordBundlePurchase,
   hasBundlePurchase,
+  mockAccessExpiry,
+  mockBundleExpiry,
   ownsMockTest,
   getOwnedMockTestIds,
   findMockSession,

@@ -746,14 +746,20 @@ async function main() {
       let sess = await db.findSessionBySignup(req.user.id);
       if (sess && sess.submitted_at) return res.json(submittedResult(sess));
       const now = new Date();
-      if (sess && Date.parse(sess.ends_at) <= now.getTime()) {
+      // Contest window: 12:00 AM to 11:59 PM Central Time on the contest
+      // date. Past the window end the test is over, even if the 30
+      // minute clock has not run out.
+      const windowEnd = schedule.contestWindowEnd(contestDate);
+      if (sess && (Date.parse(sess.ends_at) <= now.getTime() || now.getTime() > windowEnd.getTime())) {
         // Time ran out while away — auto-submit with saved answers.
         sess = await autoSubmit(sess, req.user);
         return res.json(submittedResult(sess));
       }
       if (!sess) {
         const startedAt = now.toISOString();
-        const endsAt = new Date(now.getTime() + TEST_SECONDS * 1000).toISOString();
+        // Cap the session at the window end: a test started at 23:50 PM
+        // gets 9 minutes, not 30 past midnight.
+        const endsAt = new Date(Math.min(now.getTime() + TEST_SECONDS * 1000, windowEnd.getTime())).toISOString();
         sess = await db.createTestSession(req.user.id, startedAt, endsAt);
       }
       const divisionProblems = await db.getProblemsByDivision(
@@ -767,6 +773,7 @@ async function main() {
         problems: publicProblems(divisionProblems),
         startedAt: sess.started_at,
         endsAt: sess.ends_at,
+        windowEnd: windowEnd.toISOString(),
         remainingSeconds,
         answers: parseAnswersJson(sess.answers_json),
         // Resume must carry the flag: without it, beginTest() resets
@@ -786,7 +793,10 @@ async function main() {
       if (!sess || sess.submitted_at) {
         return fail(res, 400, 'No test in progress.');
       }
-      if (Date.parse(sess.ends_at) <= Date.now()) {
+      // Past the contest window end (11:59 PM Central on the contest
+      // date) the test is over: auto-submit with saved answers.
+      const contestDate = await db.getContestKey();
+      if (Date.parse(sess.ends_at) <= Date.now() || Date.now() > schedule.contestWindowEnd(contestDate).getTime()) {
         const done = await autoSubmit(sess, req.user);
         return res.json(submittedResult(done));
       }
@@ -808,6 +818,13 @@ async function main() {
       const saved = parseAnswersJson(sess.answers_json);
       Object.assign(saved, cleanAnswers(req.body && req.body.answers));
       const done = await autoSubmit({ ...sess, answers_json: JSON.stringify(saved) }, req.user);
+      // Past the contest window end (11:59 PM Central on the contest
+      // date) the test is over: the submit above already auto-submitted
+      // with the saved answers, so return the submitted result.
+      const contestDate = await db.getContestKey();
+      if (Date.now() > schedule.contestWindowEnd(contestDate).getTime()) {
+        return res.json(submittedResult(done));
+      }
       res.json({
         ok: true,
         score: done.score,
@@ -925,15 +942,32 @@ async function main() {
       if (user) {
         for (const id of await db.getOwnedMockTestIds(user.username)) owned.add(id);
       }
-      const bundles = await Promise.all(db.BUNDLES.map(async (b) => ({
-        id: b.id,
-        division: b.division,
-        title: b.title,
-        testCount: b.testCount,
-        priceCents: db.BUNDLE_PRICE_CENTS,
-        owned: user ? await db.hasBundlePurchase(user.username, b.division) : false,
-        paymentReady: Boolean(links[b.id]),
-      })));
+      const bundles = await Promise.all(db.BUNDLES.map(async (b) => {
+        const bundleOwned = user ? await db.hasBundlePurchase(user.username, b.division) : false;
+        const bundleExp = bundleOwned ? await db.mockBundleExpiry(user.username, b.id) : null;
+        return {
+          id: b.id,
+          division: b.division,
+          title: b.title,
+          testCount: b.testCount,
+          priceCents: db.BUNDLE_PRICE_CENTS,
+          owned: bundleOwned,
+          paymentReady: Boolean(links[b.id]),
+          bundleExpiresAt: bundleExp,
+          expiresAt: bundleExp,
+        };
+      }));
+      // Owned tests also carry their access expiry so the shop cards can
+      // show it (the portal's mockExpiryText reads expiresAt/bundleExpiresAt
+      // plus bundleId). Unowned tests get nulls and show nothing.
+      const testAccess = {};
+      if (user) {
+        for (const t of tests) {
+          if (!owned.has(t.id)) continue;
+          const access = await db.mockAccessExpiry(user.username, t.id);
+          testAccess[t.id] = access;
+        }
+      }
       res.json({
         ok: true,
         priceCents: 299,
@@ -948,6 +982,10 @@ async function main() {
           priceCents: t.priceCents,
           owned: owned.has(t.id),
           paymentReady: Boolean(links[t.id]),
+          expiresAt: testAccess[t.id] ? testAccess[t.id].expiresAt : null,
+          accessType: testAccess[t.id] ? testAccess[t.id].accessType : null,
+          bundleExpiresAt: testAccess[t.id] && testAccess[t.id].accessType === 'bundle' ? testAccess[t.id].expiresAt : null,
+          bundleId: db.bundleIdForDivision(t.division),
         })),
       });
     })
@@ -972,6 +1010,11 @@ async function main() {
         if (!p) continue;
         const attempts = await db.getMockAttempts(req.user.username, test.id);
         const latest = attempts[0] || null;
+        // Access expiry: single purchase 1 month from its purchase,
+        // bundle purchase 6 months from the bundle purchase, later of
+        // the two when both exist. Null when no usable purchase date
+        // exists (access stays open, see mockAccessExpiry).
+        const access = await db.mockAccessExpiry(req.user.username, test.id);
         out.push({
           id: test.id,
           division: test.division,
@@ -979,10 +1022,13 @@ async function main() {
           testNumber: test.testNumber,
           title: test.title,
           purchasedAt: p.purchased_at,
+          expiresAt: access ? access.expiresAt : null,
+          accessType: access ? access.accessType : null,
           attempts: attempts.length,
           lastScore: latest ? latest.score : null,
           lastElapsedSeconds: latest ? latest.elapsedSeconds : null,
           history: attempts.map((a) => ({
+            id: a.id,
             submittedAt: a.submittedAt,
             score: a.score,
             elapsedSeconds: a.elapsedSeconds,
@@ -990,10 +1036,24 @@ async function main() {
         });
       }
       const bundlesOwned = {};
+      const bundleExpiresAt = {};
       for (const b of db.BUNDLES) {
         bundlesOwned[b.id] = await db.hasBundlePurchase(req.user.username, b.division);
+        bundleExpiresAt[b.id] = bundlesOwned[b.id]
+          ? await db.mockBundleExpiry(req.user.username, b.id)
+          : null;
       }
-      res.json({ ok: true, tests: out, bundlesOwned, bundleOwned: Object.values(bundlesOwned).some(Boolean) });
+      // bundles array: same bundle facts in the shape the portal UI reads
+      // (loadMyMocks expects data.bundles with owned + bundleExpiresAt).
+      const bundles = db.BUNDLES.map((b) => ({
+        id: b.id,
+        division: b.division,
+        title: b.title,
+        owned: bundlesOwned[b.id],
+        bundleExpiresAt: bundleExpiresAt[b.id],
+        expiresAt: bundleExpiresAt[b.id],
+      }));
+      res.json({ ok: true, tests: out, bundles, bundlesOwned, bundleExpiresAt, bundleOwned: Object.values(bundlesOwned).some(Boolean) });
     })
   );
 
@@ -1077,6 +1137,19 @@ async function main() {
       if (!(await db.ownsMockTest(req.user.username, id))) {
         return fail(res, 403, 'Buy this mock test first, it costs $2.99 (or $25 for your division bundle, all 10 tests).');
       }
+      // Access expiry: a single purchase lasts 1 month from purchase, a
+      // bundle purchase 6 months. Expired access is blocked; the buyer
+      // can buy the test again from the shop. A test with no usable
+      // purchase date stays open (see mockAccessExpiry).
+      const access = await db.mockAccessExpiry(req.user.username, id);
+      if (access && Date.now() > access.expiresAtMs) {
+        return res.status(403).json({
+          ok: false,
+          error: 'access-expired',
+          expiresAt: access.expiresAt,
+          buyUrl: '/#mock-tests',
+        });
+      }
       let sess = await db.findMockSession(req.user.username, id, true);
       if (sess && Date.parse(sess.ends_at) <= Date.now()) {
         sess = await autoSubmitMock(sess, id);
@@ -1155,6 +1228,44 @@ async function main() {
       const attempts = await db.getMockAttempts(req.user.username, id);
       payload.attempts = attempts.length;
       res.json(payload);
+    })
+  );
+
+  // Review one submitted mock attempt: the student's own answers next
+  // to the correct answers and workings. Only the owning student may
+  // fetch it; any other attempt id (or another student's attempt) is
+  // a 404, so attempt ids cannot be used to probe other students.
+  app.get(
+    '/api/mock-tests/:id/attempts/:attemptId',
+    requireLogin,
+    ah(async (req, res) => {
+      const id = String(req.params.id);
+      const attemptId = Number(req.params.attemptId);
+      if (!Number.isInteger(attemptId)) return fail(res, 404, 'Attempt not found.');
+      const sess = await db.findMockSessionById(attemptId);
+      if (!sess || sess.username !== req.user.username || sess.mock_test_id !== id || !sess.submitted_at) {
+        return fail(res, 404, 'Attempt not found.');
+      }
+      const answers = parseAnswersJson(sess.answers_json);
+      const problems = await db.getMockProblems(id);
+      res.json({
+        ok: true,
+        attempt: {
+          id: sess.id,
+          submittedAt: sess.submitted_at,
+          score: sess.score,
+          elapsedSeconds: sess.elapsed_seconds,
+        },
+        problems: problems.map((p) => ({
+          number: p.problemNumber,
+          prompt: p.prompt,
+          options: JSON.parse(p.optionsJson),
+          correctAnswer: p.correctAnswer,
+          working: p.working || '',
+          // answers_json stores the option text the student chose.
+          yourAnswer: answers[String(p.problemNumber)] || null,
+        })),
+      });
     })
   );
 
@@ -1669,7 +1780,15 @@ async function main() {
         division: d.id,
         grades: d.grades,
         label: d.label,
+        // Medal review stays top-3-only (gold/silver/bronze still wait
+        // for Anderson's review before publishing).
         top3: entries.filter((e) => e.place <= 3),
+        // Full standings for the division: every prize-eligible
+        // submitted student, in place order. The public standings
+        // endpoint already returns the full list; the Results review
+        // tab used to return top 3 only, so the organizer could not
+        // see the full list they were about to publish.
+        entries,
         submittedEligible: entries.length,
       };
     });
@@ -1677,7 +1796,9 @@ async function main() {
 
   // What the organizer reviews before publishing: the computed top 3
   // per division (prize-eligible students only — disqualified students
-  // never appear here) plus whether results are already published.
+  // never appear here) for the medal review, PLUS the full standings
+  // list per division (entries) that publishing will make public, plus
+  // whether results are already published.
   app.get(
     '/api/organizer/results',
     requireOrganizer,
