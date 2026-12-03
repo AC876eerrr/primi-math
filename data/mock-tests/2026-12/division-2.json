@@ -104,7 +104,7 @@
           ],
           "problemNumber": 8,
           "prompt": "How many ordered pairs (a, b) of positive integers satisfy a + b = 20 and ab is a perfect square?",
-          "working": "Let g = gcd(a, b). Then a = g s² and b = g t² for coprime positive integers s and t, since ab is a square. So g(s² + t²) = 20. The coprime pairs (s, t) with s² + t² dividing 20 are (1, 1) with sum 2, giving g = 10 and (a, b) = (10, 10); (1, 2) with sum 5, giving g = 4 and (a, b) = (4, 16) or (16, 4); and (1, 3) with sum 10, giving g = 2 and (a, b) = (2, 18) or (18, 2). No other coprime pair works, so there are 1 + 2 + 2 = 5 pairs."
+          "working": "Let g = gcd(a, b). Write a = g s² and b = g t² with s and t coprime positive integers: this is possible because ab is a perfect square, so after removing the common factor g, the remaining coprime factors u = a/g and v = b/g multiply to a square and must each be a square. So g(s² + t²) = 20, and s² + t² must be a divisor of 20. Checking coprime pairs, the only values of s² + t² that divide 20 are 2 from (1, 1), 5 from (1, 2), and 10 from (1, 3). These give g = 10 and (a, b) = (10, 10); g = 4 and (a, b) = (4, 16) or (16, 4); and g = 2 and (a, b) = (2, 18) or (18, 2). No other coprime pair works, so there are 1 + 2 + 2 = 5 pairs."
         },
         {
           "problemNumber": 9,
@@ -140,7 +140,7 @@
             "620"
           ],
           "correctAnswer": "615",
-          "working": "Count pairs by their sum. For the first two digits (a from 1 to 9, b from 0 to 9) the counts for sums 1 through 18 are 1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 8, 7, 6, 5, 4, 3, 2, 1. For the last two digits (both 0 to 9) the counts for sums 0 through 18 are 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1. Multiplying the matching counts and adding over all sums gives 615."
+          "working": "Count pairs by their sum. For the first two digits (a from 1 to 9, b from 0 to 9) the counts for sums 1 through 18 are 1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 8, 7, 6, 5, 4, 3, 2, 1. For the last two digits (both 0 to 9) the counts for sums 0 through 18 are 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1. For each sum s, multiply the two counts and add over all s. The products for s = 1 to 18 are 2, 6, 12, 20, 30, 42, 56, 72, 90, 81, 64, 49, 36, 25, 16, 9, 4, 1, and their sum is 615."
         },
         {
           "correctAnswer": "2√6",
@@ -164,7 +164,7 @@
             "5"
           ],
           "correctAnswer": "3",
-          "working": "By the lifting-the-exponent lemma for p = 2, v₂(3²⁰²⁶ − 1) = v₂(3 − 1) + v₂(3 + 1) + v₂(2026) − 1 = 1 + 2 + 1 − 1 = 3. So the largest power of 2 dividing 3²⁰²⁶ − 1 is 2³."
+          "working": "Write 3²⁰²⁶ − 1 = 9¹⁰¹³ − 1, and factor it as (9 − 1)(9¹⁰¹² + 9¹⁰¹¹ + ··· + 9 + 1). The first factor is 8 = 2³. The second factor is a sum of 1013 terms, each a power of 9 and hence odd, and the sum of an odd number of odd terms is odd, so it contributes no factor of 2. Therefore the exact power of 2 dividing 3²⁰²⁶ − 1 is 2³."
         },
         {
           "problemNumber": 14,
@@ -218,7 +218,7 @@
             "290"
           ],
           "correctAnswer": "286",
-          "working": "Factor: n² + 4n + 3 = (n + 1)(n + 3). This is divisible by 7 exactly when n ≡ 6 or n ≡ 4 (mod 7). Up to 1000 there are 143 values with n ≡ 4 (mod 7) and 143 with n ≡ 6 (mod 7), for 286 in all."
+          "working": "Factor: n² + 4n + 3 = (n + 1)(n + 3). This is divisible by 7 exactly when 7 divides n + 1 or n + 3, that is when n ≡ 6 or n ≡ 4 (mod 7). The values with n ≡ 4 (mod 7) up to 1000 are 4, 11, ..., 999, which is (999 − 4)/7 + 1 = 143 values. The values with n ≡ 6 (mod 7) are 6, 13, ..., 998, also (998 − 6)/7 + 1 = 143 values. The total is 143 + 143 = 286."
         },
         {
           "problemNumber": 3,
@@ -266,7 +266,7 @@
             "1/2"
           ],
           "correctAnswer": "37/72",
-          "working": "Count ordered triples with each side less than the sum of the other two. Grouping by the largest value: largest 1 gives 1 triple, largest 2 gives 4, largest 3 gives 10, largest 4 gives 19, largest 5 gives 31, and largest 6 gives 46. The total is 111 favourable triples out of 216, so the probability is 111/216 = 37/72."
+          "working": "Sort the three dice so the largest is m. The other two dice a and b are at most m, and the triangle conditions reduce to a + b > m, since a + m > b and b + m > a are automatic when m is the largest. Count triples with largest exactly m. If exactly one die shows m, the other two are below m and sum to more than m: there are (m − 1)(m − 2)/2 such pairs, and 3 choices for which die is m. If exactly two dice show m, there are 3(m − 1) triples. If all three show m, there is 1 triple. So the count for largest m is 3(m − 1)(m − 2)/2 + 3(m − 1) + 1. This gives 1, 4, 10, 19, 31, 46 for m = 1, 2, 3, 4, 5, 6, for a total of 111 favourable triples out of 216, so the probability is 111/216 = 37/72."
         },
         {
           "correctAnswer": "64",
@@ -374,7 +374,7 @@
           ],
           "problemNumber": 15,
           "prompt": "A polygon has vertices (0, 0), (6, 0), (6, 4), (3, 6), and (0, 4) in order. How many lattice points lie strictly inside the polygon?",
-          "working": "By the shoelace formula the area is (1/2)|0 · 0 + 6 · 4 + 6 · 6 + 3 · 4 + 0 · 0 − (0 · 6 + 0 · 6 + 4 · 3 + 6 · 0 + 4 · 0)| = (1/2)(72 − 12) = 30. The boundary points on the five edges number 6, 4, 1, 1, and 4, for B = 16 in all, using gcd of the edge steps for the slanted edges. By Pick's theorem, 30 = I + 16/2 − 1, so I = 30 − 8 + 1 = 23."
+          "working": "By the shoelace formula the area is (1/2)|0 · 0 + 6 · 4 + 6 · 6 + 3 · 4 + 0 · 0 − (0 · 6 + 0 · 6 + 4 · 3 + 6 · 0 + 4 · 0)| = (1/2)(72 − 12) = 30. Count boundary points edge by edge, using the gcd of the coordinate steps on each edge: (0, 0) to (6, 0) gives 6, (6, 0) to (6, 4) gives 4, (6, 4) to (3, 6) gives gcd(3, 2) = 1, (3, 6) to (0, 4) gives gcd(3, 2) = 1, and (0, 4) to (0, 0) gives 4, for B = 16 in all. By Pick's theorem, 30 = I + 16/2 − 1, so I = 30 − 8 + 1 = 23."
         }
       ]
     },
@@ -476,7 +476,7 @@
             "−1"
           ],
           "correctAnswer": "−1",
-          "working": "Write z = cos θ + i sin θ. Then z + 1/z = 2 cos θ = 1, so cos θ = 1/2. Also z²⁰²⁶ + 1/z²⁰²⁶ = 2 cos(2026θ). Since 2026θ ≡ 4θ (mod 2π) when cos θ = 1/2 and θ = ±π/3, we get 2 cos(4π/3) = 2 · (−1/2) = −1."
+          "working": "Write z = cos θ + i sin θ. Then z + 1/z = 2 cos θ = 1, so cos θ = 1/2 and θ = π/3 or θ = −π/3. In either case 6θ is a multiple of 2π. Since 2026 = 6 · 337 + 4, we have 2026θ = 337 · 6θ + 4θ, so 2026θ differs from 4θ by a multiple of 2π. Hence z²⁰²⁶ + 1/z²⁰²⁶ = 2 cos(2026θ) = 2 cos(4θ) = 2 cos(4π/3) = 2 · (−1/2) = −1."
         },
         {
           "problemNumber": 9,
@@ -590,7 +590,7 @@
             "30"
           ],
           "correctAnswer": "26",
-          "working": "Without the restriction there are C(9, 3) = 84 ways. Let Aᵢ be the event that box i holds exactly 2 balls. Then |Aᵢ| = C(7, 2) = 21, |Aᵢ ∩ Aⱼ| = 5, and |Aᵢ ∩ Aⱼ ∩ Aₖ| = 1. By inclusion-exclusion, 4 · 21 − 6 · 5 + 4 · 1 = 58 placements have some box with 2 balls, leaving 84 − 58 = 26."
+          "working": "Without the restriction there are C(9, 3) = 84 ways to put 10 identical balls into 4 distinct nonempty boxes, by stars and bars after giving each box one ball. Let Aᵢ be the event that box i holds exactly 2 balls. If box i holds 2, the other 8 balls go into the other 3 boxes with none empty, giving C(7, 2) = 21 ways, so |Aᵢ| = 21. If two boxes each hold 2, the remaining 6 balls go into the other 2 boxes with none empty, giving 5 ways, so |Aᵢ ∩ Aⱼ| = 5. If three boxes each hold 2, the last box holds the remaining 4 balls, giving 1 way. By inclusion-exclusion, 4 · 21 − 6 · 5 + 4 · 1 = 58 placements have some box with 2 balls, leaving 84 − 58 = 26."
         },
         {
           "problemNumber": 3,
@@ -650,7 +650,7 @@
             "50 · 2⁵⁰ − 2"
           ],
           "correctAnswer": "49 · 2⁵¹ + 2",
-          "working": "Let S = Σ k2ᵏ for k = 1 to 50. Then 2S = Σ k2ᵏ⁺¹ = Σ (k − 1)2ᵏ for k = 2 to 51, so S − 2S = 2 + Σ 2ᵏ (k = 2 to 50) − 50 · 2⁵¹, giving −S = 2⁵¹ − 2 − 50 · 2⁵¹, hence S = 49 · 2⁵¹ + 2."
+          "working": "Let S = Σ k2ᵏ for k = 1 to 50. Then 2S = Σ k2ᵏ⁺¹ for k = 1 to 50. Shifting the index by setting j = k + 1 gives 2S = Σ (j − 1)2ʲ for j = 2 to 51. Subtracting, the terms for j = 2 to 50 leave one copy of 2ʲ each: S − 2S = 1 · 2¹ + Σ 2ʲ (j = 2 to 50) − 50 · 2⁵¹ = 2 + (2⁵¹ − 4) − 50 · 2⁵¹ = −49 · 2⁵¹ − 2. Hence S = 49 · 2⁵¹ + 2."
         },
         {
           "problemNumber": 8,
@@ -686,7 +686,7 @@
           ],
           "problemNumber": 10,
           "prompt": "In how many ways can 12 be written as a sum of positive integers, where the order of the terms does not matter? For example, 12 = 5 + 4 + 3 and 12 = 3 + 4 + 5 count as the same way.",
-          "working": "Count the partitions of 12 by the number of parts. With 1 part there is 1 way, with 2 parts there are 6 ways, with 3 parts there are 12 ways, with 4 parts there are 15 ways, with 5 parts there are 13 ways, with 6 parts there are 11 ways, with 7 parts there are 7 ways, with 8 parts there are 5 ways, with 9 parts there are 3 ways, with 10 parts there are 2 ways, with 11 parts there is 1 way, and with 12 parts there is 1 way. For example, the 6 partitions into 2 parts are 11 + 1, 10 + 2, 9 + 3, 8 + 4, 7 + 5, and 6 + 6. Adding all the counts gives 1 + 6 + 12 + 15 + 13 + 11 + 7 + 5 + 3 + 2 + 1 + 1 = 77."
+          "working": "Count the partitions of 12 by the number of parts. Subtracting 1 from each part turns a partition of 12 into k parts into a partition of 12 − k into at most k parts, and this is reversible, so we count partitions of 12 − k with largest part at most k. For k = 1, partitions of 11 into 1 part: 1. For k = 2, partitions of 10 with parts at most 2: 6. For k = 3, partitions of 9 with parts at most 3: 3+3+3, 3+3+2+1, 3+3+1+1+1, 3+2+2+2, 3+2+2+1+1, 3+2+1+1+1+1, 3+1+1+1+1+1+1, 2+2+2+2+1, 2+2+2+1+1+1, 2+2+1+1+1+1+1, 2+1+1+1+1+1+1+1, 1+1+1+1+1+1+1+1+1, which is 12. Continuing the same listing gives 15, 13, 11, 7, 5, 3, 2, 1, 1 for k = 4, 5, 6, 7, 8, 9, 10, 11, 12. Adding all the counts gives 1 + 6 + 12 + 15 + 13 + 11 + 7 + 5 + 3 + 2 + 1 + 1 = 77."
         },
         {
           "problemNumber": 11,
@@ -734,7 +734,7 @@
             "45"
           ],
           "correctAnswer": "49",
-          "working": "Let the first digit be a ∈ {2, 4, 6, 8} and the others be b, c, d ∈ {0, 2, 4, 6, 8}. Writing b = 2b′, c = 2c′, d = 2d′, the counts are: a = 2 needs b′ + c′ + d′ = 5 (18 ways), a = 4 needs sum 4 (15 ways), a = 6 needs sum 3 (10 ways), a = 8 needs sum 2 (6 ways). The total is 18 + 15 + 10 + 6 = 49."
+          "working": "Let the first digit be a in {2, 4, 6, 8} and write the other digits as 2b′, 2c′, 2d′ with b′, c′, d′ in {0, 1, 2, 3, 4}. The digits sum to 12, so a/2 + b′ + c′ + d′ = 6. If a = 2, then b′ + c′ + d′ = 5: stars and bars gives C(7, 2) = 21 solutions, but 3 of them have one variable equal to 5, which is not allowed, leaving 18. If a = 4, the sum is 4: C(6, 2) = 15 solutions, and no variable can exceed 4. If a = 6, the sum is 3: C(5, 2) = 10. If a = 8, the sum is 2: C(4, 2) = 6. The total is 18 + 15 + 10 + 6 = 49."
         },
         {
           "problemNumber": 15,
@@ -788,7 +788,7 @@
             "0"
           ],
           "correctAnswer": "1/2",
-          "working": "Let P(x) = x³ − 3x² + x + 5. Then Σ 1/(r − 1) = −P′(1)/P(1). We have P(1) = 1 − 3 + 1 + 5 = 4 and P′(x) = 3x² − 6x + 1, so P′(1) = −2. Hence the sum is −(−2)/4 = 1/2."
+          "working": "The sum is [(s − 1)(t − 1) + (r − 1)(t − 1) + (r − 1)(s − 1)] / [(r − 1)(s − 1)(t − 1)]. Expanding the numerator gives (rs + st + tr) − 2(r + s + t) + 3. By Vieta, r + s + t = 3 and rs + st + tr = 1, so the numerator is 1 − 6 + 3 = −2. The denominator is (r − 1)(s − 1)(t − 1) = −P(1), where P(x) = x³ − 3x² + x + 5, and P(1) = 1 − 3 + 1 + 5 = 4, so the denominator is −4. Hence the sum is (−2)/(−4) = 1/2."
         },
         {
           "problemNumber": 4,
@@ -860,7 +860,7 @@
             "11"
           ],
           "correctAnswer": "12",
-          "working": "The squares must be 49 + 1 + 0, 25 + 25 + 0, or 25 + 16 + 9. These give digit sets {7, 1, 0} with 4 arrangements, {5, 5, 0} with 2 arrangements, and {5, 4, 3} with 6 arrangements. The total is 4 + 2 + 6 = 12."
+          "working": "Look at the largest squared digit. If a digit is 7, its square is 49 and the other two squares sum to 1, giving digits 1 and 0. If the largest digit is 6, its square is 36 and the other two squares would have to sum to 14, which is impossible: the possible sums of two squares from 0, 1, 4, 9 are 0, 1, 2, 4, 5, 8, 9, 10, 13, 18. If the largest digit is 5, its square is 25 and the other two squares sum to 25, giving 25 + 0 or 16 + 9. If every digit is at most 4, the sum of squares is at most 48, too small. So the digit sets are {7, 1, 0} with 4 arrangements, {5, 5, 0} with 2 arrangements, and {5, 4, 3} with 6 arrangements, for a total of 4 + 2 + 6 = 12."
         },
         {
           "problemNumber": 10,
@@ -872,7 +872,7 @@
             "√3"
           ],
           "correctAnswer": "0",
-          "working": "We need f(x) to be a root of f, that is f(x) ∈ {0, √3, −√3}. Each of the equations x³ − 3x = 0, x³ − 3x = √3, and x³ − 3x = −√3 has three real roots (since x³ − 3x ranges between −2 and 2 on its local extrema). In each cubic the x² coefficient is 0, so the roots sum to 0, and the total sum over all nine roots is 0."
+          "working": "We need f(x) to be a root of f. Since f(x) = x³ − 3x = x(x − √3)(x + √3), the roots are 0, √3, and −√3, so we solve f(x) = 0, f(x) = √3, and f(x) = −√3. The function f has a local maximum of 2 at x = −1 and a local minimum of −2 at x = 1, so the equation f(x) = c has three distinct real roots whenever −2 < c < 2. This holds for c = 0, √3, and −√3, giving nine real roots in all. In each cubic x³ − 3x − c = 0 the x² coefficient is 0, so by Vieta the three roots sum to 0. The total sum over all nine roots is 0 + 0 + 0 = 0."
         },
         {
           "problemNumber": 11,
@@ -884,7 +884,7 @@
             "1 + √3"
           ],
           "correctAnswer": "1 + √5",
-          "working": "Let the diagonal be d. In the pentagon, Ptolemy's theorem applied to the quadrilateral formed by two adjacent sides and two diagonals gives d² = 2d + 4. Solving d² − 2d − 4 = 0 with d > 0 gives d = 1 + √5."
+          "working": "Label the pentagon ABCDE in order, so AB = BC = CD = DE = EA = 2 and every diagonal has the same length; call it d. Consider the quadrilateral ABCD. Its sides are AB = 2, BC = 2, CD = 2, and DA = d, and its diagonals are AC = d and BD = d. Ptolemy's theorem for the cyclic quadrilateral ABCD gives AC · BD = AB · CD + BC · DA, that is d² = 2 · 2 + 2 · d = 4 + 2d. Solving d² − 2d − 4 = 0 with d > 0 gives d = 1 + √5."
         },
         {
           "correctAnswer": "50",
@@ -908,7 +908,7 @@
             "2"
           ],
           "correctAnswer": "4",
-          "working": "Checking y = 1, ..., 8, the value 196 − 3y² is a perfect square only for y = 3 (giving x = 13), y = 5 (x = 11), y = 7 (x = 7), and y = 8 (x = 2). There are 4 pairs."
+          "working": "Since 3y² < 196, we have y² < 65.33..., so y ≤ 8. Checking y = 1, ..., 8, the value 196 − 3y² is a perfect square only for y = 3 (giving x² = 169, x = 13), y = 5 (x² = 121, x = 11), y = 7 (x² = 49, x = 7), and y = 8 (x² = 4, x = 2). There are 4 pairs."
         },
         {
           "problemNumber": 14,
@@ -986,7 +986,7 @@
             "196"
           ],
           "correctAnswer": "196",
-          "working": "Translate one diagonal so that it starts at the end of the other base: the two diagonals and the sum of the bases form a right isosceles triangle with legs equal to the diagonal length and hypotenuse 8 + 20 = 28. The height of the trapezoid equals half the sum of the bases, 14. So the area is (8 + 20)/2 · 14 = 196."
+          "working": "Let the diagonals meet at right angles. Translate one diagonal so that it starts at the end of the other base. The two diagonals and the two bases then form a triangle whose base is 8 + 20 = 28 and whose other two sides are the diagonals. Since the diagonals are perpendicular and equal in an isosceles trapezoid, this is a right isosceles triangle with hypotenuse 28. Its altitude to the hypotenuse is half the hypotenuse, 14, because the altitude splits it into two smaller right isosceles triangles with legs 14. That altitude is the height of the trapezoid, since the translated diagonal is parallel to the original one and the distance between the bases is unchanged. So the height is 14 and the area is (8 + 20)/2 · 14 = 14 · 14 = 196."
         },
         {
           "correctAnswer": "36",
@@ -1058,7 +1058,7 @@
             "33/8"
           ],
           "correctAnswer": "31/8",
-          "working": "Combining over the common denominator (α + 1)(β + 1) = αβ + α + β + 1 = 2 + 5 + 1 = 8, the numerator is α²(β + 1) + β²(α + 1) = αβ(α + β) + (α² + β²) = 2 · 5 + 21 = 31. So the value is 31/8."
+          "working": "By Vieta, α + β = 5 and αβ = 2. The common denominator is (α + 1)(β + 1) = αβ + α + β + 1 = 2 + 5 + 1 = 8. The numerator is α²(β + 1) + β²(α + 1) = α²β + α² + αβ² + β² = αβ(α + β) + (α² + β²). Now α² + β² = (α + β)² − 2αβ = 25 − 4 = 21, so the numerator is 2 · 5 + 21 = 31. Hence the value is 31/8."
         },
         {
           "problemNumber": 11,
@@ -1070,7 +1070,7 @@
             "156/13"
           ],
           "correctAnswer": "144/13",
-          "working": "Let T be a point of tangency. Then OT = 5, OP = 13, and PT = √(169 − 25) = 12. The chord of contact is perpendicular to OP at a point Q with OQ · OP = OT², so OQ = 25/13. Hence PQ = 13 − 25/13 = 144/13."
+          "working": "Let T be a point of tangency and let Q be where the chord of contact meets OP. Since OT is a radius to a point of tangency, angle OTP is a right angle, so PT = √(OP² − OT²) = √(169 − 25) = 12. The chord of contact is perpendicular to OP, so triangle OTQ is right angled at Q and similar to triangle OPT, since they share the angle at O. Hence OQ/OT = OT/OP, so OQ = OT²/OP = 25/13. Therefore PQ = OP − OQ = 13 − 25/13 = 144/13."
         },
         {
           "problemNumber": 12,
@@ -1184,7 +1184,7 @@
             "10"
           ],
           "correctAnswer": "14",
-          "working": "Let k = ⌊√n⌋ and m = ⌊∛n⌋. For n < 169 we have k ≤ 12 and m ≤ 5, and the equation needs n ≥ 10(k + m) while n < (k + 1)²; this is impossible for every k ≤ 12. For k = 13, n ranges over 169 to 195 with m = 5, and ⌊n/10⌋ = 18 exactly for n = 180, ..., 189 (10 values). For k = 14, n ranges over 196 to 200 with m = 5, and ⌊n/10⌋ = 19 exactly for n = 196, ..., 199 (4 values). The total is 14."
+          "working": "Let k = ⌊√n⌋ and m = ⌊∛n⌋. The equation ⌊n/10⌋ = k + m means n ≥ 10(k + m). Since n ≥ 1 we have m ≥ 1, so n ≥ 10k + 10. Also n < (k + 1)², since k = ⌊√n⌋. Combining gives 10k + 10 < (k + 1)² = k² + 2k + 1, so k² − 8k − 9 > 0, which means (k − 9)(k + 1) > 0, so k > 9. For n < 169 we have k ≤ 12, so only k = 10, 11, 12 are possible, and none works. If k = 10 then n is from 100 to 120 and m = 4, since 4³ = 64 ≤ n < 125 = 5³, so k + m = 14, but ⌊n/10⌋ = 14 needs n from 140 to 149. If k = 11 then n is from 121 to 143 and m = 5, so k + m = 16, but ⌊n/10⌋ = 16 needs n from 160 to 169. If k = 12 then n is from 144 to 168 and m = 5, so k + m = 17, but ⌊n/10⌋ = 17 needs n from 170 to 179. For k = 13, n ranges over 169 to 195 with m = 5, and ⌊n/10⌋ = 18 exactly for n = 180, ..., 189 (10 values). For k = 14, n ranges over 196 to 200 with m = 5, and ⌊n/10⌋ = 19 exactly for n = 196, ..., 199 (4 values). The total is 10 + 4 = 14."
         },
         {
           "problemNumber": 6,
@@ -1268,7 +1268,7 @@
             "8"
           ],
           "correctAnswer": "8",
-          "working": "We need n² ≡ −1 (mod 5) and n² ≡ −1 (mod 13). Modulo 5 this gives n ≡ ±2, and modulo 13 it gives n ≡ ±5. The smallest positive integer satisfying both is n = 8, since 8 ≡ −2 (mod 5) and 8 ≡ −5 (mod 13), and indeed 8² + 1 = 65."
+          "working": "We need n² ≡ −1 (mod 5) and n² ≡ −1 (mod 13). Modulo 5 the squares are 0, 1, 4, 4, 1, so n² ≡ −1 ≡ 4 (mod 5) gives n ≡ 2 or 3 (mod 5). Modulo 13, n² ≡ −1 ≡ 12 (mod 13) gives n ≡ 5 or 8 (mod 13), since 5² = 25 ≡ 12 and 8² = 64 ≡ 12 (mod 13). The positive integers with n ≡ 2 or 3 (mod 5) are 2, 3, 7, 8, ... . Checking them modulo 13: 2, 3, and 7 are neither 5 nor 8, but 8 ≡ −5 (mod 13). So n = 8 is the first that works, and indeed 8² + 1 = 65."
         },
         {
           "problemNumber": 13,
@@ -1604,7 +1604,7 @@
             "60"
           ],
           "correctAnswer": "54",
-          "working": "Let the digits be a, b, c with a = b + c. The pair (b, c) can have sum at most 9 (since a ≤ 9) and at least 1 (since a ≥ 1). The number of pairs of digits with sum at most 9 is C(11, 2) = 55, and removing (0, 0) leaves 54."
+          "working": "Let the digits be a, b, c with a = b + c. Since a is a digit, b + c ≤ 9, and since a ≥ 1, b + c ≥ 1. Count the pairs (b, c) by their sum s = b + c. For a fixed sum s there are s + 1 pairs: (0, s), (1, s − 1), ..., (s, 0). So the number of pairs with sum from 1 to 9 is 2 + 3 + ··· + 10 = 54. Each such pair gives one number, since a is then fixed as b + c. So there are 54 such numbers."
         },
         {
           "problemNumber": 10,
@@ -1838,7 +1838,7 @@
             "5"
           ],
           "correctAnswer": "7",
-          "working": "The equation gives 12(y − x) = xy. Writing d = y − x > 0, we get x(x + d) = 12d, so d = x²/(12 − x), which needs x < 12 and 12 − x dividing x². This works for x = 3, 4, 6, 8, 9, 10, 11, giving y = 4, 6, 12, 24, 36, 60, 132: 7 pairs."
+          "working": "Since 1/x > 1/y, we have y > x. The equation gives (y − x)/(xy) = 1/12, so 12(y − x) = xy. Write d = y − x > 0. Then 12d = x(x + d), so 12d − xd = x², giving d(12 − x) = x², or d = x²/(12 − x). Since d > 0, we need x < 12, and 12 − x must divide x². Checking x = 1, ..., 11: x = 1 gives 1/11, x = 2 gives 4/10, x = 3 gives 9/9 = 1, x = 4 gives 16/8 = 2, x = 5 gives 25/7, x = 6 gives 36/6 = 6, x = 7 gives 49/5, x = 8 gives 64/4 = 16, x = 9 gives 81/3 = 27, x = 10 gives 100/2 = 50, x = 11 gives 121/1 = 121. The integer values are d = 1, 2, 6, 16, 27, 50, 121, giving y = x + d = 4, 6, 12, 24, 36, 60, 132. So there are 7 pairs."
         },
         {
           "correctAnswer": "265",
@@ -1850,7 +1850,7 @@
           ],
           "problemNumber": 14,
           "prompt": "How many positive integers n ≤ 50000 have no prime factor greater than 5?",
-          "working": "Such a number has the form 2ᵃ3ᵇ5ᶜ with a, b, c ≥ 0. Count by the exponent c of 5. For c = 0, count the pairs (a, b) with 2ᵃ3ᵇ ≤ 50000: as a runs from 0 to 15, the numbers of choices for b are 10, 10, 9, 8, 8, 7, 7, 6, 5, 5, 4, 3, 3, 2, 2, 1, totaling 90. For c = 1, count 2ᵃ3ᵇ ≤ 10000: as a runs from 0 to 13, the counts are 9, 8, 8, 7, 6, 6, 5, 4, 4, 3, 3, 2, 1, 1, totaling 67. For c = 2, count 2ᵃ3ᵇ ≤ 2000: the counts are 7, 7, 6, 6, 5, 4, 4, 3, 2, 2, 1, totaling 47. For c = 3, count 2ᵃ3ᵇ ≤ 400: the counts are 6, 5, 5, 4, 3, 3, 2, 2, 1, totaling 31. For c = 4, count 2ᵃ3ᵇ ≤ 80: the counts are 4, 4, 3, 3, 2, 1, 1, totaling 18. For c = 5, count 2ᵃ3ᵇ ≤ 16: the counts are 3, 2, 2, 1, 1, totaling 9. For c = 6, count 2ᵃ3ᵇ ≤ 3: the counts are 2, 1, totaling 3. No larger c is possible, since 5⁷ = 78125 > 50000. Adding the cases gives 90 + 67 + 47 + 31 + 18 + 9 + 3 = 265."
+          "working": "Such a number has the form 2ᵃ 3ᵇ 5ᶜ with a, b, c ≥ 0. Count by the exponent c of 5. For a fixed c, write N = 50000/5ᶜ. For each b, the exponent a can be 0, 1, ..., A, where A is the largest exponent with 2ᴬ ≤ N/3ᵇ, so there are A + 1 choices for a. For c = 0, N = 50000, and for b = 0, ..., 9 the largest powers of 2 not exceeding N/3ᵇ are 2¹⁵, 2¹⁴, 2¹², 2¹⁰, 2⁹, 2⁷, 2⁶, 2⁴, 2², 2¹, giving 16 + 15 + 13 + 11 + 10 + 8 + 7 + 5 + 3 + 2 = 90 numbers. For c = 1, N = 10000, and for b = 0, ..., 8 the largest powers are 2¹³, 2¹¹, 2¹⁰, 2⁸, 2⁶, 2⁵, 2³, 2², 2⁰, giving 14 + 12 + 11 + 9 + 7 + 6 + 4 + 3 + 1 = 67. For c = 2, N = 2000, and for b = 0, ..., 6 the largest powers are 2¹⁰, 2⁹, 2⁷, 2⁶, 2⁴, 2³, 2¹, giving 11 + 10 + 8 + 7 + 5 + 4 + 2 = 47. For c = 3, N = 400, and for b = 0, ..., 5 the largest powers are 2⁸, 2⁷, 2⁵, 2³, 2², 2⁰, giving 9 + 8 + 6 + 4 + 3 + 1 = 31. For c = 4, N = 80, and for b = 0, ..., 3 the largest powers are 2⁶, 2⁴, 2³, 2¹, giving 7 + 5 + 4 + 2 = 18. For c = 5, N = 16, and for b = 0, 1, 2 the largest powers are 2⁴, 2², 2⁰, giving 5 + 3 + 1 = 9. For c = 6, N = 3, and for b = 0, 1 the largest powers are 2¹, 2⁰, giving 2 + 1 = 3. No larger c is possible, since 5⁷ = 78125 > 50000. Adding the cases gives 90 + 67 + 47 + 31 + 18 + 9 + 3 = 265."
         },
         {
           "problemNumber": 15,

@@ -44,7 +44,7 @@
           ],
           "problemNumber": 3,
           "prompt": "Two fair dice are rolled. What is the probability, as a fraction in lowest terms, that the sum of the two numbers is prime and the product of the two numbers is even?",
-          "working": "The prime sums are 2, 3, 5, 7 and 11. Sum 2 gives (1, 1), whose product is odd. Sums 3, 5, 7 and 11 give 2 + 4 + 6 + 2 = 14 pairs with at least one even number. So the probability is 14/36 = 7/18."
+          "working": "The possible prime sums are 2, 3, 5, 7 and 11. Sum 2 gives only (1, 1), whose product is odd, so it does not count. Now list the pairs for each remaining prime sum and check the product is even, which happens when at least one die shows an even number. Sum 3 gives (1, 2) and (2, 1): 2 pairs. Sum 5 gives (1, 4), (2, 3), (3, 2) and (4, 1): 4 pairs. Sum 7 gives (1, 6), (2, 5), (3, 4), (4, 3), (5, 2) and (6, 1): 6 pairs. Sum 11 gives (5, 6) and (6, 5): 2 pairs. Every one of these 14 pairs has at least one even number, so all 14 count. There are 36 pairs in all, so the probability is 14/36 = 7/18."
         },
         {
           "correctAnswer": "14 cm",
@@ -116,7 +116,7 @@
           ],
           "problemNumber": 9,
           "prompt": "Mia walks from the corner of 0th Street and 0th Avenue to the corner of 3rd Street and 3rd Avenue, moving only east along streets or north along avenues, taking a shortest route. The intersection of 1st Street and 1st Avenue is closed, so she cannot pass through it. How many different shortest routes can she take?",
-          "working": "Without the closure there are 6 moves with 3 east, giving 6 × 5 × 4 / (3 × 2 × 1) = 20 routes. Routes through the closed intersection: 2 ways to reach it and 6 ways from it to the end, giving 12 routes. So 20 − 12 = 8 routes avoid it."
+          "working": "A shortest route uses 6 moves, 3 east and 3 north. Choosing which 3 of the 6 moves are east gives 6 × 5 × 4 / (3 × 2 × 1) = 20 routes in all. Now count the routes that pass through the closed intersection at (1, 1). To reach it from (0, 0) takes 2 moves, 1 east and 1 north, in 2 orders. From (1, 1) to (3, 3) takes 4 moves, 2 east and 2 north, and choosing which 2 of the 4 moves are east gives 4 × 3 / 2 = 6 ways. So 2 × 6 = 12 routes go through the closed intersection. The routes that avoid it are 20 − 12 = 8."
         },
         {
           "correctAnswer": "73",
@@ -218,7 +218,7 @@
           ],
           "problemNumber": 2,
           "prompt": "How many five-digit palindromes are divisible by 11?",
-          "working": "Write a five-digit palindrome as abcba, which equals 10001a + 1010b + 100c. Modulo 11, 10001 leaves remainder 2, 1010 leaves remainder 9, which is −2, and 100 leaves remainder 1, so the palindrome is divisible by 11 exactly when 2a − 2b + c leaves remainder 0 on division by 11, that is c is the remainder of 2b − 2a on division by 11. There are 9 × 10 = 90 choices of a and b. The remainder is 10 for exactly 8 of them, namely b − a = 5 with a = 1, 2, 3, 4 and b − a = −6 with a = 6, 7, 8, 9, and for those there is no digit c from 0 to 9 with the right remainder. For the other 82 choices there is exactly one such c. So there are 82 palindromes."
+          "working": "Write a five-digit palindrome as abcba. By the divisibility test for 11, it is divisible by 11 exactly when its alternating digit sum, a − b + c − b + a = 2a − 2b + c, is divisible by 11. So for each choice of a and b, the digit c must satisfy c ≡ 2b − 2a (mod 11). A remainder on division by 11 is one of 0, 1, ..., 10. If the remainder is 0 to 9, exactly one digit c works. If the remainder is 10, no digit c works. The remainder is 10 exactly when 2b − 2a ≡ 10 (mod 11), which means b − a ≡ 5 (mod 11). This happens when b − a = 5, giving a = 1, 2, 3, 4, or when b − a = −6, giving a = 6, 7, 8, 9: 8 pairs in all. There are 9 × 10 = 90 choices of a and b, so 90 − 8 = 82 of them give exactly one working c. So there are 82 palindromes."
         },
         {
           "correctAnswer": "54√3 − 27π square cm",
@@ -278,7 +278,7 @@
           ],
           "problemNumber": 7,
           "prompt": "Nine points are arranged in a 3 by 3 square grid. How many different triangles with vertices at these points have area exactly 1 square unit?",
-          "working": "A triangle has area 1 exactly when twice its area is 2. Group the triangles by the squares of their three side lengths. Triangles with side squares 1, 4 and 5 number 16, triangles with side squares 1, 5 and 8 number 8, and triangles with side squares 2, 2 and 4 number 8. No other side lengths give twice the area equal to 2. The total is 16 + 8 + 8 = 32."
+          "working": "A triangle has area 1 exactly when twice its area is 2. Group the triangles by the squares of their three side lengths. First, side squares 1, 4 and 5: these are right triangles with legs 1 and 2, so the hypotenuse has length √5. A segment of length √5 joins points differing by 1 in one direction and 2 in the other, and there are 8 such segments in the grid. Each is the hypotenuse of exactly 2 such triangles, one on each side, giving 16 triangles. Second, side squares 1, 5 and 8: the side of length 2√2 must be a diagonal of the whole 2 by 2 grid, and there are 2 of those. For each diagonal, the third vertex must sit next to one of its ends, at distance 1 from that end and √5 from the other end, giving 4 choices per diagonal, so 8 triangles. Third, side squares 2, 2 and 4: these are right isosceles triangles with legs √2. Their right angle is at the centre point, which gives 4 triangles, or at an edge midpoint, which gives 4 more, so 8 triangles. No other side lengths give area 1. The total is 16 + 8 + 8 = 32."
         },
         {
           "correctAnswer": "30",
@@ -302,7 +302,7 @@
           ],
           "problemNumber": 9,
           "prompt": "A four digit number has the form 2a3b, where a and b are single digits. The number is divisible by 36. What is the sum of all the possible values of a + b?",
-          "working": "Divisible by 36 means divisible by 4 and by 9. Divisible by 4 means the last two digits 3b form a number divisible by 4, so b is 2 or 6. Divisible by 9 means the digit sum 5 + a + b is a multiple of 9. If b is 2, then a + b is 4 or 13, and a is 2 or 11, so only a equals 2 works, giving a + b equal to 4. If b is 6, then a + b is 4 or 13, and a is minus 2 or 7, so only a equals 7 works, giving a + b equal to 13. The possible values of a + b are 4 and 13, and their sum is 17."
+          "working": "Divisible by 36 means divisible by 4 and by 9. Divisible by 4 means the last two digits 3b form a number divisible by 4. The numbers 30 to 39 divisible by 4 are 32 and 36, so b is 2 or 6. Divisible by 9 means the digit sum 2 + a + 3 + b = 5 + a + b is a multiple of 9. If b is 2, the digit sum is 7 + a, which is a multiple of 9 only for a = 2, since a is a single digit, giving a + b = 4. If b is 6, the digit sum is 11 + a, which is a multiple of 9 only for a = 7, giving a + b = 13. The possible values of a + b are 4 and 13, and their sum is 4 + 13 = 17."
         },
         {
           "correctAnswer": "100",
@@ -500,7 +500,7 @@
           ],
           "problemNumber": 10,
           "prompt": "What is the sum of all three-digit numbers that are divisible by 7 and have a units digit of 4?",
-          "working": "A multiple of 7 ending in 4 is 7 times a number ending in 2. The multiples are 154, 224, 294, 364, 434, 504, 574, 644, 714, 784, 854, 924 and 994: 13 numbers in an arithmetic sequence with first term 154 and last term 994. Their sum is 13 × (154 + 994) / 2 = 13 × 574 = 7462."
+          "working": "A multiple of 7 ends in 4 only when it is 7 times a number ending in 2, because the units digits of the multiples of 7 cycle through 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, and only 7 × 2 = 14 ends in 4. So the multiples are 7 × 22 = 154, 7 × 32 = 224, and so on up to 7 × 142 = 994. They go up in steps of 70, and there are (994 − 154) / 70 + 1 = 13 of them. They form an arithmetic sequence with first term 154 and last term 994, so their sum is 13 × (154 + 994) / 2 = 13 × 574 = 7462."
         },
         {
           "correctAnswer": "$44",
@@ -590,7 +590,7 @@
           ],
           "problemNumber": 2,
           "prompt": "A square has side length 10 cm. Quarter circles of radius 10 cm are drawn inside the square, one centred at each of two opposite corners. What is the area of the region covered by both quarter circles?",
-          "working": "Each quarter circle has area (π × 10²) / 4 = 25π square cm. The two quarter circles together cover 50π square cm, and the part of the square they cover twice is the overlap. The square has area 100, so the overlap is 50π − 100 square cm."
+          "working": "Each quarter circle has area (π × 10²) / 4 = 25π square cm, so the two together have area 50π square cm. The key point is that the two quarter circles cover the whole square: every point of the square is within 10 cm of one of the two opposite corners, since the farthest points from a corner are the other two corners, exactly 10 cm away. So the area covered at least once is the area of the square, 100 square cm. The overlap is the part covered twice, so overlap = 25π + 25π − 100 = 50π − 100 square cm."
         },
         {
           "correctAnswer": "$316.80",
@@ -776,7 +776,7 @@
           ],
           "problemNumber": 2,
           "prompt": "How many 3-digit numbers are divisible by 6 and have digits that add up to 9?",
-          "working": "A number divisible by 6 is even and divisible by 3, and a digit sum of 9 already guarantees divisibility by 3. So count the even 3-digit numbers with digit sum 9: for each hundreds digit from 1 to 9, the tens and units digits must add to 9 minus the hundreds digit, with the units digit even. Counting all cases gives 108, 126, 144, 162, 180, 216, 234, 252, 270, 306, 324, 342, 360, 414, 432, 450, 504, 522, 540, 612, 630, 702, 720, 810 and 900: 25 numbers in all."
+          "working": "A number divisible by 6 is even and divisible by 3, and a digit sum of 9 already guarantees divisibility by 3. So count the even 3-digit numbers with digit sum 9. Let the hundreds digit be h, so the tens and units digits add to 9 − h, and the units digit must be even. For h = 1, the other digits add to 8, and the units digit can be 0, 2, 4, 6 or 8: 5 numbers. For h = 2, they add to 7, and the units digit can be 0, 2, 4 or 6: 4 numbers. For h = 3, they add to 6, and the units digit can be 0, 2, 4 or 6: 4 numbers. For h = 4, they add to 5, and the units digit can be 0, 2 or 4: 3 numbers. For h = 5, they add to 4, and the units digit can be 0, 2 or 4: 3 numbers. For h = 6, they add to 3, and the units digit can be 0 or 2: 2 numbers. For h = 7, they add to 2, and the units digit can be 0 or 2: 2 numbers. For h = 8, they add to 1, and the units digit can only be 0: 1 number. For h = 9, they add to 0, and the units digit can only be 0: 1 number. The total is 5 + 4 + 4 + 3 + 3 + 2 + 2 + 1 + 1 = 25 numbers."
         },
         {
           "correctAnswer": "130 square cm",
@@ -920,7 +920,7 @@
           ],
           "problemNumber": 14,
           "prompt": "Six points are the vertices of a regular hexagon. How many different triangles with all three vertices among these points are isosceles? Count equilateral triangles as isosceles.",
-          "working": "There are C(6,3) = 20 triangles in all. Take the hexagon to have side length 1. The two triangles formed by every other vertex are equilateral, with all sides equal to √3. The six triangles formed by three consecutive vertices have side lengths 1, 1 and √3, so they are isosceles. Every other triangle has side lengths 1, √3 and 2, so it is scalene. Counting equilateral triangles as isosceles, the total is 2 + 6 = 8."
+          "working": "Sort the triangles by the gaps between their vertices as you go around the hexagon. The three gaps always add to 6. If the gaps are 1, 1 and 4, the vertices are three consecutive ones, with side lengths 1, 1 and √3, so the triangle is isosceles. There are 6 such triangles, one for each choice of the middle vertex. If the gaps are 2, 2 and 2, the vertices are every other vertex, giving an equilateral triangle with all sides √3. There are 2 such triangles, and equilateral triangles count as isosceles here. If the gaps are 1, 2 and 3, the side lengths are 1, √3 and 2, so the triangle is scalene. There are 6 choices for the pair of adjacent vertices and 2 choices for the third vertex, giving 12 such triangles. These are all 6 + 2 + 12 = 20 triangles, and the isosceles ones number 6 + 2 = 8."
         },
         {
           "correctAnswer": "27/40 cm",
@@ -974,7 +974,7 @@
           ],
           "problemNumber": 3,
           "prompt": "A triangle has side lengths 5 cm, 12 cm and 13 cm. A circle is drawn inside the triangle so that it touches all three sides. What is the radius of the circle, in cm?",
-          "working": "Since 5 squared plus 12 squared equals 25 plus 144, which is 169, which is 13 squared, the triangle is right angled, with legs 5 cm and 12 cm. Its area is 1/2 times 5 times 12, which is 30 square cm. Its semiperimeter is (5 + 12 + 13) divided by 2, which is 15 cm. The radius of the inscribed circle equals the area divided by the semiperimeter, which is 30 divided by 15, which is 2 cm."
+          "working": "Since 5² + 12² = 25 + 144 = 169 = 13², the triangle is right angled, with legs 5 cm and 12 cm, so its area is (1/2) x 5 x 12 = 30 square cm. Let the radius of the inscribed circle be r cm. Join the centre of the circle to the three corners. This splits the triangle into three smaller triangles, each with height r and bases 5 cm, 12 cm and 13 cm. Their areas add to (1/2) x r x 5 + (1/2) x r x 12 + (1/2) x r x 13 = (1/2) x r x 30 = 15r. So 15r = 30, giving r = 2 cm."
         },
         {
           "correctAnswer": "40",
@@ -1022,7 +1022,7 @@
           ],
           "problemNumber": 7,
           "prompt": "A boat travels 24 km downstream in 2 hours and the same 24 km upstream in 3 hours. What is the speed of the current?",
-          "working": "The downstream speed is 24 / 2 = 12 km per hour and the upstream speed is 24 / 3 = 8 km per hour. The current speed is half the difference: (12 − 8) / 2 = 2 km per hour."
+          "working": "Let the speed of the boat in still water be b km per hour and the speed of the current be c km per hour. Downstream the boat is helped by the current, so its speed is b + c = 24 / 2 = 12 km per hour. Upstream it fights the current, so its speed is b - c = 24 / 3 = 8 km per hour. Subtracting the second equation from the first gives 2c = 12 - 8 = 4, so c = 2 km per hour."
         },
         {
           "correctAnswer": "132 square cm",
@@ -1208,7 +1208,7 @@
           ],
           "problemNumber": 7,
           "prompt": "The product of two consecutive even numbers is 168. What is the sum of the squares of the two numbers?",
-          "working": "Let the smaller even number be n, so the larger is n + 2 and n times (n + 2) equals 168. Trying even values, 12 times 14 equals 168, so the numbers are 12 and 14. The sum of their squares is 144 + 196, which is 340."
+          "working": "Let the smaller even number be n, so the larger is n + 2. Then n(n + 2) = 168, so n² + 2n - 168 = 0. Factoring gives (n - 12)(n + 14) = 0, since -12 x 14 = -168 and -12 + 14 = 2. The numbers are positive, so n = 12 and the larger number is 14. The sum of their squares is 12² + 14² = 144 + 196 = 340."
         },
         {
           "correctAnswer": "3 hours 20 minutes",
@@ -1322,7 +1322,7 @@
           ],
           "problemNumber": 1,
           "prompt": "How many different sums can be made by adding two different numbers chosen from 1, 2, 4, 8 and 16?",
-          "working": "The ten pairs of different numbers give the sums 1 + 2 = 3, 1 + 4 = 5, 1 + 8 = 9, 1 + 16 = 17, 2 + 4 = 6, 2 + 8 = 10, 2 + 16 = 18, 4 + 8 = 12, 4 + 16 = 20 and 8 + 16 = 24. All ten of these sums are different, because each sum written in binary has exactly two ones, and different pairs put the ones in different places. So there are 10 different sums."
+          "working": "The ten pairs give the sums 1 + 2 = 3, 1 + 4 = 5, 1 + 8 = 9, 1 + 16 = 17, 2 + 4 = 6, 2 + 8 = 10, 2 + 16 = 18, 4 + 8 = 12, 4 + 16 = 20 and 8 + 16 = 24. Looking through the list, no sum appears twice, so all ten sums are different. There are 10 different sums."
         },
         {
           "correctAnswer": "12π + 12 cm",
@@ -1334,7 +1334,7 @@
           ],
           "problemNumber": 2,
           "prompt": "A circle of radius 6 cm is cut into 4 equal sectors. The sectors are rearranged, alternating direction, to form a shape close to a parallelogram. What is the perimeter of that shape?",
-          "working": "The rearranged shape has length equal to half the circumference of the circle, π × 6 = 6π cm, and width equal to the radius, 6 cm. Its perimeter is 2 × (6π + 6) = 12π + 12 cm."
+          "working": "Cutting the circle into 4 equal sectors gives 4 pieces, each with two straight edges of length 6 cm (the radius) and one curved edge that is a quarter of the circumference, so 2π x 6 / 4 = 3π cm. When the sectors are rearranged into a shape close to a parallelogram, the curved edges form the two long sides: each long side is made of two quarter arcs, so it has length 2 x 3π = 6π cm. The two short sides are the radii, each 6 cm. The perimeter is 6π + 6π + 6 + 6 = 12π + 12 cm."
         },
         {
           "correctAnswer": "14",
@@ -1370,7 +1370,7 @@
           ],
           "problemNumber": 5,
           "prompt": "A bag contains 6 red balls and 4 blue balls. Two balls are drawn one after the other without replacement. What is the probability that the second ball drawn is red?",
-          "working": "The second ball drawn is equally likely to be any one of the 10 balls, and 6 of them are red, so the probability is 6/10 = 3/5. The colour of the first ball does not change this."
+          "working": "Work out the probability by looking at the first ball. With probability 6/10 the first ball is red, and then 5 of the 9 balls left are red, so the second ball is red with probability 5/9. With probability 4/10 the first ball is blue, and then 6 of the 9 balls left are red, so the second ball is red with probability 6/9. The total probability is (6/10) x (5/9) + (4/10) x (6/9) = 30/90 + 24/90 = 54/90 = 3/5."
         },
         {
           "correctAnswer": "22",
@@ -1382,7 +1382,7 @@
           ],
           "problemNumber": 6,
           "prompt": "How many positive integers less than 100 have exactly 3 prime factors, counting repeats?",
-          "working": "Such a number is p³, p²q or pqr for primes p, q, r. Listing them below 100: 8, 12, 18, 20, 27, 28, 30, 42, 44, 45, 50, 52, 63, 66, 68, 70, 75, 76, 78, 92, 98, 99. That is 22 numbers."
+          "working": "Count by the shape of the prime factorisation. A number with exactly 3 prime factors, counting repeats, is p³, p²q or pqr, with p, q and r distinct primes. Cubes: 2³ = 8 and 3³ = 27, giving 2 numbers. Squares times a prime: for p = 2, 4 x 3, 4 x 5, 4 x 7, 4 x 11, 4 x 13, 4 x 17, 4 x 19 and 4 x 23 give 12, 20, 28, 44, 52, 68, 76 and 92; for p = 3, 9 x 2, 9 x 5, 9 x 7 and 9 x 11 give 18, 45, 63 and 99; for p = 5, 25 x 2 and 25 x 3 give 50 and 75; for p = 7, 49 x 2 gives 98. That is 8 + 4 + 2 + 1 = 15 numbers. Three different primes: 2 x 3 x 5 = 30, 2 x 3 x 7 = 42, 2 x 3 x 11 = 66, 2 x 3 x 13 = 78 and 2 x 5 x 7 = 70, giving 5 numbers. The total is 2 + 15 + 5 = 22 numbers."
         },
         {
           "correctAnswer": "75√3 square cm",
@@ -1394,7 +1394,7 @@
           ],
           "problemNumber": 7,
           "prompt": "A cube has edge length 10 cm. A plane cuts through the midpoints of 6 edges of the cube, forming a regular hexagon. What is the area of the hexagon?",
-          "working": "Each side of the hexagon joins the midpoints of two edges meeting at a vertex, each 5 cm from the vertex, so the side is √(5² + 5²) = 5√2 cm. A regular hexagon of side s has area (3√3/2)s², so the area is (3√3/2) × 50 = 75√3 square cm."
+          "working": "Each side of the hexagon joins the midpoints of two edges meeting at a vertex, each 5 cm from the vertex, so the side is √(5² + 5²) = √50 = 5√2 cm. Join the centre of the hexagon to its six corners. This splits it into 6 equilateral triangles of side 5√2 cm. Each has area (√3/4) x (5√2)² = (√3/4) x 50 = 25√3/2 square cm. Six of them give 6 x 25√3/2 = 75√3 square cm."
         },
         {
           "correctAnswer": "5586",
@@ -1442,7 +1442,7 @@
           ],
           "problemNumber": 11,
           "prompt": "A password is made of 4 digits. Each digit is 1, 2 or 3, and the four digits add up to 8. How many different passwords are possible?",
-          "working": "Subtract 1 from each digit: the new digits are 0, 1 or 2 and add to 4. Without the upper limit there are C(7, 3) = 35 solutions. A digit of 3 or more can occur for only one digit at a time. A single digit equal to 3 leaves 1 to share among the other three digits (3 ways each, 4 choices of digit: 12 cases), and a single digit equal to 4 leaves 0 (4 cases). So there are 35 − 12 − 4 = 19 passwords."
+          "working": "Each digit is 1, 2 or 3, and the four digits add to 8. Look at the kinds of digit lists that can add to 8. Two 3s and two 1s: 3 + 3 + 1 + 1 = 8, and the two 3s can sit in any 2 of the 4 places, giving 6 passwords. One 3, two 2s and one 1: 3 + 2 + 2 + 1 = 8. The 3 can sit in any of 4 places and the 1 can sit in any of the 3 places left, giving 4 x 3 = 12 passwords. Four 2s: 2 + 2 + 2 + 2 = 8, giving 1 password. No other list of digits from 1 to 3 adds to 8. The total is 6 + 12 + 1 = 19 passwords."
         },
         {
           "correctAnswer": "36/7 cm",
@@ -1454,7 +1454,7 @@
           ],
           "problemNumber": 12,
           "prompt": "In a right triangle, the two legs are 9 cm and 12 cm. A square is drawn inside the triangle with one corner at the right angle and two of its sides along the legs. What is the side length of the square?",
-          "working": "Let the side of the square be s cm. The small triangle above the square is similar to the whole triangle, so (9 − s)/s = 9/12. This gives 4(9 − s) = 3s, so 7s = 36 and s = 36/7 cm."
+          "working": "Let the side of the square be s cm. Put the right angle at the corner, with the legs of 9 cm and 12 cm along the sides. The whole triangle has area (1/2) x 9 x 12 = 54 square cm. Inside it, the square has area s². The triangle to the right of the square has base 12 - s and height s, so its area is (1/2) x s x (12 - s). The triangle above the square has base s and height 9 - s, so its area is (1/2) x s x (9 - s). Adding the three parts gives s² + (1/2)s(12 - s) + (1/2)s(9 - s) = 54. This simplifies to s² + (21s - 2s²)/2 = 54, so 21s = 108 and s = 108/21 = 36/7 cm."
         },
         {
           "correctAnswer": "12",
@@ -1466,7 +1466,7 @@
           ],
           "problemNumber": 13,
           "prompt": "What is the smallest positive integer n such that n² ends in 44?",
-          "working": "For n² to end in 4, n must end in 2 or 8. Checking in order: 2² = 4, 8² = 64, and 12² = 144, which ends in 44. No smaller n works."
+          "working": "A square ends in 4 only when its root ends in 2 or 8, because the units digits of squares are 0, 1, 4, 5, 6 and 9, and only 2² = 4 and 8² = 64 end in 4. So n must end in 2 or 8. Check the numbers ending in 2 or 8 in order: 2² = 4, 8² = 64, and 12² = 144, which ends in 44. Since 2 and 8 fail and 12 is the next number ending in 2 or 8, n = 12 is the smallest that works."
         },
         {
           "correctAnswer": "52",
@@ -1478,7 +1478,7 @@
           ],
           "problemNumber": 14,
           "prompt": "If x + 1/x = 4, what is x³ + 1/x³?",
-          "working": "Cubing gives (x + 1/x)³ = x³ + 1/x³ + 3(x + 1/x). So x³ + 1/x³ = 4³ − 3 × 4 = 64 − 12 = 52."
+          "working": "Write a = x and b = 1/x, so a x b = 1. Cubing a sum gives (a + b)³ = a³ + b³ + 3ab(a + b), because expanding (a + b)³ gives a³ + 3a²b + 3ab² + b³, and 3a²b + 3ab² = 3ab(a + b). Here a + b = 4 and ab = 1, so 4³ = x³ + 1/x³ + 3 x 1 x 4. So x³ + 1/x³ = 64 - 12 = 52."
         },
         {
           "correctAnswer": "3",
@@ -1490,7 +1490,7 @@
           ],
           "problemNumber": 15,
           "prompt": "What is the remainder when 1 + 2 + 4 + 8 + ··· + 2¹⁰ is divided by 7?",
-          "working": "The sum is 2¹¹ − 1 = 2047. Since 7 × 292 = 2044, the remainder is 2047 − 2044 = 3."
+          "working": "Let S be the sum 1 + 2 + 4 + 8 + ... + 2¹⁰. Doubling every term gives 2S = 2 + 4 + 8 + ... + 2¹¹. Subtracting the first sum from the doubled sum, every term cancels except the last one: 2S - S = 2¹¹ - 1, so S = 2048 - 1 = 2047. Dividing 2047 by 7 gives 7 x 292 = 2044, with 2047 - 2044 = 3 left over, so the remainder is 3."
         }
       ]
     },
@@ -1508,7 +1508,7 @@
           ],
           "problemNumber": 1,
           "prompt": "A triangle has sides 7 cm, 10 cm and 13 cm. A second triangle has the same perimeter, all its sides are whole numbers of centimetres, and it is isosceles. What is the longest side the second triangle could have?",
-          "working": "The perimeter is 7 + 10 + 13 = 30 cm. Let the equal sides be a cm and the base be 30 − 2a cm. The triangle inequality needs a + a > 30 − 2a, so a > 7.5, and 30 − 2a > 0, so a < 15. The longest side is largest when a = 8 (sides 8, 8, 14) or when a = 14 (sides 14, 14, 2): 14 cm."
+          "working": "The perimeter is 7 + 10 + 13 = 30 cm. Let the equal sides be a cm, so the base is 30 - 2a cm. The triangle inequality needs a + a > 30 - 2a, so a > 7.5, and the base must be positive, so a < 15. The whole number values are a = 8, 9, 10, 11, 12, 13 and 14, giving longest sides 14, 12, 10, 11, 12, 13 and 14. The largest of these is 14 cm, from the sides 8, 8, 14 or 14, 14, 2, and both sets satisfy the triangle inequality."
         },
         {
           "correctAnswer": "120 degrees",
@@ -1568,7 +1568,7 @@
           ],
           "problemNumber": 6,
           "prompt": "A trapezoid has bases 10 cm and 16 cm and a height of 6 cm. A line parallel to the bases cuts the trapezoid into two trapezoids of equal area. How long is the cutting line?",
-          "working": "The area of the trapezoid is (10 + 16)/2 × 6 = 78 square cm, so each half has area 39. Let the cut be m cm long, at height y cm above the base of 10 cm. The width grows by 1 cm per cm of height, so m = 10 + y, and the lower trapezoid has area (10 + m)/2 × y = (20 + y)y/2 = 39. So y² + 20y − 78 = 0, giving y = √178 − 10, and m = 10 + y = √178 cm."
+          "working": "The area of the trapezoid is (10 + 16)/2 x 6 = 78 square cm, so each half has area 39. Let the cut be m cm long, at height y cm above the base of 10 cm. The bases differ by 6 cm over a height of 6 cm, so the width grows by 1 cm per cm of height, and m = 10 + y. The lower trapezoid has area (10 + m)/2 x y = (20 + y)y/2 = 39. So y² + 20y - 78 = 0. Complete the square: y² + 20y + 100 = 178, so (y + 10)² = 178 and y = √178 - 10, taking the positive root. Then m = 10 + y = √178 cm."
         },
         {
           "correctAnswer": "9",
@@ -1628,7 +1628,7 @@
           ],
           "problemNumber": 11,
           "prompt": "The sum of two numbers is 12 and the sum of their cubes is 756. What is the product of the two numbers?",
-          "working": "Using a³ + b³ = (a + b)³ − 3ab(a + b): 756 = 12³ − 3ab × 12 = 1728 − 36ab. So 36ab = 1728 − 756 = 972 and ab = 27."
+          "working": "Start from (a + b)² = a² + 2ab + b², so a² + b² = (a + b)² - 2ab. Also a³ + b³ = (a + b)(a² - ab + b²). Replace a² + b² in the second factor: a² - ab + b² = (a + b)² - 3ab = 12² - 3ab = 144 - 3ab. So 756 = 12 x (144 - 3ab) = 1728 - 36ab, giving 36ab = 1728 - 756 = 972 and ab = 27."
         },
         {
           "correctAnswer": "96 metres",
@@ -1640,7 +1640,7 @@
           ],
           "problemNumber": 12,
           "prompt": "A ball is dropped from a height of 32 metres. Each time it bounces, it rises to half the height of the previous drop, then falls back down. How far does the ball travel in total before it stops?",
-          "working": "The first drop is 32 m. Then it rises 16 m and falls 16 m, rises 8 m and falls 8 m, and so on. The total is 32 + 2 × (16 + 8 + 4 + ···) = 32 + 2 × 32 = 96 metres."
+          "working": "The first drop is 32 m. After that the ball rises 16 m and falls 16 m, then rises 8 m and falls 8 m, and so on. Let S = 16 + 8 + 4 + ... . Halving every term gives S/2 = 8 + 4 + 2 + ... , which is S with its first term 16 removed, so S/2 = S - 16. This gives S = 32. The total distance is the first drop plus twice S, once for the rises and once for the falls: 32 + 2 x 32 = 96 metres."
         },
         {
           "correctAnswer": "9999",
@@ -1694,7 +1694,7 @@
           ],
           "problemNumber": 1,
           "prompt": "The angles of a triangle are in the ratio 1 : 2 : 3. The shortest side of the triangle is 6 cm. What is the length of the longest side?",
-          "working": "There are 1 + 2 + 3 = 6 parts, each worth 180/6 = 30 degrees, so the angles are 30, 60 and 90 degrees. The shortest side is opposite the 30 degree angle, and the longest side (the hypotenuse) is twice as long: 12 cm."
+          "working": "There are 1 + 2 + 3 = 6 parts, each worth 180/6 = 30 degrees, so the angles are 30, 60 and 90 degrees. The shortest side is opposite the 30 degree angle. Reflect the triangle across its longer leg, the side between the 30 degree angle and the 90 degree angle. The two copies join to make a triangle with all three angles 60 degrees, so it is equilateral, and its side is the hypotenuse of the original triangle. The shortest side of the original triangle is half of one side of that equilateral triangle, so the hypotenuse is twice the shortest side: 2 x 6 = 12 cm."
         },
         {
           "correctAnswer": "8",
@@ -1706,7 +1706,7 @@
           ],
           "problemNumber": 2,
           "prompt": "The number 2ᵃ × 3ᵇ has exactly 24 factors. What is the smallest possible value of a + b?",
-          "working": "The number of factors is (a + 1)(b + 1) = 24. The factor pairs of 24 give a + b values 23, 12, 9, 8, 8, 9, 12, 23. The smallest is 8, for example with a = 3 and b = 5."
+          "working": "The number of factors is (a + 1)(b + 1) = 24. List the factor pairs of 24, with a + 1 first and b + 1 second: (1, 24) gives a = 0 and b = 23, so a + b = 23; (2, 12) gives a = 1 and b = 11, so a + b = 12; (3, 8) gives a = 2 and b = 7, so a + b = 9; (4, 6) gives a = 3 and b = 5, so a + b = 8. Swapping a and b gives the same sums in reverse order. The smallest possible value is 8, for example with a = 3 and b = 5."
         },
         {
           "correctAnswer": "288",
@@ -1718,7 +1718,7 @@
           ],
           "problemNumber": 3,
           "prompt": "What is the smallest positive integer that is divisible by 12 and has digits that add up to 18?",
-          "working": "Check the multiples of 12 in order and add their digits. The multiples 12, 24, 36, 48, 60, 72, 84, 96, 108, 120, 132, 144, 156, 168, 180, 192, 204, 216, 228, 240, 252, 264 and 276 have digit sums 3, 6, 9, 12, 6, 9, 12, 15, 9, 3, 6, 9, 12, 15, 9, 12, 6, 9, 12, 6, 9, 12 and 15, none of which is 18. The next multiple is 288, whose digits add to 2 + 8 + 8, which is 18. So the smallest such integer is 288."
+          "working": "A number divisible by 12 is divisible by 3, and a number is divisible by 3 exactly when its digits add to a multiple of 3. Here the digit sum is 18, so the number is also divisible by 9. Being divisible by both 9 and 4, it is divisible by 36. Check the multiples of 36 in order: 36, 72, 108, 144, 180, 216, 252 and 288 have digit sums 9, 9, 9, 9, 9, 9, 9 and 18. The first with digit sum 18 is 288, and it is divisible by 12, so it is the smallest such integer."
         },
         {
           "correctAnswer": "3",
@@ -1766,7 +1766,7 @@
           ],
           "problemNumber": 7,
           "prompt": "A car travels 120 km at a steady speed. If the car had travelled 20 km per hour faster, the same 120 km journey would have taken exactly 1 hour less. What was the car's original speed, in km per hour?",
-          "working": "Let the original speed be v km per hour. The journey takes 120/v hours, and at speed v + 20 it would take 120/(v + 20) hours. The difference is 1 hour, so 120/v − 120/(v + 20) equals 1. Multiplying out gives 2400 equals v times (v + 20), so v squared plus 20v minus 2400 equals 0. Factoring gives (v + 60)(v − 40) equals 0, and since v is positive, v equals 40 km per hour."
+          "working": "Let the original speed be v km per hour. The journey takes 120/v hours, and at speed v + 20 it would take 120/(v + 20) hours. The difference is 1 hour, so 120/v - 120/(v + 20) = 1. Put the left side over the common denominator v(v + 20): the numerator is 120(v + 20) - 120v = 2400, so 2400 / (v(v + 20)) = 1, giving v(v + 20) = 2400. So v² + 20v - 2400 = 0. Factoring gives (v + 60)(v - 40) = 0, and since v is positive, v = 40 km per hour."
         },
         {
           "correctAnswer": "9",
@@ -1814,7 +1814,7 @@
           ],
           "problemNumber": 11,
           "prompt": "An equilateral triangle has side 12 cm. A square is drawn inside it with one side on the base of the triangle and its other two corners on the other two sides of the triangle. What is the side length of the square?",
-          "working": "The height of the triangle is √(12² − 6²) = 6√3 cm. Let the square have side s cm. By similar triangles, (6√3 − s)/(6√3) = s/12, so 12(6√3 − s) = 6√3 s. Solving gives s = 72√3/(12 + 6√3) = 24√3 − 36 cm."
+          "working": "The height of the triangle is √(12² - 6²) = 6√3 cm. Let the square have side s cm. By similar triangles, (6√3 - s)/(6√3) = s/12, so 12(6√3 - s) = 6√3 s. This gives 72√3 = s(12 + 6√3), so s = 72√3/(12 + 6√3). Divide the top and bottom by 6 to get s = 12√3/(2 + √3). Multiply the top and bottom by 2 - √3: s = 12√3(2 - √3)/(4 - 3) = 12√3(2 - √3) = 24√3 - 36 cm."
         },
         {
           "correctAnswer": "7776",
@@ -1850,7 +1850,7 @@
           ],
           "problemNumber": 14,
           "prompt": "What is the sum of the digits of 9 × 99 × 999?",
-          "working": "9 × 99 × 999 = 890109, and 8 + 9 + 0 + 1 + 0 + 9 = 27."
+          "working": "First work out 99 x 999. Since 999 = 1000 - 1, 99 x 999 = 99 x 1000 - 99 = 99000 - 99 = 98901. Then 9 x 98901 = 890109, because 98901 x 10 - 98901 = 989010 - 98901 = 890109. The digits of 890109 add to 8 + 9 + 0 + 1 + 0 + 9 = 27."
         },
         {
           "correctAnswer": "5/12",
