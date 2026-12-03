@@ -1,10 +1,12 @@
-// seed-mock-tests.js — load data/mock-tests/division-N.json (the 20 paid
-// mock tests: 10 tests x 15 problems per division, 2 divisions) into the
-// mock_tests and mock_problems tables.
+// seed-mock-tests.js — load data/mock-tests/<version>/division-N.json
+// (the 20 paid mock tests: 10 tests x 15 problems per division,
+// 2 divisions) into the mock_tests and mock_problems tables for that
+// version. The version comes from data/mock-tests/current-version.json
+// unless given on the command line.
 // Usage: npm run seed:mocks   (or: node scripts/seed-mock-tests.js)
-// Replaces the mock catalog (safe to run more than once; stale per-grade
-// test ids are removed). Also exports validateMockFile / loadMockData for
-// server.js boot seeding. Mock tests are NEVER wiped by rollover
+//        node scripts/seed-mock-tests.js [dir] [version]
+// The replace is scoped to one version only: rows of other versions
+// are never touched. Mock tests are NEVER wiped by rollover
 // (see scripts/rollover.js).
 //
 // File format (Nov 29, 2026 — per division, NOT per grade):
@@ -22,6 +24,20 @@ const MOCK_DIR = path.join(__dirname, '..', 'data', 'mock-tests');
 const MOCK_PRICE_CENTS = 299;
 const DIVISION_FILES = ['division-1.json', 'division-2.json'];
 const DIVISION_GRADES = { 'division-1': [3, 4, 5], 'division-2': [6, 7, 8] };
+const CURRENT_VERSION_FILE = path.join(MOCK_DIR, 'current-version.json');
+const DEFAULT_VERSION = '2026-12';
+
+// The version currently for sale, from data/mock-tests/current-version.json
+// ({"version": "2026-12"}). Defaults to 2026-12 when the marker is
+// missing or unreadable.
+function readCurrentVersion() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(CURRENT_VERSION_FILE, 'utf8'));
+    const v = String((raw && raw.version) || '').trim();
+    if (/^\d{4}-\d{2}$/.test(v)) return v;
+  } catch (_) { /* fall through to default */ }
+  return DEFAULT_VERSION;
+}
 
 function mockTestId(division, testNumber) {
   const n = division === 'division-1' ? 1 : division === 'division-2' ? 2 : null;
@@ -96,53 +112,73 @@ function validateMockFile(data) {
   return { ok: true };
 }
 
-// Insert/upsert every test and problem in a validated division file.
-async function loadMockData(data) {
+// Insert/upsert every test and problem in a validated division file,
+// scoped to one catalog version.
+async function loadMockData(data, version) {
   const check = validateMockFile(data);
   if (!check.ok) throw new Error(check.error);
   const division = String(data.division);
+  const v = version || readCurrentVersion();
   let loaded = 0;
   for (const t of data.tests) {
     const id = mockTestId(division, Number(t.testNumber));
-    await db.upsertMockTest(id, division, Number(t.testNumber), String(t.title).trim(), MOCK_PRICE_CENTS);
+    await db.upsertMockTest(id, division, Number(t.testNumber), String(t.title).trim(), MOCK_PRICE_CENTS, v);
     for (const p of t.problems) {
-      await db.upsertMockProblem(id, Number(p.problemNumber), p.prompt, p.options, p.correctAnswer, p.working);
+      await db.upsertMockProblem(id, Number(p.problemNumber), p.prompt, p.options, p.correctAnswer, p.working, v);
       loaded++;
     }
   }
-  return { loaded, division };
+  return { loaded, division, version: v };
 }
 
-// Load both division files. All-or-nothing per file (each file is
-// validated before any of its rows are written). The catalog is replaced:
-// stale test rows (e.g. the old per-grade g3-m1 … g8-m8 ids) are removed
-// first, so the served shop is exactly the 20 division tests.
-async function loadAllMockFiles(dir) {
-  const files = fs.readdirSync(dir).filter((f) => DIVISION_FILES.includes(f)).sort();
-  if (files.length !== 2) {
-    throw new Error(`Expected 2 mock division files in ${dir} (${DIVISION_FILES.join(', ')}), found ${files.length} (${files.join(', ') || 'none'}).`);
+// Load both division files for one version. All-or-nothing per file
+// (each file is validated before any of its rows are written). The
+// replace is scoped to that version only: stale rows of OTHER versions
+// are never touched, so a refresh never wipes a version students own.
+// `dir` may be the base mock-tests dir (then the <version> subfolder is
+// used) or a version folder itself.
+async function loadAllMockFiles(dir, version) {
+  const v = version || readCurrentVersion();
+  let loadDir = dir;
+  const base = path.basename(path.resolve(dir));
+  if (base !== v && !fs.existsSync(path.join(dir, 'division-1.json')) && fs.existsSync(path.join(dir, v, 'division-1.json'))) {
+    loadDir = path.join(dir, v);
   }
-  const parsed = files.map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+  const files = fs.readdirSync(loadDir).filter((f) => DIVISION_FILES.includes(f)).sort();
+  if (files.length !== 2) {
+    throw new Error(`Expected 2 mock division files in ${loadDir} (${DIVISION_FILES.join(', ')}), found ${files.length} (${files.join(', ') || 'none'}).`);
+  }
+  const parsed = files.map((f) => JSON.parse(fs.readFileSync(path.join(loadDir, f), 'utf8')));
   for (const data of parsed) {
     const check = validateMockFile(data);
     if (!check.ok) throw new Error(check.error);
   }
-  await db.run('DELETE FROM mock_problems', []);
-  await db.run('DELETE FROM mock_tests', []);
+  await db.run('DELETE FROM mock_problems WHERE version = ?', [v]);
+  await db.run('DELETE FROM mock_tests WHERE version = ?', [v]);
   let total = 0;
   for (const data of parsed) {
-    const result = await loadMockData(data);
+    const result = await loadMockData(data, v);
     console.log(`  ${result.division}: ${result.loaded} problems (10 mock tests).`);
     total += result.loaded;
   }
-  return { loaded: total, tests: 20 };
+  return { loaded: total, tests: 20, version: v, dir: loadDir };
 }
 
 async function main() {
-  const dir = process.argv[2] || MOCK_DIR;
+  const dirArg = process.argv[2];
+  const versionArg = process.argv[3];
+  const dir = dirArg || MOCK_DIR;
+  // With no args, read the marker and load the current version folder.
+  // An explicit version folder as dir implies its version.
+  let version = versionArg || null;
+  if (!version && dirArg) {
+    const base = path.basename(path.resolve(dirArg));
+    if (/^\d{4}-\d{2}$/.test(base)) version = base;
+  }
+  if (!version) version = readCurrentVersion();
   await db.ensureReady();
-  const result = await loadAllMockFiles(dir);
-  console.log(`Seeded ${result.loaded} mock problems across ${result.tests} mock tests from ${dir}.`);
+  const result = await loadAllMockFiles(dir, version);
+  console.log(`Seeded ${result.loaded} mock problems across ${result.tests} mock tests (version ${result.version}) from ${result.dir}.`);
 }
 
 if (require.main === module) {
@@ -152,4 +188,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { validateMockFile, loadMockData, loadAllMockFiles, MOCK_DIR, MOCK_PRICE_CENTS, mockTestId, DIVISION_FILES };
+module.exports = { validateMockFile, loadMockData, loadAllMockFiles, MOCK_DIR, MOCK_PRICE_CENTS, mockTestId, DIVISION_FILES, readCurrentVersion, DEFAULT_VERSION };
