@@ -1069,7 +1069,15 @@ async function main() {
           : a.version < b.version ? -1 : 1
       )) {
         if (!p) continue;
-        const attempts = await db.getMockAttempts(req.user.username, test.id, v);
+        // History shows every attempt for this test across ALL versions.
+        // A pre-publish attempt was remapped to legacy version 2026-11,
+        // which the student never purchased, so filtering by this row's
+        // version (v) hid those attempts from the portal entirely.
+        // Each attempt's review still uses that attempt's own version,
+        // so the review stays correct. (If a student later owns the same
+        // test in two versions, both rows show the same full history;
+        // refine then.)
+        const attempts = await db.getMockAttempts(req.user.username, test.id, null);
         const latest = attempts[0] || null;
         // Access expiry: single purchase 1 month from its purchase,
         // bundle purchase 6 months from the bundle purchase, later of
