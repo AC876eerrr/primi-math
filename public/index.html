@@ -26,6 +26,7 @@
 
 <!-- ============ LANDING VIEW ============ -->
 <div id="view-landing">
+  <div class="sticky-head">
   <header class="topbar">
     <div class="topbar-inner">
       <div class="wordmark">PRIMI <span class="accent">MATH</span>™</div>
@@ -36,6 +37,50 @@
     </div>
   </header>
 
+  <nav class="site-nav" aria-label="Site sections">
+    <div class="nav-inner">
+      <div class="nav-group">
+        <button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true">Contest <span class="nav-caret" aria-hidden="true">▾</span></button>
+        <div class="nav-menu">
+          <a href="#divisions">Divisions</a>
+          <a href="#how-it-works">How contest day works</a>
+          <a href="#schedule">Season schedule</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true">Practice <span class="nav-caret" aria-hidden="true">▾</span></button>
+        <div class="nav-menu">
+          <a href="#samples">Sample problems</a>
+          <a href="#mock-tests">Mock tests</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true">Results <span class="nav-caret" aria-hidden="true">▾</span></button>
+        <div class="nav-menu">
+          <a href="#standings">Standings</a>
+          <a href="#prizes">Prizes</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true">Account <span class="nav-caret" aria-hidden="true">▾</span></button>
+        <div class="nav-menu">
+          <a href="#register">Register</a>
+          <a href="#portal">Testing portal</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true">Help <span class="nav-caret" aria-hidden="true">▾</span></button>
+        <div class="nav-menu">
+          <a href="#why-different">Why Primi Math is different</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  </div>
+
+  <div class="refresh-banner" role="note"><strong>New mock tests after every contest.</strong> Every mock test refreshes after each contest with all-new problems, and they are very hard.</div>
+
   <main>
     <!-- Hero -->
     <section class="hero">
@@ -43,7 +88,7 @@
       <div class="hero-inner">
         <p class="eyebrow">A monthly math competition · Grades 3 to 8</p>
         <h1>Where primes<br>take <span class="accent">center stage.</span></h1>
-        <p class="lede">Fifteen questions. Thirty minutes. One Saturday a month. Free for every student, no payment, ever.</p>
+        <p class="lede">Fifteen questions. Thirty minutes. One Saturday a month. Free for every student, no entry fee, no payment.</p>
         <div class="countdown" id="countdown" aria-live="off">
           <div class="count-box"><div class="num" id="cd-days">0</div><div class="lbl">Days</div></div>
           <div class="count-box"><div class="num" id="cd-hours">0</div><div class="lbl">Hours</div></div>
@@ -53,7 +98,7 @@
         <p class="countdown-note" id="countdown-note">Loading next contest…</p>
         <div class="announcement hidden" id="announcement"><strong>Announcement:</strong> <span id="announcement-text"></span></div>
         <div class="hero-cta">
-          <a class="btn" href="#register">Register, free entry</a>
+          <a class="btn" href="#register" id="hero-register-cta">Register, free entry</a>
           <a class="btn ghost" href="#portal">Testing portal</a>
           <a class="btn ghost" href="#mock-tests">Mock tests, $2.99</a>
           <a class="btn ghost" href="#faq">FAQ</a>
@@ -64,12 +109,17 @@
     <!-- 01 Divisions -->
     <section class="block" id="divisions">
       <div class="wrap">
-        <p class="sec-num">01</p>
-        <h2 class="sec-title">Divisions</h2>
-        <p class="sec-sub">Two divisions, each with its own questions and its own standings. Grades 3 to 5 compete in Division 1; grades 6 to 8 compete in Division 2.</p>
+        <div class="sec-head">
+          <p class="sec-num">01</p>
+          <h2 class="sec-title">Divisions</h2>
+          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Divisions section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="sec-body">
+        <p class="sec-sub">Two divisions, each with its own questions and its own standings. Grades 3 to 5 compete in Division 1, with problems from easy AMC 8 to hard AMC 8; grades 6 to 8 compete in Division 2, with problems from hard AMC 8 to early AIME.</p>
         <div class="div-grid" id="division-grid">
           <div class="div-tile"><span class="grade-tag">Division 1</span><h3>Grades 3 to 5</h3></div>
           <div class="div-tile"><span class="grade-tag">Division 2</span><h3>Grades 6 to 8</h3></div>
+        </div>
         </div>
       </div>
     </section>
@@ -77,8 +127,12 @@
     <!-- 02 How contest day works -->
     <section class="block" id="how-it-works">
       <div class="wrap">
-        <p class="sec-num">02</p>
-        <h2 class="sec-title">How contest day works</h2>
+        <div class="sec-head">
+          <p class="sec-num">02</p>
+          <h2 class="sec-title">How contest day works</h2>
+          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse How contest day works section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="sec-body">
         <p class="sec-sub">Five steps, start to finish.</p>
         <div class="steps">
           <div class="step"><div class="step-n">Step 1</div><h3>Register</h3><p>Sign up below with your name, grade, and a portal username and password. It is free, and it takes about a minute.</p></div>
@@ -87,19 +141,25 @@
           <div class="step"><div class="step-n">Step 4</div><h3>Take the test</h3><p>Answer 15 multiple-choice questions in 30 minutes. Move freely between questions, your answers save automatically.</p></div>
           <div class="step"><div class="step-n">Step 5</div><h3>See your results</h3><p>Your score appears right after you submit. Standings for every division are posted after the contest.</p></div>
         </div>
+        </div>
       </div>
     </section>
 
     <!-- 03 Prizes -->
     <section class="block" id="prizes">
       <div class="wrap">
-        <p class="sec-num">03</p>
-        <h2 class="sec-title">Prizes</h2>
+        <div class="sec-head">
+          <p class="sec-num">03</p>
+          <h2 class="sec-title">Prizes</h2>
+          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Prizes section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="sec-body">
         <p class="sec-sub">Prizes are awarded per division, each division has its own top 3 (gold, silver, bronze), plus a participation certificate for every student who submits.</p>
         <div class="prize-box">
           <p><strong>Sponsored by AoPS:</strong> the first-place finisher in each division wins a <strong>$25 AoPS coupon</strong>, good for AoPS products at aops.com.</p>
           <div class="sponsor-row"><span>Sponsored by</span><img class="sponsor-logo" src="/aops-logo.svg" alt="Art of Problem Solving logo"></div>
           <p>Fair play matters: students who break the fair-play rules during the test are not eligible for prizes, even with a top score.</p>
+        </div>
         </div>
       </div>
     </section>
@@ -107,15 +167,20 @@
     <!-- Why Primi Math is different -->
     <section class="block" id="why-different">
       <div class="wrap">
-        <h2 class="sec-title">Why Primi Math is different</h2>
+        <div class="sec-head">
+          <h2 class="sec-title">Why Primi Math is different</h2>
+          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Why Primi Math is different section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="sec-body">
         <p class="sec-sub">Most math competitions happen once a year, cost money, and hand you problems written by adults who never compete. Primi Math is built differently.</p>
         <div class="steps">
           <div class="step"><div class="step-n">01</div><h3>Every month, not once a year</h3><p>A new contest on the 3rd Saturday of every month, August through May. You don't wait a year for your next shot.</p></div>
-          <div class="step"><div class="step-n">02</div><h3>Free to enter</h3><p>No entry fee, ever.</p></div>
-          <div class="step"><div class="step-n">03</div><h3>Written by a competitor</h3><p>Every problem is written by Anderson, an AIME qualifier. Problems from someone who actually takes these contests.</p></div>
-          <div class="step"><div class="step-n">04</div><h3>Genuinely hard at the top</h3><p>Division 2 goes up to early AIME level; Division 1's top reaches hard AMC 8. Most contests for grades 3 to 8 never go there.</p></div>
+          <div class="step"><div class="step-n">02</div><h3>Free to enter</h3><p>No entry fee.</p></div>
+          <div class="step"><div class="step-n">03</div><h3>Written by an experienced math student</h3><p>Every problem is written by Anderson, an experienced math student. Problems from someone who actually takes these contests.</p></div>
+          <div class="step"><div class="step-n">04</div><h3>Different levels of difficulty</h3><p>Division 1 runs from easy AMC 8 to hard AMC 8, and Division 2 runs from hard AMC 8 to early AIME. The problems cover different levels of difficulty, so every student gets a real challenge.</p></div>
           <div class="step"><div class="step-n">05</div><h3>Everyone gets a certificate</h3><p>Every participant gets one with their name on it. Top 3 in each division get gold, silver, and bronze certificates.</p></div>
           <div class="step"><div class="step-n">06</div><h3>Fair play is enforced</h3><p>No calculators, and switching tabs or losing focus means no prizes.</p></div>
+        </div>
         </div>
       </div>
     </section>
@@ -123,23 +188,28 @@
     <!-- Free sample problems -->
     <section class="block" id="samples">
       <div class="wrap">
-        <h2 class="sec-title">Try two free sample problems</h2>
+        <div class="sec-head">
+          <h2 class="sec-title">Try two free sample problems</h2>
+          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Try two free sample problems section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="sec-body">
         <p class="sec-sub">One from each division, free for everyone, no sign-up needed. These are samples only and will never appear in a real contest.</p>
         <div class="steps">
-          <div class="step">
-            <div class="step-n">Division 1 · Grades 3 to 5</div>
-            <h3>Sample problem 1</h3>
-            <p>A train leaves at 2:15 PM and arrives at 5:45 PM. The journey is 210 miles. What is the train&rsquo;s average speed in miles per hour?</p>
-            <p class="sample-options">A. 70 mph &nbsp; B. 60 mph &nbsp; C. 55 mph &nbsp; D. 65 mph</p>
-            <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: B, 60 mph.</strong> The trip takes 5:45 − 2:15 = 3&frac12; hours. 210 &divide; 3.5 = 60 miles per hour.</p></details>
-          </div>
-          <div class="step">
-            <div class="step-n">Division 2 · Grades 6 to 8</div>
-            <h3>Sample problem 2</h3>
-            <p>Find the sum of all prime numbers p such that p&sup2; + 2 is also prime.</p>
-            <p class="sample-options">A. 5 &nbsp; B. 11 &nbsp; C. 14 &nbsp; D. 3</p>
-            <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: D, 3.</strong> If p = 2, then p&sup2; + 2 = 6, not prime. If p = 3, then p&sup2; + 2 = 11, prime. If p &gt; 3, then p is not divisible by 3, so p&sup2; leaves remainder 1 on division by 3, and p&sup2; + 2 is divisible by 3 and bigger than 3, so it is not prime. The only such prime is 3, so the sum is 3.</p></details>
-          </div>
+<div class="step">
+  <div class="step-n">Division 1 · Grades 3 to 5</div>
+  <h3>Sample problem 1</h3>
+  <p>Maya wants to pay exactly 75 cents using only quarters, dimes, and nickels. In how many different ways can she do it? Two ways are different if they use a different number of quarters, dimes, or nickels.</p>
+  <p class="sample-options">A. 16 &nbsp; B. 17 &nbsp; C. 18 &nbsp; D. 20</p>
+  <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: C, 18.</strong> Count the ways by how many quarters Maya uses. She cannot use 4 quarters, since that is already $1.00, so she uses 0, 1, 2, or 3 quarters. With 0 quarters, she has 75 cents left for dimes and nickels, so she can use 0, 1, 2, 3, 4, 5, 6, or 7 dimes, and the nickels make up the rest, giving 8 ways. With 1 quarter, 50 cents are left, so she can use 0 to 5 dimes, giving 6 ways. With 2 quarters, 25 cents are left, so she can use 0, 1, or 2 dimes, giving 3 ways. With 3 quarters, she has exactly 75 cents, giving 1 way. In each case the number of dimes fixes the number of nickels, so every way is counted exactly once, and the total is 8 + 6 + 3 + 1 = 18.</p></details>
+</div>
+<div class="step">
+  <div class="step-n">Division 2 · Grades 6 to 8</div>
+  <h3>Sample problem 2</h3>
+  <p>ABCD is a square with side length 6, and its corners are labelled in order. Point P lies inside the square. The distances from P to three of the corners are PA = &radic;5, PB = &radic;17, and PC = &radic;41. What is the distance from P to the fourth corner, PD?</p>
+  <p class="sample-options">A. 6 &nbsp; B. &radic;29 &nbsp; C. &radic;53 &nbsp; D. 2&radic;7</p>
+  <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: B, &radic;29.</strong> Let a be the distance from P to the side AD, and let b be the distance from P to the side AB. By Pythagoras, PA&sup2; = a&sup2; + b&sup2;, PB&sup2; = (6 &minus; a)&sup2; + b&sup2;, PC&sup2; = (6 &minus; a)&sup2; + (6 &minus; b)&sup2;, and PD&sup2; = a&sup2; + (6 &minus; b)&sup2;. Adding the first and third equations gives PA&sup2; + PC&sup2; = a&sup2; + b&sup2; + (6 &minus; a)&sup2; + (6 &minus; b)&sup2;, and adding the second and fourth gives exactly the same sum, so PA&sup2; + PC&sup2; = PB&sup2; + PD&sup2; for any point P. Therefore PD&sup2; = PA&sup2; + PC&sup2; &minus; PB&sup2; = 5 + 41 &minus; 17 = 29, so PD = &radic;29. This pins down PD completely, so no other option is possible.</p></details>
+</div>
+        </div>
         </div>
       </div>
     </section>
@@ -147,18 +217,27 @@
     <!-- Standings -->
     <section class="block" id="standings">
       <div class="wrap">
-        <h2 class="sec-title">Standings</h2>
+        <div class="sec-head">
+          <h2 class="sec-title">Standings</h2>
+          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Standings section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="sec-body">
         <p class="sec-sub">Standings for the latest contest appear here after the organizer publishes the results.</p>
         <div id="public-standings"><p class="muted">Loading standings…</p></div>
+        </div>
       </div>
     </section>
 
     <!-- 04 Register -->
     <section class="block" id="register">
       <div class="wrap">
-        <p class="sec-num">04</p>
-        <h2 class="sec-title" id="register-heading">Register</h2>
-        <p class="sec-sub">Free for every student, no payment, ever.</p>
+        <div class="sec-head">
+          <p class="sec-num">04</p>
+          <h2 class="sec-title" id="register-heading">Register</h2>
+          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Register section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="sec-body">
+        <p class="sec-sub">Free for every student, no payment.</p>
 
         <form class="form-card" id="register-form" novalidate>
           <div class="form-error" id="register-form-error" role="alert"></div>
@@ -230,14 +309,19 @@
           <p>Sign in on contest day with your username and password.</p>
           <button type="button" class="btn" id="goto-portal-btn">Go to testing portal</button>
         </div>
+        </div>
       </div>
     </section>
 
     <!-- 05 Testing portal -->
     <section class="block" id="portal">
       <div class="wrap">
-        <p class="sec-num">05</p>
-        <h2 class="sec-title">Testing portal</h2>
+        <div class="sec-head">
+          <p class="sec-num">05</p>
+          <h2 class="sec-title">Testing portal</h2>
+          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Testing portal section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="sec-body">
         <p class="sec-sub">Sign in with the username and password you chose when you registered.</p>
 
         <div class="portal-box" id="portal-box">
@@ -379,7 +463,8 @@
             <!-- My mock tests -->
             <div id="portal-mocks" class="hidden">
               <h3 class="mt">My mock tests</h3>
-              <p class="muted small">Practice tests you own. Take them any time, your score and the correct answers are shown after each attempt.</p>
+              <div class="notice red hidden" id="mock-expired-notice" role="alert"></div>
+              <p class="muted small">Practice tests you own. Take them any time while your access lasts, your score and the correct answers are shown after each attempt.</p>
               <div id="my-mocks-list"><p class="muted">Loading your mock tests…</p></div>
               <p class="mt"><a href="#mock-tests">Browse all 20 mock tests, $2.99 each, or $25 per division's 10 tests</a></p>
             </div>
@@ -433,49 +518,65 @@
             </div>
           </div>
         </div>
+        </div>
       </div>
     </section>
 
     <!-- 06 Season schedule -->
     <section class="block" id="schedule">
       <div class="wrap">
-        <p class="sec-num">06</p>
-        <h2 class="sec-title">Season schedule</h2>
+        <div class="sec-head">
+          <p class="sec-num">06</p>
+          <h2 class="sec-title">Season schedule</h2>
+          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Season schedule section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="sec-body">
         <p class="sec-sub">Contests run on the third Saturday of every month, August through May. There are no contests in June or July.</p>
         <ul class="sched-list" id="schedule-list">
           <li><span class="sched-date">Loading schedule…</span></li>
         </ul>
+        </div>
       </div>
     </section>
 
     <!-- 07 Mock tests -->
     <section class="block" id="mock-tests">
       <div class="wrap">
-        <p class="sec-num">07</p>
-        <h2 class="sec-title">Mock tests</h2>
-        <p class="sec-sub">Practice like it is contest day. Every mock test is 15 multiple-choice questions in 30 minutes, written for your division. Take it any time, as many times as you like, your score and the correct answers are shown right after you finish. <strong>$2.99 per test, or $25 per division's 10 tests.</strong></p>
+        <div class="sec-head">
+          <p class="sec-num">07</p>
+          <h2 class="sec-title">Mock tests</h2>
+          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Mock tests section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="sec-body">
+        <p class="sec-sub">Practice like it is contest day. Every mock test is 15 multiple-choice questions in 30 minutes, written for your division. Take it any time, as many times as you like while your access lasts, your score and the correct answers are shown right after you finish. <strong>$2.99 per test, or $25 per division's 10 tests.</strong> A single test gives you access for 1 month and a bundle gives you access for 6 months, both counted from purchase.</p>
         <div class="notice hidden" id="mock-shop-note"></div>
         <div id="mock-shop-grid"><p class="muted">Loading mock tests…</p></div>
+        </div>
       </div>
     </section>
     <!-- 08 FAQ -->
     <section class="block" id="faq">
       <div class="wrap">
-        <p class="sec-num">08</p>
-        <h2 class="sec-title">Frequently asked questions</h2>
+        <div class="sec-head">
+          <p class="sec-num">08</p>
+          <h2 class="sec-title">Frequently asked questions</h2>
+          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Frequently asked questions section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="sec-body">
         <p class="sec-sub">Tap a question to see the answer.</p>
-        <details class="sample-answer faq-item"><summary>What is Primi Math?</summary><p>A free monthly online math competition for students in grades 3 to 8, with two divisions: Division 1 for grades 3 to 5 and Division 2 for grades 6 to 8. Every problem is written by Anderson Cheng, an AIME qualifier.</p></details>
+        <details class="sample-answer faq-item"><summary>What is Primi Math?</summary><p>A free monthly online math competition for students in grades 3 to 8, with two divisions: Division 1 for grades 3 to 5 and Division 2 for grades 6 to 8. Every problem is written by Anderson, an AIME qualifier.</p></details>
         <details class="sample-answer faq-item"><summary>When is the contest?</summary><p>The 3rd Saturday of every month, August through May (we skip June and July). The first contest is Saturday, January 16, 2027. The test is open all day on contest day, take it any time that works for you.</p></details>
         <details class="sample-answer faq-item"><summary>What is the format?</summary><p>15 multiple-choice questions in 30 minutes. No calculators. Scratch paper and pencils are encouraged.</p></details>
         <details class="sample-answer faq-item"><summary>How do I sign up?</summary><p>Create an account on the site with a username and password, plus a parent email address and a student email address. The student email must be different from the parent email. You will get a confirmation email with your registration details.</p></details>
-        <details class="sample-answer faq-item"><summary>Do I have to re-register every month?</summary><p>No. Your account stays yours month to month, and so do any mock tests you bought. Only each month's contest results reset.</p></details>
+        <details class="sample-answer faq-item"><summary>Do I have to re-register every month?</summary><p>No. Your account stays yours month to month, and contest registration is separate from mock test access. Mock test access lasts 1 month for a single test and 6 months for a bundle, counted from purchase. Only each month's contest results reset.</p></details>
         <details class="sample-answer faq-item"><summary>What if I forget my username or password?</summary><p>Use the "Forgot username / password" link on the login page. We will send a reset link to your parent's email address.</p></details>
         <details class="sample-answer faq-item"><summary>What happens if my page refreshes or my Wi-Fi drops during the test?</summary><p>Log back in and you will pick up where you left off, your answers are saved and the timer keeps running from when you started, so refreshing does not give you extra time. If your Wi-Fi drops, the timer keeps running, so reconnect quickly and double-check your answers before submitting.</p></details>
         <details class="sample-answer faq-item"><summary>What are the rules during the test?</summary><p>No calculators. Do not switch tabs, open other apps, or click outside the test window, losing focus means you cannot win prizes. No copying, pasting, or opening developer tools. Before you start, close other tabs, silence notifications, and go full-screen.</p></details>
         <details class="sample-answer faq-item"><summary>How are ties broken?</summary><p>Your score comes first. If two students in the same division have the same score, the one who submitted faster wins.</p></details>
         <details class="sample-answer faq-item"><summary>What do I win?</summary><p>Every participant gets a certificate with their full name on it. The top 3 in each division get gold (1st), silver (2nd), and bronze (3rd) certificates, published after the organizer reviews the results. The first-place finisher in each division also wins a $25 AoPS coupon. Sponsored by AoPS.</p></details>
-        <details class="sample-answer faq-item"><summary>What are mock tests?</summary><p>Full 15-question, 30-minute practice sets you can take any time in the Mock Tests section. They cost $2.99 each, or $25 for all 10 tests in one division, and you can retake them as many times as you like.</p></details>
-        <details class="sample-answer faq-item"><summary>Who runs Primi Math?</summary><p>Anderson Cheng, an AIME qualifier, writes every problem and runs the competition. Questions? Email help@primimath.com.</p></details>
+        <details class="sample-answer faq-item"><summary>What are mock tests?</summary><p>Full 15-question, 30-minute practice sets you can take any time in the Mock Tests section. They cost $2.99 each, or $25 for all 10 tests in one division, and you can retake them as many times as you like while your access lasts. A single test gives you access for 1 month and a bundle gives you access for 6 months, both counted from purchase.</p></details>
+        <details class="sample-answer faq-item"><summary>Who runs Primi Math?</summary><p>Anderson, an AIME qualifier, writes every problem and runs the competition. Questions? Email help@primimath.com.</p></details>
+        </div>
       </div>
     </section>
   </main>

@@ -126,36 +126,41 @@ const SCHEMA = [
   // "bundle-d2" = all 10 Division 2 tests) are NOT rows here — they are
   // recorded in mock_purchases only (see recordBundlePurchase).
   `CREATE TABLE IF NOT EXISTS mock_tests (
-    id TEXT PRIMARY KEY,
+    version TEXT NOT NULL DEFAULT '2026-12',
+    id TEXT NOT NULL,
     division TEXT NOT NULL,
     test_number INTEGER NOT NULL,
     title TEXT NOT NULL,
-    price_cents INTEGER NOT NULL DEFAULT 299
+    price_cents INTEGER NOT NULL DEFAULT 299,
+    PRIMARY KEY (version, id)
   )`,
   `CREATE TABLE IF NOT EXISTS mock_problems (
+    version TEXT NOT NULL DEFAULT '2026-12',
     mock_test_id TEXT NOT NULL,
     problem_number INTEGER NOT NULL,
     prompt TEXT NOT NULL,
     options_json TEXT NOT NULL,
     correct_answer TEXT NOT NULL,
     working TEXT NOT NULL DEFAULT '',
-    PRIMARY KEY (mock_test_id, problem_number)
+    PRIMARY KEY (version, mock_test_id, problem_number)
   )`,
   `CREATE TABLE IF NOT EXISTS mock_purchases (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     signup_id INTEGER,
     username TEXT NOT NULL,
     mock_test_id TEXT NOT NULL,
+    version TEXT NOT NULL DEFAULT '2026-12',
     status TEXT NOT NULL DEFAULT 'purchased',
     stripe_payment_link TEXT NOT NULL DEFAULT '',
     purchased_at TEXT NOT NULL DEFAULT (datetime('now')),
-    UNIQUE (username, mock_test_id)
+    UNIQUE (username, mock_test_id, version)
   )`,
   `CREATE TABLE IF NOT EXISTS mock_sessions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     signup_id INTEGER,
     username TEXT NOT NULL,
     mock_test_id TEXT NOT NULL,
+    version TEXT NOT NULL DEFAULT '2026-12',
     started_at TEXT NOT NULL,
     ends_at TEXT NOT NULL,
     submitted_at TEXT,
@@ -183,6 +188,41 @@ const SCHEMA = [
   )`,
   `CREATE INDEX IF NOT EXISTS idx_sessions_expired ON sessions(expired)`,
 ];
+
+// ---- mock catalog versions (Dec 2026) ----
+// One mock set per contest month: "2026-12" is the December 2026 set,
+// "2027-01" the January 2027 set (sold from Jan 17, 2027, the day after
+// the Jan 16 contest), and so on. The version id is the year-month of
+// the contest just held. data/mock-tests/current-version.json names the
+// version currently for sale; the catalog files live in
+// data/mock-tests/<version>/division-N.json. No em/en dashes in any
+// user-visible string built here.
+const DEFAULT_MOCK_VERSION = '2026-12';
+const MOCK_VERSION_FILE = path.join(__dirname, 'data', 'mock-tests', 'current-version.json');
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+let cachedMockVersion = null;
+function readCurrentMockVersion() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(MOCK_VERSION_FILE, 'utf8'));
+    const v = String((raw && raw.version) || '').trim();
+    if (/^\d{4}-\d{2}$/.test(v)) return v;
+  } catch (_) { /* missing or unreadable marker: fall through to default */ }
+  return DEFAULT_MOCK_VERSION;
+}
+function getCurrentMockVersion() {
+  if (!cachedMockVersion) cachedMockVersion = readCurrentMockVersion();
+  return cachedMockVersion;
+}
+function versionMonth(version) {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(version || ''));
+  if (!m) return String(version || '');
+  const month = Number(m[2]);
+  if (month < 1 || month > 12) return String(version);
+  return MONTH_NAMES[month - 1] + ' ' + m[1];
+}
+function versionLabel(version) {
+  return versionMonth(version) + ' set';
+}
 
 function resolveConfig() {
   const tursoUrl = (process.env.TURSO_DATABASE_URL || '').trim();
@@ -216,6 +256,14 @@ async function ensureReady() {
     for (const stmt of SCHEMA) {
       await client.execute(stmt);
     }
+    // --- Dec 2, 2026 backfill: mock access expiry needs purchased_at. ---
+    // Rows with no usable purchased_at get today, so their expiry is 1
+    // month (single test) or 6 months (bundle) from the day this code
+    // first runs. The column default is datetime('now'), so in practice
+    // this only catches legacy rows written before the column existed.
+    await client.execute(
+      "UPDATE mock_purchases SET purchased_at = datetime('now') WHERE purchased_at IS NULL OR purchased_at = ''"
+    );
     // --- Nov 29, 2026 migration: per-grade (6 divisions) -> 2 divisions ---
     // Old tables keyed by grade cannot hold division data, so they are
     // dropped and recreated empty from the new SCHEMA above; the server
@@ -269,6 +317,69 @@ async function ensureReady() {
       await client.execute('DROP TABLE IF EXISTS mock_problems');
       await client.execute(SCHEMA.find((s) => s.includes('CREATE TABLE IF NOT EXISTS mock_tests')));
       await client.execute(SCHEMA.find((s) => s.includes('CREATE TABLE IF NOT EXISTS mock_problems')));
+    }
+    // --- Dec 2026 migration: mock catalog versioning ---
+    // mock_tests / mock_problems gain a version column and a composite
+    // PK (version, id) / (version, mock_test_id, problem_number);
+    // mock_purchases gains version with UNIQUE (username, mock_test_id,
+    // version) so the same test can be bought again in a new version;
+    // mock_sessions gains version via a plain ALTER. Existing rows are
+    // all the December 2026 set. Idempotent: after the first run the
+    // version column exists, so this is a no-op.
+    const mockTestCols = await tableColumns('mock_tests');
+    if (mockTestCols.length && !mockTestCols.includes('version')) {
+      await client.execute(`CREATE TABLE mock_tests_new (
+        version TEXT NOT NULL DEFAULT '2026-12',
+        id TEXT NOT NULL,
+        division TEXT NOT NULL,
+        test_number INTEGER NOT NULL,
+        title TEXT NOT NULL,
+        price_cents INTEGER NOT NULL DEFAULT 299,
+        PRIMARY KEY (version, id)
+      )`);
+      await client.execute(`INSERT INTO mock_tests_new (version, id, division, test_number, title, price_cents)
+        SELECT '2026-12', id, division, test_number, title, price_cents FROM mock_tests`);
+      await client.execute('DROP TABLE mock_tests');
+      await client.execute('ALTER TABLE mock_tests_new RENAME TO mock_tests');
+    }
+    const mockProblemCols = await tableColumns('mock_problems');
+    if (mockProblemCols.length && !mockProblemCols.includes('version')) {
+      await client.execute(`CREATE TABLE mock_problems_new (
+        version TEXT NOT NULL DEFAULT '2026-12',
+        mock_test_id TEXT NOT NULL,
+        problem_number INTEGER NOT NULL,
+        prompt TEXT NOT NULL,
+        options_json TEXT NOT NULL,
+        correct_answer TEXT NOT NULL,
+        working TEXT NOT NULL DEFAULT '',
+        PRIMARY KEY (version, mock_test_id, problem_number)
+      )`);
+      await client.execute(`INSERT INTO mock_problems_new (version, mock_test_id, problem_number, prompt, options_json, correct_answer, working)
+        SELECT '2026-12', mock_test_id, problem_number, prompt, options_json, correct_answer, working FROM mock_problems`);
+      await client.execute('DROP TABLE mock_problems');
+      await client.execute('ALTER TABLE mock_problems_new RENAME TO mock_problems');
+    }
+    const mockPurchaseCols = await tableColumns('mock_purchases');
+    if (mockPurchaseCols.length && !mockPurchaseCols.includes('version')) {
+      await client.execute(`CREATE TABLE mock_purchases_new (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        signup_id INTEGER,
+        username TEXT NOT NULL,
+        mock_test_id TEXT NOT NULL,
+        version TEXT NOT NULL DEFAULT '2026-12',
+        status TEXT NOT NULL DEFAULT 'purchased',
+        stripe_payment_link TEXT NOT NULL DEFAULT '',
+        purchased_at TEXT NOT NULL DEFAULT (datetime('now')),
+        UNIQUE (username, mock_test_id, version)
+      )`);
+      await client.execute(`INSERT INTO mock_purchases_new (id, signup_id, username, mock_test_id, version, status, stripe_payment_link, purchased_at)
+        SELECT id, signup_id, username, mock_test_id, '2026-12', status, stripe_payment_link, purchased_at FROM mock_purchases`);
+      await client.execute('DROP TABLE mock_purchases');
+      await client.execute('ALTER TABLE mock_purchases_new RENAME TO mock_purchases');
+    }
+    const mockSessionCols = await tableColumns('mock_sessions');
+    if (mockSessionCols.length && !mockSessionCols.includes('version')) {
+      await client.execute("ALTER TABLE mock_sessions ADD COLUMN version TEXT NOT NULL DEFAULT '2026-12'");
     }
     ready = true;
     console.log(`Database ready — ${backendLabel}`);
@@ -585,75 +696,94 @@ async function logCheatEvent(sessionId, signupId, eventType, detail) {
 }
 
 // ---- mock tests ----
-async function countMockTests() {
+async function countMockTests(version) {
+  if (version) {
+    const row = await getOne('SELECT COUNT(*) AS n FROM mock_tests WHERE version = ?', [version]);
+    return Number((row && row.n) || 0);
+  }
   const row = await getOne('SELECT COUNT(*) AS n FROM mock_tests');
   return Number((row && row.n) || 0);
 }
-async function upsertMockTest(id, division, testNumber, title, priceCents) {
+async function upsertMockTest(id, division, testNumber, title, priceCents, version) {
+  const v = version || getCurrentMockVersion();
   await run(
-    `INSERT INTO mock_tests (id, division, test_number, title, price_cents)
-     VALUES (?, ?, ?, ?, ?)
-     ON CONFLICT(id) DO UPDATE SET
+    `INSERT INTO mock_tests (version, id, division, test_number, title, price_cents)
+     VALUES (?, ?, ?, ?, ?, ?)
+     ON CONFLICT(version, id) DO UPDATE SET
        division = excluded.division,
        test_number = excluded.test_number,
        title = excluded.title,
        price_cents = excluded.price_cents`,
-    [id, division, testNumber, title, priceCents]
+    [v, id, division, testNumber, title, priceCents]
   );
 }
-async function upsertMockProblem(mockTestId, problemNumber, prompt, options, correctAnswer, working) {
+async function upsertMockProblem(mockTestId, problemNumber, prompt, options, correctAnswer, working, version) {
+  const v = version || getCurrentMockVersion();
   await run(
-    `INSERT INTO mock_problems (mock_test_id, problem_number, prompt, options_json, correct_answer, working)
-     VALUES (?, ?, ?, ?, ?, ?)
-     ON CONFLICT(mock_test_id, problem_number) DO UPDATE SET
+    `INSERT INTO mock_problems (version, mock_test_id, problem_number, prompt, options_json, correct_answer, working)
+     VALUES (?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(version, mock_test_id, problem_number) DO UPDATE SET
        prompt = excluded.prompt,
        options_json = excluded.options_json,
        correct_answer = excluded.correct_answer,
        working = excluded.working`,
-    [mockTestId, problemNumber, prompt, JSON.stringify(options), correctAnswer, working || '']
+    [v, mockTestId, problemNumber, prompt, JSON.stringify(options), correctAnswer, working || '']
   );
 }
-async function getAllMockTests() {
-  return getAll('SELECT id, division, test_number AS testNumber, title, price_cents AS priceCents FROM mock_tests ORDER BY division ASC, test_number ASC');
+async function getAllMockTests(version) {
+  const v = version || getCurrentMockVersion();
+  return getAll('SELECT version, id, division, test_number AS testNumber, title, price_cents AS priceCents FROM mock_tests WHERE version = ? ORDER BY division ASC, test_number ASC', [v]);
 }
-async function findMockTest(id) {
-  return (await getOne('SELECT id, division, test_number AS testNumber, title, price_cents AS priceCents FROM mock_tests WHERE id = ?', [id])) || null;
+async function findMockTest(id, version) {
+  const v = version || getCurrentMockVersion();
+  return (await getOne('SELECT version, id, division, test_number AS testNumber, title, price_cents AS priceCents FROM mock_tests WHERE version = ? AND id = ?', [v, id])) || null;
 }
-async function getMockProblems(mockTestId) {
+async function getMockProblems(mockTestId, version) {
+  const v = version || getCurrentMockVersion();
   return getAll(
-    'SELECT mock_test_id AS mockTestId, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer, working FROM mock_problems WHERE mock_test_id = ? ORDER BY problem_number ASC',
-    [mockTestId]
+    'SELECT version, mock_test_id AS mockTestId, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer, working FROM mock_problems WHERE mock_test_id = ? AND version = ? ORDER BY problem_number ASC',
+    [mockTestId, v]
   );
 }
-async function findMockPurchase(username, mockTestId) {
-  return (await getOne('SELECT * FROM mock_purchases WHERE username = ? AND mock_test_id = ?', [username, mockTestId])) || null;
+async function findMockPurchase(username, mockTestId, version) {
+  if (version) {
+    return (await getOne('SELECT * FROM mock_purchases WHERE username = ? AND mock_test_id = ? AND version = ?', [username, mockTestId, version])) || null;
+  }
+  return (await getOne('SELECT * FROM mock_purchases WHERE username = ? AND mock_test_id = ? ORDER BY purchased_at DESC, id DESC LIMIT 1', [username, mockTestId])) || null;
 }
 async function getMockPurchasesByUsername(username) {
   return getAll('SELECT * FROM mock_purchases WHERE username = ? ORDER BY purchased_at ASC, id ASC', [username]);
 }
-async function recordMockPurchase(signupId, username, mockTestId, stripePaymentLink) {
+async function recordMockPurchase(signupId, username, mockTestId, stripePaymentLink, version) {
+  const v = version || getCurrentMockVersion();
   await run(
-    `INSERT INTO mock_purchases (signup_id, username, mock_test_id, stripe_payment_link)
-     VALUES (?, ?, ?, ?)
-     ON CONFLICT(username, mock_test_id) DO NOTHING`,
-    [signupId || null, username, mockTestId, stripePaymentLink || '']
+    `INSERT INTO mock_purchases (signup_id, username, mock_test_id, version, stripe_payment_link)
+     VALUES (?, ?, ?, ?, ?)
+     ON CONFLICT(username, mock_test_id, version) DO NOTHING`,
+    [signupId || null, username, mockTestId, v, stripePaymentLink || '']
   );
-  return findMockPurchase(username, mockTestId);
+  return findMockPurchase(username, mockTestId, v);
 }
 // Bundle purchase: records the bundle row AND one purchase row per mock
 // test in that bundle's division (10), so a bundle buyer owns every test
 // in the division individually. Idempotent: re-confirming (e.g.
 // refreshing the success page) records nothing new. A Division 1 bundle
-// never grants Division 2 tests, and vice versa.
-async function recordBundlePurchase(signupId, username, bundleId, stripePaymentLink) {
+// never grants Division 2 tests, and vice versa. All rows carry the
+// given version (default: the version currently for sale).
+async function recordBundlePurchase(signupId, username, bundleId, stripePaymentLink, version) {
+  const v = version || getCurrentMockVersion();
   const bundle = bundleForId(bundleId);
   if (!bundle) throw new Error('Unknown bundle: ' + bundleId);
-  await recordMockPurchase(signupId, username, bundle.id, stripePaymentLink || '');
-  const tests = (await getAllMockTests()).filter((t) => t.division === bundle.division);
-  for (const t of tests) {
-    await recordMockPurchase(signupId, username, t.id, stripePaymentLink || '');
+  await recordMockPurchase(signupId, username, bundle.id, stripePaymentLink || '', v);
+  const tests = (await getAllMockTests(v)).filter((t) => t.division === bundle.division);
+  // If this version's catalog is not loaded yet (e.g. a bundle bought
+  // before the new version's files land), expand from the current
+  // catalog instead: test ids are the same in every version.
+  const expandFrom = tests.length ? tests : (await getAllMockTests()).filter((t) => t.division === bundle.division);
+  for (const t of expandFrom) {
+    await recordMockPurchase(signupId, username, t.id, stripePaymentLink || '', v);
   }
-  return findMockPurchase(username, bundle.id);
+  return findMockPurchase(username, bundle.id, v);
 }
 async function hasBundlePurchase(username, division) {
   if (division) {
@@ -665,12 +795,189 @@ async function hasBundlePurchase(username, division) {
   }
   return false;
 }
+async function hasBundlePurchaseVersion(username, division, version) {
+  const v = version || getCurrentMockVersion();
+  const id = bundleIdForDivision(division);
+  return id ? !!(await findMockPurchase(username, id, v)) : false;
+}
+// ---- mock access expiry (Dec 2, 2026) ----
+// A single mock purchase gives 1 month of access from the moment that
+// specific test was bought; a bundle purchase gives 6 months from
+// purchase. Bundles record a bundle row ('bundle-d1'/'bundle-d2') AND
+// one row per test in the division, so a test's expiry is the LATER of
+// (its own row + 1 month) and (its division bundle row + 6 months, when
+// a bundle is owned). purchased_at is recorded by the Stripe webhook
+// grant path (recordMockPurchase / recordBundlePurchase insert without
+// naming purchased_at, so the column default datetime('now') applies);
+// ensureReady() backfills any row with no usable value to today.
+// Expiry is about access TIME, not catalog content: the monthly mock
+// refresh replacing the catalog never expires a bought test early.
+function parsePurchaseAt(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return null;
+  const ms = Date.parse(raw.includes('T') ? raw : raw.replace(' ', 'T') + 'Z');
+  return Number.isFinite(ms) ? new Date(ms) : null;
+}
+function addMonths(date, months) {
+  const d = new Date(date.getTime());
+  d.setUTCMonth(d.getUTCMonth() + months);
+  return d;
+}
+function isoDateOnly(date) {
+  return date.toISOString().slice(0, 10);
+}
+// { expiresAt (YYYY-MM-DD), accessType ('single'|'bundle'), expiresAtMs }
+// or null when the student owns the test but no usable purchase date
+// exists (callers fail open in that case). Null also when the test id
+// is unknown.
+async function mockAccessExpiry(username, mockTestId) {
+  const versions = await getOwnedMockVersions(username, mockTestId);
+  let best = null;
+  for (const v of versions) {
+    if (v.expiresAtMs != null && (!best || v.expiresAtMs >= best.expiresAtMs)) best = v;
+  }
+  if (!best) return null;
+  return { expiresAt: best.expiresAt, accessType: best.accessType, expiresAtMs: best.expiresAtMs };
+}
+// A test's division, from any version's catalog row (the division
+// never changes between versions), falling back to the test id prefix
+// (d1-* = Division 1, d2-* = Division 2) when no catalog row exists
+// yet for that version.
+async function mockTestDivision(mockTestId) {
+  const row = await getOne('SELECT division FROM mock_tests WHERE id = ? ORDER BY version DESC LIMIT 1', [mockTestId]);
+  if (row) return row.division;
+  const m = /^d([12])-m\d+$/.exec(String(mockTestId || ''));
+  return m ? (m[1] === '1' ? 'division-1' : 'division-2') : null;
+}
+// Same as mockAccessExpiry, but only purchases of one version count.
+async function mockAccessExpiryForVersion(username, mockTestId, version) {
+  const v = version || getCurrentMockVersion();
+  const division = await mockTestDivision(mockTestId);
+  if (!division) return null;
+  const purchases = await getAll(
+    'SELECT * FROM mock_purchases WHERE username = ? AND version = ?',
+    [username, v]
+  );
+  const byId = new Map(purchases.map((p) => [p.mock_test_id, p]));
+  let best = null;
+  const single = byId.get(mockTestId);
+  const singleAt = single ? parsePurchaseAt(single.purchased_at) : null;
+  if (singleAt) best = { expiresAtMs: addMonths(singleAt, 1).getTime(), accessType: 'single' };
+  const bundleId = bundleIdForDivision(division);
+  const bundle = bundleId ? byId.get(bundleId) : null;
+  const bundleAt = bundle ? parsePurchaseAt(bundle.purchased_at) : null;
+  if (bundleAt) {
+    const bundleMs = addMonths(bundleAt, 6).getTime();
+    if (!best || bundleMs >= best.expiresAtMs) best = { expiresAtMs: bundleMs, accessType: 'bundle' };
+  }
+  if (!best) return null;
+  return {
+    expiresAt: isoDateOnly(new Date(best.expiresAtMs)),
+    accessType: best.accessType,
+    expiresAtMs: best.expiresAtMs,
+  };
+}
+// Bundle expiry as a YYYY-MM-DD date, or null when the bundle is not
+// owned or has no usable purchase date. Across versions, the latest
+// expiry wins.
+async function mockBundleExpiry(username, bundleId) {
+  const versions = await getOwnedBundleVersions(username, bundleId);
+  let best = null;
+  for (const v of versions) {
+    if (v.expiresAt != null && (!best || v.expiresAtMs >= best.expiresAtMs)) best = v;
+  }
+  return best ? best.expiresAt : null;
+}
+async function mockBundleExpiryForVersion(username, bundleId, version) {
+  const v = version || getCurrentMockVersion();
+  const row = await findMockPurchase(username, bundleId, v);
+  if (!row) return null;
+  const at = parsePurchaseAt(row.purchased_at);
+  if (!at) return null;
+  return isoDateOnly(addMonths(at, 6));
+}
+// Every version of this test the student owns, with that version's
+// access expiry (null expiry when no usable purchase date exists).
+// Sorted by version ascending.
+async function getOwnedMockVersions(username, mockTestId) {
+  const division = await mockTestDivision(mockTestId);
+  if (!division) return [];
+  const bundleId = bundleIdForDivision(division);
+  const rows = await getAll(
+    'SELECT DISTINCT version FROM mock_purchases WHERE username = ? AND (mock_test_id = ? OR mock_test_id = ?)',
+    [username, mockTestId, bundleId || '']
+  );
+  const out = [];
+  for (const r of rows) {
+    if (!(await ownsMockTestVersion(username, mockTestId, r.version))) continue;
+    const access = await mockAccessExpiryForVersion(username, mockTestId, r.version);
+    out.push({
+      version: r.version,
+      expiresAt: access ? access.expiresAt : null,
+      accessType: access ? access.accessType : null,
+      expiresAtMs: access ? access.expiresAtMs : null,
+    });
+  }
+  out.sort((a, b) => (a.version < b.version ? -1 : a.version > b.version ? 1 : 0));
+  return out;
+}
+// Every version of this bundle the student owns, with that version's
+// bundle expiry. Sorted by version ascending.
+async function getOwnedBundleVersions(username, bundleId) {
+  const rows = await getAll(
+    'SELECT DISTINCT version FROM mock_purchases WHERE username = ? AND mock_test_id = ?',
+    [username, bundleId]
+  );
+  const out = [];
+  for (const r of rows) {
+    const expiresAt = await mockBundleExpiryForVersion(username, bundleId, r.version);
+    out.push({
+      version: r.version,
+      expiresAt,
+      expiresAtMs: expiresAt ? Date.parse(expiresAt + 'T00:00:00Z') : null,
+    });
+  }
+  out.sort((a, b) => (a.version < b.version ? -1 : a.version > b.version ? 1 : 0));
+  return out;
+}
+// The purchase that decides which version a student takes when they
+// start a test: among the single and bundle purchase rows for the test,
+// the one with the latest expiry that is still valid. Returns
+// { version, expiresAt, expiresAtMs, accessType, valid: true }.
+// When purchases exist but all are expired, returns the latest-expired
+// one with valid: false (callers show its expiry). When the purchases
+// exist but no usable purchase date exists, fails open with valid: true
+// and the latest owned version. Null when no purchase rows exist.
+async function mockPurchaseVersion(username, mockTestId) {
+  const versions = await getOwnedMockVersions(username, mockTestId);
+  if (!versions.length) return null;
+  const withExpiry = versions.filter((v) => v.expiresAtMs != null);
+  if (!withExpiry.length) {
+    const latest = versions[versions.length - 1];
+    return { version: latest.version, expiresAt: null, expiresAtMs: null, accessType: latest.accessType || 'single', valid: true };
+  }
+  const now = Date.now();
+  const valid = withExpiry.filter((v) => v.expiresAtMs > now);
+  if (valid.length) {
+    const best = valid.reduce((a, b) => (b.expiresAtMs >= a.expiresAtMs ? b : a));
+    return { version: best.version, expiresAt: best.expiresAt, expiresAtMs: best.expiresAtMs, accessType: best.accessType, valid: true };
+  }
+  const latestExpired = withExpiry.reduce((a, b) => (b.expiresAtMs >= a.expiresAtMs ? b : a));
+  return { version: latestExpired.version, expiresAt: latestExpired.expiresAt, expiresAtMs: latestExpired.expiresAtMs, accessType: latestExpired.accessType, valid: false };
+}
 // True when the student owns this test outright or via its division's bundle.
 async function ownsMockTest(username, mockTestId) {
   if (await findMockPurchase(username, mockTestId)) return true;
-  const test = await findMockTest(mockTestId);
-  if (!test) return false;
-  return hasBundlePurchase(username, test.division);
+  const division = await mockTestDivision(mockTestId);
+  if (!division) return false;
+  return hasBundlePurchase(username, division);
+}
+async function ownsMockTestVersion(username, mockTestId, version) {
+  const v = version || getCurrentMockVersion();
+  if (await findMockPurchase(username, mockTestId, v)) return true;
+  const division = await mockTestDivision(mockTestId);
+  if (!division) return false;
+  return hasBundlePurchaseVersion(username, division, v);
 }
 // Every mock test id the student owns (each bundle expands to its
 // division's 10 tests only).
@@ -697,10 +1004,11 @@ async function findMockSession(username, mockTestId, onlyInProgress) {
 async function findMockSessionById(id) {
   return (await getOne('SELECT * FROM mock_sessions WHERE id = ?', [id])) || null;
 }
-async function createMockSession(signupId, username, mockTestId, startedAt, endsAt) {
+async function createMockSession(signupId, username, mockTestId, startedAt, endsAt, version) {
+  const v = version || getCurrentMockVersion();
   const info = await run(
-    'INSERT INTO mock_sessions (signup_id, username, mock_test_id, started_at, ends_at) VALUES (?, ?, ?, ?, ?)',
-    [signupId || null, username, mockTestId, startedAt, endsAt]
+    'INSERT INTO mock_sessions (signup_id, username, mock_test_id, version, started_at, ends_at) VALUES (?, ?, ?, ?, ?, ?)',
+    [signupId || null, username, mockTestId, v, startedAt, endsAt]
   );
   return findMockSessionById(Number(info.lastInsertRowid));
 }
@@ -714,7 +1022,13 @@ async function submitMockSession(sessionId, answersJson, score, elapsedSeconds) 
   );
   return findMockSessionById(sessionId);
 }
-async function getMockAttempts(username, mockTestId) {
+async function getMockAttempts(username, mockTestId, version) {
+  if (version) {
+    return getAll(
+      "SELECT id, submitted_at AS submittedAt, score, elapsed_seconds AS elapsedSeconds FROM mock_sessions WHERE username = ? AND mock_test_id = ? AND version = ? AND submitted_at IS NOT NULL ORDER BY id DESC",
+      [username, mockTestId, version]
+    );
+  }
   return getAll(
     "SELECT id, submitted_at AS submittedAt, score, elapsed_seconds AS elapsedSeconds FROM mock_sessions WHERE username = ? AND mock_test_id = ? AND submitted_at IS NOT NULL ORDER BY id DESC",
     [username, mockTestId]
@@ -786,6 +1100,10 @@ module.exports = {
   getAllProblems,
   upsertProblem,
   deleteProblem,
+  getCurrentMockVersion,
+  versionLabel,
+  versionMonth,
+  DEFAULT_MOCK_VERSION,
   countMockTests,
   upsertMockTest,
   upsertMockProblem,
@@ -797,7 +1115,16 @@ module.exports = {
   recordMockPurchase,
   recordBundlePurchase,
   hasBundlePurchase,
+  hasBundlePurchaseVersion,
+  mockAccessExpiry,
+  mockAccessExpiryForVersion,
+  mockBundleExpiry,
+  mockBundleExpiryForVersion,
+  mockPurchaseVersion,
+  getOwnedMockVersions,
+  getOwnedBundleVersions,
   ownsMockTest,
+  ownsMockTestVersion,
   getOwnedMockTestIds,
   findMockSession,
   findMockSessionById,

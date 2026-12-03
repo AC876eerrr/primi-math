@@ -1,0 +1,1870 @@
+{
+  "division": "division-1",
+  "grades": [
+    3,
+    4,
+    5
+  ],
+  "tests": [
+    {
+      "testNumber": 1,
+      "title": "Division 1 Mock Test 1",
+      "problems": [
+        {
+          "correctAnswer": "6",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "problemNumber": 1,
+          "prompt": "Nine dots are arranged in a 3 by 3 square grid. How many different squares have all four of their corners on dots of the grid?",
+          "working": "There are 4 small squares of side 1, 1 large square of side 2 using the outer dots, and 1 tilted square whose corners are the middle dots of the four sides. That is 4 + 1 + 1 = 6 squares."
+        },
+        {
+          "correctAnswer": "4",
+          "options": [
+            "3",
+            "5",
+            "4",
+            "6"
+          ],
+          "problemNumber": 2,
+          "prompt": "How many two-digit numbers are equal to 7 times the sum of their digits?",
+          "working": "Let the number be 10a + b. Then 10a + b = 7(a + b), so 3a = 6b and a = 2b. The pairs are (a, b) = (2, 1), (4, 2), (6, 3), (8, 4), giving 21, 42, 63 and 84: 4 numbers."
+        },
+        {
+          "correctAnswer": "7/18",
+          "options": [
+            "7/18",
+            "5/12",
+            "1/3",
+            "4/9"
+          ],
+          "problemNumber": 3,
+          "prompt": "Two fair dice are rolled. What is the probability, as a fraction in lowest terms, that the sum of the two numbers is prime and the product of the two numbers is even?",
+          "working": "The possible prime sums are 2, 3, 5, 7 and 11. Sum 2 gives only (1, 1), whose product is odd, so it does not count. Now list the pairs for each remaining prime sum and check the product is even, which happens when at least one die shows an even number. Sum 3 gives (1, 2) and (2, 1): 2 pairs. Sum 5 gives (1, 4), (2, 3), (3, 2) and (4, 1): 4 pairs. Sum 7 gives (1, 6), (2, 5), (3, 4), (4, 3), (5, 2) and (6, 1): 6 pairs. Sum 11 gives (5, 6) and (6, 5): 2 pairs. Every one of these 14 pairs has at least one even number, so all 14 count. There are 36 pairs in all, so the probability is 14/36 = 7/18."
+        },
+        {
+          "correctAnswer": "14 cm",
+          "options": [
+            "12 cm",
+            "16 cm",
+            "10 cm",
+            "14 cm"
+          ],
+          "problemNumber": 4,
+          "prompt": "A clock has a minute hand 10 cm long and an hour hand 6 cm long. At exactly 4:00, what is the distance, in cm, between the tips of the two hands?",
+          "working": "At 4:00 the angle between the hands is 4 hours times 30 degrees per hour, which is 120 degrees. Let d be the distance between the tips. By the cosine rule, d squared equals 10 squared plus 6 squared minus 2 times 10 times 6 times cos 120 degrees. Since cos 120 degrees equals minus 1/2, d squared equals 100 plus 36 plus 60, which is 196. So d equals 14 cm."
+        },
+        {
+          "correctAnswer": "18",
+          "options": [
+            "18",
+            "16",
+            "20",
+            "15"
+          ],
+          "problemNumber": 5,
+          "prompt": "How many whole numbers from 1 to 150 are divisible by exactly two of the numbers 3, 5 and 7?",
+          "working": "Divisible by 3 and 5 but not 7: multiples of 15, 10 of them, minus 105, gives 9. Divisible by 3 and 7 but not 5: multiples of 21, 7 of them, minus 105, gives 6. Divisible by 5 and 7 but not 3: multiples of 35, 4 of them, minus 105, gives 3. Total 9 + 6 + 3 = 18."
+        },
+        {
+          "correctAnswer": "144 − 36π square cm",
+          "options": [
+            "144 − 18π square cm",
+            "144 − 72π square cm",
+            "144 − 36π square cm",
+            "36π square cm"
+          ],
+          "problemNumber": 6,
+          "prompt": "A square has side 12 cm. A quarter circle of radius 6 cm is drawn inside the square at each corner, with its centre at the corner. What is the area of the part of the square that is not covered by any quarter circle?",
+          "working": "The square has area 12 × 12 = 144 square cm. The four quarter circles together make one full circle of radius 6 cm, with area π × 6² = 36π square cm. The uncovered area is 144 − 36π square cm."
+        },
+        {
+          "correctAnswer": "2",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "problemNumber": 7,
+          "prompt": "In the year 2027, January 1 is a Friday and 2027 is not a leap year. How many months of 2027 have 5 Fridays, 5 Saturdays and 5 Sundays?",
+          "working": "A month has 5 Fridays, 5 Saturdays and 5 Sundays only if it has 31 days and starts on a Friday, so that the first three days of the month are Friday, Saturday and Sunday and each occurs 5 times. January 1, 2027 is a Friday, so January qualifies. Working through the year, the 1st of each month falls on Friday, Monday, Monday, Thursday, Saturday, Tuesday, Thursday, Sunday, Wednesday, Friday, Monday and Wednesday. The 31 day months are January, March, May, July, August, October and December, and of these only January and October start on a Friday. So exactly 2 months qualify."
+        },
+        {
+          "correctAnswer": "3",
+          "options": [
+            "2",
+            "4",
+            "5",
+            "3"
+          ],
+          "problemNumber": 8,
+          "prompt": "There are 27 coins that look identical, but one of them is lighter than the others. Using a balance scale, what is the smallest number of weighings that is always enough to find the lighter coin?",
+          "working": "Two weighings cannot be enough, because each weighing has 3 outcomes, so 2 weighings give at most 3 times 3 equals 9 possible outcome patterns, but there are 27 coins that could be the light one. Three weighings are enough: split the coins into three groups of 9 and weigh two groups against each other to find the group with the light coin, then split that group into three groups of 3 and weigh two of them, then weigh two coins of the remaining group of 3. So the smallest number that always works is 3."
+        },
+        {
+          "correctAnswer": "8",
+          "options": [
+            "8",
+            "10",
+            "12",
+            "6"
+          ],
+          "problemNumber": 9,
+          "prompt": "Mia walks from the corner of 0th Street and 0th Avenue to the corner of 3rd Street and 3rd Avenue, moving only east along streets or north along avenues, taking a shortest route. The intersection of 1st Street and 1st Avenue is closed, so she cannot pass through it. How many different shortest routes can she take?",
+          "working": "A shortest route uses 6 moves, 3 east and 3 north. Choosing which 3 of the 6 moves are east gives 6 × 5 × 4 / (3 × 2 × 1) = 20 routes in all. Now count the routes that pass through the closed intersection at (1, 1). To reach it from (0, 0) takes 2 moves, 1 east and 1 north, in 2 orders. From (1, 1) to (3, 3) takes 4 moves, 2 east and 2 north, and choosing which 2 of the 4 moves are east gives 4 × 3 / 2 = 6 ways. So 2 × 6 = 12 routes go through the closed intersection. The routes that avoid it are 20 − 12 = 8."
+        },
+        {
+          "correctAnswer": "73",
+          "options": [
+            "66",
+            "71",
+            "73",
+            "68"
+          ],
+          "problemNumber": 10,
+          "prompt": "A sequence starts with 19. Each new term is found by adding the sum of the digits of the previous term to the previous term. What is the 7th term of the sequence?",
+          "working": "The terms are 19, then 19 + 10 = 29, then 29 + 11 = 40, then 40 + 4 = 44, then 44 + 8 = 52, then 52 + 7 = 59, then 59 + 14 = 73. The 7th term is 73."
+        },
+        {
+          "correctAnswer": "112 cubic cm",
+          "options": [
+            "110 cubic cm",
+            "112 cubic cm",
+            "115 cubic cm",
+            "120 cubic cm"
+          ],
+          "problemNumber": 11,
+          "prompt": "A cube with side 5 cm is built from 1 cm cubes. A square hole 1 cm by 1 cm is drilled straight through the centre of each pair of opposite faces, so there are three holes in all, one in each direction. How many cubic centimetres of the cube are left?",
+          "working": "The cube has volume 5 × 5 × 5 = 125 cubic cm. Each hole removes 5 small cubes, but the very centre cube is removed by all three holes, so the holes remove 5 + 5 + 5 − 2 = 13 cubes in all. The volume left is 125 − 13 = 112 cubic cm."
+        },
+        {
+          "correctAnswer": "9 square cm",
+          "options": [
+            "12 square cm",
+            "15 square cm",
+            "6 square cm",
+            "9 square cm"
+          ],
+          "problemNumber": 12,
+          "prompt": "A trapezium ABCD has AB parallel to CD, with AB equal to 6 cm and CD equal to 14 cm. The area of the whole trapezium is 100 square cm. The diagonals AC and BD cross at O. What is the area of triangle AOB, in square cm?",
+          "working": "The area of the trapezium is (6 plus 14) divided by 2 times its height, so 10 times the height equals 100 and the height is 10 cm. Triangles AOB and COD are similar, since AB is parallel to CD, with ratio AB to CD equal to 6 to 14, which is 3 to 7. So the height of triangle AOB is 3/10 of the trapezium height, which is 3 cm. Its area is 1/2 times base 6 times height 3, which is 9 square cm."
+        },
+        {
+          "correctAnswer": "16",
+          "options": [
+            "16",
+            "18",
+            "14",
+            "20"
+          ],
+          "problemNumber": 13,
+          "prompt": "How many three-digit numbers have digits that increase by the same amount at each step from left to right?",
+          "working": "Let the digits be a, a + d, a + 2d with d greater than 0 and a + 2d at most 9. For d = 1 there are 7 choices of a, for d = 2 there are 5, for d = 3 there are 3, and for d = 4 there is 1. Total 7 + 5 + 3 + 1 = 16."
+        },
+        {
+          "correctAnswer": "1/2",
+          "options": [
+            "5/12",
+            "7/12",
+            "1/2",
+            "2/3"
+          ],
+          "problemNumber": 14,
+          "prompt": "In a school, 3/5 of the students are girls and the rest are boys. 2/3 of the girls play an instrument, and 1/4 of the boys play an instrument. What fraction of all the students play an instrument?",
+          "working": "Out of 60 students, 36 are girls and 24 are boys. The girls who play an instrument number 36 × 2/3 = 24, and the boys who play number 24 × 1/4 = 6. So 30 out of 60 students play an instrument, which is 1/2."
+        },
+        {
+          "correctAnswer": "75 degrees",
+          "options": [
+            "60 degrees",
+            "75 degrees",
+            "80 degrees",
+            "70 degrees"
+          ],
+          "problemNumber": 15,
+          "prompt": "ABCD is a square. An equilateral triangle ABE is drawn inside the square, with E inside the square. How many degrees is angle AED?",
+          "working": "Angle BAE is 60 degrees because triangle ABE is equilateral, so angle DAE is 90 − 60 = 30 degrees. AD equals AB, which equals AE, so triangle DAE is isosceles with vertex angle 30 degrees. Its base angles are (180 − 30) / 2 = 75 degrees, so angle AED is 75 degrees."
+        }
+      ]
+    },
+    {
+      "testNumber": 2,
+      "title": "Division 1 Mock Test 2",
+      "problems": [
+        {
+          "correctAnswer": "180",
+          "options": [
+            "168",
+            "176",
+            "180",
+            "192"
+          ],
+          "problemNumber": 1,
+          "prompt": "What is the smallest positive integer that has exactly 18 positive factors?",
+          "working": "If the prime factorisation of n has exponents a, b, and so on, then the number of factors of n is (a + 1)(b + 1) ··· . For this to be 18, the possibilities are 18, 9 × 2, 6 × 3 and 3 × 3 × 2. These give, smallest in each case, 2¹⁷, 2⁸ × 3 = 768, 2⁵ × 3² = 288 and 2² × 3² × 5 = 180. The smallest of these is 180, and 180 = 2² × 3² × 5 has (2 + 1)(2 + 1)(1 + 1) = 18 factors."
+        },
+        {
+          "correctAnswer": "82",
+          "options": [
+            "82",
+            "80",
+            "84",
+            "78"
+          ],
+          "problemNumber": 2,
+          "prompt": "How many five-digit palindromes are divisible by 11?",
+          "working": "Write a five-digit palindrome as abcba. By the divisibility test for 11, it is divisible by 11 exactly when its alternating digit sum, a − b + c − b + a = 2a − 2b + c, is divisible by 11. So for each choice of a and b, the digit c must satisfy c ≡ 2b − 2a (mod 11). A remainder on division by 11 is one of 0, 1, ..., 10. If the remainder is 0 to 9, exactly one digit c works. If the remainder is 10, no digit c works. The remainder is 10 exactly when 2b − 2a ≡ 10 (mod 11), which means b − a ≡ 5 (mod 11). This happens when b − a = 5, giving a = 1, 2, 3, 4, or when b − a = −6, giving a = 6, 7, 8, 9: 8 pairs in all. There are 9 × 10 = 90 choices of a and b, so 90 − 8 = 82 of them give exactly one working c. So there are 82 palindromes."
+        },
+        {
+          "correctAnswer": "54√3 − 27π square cm",
+          "options": [
+            "54√3 − 18π square cm",
+            "54√3 − 27π square cm",
+            "36√3 − 27π square cm",
+            "54√3 − 36π square cm"
+          ],
+          "problemNumber": 3,
+          "prompt": "A regular hexagon has side length 6 cm. A circle is drawn inside the hexagon so that it touches all six sides of the hexagon. What is the area of the part of the hexagon that lies outside the circle, in square cm?",
+          "working": "The hexagon is made of 6 equilateral triangles of side 6 cm, so its area is 6 times (√3/4) times 6 squared, which is 54√3 square cm. The distance from the centre of the hexagon to each side is the height of one of those equilateral triangles, which is 3√3 cm, so the circle has radius 3√3 cm and area π times (3√3) squared, which is 27π square cm. The area outside the circle is 54√3 − 27π square cm."
+        },
+        {
+          "correctAnswer": "16",
+          "options": [
+            "14",
+            "18",
+            "15",
+            "16"
+          ],
+          "problemNumber": 4,
+          "prompt": "The sum of the squares of two positive numbers is 130, and their product is 63. What is the sum of the two numbers?",
+          "working": "If the numbers are a and b, then (a + b)² = a² + b² + 2ab = 130 + 2 × 63 = 256. So a + b = 16."
+        },
+        {
+          "correctAnswer": "154",
+          "options": [
+            "154",
+            "148",
+            "160",
+            "144"
+          ],
+          "problemNumber": 5,
+          "prompt": "How many four-digit numbers are divisible by 25 and have all four digits different?",
+          "working": "A number is divisible by 25 exactly when its last two digits are 00, 25, 50 or 75. The ending 00 is impossible with all digits different. For ending 25, the first digit has 7 choices (1 to 9 except 2 and 5) and the third digit has 7 choices, giving 49 numbers. For ending 50, the first digit has 8 choices and the third digit has 7 choices, giving 56 numbers. For ending 75, the first digit has 7 choices and the third digit has 7 choices, giving 49 numbers. The total is 49 + 56 + 49 = 154."
+        },
+        {
+          "correctAnswer": "5/32",
+          "options": [
+            "3/16",
+            "5/32",
+            "1/4",
+            "7/32"
+          ],
+          "problemNumber": 6,
+          "prompt": "A fair coin is flipped 6 times. What is the probability, as a fraction in lowest terms, that the first flip is a head and exactly 3 of the 6 flips are heads in total?",
+          "working": "There are 2 to the power 6, which is 64, equally likely outcomes. The first flip is fixed as a head, and exactly 2 of the remaining 5 flips must be heads. The 2 heads can be chosen among the 5 remaining flips in 5 times 4 divided by 2, which is 10 ways. So the probability is 10/64, which is 5/32."
+        },
+        {
+          "correctAnswer": "32",
+          "options": [
+            "28",
+            "30",
+            "32",
+            "36"
+          ],
+          "problemNumber": 7,
+          "prompt": "Nine points are arranged in a 3 by 3 square grid. How many different triangles with vertices at these points have area exactly 1 square unit?",
+          "working": "A triangle has area 1 exactly when twice its area is 2. Group the triangles by the squares of their three side lengths. First, side squares 1, 4 and 5: these are right triangles with legs 1 and 2, so the hypotenuse has length √5. A segment of length √5 joins points differing by 1 in one direction and 2 in the other, and there are 8 such segments in the grid. Each is the hypotenuse of exactly 2 such triangles, one on each side, giving 16 triangles. Second, side squares 1, 5 and 8: the side of length 2√2 must be a diagonal of the whole 2 by 2 grid, and there are 2 of those. For each diagonal, the third vertex must sit next to one of its ends, at distance 1 from that end and √5 from the other end, giving 4 choices per diagonal, so 8 triangles. Third, side squares 2, 2 and 4: these are right isosceles triangles with legs √2. Their right angle is at the centre point, which gives 4 triangles, or at an edge midpoint, which gives 4 more, so 8 triangles. No other side lengths give area 1. The total is 16 + 8 + 8 = 32."
+        },
+        {
+          "correctAnswer": "30",
+          "options": [
+            "30",
+            "32",
+            "28",
+            "36"
+          ],
+          "problemNumber": 8,
+          "prompt": "A box is 11 cm long, 7 cm wide and 5 cm high. How many cubes with side 2 cm can fit inside the box?",
+          "working": "Along the length 11 / 2 = 5 cubes fit, along the width 7 / 2 = 3 cubes fit, and along the height 5 / 2 = 2 cubes fit. So 5 × 3 × 2 = 30 cubes fit inside."
+        },
+        {
+          "correctAnswer": "17",
+          "options": [
+            "13",
+            "15",
+            "16",
+            "17"
+          ],
+          "problemNumber": 9,
+          "prompt": "A four digit number has the form 2a3b, where a and b are single digits. The number is divisible by 36. What is the sum of all the possible values of a + b?",
+          "working": "Divisible by 36 means divisible by 4 and by 9. Divisible by 4 means the last two digits 3b form a number divisible by 4. The numbers 30 to 39 divisible by 4 are 32 and 36, so b is 2 or 6. Divisible by 9 means the digit sum 2 + a + 3 + b = 5 + a + b is a multiple of 9. If b is 2, the digit sum is 7 + a, which is a multiple of 9 only for a = 2, since a is a single digit, giving a + b = 4. If b is 6, the digit sum is 11 + a, which is a multiple of 9 only for a = 7, giving a + b = 13. The possible values of a + b are 4 and 13, and their sum is 4 + 13 = 17."
+        },
+        {
+          "correctAnswer": "100",
+          "options": [
+            "80",
+            "100",
+            "110",
+            "90"
+          ],
+          "problemNumber": 10,
+          "prompt": "A club has 6 boys and 4 girls. A committee of 3 people is chosen at random from the 10 members. How many different committees include at least one girl?",
+          "working": "The number of committees of 3 chosen from 10 people is 10 times 9 times 8 divided by 6, which is 120. The committees with no girl at all choose all 3 members from the 6 boys, which can be done in 6 times 5 times 4 divided by 6, which is 20 ways. So the committees with at least one girl number 120 − 20, which is 100."
+        },
+        {
+          "correctAnswer": "8√13 cm",
+          "options": [
+            "8√10 cm",
+            "4√13 cm",
+            "8√13 cm",
+            "16√13 cm"
+          ],
+          "problemNumber": 11,
+          "prompt": "A rectangle is 12 cm long and 8 cm wide. The midpoints of its four sides are joined to form a rhombus. What is the perimeter of the rhombus?",
+          "working": "Each side of the rhombus is the hypotenuse of a right triangle with legs 6 cm and 4 cm, so its length is √(6² + 4²) = √52 = 2√13 cm. The perimeter is 4 × 2√13 = 8√13 cm."
+        },
+        {
+          "correctAnswer": "2 hours 10 minutes",
+          "options": [
+            "2 hours 10 minutes",
+            "2 hours",
+            "2 hours 20 minutes",
+            "1 hour 50 minutes"
+          ],
+          "problemNumber": 12,
+          "prompt": "Three workers can paint a fence on their own in 6 hours, 4 hours and 12 hours. The first two start painting together, and the third joins them after 1 hour. How long does the whole job take from the start?",
+          "working": "In the first hour the first two finish 1/6 + 1/4 = 5/12 of the fence, leaving 7/12. All three together finish 1/6 + 1/4 + 1/12 = 1/2 of the fence per hour, so the rest takes (7/12) / (1/2) = 7/6 hours = 1 hour 10 minutes. The total is 1 hour + 1 hour 10 minutes = 2 hours 10 minutes."
+        },
+        {
+          "correctAnswer": "2√74 cm",
+          "options": [
+            "6√10 cm",
+            "4√5 cm",
+            "√320 cm",
+            "2√74 cm"
+          ],
+          "problemNumber": 13,
+          "prompt": "A rectangular box is 10 cm long, 8 cm wide and 6 cm high. An ant walks on the outside surface of the box from one corner to the opposite corner. What is the shortest possible length of the ant's path?",
+          "working": "Unfold two faces of the box into a flat rectangle. The ant's path becomes the diagonal of that rectangle, and there are three ways to unfold. The three rectangles are 18 cm by 6 cm, 16 cm by 8 cm and 14 cm by 10 cm, with diagonals √360 cm, √320 cm and √296 cm. The shortest is √296 = 2√74 cm."
+        },
+        {
+          "correctAnswer": "36 degrees",
+          "options": [
+            "30 degrees",
+            "36 degrees",
+            "54 degrees",
+            "45 degrees"
+          ],
+          "problemNumber": 14,
+          "prompt": "ABCDE is a regular pentagon. What is the measure, in degrees, of the angle between diagonal AC and side AB?",
+          "working": "Each interior angle of a regular pentagon is (5 − 2) × 180 / 5 = 108 degrees, so angle ABC is 108 degrees. In triangle ABC, AB equals BC, so it is isosceles with vertex angle 108 degrees, and its base angles are (180 − 108) / 2 = 36 degrees. So angle BAC is 36 degrees."
+        },
+        {
+          "correctAnswer": "741",
+          "options": [
+            "714",
+            "728",
+            "741",
+            "756"
+          ],
+          "problemNumber": 15,
+          "prompt": "What is the sum of all the two digit numbers that leave a remainder of 1 when divided by 7?",
+          "working": "The two digit numbers leaving remainder 1 on division by 7 are 15, 22, 29, 36, 43, 50, 57, 64, 71, 78, 85, 92 and 99. There are 13 of them, forming an arithmetic sequence with first term 15 and last term 99. Their sum is 13 times (15 + 99) divided by 2, which is 13 times 57, which is 741."
+        }
+      ]
+    },
+    {
+      "testNumber": 3,
+      "title": "Division 1 Mock Test 3",
+      "problems": [
+        {
+          "correctAnswer": "150",
+          "options": [
+            "150",
+            "120",
+            "180",
+            "90"
+          ],
+          "problemNumber": 1,
+          "prompt": "How many 5-letter codes can be made using the letters A, B and C, with letters allowed to repeat, if each of the letters A, B and C must be used at least once?",
+          "working": "There are 3⁵ = 243 codes in all. Codes missing a particular letter number 2⁵ = 32, and there are 3 letters that could be missing, so subtract 3 × 32 = 96. The 3 codes using only one letter (AAAAA, BBBBB, CCCCC) were subtracted twice, so add them back: 243 − 96 + 3 = 150."
+        },
+        {
+          "correctAnswer": "50π square cm",
+          "options": [
+            "40π square cm",
+            "60π square cm",
+            "50π square cm",
+            "25π square cm"
+          ],
+          "problemNumber": 2,
+          "prompt": "A square is drawn inside a circle of radius 10 cm so that all four corners of the square lie on the circle. A smaller circle is drawn inside the square so that it touches all four sides of the square. What is the area of the region between the two circles?",
+          "working": "The large circle has area π × 10² = 100π square cm. The diagonal of the square is the diameter of the large circle, 20 cm, so the side of the square is 20 / √2 = 10√2 cm. The small circle has diameter equal to the side of the square, so its radius is 5√2 cm and its area is π × (5√2)² = 50π square cm. The region between the circles has area 100π − 50π = 50π square cm."
+        },
+        {
+          "correctAnswer": "22",
+          "options": [
+            "20",
+            "22",
+            "21",
+            "24"
+          ],
+          "problemNumber": 3,
+          "prompt": "What is the greatest number of pieces into which a round pizza can be cut with 6 straight cuts across the whole pizza, if no three cuts meet at the same point inside the pizza?",
+          "working": "Start with 1 piece. The first cut adds 1 piece. Each new cut is crossed by all the cuts before it, so the second cut adds 2 pieces, the third adds 3, the fourth adds 4, the fifth adds 5 and the sixth adds 6. The total is 1 + 1 + 2 + 3 + 4 + 5 + 6 = 22 pieces."
+        },
+        {
+          "correctAnswer": "5/12",
+          "options": [
+            "1/3",
+            "7/18",
+            "1/2",
+            "5/12"
+          ],
+          "problemNumber": 4,
+          "prompt": "Two fair dice are rolled. What is the probability, as a fraction in lowest terms, that the product of the two numbers rolled is divisible by 6?",
+          "working": "The product is divisible by 6 when at least one die is even and at least one die is a multiple of 3. Out of 36 pairs, 9 have no even number, 16 have no multiple of 3, and 4 have neither (both numbers from 1 and 5). By inclusion-exclusion the favourable pairs number 36 − 9 − 16 + 4 = 15, giving 15/36 = 5/12."
+        },
+        {
+          "correctAnswer": "22",
+          "options": [
+            "22",
+            "24",
+            "20",
+            "26"
+          ],
+          "problemNumber": 5,
+          "prompt": "The sum of two numbers is 40. If the larger number is increased by 6 and the smaller number is decreased by 4, the larger becomes twice the smaller. What is the larger number?",
+          "working": "Let the smaller be S and the larger be L, so L + S = 40 and L + 6 = 2(S − 4). From the second equation L = 2S − 14, so 2S − 14 + S = 40, giving S = 18 and L = 22."
+        },
+        {
+          "correctAnswer": "144",
+          "options": [
+            "89",
+            "233",
+            "144",
+            "121"
+          ],
+          "problemNumber": 6,
+          "prompt": "A sequence starts 2, 3, 5, 8, 13, ... where each term after the first two is the sum of the two terms before it. What is the 10th term of the sequence?",
+          "working": "Continuing the sequence: 2, 3, 5, 8, 13, 21, 34, 55, 89, 144. The 10th term is 144."
+        },
+        {
+          "correctAnswer": "96π square cm",
+          "options": [
+            "84π square cm",
+            "96π square cm",
+            "120π square cm",
+            "60π square cm"
+          ],
+          "problemNumber": 7,
+          "prompt": "A solid right circular cone has radius 6 cm and height 8 cm. What is its total surface area, including its circular base, in square cm?",
+          "working": "The slant height of the cone is the hypotenuse of a right triangle with legs 6 cm and 8 cm, so it is √(36 + 64), which is 10 cm. The curved surface area is π times radius times slant height, which is π times 6 times 10, which is 60π square cm. The base has area π times 6 squared, which is 36π square cm. The total surface area is 60π + 36π, which is 96π square cm."
+        },
+        {
+          "correctAnswer": "2/5",
+          "options": [
+            "1/3",
+            "3/8",
+            "1/2",
+            "2/5"
+          ],
+          "problemNumber": 8,
+          "prompt": "Two rooks are placed at random on different squares of a 4 by 4 chessboard. What is the probability, as a fraction in lowest terms, that the two rooks attack each other, that is, they share a row or a column?",
+          "working": "There are 16 squares, so there are 16 × 15 / 2 = 120 pairs of squares. In each of the 4 rows there are 4 × 3 / 2 = 6 pairs sharing that row, giving 24 pairs in all. The same count for columns gives another 24 pairs. No pair shares both a row and a column. So 48 of the 120 pairs attack each other, and the probability is 48/120 = 2/5."
+        },
+        {
+          "correctAnswer": "Dan",
+          "options": [
+            "Dan",
+            "Ann",
+            "Eli",
+            "Ben"
+          ],
+          "problemNumber": 9,
+          "prompt": "Five friends, Ann, Ben, Carl, Dan and Eli, sit in a row. Carl sits at one end of the row. Dan sits between Ann and Eli. Ann sits next to Ben. Eli sits next to Carl. Who sits in the middle of the row?",
+          "working": "Carl is at an end, and Eli sits next to him, so the row starts Carl, Eli. Dan sits between Ann and Eli, so Dan is next, with Ann after him. Ben sits next to Ann, so Ben is last. The row is Carl, Eli, Dan, Ann, Ben (or its mirror image), and Dan is in the middle."
+        },
+        {
+          "correctAnswer": "7462",
+          "options": [
+            "7392",
+            "7462",
+            "7532",
+            "7602"
+          ],
+          "problemNumber": 10,
+          "prompt": "What is the sum of all three-digit numbers that are divisible by 7 and have a units digit of 4?",
+          "working": "A multiple of 7 ends in 4 only when it is 7 times a number ending in 2, because the units digits of the multiples of 7 cycle through 7, 4, 1, 8, 5, 2, 9, 6, 3, 0, and only 7 × 2 = 14 ends in 4. So the multiples are 7 × 22 = 154, 7 × 32 = 224, and so on up to 7 × 142 = 994. They go up in steps of 70, and there are (994 − 154) / 70 + 1 = 13 of them. They form an arithmetic sequence with first term 154 and last term 994, so their sum is 13 × (154 + 994) / 2 = 13 × 574 = 7462."
+        },
+        {
+          "correctAnswer": "$44",
+          "options": [
+            "$40",
+            "$48",
+            "$44",
+            "$36"
+          ],
+          "problemNumber": 11,
+          "prompt": "A shopkeeper buys 50 notebooks for $2 each. 10 of the notebooks are damaged and cannot be sold. She sells 3/5 of the remaining notebooks for $4 each and the rest for $3 each. How much profit does she make in all?",
+          "working": "She pays 50 × $2 = $100. She can sell 40 notebooks: 3/5 of 40 is 24, sold for 24 × $4 = $96, and the other 16 sell for 16 × $3 = $48. Her income is $96 + $48 = $144, so her profit is $144 − $100 = $44."
+        },
+        {
+          "correctAnswer": "Decrease by 8 square cm",
+          "options": [
+            "Increase by 8 square cm",
+            "Decrease by 4 square cm",
+            "Increase by 4 square cm",
+            "Decrease by 8 square cm"
+          ],
+          "problemNumber": 12,
+          "prompt": "A triangle has a base of 12 cm and a height of 8 cm. A second triangle has a base 4 cm longer and a height 3 cm shorter than the first triangle. By how much does the area change from the first triangle to the second?",
+          "working": "The first triangle has area 12 × 8 / 2 = 48 square cm. The second has base 16 cm and height 5 cm, so its area is 16 × 5 / 2 = 40 square cm. The area goes down by 48 − 40 = 8 square cm."
+        },
+        {
+          "correctAnswer": "2/25",
+          "options": [
+            "2/25",
+            "3/25",
+            "1/10",
+            "4/25"
+          ],
+          "problemNumber": 13,
+          "prompt": "A whole number is chosen at random from 1 to 50. What is the probability, as a fraction in lowest terms, that it is prime and its units digit is 3?",
+          "working": "The prime numbers up to 50 with units digit 3 are 3, 13, 23 and 43: 4 numbers. The probability is 4/50 = 2/25."
+        },
+        {
+          "correctAnswer": "137",
+          "options": [
+            "139",
+            "135",
+            "137",
+            "141"
+          ],
+          "problemNumber": 14,
+          "prompt": "Two numbers add up to 15, and their difference is 7. What is the sum of the squares of the two numbers?",
+          "working": "Adding the two facts gives twice the larger number is 22, so the larger is 11 and the smaller is 4. The sum of their squares is 11² + 4² = 121 + 16 = 137."
+        },
+        {
+          "correctAnswer": "64 cm",
+          "options": [
+            "60 cm",
+            "64 cm",
+            "68 cm",
+            "72 cm"
+          ],
+          "problemNumber": 15,
+          "prompt": "In a right triangle, the hypotenuse is 20 cm and one leg is 12 cm. A square is drawn on the other leg of the triangle. What is the perimeter of the square?",
+          "working": "The other leg is √(20² − 12²) = √(400 − 144) = √256 = 16 cm. The square built on it has side 16 cm, so its perimeter is 4 × 16 = 64 cm."
+        }
+      ]
+    },
+    {
+      "testNumber": 4,
+      "title": "Division 1 Mock Test 4",
+      "problems": [
+        {
+          "correctAnswer": "20",
+          "options": [
+            "15",
+            "30",
+            "20",
+            "35"
+          ],
+          "problemNumber": 1,
+          "prompt": "Eight friends, including Mia and Noah, are split into two teams of 4 for a quiz. In how many ways can the teams be chosen if Mia and Noah must be on different teams?",
+          "working": "First count all the ways to split 8 friends into two teams of 4. Choosing 4 friends for one team can be done in C(8,4) = 70 ways, but each split is counted twice, once for each team, so there are 70 ÷ 2 = 35 splits in all. Now count the splits where Mia and Noah are together: choose 2 more friends from the other 6 to join them, which is C(6,2) = 15 ways. So the splits with Mia and Noah on different teams are 35 − 15 = 20."
+        },
+        {
+          "correctAnswer": "50π − 100",
+          "options": [
+            "50π − 100",
+            "100 − 25π",
+            "25π − 50",
+            "50π − 50"
+          ],
+          "problemNumber": 2,
+          "prompt": "A square has side length 10 cm. Quarter circles of radius 10 cm are drawn inside the square, one centred at each of two opposite corners. What is the area of the region covered by both quarter circles?",
+          "working": "Each quarter circle has area (π × 10²) / 4 = 25π square cm, so the two together have area 50π square cm. The key point is that the two quarter circles cover the whole square: every point of the square is within 10 cm of one of the two opposite corners, since the farthest points from a corner are the other two corners, exactly 10 cm away. So the area covered at least once is the area of the square, 100 square cm. The overlap is the part covered twice, so overlap = 25π + 25π − 100 = 50π − 100 square cm."
+        },
+        {
+          "correctAnswer": "$316.80",
+          "options": [
+            "$288",
+            "$316.80",
+            "$324",
+            "$360"
+          ],
+          "problemNumber": 3,
+          "prompt": "A shop buys an item for $240. It marks the price up by 50%, then sells the item at 20% off the marked price, and the buyer also pays 10% tax on the sale price. How much does the buyer pay in total?",
+          "working": "The marked price is $240 × 1.5 = $360. After 20% off, the sale price is $360 × 0.8 = $288. With 10% tax the buyer pays $288 × 1.1 = $316.80."
+        },
+        {
+          "correctAnswer": "214 square cm",
+          "options": [
+            "202 square cm",
+            "226 square cm",
+            "214 square cm",
+            "190 square cm"
+          ],
+          "problemNumber": 4,
+          "prompt": "A solid rectangular box is 5 cm by 6 cm by 7 cm. A cube with side 2 cm is cut off one corner of the box. What is the surface area of the solid that remains?",
+          "working": "The surface area of the whole box is 2 × (5 × 6 + 6 × 7 + 7 × 5) = 2 × 107 = 214 square cm. Cutting off a corner cube removes three square faces of area 4 each and exposes three new square faces of the same area, so the surface area does not change."
+        },
+        {
+          "correctAnswer": "10",
+          "options": [
+            "9",
+            "10",
+            "12",
+            "8"
+          ],
+          "problemNumber": 5,
+          "prompt": "How many different ways are there to make exactly 50 cents using only 5 cent, 10 cent and 25 cent coins? The order of the coins does not matter.",
+          "working": "With no 25 cent coin, the 10 cent coins can number 0 to 5, giving 6 ways. With one 25 cent coin, the 10 cent coins can number 0 to 2, giving 3 ways. With two 25 cent coins there is 1 way. The total is 6 + 3 + 1 = 10 ways."
+        },
+        {
+          "correctAnswer": "33 square cm",
+          "options": [
+            "22 square cm",
+            "44 square cm",
+            "11 square cm",
+            "33 square cm"
+          ],
+          "problemNumber": 6,
+          "prompt": "A square and a circle have the same perimeter, 44 cm. Using π = 22/7, how much larger is the area of the circle than the area of the square, in square cm?",
+          "working": "The square has side 44 divided by 4, which is 11 cm, so its area is 11 times 11, which is 121 square cm. For the circle, 2πr equals 44, so with π equal to 22/7 the radius is 44 times 7 divided by 44, which is 7 cm. Its area is (22/7) times 7 squared, which is 154 square cm. The circle is larger by 154 − 121, which is 33 square cm."
+        },
+        {
+          "correctAnswer": "1/8",
+          "options": [
+            "1/6",
+            "5/36",
+            "1/8",
+            "7/72"
+          ],
+          "problemNumber": 7,
+          "prompt": "Three fair dice are rolled. What is the probability, as a fraction in lowest terms, that the sum of the three numbers is 10?",
+          "working": "There are 6 × 6 × 6 = 216 possible outcomes. Count the outcomes with sum 10 by looking at the first die. If it shows 1, the other two must add to 9, giving (3,6), (4,5), (5,4) and (6,3), which is 4 ways. If it shows 2, the other two must add to 8, giving 5 ways. If it shows 3, the other two must add to 7, giving 6 ways. If it shows 4, the other two must add to 6, giving 5 ways. If it shows 5, the other two must add to 5, giving 4 ways. If it shows 6, the other two must add to 4, giving 3 ways. That is 4 + 5 + 6 + 5 + 4 + 3 = 27 favourable outcomes. The probability is 27/216 = 1/8."
+        },
+        {
+          "correctAnswer": "14 years",
+          "options": [
+            "14 years",
+            "12 years",
+            "16 years",
+            "10 years"
+          ],
+          "problemNumber": 8,
+          "prompt": "The ages of a son, his father and his grandfather add up to 112 years. The father is twice as old as the son, and the grandfather is five times as old as the son. In how many years will the grandfather be exactly twice as old as the father?",
+          "working": "Let the son be s years old. Then s + 2s + 5s = 8s = 112, so s = 14, the father is 28 and the grandfather is 70. In t years, 70 + t = 2 × (28 + t), so 70 + t = 56 + 2t and t = 14."
+        },
+        {
+          "correctAnswer": "108 degrees",
+          "options": [
+            "96 degrees",
+            "108 degrees",
+            "120 degrees",
+            "90 degrees"
+          ],
+          "problemNumber": 9,
+          "prompt": "In triangle ABC, AB = AC and angle A is 36 degrees. The line BD bisects angle B and meets AC at D. How many degrees is angle ADB?",
+          "working": "The base angles are (180 − 36) / 2 = 72 degrees, so angle B is 72 degrees and the bisector makes angle ABD = 36 degrees. In triangle ABD the angles are 36 degrees at A and 36 degrees at B, so angle ADB = 180 − 36 − 36 = 108 degrees."
+        },
+        {
+          "correctAnswer": "27",
+          "options": [
+            "23",
+            "32",
+            "35",
+            "27"
+          ],
+          "problemNumber": 10,
+          "prompt": "A shop sells pencils in packs of 5 and packs of 8. What is the largest number of pencils that cannot be bought exactly using whole packs?",
+          "working": "Try to make 27 from packs of 5 and 8. Using one pack of 8 leaves 27 − 8 = 19, which is not a multiple of 5. Using two packs of 8 leaves 27 − 16 = 11, which is not a multiple of 5. Using three packs of 8 leaves 27 − 24 = 3, which is not a multiple of 5. So 27 cannot be made. But 28 = 20 + 8, 29 = 5 + 24, 30 = 6 × 5, 31 = 15 + 16 and 32 = 24 + 8, so 28, 29, 30, 31 and 32 can all be made. Adding packs of 5 to any of these gives every larger number, so 27 is the largest number that cannot be made."
+        },
+        {
+          "correctAnswer": "Ana",
+          "options": [
+            "Ana",
+            "Dana",
+            "Eli",
+            "Cara"
+          ],
+          "problemNumber": 11,
+          "prompt": "Five friends, Ana, Ben, Cara, Dana and Eli, finish a race in some order, with no ties. Ana finished ahead of Ben. Cara finished ahead of Ana. Dana finished ahead of Eli. Eli finished ahead of Ben. Dana finished ahead of Ana. Ana finished ahead of Eli. Who finished third?",
+          "working": "Cara finished ahead of Ana, and Dana finished ahead of Ana, so Ana is behind both Cara and Dana. Ana finished ahead of Eli, and Eli finished ahead of Ben, so Ana is ahead of both Eli and Ben. That leaves Ana in third place, with Cara and Dana in the first two places in some order, Eli fourth and Ben last."
+        },
+        {
+          "correctAnswer": "12:00",
+          "options": [
+            "11:30",
+            "12:30",
+            "12:00",
+            "11:00"
+          ],
+          "problemNumber": 12,
+          "prompt": "A cyclist sets off from town A at 8:00 AM, riding at 24 km per hour towards town B. A second cyclist sets off from town A at 9:00 AM, riding at 32 km per hour along the same road. At what time does the second cyclist catch the first cyclist?",
+          "working": "By 9:00 AM the first cyclist has ridden for 1 hour at 24 km per hour, so he is 24 km ahead. The second cyclist rides 32 − 24 = 8 km per hour faster, so he closes the gap by 8 km every hour. To close a gap of 24 km takes 24 ÷ 8 = 3 hours. So the second cyclist catches the first at 9:00 AM + 3 hours = 12:00."
+        },
+        {
+          "correctAnswer": "60 square cm",
+          "options": [
+            "60 square cm",
+            "40 square cm",
+            "50 square cm",
+            "70 square cm"
+          ],
+          "problemNumber": 13,
+          "prompt": "A triangle has base 16 cm and height 10 cm. A line parallel to the base cuts the height exactly in half, forming a smaller triangle on top and a trapezium below. What is the area of the trapezium?",
+          "working": "The whole triangle has area (16 × 10) / 2 = 80 square cm. The smaller top triangle is similar with half the height, so its area is one quarter of the whole, which is 20 square cm. The trapezium is 80 − 20 = 60 square cm."
+        },
+        {
+          "correctAnswer": "18 km per hour",
+          "options": [
+            "15 km per hour",
+            "20 km per hour",
+            "16 km per hour",
+            "18 km per hour"
+          ],
+          "problemNumber": 14,
+          "prompt": "A cyclist rides 45 km at 15 km per hour, then rests for 20 minutes. He wants the whole trip, including the rest, to take exactly 5 hours. The second part of the trip is 30 km. At what speed must he ride the second part?",
+          "working": "The first part takes 45 / 15 = 3 hours. After the 20 minute rest, 5 hours − 3 hours − 20 minutes = 1 hour 40 minutes remains, which is 5/3 hours. The second part needs speed 30 / (5/3) = 18 km per hour."
+        },
+        {
+          "correctAnswer": "901",
+          "options": [
+            "900",
+            "901",
+            "910",
+            "855"
+          ],
+          "problemNumber": 15,
+          "prompt": "What is the sum of the digits of all the whole numbers from 1 to 100?",
+          "working": "Look at each place separately. Each units digit from 0 to 9 appears 10 times among the numbers 1 to 100, so the units digits add to 10 × (0 + 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9) = 10 × 45 = 450. Each tens digit from 0 to 9 also appears 10 times, so the tens digits also add to 450. The hundreds digit is 1 only for the number 100, adding 1. The total is 450 + 450 + 1 = 901."
+        }
+      ]
+    },
+    {
+      "testNumber": 5,
+      "title": "Division 1 Mock Test 5",
+      "problems": [
+        {
+          "correctAnswer": "2 metres",
+          "options": [
+            "1 metre",
+            "3 metres",
+            "2.5 metres",
+            "2 metres"
+          ],
+          "problemNumber": 1,
+          "prompt": "A 10 metre ladder leans against a wall with its foot 6 metres from the wall. The foot of the ladder is then slid 2 metres further from the wall. How far does the top of the ladder slide down the wall?",
+          "working": "At first the top is √(10² − 6²) = √64 = 8 metres up the wall. After the foot moves to 8 metres from the wall, the top is √(10² − 8²) = √36 = 6 metres up the wall. The top slides down 8 − 6 = 2 metres."
+        },
+        {
+          "correctAnswer": "25",
+          "options": [
+            "24",
+            "25",
+            "36",
+            "28"
+          ],
+          "problemNumber": 2,
+          "prompt": "How many 3-digit numbers are divisible by 6 and have digits that add up to 9?",
+          "working": "A number divisible by 6 is even and divisible by 3, and a digit sum of 9 already guarantees divisibility by 3. So count the even 3-digit numbers with digit sum 9. Let the hundreds digit be h, so the tens and units digits add to 9 − h, and the units digit must be even. For h = 1, the other digits add to 8, and the units digit can be 0, 2, 4, 6 or 8: 5 numbers. For h = 2, they add to 7, and the units digit can be 0, 2, 4 or 6: 4 numbers. For h = 3, they add to 6, and the units digit can be 0, 2, 4 or 6: 4 numbers. For h = 4, they add to 5, and the units digit can be 0, 2 or 4: 3 numbers. For h = 5, they add to 4, and the units digit can be 0, 2 or 4: 3 numbers. For h = 6, they add to 3, and the units digit can be 0 or 2: 2 numbers. For h = 7, they add to 2, and the units digit can be 0 or 2: 2 numbers. For h = 8, they add to 1, and the units digit can only be 0: 1 number. For h = 9, they add to 0, and the units digit can only be 0: 1 number. The total is 5 + 4 + 4 + 3 + 3 + 2 + 2 + 1 + 1 = 25 numbers."
+        },
+        {
+          "correctAnswer": "130 square cm",
+          "options": [
+            "130 square cm",
+            "120 square cm",
+            "125 square cm",
+            "140 square cm"
+          ],
+          "problemNumber": 3,
+          "prompt": "A rectangle has a length that is 5 times its width, and its diagonal is 26 cm. What is the area of the rectangle?",
+          "working": "Let the width be w cm. Then the length is 5w cm. By Pythagoras, w² + (5w)² = 26², so 26w² = 676 and w² = 26. The area is length × width = 5w × w = 5w² = 5 × 26 = 130 square cm."
+        },
+        {
+          "correctAnswer": "15/32",
+          "options": [
+            "15/32",
+            "5/16",
+            "3/8",
+            "1/2"
+          ],
+          "problemNumber": 4,
+          "prompt": "A bag holds 5 red balls and 3 blue balls. Two balls are drawn one after the other, with the first ball put back before the second draw. What is the probability that the two balls are different colours?",
+          "working": "The draws are different if the first is red and the second is blue, or the first is blue and the second is red. Each of those has probability (5/8) × (3/8) = 15/64, so the total probability is 15/64 + 15/64 = 30/64 = 15/32."
+        },
+        {
+          "correctAnswer": "24",
+          "options": [
+            "18",
+            "24",
+            "20",
+            "30"
+          ],
+          "problemNumber": 5,
+          "prompt": "How many positive factors does 360 have?",
+          "working": "Write 360 as a product of primes: 360 = 2³ × 3² × 5. A factor chooses the exponent of 2 in 4 ways (0 to 3), the exponent of 3 in 3 ways (0 to 2) and the exponent of 5 in 2 ways (0 to 1). The total is 4 × 3 × 2 = 24 factors."
+        },
+        {
+          "correctAnswer": "180 cubic cm",
+          "options": [
+            "150 cubic cm",
+            "160 cubic cm",
+            "180 cubic cm",
+            "200 cubic cm"
+          ],
+          "problemNumber": 6,
+          "prompt": "A solid is made by putting a square pyramid on top of a square prism. The prism is 6 cm by 6 cm by 4 cm. The pyramid has the same 6 cm by 6 cm base and a height of 3 cm. What is the volume of the whole solid?",
+          "working": "The prism has volume 6 × 6 × 4 = 144 cubic cm. The pyramid has volume (1/3) × 6 × 6 × 3 = 36 cubic cm. The whole solid has volume 144 + 36 = 180 cubic cm."
+        },
+        {
+          "correctAnswer": "30",
+          "options": [
+            "28",
+            "30",
+            "32",
+            "36"
+          ],
+          "problemNumber": 7,
+          "prompt": "In a class, the ratio of boys to girls is 3 to 5. Then 6 more boys join the class and the ratio of boys to girls becomes 1 to 1. How many students are in the class now?",
+          "working": "Let the original numbers be 3k boys and 5k girls. After 6 boys join, 3k + 6 = 5k, so 2k = 6 and k = 3. There were 9 boys and 15 girls, and now there are 15 boys and 15 girls, which is 30 students in all."
+        },
+        {
+          "correctAnswer": "15",
+          "options": [
+            "14",
+            "16",
+            "13",
+            "15"
+          ],
+          "problemNumber": 8,
+          "prompt": "How many terms of the sum 1 + 3 + 5 + 7 + ... are needed for the total to reach exactly 225?",
+          "working": "The sum of the first n odd numbers is n². Since 225 = 15², exactly 15 terms are needed: 1 + 3 + ... + 29 = 225."
+        },
+        {
+          "correctAnswer": "20",
+          "options": [
+            "18",
+            "22",
+            "24",
+            "20"
+          ],
+          "problemNumber": 9,
+          "prompt": "Nine points are arranged in a 3 by 3 square grid. How many different straight lines pass through at least two of the points?",
+          "working": "There are 3 horizontal lines and 3 vertical lines. There are 3 lines of slope 1 and 3 lines of slope −1 that pass through at least two points. There are also 2 lines of slope 1/2, 2 of slope 2, 2 of slope −1/2 and 2 of slope −2. The total is 3 + 3 + 3 + 3 + 2 + 2 + 2 + 2 = 20 lines."
+        },
+        {
+          "correctAnswer": "200 seconds",
+          "options": [
+            "100 seconds",
+            "150 seconds",
+            "200 seconds",
+            "400 seconds"
+          ],
+          "problemNumber": 10,
+          "prompt": "Two runners start together on a 400 metre circular track and run in the same direction. One runs at 5 metres per second and the other at 7 metres per second. After how many seconds are they together again for the first time?",
+          "working": "The faster runner gains 7 − 5 = 2 metres per second on the slower runner. To gain a full lap of 400 metres takes 400 / 2 = 200 seconds, at which point they are together again."
+        },
+        {
+          "correctAnswer": "15",
+          "options": [
+            "15",
+            "12",
+            "18",
+            "10"
+          ],
+          "problemNumber": 11,
+          "prompt": "How many odd factors does 2025 have?",
+          "working": "Write 2025 as a product of primes: 2025 = 3⁴ × 5². Every factor of 2025 is odd, since 2025 has no factor 2. A factor chooses the exponent of 3 in 5 ways (0 to 4) and the exponent of 5 in 3 ways (0 to 2), giving 5 × 3 = 15 odd factors."
+        },
+        {
+          "correctAnswer": "8100",
+          "options": [
+            "8100",
+            "7200",
+            "9000",
+            "7569"
+          ],
+          "problemNumber": 12,
+          "prompt": "The sum of three consecutive multiples of 9 is 189. What is the sum of the squares of the first and last of these three numbers?",
+          "working": "The middle multiple is 189 / 3 = 63, so the three numbers are 54, 63 and 72. The sum of the squares of the first and last is 54² + 72² = 2916 + 5184 = 8100."
+        },
+        {
+          "correctAnswer": "25π square cm",
+          "options": [
+            "20π square cm",
+            "30π square cm",
+            "25π square cm",
+            "50π square cm"
+          ],
+          "problemNumber": 13,
+          "prompt": "A right triangle has legs of length 6 cm and 8 cm. A semicircle is drawn outward on each side of the triangle, with the side as its diameter. What is the total area of the three semicircles?",
+          "working": "By Pythagoras the hypotenuse is √(6² + 8²) = √100 = 10 cm. The semicircles have diameters 6, 8 and 10, so their radii are 3, 4 and 5. Their areas are (π × 3²) ÷ 2 = 9π/2, (π × 4²) ÷ 2 = 8π and (π × 5²) ÷ 2 = 25π/2. The total is 9π/2 + 8π + 25π/2 = 25π square cm."
+        },
+        {
+          "correctAnswer": "8",
+          "options": [
+            "6",
+            "12",
+            "8",
+            "10"
+          ],
+          "problemNumber": 14,
+          "prompt": "Six points are the vertices of a regular hexagon. How many different triangles with all three vertices among these points are isosceles? Count equilateral triangles as isosceles.",
+          "working": "Sort the triangles by the gaps between their vertices as you go around the hexagon. The three gaps always add to 6. If the gaps are 1, 1 and 4, the vertices are three consecutive ones, with side lengths 1, 1 and √3, so the triangle is isosceles. There are 6 such triangles, one for each choice of the middle vertex. If the gaps are 2, 2 and 2, the vertices are every other vertex, giving an equilateral triangle with all sides √3. There are 2 such triangles, and equilateral triangles count as isosceles here. If the gaps are 1, 2 and 3, the side lengths are 1, √3 and 2, so the triangle is scalene. There are 6 choices for the pair of adjacent vertices and 2 choices for the third vertex, giving 12 such triangles. These are all 6 + 2 + 12 = 20 triangles, and the isosceles ones number 6 + 2 = 8."
+        },
+        {
+          "correctAnswer": "27/40 cm",
+          "options": [
+            "3/5 cm",
+            "27/40 cm",
+            "3/4 cm",
+            "1/2 cm"
+          ],
+          "problemNumber": 15,
+          "prompt": "A rectangular tank is 8 cm long and 5 cm wide and holds water 3 cm deep. A solid metal cube with side 3 cm is lowered into the tank and sinks to the bottom, completely under the water. By how much does the water level rise?",
+          "working": "The cube takes up 3 × 3 × 3 = 27 cubic cm of space. The base of the tank has area 8 × 5 = 40 square cm, so the water must rise by 27 / 40 cm to make room for the cube. Check: the new depth is 3 + 27/40 = 147/40 cm, which is more than the 3 cm height of the cube, so the cube is completely under the water."
+        }
+      ]
+    },
+    {
+      "testNumber": 6,
+      "title": "Division 1 Mock Test 6",
+      "problems": [
+        {
+          "correctAnswer": "56",
+          "options": [
+            "48",
+            "56",
+            "64",
+            "45"
+          ],
+          "problemNumber": 1,
+          "prompt": "How many ways are there to choose 3 numbers from 1 to 10 so that no two of the chosen numbers are consecutive?",
+          "working": "Choose 3 numbers with no two consecutive by writing them as a < b < c and setting x = a, y = b − 1, z = c − 2. Then 1 ≤ x < y < z ≤ 8, and every choice of 3 numbers from 1 to 8 gives one valid choice. There are 8 × 7 × 6 / 6 = 56 such choices."
+        },
+        {
+          "correctAnswer": "54",
+          "options": [
+            "48",
+            "60",
+            "66",
+            "54"
+          ],
+          "problemNumber": 2,
+          "prompt": "A regular polygon has an interior angle of 150 degrees. How many diagonals does the polygon have?",
+          "working": "For a regular n-gon, the interior angle is (n − 2) × 180 / n = 150, so 180n − 360 = 150n and n = 12. A 12-gon has 12 × (12 − 3) / 2 = 54 diagonals."
+        },
+        {
+          "correctAnswer": "2 cm",
+          "options": [
+            "3 cm",
+            "4 cm",
+            "2 cm",
+            "5 cm"
+          ],
+          "problemNumber": 3,
+          "prompt": "A triangle has side lengths 5 cm, 12 cm and 13 cm. A circle is drawn inside the triangle so that it touches all three sides. What is the radius of the circle, in cm?",
+          "working": "Since 5² + 12² = 25 + 144 = 169 = 13², the triangle is right angled, with legs 5 cm and 12 cm, so its area is (1/2) x 5 x 12 = 30 square cm. Let the radius of the inscribed circle be r cm. Join the centre of the circle to the three corners. This splits the triangle into three smaller triangles, each with height r and bases 5 cm, 12 cm and 13 cm. Their areas add to (1/2) x r x 5 + (1/2) x r x 12 + (1/2) x r x 13 = (1/2) x r x 30 = 15r. So 15r = 30, giving r = 2 cm."
+        },
+        {
+          "correctAnswer": "40",
+          "options": [
+            "40",
+            "36",
+            "44",
+            "38"
+          ],
+          "problemNumber": 4,
+          "prompt": "What is the sum of the prime factors of 2024, counting repeated prime factors separately?",
+          "working": "Factor 2024: 2024 = 8 × 253 = 2³ × 11 × 23. The prime factors, counting repeats, are 2, 2, 2, 11 and 23. Their sum is 2 + 2 + 2 + 11 + 23 = 40."
+        },
+        {
+          "correctAnswer": "5/24",
+          "options": [
+            "1/4",
+            "1/6",
+            "5/24",
+            "7/24"
+          ],
+          "problemNumber": 5,
+          "prompt": "Spinner A has six equal sectors numbered 1 to 6. Spinner B has four equal sectors numbered 1 to 4. Both spinners are spun once. What is the probability that the product of the two numbers is prime?",
+          "working": "The product is prime only when one spinner shows 1 and the other shows a prime. The pairs are (1, 2), (1, 3), (2, 1), (3, 1) and (5, 1): 5 pairs out of 6 × 4 = 24 equally likely pairs. The probability is 5/24."
+        },
+        {
+          "correctAnswer": "42 square units",
+          "options": [
+            "42 square units",
+            "48 square units",
+            "36 square units",
+            "54 square units"
+          ],
+          "problemNumber": 6,
+          "prompt": "A trapezium has vertices at (0, 0), (10, 0), (7, 6) and (3, 6). What is its area?",
+          "working": "The two parallel sides lie on y = 0 and y = 6. The bottom side has length 10 and the top side has length 7 − 3 = 4, and the height is 6. The area is (10 + 4) / 2 × 6 = 42 square units."
+        },
+        {
+          "correctAnswer": "2 km per hour",
+          "options": [
+            "3 km per hour",
+            "4 km per hour",
+            "2 km per hour",
+            "2.5 km per hour"
+          ],
+          "problemNumber": 7,
+          "prompt": "A boat travels 24 km downstream in 2 hours and the same 24 km upstream in 3 hours. What is the speed of the current?",
+          "working": "Let the speed of the boat in still water be b km per hour and the speed of the current be c km per hour. Downstream the boat is helped by the current, so its speed is b + c = 24 / 2 = 12 km per hour. Upstream it fights the current, so its speed is b - c = 24 / 3 = 8 km per hour. Subtracting the second equation from the first gives 2c = 12 - 8 = 4, so c = 2 km per hour."
+        },
+        {
+          "correctAnswer": "132 square cm",
+          "options": [
+            "120 square cm",
+            "144 square cm",
+            "126 square cm",
+            "132 square cm"
+          ],
+          "problemNumber": 8,
+          "prompt": "A triangular prism has two triangular faces that are right triangles with legs 3 cm and 4 cm, and the length of the prism is 10 cm. What is the total surface area of the prism, in square cm?",
+          "working": "Each triangular face has area 1/2 times 3 times 4, which is 6 square cm, so the two together have area 12 square cm. The hypotenuse of the triangular face is √(9 + 16), which is 5 cm. The three rectangular faces have sides 3 by 10, 4 by 10 and 5 by 10, with areas 30, 40 and 50 square cm, adding to 120 square cm. The total surface area is 12 + 120, which is 132 square cm."
+        },
+        {
+          "correctAnswer": "Ben",
+          "options": [
+            "Amy",
+            "Ben",
+            "Cara",
+            "Cannot be determined"
+          ],
+          "problemNumber": 9,
+          "prompt": "Three children are asked who broke a vase. Amy says Ben did it. Ben says Cara did it. Cara says Ben is lying. Exactly one of the three children is lying. Who broke the vase?",
+          "working": "Check each suspect. If Amy broke it, then Amy’s claim is false and Ben’s claim is also false, so there would be two liars. If Cara broke it, then Amy’s claim is false and Cara’s claim is false, so there would be two liars. If Ben broke it, then Amy tells the truth, Ben’s claim is false, and Cara tells the truth, so there is exactly one liar. Only Ben works, so Ben broke the vase."
+        },
+        {
+          "correctAnswer": "648 square cm",
+          "options": [
+            "648 square cm",
+            "432 square cm",
+            "216 square cm",
+            "864 square cm"
+          ],
+          "problemNumber": 10,
+          "prompt": "A cube with side 6 cm is cut into 27 identical smaller cubes. What is the total surface area of all the smaller cubes?",
+          "working": "Cutting the cube into 27 identical smaller cubes means 3 cubes along each edge, so each small cube has side 6 ÷ 3 = 2 cm. One small cube has surface area 6 × 2² = 24 square cm. There are 27 of them, so the total surface area is 27 × 24 = 648 square cm."
+        },
+        {
+          "correctAnswer": "6",
+          "options": [
+            "4",
+            "12",
+            "24",
+            "6"
+          ],
+          "problemNumber": 11,
+          "prompt": "How many 3-digit numbers have a product of digits equal to 24 and are divisible by 9?",
+          "working": "The triples of digits from 1 to 9 with product 24 are (1, 3, 8), (1, 4, 6), (2, 2, 6) and (2, 3, 4). A number is divisible by 9 exactly when its digits add to a multiple of 9. The digit sums of these triples are 12, 11, 10 and 9, so only (2, 3, 4) works. Its digits can be arranged in 3 × 2 × 1 = 6 ways, giving 234, 243, 324, 342, 423 and 432."
+        },
+        {
+          "correctAnswer": "160 square cm",
+          "options": [
+            "176 square cm",
+            "160 square cm",
+            "144 square cm",
+            "208 square cm"
+          ],
+          "problemNumber": 12,
+          "prompt": "An open topped box is 8 cm long, 6 cm wide and 4 cm high. What is the total outside surface area of the box, including the bottom but not the missing top?",
+          "working": "The bottom has area 8 × 6 = 48 square cm. The two long sides have area 2 × (8 × 4) = 64 square cm and the two short sides have area 2 × (6 × 4) = 48 square cm. The total outside surface area is 48 + 64 + 48 = 160 square cm."
+        },
+        {
+          "correctAnswer": "75 square cm",
+          "options": [
+            "75 square cm",
+            "45 square cm",
+            "81 square cm",
+            "60 square cm"
+          ],
+          "problemNumber": 13,
+          "prompt": "Two triangles are similar, and their corresponding sides are in the ratio 3 to 5. The smaller triangle has area 27 square cm. What is the area of the larger triangle?",
+          "working": "Areas of similar figures are in the ratio of the squares of their side lengths. The area ratio is 3² to 5², which is 9 to 25. The larger area is 27 × 25 / 9 = 75 square cm."
+        },
+        {
+          "correctAnswer": "12",
+          "options": [
+            "14",
+            "10",
+            "12",
+            "16"
+          ],
+          "problemNumber": 14,
+          "prompt": "How many integers from 1 to 100 are perfect squares or perfect cubes?",
+          "working": "The perfect squares up to 100 are 1, 4, 9, 16, 25, 36, 49, 64, 81 and 100: 10 numbers. The perfect cubes are 1, 8, 27 and 64: 4 numbers. The numbers 1 and 64 are both squares and cubes, so the total is 10 + 4 − 2 = 12."
+        },
+        {
+          "correctAnswer": "π/4",
+          "options": [
+            "π/2",
+            "π/4",
+            "1/4",
+            "π/5"
+          ],
+          "problemNumber": 15,
+          "prompt": "A point is chosen at random inside a square with side length 10 cm. The square has an inscribed circle touching all four sides. What is the probability that the point lies inside the circle?",
+          "working": "The circle has radius 5 cm, so its area is π × 5² = 25π square cm. The square has area 100 square cm. The probability is 25π / 100 = π/4."
+        }
+      ]
+    },
+    {
+      "testNumber": 7,
+      "title": "Division 1 Mock Test 7",
+      "problems": [
+        {
+          "correctAnswer": "120/13 cm",
+          "options": [
+            "10 cm",
+            "240/13 cm",
+            "120/13 cm",
+            "9 cm"
+          ],
+          "problemNumber": 1,
+          "prompt": "A rectangle is 10 cm long and 24 cm wide. A diagonal is drawn across the rectangle. What is the shortest distance from one of the other two corners to the diagonal?",
+          "working": "The diagonal is the hypotenuse of a right triangle with legs 10 cm and 24 cm, so it is √(10² + 24²) = 26 cm. The triangle has area 10 × 24 / 2 = 120 square cm. The distance from the corner to the diagonal is the height of that triangle on the diagonal as base: 2 × 120 / 26 = 120/13 cm."
+        },
+        {
+          "correctAnswer": "√57 cm",
+          "options": [
+            "√43 cm",
+            "√57 cm",
+            "√71 cm",
+            "√65 cm"
+          ],
+          "problemNumber": 2,
+          "prompt": "A point P lies inside a rectangle ABCD, where A, B, C and D are the corners in order. The distances from P to A, B and C are 5 cm, 7 cm and 9 cm. What is the distance from P to D, in cm?",
+          "working": "Drop perpendiculars from P to the four sides of the rectangle. Let x be the distance from P to the left side and y the distance from P to the top side, and let the rectangle have width w and height h. By Pythagoras in the four small right triangles, PA squared equals x squared plus y squared, PB squared equals (w minus x) squared plus y squared, PC squared equals (w minus x) squared plus (h minus y) squared, and PD squared equals x squared plus (h minus y) squared. Adding the opposite pairs, PA squared plus PC squared equals x squared plus y squared plus (w minus x) squared plus (h minus y) squared, which is the same sum as PB squared plus PD squared. So 25 + 81 equals 49 + PD squared, giving PD squared equals 106 minus 49, which is 57. So the distance from P to D is √57 cm."
+        },
+        {
+          "correctAnswer": "157",
+          "options": [
+            "157",
+            "122",
+            "87",
+            "192"
+          ],
+          "problemNumber": 3,
+          "prompt": "What is the smallest positive integer that leaves a remainder of 2 when divided by 5, a remainder of 3 when divided by 7, and a remainder of 4 when divided by 9?",
+          "working": "Numbers leaving remainder 3 on division by 7 are 3, 10, 17, 24, 31, ... Of these, the ones leaving remainder 2 on division by 5 are 17, 52, 87, 122, 157, ... Their remainders on division by 9 are 8, 7, 6, 5, 4, ... so the first with remainder 4 is 157."
+        },
+        {
+          "correctAnswer": "1350",
+          "options": [
+            "1290",
+            "1410",
+            "900",
+            "1350"
+          ],
+          "problemNumber": 4,
+          "prompt": "What is the sum of the first 30 odd numbers that are NOT divisible by 3?",
+          "working": "The odd numbers not divisible by 3 come in pairs (1, 5), (7, 11), (13, 17), ... The kth pair is (6k − 5, 6k − 1) and sums to 12k − 6. There are 15 pairs, so the total is 12 × (1 + 2 + ... + 15) − 6 × 15 = 12 × 120 − 90 = 1350."
+        },
+        {
+          "correctAnswer": "72/5525",
+          "options": [
+            "72/5525",
+            "1/221",
+            "3/221",
+            "2/221"
+          ],
+          "problemNumber": 5,
+          "prompt": "Three cards are drawn at random, without replacement, from a standard deck of 52 cards. What is the probability, as a fraction in lowest terms, that exactly two of the three cards drawn are aces?",
+          "working": "There are 4 aces in the deck. Choose the 2 aces in 4 times 3 divided by 2, which is 6 ways, and choose the third card from the 48 non aces in 48 ways, giving 6 times 48, which is 288 favourable hands. The total number of 3 card hands is 52 times 51 times 50 divided by 6, which is 22100. The probability is 288/22100, which simplifies to 72/5525."
+        },
+        {
+          "correctAnswer": "1 m",
+          "options": [
+            "0.5 m",
+            "0.75 m",
+            "1 m",
+            "1.5 m"
+          ],
+          "problemNumber": 6,
+          "prompt": "A street lamp is 8 m tall. A person 2 m tall stands 6 m from the base of the lamp, and the person's shadow falls on the flat ground. The person then walks 3 m further away from the lamp, in the same straight line. By how much does the length of the person's shadow increase?",
+          "working": "Let the shadow length be s m. By similar triangles, the person's height over the lamp's height equals the shadow length over the distance from the lamp to the tip of the shadow, so s / (s + d) = 2 / 8 = 1 / 4, where d is the distance from the lamp base to the person. At first d = 6, so s / (s + 6) = 1 / 4, giving 4s = s + 6 and s = 2 m. After walking further, d = 9, so s / (s + 9) = 1 / 4, giving 4s = s + 9 and s = 3 m. The shadow increases by 3 − 2 = 1 m."
+        },
+        {
+          "correctAnswer": "340",
+          "options": [
+            "300",
+            "340",
+            "260",
+            "420"
+          ],
+          "problemNumber": 7,
+          "prompt": "The product of two consecutive even numbers is 168. What is the sum of the squares of the two numbers?",
+          "working": "Let the smaller even number be n, so the larger is n + 2. Then n(n + 2) = 168, so n² + 2n - 168 = 0. Factoring gives (n - 12)(n + 14) = 0, since -12 x 14 = -168 and -12 + 14 = 2. The numbers are positive, so n = 12 and the larger number is 14. The sum of their squares is 12² + 14² = 144 + 196 = 340."
+        },
+        {
+          "correctAnswer": "3 hours 20 minutes",
+          "options": [
+            "2 hours 30 minutes",
+            "3 hours",
+            "2 hours",
+            "3 hours 20 minutes"
+          ],
+          "problemNumber": 8,
+          "prompt": "Two candles of the same length are lit at the same time. One candle burns completely in 4 hours and the other in 5 hours. After how long is one candle exactly twice as long as the other?",
+          "working": "After t hours the first candle has fraction 1 − t/4 left and the second has 1 − t/5 left. The slower candle is longer, so 1 − t/5 = 2(1 − t/4). This gives t/2 − t/5 = 1, so 3t/10 = 1 and t = 10/3 hours, which is 3 hours 20 minutes."
+        },
+        {
+          "correctAnswer": "31%",
+          "options": [
+            "28%",
+            "31%",
+            "33%",
+            "36%"
+          ],
+          "problemNumber": 9,
+          "prompt": "A chemist has 10 litres of a solution that is 20% acid. She adds pure acid until the mixture is 40% acid. Then she pours out 3 litres of the mixture and replaces it with 3 litres of pure water. What percent of the final mixture is acid?",
+          "working": "At first there are 10 × 20% = 2 litres of acid. Let x litres of pure acid be added. Then (2 + x) / (10 + x) = 40% = 2/5, so 5(2 + x) = 2(10 + x), giving 10 + 5x = 20 + 2x and x = 10/3 litres. The mixture now has volume 40/3 litres and acid 2 + 10/3 = 16/3 litres. Pouring out 3 litres of a 40% mixture removes 3 × 40% = 1.2 litres of acid, leaving 62/15 litres of acid in 31/3 litres of mixture. Adding back 3 litres of water brings the volume back to 40/3 litres. The final percent is (62/15) / (40/3) = 62/200 = 31%."
+        },
+        {
+          "correctAnswer": "60 cm",
+          "options": [
+            "60 cm",
+            "50 cm",
+            "70 cm",
+            "55 cm"
+          ],
+          "problemNumber": 10,
+          "prompt": "The legs of a right triangle are in the ratio 3 to 4, and the hypotenuse is 25 cm. What is the perimeter of the triangle, in cm?",
+          "working": "Let the legs be 3k cm and 4k cm. By Pythagoras, (3k) squared plus (4k) squared equals 25 squared, so 9k squared plus 16k squared equals 625, giving 25k squared equals 625 and k equals 5. The legs are 15 cm and 20 cm, so the perimeter is 15 + 20 + 25, which is 60 cm."
+        },
+        {
+          "correctAnswer": "5√5 cm",
+          "options": [
+            "4√5 cm",
+            "5√3 cm",
+            "5√5 cm",
+            "6√5 cm"
+          ],
+          "problemNumber": 11,
+          "prompt": "ABCD is a square with side 10 cm, where A is the top left corner, B is the top right corner, C is the bottom right corner and D is the bottom left corner. The square is folded so that vertex A lands exactly on the midpoint of side CD. The fold makes a straight crease across the square, with one end on side AD and the other end on side BC. What is the length of the crease, in cm?",
+          "working": "Put the square on a grid with A at (0, 10), B at (10, 10), C at (10, 0) and D at (0, 0). The midpoint of CD is M = (5, 0). Folding A onto M means the crease is the perpendicular bisector of AM. The midpoint of AM is (2.5, 5). The line AM has slope (0 - 10)/(5 - 0) = -2, so the crease has slope 1/2. Its equation is y - 5 = (1/2)(x - 2.5). On AD, x = 0, so y = 3.75, and the crease ends at P = (0, 3.75). On BC, x = 10, so y = 8.75, and the crease ends at Q = (10, 8.75). The length PQ is the square root of (10 - 0)² + (8.75 - 3.75)² = the square root of 100 + 25 = the square root of 125 = 5√5 cm."
+        },
+        {
+          "correctAnswer": "56",
+          "options": [
+            "60",
+            "52",
+            "48",
+            "56"
+          ],
+          "problemNumber": 12,
+          "prompt": "Three numbers a, b and c satisfy a + b + c = 12 and ab + bc + ca = 44. What is a² + b² + c²?",
+          "working": "Squaring the sum gives (a + b + c)² = a² + b² + c² + 2(ab + bc + ca). So a² + b² + c² = 12² − 2 × 44 = 144 − 88 = 56."
+        },
+        {
+          "correctAnswer": "80 degrees",
+          "options": [
+            "75 degrees",
+            "80 degrees",
+            "85 degrees",
+            "90 degrees"
+          ],
+          "problemNumber": 13,
+          "prompt": "Four points A, B, C and D lie on a circle in that order around the circle. The arc from A to B that does not contain C or D measures 70 degrees, the arc from B to C that does not contain A or D measures 110 degrees, and the arc from C to D that does not contain A or B measures 90 degrees. The diagonals AC and BD meet at a point P inside the circle. How many degrees is angle APB?",
+          "working": "The four arcs add to 360 degrees, so the arc from D to A that does not contain B or C measures 360 - 70 - 110 - 90 = 90 degrees. Angle APB is formed by two chords crossing inside the circle, so it is half the sum of the measures of the arcs it cuts off, namely arc AB and arc CD. Angle APB is (70 + 90)/2 = 80 degrees."
+        },
+        {
+          "correctAnswer": "68π cm",
+          "options": [
+            "72π cm",
+            "64π cm",
+            "68π cm",
+            "76π cm"
+          ],
+          "problemNumber": 14,
+          "prompt": "The minute hand of a clock is 12 cm long and the hour hand is 8 cm long. How much farther does the tip of the minute hand travel than the tip of the hour hand in 3 hours?",
+          "working": "In 3 hours the minute hand makes 3 full turns, so its tip travels 3 × 2π × 12 = 72π cm. The hour hand makes a quarter turn, so its tip travels (1/4) × 2π × 8 = 4π cm. The difference is 72π − 4π = 68π cm."
+        },
+        {
+          "correctAnswer": "37.5 square cm",
+          "options": [
+            "37.5 square cm",
+            "40 square cm",
+            "35 square cm",
+            "45 square cm"
+          ],
+          "problemNumber": 15,
+          "prompt": "ABCD is a square with side 10 cm, where A is the top left corner, B is the top right corner, C is the bottom right corner and D is the bottom left corner. E is the midpoint of AB and F is the midpoint of BC. What is the area of triangle DEF, in square cm?",
+          "working": "The square has area 100 square cm. Triangle ADE has base AD equal to 10 cm and horizontal distance from E to AD equal to 5 cm, so its area is 1/2 times 10 times 5, which is 25 square cm. Triangle EBF has legs 5 cm and 5 cm, so its area is 12.5 square cm. Triangle DCF has base DC equal to 10 cm and vertical distance from F to DC equal to 5 cm, so its area is 25 square cm. Subtracting these three from the square leaves 100 − 25 − 12.5 − 25, which is 37.5 square cm."
+        }
+      ]
+    },
+    {
+      "testNumber": 8,
+      "title": "Division 1 Mock Test 8",
+      "problems": [
+        {
+          "correctAnswer": "10",
+          "options": [
+            "9",
+            "10",
+            "12",
+            "8"
+          ],
+          "problemNumber": 1,
+          "prompt": "How many different sums can be made by adding two different numbers chosen from 1, 2, 4, 8 and 16?",
+          "working": "The ten pairs give the sums 1 + 2 = 3, 1 + 4 = 5, 1 + 8 = 9, 1 + 16 = 17, 2 + 4 = 6, 2 + 8 = 10, 2 + 16 = 18, 4 + 8 = 12, 4 + 16 = 20 and 8 + 16 = 24. Looking through the list, no sum appears twice, so all ten sums are different. There are 10 different sums."
+        },
+        {
+          "correctAnswer": "12π + 12 cm",
+          "options": [
+            "12π + 12 cm",
+            "12π cm",
+            "24π cm",
+            "6π + 12 cm"
+          ],
+          "problemNumber": 2,
+          "prompt": "A circle of radius 6 cm is cut into 4 equal sectors. The sectors are rearranged, alternating direction, to form a shape close to a parallelogram. What is the perimeter of that shape?",
+          "working": "Cutting the circle into 4 equal sectors gives 4 pieces, each with two straight edges of length 6 cm (the radius) and one curved edge that is a quarter of the circumference, so 2π x 6 / 4 = 3π cm. When the sectors are rearranged into a shape close to a parallelogram, the curved edges form the two long sides: each long side is made of two quarter arcs, so it has length 2 x 3π = 6π cm. The two short sides are the radii, each 6 cm. The perimeter is 6π + 6π + 6 + 6 = 12π + 12 cm."
+        },
+        {
+          "correctAnswer": "14",
+          "options": [
+            "15",
+            "13",
+            "14",
+            "19"
+          ],
+          "problemNumber": 3,
+          "prompt": "How many 3-digit numbers have a digit sum of 10 and are divisible by 5?",
+          "working": "A number divisible by 5 ends in 0 or 5. If it ends in 0, the first two digits must add to 10: 19, 28, 37, 46, 55, 64, 73, 82, 91, which is 9 numbers. If it ends in 5, the first two digits must add to 5: 14, 23, 32, 41, 50, which is 5 numbers. In total there are 9 + 5 = 14 numbers."
+        },
+        {
+          "correctAnswer": "36",
+          "options": [
+            "48",
+            "24",
+            "42",
+            "36"
+          ],
+          "problemNumber": 4,
+          "prompt": "A two-digit number is 4 times the sum of its digits. The number formed by reversing its digits is 27 more than the original number. What is the original number?",
+          "working": "Let the number be 10a + b. Then 10a + b = 4(a + b), so 6a = 3b and b = 2a. Also (10b + a) − (10a + b) = 27, so 9(b − a) = 27 and b − a = 3. With b = 2a this gives a = 3 and b = 6, so the number is 36. Check: 3 + 6 = 9 and 4 × 9 = 36, and 63 − 36 = 27."
+        },
+        {
+          "correctAnswer": "3/5",
+          "options": [
+            "3/5",
+            "2/5",
+            "1/2",
+            "5/9"
+          ],
+          "problemNumber": 5,
+          "prompt": "A bag contains 6 red balls and 4 blue balls. Two balls are drawn one after the other without replacement. What is the probability that the second ball drawn is red?",
+          "working": "Work out the probability by looking at the first ball. With probability 6/10 the first ball is red, and then 5 of the 9 balls left are red, so the second ball is red with probability 5/9. With probability 4/10 the first ball is blue, and then 6 of the 9 balls left are red, so the second ball is red with probability 6/9. The total probability is (6/10) x (5/9) + (4/10) x (6/9) = 30/90 + 24/90 = 54/90 = 3/5."
+        },
+        {
+          "correctAnswer": "22",
+          "options": [
+            "20",
+            "22",
+            "24",
+            "18"
+          ],
+          "problemNumber": 6,
+          "prompt": "How many positive integers less than 100 have exactly 3 prime factors, counting repeats?",
+          "working": "Count by the shape of the prime factorisation. A number with exactly 3 prime factors, counting repeats, is p³, p²q or pqr, with p, q and r distinct primes. Cubes: 2³ = 8 and 3³ = 27, giving 2 numbers. Squares times a prime: for p = 2, 4 x 3, 4 x 5, 4 x 7, 4 x 11, 4 x 13, 4 x 17, 4 x 19 and 4 x 23 give 12, 20, 28, 44, 52, 68, 76 and 92; for p = 3, 9 x 2, 9 x 5, 9 x 7 and 9 x 11 give 18, 45, 63 and 99; for p = 5, 25 x 2 and 25 x 3 give 50 and 75; for p = 7, 49 x 2 gives 98. That is 8 + 4 + 2 + 1 = 15 numbers. Three different primes: 2 x 3 x 5 = 30, 2 x 3 x 7 = 42, 2 x 3 x 11 = 66, 2 x 3 x 13 = 78 and 2 x 5 x 7 = 70, giving 5 numbers. The total is 2 + 15 + 5 = 22 numbers."
+        },
+        {
+          "correctAnswer": "75√3 square cm",
+          "options": [
+            "50√3 square cm",
+            "100√3 square cm",
+            "75√3 square cm",
+            "150√3 square cm"
+          ],
+          "problemNumber": 7,
+          "prompt": "A cube has edge length 10 cm. A plane cuts through the midpoints of 6 edges of the cube, forming a regular hexagon. What is the area of the hexagon?",
+          "working": "Each side of the hexagon joins the midpoints of two edges meeting at a vertex, each 5 cm from the vertex, so the side is √(5² + 5²) = √50 = 5√2 cm. Join the centre of the hexagon to its six corners. This splits it into 6 equilateral triangles of side 5√2 cm. Each has area (√3/4) x (5√2)² = (√3/4) x 50 = 25√3/2 square cm. Six of them give 6 x 25√3/2 = 75√3 square cm."
+        },
+        {
+          "correctAnswer": "5586",
+          "options": [
+            "5565",
+            "5607",
+            "5500",
+            "5586"
+          ],
+          "problemNumber": 8,
+          "prompt": "What is the sum of all the multiples of 7 between 100 and 500 that are also multiples of 3?",
+          "working": "A number that is a multiple of both 7 and 3 is a multiple of 21. The multiples of 21 from 105 to 483 number (483 − 105)/21 + 1 = 19, and they average (105 + 483)/2 = 294. Their sum is 19 × 294 = 5586."
+        },
+        {
+          "correctAnswer": "60 square cm",
+          "options": [
+            "60 square cm",
+            "48 square cm",
+            "72 square cm",
+            "54 square cm"
+          ],
+          "problemNumber": 9,
+          "prompt": "A square pyramid has a square base of side 6 cm and a vertical height of 4 cm. What is the total area of its four triangular faces, in square cm?",
+          "working": "The slant height of each triangular face is the hypotenuse of a right triangle with legs 4 cm, the vertical height, and 3 cm, half the base side. So the slant height is √(16 + 9), which is 5 cm. Each triangular face has base 6 cm and height 5 cm, so its area is 1/2 times 6 times 5, which is 15 square cm. The four faces together have area 4 times 15, which is 60 square cm."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "A cylindrical tank has radius 6 cm and holds water 3 cm deep. All of the water is poured into an empty conical tank with base radius 8 cm and height 12 cm, with the tip of the cone at the bottom. How deep is the water in the conical tank, in cm?",
+          "options": [
+            "6 cm",
+            "8 cm",
+            "9 cm",
+            "10 cm"
+          ],
+          "correctAnswer": "9 cm",
+          "working": "The volume of water is π × 6² × 3 = 108π cubic cm. In the cone, let the water be h cm deep. By similarity, the radius of the surface of the water is (8/12) × h = 2h/3 cm. The water forms a cone of volume (1/3) × π × (2h/3)² × h = 4πh³/27 cubic cm. Setting this equal to 108π gives 4h³/27 = 108, so h³ = 729 and h = 9 cm. This is less than the height of the cone, 12 cm, so the water fits."
+        },
+        {
+          "correctAnswer": "19",
+          "options": [
+            "21",
+            "19",
+            "24",
+            "16"
+          ],
+          "problemNumber": 11,
+          "prompt": "A password is made of 4 digits. Each digit is 1, 2 or 3, and the four digits add up to 8. How many different passwords are possible?",
+          "working": "Each digit is 1, 2 or 3, and the four digits add to 8. Look at the kinds of digit lists that can add to 8. Two 3s and two 1s: 3 + 3 + 1 + 1 = 8, and the two 3s can sit in any 2 of the 4 places, giving 6 passwords. One 3, two 2s and one 1: 3 + 2 + 2 + 1 = 8. The 3 can sit in any of 4 places and the 1 can sit in any of the 3 places left, giving 4 x 3 = 12 passwords. Four 2s: 2 + 2 + 2 + 2 = 8, giving 1 password. No other list of digits from 1 to 3 adds to 8. The total is 6 + 12 + 1 = 19 passwords."
+        },
+        {
+          "correctAnswer": "36/7 cm",
+          "options": [
+            "5 cm",
+            "6 cm",
+            "36/5 cm",
+            "36/7 cm"
+          ],
+          "problemNumber": 12,
+          "prompt": "In a right triangle, the two legs are 9 cm and 12 cm. A square is drawn inside the triangle with one corner at the right angle and two of its sides along the legs. What is the side length of the square?",
+          "working": "Let the side of the square be s cm. Put the right angle at the corner, with the legs of 9 cm and 12 cm along the sides. The whole triangle has area (1/2) x 9 x 12 = 54 square cm. Inside it, the square has area s². The triangle to the right of the square has base 12 - s and height s, so its area is (1/2) x s x (12 - s). The triangle above the square has base s and height 9 - s, so its area is (1/2) x s x (9 - s). Adding the three parts gives s² + (1/2)s(12 - s) + (1/2)s(9 - s) = 54. This simplifies to s² + (21s - 2s²)/2 = 54, so 21s = 108 and s = 108/21 = 36/7 cm."
+        },
+        {
+          "correctAnswer": "12",
+          "options": [
+            "12",
+            "18",
+            "22",
+            "8"
+          ],
+          "problemNumber": 13,
+          "prompt": "What is the smallest positive integer n such that n² ends in 44?",
+          "working": "A square ends in 4 only when its root ends in 2 or 8, because the units digits of squares are 0, 1, 4, 5, 6 and 9, and only 2² = 4 and 8² = 64 end in 4. So n must end in 2 or 8. Check the numbers ending in 2 or 8 in order: 2² = 4, 8² = 64, and 12² = 144, which ends in 44. Since 2 and 8 fail and 12 is the next number ending in 2 or 8, n = 12 is the smallest that works."
+        },
+        {
+          "correctAnswer": "52",
+          "options": [
+            "64",
+            "52",
+            "48",
+            "56"
+          ],
+          "problemNumber": 14,
+          "prompt": "If x + 1/x = 4, what is x³ + 1/x³?",
+          "working": "Write a = x and b = 1/x, so a x b = 1. Cubing a sum gives (a + b)³ = a³ + b³ + 3ab(a + b), because expanding (a + b)³ gives a³ + 3a²b + 3ab² + b³, and 3a²b + 3ab² = 3ab(a + b). Here a + b = 4 and ab = 1, so 4³ = x³ + 1/x³ + 3 x 1 x 4. So x³ + 1/x³ = 64 - 12 = 52."
+        },
+        {
+          "correctAnswer": "3",
+          "options": [
+            "1",
+            "0",
+            "3",
+            "5"
+          ],
+          "problemNumber": 15,
+          "prompt": "What is the remainder when 1 + 2 + 4 + 8 + ··· + 2¹⁰ is divided by 7?",
+          "working": "Let S be the sum 1 + 2 + 4 + 8 + ... + 2¹⁰. Doubling every term gives 2S = 2 + 4 + 8 + ... + 2¹¹. Subtracting the first sum from the doubled sum, every term cancels except the last one: 2S - S = 2¹¹ - 1, so S = 2048 - 1 = 2047. Dividing 2047 by 7 gives 7 x 292 = 2044, with 2047 - 2044 = 3 left over, so the remainder is 3."
+        }
+      ]
+    },
+    {
+      "testNumber": 9,
+      "title": "Division 1 Mock Test 9",
+      "problems": [
+        {
+          "correctAnswer": "14 cm",
+          "options": [
+            "13 cm",
+            "12 cm",
+            "14 cm",
+            "15 cm"
+          ],
+          "problemNumber": 1,
+          "prompt": "A triangle has sides 7 cm, 10 cm and 13 cm. A second triangle has the same perimeter, all its sides are whole numbers of centimetres, and it is isosceles. What is the longest side the second triangle could have?",
+          "working": "The perimeter is 7 + 10 + 13 = 30 cm. Let the equal sides be a cm, so the base is 30 - 2a cm. The triangle inequality needs a + a > 30 - 2a, so a > 7.5, and the base must be positive, so a < 15. The whole number values are a = 8, 9, 10, 11, 12, 13 and 14, giving longest sides 14, 12, 10, 11, 12, 13 and 14. The largest of these is 14 cm, from the sides 8, 8, 14 or 14, 14, 2, and both sets satisfy the triangle inequality."
+        },
+        {
+          "correctAnswer": "120 degrees",
+          "options": [
+            "110 degrees",
+            "120 degrees",
+            "125 degrees",
+            "130 degrees"
+          ],
+          "problemNumber": 2,
+          "prompt": "In triangle ABC, angle A is 50 degrees and angle B is 70 degrees. The bisectors of angles A and B meet at a point I inside the triangle. How many degrees is angle AIB?",
+          "working": "Angle C is 180 − 50 − 70 = 60 degrees. The bisector of angle A makes angle IAB = 50/2 = 25 degrees, and the bisector of angle B makes angle IBA = 70/2 = 35 degrees. In triangle ABI, the angles add to 180 degrees, so angle AIB = 180 − 25 − 35 = 120 degrees."
+        },
+        {
+          "correctAnswer": "12",
+          "options": [
+            "12",
+            "10",
+            "14",
+            "8"
+          ],
+          "problemNumber": 3,
+          "prompt": "A jar holds quarters, dimes and nickels. There are 24 coins in total, worth $3.00 in all. There are twice as many quarters as dimes. How many nickels are in the jar?",
+          "working": "Let the number of dimes be d. Then there are 2d quarters, and the number of nickels is 24 − 3d. The total value in cents is 25 times 2d plus 10 times d plus 5 times (24 − 3d), which equals 300. So 50d + 10d + 120 − 15d equals 300, giving 45d equals 180 and d equals 4. There are 8 quarters and 4 dimes, so the number of nickels is 24 − 12, which is 12."
+        },
+        {
+          "correctAnswer": "7",
+          "options": [
+            "8",
+            "6",
+            "9",
+            "7"
+          ],
+          "problemNumber": 4,
+          "prompt": "The sum of the squares of three consecutive whole numbers is 110. What is the largest of the three numbers?",
+          "working": "Let the middle number be n. Then (n − 1)² + n² + (n + 1)² = 3n² + 2 = 110, so 3n² = 108, n² = 36 and n = 6. The numbers are 5, 6 and 7, so the largest is 7."
+        },
+        {
+          "correctAnswer": "33/221",
+          "options": [
+            "1/221",
+            "33/221",
+            "1/13",
+            "9/221"
+          ],
+          "problemNumber": 5,
+          "prompt": "Two cards are drawn at random, one after the other, from a standard deck of 52 cards, without replacement. What is the probability that at least one of the two cards is an ace?",
+          "working": "Use the complement: neither card is an ace. There are 48 non-ace cards. The probability the first card is not an ace is 48/52, and then the probability the second is not an ace is 47/51. So the probability neither is an ace is (48/52) × (47/51) = (48 × 47) / (52 × 51) = 2256/2652 = 188/221. The probability at least one is an ace is 1 − 188/221 = 33/221."
+        },
+        {
+          "correctAnswer": "√178 cm",
+          "options": [
+            "13 cm",
+            "14 cm",
+            "√178 cm",
+            "√194 cm"
+          ],
+          "problemNumber": 6,
+          "prompt": "A trapezoid has bases 10 cm and 16 cm and a height of 6 cm. A line parallel to the bases cuts the trapezoid into two trapezoids of equal area. How long is the cutting line?",
+          "working": "The area of the trapezoid is (10 + 16)/2 x 6 = 78 square cm, so each half has area 39. Let the cut be m cm long, at height y cm above the base of 10 cm. The bases differ by 6 cm over a height of 6 cm, so the width grows by 1 cm per cm of height, and m = 10 + y. The lower trapezoid has area (10 + m)/2 x y = (20 + y)y/2 = 39. So y² + 20y - 78 = 0. Complete the square: y² + 20y + 100 = 178, so (y + 10)² = 178 and y = √178 - 10, taking the positive root. Then m = 10 + y = √178 cm."
+        },
+        {
+          "correctAnswer": "9",
+          "options": [
+            "9",
+            "8",
+            "10",
+            "12"
+          ],
+          "problemNumber": 7,
+          "prompt": "A football tournament is played as a round robin: every pair of teams plays exactly once. A win earns 3 points, a draw earns 1 point for each team, and a loss earns 0 points. At the end of the tournament there were 12 drawn games and the teams had 96 points in total. How many teams played in the tournament?",
+          "working": "Let the number of games be G. Of these, 12 were draws and G - 12 were decisive. The draws gave 12 times 2 = 24 points and the decisive games gave 3 times (G - 12) points, so 3(G - 12) + 24 = 96. This gives 3G - 36 + 24 = 96, so 3G = 108 and G = 36. If there are n teams, the number of games is n(n - 1)/2, so n(n - 1)/2 = 36, which gives n² - n - 72 = 0. Factoring gives (n - 9)(n + 8) = 0, so n = 9, since n is positive. There were 9 teams."
+        },
+        {
+          "correctAnswer": "3",
+          "options": [
+            "1",
+            "7",
+            "15",
+            "3"
+          ],
+          "problemNumber": 8,
+          "prompt": "What is the greatest common divisor of 2¹⁰ − 1 and 2¹² − 1?",
+          "working": "2¹² − 1 = 4095 and 2¹⁰ − 1 = 1023. Dividing: 4095 = 4 × 1023 + 3, and 1023 = 341 × 3 + 0. So the greatest common divisor is 3."
+        },
+        {
+          "correctAnswer": "92",
+          "options": [
+            "88",
+            "92",
+            "96",
+            "100"
+          ],
+          "problemNumber": 9,
+          "prompt": "Nine different positive integers have a mean of 20 and a median of 18. What is the greatest possible value of the largest of the nine integers?",
+          "working": "The nine integers add to 9 times 20 = 180. Write them in increasing order. The median is the fifth number, which is 18. To make the largest number as big as possible, make the other eight numbers as small as possible. The four numbers below the median must be different positive integers less than 18, so the smallest they can be is 1, 2, 3 and 4. The three numbers above the median, apart from the largest, must be different integers greater than 18, so the smallest they can be is 19, 20 and 21. The eight smaller numbers then add to 1 + 2 + 3 + 4 + 18 + 19 + 20 + 21 = 88. The largest number is 180 - 88 = 92, and the set 1, 2, 3, 4, 18, 19, 20, 21, 92 shows this can happen."
+        },
+        {
+          "correctAnswer": "1/20",
+          "options": [
+            "1/19",
+            "1/10",
+            "1/20",
+            "19/20"
+          ],
+          "problemNumber": 10,
+          "prompt": "What is the value of (1 − 1/2) × (1 − 1/3) × (1 − 1/4) × ··· × (1 − 1/20)?",
+          "working": "Each factor simplifies: 1 − 1/k = (k − 1)/k. So the product is (1/2) × (2/3) × (3/4) × ··· × (19/20). Every numerator from 2 to 19 cancels with the same number in the denominator of the next factor, leaving only 1 in the numerator and 20 in the denominator. The value is 1/20."
+        },
+        {
+          "correctAnswer": "27",
+          "options": [
+            "27",
+            "36",
+            "18",
+            "24"
+          ],
+          "problemNumber": 11,
+          "prompt": "The sum of two numbers is 12 and the sum of their cubes is 756. What is the product of the two numbers?",
+          "working": "Start from (a + b)² = a² + 2ab + b², so a² + b² = (a + b)² - 2ab. Also a³ + b³ = (a + b)(a² - ab + b²). Replace a² + b² in the second factor: a² - ab + b² = (a + b)² - 3ab = 12² - 3ab = 144 - 3ab. So 756 = 12 x (144 - 3ab) = 1728 - 36ab, giving 36ab = 1728 - 756 = 972 and ab = 27."
+        },
+        {
+          "correctAnswer": "96 metres",
+          "options": [
+            "64 metres",
+            "128 metres",
+            "96 metres",
+            "80 metres"
+          ],
+          "problemNumber": 12,
+          "prompt": "A ball is dropped from a height of 32 metres. Each time it bounces, it rises to half the height of the previous drop, then falls back down. How far does the ball travel in total before it stops?",
+          "working": "The first drop is 32 m. After that the ball rises 16 m and falls 16 m, then rises 8 m and falls 8 m, and so on. Let S = 16 + 8 + 4 + ... . Halving every term gives S/2 = 8 + 4 + 2 + ... , which is S with its first term 16 removed, so S/2 = S - 16. This gives S = 32. The total distance is the first drop plus twice S, once for the rises and once for the falls: 32 + 2 x 32 = 96 metres."
+        },
+        {
+          "correctAnswer": "9999",
+          "options": [
+            "8888",
+            "1116",
+            "1998",
+            "9999"
+          ],
+          "problemNumber": 13,
+          "prompt": "What is the smallest number greater than 1000 that is divisible by 9 and has all its digits the same?",
+          "working": "The number must be a repdigit: 1111, 2222, ..., 9999, 11111, ... A repdigit is divisible by 9 exactly when its digit sum is divisible by 9. For 4-digit repdigits the digit sum is 4d, which is divisible by 9 only for d = 9, giving 9999. Any 5-digit repdigit is larger, so the answer is 9999."
+        },
+        {
+          "correctAnswer": "The box labelled 'apples and oranges'",
+          "options": [
+            "The box labelled 'apples and oranges'",
+            "The box labelled 'apples'",
+            "The box labelled 'oranges'",
+            "It is impossible to tell"
+          ],
+          "problemNumber": 14,
+          "prompt": "Three boxes are labelled 'apples', 'oranges' and 'apples and oranges', but every label is wrong. You may pick one fruit from one box, look at it, and then work out the contents of all three boxes. Which box should you pick from?",
+          "working": "Pick from the box labelled 'apples and oranges'. Since its label is wrong, it holds only one kind of fruit, and the fruit you pick tells you which kind. Suppose you pick an apple: that box holds apples. The box labelled 'oranges' cannot hold oranges (its label is wrong) and cannot hold apples (already found), so it holds apples and oranges, leaving the box labelled 'apples' to hold oranges. The same reasoning works if you pick an orange."
+        },
+        {
+          "correctAnswer": "7/16",
+          "options": [
+            "3/8",
+            "7/16",
+            "1/2",
+            "9/16"
+          ],
+          "problemNumber": 15,
+          "prompt": "Ana and Ben each arrive at a cafe at a random time between 12:00 and 1:00. Each of them waits for 15 minutes after arriving, and then leaves if the other has not arrived. What is the probability that Ana and Ben meet at the cafe?",
+          "working": "Let x be the number of minutes after 12:00 when Ana arrives, and let y be the number of minutes after 12:00 when Ben arrives. Both x and y lie between 0 and 60, so the pair (x, y) is a point in a 60 by 60 square of area 3600. They meet exactly when the difference between their arrival times is at most 15 minutes, that is when the absolute value of x - y is at most 15. They fail to meet when x - y is greater than 15 or y - x is greater than 15. Each of these two failing regions is a right triangle with legs 60 - 15 = 45, so each has area (1/2) times 45 times 45 = 1012.5. Together the failing regions have area 2025. The meeting region has area 3600 - 2025 = 1575. The probability they meet is 1575/3600 = 7/16."
+        }
+      ]
+    },
+    {
+      "testNumber": 10,
+      "title": "Division 1 Mock Test 10",
+      "problems": [
+        {
+          "correctAnswer": "12 cm",
+          "options": [
+            "10 cm",
+            "18 cm",
+            "12 cm",
+            "6√3 cm"
+          ],
+          "problemNumber": 1,
+          "prompt": "The angles of a triangle are in the ratio 1 : 2 : 3. The shortest side of the triangle is 6 cm. What is the length of the longest side?",
+          "working": "There are 1 + 2 + 3 = 6 parts, each worth 180/6 = 30 degrees, so the angles are 30, 60 and 90 degrees. The shortest side is opposite the 30 degree angle. Reflect the triangle across its longer leg, the side between the 30 degree angle and the 90 degree angle. The two copies join to make a triangle with all three angles 60 degrees, so it is equilateral, and its side is the hypotenuse of the original triangle. The shortest side of the original triangle is half of one side of that equilateral triangle, so the hypotenuse is twice the shortest side: 2 x 6 = 12 cm."
+        },
+        {
+          "correctAnswer": "8",
+          "options": [
+            "8",
+            "9",
+            "10",
+            "12"
+          ],
+          "problemNumber": 2,
+          "prompt": "The number 2ᵃ × 3ᵇ has exactly 24 factors. What is the smallest possible value of a + b?",
+          "working": "The number of factors is (a + 1)(b + 1) = 24. List the factor pairs of 24, with a + 1 first and b + 1 second: (1, 24) gives a = 0 and b = 23, so a + b = 23; (2, 12) gives a = 1 and b = 11, so a + b = 12; (3, 8) gives a = 2 and b = 7, so a + b = 9; (4, 6) gives a = 3 and b = 5, so a + b = 8. Swapping a and b gives the same sums in reverse order. The smallest possible value is 8, for example with a = 3 and b = 5."
+        },
+        {
+          "correctAnswer": "288",
+          "options": [
+            "276",
+            "288",
+            "312",
+            "264"
+          ],
+          "problemNumber": 3,
+          "prompt": "What is the smallest positive integer that is divisible by 12 and has digits that add up to 18?",
+          "working": "A number divisible by 12 is divisible by 3, and a number is divisible by 3 exactly when its digits add to a multiple of 3. Here the digit sum is 18, so the number is also divisible by 9. Being divisible by both 9 and 4, it is divisible by 36. Check the multiples of 36 in order: 36, 72, 108, 144, 180, 216, 252 and 288 have digit sums 9, 9, 9, 9, 9, 9, 9 and 18. The first with digit sum 18 is 288, and it is divisible by 12, so it is the smallest such integer."
+        },
+        {
+          "correctAnswer": "3",
+          "options": [
+            "1/3",
+            "10/3",
+            "5/3",
+            "3"
+          ],
+          "problemNumber": 4,
+          "prompt": "A number and its reciprocal add up to 10/3. What is the number, if it is greater than 1?",
+          "working": "x + 1/x = 10/3 gives 3x² − 10x + 3 = 0, so (3x − 1)(x − 3) = 0. The solutions are x = 1/3 and x = 3, and the one greater than 1 is 3."
+        },
+        {
+          "correctAnswer": "1/2",
+          "options": [
+            "1/4",
+            "3/8",
+            "1/2",
+            "5/8"
+          ],
+          "problemNumber": 5,
+          "prompt": "A spinner has 8 equal sections numbered 1 to 8. It is spun three times. What is the probability that all three numbers are different and they add up to an odd number?",
+          "working": "There are 8 × 7 × 6 = 336 ordered triples of different numbers. The sum is odd with 3 odd numbers (4 × 3 × 2 = 24 triples) or with 1 odd and 2 even numbers (3 positions × 4 odd choices × 4 × 3 even choices = 144 triples). In total 168, so the probability is 168/336 = 1/2."
+        },
+        {
+          "correctAnswer": "2√43 cm",
+          "options": [
+            "2√43 cm",
+            "14 cm",
+            "12 cm",
+            "2√41 cm"
+          ],
+          "problemNumber": 6,
+          "prompt": "A rectangular box has a square base of side 6 cm and a height of 10 cm. What is the length of the longest stick that fits inside the box?",
+          "working": "The longest stick runs from one bottom corner to the opposite top corner. Its length squared is 6² + 6² + 10² = 172, so its length is √172 = 2√43 cm."
+        },
+        {
+          "correctAnswer": "40 km per hour",
+          "options": [
+            "30 km per hour",
+            "40 km per hour",
+            "45 km per hour",
+            "35 km per hour"
+          ],
+          "problemNumber": 7,
+          "prompt": "A car travels 120 km at a steady speed. If the car had travelled 20 km per hour faster, the same 120 km journey would have taken exactly 1 hour less. What was the car's original speed, in km per hour?",
+          "working": "Let the original speed be v km per hour. The journey takes 120/v hours, and at speed v + 20 it would take 120/(v + 20) hours. The difference is 1 hour, so 120/v - 120/(v + 20) = 1. Put the left side over the common denominator v(v + 20): the numerator is 120(v + 20) - 120v = 2400, so 2400 / (v(v + 20)) = 1, giving v(v + 20) = 2400. So v² + 20v - 2400 = 0. Factoring gives (v + 60)(v - 40) = 0, and since v is positive, v = 40 km per hour."
+        },
+        {
+          "correctAnswer": "9",
+          "options": [
+            "8",
+            "10",
+            "11",
+            "9"
+          ],
+          "problemNumber": 8,
+          "prompt": "How many terms of the sequence 3, 6, 12, 24, ... are less than 1000?",
+          "working": "The nth term is 3 × 2ⁿ⁻¹. We need 3 × 2ⁿ⁻¹ < 1000, so 2ⁿ⁻¹ < 333. Since 2⁸ = 256 and 2⁹ = 512, the largest n is 9, so there are 9 terms less than 1000."
+        },
+        {
+          "correctAnswer": "12",
+          "options": [
+            "18",
+            "10",
+            "12",
+            "24"
+          ],
+          "problemNumber": 9,
+          "prompt": "Five cards labelled A, B, C, D and E are placed in a row. Card A is somewhere to the left of card B. Card C is next to card D. Card E is at one end of the row. How many arrangements are possible?",
+          "working": "Card E is at an end: 2 choices. Fix E at the left end. The block of C and D (in either order, 2 ways) can sit in three positions, and in each case A and B fill the other two places in exactly one order (A before B): 3 × 2 = 6 arrangements. Doubling for E at either end gives 12."
+        },
+        {
+          "correctAnswer": "975",
+          "options": [
+            "975",
+            "988",
+            "962",
+            "949"
+          ],
+          "problemNumber": 10,
+          "prompt": "What is the largest 3-digit number that is a multiple of 13 and has all different digits?",
+          "working": "The largest 3-digit multiple of 13 is 988, but its digits repeat. The next multiple down is 975 = 75 × 13, and its digits 9, 7, 5 are all different, so the answer is 975."
+        },
+        {
+          "correctAnswer": "24√3 − 36 cm",
+          "options": [
+            "6 cm",
+            "24√3 − 36 cm",
+            "12 − 6√3 cm",
+            "36 − 12√3 cm"
+          ],
+          "problemNumber": 11,
+          "prompt": "An equilateral triangle has side 12 cm. A square is drawn inside it with one side on the base of the triangle and its other two corners on the other two sides of the triangle. What is the side length of the square?",
+          "working": "The height of the triangle is √(12² - 6²) = 6√3 cm. Let the square have side s cm. By similar triangles, (6√3 - s)/(6√3) = s/12, so 12(6√3 - s) = 6√3 s. This gives 72√3 = s(12 + 6√3), so s = 72√3/(12 + 6√3). Divide the top and bottom by 6 to get s = 12√3/(2 + √3). Multiply the top and bottom by 2 - √3: s = 12√3(2 - √3)/(4 - 3) = 12√3(2 - √3) = 24√3 - 36 cm."
+        },
+        {
+          "correctAnswer": "7776",
+          "options": [
+            "1296",
+            "46656",
+            "7775",
+            "7776"
+          ],
+          "problemNumber": 12,
+          "prompt": "A school has 4 clubs. Each of 5 students joins exactly 2 clubs. In how many ways can the club memberships be chosen?",
+          "working": "Each student has C(4, 2) = 6 choices of two clubs, and the 5 students choose independently, so there are 6⁵ = 7776 ways."
+        },
+        {
+          "correctAnswer": "5√10",
+          "options": [
+            "10",
+            "5√5",
+            "5√10",
+            "20"
+          ],
+          "problemNumber": 13,
+          "prompt": "Three numbers are in the ratio 2 : 3 : 5. The sum of their squares is 380. What is the largest number?",
+          "working": "Let the numbers be 2k, 3k and 5k. Then 4k² + 9k² + 25k² = 38k² = 380, so k² = 10 and k = √10. The largest number is 5√10."
+        },
+        {
+          "correctAnswer": "27",
+          "options": [
+            "27",
+            "26",
+            "28",
+            "36"
+          ],
+          "problemNumber": 14,
+          "prompt": "What is the sum of the digits of 9 × 99 × 999?",
+          "working": "First work out 99 x 999. Since 999 = 1000 - 1, 99 x 999 = 99 x 1000 - 99 = 99000 - 99 = 98901. Then 9 x 98901 = 890109, because 98901 x 10 - 98901 = 989010 - 98901 = 890109. The digits of 890109 add to 8 + 9 + 0 + 1 + 0 + 9 = 27."
+        },
+        {
+          "correctAnswer": "5/12",
+          "options": [
+            "1/2",
+            "5/12",
+            "1/3",
+            "7/12"
+          ],
+          "problemNumber": 15,
+          "prompt": "A fair die is rolled twice. What is the probability that the second roll is greater than the first roll?",
+          "working": "The two rolls are equal with probability 1/6. Otherwise the second roll is equally likely to be greater or smaller, so the probability is (1 − 1/6)/2 = 5/12."
+        }
+      ]
+    }
+  ]
+}

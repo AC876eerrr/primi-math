@@ -111,6 +111,44 @@ function todayOverride() {
   return null;
 }
 
+// ---- contest-day window (Item 9) ----
+// The contest test is open 12:00 AM to 11:59 PM Central Time on the
+// contest date. contestWindowEnd returns the last instant of that day
+// (23:59:59.999 Chicago wall time) as a Date, so a test started late
+// in the day is capped at the window end instead of running past
+// midnight. Pure date math, no I/O, unit-testable in plain node.
+function chicagoWallParts(date) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Chicago',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+  const o = {};
+  for (const p of parts) o[p.type] = p.value;
+  return { y: Number(o.year), m: Number(o.month), d: Number(o.day), h: Number(o.hour), min: Number(o.minute), s: Number(o.second) };
+}
+
+function contestWindowEnd(contestDate) {
+  const { y, m, d } = parseDateStr(contestDate); // m is already 0-based
+  const targetMs = Date.UTC(y, m, d, 23, 59, 59, 999);
+  // Chicago is UTC-6 (standard) or UTC-5 (daylight), so start from the
+  // UTC-6 guess and nudge until the Chicago wall time matches exactly.
+  let guess = targetMs + 6 * 60 * 60 * 1000;
+  for (let i = 0; i < 3; i++) {
+    const w = chicagoWallParts(new Date(guess));
+    const wallMs = Date.UTC(w.y, w.m - 1, w.d, w.h, w.min, w.s, 999);
+    const diff = targetMs - wallMs;
+    if (diff === 0) break;
+    guess += diff;
+  }
+  return new Date(guess);
+}
+
 // Effective "today": the override when set, otherwise Chicago time.
 function today() {
   return todayOverride() || todayInChicago();
@@ -126,4 +164,5 @@ module.exports = {
   todayInChicago,
   todayOverride,
   today,
+  contestWindowEnd,
 };
