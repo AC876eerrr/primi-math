@@ -377,3 +377,64 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 .sponsor-row{display:flex;align-items:center;gap:12px;margin:16px 0}
 .sponsor-row span{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .sponsor-logo{height:34px;width:auto;background:#fff;padding:6px 10px;border-radius:8px}
+
+/* ---------- Sticky header: topbar + site nav move together ---------- */
+.sticky-head{position:sticky;top:0;z-index:50}
+.sticky-head .topbar{position:static}
+
+/* ---------- Monthly refresh banner (under the topbar, above the hero) ---------- */
+.refresh-banner{
+  background:var(--lime);color:var(--btn-ink);
+  text-align:center;padding:10px 16px;font-weight:600;font-size:.95rem;line-height:1.45;
+}
+.refresh-banner strong{font-weight:800}
+
+/* ---------- Site nav with dropdown menus ---------- */
+.site-nav{background:var(--topbar-bg);backdrop-filter:blur(8px);border-top:1px solid var(--border)}
+.nav-inner{max-width:1080px;margin:0 auto;padding:0 20px;display:flex;gap:2px;flex-wrap:wrap}
+.nav-group{position:relative}
+.nav-group-btn{
+  background:none;border:none;color:var(--text);
+  font-weight:700;font-size:.92rem;padding:11px 12px;
+  display:flex;align-items:center;gap:6px;
+}
+.nav-group-btn:hover,.nav-group.open .nav-group-btn{color:var(--lime)}
+.nav-group-btn:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
+.nav-caret{font-size:.7rem;transition:transform .15s}
+.nav-group.open .nav-caret{transform:rotate(180deg)}
+.nav-menu{
+  display:none;position:absolute;top:100%;left:0;min-width:230px;
+  background:var(--panel);border:1px solid var(--border);z-index:60;padding:6px 0;
+}
+.nav-group.open .nav-menu{display:block}
+@media(hover:hover){.nav-group:hover .nav-menu{display:block}}
+.nav-menu a{display:block;padding:9px 16px;color:var(--text);text-decoration:none;font-size:.95rem}
+.nav-menu a:hover{background:var(--lime-soft);color:var(--lime)}
+
+/* ---------- Collapsible landing sections ---------- */
+.sec-head{display:flex;align-items:baseline;gap:12px;cursor:pointer}
+.sec-head .sec-num{flex:none}
+.sec-head .sec-title{flex:1}
+.sec-toggle{
+  background:none;border:1px solid var(--border);color:var(--muted);
+  border-radius:999px;width:34px;height:34px;flex:none;align-self:center;
+  font-size:.85rem;line-height:1;padding:0;
+}
+.sec-toggle:hover{border-color:var(--lime);color:var(--lime)}
+.sec-toggle:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.sec-chevron{display:inline-block;transition:transform .15s}
+.block.collapsed .sec-chevron{transform:rotate(-90deg)}
+.block.collapsed .sec-body{display:none}
+
+/* ---------- Past attempt review ---------- */
+.mock-attempts{margin-top:10px}
+.mock-attempts ul{list-style:none}
+.attempt-row{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:8px 0;border-top:1px solid var(--border)}
+.attempt-row:first-child{border-top:none}
+.attempt-review{width:100%}
+.review-missed-line{font-weight:700;color:var(--danger);margin:4px 0 14px}
+.review-missed-line.all-correct{color:var(--lime)}
+.review-tag.missed{color:var(--danger)}
+
+/* ---------- Mock access expiry ---------- */
+.mock-expiry{color:var(--gold);font-weight:600}

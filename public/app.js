@@ -95,6 +95,14 @@ function fmtMMSS(totalSeconds) {
   return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
 }
 
+/* Mock access expiry: the server sends an ISO date, show it like "Jan 15, 2027". */
+function fmtAccessDate(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d)) return String(iso);
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
 function showView(name) {
   $('#view-landing').classList.toggle('hidden', name !== 'landing');
   $('#view-org-login').classList.toggle('hidden', name !== 'org-login');
@@ -401,6 +409,17 @@ async function handleForgotSubmit() {
 }
 
 /* ---------- testing portal ---------- */
+/* The landing page Register section and the hero Register button are only
+   for visitors who are not signed in. A signed-in student registers for
+   the contest from inside the portal instead. */
+function updateLandingAuthState() {
+  const loggedIn = !!state.portalStudent;
+  const reg = $('#register');
+  if (reg) reg.classList.toggle('hidden', loggedIn);
+  const cta = $('#hero-register-cta');
+  if (cta) cta.classList.toggle('hidden', loggedIn);
+}
+
 function portalShowLogin() {
   $('#portal-login').classList.remove('hidden');
   $('#portal-main').classList.add('hidden');
@@ -555,6 +574,7 @@ async function handlePortalLogin(event) {
 function enterPortal(student, test) {
   state.portalStudent = student || null;
   state.portalTest = test || null;
+  updateLandingAuthState();
   if (student) {
     $('#portal-welcome').textContent = 'Welcome, ' + student.studentName;
     const divLabel = student.divisionLabel || (student.division === 'division-1' ? 'Division 1' : student.division === 'division-2' ? 'Division 2' : '');
@@ -591,6 +611,7 @@ async function handlePortalLogout() {
   stopMockTimer();
   detachAntiCheat();
   $('#portal-password').value = '';
+  updateLandingAuthState();
   portalShowLogin();
   loadMockShop();
 }
@@ -871,7 +892,18 @@ function mockPriceLabel(cents) {
   return '$' + (Number(cents || 0) / 100).toFixed(2);
 }
 
-function mockCardHtml(t, loggedIn) {
+/* "Access until Jan 15, 2027" for a single test, "Bundle access until
+   Jun 15, 2027" for a bundle test. Empty when the server sent no date. */
+function mockExpiryText(t, bundleExpiries) {
+  if (!t) return '';
+  if (t.accessType === 'bundle') {
+    const exp = t.bundleExpiresAt || (t.bundleId && bundleExpiries && bundleExpiries[t.bundleId]) || t.expiresAt;
+    return exp ? 'Bundle access until ' + fmtAccessDate(exp) : '';
+  }
+  return t.expiresAt ? 'Access until ' + fmtAccessDate(t.expiresAt) : '';
+}
+
+function mockCardHtml(t, loggedIn, bundleExpiries) {
   const price = mockPriceLabel(t.priceCents);
   let action = '';
   if (t.owned) {
@@ -884,8 +916,9 @@ function mockCardHtml(t, loggedIn) {
     action = '<button type="button" class="btn small" data-mock-buy="' + esc(t.id) + '">Buy: ' + price + '</button>';
   }
   const divLabel = t.division === 'division-1' ? 'Division 1 · Grades 3 to 5' : t.division === 'division-2' ? 'Division 2 · Grades 6 to 8' : '';
+  const expiry = mockExpiryText(t, bundleExpiries);
   return '<div class="div-tile mock-card"><span class="grade-tag">Mock test</span><h3>' + esc(t.title) + '</h3>'
-    + '<div class="mock-meta">15 problems · 30 minutes' + (divLabel ? ' · ' + esc(divLabel) : '') + '</div>'
+    + '<div class="mock-meta">15 problems · 30 minutes' + (divLabel ? ' · ' + esc(divLabel) : '') + (expiry ? ' · <span class="mock-expiry">' + esc(expiry) + '</span>' : '') + '</div>'
     + '<div class="mock-price">' + price + '</div>'
     + '<div class="mock-action">' + action + '</div></div>';
 }
@@ -895,7 +928,8 @@ function bundleCardHtml(bundle, loggedIn) {
   const price = mockPriceLabel(bundle.priceCents);
   let action = '';
   if (bundle.owned) {
-    action = '<span class="mock-meta">You own all 10 mock tests in this division.</span>';
+    const exp = bundle.bundleExpiresAt || bundle.expiresAt;
+    action = '<span class="mock-meta">You own all 10 mock tests in this division.' + (exp ? ' <span class="mock-expiry">Bundle access until ' + esc(fmtAccessDate(exp)) + '</span>' : '') + '</span>';
   } else if (!loggedIn) {
     action = '<button type="button" class="btn ghost small" data-mock-signin="1">Sign in to buy</button>';
   } else if (!bundle.paymentReady) {
@@ -926,6 +960,11 @@ async function loadMockShop() {
     grid.innerHTML = '';
     // Bundle cards first — one $25 bundle per division (all 10 tests).
     const bundles = (data && data.bundles) || [];
+    const bundleExpiries = {};
+    bundles.forEach((b) => {
+      const exp = b.bundleExpiresAt || b.expiresAt;
+      if (b.id && exp) bundleExpiries[b.id] = exp;
+    });
     if (bundles.length) {
       const bundleWrap = document.createElement('div');
       bundleWrap.className = 'shop-grade';
@@ -939,7 +978,7 @@ async function loadMockShop() {
       group.className = 'shop-grade';
       const mine = loggedIn && state.portalStudent.division === div;
       group.innerHTML = '<h3>' + esc(heading) + (mine ? ' <span class="your-grade">· Your division</span>' : '') + '</h3>'
-        + '<div class="div-grid">' + list.map((t) => mockCardHtml(t, loggedIn)).join('') + '</div>';
+        + '<div class="div-grid">' + list.map((t) => mockCardHtml(t, loggedIn, bundleExpiries)).join('') + '</div>';
       grid.appendChild(group);
     });
     $$('[data-mock-buy]', grid).forEach((btn) => btn.addEventListener('click', () => handleMockBuy(btn.getAttribute('data-mock-buy'), btn)));
@@ -987,32 +1026,134 @@ async function loadMyMocks() {
     const { data } = await api('/api/mock-tests/mine');
     const tests = (data && data.tests) || [];
     state.myMocks = tests;
+    const bundleExpiries = {};
+    ((data && data.bundles) || []).forEach((b) => {
+      const exp = b.bundleExpiresAt || b.expiresAt;
+      if (b.id && exp) bundleExpiries[b.id] = exp;
+    });
     if (!tests.length) {
       list.innerHTML = '<p class="muted">You have not bought any mock tests yet. Browse the shop below, $2.99 each, or $25 per division\'s 10 tests.</p>';
       return;
     }
     list.innerHTML = '';
+    const ownedBundles = ((data && data.bundles) || []).filter((b) => b.owned && (b.bundleExpiresAt || b.expiresAt));
+    if (ownedBundles.length) {
+      const bundleNote = document.createElement('p');
+      bundleNote.className = 'muted small';
+      bundleNote.innerHTML = ownedBundles.map((b) => esc(b.title || b.id || 'Bundle') + ': bundle access until ' + esc(fmtAccessDate(b.bundleExpiresAt || b.expiresAt))).join('<br>');
+      list.appendChild(bundleNote);
+    }
     tests.forEach((t) => {
       const row = document.createElement('div');
       row.className = 'mock-owned-row';
       const last = t.lastScore != null ? ('Last score: <strong>' + t.lastScore + ' / 15</strong>') : 'Not taken yet';
+      const expiry = mockExpiryText(t, bundleExpiries);
       const history = (t.history || []);
       const histHtml = history.length
         ? '<details class="mock-attempts"><summary>Past attempts (' + history.length + ')</summary><ul>'
           + history.map((a) => {
               const d = a.submittedAt ? new Date(String(a.submittedAt).replace(' ', 'T')) : null;
               const when = (d && !isNaN(d)) ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : (a.submittedAt || '');
-              return '<li>' + esc(when) + ' · <strong>' + a.score + ' / 15</strong> · ' + fmtMMSS(a.elapsedSeconds || 0) + '</li>';
+              const reviewBtn = a.id != null
+                ? ' <button type="button" class="btn dark small attempt-review-btn" data-mock-id="' + esc(t.id) + '" data-attempt-id="' + esc(a.id) + '">Review answers</button>'
+                : '';
+              return '<li class="attempt-row"><span>' + esc(when) + ' · <strong>' + a.score + ' / 15</strong> · ' + fmtMMSS(a.elapsedSeconds || 0) + '</span>' + reviewBtn + '<div class="attempt-review" hidden></div></li>';
             }).join('')
           + '</ul></details>'
         : '';
-      row.innerHTML = '<div><strong>' + esc(t.title) + '</strong><div class="muted small">' + last + ' · ' + t.attempts + ' attempt' + (t.attempts === 1 ? '' : 's') + '</div>' + histHtml + '</div>'
+      row.innerHTML = '<div><strong>' + esc(t.title) + '</strong><div class="muted small">' + last + ' · ' + t.attempts + ' attempt' + (t.attempts === 1 ? '' : 's') + (expiry ? ' · <span class="mock-expiry">' + esc(expiry) + '</span>' : '') + '</div>' + histHtml + '</div>'
         + '<button type="button" class="btn small" data-mock-start="' + esc(t.id) + '">' + (t.attempts ? 'Retake' : 'Take test') + '</button>';
       list.appendChild(row);
     });
     $$('[data-mock-start]', list).forEach((btn) => btn.addEventListener('click', () => startMockTest(btn.getAttribute('data-mock-start'))));
+    $$('.attempt-review-btn', list).forEach((btn) => btn.addEventListener('click', () => toggleAttemptReview(btn)));
   } catch (e) {
     list.innerHTML = '<p class="muted">Could not load your mock tests.</p>';
+  }
+}
+
+/* ----- mock attempt review (one question: prompt, options with your
+   answer and the correct answer marked, and the working). Shared by the
+   result page and by past-attempt review. ----- */
+function reviewItemHtml(r) {
+  // The result page sends a correct flag; the past-attempt endpoint sends
+  // only yourAnswer and correctAnswer, so derive it when the flag is absent.
+  const isCorrect = r.correct != null ? !!r.correct : (r.yourAnswer != null && r.yourAnswer === r.correctAnswer);
+  const verdict = isCorrect ? 'Correct' : (r.yourAnswer == null ? 'Unanswered' : 'Incorrect');
+  const cls = 'review-item ' + (isCorrect ? 'correct' : (r.yourAnswer == null ? 'unanswered' : 'wrong'));
+  const missedTag = isCorrect ? '' : ' <span class="review-tag missed">Missed</span>';
+  const optsHtml = (r.options || []).map((o, i) => {
+    const isCorrect = o === r.correctAnswer;
+    const isYours = o === r.yourAnswer;
+    let optCls = 'review-opt';
+    if (isCorrect) optCls += ' is-correct';
+    else if (isYours) optCls += ' is-yours';
+    let tag = '';
+    if (isCorrect && isYours) tag = ' <span class="review-tag">Your answer · Correct</span>';
+    else if (isCorrect) tag = ' <span class="review-tag">Correct answer</span>';
+    else if (isYours) tag = ' <span class="review-tag yours">Your answer</span>';
+    return '<div class="' + optCls + '"><span class="opt-key">' + 'ABCD'[i] + '</span>' + esc(o) + tag + '</div>';
+  }).join('');
+  return '<div class="' + cls + '"><div class="review-head"><strong>Question ' + esc(r.number) + '</strong> <span class="review-verdict">' + verdict + missedTag + '</span></div>'
+    + '<div class="review-prompt">' + esc(r.prompt) + '</div>'
+    + optsHtml
+    + (r.working ? '<div class="review-working"><strong>How it works:</strong> ' + esc(r.working) + '</div>' : '')
+    + '</div>';
+}
+
+/* Inline review for one past attempt, fetched from
+   GET /api/mock-tests/:id/attempts/:attemptId. Question order is kept;
+   missed questions are marked in place and listed at the top. */
+function renderAttemptReview(data) {
+  const problems = (data.problems || []).slice().sort((a, b) => a.number - b.number);
+  const missed = problems.filter((p) => p.yourAnswer !== p.correctAnswer).map((p) => p.number);
+  let html = '';
+  const attempt = data.attempt || {};
+  if (attempt.submittedAt || attempt.score != null) {
+    const d = attempt.submittedAt ? new Date(String(attempt.submittedAt).replace(' ', 'T')) : null;
+    const when = (d && !isNaN(d)) ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : esc(attempt.submittedAt || '');
+    html += '<p class="muted small">Attempt on ' + esc(when)
+      + (attempt.score != null ? ' · Score <strong>' + attempt.score + ' / 15</strong>' : '')
+      + (attempt.elapsedSeconds != null ? ' · ' + fmtMMSS(attempt.elapsedSeconds) : '') + '</p>';
+  }
+  if (!problems.length) return html + '<p class="muted small">No questions in this review.</p>';
+  if (missed.length) {
+    html += '<p class="review-missed-line">You missed question' + (missed.length === 1 ? '' : 's') + ' ' + missed.join(', ') + '.</p>';
+  } else {
+    html += '<p class="review-missed-line all-correct">You got every question right.</p>';
+  }
+  return html + problems.map(reviewItemHtml).join('');
+}
+
+async function toggleAttemptReview(btn) {
+  const row = btn.closest('li');
+  const box = row ? $('.attempt-review', row) : null;
+  if (!box) return;
+  if (!box.hidden) {
+    box.hidden = true;
+    box.innerHTML = '';
+    btn.textContent = 'Review answers';
+    return;
+  }
+  const mockId = btn.getAttribute('data-mock-id');
+  const attemptId = btn.getAttribute('data-attempt-id');
+  if (!mockId || !attemptId) return;
+  btn.disabled = true;
+  btn.textContent = 'Loading…';
+  box.hidden = false;
+  box.innerHTML = '<p class="muted small">Loading review…</p>';
+  try {
+    const { data } = await api('/api/mock-tests/' + encodeURIComponent(mockId) + '/attempts/' + encodeURIComponent(attemptId));
+    if (!data || !data.ok || !Array.isArray(data.problems)) {
+      box.innerHTML = '<p class="muted small">Could not load this review. Please try again.</p>';
+    } else {
+      box.innerHTML = renderAttemptReview(data);
+    }
+  } catch (e) {
+    box.innerHTML = '<p class="muted small">Could not load this review. Please try again.</p>';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Hide review';
   }
 }
 
@@ -1027,8 +1168,21 @@ async function startMockTest(id) {
     setTimeout(() => $('#portal-username').focus(), 600);
     return;
   }
+  const expiredNote = $('#mock-expired-notice');
+  if (expiredNote) expiredNote.classList.add('hidden');
   try {
-    const { data } = await api('/api/mock-tests/' + encodeURIComponent(id) + '/start', { method: 'POST', body: JSON.stringify({}) });
+    const { status, data } = await api('/api/mock-tests/' + encodeURIComponent(id) + '/start', { method: 'POST', body: JSON.stringify({}) });
+    if (status === 403 && data && data.error === 'access-expired') {
+      const date = data.expiresAt ? fmtAccessDate(data.expiresAt) : '';
+      const buyUrl = (data.buyUrl && String(data.buyUrl)) || '#mock-tests';
+      if (expiredNote) {
+        expiredNote.innerHTML = 'Your access to this mock test ended' + (date ? ' on ' + esc(date) : '') + '. Buy it again to keep practicing. <a href="' + esc(buyUrl) + '">Buy again</a>';
+        expiredNote.classList.remove('hidden');
+      }
+      portalShowRules();
+      $('#portal-mocks').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
     if (data && data.review) { showMockResult(data); return; }
     if (!data || !data.problems || !data.problems.length) {
       window.alert('The mock test could not be loaded. Please try again.');
@@ -1181,29 +1335,7 @@ function showMockResult(data) {
   $('#mock-result-time').textContent = fmtMMSS(data.elapsedSeconds || 0);
   $('#mock-result-attempts').textContent = data.attempts != null ? data.attempts : '0';
   const review = $('#mock-review');
-  review.innerHTML = '';
-  (data.review || []).forEach((r) => {
-    const item = document.createElement('div');
-    const verdict = r.correct ? 'Correct' : (r.yourAnswer == null ? 'Unanswered' : 'Incorrect');
-    item.className = 'review-item ' + (r.correct ? 'correct' : (r.yourAnswer == null ? 'unanswered' : 'wrong'));
-    const optsHtml = (r.options || []).map((o, i) => {
-      const isCorrect = o === r.correctAnswer;
-      const isYours = o === r.yourAnswer;
-      let cls = 'review-opt';
-      if (isCorrect) cls += ' is-correct';
-      else if (isYours) cls += ' is-yours';
-      let tag = '';
-      if (isCorrect && isYours) tag = ' <span class="review-tag">Your answer · Correct</span>';
-      else if (isCorrect) tag = ' <span class="review-tag">Correct answer</span>';
-      else if (isYours) tag = ' <span class="review-tag yours">Your answer</span>';
-      return '<div class="' + cls + '"><span class="opt-key">' + 'ABCD'[i] + '</span>' + esc(o) + tag + '</div>';
-    }).join('');
-    item.innerHTML = '<div class="review-head"><strong>Question ' + r.number + '</strong> <span class="review-verdict">' + verdict + '</span></div>'
-      + '<div class="review-prompt">' + esc(r.prompt) + '</div>'
-      + optsHtml
-      + (r.working ? '<div class="review-working"><strong>How it works:</strong> ' + esc(r.working) + '</div>' : '');
-    review.appendChild(item);
-  });
+  review.innerHTML = (data.review || []).map(reviewItemHtml).join('');
   loadMyMocks();
   $('#portal-mock-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -1738,8 +1870,77 @@ async function handleReset() {
   }
 }
 
+/* ---------- site nav + collapsible sections ---------- */
+function closeNavMenus() {
+  $$('.nav-group.open').forEach((g) => {
+    g.classList.remove('open');
+    const b = $('.nav-group-btn', g);
+    if (b) b.setAttribute('aria-expanded', 'false');
+  });
+}
+
+function expandSection(section) {
+  if (!section) return;
+  section.classList.remove('collapsed');
+  const btn = $('.sec-toggle', section);
+  if (btn) btn.setAttribute('aria-expanded', 'true');
+}
+
+function initSiteNav() {
+  // Dropdown menus: click/tap toggles, hover opens on desktop (CSS),
+  // Escape or a click outside closes.
+  $$('.nav-group').forEach((group) => {
+    const btn = $('.nav-group-btn', group);
+    if (!btn) return;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const wasOpen = group.classList.contains('open');
+      closeNavMenus();
+      if (!wasOpen) {
+        group.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.nav-group')) closeNavMenus();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeNavMenus();
+  });
+
+  // Collapsible landing sections: the heading row toggles, the button
+  // is the accessible control and shows the state.
+  $$('#view-landing section.block').forEach((section) => {
+    const head = $('.sec-head', section);
+    const btn = $('.sec-toggle', section);
+    if (!head || !btn) return;
+    const toggle = () => {
+      const collapsed = section.classList.toggle('collapsed');
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); toggle(); });
+    head.addEventListener('click', (e) => {
+      if (e.target.closest('.sec-toggle')) return;
+      toggle();
+    });
+  });
+
+  // Any in-page link to a section expands it first so the target is visible.
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (!href || href.length < 2) return;
+    const target = document.querySelector(href);
+    if (target && target.classList && target.classList.contains('block')) expandSection(target);
+    closeNavMenus();
+  });
+}
+
 /* ---------- wire up ---------- */
 function init() {
+  initSiteNav();
   // Registration draft
   restoreDraft();
   ['reg-name', 'reg-parent-email', 'reg-student-email', 'reg-birthdate', 'reg-school', 'reg-username'].forEach((id) => {
