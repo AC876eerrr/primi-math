@@ -1,0 +1,1870 @@
+{
+  "division": "division-1",
+  "grades": [
+    3,
+    4,
+    5
+  ],
+  "tests": [
+    {
+      "testNumber": 1,
+      "title": "Division 1 Mock Test 1",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "A baker fills 14 boxes with 6 muffins in each box and has 5 muffins left over. He bakes 4 more muffins, then packs all the unpacked muffins into boxes of 6. How many muffins are in the last box, which is not quite full?",
+          "options": [
+            "3",
+            "2",
+            "4",
+            "5"
+          ],
+          "correctAnswer": "3",
+          "working": "Unpacked muffins: 5 + 4 = 9. That fills one box of 6 and leaves 9 - 6 = 3 in the last box."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "A gardener has a square plot with a perimeter of 48 metres. She plants a row of flowers along three sides of the plot, leaving the fourth side open, with one flower every 2 metres starting at a corner. How many flowers does she plant?",
+          "options": [
+            "36",
+            "19",
+            "18",
+            "24"
+          ],
+          "correctAnswer": "19",
+          "working": "Each side is 48 / 4 = 12 m, so three sides total 36 m. Flowers at 0, 2, 4, ..., 36 m: that is 36 / 2 + 1 = 19 flowers, counting both end corners."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "A shop sells notebooks in packs of 8 for $12. Maya needs 50 notebooks for her class and buys as many full packs as she needs, then buys single notebooks at $2 each for the rest. How much does she spend in all?",
+          "options": [
+            "$80",
+            "$74",
+            "$78",
+            "$76"
+          ],
+          "correctAnswer": "$76",
+          "working": "50 notebooks need 6 full packs (48 notebooks) plus 2 singles. 6 x $12 = $72, plus 2 x $2 = $4, total $76."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "What number should come after 63 in this pattern? 3, 7, 15, 31, 63, ...",
+          "options": [
+            "131",
+            "120",
+            "127",
+            "129"
+          ],
+          "correctAnswer": "127",
+          "working": "The gaps double each time: 4, 8, 16, 32, so the next gap is 64 and 63 + 64 = 127."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "Four friends share a bag of marbles. Ana takes 1/3 of the marbles, Ben takes 1/4 of what is left, Carla takes half of what is left after Ben, and Dan gets the last 18 marbles. How many marbles were in the bag at the start?",
+          "options": [
+            "108",
+            "96",
+            "72",
+            "84"
+          ],
+          "correctAnswer": "72",
+          "working": "Work backwards: before Carla, Dan's 18 was half, so there were 36. Before Ben, 36 was 3/4 of the amount, so there were 48. Before Ana, 48 was 2/3 of the bag, so the bag had 72."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "The numbers 1 to 30 are written on cards. A card is picked at random. What is the probability, as a fraction in lowest terms, that the number on the card is a multiple of 4 or a multiple of 6?",
+          "options": [
+            "11/30",
+            "1/3",
+            "7/20",
+            "2/5"
+          ],
+          "correctAnswer": "1/3",
+          "working": "Multiples of 4: 7 numbers; multiples of 6: 5 numbers; counted twice: 12 and 24 (2 numbers). Total 7 + 5 − 2 = 10, so 10/30 = 1/3."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "A train leaves at 9:47 AM and arrives at 1:13 PM. It stops for 12 minutes at each of three stations along the way. For how many minutes is the train actually moving?",
+          "options": [
+            "170",
+            "194",
+            "218",
+            "182"
+          ],
+          "correctAnswer": "170",
+          "working": "Total trip: 9:47 AM to 1:13 PM is 3 h 26 min = 206 min. Stops total 3 x 12 = 36 min, so moving time is 206 - 36 = 170 min."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "A rectangle is 3 times as long as it is wide. If its perimeter is 64 cm, what is its area?",
+          "options": [
+            "144 square cm",
+            "180 square cm",
+            "192 square cm",
+            "240 square cm"
+          ],
+          "correctAnswer": "192 square cm",
+          "working": "Let width be w: length 3w, perimeter 2(w + 3w) = 8w = 64, so w = 8 cm and length 24 cm. Area 24 x 8 = 192 square cm."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "What is the sum of all the prime numbers between 20 and 50?",
+          "options": [
+            "251",
+            "240",
+            "224",
+            "199"
+          ],
+          "correctAnswer": "251",
+          "working": "Primes between 20 and 50: 23, 29, 31, 37, 41, 43, 47. Their sum is 23 + 29 + 31 + 37 + 41 + 43 + 47 = 251."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "Liam has some stickers. He gives half of them to his sister, then gives 6 more to his friend, and then buys 14 new stickers. Now he has 30 stickers. How many stickers did he start with?",
+          "options": [
+            "36",
+            "44",
+            "40",
+            "38"
+          ],
+          "correctAnswer": "44",
+          "working": "Work backwards: before buying 14 he had 16; before giving 6 he had 22; that 22 was half his start, so he started with 44."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "A number is multiplied by 6, then 6 is subtracted, then the result is divided by 5, giving 12. What was the original number?",
+          "options": [
+            "12",
+            "10",
+            "11",
+            "9"
+          ],
+          "correctAnswer": "11",
+          "working": "Work backwards: 12 x 5 = 60, + 6 = 66, and 66 / 6 = 11."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "In a class, 2/5 of the students ride the bus, 1/3 ride in cars, and the other 8 students walk. How many students are in the class?",
+          "options": [
+            "40",
+            "36",
+            "24",
+            "30"
+          ],
+          "correctAnswer": "30",
+          "working": "Bus + car = 2/5 + 1/3 = 11/15, so walkers are 4/15 of the class. 4/15 of the class is 8, so the class is 8 x 15/4 = 30."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "A square is cut into 4 identical smaller squares. Each small square has a perimeter of 20 cm. What is the perimeter of the original square?",
+          "options": [
+            "50 cm",
+            "80 cm",
+            "60 cm",
+            "40 cm"
+          ],
+          "correctAnswer": "40 cm",
+          "working": "Each small square has side 20 / 4 = 5 cm, so the big square has side 10 cm and perimeter 40 cm."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "How many 2-digit numbers have digits that add up to 9?",
+          "options": [
+            "10",
+            "9",
+            "11",
+            "8"
+          ],
+          "correctAnswer": "9",
+          "working": "Tens digit 1-9 with units 9 - tens: 18, 27, 36, 45, 54, 63, 72, 81, 90. That is 9 numbers."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "A box contains red, blue and green balls. There are twice as many red balls as blue balls, and 6 fewer green balls than blue balls. If there are 42 balls in all, how many blue balls are there?",
+          "options": [
+            "12",
+            "9",
+            "14",
+            "10"
+          ],
+          "correctAnswer": "12",
+          "working": "Let blue be b: red 2b, green b - 6. Total 2b + b + (b - 6) = 4b - 6 = 42, so 4b = 48 and b = 12."
+        }
+      ]
+    },
+    {
+      "testNumber": 2,
+      "title": "Division 1 Mock Test 2",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "The sum of three numbers is 96. The second number is twice the first number, and the third number is 6 more than the second number. What is the first number?",
+          "options": [
+            "16",
+            "18",
+            "22",
+            "20"
+          ],
+          "correctAnswer": "18",
+          "working": "Let the first be x: x + 2x + (2x + 6) = 96, so 5x = 90 and x = 18."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "A rectangular garden is 18 metres long and 12 metres wide. A path 2 metres wide runs all the way around the inside edge of the garden. What is the area of the path?",
+          "options": [
+            "112 square metres",
+            "120 square metres",
+            "96 square metres",
+            "104 square metres"
+          ],
+          "correctAnswer": "104 square metres",
+          "working": "Garden area is 18 x 12 = 216. The inner rectangle is (18 - 4) by (12 - 4) = 14 by 8 = 112. The path is 216 - 112 = 104 square metres."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "Three bells ring every 6, 8 and 10 minutes. They all ring together at 9:00 AM. At what time do they next all ring together?",
+          "options": [
+            "10:40 AM",
+            "11:20 AM",
+            "10:20 AM",
+            "11:00 AM"
+          ],
+          "correctAnswer": "11:00 AM",
+          "working": "They next ring together after LCM(6, 8, 10) = 120 minutes, which is 2 hours after 9:00 AM: 11:00 AM."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "Five points are marked on a circle, with no three points on a straight line through the centre. How many different triangles can be drawn using three of these points as corners?",
+          "options": [
+            "8",
+            "12",
+            "10",
+            "15"
+          ],
+          "correctAnswer": "10",
+          "working": "Choose any 3 of the 5 points: 5 x 4 x 3 / (3 x 2 x 1) = 10 triangles."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "A rectangular lawn is 12 meters long and 8 meters wide. A rectangular piece 5 meters by 4 meters is cut out of one corner to make a flower bed. What is the perimeter of the remaining L-shaped lawn?",
+          "options": [
+            "40 meters",
+            "44 meters",
+            "32 meters",
+            "36 meters"
+          ],
+          "correctAnswer": "40 meters",
+          "working": "Cutting out the corner removes 5 m and 4 m from the outer edges but adds the same two lengths as new inner edges, so the perimeter is unchanged: 2 x (12 + 8) = 40 meters."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "Mia has $120. She spends 1/4 of it on books, then spends 2/3 of what is left on a game. How much money does she have left?",
+          "options": [
+            "$30",
+            "$20",
+            "$50",
+            "$40"
+          ],
+          "correctAnswer": "$30",
+          "working": "She spends $120 / 4 = $30 on books, leaving $90. She spends 2/3 of $90 = $60 on the game, leaving $30."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "What is the smallest 3-digit palindrome that is divisible by both 3 and 5?",
+          "options": [
+            "555",
+            "525",
+            "515",
+            "505"
+          ],
+          "correctAnswer": "525",
+          "working": "A palindrome ending in 5 is divisible by 5 and has the form 5B5. Its digit sum is 10 + B, divisible by 3 when B = 2, 5 or 8. The smallest is 525."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "A snail climbs a 20 cm wall. Each hour it climbs up 5 cm and then slips back down 2 cm, except that once it reaches the top it stops. How many hours does it take to reach the top?",
+          "options": [
+            "6",
+            "7",
+            "8",
+            "5"
+          ],
+          "correctAnswer": "6",
+          "working": "After 5 hours it is at 5 x 3 = 15 cm. In the 6th hour it climbs 5 cm to 20 cm and stops before slipping back."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "Two numbers have a product of 240 and a greatest common divisor of 8. What is their least common multiple?",
+          "options": [
+            "30",
+            "20",
+            "60",
+            "40"
+          ],
+          "correctAnswer": "30",
+          "working": "For two numbers, product = GCD x LCM, so LCM = 240 / 8 = 30."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "How many different 3-letter codes can be made from the letters A, B, C and D if no letter is repeated and the first letter is not A?",
+          "options": [
+            "20",
+            "18",
+            "24",
+            "12"
+          ],
+          "correctAnswer": "18",
+          "working": "The first letter has 3 choices (B, C or D). Then 3 letters remain for the second spot and 2 for the third: 3 x 3 x 2 = 18."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "Ella reads 15 pages on the first day of a book, and each day after that she reads 5 more pages than the day before. How many pages does she read in the first 5 days in all?",
+          "options": [
+            "115",
+            "125",
+            "100",
+            "135"
+          ],
+          "correctAnswer": "125",
+          "working": "She reads 15, 20, 25, 30 and 35 pages: 15 + 20 + 25 + 30 + 35 = 125."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "In a triangle, the largest angle is twice the middle angle, and the smallest angle is 20 degrees less than the middle angle. How many degrees is the largest angle?",
+          "options": [
+            "110 degrees",
+            "80 degrees",
+            "100 degrees",
+            "90 degrees"
+          ],
+          "correctAnswer": "100 degrees",
+          "working": "Let the middle angle be x: x + 2x + (x - 20) = 180, so 4x = 200, x = 50 and the largest is 100 degrees."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "A rectangle has a perimeter of 50 cm. Its length is increased by 6 cm and its width is decreased by 3 cm. What is the perimeter of the new rectangle?",
+          "options": [
+            "59 cm",
+            "62 cm",
+            "56 cm",
+            "53 cm"
+          ],
+          "correctAnswer": "56 cm",
+          "working": "The perimeter changes by 2 x (6 - 3) = 6 cm, so it becomes 50 + 6 = 56 cm."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "Five numbers have an average of 26. Four of the numbers are 18, 24, 31 and 29. What is the fifth number?",
+          "options": [
+            "24",
+            "32",
+            "28",
+            "30"
+          ],
+          "correctAnswer": "28",
+          "working": "The five numbers total 5 x 26 = 130. The four known numbers total 18 + 24 + 31 + 29 = 102, so the fifth is 130 - 102 = 28."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "A triangle has two sides of 8 cm and 11 cm. The third side is a whole number of centimetres. How many different lengths could the third side have?",
+          "options": [
+            "14",
+            "16",
+            "13",
+            "15"
+          ],
+          "correctAnswer": "15",
+          "working": "The third side must be longer than 11 - 8 = 3 cm and shorter than 11 + 8 = 19 cm. The whole-number lengths from 4 cm to 18 cm are 15 in all."
+        }
+      ]
+    },
+    {
+      "testNumber": 3,
+      "title": "Division 1 Mock Test 3",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "A shopkeeper buys 12 pens for $18 and sells each pen for $2.50. How much profit does she make on all 12 pens?",
+          "options": [
+            "$12",
+            "$10",
+            "$14",
+            "$15"
+          ],
+          "correctAnswer": "$12",
+          "working": "She sells them for 12 x $2.50 = $30. Profit is $30 - $18 = $12."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "A 3-digit number has digits that multiply to 36 and add up to 13. What is the largest such number?",
+          "options": [
+            "922",
+            "661",
+            "622",
+            "992"
+          ],
+          "correctAnswer": "922",
+          "working": "The digits must be 9, 2 and 2 (9 x 2 x 2 = 36 and 9 + 2 + 2 = 13). The largest arrangement is 922."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "A tank holds 240 litres. Tap A fills it at 40 litres per hour, Tap B at 30 litres per hour, and a drain empties it at 10 litres per hour. Starting empty, with all three open, how many hours does it take to fill the tank?",
+          "options": [
+            "6",
+            "3",
+            "4",
+            "5"
+          ],
+          "correctAnswer": "4",
+          "working": "Net filling rate is 40 + 30 - 10 = 60 litres per hour, so 240 / 60 = 4 hours."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "A cube is built from 27 small cubes, 3 cubes along each edge. The outside of the big cube is painted blue. How many of the small cubes have paint on exactly one face?",
+          "options": [
+            "6",
+            "4",
+            "8",
+            "12"
+          ],
+          "correctAnswer": "6",
+          "working": "Only the small cube in the middle of each face of the big cube has exactly one painted face. There are 6 faces, so there are 6 such cubes."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "A clock shows 3:45. What is the smaller angle between the hour hand and the minute hand?",
+          "options": [
+            "142.5 degrees",
+            "165 degrees",
+            "157.5 degrees",
+            "150 degrees"
+          ],
+          "correctAnswer": "157.5 degrees",
+          "working": "The minute hand points at 9 (270 degrees). The hour hand is 3/4 of the way from 3 to 4: 90 + 0.75 x 30 = 112.5 degrees. The difference is 270 - 112.5 = 157.5 degrees."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "A farmer has chickens and goats. There are 30 animals in all, with 84 legs altogether. How many goats are there?",
+          "options": [
+            "18",
+            "12",
+            "10",
+            "14"
+          ],
+          "correctAnswer": "12",
+          "working": "If all 30 were chickens there would be 60 legs. The extra 24 legs belong to goats, each with 2 extra legs, so there are 24 / 2 = 12 goats."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "A cube has an edge of 6 cm. How many small cubes with an edge of 2 cm can fit inside it?",
+          "options": [
+            "18",
+            "9",
+            "36",
+            "27"
+          ],
+          "correctAnswer": "27",
+          "working": "Along each edge 6 / 2 = 3 small cubes fit, so 3 x 3 x 3 = 27 small cubes fit inside."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "A square garden has a perimeter of 36 metres. Fence posts are placed every 3 metres around the garden, including at the corners. How many posts are needed?",
+          "options": [
+            "10",
+            "12",
+            "13",
+            "11"
+          ],
+          "correctAnswer": "12",
+          "working": "The posts go around a closed loop: 36 / 3 = 12 posts. There is no extra post, because the first and last posts are the same corner."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "The average of 5 numbers is 24. After the largest number is removed, the average of the remaining 4 numbers is 20. What is the largest number?",
+          "options": [
+            "32",
+            "40",
+            "36",
+            "44"
+          ],
+          "correctAnswer": "40",
+          "working": "The 5 numbers total 5 x 24 = 120. The remaining 4 total 4 x 20 = 80. The largest is 120 - 80 = 40."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "A fraction is equal to 2/7. Its numerator and denominator add up to 27. What is its numerator?",
+          "options": [
+            "12",
+            "8",
+            "6",
+            "9"
+          ],
+          "correctAnswer": "6",
+          "working": "The fraction is 2 parts out of 9 parts in all. Each part is 27 / 9 = 3, so the numerator is 2 x 3 = 6."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "A bag holds 5 red marbles, 4 blue marbles and 3 green marbles. Without looking, how many marbles must Maya pick to be certain she has at least two marbles of the same colour?",
+          "options": [
+            "3",
+            "5",
+            "6",
+            "4"
+          ],
+          "correctAnswer": "4",
+          "working": "In the worst case the first three picks are one of each colour. The fourth pick must match one of them, so 4 picks guarantee a pair."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "To get to school, Noah must walk 3 blocks east and 2 blocks north, moving only east or north. How many different shortest routes can he take?",
+          "options": [
+            "6",
+            "10",
+            "15",
+            "12"
+          ],
+          "correctAnswer": "10",
+          "working": "He makes 5 moves in all, choosing which 2 are north: 5 x 4 / 2 = 10 routes."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "What is the sum of all the even numbers from 2 to 50?",
+          "options": [
+            "650",
+            "600",
+            "625",
+            "700"
+          ],
+          "correctAnswer": "650",
+          "working": "The sum is 2 x (1 + 2 + ... + 25) = 2 x 325 = 650."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "One number is 3 more than twice another number. The two numbers add up to 48. What is the larger number?",
+          "options": [
+            "30",
+            "36",
+            "33",
+            "31"
+          ],
+          "correctAnswer": "33",
+          "working": "Let the smaller be x: x + (2x + 3) = 48, so 3x = 45, x = 15 and the larger is 2 x 15 + 3 = 33."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "A 2 by 3 grid is made of 6 small squares. How many rectangles of all sizes are there in the grid?",
+          "options": [
+            "15",
+            "12",
+            "24",
+            "18"
+          ],
+          "correctAnswer": "18",
+          "working": "Choose 2 of the 3 vertical lines (3 ways) and 2 of the 4 horizontal lines (6 ways): 3 x 6 = 18 rectangles."
+        }
+      ]
+    },
+    {
+      "testNumber": 4,
+      "title": "Division 1 Mock Test 4",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "A number between 40 and 70 is divisible by both 3 and 5, and its digits add up to 9. What is the number?",
+          "options": [
+            "60",
+            "45",
+            "55",
+            "50"
+          ],
+          "correctAnswer": "45",
+          "working": "Multiples of 15 in the range are 45 and 60. Only 45 has digits adding to 9 (4 + 5 = 9)."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "A box of chocolates is shared out over two days. On the first day 1/3 of the chocolates are eaten. On the second day 1/4 of what is left is eaten, leaving 18 chocolates. How many chocolates were in the box at the start?",
+          "options": [
+            "30",
+            "36",
+            "42",
+            "48"
+          ],
+          "correctAnswer": "36",
+          "working": "Work backwards: 18 is 3/4 of the amount after day one, so after day one there were 24. That 24 is 2/3 of the start, so the start was 36."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "A train travels 60 km in 45 minutes at a steady speed. How many minutes does it take to travel 200 km at the same speed?",
+          "options": [
+            "160",
+            "180",
+            "120",
+            "150"
+          ],
+          "correctAnswer": "150",
+          "working": "The speed is 60 km in 45 minutes, or 4 km every 3 minutes. 200 km takes 200 / 4 x 3 = 150 minutes."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "Sara has 36 red beads and 48 blue beads. She makes identical necklaces using all the beads, with the same number of each color in every necklace. What is the greatest number of necklaces she can make?",
+          "options": [
+            "6",
+            "16",
+            "8",
+            "12"
+          ],
+          "correctAnswer": "12",
+          "working": "The GCF of 36 and 48 is 12, so she can make 12 necklaces."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "A pattern of dots is built in figures. Figure 1 has 3 dots, Figure 2 has 6 dots, Figure 3 has 11 dots and Figure 4 has 18 dots. The pattern continues the same way. How many dots are in Figure 7?",
+          "options": [
+            "45",
+            "51",
+            "57",
+            "48"
+          ],
+          "correctAnswer": "51",
+          "working": "The numbers added are 3, 5, 7, then 9, 11, 13. Figure 5 has 27 dots, Figure 6 has 38 and Figure 7 has 51."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "A water tank is 12 metres long, 5 metres wide and 4 metres deep. It is filled to 3/4 of its depth. How many litres of water are in the tank? (1 cubic metre = 1000 litres)",
+          "options": [
+            "180,000 litres",
+            "150,000 litres",
+            "240,000 litres",
+            "120,000 litres"
+          ],
+          "correctAnswer": "180,000 litres",
+          "working": "The tank holds 12 x 5 x 4 = 240 cubic metres. Three quarters of that is 180 cubic metres, which is 180,000 litres."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "How many times does the digit 7 appear in the page numbers from 1 to 100?",
+          "options": [
+            "18",
+            "19",
+            "20",
+            "21"
+          ],
+          "correctAnswer": "20",
+          "working": "The digit 7 appears as the units digit in 7, 17, ..., 97 (10 times) and as the tens digit in 70 to 79 (10 times): 20 in all."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "Two fair dice are rolled. What is the probability, as a fraction in lowest terms, that the total is 7?",
+          "options": [
+            "1/12",
+            "5/36",
+            "1/6",
+            "1/9"
+          ],
+          "correctAnswer": "1/6",
+          "working": "There are 36 equally likely outcomes. The pairs adding to 7 are (1,6), (2,5), (3,4), (4,3), (5,2), (6,1): 6 outcomes, so 6/36 = 1/6."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "A number multiplied by itself, and then 12 added, gives 61. What is the number?",
+          "options": [
+            "7",
+            "8",
+            "9",
+            "6"
+          ],
+          "correctAnswer": "7",
+          "working": "The number squared is 61 - 12 = 49, and 7 x 7 = 49."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "A farmer plants trees in rows. The first row has 3 trees, and each row after that has 4 more trees than the row before it. How many trees are there in the first 6 rows in all?",
+          "options": [
+            "84",
+            "66",
+            "78",
+            "72"
+          ],
+          "correctAnswer": "78",
+          "working": "The rows have 3, 7, 11, 15, 19 and 23 trees: 3 + 7 + 11 + 15 + 19 + 23 = 78."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "A solid cuboid is 6 cm long, 4 cm wide and 3 cm high, built from 1 cm cubes. Its outside is painted. How many of the small cubes have paint on them?",
+          "options": [
+            "60",
+            "72",
+            "68",
+            "64"
+          ],
+          "correctAnswer": "64",
+          "working": "There are 6 x 4 x 3 = 72 small cubes. The unpainted cubes are the inside ones: (6 - 2) x (4 - 2) x (3 - 2) = 8. So 72 - 8 = 64 cubes have paint."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "What is the largest 4-digit number, with digits in decreasing order, that is divisible by 9?",
+          "options": [
+            "9876",
+            "9873",
+            "9864",
+            "9765"
+          ],
+          "correctAnswer": "9873",
+          "working": "Try from the top: 9876 has digit sum 30, 9875 has 29, 9874 has 28, and 9873 has 27, which is divisible by 9. Its digits decrease, so it is the answer."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "Oranges cost $2 each, and the shop gives one free orange for every 3 oranges bought. Maya buys 20 oranges in all. How much does she pay?",
+          "options": [
+            "$30",
+            "$40",
+            "$28",
+            "$32"
+          ],
+          "correctAnswer": "$30",
+          "working": "In each group of 4 oranges she pays for 3. 20 oranges are 5 groups, so she pays for 5 x 3 = 15 oranges: 15 x $2 = $30."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "How many degrees does the hour hand of a clock turn in 3 hours and 20 minutes?",
+          "options": [
+            "100 degrees",
+            "110 degrees",
+            "120 degrees",
+            "90 degrees"
+          ],
+          "correctAnswer": "100 degrees",
+          "working": "The hour hand turns 30 degrees per hour. 3 hours 20 minutes is 10/3 hours, so it turns 10/3 x 30 = 100 degrees."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "How many 3-digit numbers have exactly one digit equal to 5?",
+          "options": [
+            "243",
+            "200",
+            "225",
+            "216"
+          ],
+          "correctAnswer": "225",
+          "working": "If the 5 is in the hundreds place: 9 x 9 = 81 numbers. If it is in the tens place: 8 x 9 = 72. If it is in the units place: 8 x 9 = 72. Total 81 + 72 + 72 = 225."
+        }
+      ]
+    },
+    {
+      "testNumber": 5,
+      "title": "Division 1 Mock Test 5",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "Four numbers have an average of 20. A fifth number, 35, is added to the set. What is the average of all five numbers?",
+          "options": [
+            "23",
+            "24",
+            "25",
+            "22"
+          ],
+          "correctAnswer": "23",
+          "working": "The four numbers total 4 x 20 = 80. With 35 added the total is 115, and 115 / 5 = 23."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "A rectangle has a perimeter of 36 cm and its length is twice its width. What is its area?",
+          "options": [
+            "72 square cm",
+            "54 square cm",
+            "64 square cm",
+            "80 square cm"
+          ],
+          "correctAnswer": "72 square cm",
+          "working": "Let the width be w: 2(w + 2w) = 36, so w = 6 cm and the length is 12 cm. Area is 12 x 6 = 72 square cm."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "A cyclist rides 18 km in 40 minutes at a steady speed, then continues at the same speed for another 27 km. How many minutes does the whole ride take?",
+          "options": [
+            "110",
+            "90",
+            "100",
+            "120"
+          ],
+          "correctAnswer": "100",
+          "working": "The second part takes 27 / 18 x 40 = 60 minutes, so the whole ride is 40 + 60 = 100 minutes."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "How many numbers between 1 and 60 are divisible by 3 but not by 4?",
+          "options": [
+            "15",
+            "20",
+            "18",
+            "12"
+          ],
+          "correctAnswer": "15",
+          "working": "Numbers up to 60 divisible by 3: 20. Of these, the ones also divisible by 4 are the multiples of 12: 5 of them. So 20 - 5 = 15."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "Emma's scores on four quizzes are 82, 90, 76, and 88. What must she score on her fifth quiz to have an average of 85?",
+          "options": [
+            "86",
+            "89",
+            "88",
+            "92"
+          ],
+          "correctAnswer": "89",
+          "working": "Five quizzes averaging 85 total 425 points; her four scores total 336, so she needs 425 - 336 = 89."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "A jacket costs $80. The shop first takes 20% off the price, then takes a further $5 off. How much does the jacket cost in the end?",
+          "options": [
+            "$64",
+            "$59",
+            "$60",
+            "$55"
+          ],
+          "correctAnswer": "$59",
+          "working": "After 20% off it costs $80 x 0.8 = $64. Taking $5 more off gives $59."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "How many multiples of 6 between 50 and 150 are also multiples of 8?",
+          "options": [
+            "6",
+            "5",
+            "4",
+            "3"
+          ],
+          "correctAnswer": "4",
+          "working": "A number that is a multiple of both 6 and 8 is a multiple of 24. Between 50 and 150 these are 72, 96, 120 and 144: 4 numbers."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "Two trains are 120 km apart and travel towards each other, one at 40 km per hour and the other at 50 km per hour. After how long do they meet?",
+          "options": [
+            "1 hour 30 minutes",
+            "1 hour 20 minutes",
+            "1 hour",
+            "2 hours"
+          ],
+          "correctAnswer": "1 hour 20 minutes",
+          "working": "They close the gap at 40 + 50 = 90 km per hour. 120 / 90 hours is 1 1/3 hours, which is 1 hour 20 minutes."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "The sum of three consecutive even numbers is 126. What is the largest of the three?",
+          "options": [
+            "42",
+            "40",
+            "44",
+            "46"
+          ],
+          "correctAnswer": "44",
+          "working": "The middle number is 126 / 3 = 42, so the three numbers are 40, 42 and 44. The largest is 44."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "A square has an area of 144 square cm. A rectangle has the same perimeter as the square, and its length is 16 cm. What is the area of the rectangle?",
+          "options": [
+            "128 square cm",
+            "144 square cm",
+            "136 square cm",
+            "120 square cm"
+          ],
+          "correctAnswer": "128 square cm",
+          "working": "The square has side 12 cm and perimeter 48 cm. The rectangle's width is 48 / 2 - 16 = 8 cm, so its area is 16 x 8 = 128 square cm."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "Five children stand in a line. Two particular children, Alex and Ben, must stand next to each other. How many different lines are possible?",
+          "options": [
+            "60",
+            "120",
+            "24",
+            "48"
+          ],
+          "correctAnswer": "48",
+          "working": "Treat Alex and Ben as one block: 4 blocks can be arranged in 4! = 24 ways, and Alex and Ben can swap places in 2 ways: 24 x 2 = 48."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "How many fractions with denominator 12, in lowest terms, lie strictly between 1/3 and 1/2?",
+          "options": [
+            "2",
+            "1",
+            "0",
+            "3"
+          ],
+          "correctAnswer": "1",
+          "working": "The fractions are 5/12 only: 4/12 equals 1/3 and 6/12 equals 1/2, so only 5/12 lies strictly between them, and it is in lowest terms."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "What is the next number in the sequence 2, 3, 5, 9, 17, ...?",
+          "options": [
+            "35",
+            "29",
+            "31",
+            "33"
+          ],
+          "correctAnswer": "33",
+          "working": "The gaps are 1, 2, 4, 8, doubling each time, so the next gap is 16 and the next term is 17 + 16 = 33."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "A bag has red balls and blue balls. There are 3 times as many red balls as blue balls, and 48 balls in all. Then 8 more red balls are added. How many red balls are there now?",
+          "options": [
+            "36",
+            "48",
+            "40",
+            "44"
+          ],
+          "correctAnswer": "44",
+          "working": "At first there are 12 blue balls and 36 red balls (48 / 4 = 12). Adding 8 red balls gives 36 + 8 = 44."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "What is the smallest positive integer that is divisible by 3, 4, 5 and 7, and leaves a remainder of 1 when divided by 11?",
+          "options": [
+            "2100",
+            "1680",
+            "2520",
+            "2940"
+          ],
+          "correctAnswer": "2520",
+          "working": "The number must be a multiple of LCM(3, 4, 5, 7) = 420. Multiples of 420 leave remainders 2, 4, 6, 8, 10, 1 on division by 11 for 420, 840, 1260, 1680, 2100, 2520. The first with remainder 1 is 2520."
+        }
+      ]
+    },
+    {
+      "testNumber": 6,
+      "title": "Division 1 Mock Test 6",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "Liam saves $6 in the first week, $9 in the second week, $12 in the third week, and $3 more each week than the week before. After how many weeks has he saved at least $120 in all?",
+          "options": [
+            "7",
+            "8",
+            "10",
+            "9"
+          ],
+          "correctAnswer": "8",
+          "working": "After 7 weeks he has saved 6 + 9 + 12 + 15 + 18 + 21 + 24 = 105. In week 8 he saves $27, reaching $132, so 8 weeks is enough."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "A triangle has a base of 12 cm and a height of 9 cm. A rectangle has the same area as the triangle, and its length is 3 cm more than its width. What is the width of the rectangle?",
+          "options": [
+            "6 cm",
+            "3 cm",
+            "2 cm",
+            "4 cm"
+          ],
+          "correctAnswer": "6 cm",
+          "working": "The triangle's area is 12 x 9 / 2 = 54. The rectangle's sides multiply to 54 and differ by 3: 6 x 9 = 54, so the width is 6 cm."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "A price is increased by 25%, and then the new price is decreased by 20%. How does the final price compare with the original price?",
+          "options": [
+            "Increased by 5%",
+            "Unchanged",
+            "Increased by 10%",
+            "Decreased by 5%"
+          ],
+          "correctAnswer": "Unchanged",
+          "working": "Start with $100: after a 25% increase it is $125, and after a 20% decrease it is $125 x 0.8 = $100, exactly the original price."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "A library counts the books borrowed each day: Monday 45, Tuesday 60, Wednesday 35, Thursday 70, Friday 55. How many more books were borrowed on the two busiest days than on the two quietest days?",
+          "options": [
+            "45",
+            "40",
+            "50",
+            "55"
+          ],
+          "correctAnswer": "50",
+          "working": "The two busiest days are Thursday (70) and Tuesday (60), totaling 130. The two quietest are Wednesday (35) and Monday (45), totaling 80. The difference is 130 - 80 = 50."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "A farmer has 5 baskets of apples. Each basket has 3 more apples than the one before it, and the first basket has 11 apples. How many apples are there in all?",
+          "options": [
+            "85",
+            "90",
+            "80",
+            "75"
+          ],
+          "correctAnswer": "85",
+          "working": "The baskets hold 11, 14, 17, 20 and 23 apples: 11 + 14 + 17 + 20 + 23 = 85."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "A cube has a surface area of 150 square cm. What is its volume?",
+          "options": [
+            "125 cubic cm",
+            "150 cubic cm",
+            "100 cubic cm",
+            "64 cubic cm"
+          ],
+          "correctAnswer": "125 cubic cm",
+          "working": "Each face has area 150 / 6 = 25, so each edge is 5 cm. The volume is 5 x 5 x 5 = 125 cubic cm."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "A rope 5 metres long is cut into pieces that are 3/4 of a metre long. How long is the piece that is left over?",
+          "options": [
+            "3/4 metre",
+            "1/2 metre",
+            "1/4 metre",
+            "1 metre"
+          ],
+          "correctAnswer": "1/2 metre",
+          "working": "Six full pieces use 6 x 3/4 = 4 1/2 metres, leaving 5 - 4 1/2 = 1/2 metre."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "The product of two consecutive whole numbers is 210. What is the larger number?",
+          "options": [
+            "13",
+            "15",
+            "16",
+            "14"
+          ],
+          "correctAnswer": "15",
+          "working": "14 x 15 = 210, so the larger number is 15."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "A school has 240 students. 5/8 of them are girls, and 1/3 of the girls wear glasses. How many girls wear glasses?",
+          "options": [
+            "80",
+            "40",
+            "50",
+            "60"
+          ],
+          "correctAnswer": "50",
+          "working": "There are 240 x 5/8 = 150 girls, and 150 / 3 = 50 of them wear glasses."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "A classroom has 28 desks arranged in rows. Each row has 2 more desks than the row before it, and the first row has 4 desks. How many rows are there?",
+          "options": [
+            "6",
+            "5",
+            "4",
+            "3"
+          ],
+          "correctAnswer": "4",
+          "working": "The rows have 4, 6, 8 and 10 desks: 4 + 6 + 8 + 10 = 28, so there are 4 rows."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "The pages of a book are numbered from 1 to 60. How many digits are used to number all the pages?",
+          "options": [
+            "120",
+            "99",
+            "102",
+            "111"
+          ],
+          "correctAnswer": "111",
+          "working": "Pages 1 to 9 use 9 digits and pages 10 to 60 use 51 x 2 = 102 digits: 9 + 102 = 111 digits."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "A train leaves station A at 8:15 AM travelling at 72 km per hour. A second train leaves station B, 180 km from A, at 9:00 AM travelling towards A at 48 km per hour. At what time do the two trains meet?",
+          "options": [
+            "10:03 AM",
+            "10:15 AM",
+            "10:00 AM",
+            "9:57 AM"
+          ],
+          "correctAnswer": "10:03 AM",
+          "working": "By 9:00 AM the first train has travelled 45/60 x 72 = 54 km, leaving 126 km between the trains. They close at 72 + 48 = 120 km per hour, so they meet 126 / 120 hours = 63 minutes after 9:00 AM, at 10:03 AM."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "A garden is 20 metres long and 15 metres wide. In the middle is a square pond with sides of 5 metres, surrounded by a path 1 metre wide. What is the area of the path?",
+          "options": [
+            "32 square metres",
+            "20 square metres",
+            "24 square metres",
+            "28 square metres"
+          ],
+          "correctAnswer": "24 square metres",
+          "working": "The pond plus path is a square of side 5 + 2 = 7 metres, area 49. The pond is 25, so the path is 49 - 25 = 24 square metres."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "In a race with 12 runners, in how many different ways can the first, second and third places be filled?",
+          "options": [
+            "220",
+            "1728",
+            "660",
+            "1320"
+          ],
+          "correctAnswer": "1320",
+          "working": "There are 12 choices for first, 11 for second and 10 for third: 12 x 11 x 10 = 1320."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "A staircase has 10 steps. You can climb either 1 step or 2 steps at a time. In how many different ways can you climb the staircase?",
+          "options": [
+            "34",
+            "144",
+            "55",
+            "89"
+          ],
+          "correctAnswer": "89",
+          "working": "Let w(n) be the ways for n steps: w(1) = 1, w(2) = 2, and w(n) = w(n-1) + w(n-2). So w(3)=3, w(4)=5, w(5)=8, w(6)=13, w(7)=21, w(8)=34, w(9)=55, w(10)=89."
+        }
+      ]
+    },
+    {
+      "testNumber": 7,
+      "title": "Division 1 Mock Test 7",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "A rectangle's width is increased by 20% and its length is decreased by 20%. How does its area change?",
+          "options": [
+            "Decreased by 20%",
+            "Increased by 4%",
+            "Decreased by 4%",
+            "Unchanged"
+          ],
+          "correctAnswer": "Decreased by 4%",
+          "working": "The new area is 1.2 x 0.8 = 0.96 times the old area, so it decreases by 4%."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "A box has 18 red pens and 12 blue pens. Without looking, how many pens must be taken to be certain of having at least one pen of each colour?",
+          "options": [
+            "31",
+            "13",
+            "20",
+            "19"
+          ],
+          "correctAnswer": "19",
+          "working": "In the worst case the first 18 pens are all red. The 19th pen must be blue, so 19 pens guarantee one of each colour."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "A car drives 60 km to a town at 40 km per hour, then drives back the same 60 km at 60 km per hour. What is the car's average speed for the whole round trip?",
+          "options": [
+            "45 km per hour",
+            "48 km per hour",
+            "52 km per hour",
+            "50 km per hour"
+          ],
+          "correctAnswer": "48 km per hour",
+          "working": "The trip is 120 km in all. It takes 60/40 = 1.5 hours out and 60/60 = 1 hour back: 2.5 hours. Average speed is 120 / 2.5 = 48 km per hour."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "What is the largest prime number less than 100 that is 2 more than a multiple of 9?",
+          "options": [
+            "97",
+            "89",
+            "79",
+            "83"
+          ],
+          "correctAnswer": "83",
+          "working": "Check primes from the top: 97 - 2 = 95 is not a multiple of 9; 89 - 2 = 87 is not; 83 - 2 = 81 = 9 x 9. So the answer is 83."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "A number pattern starts 2, 6, 12, 20, 30, ... What is the 7th term?",
+          "options": [
+            "50",
+            "56",
+            "54",
+            "60"
+          ],
+          "correctAnswer": "56",
+          "working": "The terms are 1 x 2, 2 x 3, 3 x 4, 4 x 5, 5 x 6, so the 6th term is 42 and the 7th term is 7 x 8 = 56."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "An isosceles triangle has a perimeter of 36 cm. Its base is 6 cm shorter than each of its two equal sides. How long is the base?",
+          "options": [
+            "8 cm",
+            "12 cm",
+            "6 cm",
+            "10 cm"
+          ],
+          "correctAnswer": "8 cm",
+          "working": "Let each equal side be x: 2x + (x - 6) = 36, so 3x = 42, x = 14 and the base is 14 - 6 = 8 cm."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "How many 3-digit numbers have exactly two digits the same?",
+          "options": [
+            "243",
+            "252",
+            "270",
+            "216"
+          ],
+          "correctAnswer": "243",
+          "working": "There are 900 three-digit numbers. Of these, 648 have all digits different and 9 have all digits the same, so 900 - 648 - 9 = 243 have exactly two digits the same."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "A farmer sells eggs in trays of 12 for $5 per tray. He has 100 eggs. The eggs that do not fill a tray are sold singly at $0.50 each. How much money does he make in all?",
+          "options": [
+            "$45",
+            "$42",
+            "$44",
+            "$40"
+          ],
+          "correctAnswer": "$42",
+          "working": "100 eggs fill 8 trays (96 eggs) for 8 x $5 = $40, and the 4 leftover eggs sell for 4 x $0.50 = $2. Total $42."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "What is the value of (1 + 2 + 3 + ... + 40) - (1 + 2 + 3 + ... + 20)?",
+          "options": [
+            "590",
+            "610",
+            "600",
+            "620"
+          ],
+          "correctAnswer": "610",
+          "working": "The first sum is 40 x 41 / 2 = 820 and the second is 20 x 21 / 2 = 210. The difference is 820 - 210 = 610."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "A cuboid is 8 cm long, 5 cm wide and 4 cm high. A cube has the same volume as the cuboid. To the nearest whole centimetre, what is the edge of the cube?",
+          "options": [
+            "5 cm",
+            "4 cm",
+            "7 cm",
+            "6 cm"
+          ],
+          "correctAnswer": "5 cm",
+          "working": "The cuboid's volume is 8 x 5 x 4 = 160 cubic cm. The cube root of 160 is about 5.43, so to the nearest whole centimetre the edge is 5 cm."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "A bucket holds 100 litres of water, but it leaks 1/5 of the water in it every hour. How many litres are left after 2 hours?",
+          "options": [
+            "70 litres",
+            "80 litres",
+            "60 litres",
+            "64 litres"
+          ],
+          "correctAnswer": "64 litres",
+          "working": "After 1 hour there are 100 x 4/5 = 80 litres. After 2 hours there are 80 x 4/5 = 64 litres."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "What is the smallest whole number greater than 50 that has exactly 6 factors?",
+          "options": [
+            "54",
+            "56",
+            "52",
+            "50"
+          ],
+          "correctAnswer": "52",
+          "working": "52 = 2² x 13 has factors 1, 2, 4, 13, 26, 52: exactly 6. 51 has 4 factors, and no number between 51 and 52 exists, so 52 is the smallest above 50."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "A bag holds counters numbered 1 to 10. Two counters are drawn one after the other without putting the first back. What is the probability that both counters are even?",
+          "options": [
+            "1/4",
+            "5/18",
+            "2/9",
+            "1/5"
+          ],
+          "correctAnswer": "2/9",
+          "working": "The first draw is even with probability 5/10, and then 4 of the 9 remaining counters are even: 5/10 x 4/9 = 20/90 = 2/9."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "Six players are in a chess tournament. Every player plays every other player twice. How many games are played in all?",
+          "options": [
+            "30",
+            "15",
+            "36",
+            "60"
+          ],
+          "correctAnswer": "30",
+          "working": "There are 6 x 5 / 2 = 15 pairs of players, and each pair plays 2 games: 15 x 2 = 30 games."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "What is the units digit of 3²⁰?",
+          "options": [
+            "3",
+            "7",
+            "1",
+            "9"
+          ],
+          "correctAnswer": "1",
+          "working": "The units digits of powers of 3 cycle 3, 9, 7, 1, 3, 9, 7, 1, ... with period 4. Since 20 is a multiple of 4, the units digit of 3²⁰ is 1."
+        }
+      ]
+    },
+    {
+      "testNumber": 8,
+      "title": "Division 1 Mock Test 8",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "One number is 5 less than 3 times another number. The two numbers add up to 67. What is the smaller number?",
+          "options": [
+            "20",
+            "22",
+            "18",
+            "16"
+          ],
+          "correctAnswer": "18",
+          "working": "Let the smaller be x: x + (3x - 5) = 67, so 4x = 72 and x = 18."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "How many 2-digit numbers are divisible by 7 or by 11?",
+          "options": [
+            "21",
+            "20",
+            "19",
+            "22"
+          ],
+          "correctAnswer": "21",
+          "working": "Multiples of 7: 14, 21, ..., 98 (13 numbers). Multiples of 11: 11, 22, ..., 99 (9 numbers). 77 is counted twice, so the total is 13 + 9 - 1 = 21."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "A shop buys 20 toys for $160 in all. It wants to make a profit of 25% on the cost. At what price should it sell each toy?",
+          "options": [
+            "$12",
+            "$10",
+            "$8",
+            "$9"
+          ],
+          "correctAnswer": "$10",
+          "working": "It must take in $160 x 1.25 = $200 for 20 toys, so each toy sells for $200 / 20 = $10."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "A list of numbers is made by starting with 2 and repeatedly multiplying by 3 and then subtracting 1: 2, 5, 14, 41, ... What is the next number in the list?",
+          "options": [
+            "119",
+            "125",
+            "128",
+            "122"
+          ],
+          "correctAnswer": "122",
+          "working": "Each step multiplies by 3 and subtracts 1: 2 x 3 - 1 = 5, 5 x 3 - 1 = 14, 14 x 3 - 1 = 41, so the next is 41 x 3 - 1 = 122."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "A movie starts at 7:20 PM. It lasts 2 hours 10 minutes, not counting a 15-minute break. The break happens exactly halfway through the movie. What time does the break start?",
+          "options": [
+            "8:20 PM",
+            "8:15 PM",
+            "8:25 PM",
+            "8:30 PM"
+          ],
+          "correctAnswer": "8:25 PM",
+          "working": "Half of 2 hours 10 minutes is 1 hour 5 minutes, and 7:20 PM + 1 hour 5 minutes = 8:25 PM."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "A rectangle has an area of 96 square cm, and its length is 4 cm more than its width. What is its perimeter?",
+          "options": [
+            "40 cm",
+            "32 cm",
+            "36 cm",
+            "44 cm"
+          ],
+          "correctAnswer": "40 cm",
+          "working": "The sides multiply to 96 and differ by 4: 8 x 12 = 96. The perimeter is 2 x (8 + 12) = 40 cm."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "What is the smallest whole number n such that 1 + 2 + 3 + ... + n is greater than 200?",
+          "options": [
+            "20",
+            "19",
+            "18",
+            "21"
+          ],
+          "correctAnswer": "20",
+          "working": "The sum 1 + ... + 19 is 19 x 20 / 2 = 190, which is not enough. Adding 20 gives 210, so n = 20."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "A train 120 metres long travels at 20 metres per second. How many seconds does it take to pass completely through a tunnel 180 metres long?",
+          "options": [
+            "9 seconds",
+            "18 seconds",
+            "12 seconds",
+            "15 seconds"
+          ],
+          "correctAnswer": "15 seconds",
+          "working": "The front of the train must travel 120 + 180 = 300 metres: 300 / 20 = 15 seconds."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "What is the value of 1/2 + 1/4 + 1/8 + 1/16 + 1/32?",
+          "options": [
+            "15/16",
+            "31/32",
+            "63/64",
+            "1"
+          ],
+          "correctAnswer": "31/32",
+          "working": "With denominator 32: 16/32 + 8/32 + 4/32 + 2/32 + 1/32 = 31/32."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "How many different 3-digit numbers can be made from the digits 0, 2, 5 and 7 if no digit is used more than once?",
+          "options": [
+            "24",
+            "18",
+            "12",
+            "20"
+          ],
+          "correctAnswer": "18",
+          "working": "The first digit has 3 choices (it cannot be 0). Then 3 digits remain for the second spot and 2 for the third: 3 x 3 x 2 = 18."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "A mother is 3 times as old as her daughter. In 8 years' time the mother will be twice as old as her daughter. How old is the daughter now?",
+          "options": [
+            "6",
+            "12",
+            "8",
+            "10"
+          ],
+          "correctAnswer": "8",
+          "working": "Let the daughter be d: the mother is 3d. In 8 years, 3d + 8 = 2(d + 8), so d = 8."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "What is the largest 3-digit number that is divisible by 11 and has digits that add up to 18?",
+          "options": [
+            "972",
+            "963",
+            "990",
+            "981"
+          ],
+          "correctAnswer": "990",
+          "working": "990 is 90 x 11 and its digits add to 9 + 9 + 0 = 18. No larger 3-digit number works: 991 to 999 are not multiples of 11."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "A bag has 3 red balls, 4 blue balls and 5 green balls. Two balls are picked one after the other without replacement. What is the probability that the two balls are different colours?",
+          "options": [
+            "1/2",
+            "19/66",
+            "7/11",
+            "47/66"
+          ],
+          "correctAnswer": "47/66",
+          "working": "There are 12 x 11 / 2 = 66 pairs. Pairs of the same colour are 3 + 6 + 10 = 19, so different-colour pairs are 66 - 19 = 47, giving 47/66."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "A square has both of its diagonals drawn. How many triangles are in the figure?",
+          "options": [
+            "8",
+            "10",
+            "4",
+            "6"
+          ],
+          "correctAnswer": "8",
+          "working": "The diagonals make 4 small triangles, and each pair of adjacent small triangles makes a larger triangle: 4 more. Total 8."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "How many positive integers less than 100 are divisible by 2 or 3, but not by 5?",
+          "options": [
+            "58",
+            "54",
+            "60",
+            "50"
+          ],
+          "correctAnswer": "54",
+          "working": "Below 100, numbers divisible by 2 or 3 are 49 + 33 - 16 = 66. Of these, 12 are also divisible by 5 (multiples of 10 or 15, counting multiples of 30 once). So 66 - 12 = 54."
+        }
+      ]
+    },
+    {
+      "testNumber": 9,
+      "title": "Division 1 Mock Test 9",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "What is the greatest 3-digit number that leaves a remainder of 1 when divided by 7?",
+          "options": [
+            "993",
+            "998",
+            "996",
+            "995"
+          ],
+          "correctAnswer": "995",
+          "working": "994 is 142 x 7, so 995 leaves remainder 1. No larger 3-digit number does: 996 leaves 2, 997 leaves 3, and so on up to 999."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "One tap fills a tank in 6 hours and another tap fills it in 4 hours. If both taps are opened together, how long does it take to fill the tank?",
+          "options": [
+            "2 hours 24 minutes",
+            "5 hours",
+            "2 hours 30 minutes",
+            "2 hours"
+          ],
+          "correctAnswer": "2 hours 24 minutes",
+          "working": "Together they fill 1/6 + 1/4 = 5/12 of the tank per hour, so filling takes 12/5 hours = 2 hours 24 minutes."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "A rectangle's length is doubled and its width is halved. How does its area change?",
+          "options": [
+            "It doubles",
+            "It halves",
+            "It stays the same",
+            "It quadruples"
+          ],
+          "correctAnswer": "It stays the same",
+          "working": "The new area is (2 x length) x (width / 2) = length x width, the same as before."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "What is the sum of the numbers from 51 to 100?",
+          "options": [
+            "3,500",
+            "3,825",
+            "3,775",
+            "3,725"
+          ],
+          "correctAnswer": "3,775",
+          "working": "There are 50 numbers, averaging (51 + 100) / 2 = 75.5. Their sum is 50 x 75.5 = 3,775."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "A digital clock shows 4:37. How many minutes is it until the clock next shows a time with all the digits the same?",
+          "options": [
+            "77",
+            "7",
+            "17",
+            "27"
+          ],
+          "correctAnswer": "7",
+          "working": "The next time with all digits the same is 4:44, which is 7 minutes after 4:37."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "How many 3-digit palindromes are there?",
+          "options": [
+            "80",
+            "90",
+            "100",
+            "81"
+          ],
+          "correctAnswer": "90",
+          "working": "A 3-digit palindrome has the form ABA. The first digit has 9 choices (1-9) and the middle digit has 10 choices (0-9): 9 x 10 = 90."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "In a class of 36 students, the ratio of boys to girls is 5 to 7. How many more girls than boys are there?",
+          "options": [
+            "6",
+            "4",
+            "8",
+            "12"
+          ],
+          "correctAnswer": "6",
+          "working": "There are 12 parts in all, each worth 36 / 12 = 3 students. Girls number 7 x 3 = 21 and boys 5 x 3 = 15, a difference of 6."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "A number is multiplied by 3 and then 7 is added, giving 40. What was the original number?",
+          "options": [
+            "11",
+            "12",
+            "13",
+            "10"
+          ],
+          "correctAnswer": "11",
+          "working": "Work backwards: 40 - 7 = 33, and 33 / 3 = 11."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "A frog must hop 3 blocks east and 3 blocks north to reach a pond, moving only east or north. How many different shortest routes can it take?",
+          "options": [
+            "24",
+            "30",
+            "15",
+            "20"
+          ],
+          "correctAnswer": "20",
+          "working": "It makes 6 hops in all, choosing which 3 are north: 6 x 5 x 4 / (3 x 2 x 1) = 20 routes."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "What is the largest number less than 50 that divides both 84 and 126?",
+          "options": [
+            "21",
+            "14",
+            "28",
+            "42"
+          ],
+          "correctAnswer": "42",
+          "working": "The greatest common divisor of 84 and 126 is 42, and 42 is less than 50."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "What is the smallest perfect square greater than 200 that is divisible by 9?",
+          "options": [
+            "289",
+            "216",
+            "225",
+            "256"
+          ],
+          "correctAnswer": "225",
+          "working": "The squares above 200 are 225 (15²), 256, 289, ... 225 has digit sum 9, so it is divisible by 9."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "A shopkeeper has 7 boxes with 12 pencils in each box. She gives away 1/4 of the pencils. How many pencils does she have left?",
+          "options": [
+            "63",
+            "60",
+            "70",
+            "66"
+          ],
+          "correctAnswer": "63",
+          "working": "She has 7 x 12 = 84 pencils and gives away 84 / 4 = 21, leaving 84 - 21 = 63."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "The average of 8 numbers is 15. Two more numbers are added, and the average of all 10 numbers is 17. What is the sum of the two numbers that were added?",
+          "options": [
+            "45",
+            "50",
+            "55",
+            "60"
+          ],
+          "correctAnswer": "50",
+          "working": "The 8 numbers total 120 and the 10 numbers total 170, so the two added numbers total 170 - 120 = 50."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "How many integers between 1 and 200 are divisible by both 3 and 5, but not by 2?",
+          "options": [
+            "9",
+            "5",
+            "7",
+            "13"
+          ],
+          "correctAnswer": "7",
+          "working": "Numbers divisible by 3 and 5 are multiples of 15: there are 13 of them up to 200. The even ones are multiples of 30: 6 of them. So 13 - 6 = 7 are odd."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "A rectangle is 15 cm long and 8 cm wide. A triangle is drawn inside it with a base of 10 cm and a height of 6 cm. What fraction of the rectangle is not covered by the triangle?",
+          "options": [
+            "1/2",
+            "3/4",
+            "5/6",
+            "2/3"
+          ],
+          "correctAnswer": "3/4",
+          "working": "The rectangle has area 15 x 8 = 120 square cm. The triangle has area 10 x 6 / 2 = 30 square cm, so 90 square cm is uncovered: 90/120 = 3/4."
+        }
+      ]
+    },
+    {
+      "testNumber": 10,
+      "title": "Division 1 Mock Test 10",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "A number leaves a remainder of 7 when divided by 12 and a remainder of 13 when divided by 18. What is the smallest such number?",
+          "options": [
+            "25",
+            "55",
+            "43",
+            "31"
+          ],
+          "correctAnswer": "31",
+          "working": "Numbers leaving remainder 7 on division by 12 are 7, 19, 31, 43, ... Dividing by 18, 7 leaves 7, 19 leaves 1 and 31 leaves 13. So 31 is the smallest."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "A rectangle has an area of 72 square cm and a perimeter of 34 cm. What is its length?",
+          "options": [
+            "12 cm",
+            "10 cm",
+            "9 cm",
+            "8 cm"
+          ],
+          "correctAnswer": "9 cm",
+          "working": "Length + width = 34 / 2 = 17 and length x width = 72. The pair 8 and 9 works (8 + 9 = 17, 8 x 9 = 72), so the length is 9 cm."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "What is the sum of all the prime numbers less than 30?",
+          "options": [
+            "127",
+            "129",
+            "133",
+            "120"
+          ],
+          "correctAnswer": "129",
+          "working": "The primes are 2, 3, 5, 7, 11, 13, 17, 19, 23, 29. Their sum is 2 + 3 + 5 + 7 + 11 + 13 + 17 + 19 + 23 + 29 = 129."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "A cube is painted on the outside and then cut into 64 small cubes, 4 along each edge. How many of the small cubes have paint on exactly two faces?",
+          "options": [
+            "16",
+            "12",
+            "24",
+            "32"
+          ],
+          "correctAnswer": "24",
+          "working": "Cubes with paint on exactly two faces sit on the edges but not at the corners. Each of the 12 edges has 4 - 2 = 2 such cubes: 12 x 2 = 24."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "How many different 4-digit numbers can be formed using the digits 1, 2, 3 and 4, with digits allowed to repeat, if the number must be odd?",
+          "options": [
+            "128",
+            "96",
+            "64",
+            "256"
+          ],
+          "correctAnswer": "128",
+          "working": "The last digit must be 1 or 3 (2 choices) and each of the other three digits has 4 choices: 4 x 4 x 4 x 2 = 128."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "Two cyclists start 90 km apart and ride towards each other, one at 18 km per hour and the other at 12 km per hour. How far from the faster cyclist's starting point do they meet?",
+          "options": [
+            "45 km",
+            "54 km",
+            "60 km",
+            "36 km"
+          ],
+          "correctAnswer": "54 km",
+          "working": "They meet after 90 / (18 + 12) = 3 hours. In that time the faster cyclist rides 3 x 18 = 54 km."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "What is the remainder when 7⁵ is divided by 9?",
+          "options": [
+            "2",
+            "4",
+            "7",
+            "1"
+          ],
+          "correctAnswer": "4",
+          "working": "7³ = 343 = 38 x 9 + 1, so 7³ leaves remainder 1. Then 7⁵ = 7³ x 7² leaves the same remainder as 1 x 49 = 49, which is 4 on division by 9."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "Fifteen people are at a meeting. Every pair of people shakes hands exactly once. How many handshakes are there in all?",
+          "options": [
+            "90",
+            "105",
+            "210",
+            "120"
+          ],
+          "correctAnswer": "105",
+          "working": "Each of the 15 people shakes 14 hands, giving 15 x 14 = 210, but each handshake is counted twice, so there are 210 / 2 = 105."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "A fraction is equal to 3/5. If its numerator is increased by 10 and its denominator is increased by 14, the new fraction is 5/8. What was the original numerator?",
+          "options": [
+            "24",
+            "36",
+            "18",
+            "30"
+          ],
+          "correctAnswer": "30",
+          "working": "Let the original fraction be 3k/5k. Then (3k + 10)/(5k + 14) = 5/8, so 8(3k + 10) = 5(5k + 14), giving 24k + 80 = 25k + 70, so k = 10 and the numerator was 30."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "The product of three consecutive whole numbers is 720. What is the middle number?",
+          "options": [
+            "8",
+            "10",
+            "9",
+            "11"
+          ],
+          "correctAnswer": "9",
+          "working": "8 x 9 x 10 = 720, so the middle number is 9."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "A book has 120 pages. On the first day Ana reads 1/4 of the book, and on the second day she reads 1/3 of what is left. How many pages does she still have to read?",
+          "options": [
+            "60",
+            "40",
+            "50",
+            "70"
+          ],
+          "correctAnswer": "60",
+          "working": "After day one 90 pages are left. On day two she reads 90 / 3 = 30 pages, leaving 90 - 30 = 60 pages."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "What is the smallest number that is divisible by 8, 12 and 15, and leaves a remainder of 3 when divided by 7?",
+          "options": [
+            "480",
+            "240",
+            "120",
+            "360"
+          ],
+          "correctAnswer": "360",
+          "working": "The number must be a multiple of LCM(8, 12, 15) = 120. Multiples of 120 leave remainders 1, 2, 3 on division by 7 for 120, 240, 360. The first with remainder 3 is 360."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "The angles of a triangle are in the ratio 2 : 3 : 4. How many degrees is the largest angle?",
+          "options": [
+            "80 degrees",
+            "70 degrees",
+            "100 degrees",
+            "90 degrees"
+          ],
+          "correctAnswer": "80 degrees",
+          "working": "There are 2 + 3 + 4 = 9 parts, each worth 180 / 9 = 20 degrees. The largest angle is 4 x 20 = 80 degrees."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "How many 3-digit numbers have digits in strictly increasing order?",
+          "options": [
+            "72",
+            "120",
+            "84",
+            "90"
+          ],
+          "correctAnswer": "84",
+          "working": "Choose any 3 different digits from 1 to 9: they can be written in increasing order in exactly one way. There are C(9, 3) = 84 choices."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "What is the sum of the digits of 2¹⁰ x 5⁸?",
+          "options": [
+            "4",
+            "10",
+            "5",
+            "9"
+          ],
+          "correctAnswer": "4",
+          "working": "2¹⁰ x 5⁸ = 2² x (2 x 5)⁸ = 4 x 10⁸ = 400,000,000. Its digits add to 4."
+        }
+      ]
+    }
+  ]
+}
