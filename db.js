@@ -381,6 +381,55 @@ async function ensureReady() {
     if (mockSessionCols.length && !mockSessionCols.includes('version')) {
       await client.execute("ALTER TABLE mock_sessions ADD COLUMN version TEXT NOT NULL DEFAULT '2026-12'");
     }
+    // --- Dec 3, 2026 migration: legacy 2026-11 mock catalog for pre-publish attempts ---
+    // The Dec 2 live publish (Dec 2, 10:21 PM CST) replaced the December
+    // mock catalog with a much harder rewrite, but the versioning
+    // migration above backfilled every existing mock_sessions row to
+    // version '2026-12'. So an attempt taken on the OLD catalog before
+    // the publish is labeled 2026-12 while its answers belong to the old
+    // problems, and the review endpoint grades those answers against
+    // the new problems (a student who scored 11/15 sees all 15 missed).
+    // Fix: keep the old catalog as a legacy version the shop never
+    // sells (data/mock-tests/2026-11/), and remap only the submitted
+    // sessions from before the publish to that version. Purchases are
+    // deliberately NOT remapped: a bought test upgrades to the new
+    // version on retake, which is the standing rule.
+    // Cutoff is the live publish instant in UTC, because submitted_at
+    // is stored with datetime('now') (UTC): Dec 2, 10:21 PM CST is
+    // Dec 3, 04:21 UTC. Unsubmitted sessions (submitted_at NULL) are
+    // untouched: the comparison is false for NULL, and any pre-publish
+    // in-progress session expired with its 30-minute window long ago.
+    // Idempotent: after the first run the 2026-11 rows exist (so the
+    // load is skipped) and no session matches the remap (so the UPDATE
+    // changes 0 rows). The boot reload only ever touches the current
+    // version, so it can never delete these legacy rows.
+    try {
+      const legacyDir = path.join(__dirname, 'data', 'mock-tests', '2026-11');
+      if (fs.existsSync(path.join(legacyDir, 'division-1.json')) && fs.existsSync(path.join(legacyDir, 'division-2.json'))) {
+        const legacyTests = await getOne('SELECT COUNT(*) AS n FROM mock_tests WHERE version = ?', ['2026-11']);
+        const legacyProblems = await getOne('SELECT COUNT(*) AS n FROM mock_problems WHERE version = ?', ['2026-11']);
+        if (Number((legacyTests && legacyTests.n) || 0) !== 20 || Number((legacyProblems && legacyProblems.n) || 0) !== 300) {
+          // Lazy require: seed-mock-tests requires this module, so it
+          // can only be loaded once this file has finished loading.
+          // Reuses the version-scoped loader (validates both files,
+          // then replaces only 2026-11 rows).
+          const { loadAllMockFiles } = require('./scripts/seed-mock-tests');
+          const result = await loadAllMockFiles(legacyDir, '2026-11');
+          console.log(`Loaded legacy mock catalog: ${result.loaded} mock problems across ${result.tests} mock tests (version ${result.version}).`);
+        }
+        const remapped = await client.execute(
+          "UPDATE mock_sessions SET version = '2026-11' WHERE version = '2026-12' AND submitted_at IS NOT NULL AND submitted_at < '2026-12-03 04:21:00'"
+        );
+        const changed = Number((remapped && (remapped.rowsAffected ?? remapped.changes)) || 0);
+        if (changed) console.log(`Remapped ${changed} pre-publish mock session(s) to legacy version 2026-11.`);
+      } else {
+        console.error('Legacy mock catalog files missing (data/mock-tests/2026-11/); pre-publish mock reviews stay on the new catalog.');
+      }
+    } catch (e) {
+      // A legacy-catalog failure must never break boot: the current
+      // catalog and the shop still work, only old reviews stay wrong.
+      console.error('Legacy mock catalog migration skipped:', e.message);
+    }
     ready = true;
     console.log(`Database ready — ${backendLabel}`);
   } catch (e) {
