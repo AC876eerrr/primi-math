@@ -1,0 +1,1870 @@
+{
+  "division": "division-2",
+  "grades": [
+    6,
+    7,
+    8
+  ],
+  "tests": [
+    {
+      "testNumber": 1,
+      "title": "Division 2 Mock Test 1",
+      "problems": [
+        {
+          "correctAnswer": "2/7",
+          "options": [
+            "2/7",
+            "1/4",
+            "3/10",
+            "1/3"
+          ],
+          "problemNumber": 1,
+          "prompt": "In triangle ABC, point D lies on BC with BD = 2 times DC, and point E lies on CA with CE = 2 times EA. The segments AD and BE meet at point P. What is the ratio of the area of triangle ABP to the area of triangle ABC?",
+          "working": "Place A at (0, 0), B at (1, 0), and C at (0, 1), so the area of ABC is 1/2. Since BD = 2 times DC, D divides BC in the ratio 2 to 1 from B, so D = (1/3, 2/3). Since CE = 2 times EA, E divides CA in the ratio 2 to 1 from C, so E = (0, 1/3). The line AD is the set of points t times (1/3, 2/3), and the line BE is (1, 0) plus s times (−1, 1/3). Equating the two gives 2t/3 = s/3 and t/3 = 1 − s, so s = 2t and t/3 = 1 − 2t, giving t = 3/7. Hence P = (1/7, 2/7). Triangle ABP has base AB = 1 and height equal to the y-coordinate of P, namely 2/7, so its area is (1/2) times 1 times 2/7 = 1/7. The ratio to the area of ABC is (1/7) divided by (1/2) = 2/7."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "What is the value of 1 · 2 + 2 · 3 + 3 · 4 + ··· + 49 · 50?",
+          "options": [
+            "41600",
+            "41650",
+            "41700",
+            "41550"
+          ],
+          "correctAnswer": "41650",
+          "working": "The sum is Σ k(k + 1) = Σ k² + Σ k for k = 1 to 49. Σ k² = 49 · 50 · 99 / 6 = 40425 and Σ k = 49 · 50 / 2 = 1225, so the total is 40425 + 1225 = 41650."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "A triangle has side lengths 13, 14, and 15. What is the length of the altitude drawn to the side of length 15?",
+          "options": [
+            "12",
+            "84/13",
+            "56/5",
+            "168/13"
+          ],
+          "correctAnswer": "56/5",
+          "working": "The semiperimeter is 21, so by Heron the area is √(21 · 8 · 7 · 6) = √7056 = 84. The altitude to the side of length 15 is 2 · 84 / 15 = 56/5."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "In how many ways can the letters of the word MISSISSIPPI be arranged so that no two S letters are adjacent?",
+          "options": [
+            "6300",
+            "8400",
+            "6930",
+            "7350"
+          ],
+          "correctAnswer": "7350",
+          "working": "First arrange the 7 non-S letters M, I, I, I, I, P, P: 7! / (4! · 2!) = 105 ways. These create 8 gaps, and the 4 S letters must go into 4 different gaps: C(8, 4) = 70 ways. The total is 105 · 70 = 7350."
+        },
+        {
+          "correctAnswer": "10",
+          "options": [
+            "10",
+            "8",
+            "12",
+            "6"
+          ],
+          "problemNumber": 5,
+          "prompt": "A fair coin is flipped repeatedly. What is the expected number of flips needed to see the pattern heads, tails, heads in a row for the first time?",
+          "working": "Track how much of the pattern HTH has just been matched. Let a be the expected further flips from the start, with no useful partial match, let b be the expected further flips after a heads that could start the pattern, and let c be the expected further flips after heads followed by tails. From the start, a heads moves to state b and a tails stays at the start, so a = 1 + (1/2)b + (1/2)a, giving a = 2 + b. After a heads, another heads leaves the useful match as a single heads, while a tails moves to state c, so b = 1 + (1/2)b + (1/2)c, giving b = 2 + c. After heads then tails, a heads completes the pattern and a tails destroys the partial match, so c = 1 + (1/2) times 0 + (1/2)a = 1 + a/2. Substituting, b = 3 + a/2 and a = 2 + b = 5 + a/2, so a/2 = 5 and a = 10."
+        },
+        {
+          "correctAnswer": "1/8",
+          "options": [
+            "1/4",
+            "1/8",
+            "1/2",
+            "√3/8"
+          ],
+          "problemNumber": 6,
+          "prompt": "What is the value of cos 20° cos 40° cos 80°?",
+          "working": "Multiply by sin 20°. Using sin 2θ = 2 sin θ cos θ, sin 20° cos 20° cos 40° cos 80° = (1/2) sin 40° cos 40° cos 80° = (1/4) sin 80° cos 80° = (1/8) sin 160°. Since sin 160° = sin 20°, dividing by sin 20° gives cos 20° cos 40° cos 80° = 1/8."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "Let ω be a primitive 7th root of unity, so ω⁷ = 1 and ω ≠ 1. What is the value of 1/(1 − ω) + 1/(1 − ω²) + 1/(1 − ω³) + 1/(1 − ω⁴) + 1/(1 − ω⁵) + 1/(1 − ω⁶)?",
+          "options": [
+            "7/2",
+            "4",
+            "3",
+            "5/2"
+          ],
+          "correctAnswer": "3",
+          "working": "Pair k with 7 − k. Since ω⁷⁻ᵏ = ω⁻ᵏ, we have 1/(1 − ω⁻ᵏ) = ωᵏ/(ωᵏ − 1) = −ωᵏ/(1 − ωᵏ), so 1/(1 − ωᵏ) + 1/(1 − ω⁷⁻ᵏ) = (1 − ωᵏ)/(1 − ωᵏ) = 1. The three pairs (1, 6), (2, 5), (3, 4) each sum to 1, so the total is 3."
+        },
+        {
+          "correctAnswer": "5",
+          "options": [
+            "3",
+            "4",
+            "6",
+            "5"
+          ],
+          "problemNumber": 8,
+          "prompt": "How many ordered pairs (a, b) of positive integers satisfy a + b = 20 and ab is a perfect square?",
+          "working": "Let g = gcd(a, b). Then a = g s² and b = g t² for coprime positive integers s and t, since ab is a square. So g(s² + t²) = 20. The coprime pairs (s, t) with s² + t² dividing 20 are (1, 1) with sum 2, giving g = 10 and (a, b) = (10, 10); (1, 2) with sum 5, giving g = 4 and (a, b) = (4, 16) or (16, 4); and (1, 3) with sum 10, giving g = 2 and (a, b) = (2, 18) or (18, 2). No other coprime pair works, so there are 1 + 2 + 2 = 5 pairs."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "A fair coin is flipped 10 times. What is the probability that exactly 4 heads occur and no two heads are adjacent?",
+          "options": [
+            "35/1024",
+            "35/512",
+            "21/1024",
+            "15/512"
+          ],
+          "correctAnswer": "35/1024",
+          "working": "Choose the 4 head positions with no two adjacent: placing 4 heads among 10 flips with gaps is counted by C(10 − 4 + 1, 4) = C(7, 4) = 35. There are 2¹⁰ = 1024 outcomes in all, so the probability is 35/1024."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "Let x and y be positive real numbers with xy = 9. What is the minimum possible value of (x + 3)² + (y + 3)²?",
+          "options": [
+            "70",
+            "72",
+            "74",
+            "76"
+          ],
+          "correctAnswer": "72",
+          "working": "Expanding gives x² + y² + 6(x + y) + 18. By AM-GM, x² + y² ≥ 2xy = 18 and x + y ≥ 2√(xy) = 6, so the expression is at least 18 + 36 + 18 = 72. Equality holds at x = y = 3."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "How many four-digit numbers abcd have the property that a + b = c + d?",
+          "options": [
+            "625",
+            "600",
+            "615",
+            "620"
+          ],
+          "correctAnswer": "615",
+          "working": "Count pairs by their sum. For the first two digits (a from 1 to 9, b from 0 to 9) the counts for sums 1 through 18 are 1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 8, 7, 6, 5, 4, 3, 2, 1. For the last two digits (both 0 to 9) the counts for sums 0 through 18 are 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1. Multiplying the matching counts and adding over all sums gives 615."
+        },
+        {
+          "correctAnswer": "2√6",
+          "options": [
+            "√18",
+            "2√3",
+            "√20",
+            "2√6"
+          ],
+          "problemNumber": 12,
+          "prompt": "A regular tetrahedron has edge length 6. What is its height, the distance from a vertex to the opposite face?",
+          "working": "The foot of the height is the center of the opposite face, which is an equilateral triangle of side 6. Its circumradius is 6/√3 = 2√3. The height, the edge of length 6, and this circumradius form a right triangle, so the height is √(6² − (2√3)²) = √(36 − 12) = √24 = 2√6."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "What is the largest power of 2 that divides 3²⁰²⁶ − 1?",
+          "options": [
+            "3",
+            "2",
+            "4",
+            "5"
+          ],
+          "correctAnswer": "3",
+          "working": "By the lifting-the-exponent lemma for p = 2, v₂(3²⁰²⁶ − 1) = v₂(3 − 1) + v₂(3 + 1) + v₂(2026) − 1 = 1 + 2 + 1 − 1 = 3. So the largest power of 2 dividing 3²⁰²⁶ − 1 is 2³."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "The sequence a₁, a₂, a₃, ... is defined by a₁ = 2 and aₙ₊₁ = aₙ² − aₙ + 1 for n ≥ 1. What is the remainder when a₂₀₂₆ is divided by 5?",
+          "options": [
+            "2",
+            "3",
+            "1",
+            "4"
+          ],
+          "correctAnswer": "3",
+          "working": "Modulo 5, a₁ = 2, a₂ = 4 − 2 + 1 = 3, a₃ = 9 − 3 + 1 = 7 ≡ 2, and a₄ = 4 − 2 + 1 = 3. So the residues alternate 2, 3, 2, 3, ... . Since 2026 is even, a₂₀₂₆ ≡ 3 (mod 5)."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "A rectangle is inscribed in a semicircle of radius 10 so that its base lies on the diameter. What is the maximum possible area of the rectangle?",
+          "options": [
+            "50√2",
+            "80",
+            "100",
+            "120"
+          ],
+          "correctAnswer": "100",
+          "working": "Let x be half the base. The height is √(100 − x²), so the area is 2x√(100 − x²). By AM-GM, 2x√(100 − x²) ≤ x² + (100 − x²) = 100, with equality when x² = 100 − x², that is x² = 50. The maximum area is 100."
+        }
+      ]
+    },
+    {
+      "testNumber": 2,
+      "title": "Division 2 Mock Test 2",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "A circle of radius 6 is inscribed in a right triangle with hypotenuse 26. What is the perimeter of the triangle?",
+          "options": [
+            "60",
+            "64",
+            "66",
+            "62"
+          ],
+          "correctAnswer": "64",
+          "working": "For a right triangle with legs a, b and hypotenuse c, the inradius is r = (a + b − c)/2. Here 6 = (a + b − 26)/2, so a + b = 38, and the perimeter is a + b + c = 38 + 26 = 64."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "How many positive integers n ≤ 1000 satisfy that n² + 4n + 3 is divisible by 7?",
+          "options": [
+            "280",
+            "284",
+            "286",
+            "290"
+          ],
+          "correctAnswer": "286",
+          "working": "Factor: n² + 4n + 3 = (n + 1)(n + 3). This is divisible by 7 exactly when n ≡ 6 or n ≡ 4 (mod 7). Up to 1000 there are 143 values with n ≡ 4 (mod 7) and 143 with n ≡ 6 (mod 7), for 286 in all."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "A password consists of 6 distinct letters chosen from A to Z, arranged in alphabetical order. How many such passwords contain the letter M?",
+          "options": [
+            "53130",
+            "53100",
+            "53200",
+            "53000"
+          ],
+          "correctAnswer": "53130",
+          "working": "The password is determined by the set of 6 letters, since they are arranged alphabetically. To include M, choose the other 5 letters from the 25 letters besides M: C(25, 5) = 53130."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "A function f satisfies f(x) + 2f(1 − x) = x² for all real numbers x. What is the value of f(3)?",
+          "options": [
+            "1/3",
+            "−5/3",
+            "5/3",
+            "−1/3"
+          ],
+          "correctAnswer": "−1/3",
+          "working": "Replacing x by 1 − x gives f(1 − x) + 2f(x) = (1 − x)². From this, f(1 − x) = (1 − x)² − 2f(x); substituting into the first equation gives −3f(x) = x² − 2(1 − x)², so f(x) = (2(1 − x)² − x²)/3. At x = 3 this is (8 − 9)/3 = −1/3."
+        },
+        {
+          "correctAnswer": "105",
+          "options": [
+            "70",
+            "105",
+            "140",
+            "210"
+          ],
+          "problemNumber": 5,
+          "prompt": "In how many ways can 8 people be divided into 4 pairs?",
+          "working": "Pick the partner of the first person: there are 7 choices. Then pick the partner of the first remaining person: there are 5 choices. Then pick the partner of the first remaining person after that: there are 3 choices. The last two people must pair together: 1 choice. The total number of ways is 7 · 5 · 3 · 1 = 105."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "Three fair dice are rolled. What is the probability that the three numbers rolled can be the side lengths of a (non-degenerate) triangle?",
+          "options": [
+            "5/12",
+            "11/27",
+            "37/72",
+            "1/2"
+          ],
+          "correctAnswer": "37/72",
+          "working": "Count ordered triples with each side less than the sum of the other two. Grouping by the largest value: largest 1 gives 1 triple, largest 2 gives 4, largest 3 gives 10, largest 4 gives 19, largest 5 gives 31, and largest 6 gives 46. The total is 111 favourable triples out of 216, so the probability is 111/216 = 37/72."
+        },
+        {
+          "correctAnswer": "64",
+          "options": [
+            "64",
+            "32",
+            "128",
+            "16"
+          ],
+          "problemNumber": 7,
+          "prompt": "What is the value of x if log₂ x + log₄ x + log₈ x = 11?",
+          "working": "Let t = log₂ x. Then log₄ x = t/2 and log₈ x = t/3, since 4 = 2² and 8 = 2³. The equation becomes t + t/2 + t/3 = 11t/6 = 11, so t = 6. Hence x = 2⁶ = 64."
+        },
+        {
+          "correctAnswer": "10",
+          "options": [
+            "5",
+            "15",
+            "20",
+            "10"
+          ],
+          "problemNumber": 8,
+          "prompt": "Ten points are equally spaced around a circle. How many rectangles have all four of their vertices among these ten points?",
+          "working": "A quadrilateral whose vertices lie on a circle is a rectangle exactly when its diagonals are diameters of the circle, since a diameter subtends a right angle at every point of the circle. With ten equally spaced points, the diameters join opposite points, and there are 5 of them. Choosing any two of these 5 diameters gives the four vertices of a rectangle, and every rectangle with vertices among the ten points arises this way. The number is C(5, 2) = 10."
+        },
+        {
+          "correctAnswer": "9",
+          "options": [
+            "7",
+            "9",
+            "11",
+            "13"
+          ],
+          "problemNumber": 9,
+          "prompt": "A knight starts on a corner square of an 8 by 8 chessboard. A knight moves two squares in one direction and then one square at right angles. How many other squares can the knight reach in exactly two knight moves?",
+          "working": "Label the corner (0, 0) with coordinates from 0 to 7. In one move the knight can reach only (1, 2) and (2, 1). From (1, 2) the second move can reach (0, 0), (0, 4), (2, 0), (2, 4), (3, 1), and (3, 3). From (2, 1) the second move can reach (0, 0), (0, 2), (1, 3), (3, 3), (4, 0), and (4, 2). The union of these second move squares, apart from the starting square (0, 0), is (0, 2), (0, 4), (1, 3), (2, 0), (2, 4), (3, 1), (3, 3), (4, 0), and (4, 2). That is 9 different squares."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "What is the value of (1 + i)²⁰ + (1 − i)²⁰?",
+          "options": [
+            "2048",
+            "−1024",
+            "−2048",
+            "0"
+          ],
+          "correctAnswer": "−2048",
+          "working": "Since (1 + i)² = 2i, we have (1 + i)²⁰ = (2i)¹⁰ = 1024 · i¹⁰ = −1024. Similarly (1 − i)² = −2i, so (1 − i)²⁰ = (−2i)¹⁰ = 1024 · (−i)¹⁰ = −1024. The sum is −2048."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "How many three-digit numbers have the property that the product of their digits is divisible by 5?",
+          "options": [
+            "388",
+            "384",
+            "392",
+            "400"
+          ],
+          "correctAnswer": "388",
+          "working": "The product is divisible by 5 exactly when at least one digit is 0 or 5. Count the complement: numbers with no digit 0 or 5 have 8 choices for the first digit and 8 for each of the other two, giving 8³ = 512. So the answer is 900 − 512 = 388."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "How many terms of the arithmetic sequence 7, 12, 17, 22, ... are less than 500 and divisible by 7?",
+          "options": [
+            "14",
+            "16",
+            "13",
+            "15"
+          ],
+          "correctAnswer": "15",
+          "working": "The kth term is 5k + 2. It is divisible by 7 when 5k + 2 ≡ 0 (mod 7), that is k ≡ 1 (mod 7). It is less than 500 when k ≤ 99. The values k = 1, 8, ..., 99 are 15 in number."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "What is the smallest positive integer n such that n! is divisible by 2²⁰²⁶?",
+          "options": [
+            "2035",
+            "2034",
+            "2036",
+            "2033"
+          ],
+          "correctAnswer": "2034",
+          "working": "The exponent of 2 in n! is ⌊n/2⌋ + ⌊n/4⌋ + ··· . For n = 2034 this is 1017 + 508 + 254 + 127 + 63 + 31 + 15 + 7 + 3 + 1 = 2026, while for n = 2033 it is 2025. So 2034 is the smallest such n."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "A regular hexagon of side length 6 has a circle inscribed in it and a circle circumscribed about it. What is the ratio of the area of the circumscribed circle to the area of the inscribed circle?",
+          "options": [
+            "3/2",
+            "2",
+            "4/3",
+            "5/4"
+          ],
+          "correctAnswer": "4/3",
+          "working": "The circumscribed circle has radius equal to the side length, 6. The inscribed circle has radius equal to the apothem, 6 · √3/2 = 3√3. The ratio of the areas is 6² / (3√3)² = 36/27 = 4/3."
+        },
+        {
+          "correctAnswer": "23",
+          "options": [
+            "23",
+            "22",
+            "24",
+            "21"
+          ],
+          "problemNumber": 15,
+          "prompt": "A polygon has vertices (0, 0), (6, 0), (6, 4), (3, 6), and (0, 4) in order. How many lattice points lie strictly inside the polygon?",
+          "working": "By the shoelace formula the area is (1/2)|0 · 0 + 6 · 4 + 6 · 6 + 3 · 4 + 0 · 0 − (0 · 6 + 0 · 6 + 4 · 3 + 6 · 0 + 4 · 0)| = (1/2)(72 − 12) = 30. The boundary points on the five edges number 6, 4, 1, 1, and 4, for B = 16 in all, using gcd of the edge steps for the slanted edges. By Pick's theorem, 30 = I + 16/2 − 1, so I = 30 − 8 + 1 = 23."
+        }
+      ]
+    },
+    {
+      "testNumber": 3,
+      "title": "Division 2 Mock Test 3",
+      "problems": [
+        {
+          "correctAnswer": "120960",
+          "options": [
+            "10080",
+            "100800",
+            "120960",
+            "241920"
+          ],
+          "problemNumber": 1,
+          "prompt": "In how many ways can the letters of the word MATHEMATICS be arranged so that all the vowels are together?",
+          "working": "The vowels are A, A, E, I. Treat them as one block. The items to arrange are this block and the consonants M, M, T, T, H, C, S, a total of 8 items with M repeated twice and T repeated twice, giving 8!/(2! · 2!) = 10080 arrangements. Inside the block the vowels can be arranged in 4!/2! = 12 ways, since A is repeated. The total is 10080 · 12 = 120960."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "In how many ways can the numbers 1 to 9 be arranged in a row so that all the odd numbers appear in increasing order from left to right?",
+          "options": [
+            "3024",
+            "3000",
+            "2880",
+            "3120"
+          ],
+          "correctAnswer": "3024",
+          "working": "Choose the 5 positions for the odd numbers: C(9, 5) = 126 ways. The odd numbers must then appear in increasing order, so their order is forced. The 4 even numbers can be arranged in the remaining positions in 4! = 24 ways. The total is 126 · 24 = 3024."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "What is the sum of the cubes of all the roots of x⁴ − 3x³ + 2x² + x − 5 = 0?",
+          "options": [
+            "12",
+            "6",
+            "14",
+            "9"
+          ],
+          "correctAnswer": "6",
+          "working": "Let e₁ = 3, e₂ = 2, e₃ = −1, e₄ = −5 and pₖ be the sum of the kth powers of the roots. By Newton’s identities, p₁ = e₁ = 3, p₂ = e₁p₁ − 2e₂ = 9 − 4 = 5, and p₃ = e₁p₂ − e₂p₁ + 3e₃ = 15 − 6 − 3 = 6."
+        },
+        {
+          "correctAnswer": "72",
+          "options": [
+            "36",
+            "48",
+            "60",
+            "72"
+          ],
+          "problemNumber": 4,
+          "prompt": "What is the area of the region in the plane consisting of all points (x, y) with |x| + |y| ≤ 6?",
+          "working": "The region is a diamond with vertices (6, 0), (0, 6), (−6, 0), and (0, −6). It is made of four congruent right triangles, one in each quadrant, each with legs 6 and 6 and area (1/2) · 6 · 6 = 18. The total area is 4 · 18 = 72."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "How many integers n with 1 ≤ n ≤ 1000 satisfy that ⌊√n⌋ divides n?",
+          "options": [
+            "90",
+            "93",
+            "92",
+            "91"
+          ],
+          "correctAnswer": "92",
+          "working": "Let k = ⌊√n⌋, so k² ≤ n < (k + 1)². The multiples of k in this range are k², k(k + 1), and k(k + 2), three values for each k = 1, ..., 30. For k = 31 the third value is 31 · 33 = 1023, which exceeds 1000, leaving only 961 and 992. The total is 30 · 3 + 2 = 92."
+        },
+        {
+          "correctAnswer": "3",
+          "options": [
+            "3",
+            "2",
+            "4",
+            "1"
+          ],
+          "problemNumber": 6,
+          "prompt": "How many real numbers x satisfy 2ˣ = x²?",
+          "working": "First, x = 2 and x = 4 are solutions, since 2² = 4 and 2⁴ = 16 = 4². For x > 0, taking logarithms of 2ˣ = x² and dividing by 2x turns the equation into (ln x)/x = (ln 2)/2. The function (ln x)/x rises on the interval from 0 to e and falls after e, so it takes each value at most twice among the positive numbers. Since x = 2 and x = 4 already give two solutions, there is no third positive solution. For x < 0, the left side 2ˣ is increasing while x² is decreasing as x increases toward 0, so 2ˣ − x² is strictly increasing on the negative numbers. It equals −1/2 at x = −1 and 1 at x = 0, so it has exactly one zero, between −1 and 0. For x < −1, we have 2ˣ < 1/2 < 1 < x², so there is no solution there. Altogether there are 2 + 1 = 3 real solutions."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "A bag contains 5 red balls and 5 blue balls. Balls are drawn one at a time without replacement until a blue ball appears. What is the probability that exactly 4 balls are drawn?",
+          "options": [
+            "1/12",
+            "5/84",
+            "5/72",
+            "1/14"
+          ],
+          "correctAnswer": "5/84",
+          "working": "Exactly 4 balls are drawn when the first three are red and the fourth is blue. The probability is (5/10) · (4/9) · (3/8) · (5/7) = 300/5040 = 5/84."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "Let z be a complex number with |z| = 1 and z + 1/z = 1. What is the value of z²⁰²⁶ + 1/z²⁰²⁶?",
+          "options": [
+            "1",
+            "0",
+            "2",
+            "−1"
+          ],
+          "correctAnswer": "−1",
+          "working": "Write z = cos θ + i sin θ. Then z + 1/z = 2 cos θ = 1, so cos θ = 1/2. Also z²⁰²⁶ + 1/z²⁰²⁶ = 2 cos(2026θ). Since 2026θ ≡ 4θ (mod 2π) when cos θ = 1/2 and θ = ±π/3, we get 2 cos(4π/3) = 2 · (−1/2) = −1."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "How many four-digit numbers have exactly two digits equal to 3?",
+          "options": [
+            "450",
+            "468",
+            "459",
+            "441"
+          ],
+          "correctAnswer": "459",
+          "working": "Choose the two positions for the 3s: C(4, 2) = 6 ways. If the first digit is a 3, the other two digits have 9 choices each (anything but 3): 3 · 81 = 243. If the first digit is not a 3, it has 8 choices (1 to 9 except 3) and the remaining digit has 9 choices: 3 · 8 · 9 = 216. The total is 243 + 216 = 459."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "If a, b, and c are real numbers with a + b + c = 0 and a² + b² + c² = 12, what is the value of a⁴ + b⁴ + c⁴?",
+          "options": [
+            "72",
+            "70",
+            "74",
+            "76"
+          ],
+          "correctAnswer": "72",
+          "working": "Squaring a + b + c = 0 gives ab + bc + ca = −(a² + b² + c²)/2 = −6. Squaring ab + bc + ca gives a²b² + b²c² + c²a² + 2abc(a + b + c) = 36, so a²b² + b²c² + c²a² = 36. Then a⁴ + b⁴ + c⁴ = (a² + b² + c²)² − 2(a²b² + b²c² + c²a²) = 144 − 72 = 72."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "A triangle has side lengths 9, 10, and 11. What is the radius of its circumscribed circle?",
+          "options": [
+            "33√2/4",
+            "33√2/8",
+            "99√2/8",
+            "33/√2"
+          ],
+          "correctAnswer": "33√2/8",
+          "working": "The semiperimeter is 15, so by Heron the area is √(15 · 6 · 5 · 4) = √1800 = 30√2. The circumradius is abc/(4 · area) = 9 · 10 · 11/(4 · 30√2) = 990/(120√2) = 33√2/8."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "How many ordered pairs (x, y) of positive integers satisfy x² − y² = 96?",
+          "options": [
+            "6",
+            "5",
+            "3",
+            "4"
+          ],
+          "correctAnswer": "4",
+          "working": "Factor: (x − y)(x + y) = 96. Both factors have the same parity, and since their product is even they are both even. The factor pairs of 96 with the first factor smaller and both even are (2, 48), (4, 24), (6, 16), (8, 12), giving (x, y) = (25, 23), (14, 10), (11, 5), (10, 2): 4 pairs."
+        },
+        {
+          "correctAnswer": "5",
+          "options": [
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "problemNumber": 13,
+          "prompt": "In the game of Nim there are five piles of stones with 1, 3, 5, 9, and 15 stones. A move consists of choosing one pile and removing any positive number of stones from that pile. The player who takes the last stone wins. How many different first moves by the first player are winning moves?",
+          "working": "The nim-sum of the piles is the bitwise exclusive or of their sizes: 1 xor 3 xor 5 xor 9 xor 15 = 1. A position is losing exactly when its nim-sum is 0, so a winning first move must change one pile so that the new nim-sum is 0. Changing a pile of size p to size q makes the nim-sum 0 exactly when q = p xor 1, since the nim-sum of the other four piles is 1 xor p. So a winning move exists from a pile exactly when p xor 1 is smaller than p, which happens exactly when p is odd. All five piles, 1, 3, 5, 9, and 15, are odd, and each gives one winning move, removing one stone from that pile. Hence there are 5 winning first moves."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "In how many ways can 8 people be seated around a circular table so that two particular people, A and B, are not adjacent?",
+          "options": [
+            "3600",
+            "3520",
+            "3640",
+            "3480"
+          ],
+          "correctAnswer": "3600",
+          "working": "There are (8 − 1)! = 5040 circular seatings in all. If A and B sit together, treat them as one block: 2 · 6! = 1440 seatings. So the number with A and B not adjacent is 5040 − 1440 = 3600."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "What is the maximum value of sin x + cos x + sin x cos x, over all real numbers x?",
+          "options": [
+            "√2",
+            "1/2 + √2",
+            "1 + √2",
+            "2"
+          ],
+          "correctAnswer": "1/2 + √2",
+          "working": "Let s = sin x + cos x. Then sin x cos x = (s² − 1)/2, so the expression is s + (s² − 1)/2 = (s² + 2s − 1)/2. Since s ranges over [−√2, √2] and this quadratic in s is increasing for s ≥ −1, its maximum is at s = √2, giving (2 + 2√2 − 1)/2 = 1/2 + √2."
+        }
+      ]
+    },
+    {
+      "testNumber": 4,
+      "title": "Division 2 Mock Test 4",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "How many positive integers n ≤ 100 satisfy that 3n + 2 is prime?",
+          "options": [
+            "32",
+            "30",
+            "34",
+            "28"
+          ],
+          "correctAnswer": "32",
+          "working": "The values 3n + 2 for n = 1, ..., 100 are the numbers ≡ 2 (mod 3) from 5 to 302. The primes among them are 5, 11, 17, 23, 29, 41, 47, 53, 59, 71, 83, 89, 101, 107, 113, 131, 137, 149, 167, 173, 179, 191, 197, 227, 233, 239, 251, 257, 263, 269, 281, 293: 32 in all."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "In how many ways can 10 identical balls be placed into 4 distinct boxes so that no box is empty and no box contains exactly 2 balls?",
+          "options": [
+            "24",
+            "28",
+            "26",
+            "30"
+          ],
+          "correctAnswer": "26",
+          "working": "Without the restriction there are C(9, 3) = 84 ways. Let Aᵢ be the event that box i holds exactly 2 balls. Then |Aᵢ| = C(7, 2) = 21, |Aᵢ ∩ Aⱼ| = 5, and |Aᵢ ∩ Aⱼ ∩ Aₖ| = 1. By inclusion-exclusion, 4 · 21 − 6 · 5 + 4 · 1 = 58 placements have some box with 2 balls, leaving 84 − 58 = 26."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "The equation x² + px + q = 0 has distinct positive integer roots r and s. If r² + s² = 13 and r³ + s³ = 35, what is the value of p² + q²?",
+          "options": [
+            "60",
+            "61",
+            "62",
+            "59"
+          ],
+          "correctAnswer": "61",
+          "working": "Since r and s are positive integers with r² + s² = 13, we must have {r, s} = {2, 3} (indeed 8 + 27 = 35 checks). Then p = −(r + s) = −5 and q = rs = 6, so p² + q² = 25 + 36 = 61."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "A right circular cone has height 12 and base radius 5. A plane parallel to the base cuts the cone at half its height. What is the volume of the smaller cone that is cut off at the top?",
+          "options": [
+            "25π",
+            "50π/3",
+            "12π",
+            "25π/2"
+          ],
+          "correctAnswer": "25π/2",
+          "working": "By similar triangles, the small cone at the top has height 6 and radius 5/2. Its volume is (1/3)π(5/2)² · 6 = (1/3)π · (25/4) · 6 = 25π/2."
+        },
+        {
+          "correctAnswer": "232",
+          "options": [
+            "232",
+            "196",
+            "210",
+            "256"
+          ],
+          "problemNumber": 5,
+          "prompt": "How many permutations of the numbers 1, 2, 3, 4, 5, 6, 7 are equal to their own inverse, that is, applying the permutation twice returns every number to itself?",
+          "working": "A permutation equal to its own inverse consists only of fixed points and disjoint transpositions, that is, swaps of two numbers. Count by the number k of transpositions. If k = 0, there is 1 permutation, the identity. If k = 1, choose the swapped pair in C(7, 2) = 21 ways. If k = 2, choose the 4 numbers involved in C(7, 4) = 35 ways and pair them up in 3 ways, giving 105 permutations. If k = 3, choose the 6 numbers involved in C(7, 6) = 7 ways and pair them up in 15 ways, giving 105 permutations. Four transpositions are impossible with only 7 numbers. The total is 1 + 21 + 105 + 105 = 232."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "Two fair dice are rolled. What is the probability that the sum is 8, given that at least one die shows 5?",
+          "options": [
+            "1/6",
+            "5/36",
+            "2/11",
+            "2/9"
+          ],
+          "correctAnswer": "2/11",
+          "working": "There are 11 outcomes with at least one 5. Of these, only (5, 3) and (3, 5) sum to 8. So the conditional probability is 2/11."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "What is the value of 1 · 2¹ + 2 · 2² + 3 · 2³ + ··· + 50 · 2⁵⁰?",
+          "options": [
+            "50 · 2⁵¹ + 2",
+            "49 · 2⁵¹ + 2",
+            "49 · 2⁵⁰ + 2",
+            "50 · 2⁵⁰ − 2"
+          ],
+          "correctAnswer": "49 · 2⁵¹ + 2",
+          "working": "Let S = Σ k2ᵏ for k = 1 to 50. Then 2S = Σ k2ᵏ⁺¹ = Σ (k − 1)2ᵏ for k = 2 to 51, so S − 2S = 2 + Σ 2ᵏ (k = 2 to 50) − 50 · 2⁵¹, giving −S = 2⁵¹ − 2 − 50 · 2⁵¹, hence S = 49 · 2⁵¹ + 2."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "Let z be a complex number with z³ = 1 and z ≠ 1. What is the value of (1 − z)⁶?",
+          "options": [
+            "27",
+            "−9",
+            "9",
+            "−27"
+          ],
+          "correctAnswer": "−27",
+          "working": "Since z² + z + 1 = 0, we have (1 − z)² = 1 − 2z + z² = 1 − 2z − 1 − z = −3z. Cubing gives (1 − z)⁶ = (−3z)³ = −27z³ = −27."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "How many three-digit numbers abc have the property that a · c = b?",
+          "options": [
+            "32",
+            "30",
+            "34",
+            "28"
+          ],
+          "correctAnswer": "32",
+          "working": "For the first digit a, the last digit c must satisfy a · c ≤ 9. Counting c for each a: a = 1 gives 10 values, a = 2 gives 5, a = 3 gives 4, a = 4 gives 3, and each of a = 5, 6, 7, 8, 9 gives 2. The total is 10 + 5 + 4 + 3 + 2 + 2 + 2 + 2 + 2 = 32."
+        },
+        {
+          "correctAnswer": "77",
+          "options": [
+            "42",
+            "56",
+            "77",
+            "101"
+          ],
+          "problemNumber": 10,
+          "prompt": "In how many ways can 12 be written as a sum of positive integers, where the order of the terms does not matter? For example, 12 = 5 + 4 + 3 and 12 = 3 + 4 + 5 count as the same way.",
+          "working": "Count the partitions of 12 by the number of parts. With 1 part there is 1 way, with 2 parts there are 6 ways, with 3 parts there are 12 ways, with 4 parts there are 15 ways, with 5 parts there are 13 ways, with 6 parts there are 11 ways, with 7 parts there are 7 ways, with 8 parts there are 5 ways, with 9 parts there are 3 ways, with 10 parts there are 2 ways, with 11 parts there is 1 way, and with 12 parts there is 1 way. For example, the 6 partitions into 2 parts are 11 + 1, 10 + 2, 9 + 3, 8 + 4, 7 + 5, and 6 + 6. Adding all the counts gives 1 + 6 + 12 + 15 + 13 + 11 + 7 + 5 + 3 + 2 + 1 + 1 = 77."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "A sphere of radius 6 is inscribed in a right circular cone with height 18. What is the radius of the base of the cone?",
+          "options": [
+            "6√2",
+            "6√3",
+            "12",
+            "9"
+          ],
+          "correctAnswer": "6√3",
+          "working": "In the axial cross-section, the cone is an isosceles triangle of height 18 and base 2r, with inradius 6. Its area is 18r and its semiperimeter is r + √(r² + 324), so 6 = 18r/(r + √(r² + 324)). Solving gives 2r = √(r² + 324), hence 3r² = 324 and r = 6√3."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "How many positive integers n ≤ 200 satisfy that 5n + 1 is a perfect square?",
+          "options": [
+            "13",
+            "14",
+            "11",
+            "12"
+          ],
+          "correctAnswer": "12",
+          "working": "Write 5n + 1 = k². Then k² ≡ 1 (mod 5), so k ≡ ±1 (mod 5), and k² ≤ 1001 gives k ≤ 31. The values k = 4, 6, 9, 11, 14, 16, 19, 21, 24, 26, 29, 31 give n = (k² − 1)/5 between 1 and 200: 12 values. (k = 1 would give n = 0, which is not positive.)"
+        },
+        {
+          "correctAnswer": "108",
+          "options": [
+            "96",
+            "120",
+            "108",
+            "84"
+          ],
+          "problemNumber": 13,
+          "prompt": "A circle has radius 10 cm. Points A and B lie on the circle so that the chord AB has length 12 cm. Point C also lies on the circle. What is the greatest possible area, in square cm, of triangle ABC?",
+          "working": "Let O be the centre of the circle and let M be the midpoint of AB. Then OM is perpendicular to AB, and AM = 6 cm, so OM = √(10² − 6²) = √64 = 8 cm. The area of triangle ABC is half the base AB times the height from C to the line AB. The height is greatest when C is on the opposite side of AB from O, at the far end of the diameter through M, so the greatest height is 8 + 10 = 18 cm. The greatest area is (1/2) × 12 × 18 = 108 square cm."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "How many four-digit numbers have all digits even and digits that add up to 12?",
+          "options": [
+            "49",
+            "48",
+            "50",
+            "45"
+          ],
+          "correctAnswer": "49",
+          "working": "Let the first digit be a ∈ {2, 4, 6, 8} and the others be b, c, d ∈ {0, 2, 4, 6, 8}. Writing b = 2b′, c = 2c′, d = 2d′, the counts are: a = 2 needs b′ + c′ + d′ = 5 (18 ways), a = 4 needs sum 4 (15 ways), a = 6 needs sum 3 (10 ways), a = 8 needs sum 2 (6 ways). The total is 18 + 15 + 10 + 6 = 49."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "How many ordered pairs (x, y) of integers satisfy x² + y² = 65?",
+          "options": [
+            "8",
+            "16",
+            "24",
+            "12"
+          ],
+          "correctAnswer": "16",
+          "working": "The number 65 is a sum of two squares in two ways: 65 = 1² + 8² = 4² + 7². Each gives 8 ordered pairs with signs and orderings: (±1, ±8), (±8, ±1), (±4, ±7), (±7, ±4). The total is 16."
+        }
+      ]
+    },
+    {
+      "testNumber": 5,
+      "title": "Division 2 Mock Test 5",
+      "problems": [
+        {
+          "correctAnswer": "57",
+          "options": [
+            "49",
+            "57",
+            "64",
+            "71"
+          ],
+          "problemNumber": 1,
+          "prompt": "Seven points are placed on a circle so that no three of the chords joining them meet at a single point inside the circle. Every pair of the points is joined by a chord, and all of these chords are drawn. Into how many regions is the interior of the circle divided?",
+          "working": "First count the chords. There are C(7, 2) = 21 chords joining the seven points. Next count the points where chords cross inside the circle. Any four of the seven points are the vertices of a quadrilateral, and the two diagonals of that quadrilateral cross at exactly one point inside the circle. Different sets of four points give different crossing points, because no three chords meet at a single interior point. So there are C(7, 4) = 35 interior crossing points. Together with the seven points on the circle, the drawing has V = 7 + 35 = 42 vertices. Now count the edge pieces. Each interior crossing point lies on two chords, so counting crossing points chord by chord gives 2 times 35 = 70 incidences. A chord carrying k crossing points is cut into k + 1 pieces, so adding over all 21 chords gives 21 + 70 = 91 chord pieces. The seven points also cut the circle itself into 7 arcs. Hence the drawing has E = 91 + 7 = 98 edges. For a connected planar drawing, Euler's formula gives V minus E plus F = 2, where F is the number of faces. So 42 minus 98 plus F = 2, giving F = 58. One of these faces is the region outside the circle, so the interior of the circle is divided into 58 minus 1 = 57 regions."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "In how many ways can 7 distinct balls be put into 3 distinct boxes so that each box contains at least one ball?",
+          "options": [
+            "1806",
+            "1800",
+            "1812",
+            "1794"
+          ],
+          "correctAnswer": "1806",
+          "working": "By inclusion-exclusion, the number of surjective assignments is 3⁷ − 3 · 2⁷ + 3 · 1⁷ = 2187 − 384 + 3 = 1806."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "The polynomial x³ − 3x² + x + 5 has roots r, s, and t. What is the value of 1/(r − 1) + 1/(s − 1) + 1/(t − 1)?",
+          "options": [
+            "1",
+            "−1/2",
+            "1/2",
+            "0"
+          ],
+          "correctAnswer": "1/2",
+          "working": "Let P(x) = x³ − 3x² + x + 5. Then Σ 1/(r − 1) = −P′(1)/P(1). We have P(1) = 1 − 3 + 1 + 5 = 4 and P′(x) = 3x² − 6x + 1, so P′(1) = −2. Hence the sum is −(−2)/4 = 1/2."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "A triangle has side lengths in the ratio 5 : 6 : 7 and area 36√6. What is its perimeter?",
+          "options": [
+            "18√3",
+            "36√6",
+            "12√6",
+            "18√6"
+          ],
+          "correctAnswer": "18√6",
+          "working": "Let the sides be 5k, 6k, 7k. The semiperimeter is 9k, so by Heron the area is √(9k · 4k · 3k · 2k) = √(216k⁴) = 6√6 k². Setting this equal to 36√6 gives k² = 6, so k = √6 and the perimeter is 18k = 18√6."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "How many positive integers n ≤ 1000 satisfy ⌊n/7⌋ = ⌊n/11⌋?",
+          "options": [
+            "8",
+            "9",
+            "10",
+            "11"
+          ],
+          "correctAnswer": "9",
+          "working": "Let ⌊n/7⌋ = ⌊n/11⌋ = k. For k = 0, n ranges over 1 to 6, giving 6 values. For k = 1, n must lie in [7, 13] ∩ [11, 21] = [11, 13], giving 3 values. For k ≥ 2 the intervals [7k, 7k + 6] and [11k, 11k + 10] are disjoint. The total is 6 + 3 = 9."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "A fair die is rolled 5 times. What is the probability that the largest number rolled is 4?",
+          "options": [
+            "781/7776",
+            "781/1296",
+            "1024/7776",
+            "243/7776"
+          ],
+          "correctAnswer": "781/7776",
+          "working": "The largest roll is 4 exactly when all rolls are at most 4 and at least one is 4. There are 4⁵ outcomes with all rolls at most 4 and 3⁵ with all at most 3, so the count is 1024 − 243 = 781 out of 6⁵ = 7776."
+        },
+        {
+          "correctAnswer": "648",
+          "options": [
+            "216",
+            "432",
+            "648",
+            "972"
+          ],
+          "problemNumber": 7,
+          "prompt": "What is the smallest positive integer n such that n/2 is a perfect square and n/3 is a perfect cube?",
+          "working": "Write n = 2a² = 3b³, where a² = n/2 and b³ = n/3. Since 2a² = 3b³, the number b must be even, say b = 2c. Then n = 3 · 8c³ = 24c³ and a² = 12c³. Now 12c³ is a perfect square exactly when 3c³ is a perfect square, since 12 = 4 · 3, and 3c³ is a perfect square exactly when c = 3d² for some positive integer d. The smallest such c is 3, with d = 1, giving a² = 12 · 27 = 324 = 18² and n = 24 · 27 = 648. Checking: 648/2 = 324 = 18² and 648/3 = 216 = 6³. Any smaller c gives 12c³ equal to 12 or 96, neither a perfect square, so 648 is the smallest."
+        },
+        {
+          "correctAnswer": "7",
+          "options": [
+            "5",
+            "6",
+            "8",
+            "7"
+          ],
+          "problemNumber": 8,
+          "prompt": "How many times do the hands of a clock point in exactly the same direction strictly between 1:00 and 8:00?",
+          "working": "The minute hand makes one full turn every hour, while the hour hand makes one full turn every 12 hours. So the minute hand gains on the hour hand at a rate of 1 − 1/12 = 11/12 of a turn per hour. The hands point in the same direction exactly when the minute hand has gained a whole number of turns on the hour hand, so the coincidences are spaced 12/11 hours apart. Counting from 12:00, the coincidences occur after 12/11, 24/11, 36/11, 48/11, 60/11, 72/11, 84/11, 96/11, and more hours. In ordinary time these are about 1:05, 2:11, 3:16, 4:22, 5:27, 6:33, 7:38, and 8:44. The first seven of these fall strictly between 1:00 and 8:00, and the next one is after 8:00, so the hands point in the same direction 7 times."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "How many three-digit numbers have the property that the sum of the squares of their digits is 50?",
+          "options": [
+            "10",
+            "12",
+            "14",
+            "11"
+          ],
+          "correctAnswer": "12",
+          "working": "The squares must be 49 + 1 + 0, 25 + 25 + 0, or 25 + 16 + 9. These give digit sets {7, 1, 0} with 4 arrangements, {5, 5, 0} with 2 arrangements, and {5, 4, 3} with 6 arrangements. The total is 4 + 2 + 6 = 12."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "Let f(x) = x³ − 3x. What is the sum of all real numbers x such that f(f(x)) = 0?",
+          "options": [
+            "0",
+            "3",
+            "−3",
+            "√3"
+          ],
+          "correctAnswer": "0",
+          "working": "We need f(x) to be a root of f, that is f(x) ∈ {0, √3, −√3}. Each of the equations x³ − 3x = 0, x³ − 3x = √3, and x³ − 3x = −√3 has three real roots (since x³ − 3x ranges between −2 and 2 on its local extrema). In each cubic the x² coefficient is 0, so the roots sum to 0, and the total sum over all nine roots is 0."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "A regular pentagon has side length 2. What is the length of its diagonal?",
+          "options": [
+            "2√5",
+            "√5",
+            "1 + √5",
+            "1 + √3"
+          ],
+          "correctAnswer": "1 + √5",
+          "working": "Let the diagonal be d. In the pentagon, Ptolemy's theorem applied to the quadrilateral formed by two adjacent sides and two diagonals gives d² = 2d + 4. Solving d² − 2d − 4 = 0 with d > 0 gives d = 1 + √5."
+        },
+        {
+          "correctAnswer": "50",
+          "options": [
+            "40",
+            "45",
+            "60",
+            "50"
+          ],
+          "problemNumber": 12,
+          "prompt": "In how many ways can 3 vertices of a regular decagon be chosen so that no two of the chosen vertices are adjacent?",
+          "working": "First count the choices with no two adjacent on a row of 10 vertices, then fix the wrap around pair. Choosing 3 vertices from 10 in a row with no two adjacent leaves 3 chosen vertices and 7 unchosen vertices with 2 forced gaps, giving C(8, 3) = 56 choices. Among these, the bad choices are the ones that use both the first and the last vertex of the row, since those two are adjacent on the decagon. With the first and last vertices fixed, the middle vertex must avoid their neighbours, so it can be any of the 6 vertices numbered 3, 4, 5, 6, 7, and 8. So there are 6 bad choices, and the good choices number 56 − 6 = 50."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "How many ordered pairs (x, y) of positive integers satisfy x² + 3y² = 196?",
+          "options": [
+            "3",
+            "4",
+            "5",
+            "2"
+          ],
+          "correctAnswer": "4",
+          "working": "Checking y = 1, ..., 8, the value 196 − 3y² is a perfect square only for y = 3 (giving x = 13), y = 5 (x = 11), y = 7 (x = 7), and y = 8 (x = 2). There are 4 pairs."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "A fair coin is flipped 9 times. What is the probability that the number of heads is exactly twice the number of tails?",
+          "options": [
+            "21/128",
+            "21/256",
+            "7/32",
+            "3/16"
+          ],
+          "correctAnswer": "21/128",
+          "working": "With 9 flips, heads being twice tails means 6 heads and 3 tails. There are C(9, 6) = 84 such outcomes out of 2⁹ = 512, giving 84/512 = 21/128."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "What is the minimum value of x² + 4/x for x > 0?",
+          "options": [
+            "3",
+            "4",
+            "3∛4",
+            "2∛4"
+          ],
+          "correctAnswer": "3∛4",
+          "working": "Split the second term: x² + 4/x = x² + 2/x + 2/x. By AM-GM, x² + 2/x + 2/x ≥ 3∛(x² · (2/x) · (2/x)) = 3∛4. Equality holds when x² = 2/x, that is x = ∛2, so the minimum is 3∛4."
+        }
+      ]
+    },
+    {
+      "testNumber": 6,
+      "title": "Division 2 Mock Test 6",
+      "problems": [
+        {
+          "correctAnswer": "6",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "8"
+          ],
+          "problemNumber": 1,
+          "prompt": "How many pairs of prime numbers (p, q) with p ≤ q satisfy p + q = 100?",
+          "working": "Since 100 is even and p + q = 100, either both primes are odd or both are 2. They cannot both be 2, so both are odd. Checking the odd primes p up to 50 and testing whether 100 − p is prime gives p = 3 with q = 97, p = 11 with q = 89, p = 17 with q = 83, p = 29 with q = 71, p = 41 with q = 59, and p = 47 with q = 53. No other odd prime p up to 50 works: for example, 100 − 5 = 95, 100 − 7 = 93, 100 − 13 = 87, 100 − 19 = 81, 100 − 23 = 77, 100 − 31 = 69, 100 − 37 = 63, and 100 − 43 = 57 are all composite. There are 6 such pairs."
+        },
+        {
+          "correctAnswer": "1",
+          "options": [
+            "2",
+            "1",
+            "4",
+            "3"
+          ],
+          "problemNumber": 2,
+          "prompt": "In how many ways can 2026 be written as a sum of two or more consecutive positive integers?",
+          "working": "Suppose 2026 = a + (a + 1) + ··· + (a + k − 1) with k ≥ 2. Then 2026 = k(2a + k − 1)/2, so 4052 = k·m where m = 2a + k − 1. Since m − k = 2a − 1 is odd, k and m have opposite parity. The odd divisors of 4052 = 2² · 1013 are 1 and 1013. If k is odd, then k = 1 (a single term, excluded) or k = 1013, giving m = 4 and 2a = 4 − 1013 + 1 < 0, impossible. If m is odd, then m = 1 gives k = 4052 and 2a < 0, or m = 1013 gives k = 4 and 2a = 1013 − 4 + 1 = 1010, so a = 505. The only representation is 505 + 506 + 507 + 508 = 2026, so there is 1 way."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "If (x + 1)(x + 2)(x + 3)(x + 4) = 24, what is the sum of all real solutions x?",
+          "options": [
+            "−5",
+            "−4",
+            "−6",
+            "0"
+          ],
+          "correctAnswer": "−5",
+          "working": "Group the factors: (x² + 5x + 4)(x² + 5x + 6) = 24. Let t = x² + 5x. Then (t + 4)(t + 6) = 24, so t² + 10t = 0, giving t = 0 or t = −10. The equation x² + 5x = 0 has real roots 0 and −5, while x² + 5x + 10 = 0 has negative discriminant and no real roots. The sum of the real solutions is 0 + (−5) = −5."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "An isosceles trapezoid has bases 8 and 20, and its diagonals are perpendicular. What is its area?",
+          "options": [
+            "192",
+            "200",
+            "180",
+            "196"
+          ],
+          "correctAnswer": "196",
+          "working": "Translate one diagonal so that it starts at the end of the other base: the two diagonals and the sum of the bases form a right isosceles triangle with legs equal to the diagonal length and hypotenuse 8 + 20 = 28. The height of the trapezoid equals half the sum of the bases, 14. So the area is (8 + 20)/2 · 14 = 196."
+        },
+        {
+          "correctAnswer": "36",
+          "options": [
+            "31",
+            "35",
+            "36",
+            "41"
+          ],
+          "problemNumber": 5,
+          "prompt": "Find the sum of all positive integers n such that n² + 20n + 19 is a perfect square.",
+          "working": "Suppose n² + 20n + 19 = m². Then (n + 10)² − m² = 81, so (n + 10 − m)(n + 10 + m) = 81. Both factors are positive odd integers with the second at least as large as the first. The factor pairs of 81 are (1, 81), (3, 27), and (9, 9). The pair (1, 81) gives n + 10 = 41, so n = 31. The pair (3, 27) gives n + 10 = 15, so n = 5. The pair (9, 9) gives n = −1, which is not positive. So the positive integers are 5 and 31, and their sum is 36."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "Four fair coins are flipped. What is the probability that the number of heads is greater than the number of tails, given that at least one head appears?",
+          "options": [
+            "1/4",
+            "1/3",
+            "5/16",
+            "2/5"
+          ],
+          "correctAnswer": "1/3",
+          "working": "Heads exceed tails when there are 3 or 4 heads: C(4, 3) + C(4, 4) = 5 outcomes out of 16. At least one head appears in 15 outcomes. So the conditional probability is (5/16)/(15/16) = 1/3."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "What is the smallest positive integer n such that 4ⁿ + 5ⁿ is divisible by 13?",
+          "options": [
+            "6",
+            "3",
+            "4",
+            "5"
+          ],
+          "correctAnswer": "6",
+          "working": "Modulo 13, 4³ ≡ −1 so 4⁶ ≡ 1, and 5² ≡ −1 so 5⁶ ≡ −1. Hence 4⁶ + 5⁶ ≡ 0 (mod 13). Checking n = 1, ..., 5 gives remainders 9, 2, 7, 10, 2, none of which is 0, so n = 6 is the smallest."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "What is the value of 1² + 3² + 5² + ··· + 39²?",
+          "options": [
+            "10600",
+            "10700",
+            "10540",
+            "10660"
+          ],
+          "correctAnswer": "10660",
+          "working": "The kth odd number is 2k − 1, so the sum is Σ (2k − 1)² for k = 1 to 20, which is 4Σk² − 4Σk + 20 = 4 · 2870 − 4 · 210 + 20 = 10660."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "How many four-digit numbers have all digits different and the first digit greater than the last digit?",
+          "options": [
+            "2500",
+            "2540",
+            "2520",
+            "2400"
+          ],
+          "correctAnswer": "2520",
+          "working": "For the first digit a and last digit d with d < a, there are a choices for d. The middle two digits can then be chosen in 8 · 7 = 56 ways. Summing over a = 1, ..., 9 gives 56 · (1 + 2 + ··· + 9) = 56 · 45 = 2520."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "The equation x² − 5x + 2 = 0 has roots α and β. What is the value of α²/(α + 1) + β²/(β + 1)?",
+          "options": [
+            "4",
+            "31/8",
+            "15/4",
+            "33/8"
+          ],
+          "correctAnswer": "31/8",
+          "working": "Combining over the common denominator (α + 1)(β + 1) = αβ + α + β + 1 = 2 + 5 + 1 = 8, the numerator is α²(β + 1) + β²(α + 1) = αβ(α + β) + (α² + β²) = 2 · 5 + 21 = 31. So the value is 31/8."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "A point P is 13 units from the center O of a circle of radius 5. Two tangents are drawn from P to the circle. What is the distance from P to the chord joining the two points of tangency?",
+          "options": [
+            "144/13",
+            "12",
+            "120/13",
+            "156/13"
+          ],
+          "correctAnswer": "144/13",
+          "working": "Let T be a point of tangency. Then OT = 5, OP = 13, and PT = √(169 − 25) = 12. The chord of contact is perpendicular to OP at a point Q with OQ · OP = OT², so OQ = 25/13. Hence PQ = 13 − 25/13 = 144/13."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "How many positive integers n ≤ 500 satisfy that 2n + 3 is divisible by 7 and 3n + 1 is divisible by 5?",
+          "options": [
+            "13",
+            "15",
+            "12",
+            "14"
+          ],
+          "correctAnswer": "14",
+          "working": "From 2n + 3 ≡ 0 (mod 7) we get n ≡ 2 (mod 7), and from 3n + 1 ≡ 0 (mod 5) we get n ≡ 3 (mod 5). The values with n ≡ 2 (mod 7) are 2, 9, 16, 23, 30, ...; the first that is 3 mod 5 is 23, so n ≡ 23 (mod 35). Up to 500 there are (500 − 23)/35 + 1 = 14 such n."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "How many ordered pairs (x, y) of positive integers satisfy xy + 2x + 3y = 50?",
+          "options": [
+            "5",
+            "6",
+            "4",
+            "3"
+          ],
+          "correctAnswer": "4",
+          "working": "Add 6 to both sides: (x + 3)(y + 2) = 56. Since x ≥ 1 and y ≥ 1, we need x + 3 ≥ 4 and y + 2 ≥ 3. The divisors of 56 that can be x + 3 are 4, 7, 8, 14, giving (x, y) = (1, 12), (4, 6), (5, 5), (11, 2): 4 pairs."
+        },
+        {
+          "correctAnswer": "24",
+          "options": [
+            "20",
+            "24",
+            "28",
+            "32"
+          ],
+          "problemNumber": 14,
+          "prompt": "How many triangles with vertices among the vertices of a regular octagon are right triangles?",
+          "working": "By Thales' theorem, a triangle whose vertices are vertices of the octagon is right-angled exactly when its hypotenuse is a diameter of the circumcircle. The diameters join opposite vertices, and there are 4 of them. For each diameter, any of the other 6 vertices can be the third vertex, giving a right triangle. Each right triangle has exactly one hypotenuse, so no triangle is counted twice. The total is 4 · 6 = 24."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "Let x and y be positive real numbers with x + y = 10. What is the maximum possible value of x³y²?",
+          "options": [
+            "3456",
+            "3200",
+            "3600",
+            "3000"
+          ],
+          "correctAnswer": "3456",
+          "working": "By weighted AM-GM, (x/3)³(y/2)² ≤ ((3 · (x/3) + 2 · (y/2))/5)⁵ = (10/5)⁵ = 32. Since x³y² = 3³ · 2² · (x/3)³(y/2)², we get x³y² ≤ 108 · 32 = 3456, attained at x = 6, y = 4."
+        }
+      ]
+    },
+    {
+      "testNumber": 7,
+      "title": "Division 2 Mock Test 7",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "What is the remainder when 5²⁰²⁶ is divided by 101?",
+          "options": [
+            "5",
+            "25",
+            "19",
+            "31"
+          ],
+          "correctAnswer": "5",
+          "working": "By Fermat, 5¹⁰⁰ ≡ 1 (mod 101). Since 2026 ≡ 26 (mod 100), we need 5²⁶ mod 101. Now 5² = 25, 5⁴ ≡ 19, 5⁸ ≡ 58, and 5¹⁶ ≡ 31 (mod 101), so 5²⁶ = 5¹⁶ · 5⁸ · 5² ≡ 31 · 58 · 25 ≡ 81 · 25 ≡ 5 (mod 101)."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "In how many ways can 12 identical candies be distributed to 4 children so that each child gets an odd number of candies?",
+          "options": [
+            "30",
+            "40",
+            "28",
+            "35"
+          ],
+          "correctAnswer": "35",
+          "working": "Write each child's share as 2kᵢ + 1 with kᵢ ≥ 0. Then 2(k₁ + k₂ + k₃ + k₄) + 4 = 12, so k₁ + k₂ + k₃ + k₄ = 4. The number of nonnegative solutions is C(4 + 4 − 1, 3) = C(7, 3) = 35."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "What is the remainder when x¹⁰⁰ + x⁵⁰ + 1 is divided by x² − 1?",
+          "options": [
+            "1",
+            "3",
+            "2",
+            "0"
+          ],
+          "correctAnswer": "3",
+          "working": "Modulo x² − 1 we have x² ≡ 1, so x¹⁰⁰ ≡ 1 and x⁵⁰ ≡ 1. Hence x¹⁰⁰ + x⁵⁰ + 1 ≡ 1 + 1 + 1 = 3, which is the remainder."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "What is the area of the triangle with vertices (0, 0), (6, 2), and (3, 7)?",
+          "options": [
+            "15",
+            "21",
+            "18",
+            "12"
+          ],
+          "correctAnswer": "18",
+          "working": "By the shoelace formula, the area is (1/2)|0 · 2 + 6 · 7 + 3 · 0 − (0 · 6 + 2 · 3 + 7 · 0)| = (1/2)|42 − 6| = 18."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "How many integers n with 1 ≤ n ≤ 200 satisfy ⌊√n⌋ + ⌊∛n⌋ = ⌊n/10⌋?",
+          "options": [
+            "12",
+            "14",
+            "16",
+            "10"
+          ],
+          "correctAnswer": "14",
+          "working": "Let k = ⌊√n⌋ and m = ⌊∛n⌋. For n < 169 we have k ≤ 12 and m ≤ 5, and the equation needs n ≥ 10(k + m) while n < (k + 1)²; this is impossible for every k ≤ 12. For k = 13, n ranges over 169 to 195 with m = 5, and ⌊n/10⌋ = 18 exactly for n = 180, ..., 189 (10 values). For k = 14, n ranges over 196 to 200 with m = 5, and ⌊n/10⌋ = 19 exactly for n = 196, ..., 199 (4 values). The total is 14."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "A fair coin is flipped 6 times. What is the probability that there are more heads than tails in the first 3 flips and more tails than heads in the last 3 flips?",
+          "options": [
+            "1/4",
+            "1/8",
+            "3/16",
+            "1/2"
+          ],
+          "correctAnswer": "1/4",
+          "working": "In the first 3 flips, more heads than tails happens with 2 or 3 heads, which has probability (3 + 1)/8 = 1/2. In the last 3 flips, more tails than heads also has probability 1/2. The two halves are independent, so the probability is (1/2) · (1/2) = 1/4."
+        },
+        {
+          "correctAnswer": "1001",
+          "options": [
+            "101",
+            "111",
+            "10001",
+            "1001"
+          ],
+          "problemNumber": 7,
+          "prompt": "What is the smallest positive integer whose decimal digits are all 0 or 1 and which is divisible by 7?",
+          "working": "The positive integers below 1001 whose digits are all 0 or 1 are 1, 10, 11, 100, 101, 110, 111, and 1000. Their remainders on division by 7 are 1, 3, 4, 2, 3, 5, 6, and 6, so none of them is divisible by 7. But 1001 = 7 · 143, so 1001 is divisible by 7, and it is the smallest such integer."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "What is the value of (1/(1 · 2) + 1/(2 · 3) + ··· + 1/(99 · 100)) − (1/(2 · 3) + 1/(3 · 4) + ··· + 1/(100 · 101))?",
+          "options": [
+            "99/202",
+            "49/100",
+            "5049/10100",
+            "99/200"
+          ],
+          "correctAnswer": "5049/10100",
+          "working": "The first sum telescopes to 1 − 1/100 = 99/100. The second sum telescopes to 1/2 − 1/101 = 99/202. Their difference is 99/100 − 99/202 = 99 · 102/20200 = 5049/10100."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "Let f(x) = x² − 5x + 6. What is the sum of all real numbers x such that f(x) = f(2x)?",
+          "options": [
+            "1",
+            "2",
+            "5/3",
+            "0"
+          ],
+          "correctAnswer": "5/3",
+          "working": "The equation is x² − 5x + 6 = 4x² − 10x + 6, which simplifies to 3x² − 5x = 0, so x(3x − 5) = 0. The solutions are x = 0 and x = 5/3, whose sum is 5/3."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "What is the largest real root of x³ − 6x² + 9x − 2 = 0?",
+          "options": [
+            "2 + √5",
+            "2 + √3",
+            "3",
+            "2√3"
+          ],
+          "correctAnswer": "2 + √3",
+          "working": "Trying x = 2 gives 8 − 24 + 18 − 2 = 0, so (x − 2) is a factor: x³ − 6x² + 9x − 2 = (x − 2)(x² − 4x + 1). The quadratic has roots 2 ± √3, so the three roots are 2, 2 − √3, and 2 + √3, the largest being 2 + √3."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "In triangle ABC, angle B = 90°, AB = 9, and BC = 12. Point D lies on AC such that BD is perpendicular to AC. What is the length of BD?",
+          "options": [
+            "36/5",
+            "6",
+            "54/5",
+            "72/5"
+          ],
+          "correctAnswer": "36/5",
+          "working": "The hypotenuse is AC = √(81 + 144) = 15, and the area of the triangle is (1/2) · 9 · 12 = 54. The altitude from B to the hypotenuse is 2 · 54/15 = 36/5."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "Find the smallest positive integer n such that n² + 1 is divisible by 65.",
+          "options": [
+            "47",
+            "57",
+            "43",
+            "8"
+          ],
+          "correctAnswer": "8",
+          "working": "We need n² ≡ −1 (mod 5) and n² ≡ −1 (mod 13). Modulo 5 this gives n ≡ ±2, and modulo 13 it gives n ≡ ±5. The smallest positive integer satisfying both is n = 8, since 8 ≡ −2 (mod 5) and 8 ≡ −5 (mod 13), and indeed 8² + 1 = 65."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "How many ordered pairs (x, y) of positive integers satisfy 3x + 5y = 100?",
+          "options": [
+            "6",
+            "5",
+            "7",
+            "4"
+          ],
+          "correctAnswer": "6",
+          "working": "We need 100 − 5y divisible by 3, so 5y ≡ 100 ≡ 1 (mod 3), giving y ≡ 2 (mod 3). With y positive and 5y < 100, the values are y = 2, 5, 8, 11, 14, 17: 6 pairs."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "A fair die is rolled repeatedly until a 6 appears. What is the probability that it takes an even number of rolls?",
+          "options": [
+            "6/11",
+            "1/2",
+            "5/11",
+            "5/12"
+          ],
+          "correctAnswer": "5/11",
+          "working": "The probability that the first 6 appears on roll 2k is (5/6)²ᵏ⁻¹ · (1/6). Summing over k ≥ 1 gives (1/6)(5/6) / (1 − 25/36) = (5/36)/(11/36) = 5/11."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "What is the minimum value of (x − 1)² + (x − 2)² + (x − 3)² + (x − 4)² + (x − 5)² over all real numbers x?",
+          "options": [
+            "8",
+            "10",
+            "12",
+            "15"
+          ],
+          "correctAnswer": "10",
+          "working": "Expanding gives 5x² − 30x + 55 = 5(x − 3)² + 10. The minimum is 10, attained at x = 3, the mean of 1, 2, 3, 4, 5."
+        }
+      ]
+    },
+    {
+      "testNumber": 8,
+      "title": "Division 2 Mock Test 8",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "Find the sum of all positive integers n ≤ 100 such that n² ≡ 4 (mod 7).",
+          "options": [
+            "1470",
+            "1472",
+            "1475",
+            "1460"
+          ],
+          "correctAnswer": "1472",
+          "working": "We need n ≡ 2 or n ≡ 5 (mod 7). The values with n ≡ 2 (mod 7) up to 100 are 2, 9, ..., 100, summing to 15 · (2 + 100)/2 = 765. Those with n ≡ 5 (mod 7) are 5, 12, ..., 96, summing to 14 · (5 + 96)/2 = 707. The total is 765 + 707 = 1472."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "In how many ways can 5 couples be seated in a row so that no couple sits together?",
+          "options": [
+            "1263000",
+            "1264000",
+            "1260000",
+            "1263360"
+          ],
+          "correctAnswer": "1263360",
+          "working": "By inclusion-exclusion, glue k chosen couples together: Σ (−1)ᵏ C(5, k) · 2ᵏ · (10 − k)! for k = 0 to 5. This is 3628800 − 3628800 + 1612800 − 403200 + 57600 − 3840 = 1263360."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "The sum of the first n terms of an arithmetic sequence is n² + 3n. What is the 10th term of the sequence?",
+          "options": [
+            "22",
+            "21",
+            "23",
+            "20"
+          ],
+          "correctAnswer": "22",
+          "working": "The 10th term is S₁₀ − S₉ = (100 + 30) − (81 + 27) = 130 − 108 = 22."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "Two circles of radii 3 and 4 intersect at two points, and their tangents at an intersection point are perpendicular. What is the distance between their centers?",
+          "options": [
+            "6",
+            "7",
+            "5",
+            "√13"
+          ],
+          "correctAnswer": "5",
+          "working": "Let P be an intersection point and O₁, O₂ the centers. The radii O₁P and O₂P are perpendicular to the tangents, so they are perpendicular to each other. Hence O₁PO₂ is a right triangle with legs 3 and 4, and O₁O₂ = √(9 + 16) = 5."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "What is the value of ⌊log₂ 1⌋ + ⌊log₂ 2⌋ + ⌊log₂ 3⌋ + ··· + ⌊log₂ 100⌋?",
+          "options": [
+            "470",
+            "490",
+            "480",
+            "460"
+          ],
+          "correctAnswer": "480",
+          "working": "The value ⌊log₂ n⌋ equals k for the integers from 2ᵏ to 2ᵏ⁺¹ − 1. Up to 100 the counts are 1, 2, 4, 8, 16, 32, 37 for k = 0, ..., 6. The sum is 0 · 1 + 1 · 2 + 2 · 4 + 3 · 8 + 4 · 16 + 5 · 32 + 6 · 37 = 480."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "A box contains 5 white balls and 7 black balls. Four balls are drawn without replacement. What is the probability that exactly 3 are white?",
+          "options": [
+            "7/33",
+            "14/99",
+            "10/99",
+            "2/9"
+          ],
+          "correctAnswer": "14/99",
+          "working": "Choose 3 white balls from 5 and 1 black ball from 7: C(5, 3) · C(7, 1) = 10 · 7 = 70 favourable draws out of C(12, 4) = 495. The probability is 70/495 = 14/99."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "How many positive integers n ≤ 200 satisfy n³ ≡ 1 (mod 7)?",
+          "options": [
+            "86",
+            "88",
+            "84",
+            "87"
+          ],
+          "correctAnswer": "87",
+          "working": "The cubes modulo 7 are 0, 1, 1, 6, 1, 6, 6 for n ≡ 0, 1, 2, 3, 4, 5, 6. So n³ ≡ 1 exactly when n ≡ 1, 2, or 4 (mod 7). Up to 200 there are 29 values in each of these three residue classes, for 87 in all."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "What is the value of 1 · 2² + 2 · 3² + 3 · 4² + ··· + 19 · 20²?",
+          "options": [
+            "41230",
+            "41200",
+            "41300",
+            "41100"
+          ],
+          "correctAnswer": "41230",
+          "working": "The kth term is k(k + 1)² = k³ + 2k² + k. Summing for k = 1 to 19 gives Σk³ + 2Σk² + Σk = 190² + 2 · 2470 + 190 = 36100 + 4940 + 190 = 41230."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "How many three-digit numbers have exactly one even digit?",
+          "options": [
+            "350",
+            "340",
+            "360",
+            "325"
+          ],
+          "correctAnswer": "350",
+          "working": "If the even digit is first, there are 4 choices for it and 5 · 5 for the two odd digits: 100 numbers. If the even digit is in the middle or last position, there are 5 choices for the first (odd) digit, 5 for the even digit, and 5 for the remaining odd digit: 125 numbers for each position. The total is 100 + 125 + 125 = 350."
+        },
+        {
+          "correctAnswer": "1",
+          "options": [
+            "0",
+            "2",
+            "1",
+            "3"
+          ],
+          "problemNumber": 10,
+          "prompt": "How many integers n with 1 ≤ n ≤ 50 satisfy that both 2n + 1 and 3n + 1 are perfect squares?",
+          "working": "We need 2n + 1 = a² and 3n + 1 = b² for integers a and b. Since n ≤ 50, we have a² = 2n + 1 ≤ 101, and a is odd, so a is in {1, 3, 5, 7, 9}, giving n in {0, 4, 12, 24, 40}. The corresponding values of 3n + 1 are 1, 13, 37, 73, 121. Only 121 is a perfect square (11²), when n = 40. So there is exactly 1 such integer."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "A regular octagon is formed by cutting off the corners of a square of side 10. What is the area of the octagon?",
+          "options": [
+            "200√2 − 100",
+            "200√2 − 200",
+            "100√2 − 100",
+            "200 − 100√2"
+          ],
+          "correctAnswer": "200√2 − 200",
+          "working": "Cut off four congruent isosceles right triangles with legs t. The octagon side is 10 − 2t, which must equal t√2, so t = 10/(2 + √2) = 10 − 5√2. The area is 100 − 4 · (1/2)t² = 100 − 2(10 − 5√2)² = 200√2 − 200."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "What is the sum of all the positive divisors of 360?",
+          "options": [
+            "1080",
+            "1200",
+            "1260",
+            "1170"
+          ],
+          "correctAnswer": "1170",
+          "working": "Since 360 = 2³ · 3² · 5, the sum of its divisors is (1 + 2 + 4 + 8)(1 + 3 + 9)(1 + 5) = 15 · 13 · 6 = 1170."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "How many ordered pairs (x, y) of positive integers satisfy x + y = 20 and x² + y² = 202?",
+          "options": [
+            "1",
+            "2",
+            "4",
+            "0"
+          ],
+          "correctAnswer": "2",
+          "working": "Squaring x + y = 20 gives x² + 2xy + y² = 400, so xy = (400 − 202)/2 = 99. Thus x and y are the roots of t² − 20t + 99 = 0, which are 9 and 11. The pairs are (9, 11) and (11, 9): 2 pairs."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "Two numbers are chosen at random from 1 to 10 without replacement. What is the probability that their sum is even?",
+          "options": [
+            "4/9",
+            "1/2",
+            "5/9",
+            "2/5"
+          ],
+          "correctAnswer": "4/9",
+          "working": "The sum is even when both numbers are odd or both are even. There are C(5, 2) + C(5, 2) = 20 such pairs out of C(10, 2) = 45, giving probability 20/45 = 4/9."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "Let a and b be positive real numbers with ab = 4. What is the minimum possible value of a + 2b?",
+          "options": [
+            "4",
+            "2√2",
+            "4√2",
+            "8"
+          ],
+          "correctAnswer": "4√2",
+          "working": "By AM-GM, a + 2b ≥ 2√(a · 2b) = 2√(2ab) = 2√8 = 4√2. Equality holds when a = 2b, that is a = 2√2 and b = √2."
+        }
+      ]
+    },
+    {
+      "testNumber": 9,
+      "title": "Division 2 Mock Test 9",
+      "problems": [
+        {
+          "correctAnswer": "2 + √3",
+          "options": [
+            "√5 + 1",
+            "1 + 2√3",
+            "2 + √3",
+            "√7 + √3"
+          ],
+          "problemNumber": 1,
+          "prompt": "What is the value of √(7 + 4√3)?",
+          "working": "Suppose √(7 + 4√3) = a + √b with a and b positive integers. Squaring gives 7 + 4√3 = a² + b + 2a√b. Matching the rational and irrational parts gives a² + b = 7 and 2a√b = 4√3, so a√b = 2√3. Squaring the second equation gives a²b = 12. With a² + b = 7 and a²b = 12, the possibilities are a² = 3 with b = 4, or a² = 4 with b = 3. The first gives a = √3, which is not an integer, so a² = 4, a = 2, and b = 3. Hence the value is 2 + √3. Checking: (2 + √3)² = 4 + 4√3 + 3 = 7 + 4√3."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "How many three-digit numbers have all digits prime and are divisible by 3?",
+          "options": [
+            "20",
+            "24",
+            "18",
+            "22"
+          ],
+          "correctAnswer": "22",
+          "working": "The digits come from {2, 3, 5, 7}, with residues 2, 0, 2, 1 mod 3. The residue triples summing to 0 mod 3 are (0, 0, 0): 1 number; (1, 1, 1): 1 number; (2, 2, 2): 2³ = 8 numbers; (0, 1, 2): 6 orderings × 2 choices for the residue-2 digit = 12 numbers. The total is 1 + 1 + 8 + 12 = 22."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "The graph of y = x² − 4x + 3 intersects the line y = 2x − 5 at two points. What is the distance between these two points?",
+          "options": [
+            "2√5",
+            "4",
+            "√10",
+            "2√6"
+          ],
+          "correctAnswer": "2√5",
+          "working": "Setting x² − 4x + 3 = 2x − 5 gives x² − 6x + 8 = 0, so x = 2 or x = 4. The intersection points are (2, −1) and (4, 3), and the distance between them is √(2² + 4²) = √20 = 2√5."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "A triangle has side lengths 5, 6, and 7. What is the area of the triangle formed by joining the midpoints of its sides?",
+          "options": [
+            "3√6",
+            "3√6/2",
+            "√6",
+            "6√6"
+          ],
+          "correctAnswer": "3√6/2",
+          "working": "The medial triangle is similar to the original with ratio 1/2, so its area is 1/4 of the original. The original has semiperimeter 9 and area √(9 · 4 · 3 · 2) = 6√6, so the medial triangle has area 6√6/4 = 3√6/2."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "How many integers n with 1 ≤ n ≤ 100 satisfy ⌊2n/3⌋ = ⌊n/2⌋ + ⌊n/3⌋?",
+          "options": [
+            "4",
+            "3",
+            "5",
+            "6"
+          ],
+          "correctAnswer": "4",
+          "working": "Write n = 6q + r with 0 ≤ r < 6. Then ⌊2n/3⌋ = 4q + ⌊2r/3⌋ and ⌊n/2⌋ + ⌊n/3⌋ = 5q + ⌊r/2⌋ + ⌊r/3⌋, so equality holds exactly when q = ⌊2r/3⌋ − ⌊r/2⌋ − ⌊r/3⌋. This difference is 0 for r = 1, 2, 3, 5 (giving n = 1, 2, 3, 5 with q = 0) and −1 for r = 4, so there are 4 values."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "A random three-digit number is chosen. What is the probability that its first digit is larger than its last digit?",
+          "options": [
+            "4/9",
+            "5/9",
+            "1/2",
+            "2/5"
+          ],
+          "correctAnswer": "1/2",
+          "working": "For the first digit a (1 to 9) and last digit d (0 to 9), the pairs with d < a number 1 + 2 + ··· + 9 = 45. With 10 choices for the middle digit, there are 450 favourable numbers out of 900, giving probability 1/2."
+        },
+        {
+          "correctAnswer": "1/2",
+          "options": [
+            "1/4",
+            "√5/4",
+            "(√5 − 1)/4",
+            "1/2"
+          ],
+          "problemNumber": 7,
+          "prompt": "What is the value of cos 36° − sin 18°?",
+          "working": "Let θ = 18°. Then 3θ = 54° and 2θ = 36°, and 3θ + 2θ = 90°, so sin 3θ = cos 2θ. With s = sin θ, we have sin 3θ = 3s − 4s³ and cos 2θ = 1 − 2s², so 3s − 4s³ = 1 − 2s², which rearranges to 4s³ − 2s² − 3s + 1 = 0. This factors as (s − 1)(4s² + 2s − 1) = 0. Since sin 18° is not 1, we get 4s² + 2s − 1 = 0, so s = (√5 − 1)/4. Then cos 36° = 1 − 2s² = 1 − 2(3 − √5)/8 = (√5 + 1)/4. Hence cos 36° − sin 18° = (√5 + 1)/4 − (√5 − 1)/4 = 1/2."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "What is the value of 1² − 2² + 3² − 4² + ··· − 20²?",
+          "options": [
+            "210",
+            "−210",
+            "220",
+            "190"
+          ],
+          "correctAnswer": "−210",
+          "working": "Pair consecutive terms: (2m − 1)² − (2m)² = −(4m − 1). Summing for m = 1 to 10 gives −[4(1 + 2 + ··· + 10) − 10] = −(4 · 55 − 10) = −210."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "How many three-digit numbers have the property that the first digit is the sum of the other two digits?",
+          "options": [
+            "50",
+            "54",
+            "55",
+            "60"
+          ],
+          "correctAnswer": "54",
+          "working": "Let the digits be a, b, c with a = b + c. The pair (b, c) can have sum at most 9 (since a ≤ 9) and at least 1 (since a ≥ 1). The number of pairs of digits with sum at most 9 is C(11, 2) = 55, and removing (0, 0) leaves 54."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "Let a, b, and c be the roots of x³ − 6x² + 11x − 6 = 0. What is the value of (a − 1)(b − 1)(c − 1)?",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "−1"
+          ],
+          "correctAnswer": "0",
+          "working": "Let P(x) = x³ − 6x² + 11x − 6 = (x − a)(x − b)(x − c). Then (a − 1)(b − 1)(c − 1) = (−1)³P(1) = −P(1). Since P(1) = 1 − 6 + 11 − 6 = 0, the value is 0."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "A chord of a circle of radius 5 subtends a 60° angle at the center. What is the area of the circular segment cut off by the chord?",
+          "options": [
+            "25π/6 − 25√3/2",
+            "25π/3 − 25√3/4",
+            "25π/6 − 25√3/4",
+            "25π/6 − 25/4"
+          ],
+          "correctAnswer": "25π/6 − 25√3/4",
+          "working": "The sector has area (60/360)π · 25 = 25π/6. The triangle formed by the two radii and the chord has area (1/2) · 5 · 5 · sin 60° = 25√3/4. The segment is the sector minus the triangle: 25π/6 − 25√3/4."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "How many positive integers n ≤ 100 have the property that n and n + 2 are both prime?",
+          "options": [
+            "7",
+            "9",
+            "6",
+            "8"
+          ],
+          "correctAnswer": "8",
+          "working": "The twin prime pairs with both members at most 100 are (3, 5), (5, 7), (11, 13), (17, 19), (29, 31), (41, 43), (59, 61), (71, 73): 8 pairs."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "How many positive integers n ≤ 1000 satisfy gcd(n, 15) = 3?",
+          "options": [
+            "266",
+            "268",
+            "267",
+            "260"
+          ],
+          "correctAnswer": "267",
+          "working": "We need 3 to divide n and 5 not to divide n. There are ⌊1000/3⌋ = 333 multiples of 3 up to 1000, of which ⌊1000/15⌋ = 66 are also multiples of 5. So the count is 333 − 66 = 267."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "A fair coin is flipped 5 times. What is the probability that exactly 2 heads occur in the first 3 flips and exactly 1 head occurs in the last 2 flips?",
+          "options": [
+            "1/4",
+            "3/16",
+            "5/32",
+            "1/8"
+          ],
+          "correctAnswer": "3/16",
+          "working": "The probability of exactly 2 heads in the first 3 flips is C(3, 2)/8 = 3/8, and the probability of exactly 1 head in the last 2 flips is C(2, 1)/4 = 1/2. The flips are independent, so the probability is (3/8) · (1/2) = 3/16."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "Let x, y, and z be positive real numbers with x + y + z = 6. What is the minimum possible value of x² + y² + z² + xy + yz + zx?",
+          "options": [
+            "24",
+            "18",
+            "30",
+            "36"
+          ],
+          "correctAnswer": "24",
+          "working": "Note that x² + y² + z² + xy + yz + zx = (x + y + z)² − (xy + yz + zx) = 36 − (xy + yz + zx). Since xy + yz + zx ≤ (x + y + z)²/3 = 12, the expression is at least 36 − 12 = 24, attained at x = y = z = 2."
+        }
+      ]
+    },
+    {
+      "testNumber": 10,
+      "title": "Division 2 Mock Test 10",
+      "problems": [
+        {
+          "correctAnswer": "12",
+          "options": [
+            "10",
+            "11",
+            "14",
+            "12"
+          ],
+          "problemNumber": 1,
+          "prompt": "How many triangles have integer side lengths and a perimeter of 24?",
+          "working": "Let the sides be a ≤ b ≤ c with a + b + c = 24. The triangle inequality a + b > c gives 24 − c > c, so c < 12, and c ≥ 8 since c is the largest side. For c = 8, we need a + b = 16 with a ≤ b ≤ 8, giving (8, 8): 1 triangle. For c = 9, a + b = 15 with a ≤ b ≤ 9, giving (6, 9) and (7, 8): 2 triangles. For c = 10, a + b = 14 with a ≤ b ≤ 10, giving (4, 10), (5, 9), (6, 8), (7, 7): 4 triangles. For c = 11, a + b = 13 with a ≤ b ≤ 11, giving (2, 11), (3, 10), (4, 9), (5, 8), (6, 7): 5 triangles. The total is 1 + 2 + 4 + 5 = 12."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "In how many ways can 9 people be seated in a row so that A and B are adjacent and C and D are adjacent?",
+          "options": [
+            "20100",
+            "20160",
+            "20200",
+            "20000"
+          ],
+          "correctAnswer": "20160",
+          "working": "Treat A and B as one block (2 orders) and C and D as one block (2 orders). Together with the other 5 people there are 7 units to arrange in 7! ways, giving 7! · 2 · 2 = 20160."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "A sequence is defined by a₁ = 1, a₂ = 3, and aₙ = 2aₙ₋₁ − aₙ₋₂ + 2 for n ≥ 3. What is the value of a₁₀?",
+          "options": [
+            "90",
+            "92",
+            "91",
+            "85"
+          ],
+          "correctAnswer": "91",
+          "working": "The successive differences are 2, 4, 6, 8, ..., increasing by 2 each time, since the recurrence adds 2 to the previous difference. So a₁₀ = 1 + 2 + 4 + 6 + 8 + 10 + 12 + 14 + 16 + 18 = 1 + 2 · 45 = 91."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "A triangle has side lengths 8, 15, and 17. What is the distance between its circumcenter and its incenter?",
+          "options": [
+            "√85/2",
+            "√21",
+            "√85/4",
+            "√43/2"
+          ],
+          "correctAnswer": "√85/2",
+          "working": "The triangle is right-angled, so the circumradius is half the hypotenuse: R = 17/2. The inradius is r = (8 + 15 − 17)/2 = 3. By Euler's formula, the distance between the centers is √(R(R − 2r)) = √(8.5 · 2.5) = √85/2."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "Find the smallest positive integer n such that ⌊n/3⌋ + ⌊n/4⌋ + ⌊n/5⌋ = 50.",
+          "options": [
+            "65",
+            "64",
+            "66",
+            "63"
+          ],
+          "correctAnswer": "65",
+          "working": "The sum is at most (1/3 + 1/4 + 1/5)n = 47n/60, so we need 47n/60 ≥ 50, giving n ≥ 64. Checking n = 64 gives 21 + 16 + 12 = 49, while n = 65 gives 21 + 16 + 13 = 50. So the smallest such n is 65."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "A fair die is rolled 3 times. What is the probability that all three rolls are different and in increasing order?",
+          "options": [
+            "1/12",
+            "5/108",
+            "1/9",
+            "5/54"
+          ],
+          "correctAnswer": "5/54",
+          "working": "The three rolls must be 3 distinct values in increasing order: there are C(6, 3) = 20 such ordered triples out of 6³ = 216, giving probability 20/216 = 5/54."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "How many positive integers n ≤ 1000 are both perfect squares and perfect cubes?",
+          "options": [
+            "2",
+            "4",
+            "3",
+            "5"
+          ],
+          "correctAnswer": "3",
+          "working": "A number is both a perfect square and a perfect cube exactly when it is a perfect sixth power. The sixth powers up to 1000 are 1⁶ = 1, 2⁶ = 64, and 3⁶ = 729: 3 numbers."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "What is the value of 1 · 3 + 3 · 5 + 5 · 7 + ··· + 39 · 41?",
+          "options": [
+            "11400",
+            "11460",
+            "11500",
+            "11480"
+          ],
+          "correctAnswer": "11460",
+          "working": "The kth term is (2k − 1)(2k + 1) = 4k² − 1. Summing for k = 1 to 20 gives 4Σk² − 20 = 4 · 2870 − 20 = 11460."
+        },
+        {
+          "correctAnswer": "5√5",
+          "options": [
+            "5√3",
+            "5√5",
+            "10",
+            "5√2"
+          ],
+          "problemNumber": 9,
+          "prompt": "A circle of radius 5 is centered at the origin. A line with slope 2 is tangent to the circle. What is the positive y-intercept of the line?",
+          "working": "The line has equation y = 2x + b, where b is its y-intercept. The distance from the origin to this line is |b|/√(1 + 4) = |b|/√5. For the line to be tangent to the circle of radius 5, this distance must equal 5, so |b| = 5√5. The positive y-intercept is 5√5."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "If a, b, and c are the roots of x³ − 2x² − x + 2 = 0, what is the value of a² + b² + c²?",
+          "options": [
+            "5",
+            "7",
+            "6",
+            "4"
+          ],
+          "correctAnswer": "6",
+          "working": "Factoring, x³ − 2x² − x + 2 = (x − 1)(x² − x − 2) = (x − 1)(x − 2)(x + 1), so the roots are 1, 2, and −1. The sum of their squares is 1 + 4 + 1 = 6."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "An isosceles trapezoid has bases 6 and 14 and legs 5 and 5. What is its area?",
+          "options": [
+            "30",
+            "28",
+            "32",
+            "25"
+          ],
+          "correctAnswer": "30",
+          "working": "Dropping perpendiculars from the ends of the shorter base divides the trapezoid into a rectangle and two right triangles with hypotenuse 5 and one leg (14 − 6)/2 = 4, so the height is 3. The area is (6 + 14)/2 · 3 = 30."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "How many positive integers n ≤ 100 satisfy that n³ + 2n² + 3n is divisible by 6?",
+          "options": [
+            "66",
+            "68",
+            "65",
+            "67"
+          ],
+          "correctAnswer": "67",
+          "working": "Modulo 2, n³ + 2n² + 3n has the same parity as n + n = 2n, so it is always even. Modulo 3 it is n²(n + 2), which is 0 unless n ≡ 2 (mod 3). So divisibility by 6 fails exactly when n ≡ 2 (mod 3), which happens for 33 values up to 100, leaving 100 − 33 = 67."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "How many ordered pairs (x, y) of positive integers satisfy 1/x − 1/y = 1/12?",
+          "options": [
+            "6",
+            "7",
+            "8",
+            "5"
+          ],
+          "correctAnswer": "7",
+          "working": "The equation gives 12(y − x) = xy. Writing d = y − x > 0, we get x(x + d) = 12d, so d = x²/(12 − x), which needs x < 12 and 12 − x dividing x². This works for x = 3, 4, 6, 8, 9, 10, 11, giving y = 4, 6, 12, 24, 36, 60, 132: 7 pairs."
+        },
+        {
+          "correctAnswer": "265",
+          "options": [
+            "240",
+            "264",
+            "265",
+            "320"
+          ],
+          "problemNumber": 14,
+          "prompt": "How many positive integers n ≤ 50000 have no prime factor greater than 5?",
+          "working": "Such a number has the form 2ᵃ3ᵇ5ᶜ with a, b, c ≥ 0. Count by the exponent c of 5. For c = 0, count the pairs (a, b) with 2ᵃ3ᵇ ≤ 50000: as a runs from 0 to 15, the numbers of choices for b are 10, 10, 9, 8, 8, 7, 7, 6, 5, 5, 4, 3, 3, 2, 2, 1, totaling 90. For c = 1, count 2ᵃ3ᵇ ≤ 10000: as a runs from 0 to 13, the counts are 9, 8, 8, 7, 6, 6, 5, 4, 4, 3, 3, 2, 1, 1, totaling 67. For c = 2, count 2ᵃ3ᵇ ≤ 2000: the counts are 7, 7, 6, 6, 5, 4, 4, 3, 2, 2, 1, totaling 47. For c = 3, count 2ᵃ3ᵇ ≤ 400: the counts are 6, 5, 5, 4, 3, 3, 2, 2, 1, totaling 31. For c = 4, count 2ᵃ3ᵇ ≤ 80: the counts are 4, 4, 3, 3, 2, 1, 1, totaling 18. For c = 5, count 2ᵃ3ᵇ ≤ 16: the counts are 3, 2, 2, 1, 1, totaling 9. For c = 6, count 2ᵃ3ᵇ ≤ 3: the counts are 2, 1, totaling 3. No larger c is possible, since 5⁷ = 78125 > 50000. Adding the cases gives 90 + 67 + 47 + 31 + 18 + 9 + 3 = 265."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "What is the maximum value of sin²x + cos x over all real numbers x?",
+          "options": [
+            "5/4",
+            "1",
+            "3/2",
+            "2"
+          ],
+          "correctAnswer": "5/4",
+          "working": "Let t = cos x. Then sin²x + cos x = 1 − t² + t = 5/4 − (t − 1/2)², which is at most 5/4, attained when cos x = 1/2."
+        }
+      ]
+    }
+  ]
+}
