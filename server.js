@@ -216,34 +216,35 @@ async function main() {
     }
   }
 
-  // Mock tests: the files in data/mock-tests/division-N.json are the
-  // source of truth. Reload them on every boot so a corrected answer
-  // key or problem in the files reaches the live shop on the next
-  // deploy (the old code only seeded when the tables were empty, so
-  // fixes to the files never reached a live database). All-or-nothing:
-  // the loader validates both files before deleting anything, so a
-  // bad file can never wipe the catalog. This runs ONLY at boot —
-  // the catalog route below still uses the cheap seed-if-empty guard.
+  // Mock tests: the files in data/mock-tests/<version>/division-N.json
+  // are the source of truth, where <version> is named by
+  // data/mock-tests/current-version.json. Reload that version on every
+  // boot so a corrected answer key or problem in the files reaches the
+  // live shop on the next deploy. The reload is scoped to the current
+  // version only: other versions' rows are never deleted, so students
+  // keep access to versions they bought.
   async function reloadMockCatalog() {
     try {
       if (!fs.existsSync(MOCK_DIR)) return;
-      const result = await loadAllMockFiles(MOCK_DIR);
-      console.log(`Reloaded mock catalog from files: ${result.loaded} mock problems across ${result.tests} mock tests.`);
+      const version = db.getCurrentMockVersion();
+      const result = await loadAllMockFiles(MOCK_DIR, version);
+      console.log(`Reloaded mock catalog from files: ${result.loaded} mock problems across ${result.tests} mock tests (version ${result.version}).`);
     } catch (e) {
       console.error('Mock catalog reload skipped:', e.message);
     }
   }
 
-  // Mock tests: load from data/mock-tests/division-N.json when the tables
-  // are empty. All-or-nothing (the loader requires both division files),
-  // so a partial write never lands half a catalog. Safe to retry: if the
-  // files appear after boot, the next catalog request picks them up.
+  // Mock tests: load the current version from
+  // data/mock-tests/<version>/division-N.json when the tables hold no
+  // rows for that version. All-or-nothing (the loader requires both
+  // division files), so a partial write never lands half a catalog.
   async function seedMocksIfNeeded() {
     try {
-      if ((await db.countMockTests()) !== 0) return;
+      const version = db.getCurrentMockVersion();
+      if ((await db.countMockTests(version)) !== 0) return;
       if (!fs.existsSync(MOCK_DIR)) return;
-      const result = await loadAllMockFiles(MOCK_DIR);
-      console.log(`Auto-seeded ${result.loaded} mock problems across ${result.tests} mock tests.`);
+      const result = await loadAllMockFiles(MOCK_DIR, version);
+      console.log(`Auto-seeded ${result.loaded} mock problems across ${result.tests} mock tests (version ${result.version}).`);
     } catch (e) {
       console.error('Mock auto-seed skipped:', e.message);
     }
@@ -329,17 +330,18 @@ async function main() {
         console.error('STRIPE WEBHOOK: unknown username —', username);
         return res.json({ ok: true, received: true, ignored: 'unknown-user' });
       }
+      const currentVersion = db.getCurrentMockVersion();
       if (db.isBundleId(testId)) {
-        await db.recordBundlePurchase(user.id, user.username, testId, '');
-        console.log(`STRIPE WEBHOOK: bundle ${testId} recorded for ${user.username} (session ${session.id}).`);
+        await db.recordBundlePurchase(user.id, user.username, testId, '', currentVersion);
+        console.log(`STRIPE WEBHOOK: bundle ${testId} recorded for ${user.username} (session ${session.id}, version ${currentVersion}).`);
       } else {
         const test = await db.findMockTest(testId);
         if (!test) {
           console.error('STRIPE WEBHOOK: unknown test id —', testId);
           return res.json({ ok: true, received: true, ignored: 'unknown-test' });
         }
-        await db.recordMockPurchase(user.id, user.username, testId, '');
-        console.log(`STRIPE WEBHOOK: mock test ${testId} recorded for ${user.username} (session ${session.id}).`);
+        await db.recordMockPurchase(user.id, user.username, testId, '', currentVersion);
+        console.log(`STRIPE WEBHOOK: mock test ${testId} recorded for ${user.username} (session ${session.id}, version ${currentVersion}).`);
       }
       res.json({ ok: true, received: true });
     })
@@ -905,7 +907,7 @@ async function main() {
 
   async function autoSubmitMock(sess, mockTestId) {
     const answers = parseAnswersJson(sess.answers_json);
-    const problems = await db.getMockProblems(mockTestId);
+    const problems = await db.getMockProblems(mockTestId, sess.version || db.getCurrentMockVersion());
     const score = scoreAnswers(answers, problems);
     const startedMs = Date.parse(sess.started_at);
     const elapsed = Math.min(
@@ -917,9 +919,12 @@ async function main() {
 
   function mockResultPayload(sess, mockProblems) {
     const answers = parseAnswersJson(sess.answers_json);
+    const version = sess.version || db.getCurrentMockVersion();
     return {
       ok: true,
       mockTestId: sess.mock_test_id,
+      version,
+      versionLabel: db.versionLabel(version),
       score: sess.score,
       total: 15,
       elapsedSeconds: sess.elapsed_seconds,
@@ -935,41 +940,70 @@ async function main() {
     '/api/mock-tests',
     ah(async (req, res) => {
       await seedMocksIfNeeded();
-      const tests = await db.getAllMockTests();
+      const version = db.getCurrentMockVersion();
+      const tests = await db.getAllMockTests(version);
       const links = readPaymentLinks();
       const user = await currentUser(req);
       const owned = new Set();
       if (user) {
         for (const id of await db.getOwnedMockTestIds(user.username)) owned.add(id);
       }
+      // Latest owned older version per test/bundle, for the shop cards.
+      async function olderVersionForTest(testId) {
+        if (!user) return null;
+        const versions = await db.getOwnedMockVersions(user.username, testId);
+        const older = versions.filter((v) => v.version !== version);
+        if (!older.length) return null;
+        const latest = older[older.length - 1];
+        return { version: latest.version, versionLabel: db.versionLabel(latest.version), expiresAt: latest.expiresAt };
+      }
+      async function olderVersionForBundle(bundleId) {
+        if (!user) return null;
+        const versions = await db.getOwnedBundleVersions(user.username, bundleId);
+        const older = versions.filter((v) => v.version !== version);
+        if (!older.length) return null;
+        const latest = older[older.length - 1];
+        return { version: latest.version, versionLabel: db.versionLabel(latest.version), expiresAt: latest.expiresAt };
+      }
       const bundles = await Promise.all(db.BUNDLES.map(async (b) => {
+        const bundleOwnedCurrent = user ? await db.hasBundlePurchaseVersion(user.username, b.division, version) : false;
         const bundleOwned = user ? await db.hasBundlePurchase(user.username, b.division) : false;
-        const bundleExp = bundleOwned ? await db.mockBundleExpiry(user.username, b.id) : null;
+        const bundleExp = bundleOwnedCurrent ? await db.mockBundleExpiryForVersion(user.username, b.id, version) : null;
         return {
           id: b.id,
           division: b.division,
           title: b.title,
           testCount: b.testCount,
           priceCents: db.BUNDLE_PRICE_CENTS,
+          version,
+          versionLabel: db.versionLabel(version),
+          ownedCurrent: bundleOwnedCurrent,
           owned: bundleOwned,
+          olderVersion: await olderVersionForBundle(b.id),
           paymentReady: Boolean(links[b.id]),
           bundleExpiresAt: bundleExp,
           expiresAt: bundleExp,
         };
       }));
-      // Owned tests also carry their access expiry so the shop cards can
-      // show it (the portal's mockExpiryText reads expiresAt/bundleExpiresAt
-      // plus bundleId). Unowned tests get nulls and show nothing.
+      // Owned tests carry their CURRENT version access expiry so the
+      // shop cards can show it. Unowned tests get nulls and show
+      // nothing. Owning only an older version does not count as owning
+      // the current version.
       const testAccess = {};
+      const testOlder = {};
       if (user) {
         for (const t of tests) {
-          if (!owned.has(t.id)) continue;
-          const access = await db.mockAccessExpiry(user.username, t.id);
-          testAccess[t.id] = access;
+          if (await db.ownsMockTestVersion(user.username, t.id, version)) {
+            testAccess[t.id] = await db.mockAccessExpiryForVersion(user.username, t.id, version);
+          }
+          testOlder[t.id] = await olderVersionForTest(t.id);
         }
       }
       res.json({
         ok: true,
+        version,
+        versionLabel: db.versionLabel(version),
+        versionMonth: db.versionMonth(version),
         priceCents: 299,
         bundlePriceCents: db.BUNDLE_PRICE_CENTS,
         bundles,
@@ -980,7 +1014,11 @@ async function main() {
           testNumber: t.testNumber,
           title: t.title,
           priceCents: t.priceCents,
+          version,
+          versionLabel: db.versionLabel(version),
+          ownedCurrent: user ? owned.has(t.id) && testAccess[t.id] !== undefined : false,
           owned: owned.has(t.id),
+          olderVersion: testOlder[t.id] || null,
           paymentReady: Boolean(links[t.id]),
           expiresAt: testAccess[t.id] ? testAccess[t.id].expiresAt : null,
           accessType: testAccess[t.id] ? testAccess[t.id].accessType : null,
@@ -992,35 +1030,60 @@ async function main() {
   );
 
   // The logged-in student's owned mock tests, with latest score/attempts.
+  // One entry per owned (test, version) pair: buying the same test again
+  // in a new version adds a second entry for the new version.
   // (Registered before /:id routes so "mine" is not treated as a test id.)
   app.get(
     '/api/mock-tests/mine',
     requireLogin,
     ah(async (req, res) => {
+      const version = db.getCurrentMockVersion();
       const purchases = await db.getMockPurchasesByUsername(req.user.username);
+      const purchaseByKey = new Map(purchases.map((p) => [`${p.mock_test_id}|${p.version}`, p]));
+      const currentTests = await db.getAllMockTests(version);
+      const currentTitle = new Map(currentTests.map((t) => [t.id, t.title]));
+      // Every (test, version) the student owns: single rows plus bundle
+      // rows expanded to their division's tests of that version.
+      const ownedPairs = new Map();
+      const versionsSeen = [...new Set(purchases.map((p) => p.version))].sort();
+      for (const v of versionsSeen) {
+        let testsOfVersion = await db.getAllMockTests(v);
+        // A version whose catalog rows were never loaded (e.g. a
+        // purchase recorded before its files landed) still lists its
+        // tests: test ids are the same in every version.
+        if (!testsOfVersion.length) testsOfVersion = currentTests;
+        for (const test of testsOfVersion) {
+          if (!(await db.ownsMockTestVersion(req.user.username, test.id, v))) continue;
+          const key = `${test.id}|${v}`;
+          const single = purchaseByKey.get(key);
+          const bundle = purchaseByKey.get(`${db.bundleIdForDivision(test.division)}|${v}`);
+          ownedPairs.set(key, { test, version: v, purchase: single || bundle || null });
+        }
+      }
       const out = [];
-      // A bundle purchase owns its division's 10 tests even if the
-      // per-test rows were recorded before the bundle existed: expand it here.
-      const ownedIds = new Set(await db.getOwnedMockTestIds(req.user.username));
-      const purchaseById = new Map(purchases.map((p) => [p.mock_test_id, p]));
-      const allTests = await db.getAllMockTests();
-      for (const test of allTests) {
-        if (!ownedIds.has(test.id)) continue;
-        const p = purchaseById.get(test.id) || purchaseById.get(db.bundleIdForDivision(test.division));
+      for (const { test, version: v, purchase: p } of [...ownedPairs.values()].sort((a, b) =>
+        a.version === b.version
+          ? a.test.division === b.test.division
+            ? a.test.testNumber - b.test.testNumber
+            : a.test.division < b.test.division ? -1 : 1
+          : a.version < b.version ? -1 : 1
+      )) {
         if (!p) continue;
-        const attempts = await db.getMockAttempts(req.user.username, test.id);
+        const attempts = await db.getMockAttempts(req.user.username, test.id, v);
         const latest = attempts[0] || null;
         // Access expiry: single purchase 1 month from its purchase,
         // bundle purchase 6 months from the bundle purchase, later of
         // the two when both exist. Null when no usable purchase date
-        // exists (access stays open, see mockAccessExpiry).
-        const access = await db.mockAccessExpiry(req.user.username, test.id);
+        // exists (access stays open, see mockAccessExpiryForVersion).
+        const access = await db.mockAccessExpiryForVersion(req.user.username, test.id, v);
         out.push({
           id: test.id,
           division: test.division,
           grades: db.divisionGrades(test.division),
           testNumber: test.testNumber,
-          title: test.title,
+          title: currentTitle.get(test.id) || test.title,
+          version: v,
+          versionLabel: db.versionLabel(v),
           purchasedAt: p.purchased_at,
           expiresAt: access ? access.expiresAt : null,
           accessType: access ? access.accessType : null,
@@ -1038,21 +1101,28 @@ async function main() {
       const bundlesOwned = {};
       const bundleExpiresAt = {};
       for (const b of db.BUNDLES) {
-        bundlesOwned[b.id] = await db.hasBundlePurchase(req.user.username, b.division);
+        bundlesOwned[b.id] = await db.hasBundlePurchaseVersion(req.user.username, b.division, version);
         bundleExpiresAt[b.id] = bundlesOwned[b.id]
-          ? await db.mockBundleExpiry(req.user.username, b.id)
+          ? await db.mockBundleExpiryForVersion(req.user.username, b.id, version)
           : null;
       }
-      // bundles array: same bundle facts in the shape the portal UI reads
-      // (loadMyMocks expects data.bundles with owned + bundleExpiresAt).
-      const bundles = db.BUNDLES.map((b) => ({
-        id: b.id,
-        division: b.division,
-        title: b.title,
-        owned: bundlesOwned[b.id],
-        bundleExpiresAt: bundleExpiresAt[b.id],
-        expiresAt: bundleExpiresAt[b.id],
-      }));
+      // Bundles array: one entry per owned (bundle, version) pair, plus
+      // the current-version maps the portal UI already reads.
+      const bundles = [];
+      for (const b of db.BUNDLES) {
+        for (const bv of await db.getOwnedBundleVersions(req.user.username, b.id)) {
+          bundles.push({
+            id: b.id,
+            division: b.division,
+            title: b.title,
+            version: bv.version,
+            versionLabel: db.versionLabel(bv.version),
+            owned: true,
+            bundleExpiresAt: bv.expiresAt,
+            expiresAt: bv.expiresAt,
+          });
+        }
+      }
       res.json({ ok: true, tests: out, bundles, bundlesOwned, bundleExpiresAt, bundleOwned: Object.values(bundlesOwned).some(Boolean) });
     })
   );
@@ -1070,27 +1140,30 @@ async function main() {
     requireLogin,
     ah(async (req, res) => {
       const id = String(req.params.id);
+      const version = db.getCurrentMockVersion();
       const bundle = db.bundleForId(id);
       if (bundle) {
-        if (await db.hasBundlePurchase(req.user.username, bundle.division)) {
-          return res.json({ ok: true, owned: true, mockTestId: id, bundle: true });
+        // Owning only an older version does NOT block buying the current
+        // version: the shortcut checks current-version ownership only.
+        if (await db.hasBundlePurchaseVersion(req.user.username, bundle.division, version)) {
+          return res.json({ ok: true, owned: true, mockTestId: id, bundle: true, version, versionLabel: db.versionLabel(version) });
         }
         const link = readPaymentLinks()[id];
         if (!link) {
           return fail(res, 503, 'Payment setup is coming soon, mock test purchases are not open yet. Check back shortly.');
         }
-        return res.json({ ok: true, mockTestId: id, bundle: true, redirectUrl: paymentLinkForUser(link, req.user.username) });
+        return res.json({ ok: true, mockTestId: id, bundle: true, version, versionLabel: db.versionLabel(version), redirectUrl: paymentLinkForUser(link, req.user.username) });
       }
       const test = await db.findMockTest(id);
       if (!test) return fail(res, 404, 'Mock test not found.');
-      if (await db.ownsMockTest(req.user.username, id)) {
-        return res.json({ ok: true, owned: true, mockTestId: id });
+      if (await db.ownsMockTestVersion(req.user.username, id, version)) {
+        return res.json({ ok: true, owned: true, mockTestId: id, version, versionLabel: db.versionLabel(version) });
       }
       const link = readPaymentLinks()[id];
       if (!link) {
         return fail(res, 503, 'Payment setup is coming soon, mock test purchases are not open yet. Check back shortly.');
       }
-      res.json({ ok: true, mockTestId: id, redirectUrl: paymentLinkForUser(link, req.user.username) });
+      res.json({ ok: true, mockTestId: id, version, versionLabel: db.versionLabel(version), redirectUrl: paymentLinkForUser(link, req.user.username) });
     })
   );
 
@@ -1106,22 +1179,27 @@ async function main() {
     requireLogin,
     ah(async (req, res) => {
       const id = String(req.params.id);
+      const version = db.getCurrentMockVersion();
       if (db.isBundleId(id)) {
         const bundle = db.bundleForId(id);
-        const owned = await db.hasBundlePurchase(req.user.username, bundle.division);
+        // Owned means owning the CURRENT version, so the success page
+        // only confirms the new purchase, not an older version.
+        const owned = await db.hasBundlePurchaseVersion(req.user.username, bundle.division, version);
         const ownedIds = await db.getOwnedMockTestIds(req.user.username);
         return res.json({
           ok: true,
           owned,
           mockTestId: id,
           bundle: true,
+          version,
+          versionLabel: db.versionLabel(version),
           testsOwned: ownedIds.length,
         });
       }
       const test = await db.findMockTest(id);
       if (!test) return fail(res, 404, 'Mock test not found.');
-      const owned = await db.ownsMockTest(req.user.username, id);
-      res.json({ ok: true, owned, mockTestId: id });
+      const owned = await db.ownsMockTestVersion(req.user.username, id, version);
+      res.json({ ok: true, owned, mockTestId: id, version, versionLabel: db.versionLabel(version) });
     })
   );
 
@@ -1137,40 +1215,46 @@ async function main() {
       if (!(await db.ownsMockTest(req.user.username, id))) {
         return fail(res, 403, 'Buy this mock test first, it costs $2.99 (or $25 for your division bundle, all 10 tests).');
       }
-      // Access expiry: a single purchase lasts 1 month from purchase, a
-      // bundle purchase 6 months. Expired access is blocked; the buyer
-      // can buy the test again from the shop. A test with no usable
-      // purchase date stays open (see mockAccessExpiry).
-      const access = await db.mockAccessExpiry(req.user.username, id);
-      if (access && Date.now() > access.expiresAtMs) {
+      // Which version the student takes: the purchase with the latest
+      // still-valid expiry (single or bundle). An in-progress session
+      // resumes in ITS version; a fresh session is created in the
+      // purchase version.
+      const purchase = await db.mockPurchaseVersion(req.user.username, id);
+      if (purchase && !purchase.valid) {
         return res.status(403).json({
           ok: false,
           error: 'access-expired',
-          expiresAt: access.expiresAt,
+          expiresAt: purchase.expiresAt,
+          version: purchase.version,
+          versionLabel: db.versionLabel(purchase.version),
           buyUrl: '/#mock-tests',
         });
       }
       let sess = await db.findMockSession(req.user.username, id, true);
       if (sess && Date.parse(sess.ends_at) <= Date.now()) {
         sess = await autoSubmitMock(sess, id);
-        const problems = await db.getMockProblems(id);
+        const problems = await db.getMockProblems(id, sess.version);
         return res.json(mockResultPayload(sess, problems));
       }
       if (!sess) {
         const now = new Date();
+        const sessionVersion = purchase ? purchase.version : db.getCurrentMockVersion();
         sess = await db.createMockSession(
           req.user.id,
           req.user.username,
           id,
           now.toISOString(),
-          new Date(now.getTime() + TEST_SECONDS * 1000).toISOString()
+          new Date(now.getTime() + TEST_SECONDS * 1000).toISOString(),
+          sessionVersion
         );
       }
-      const problems = await db.getMockProblems(id);
+      const problems = await db.getMockProblems(id, sess.version);
       const remainingSeconds = Math.max(0, Math.floor((Date.parse(sess.ends_at) - Date.now()) / 1000));
       res.json({
         ok: true,
         mockTestId: id,
+        version: sess.version,
+        versionLabel: db.versionLabel(sess.version),
         title: test.title,
         sessionId: sess.id,
         problems: publicMockProblems(problems),
@@ -1191,7 +1275,7 @@ async function main() {
       if (!sess) return fail(res, 400, 'No mock test in progress.');
       if (Date.parse(sess.ends_at) <= Date.now()) {
         const done = await autoSubmitMock(sess, id);
-        const problems = await db.getMockProblems(id);
+        const problems = await db.getMockProblems(id, sess.version);
         return res.json(mockResultPayload(done, problems));
       }
       const saved = parseAnswersJson(sess.answers_json);
@@ -1211,7 +1295,7 @@ async function main() {
       const saved = parseAnswersJson(sess.answers_json);
       Object.assign(saved, cleanAnswers(req.body && req.body.answers));
       const done = await autoSubmitMock({ ...sess, answers_json: JSON.stringify(saved) }, id);
-      const problems = await db.getMockProblems(id);
+      const problems = await db.getMockProblems(id, sess.version);
       res.json(mockResultPayload(done, problems));
     })
   );
@@ -1223,9 +1307,9 @@ async function main() {
       const id = String(req.params.id);
       const sess = await db.findMockSession(req.user.username, id, false);
       if (!sess || !sess.submitted_at) return fail(res, 404, 'not-submitted');
-      const problems = await db.getMockProblems(id);
+      const problems = await db.getMockProblems(id, sess.version);
       const payload = mockResultPayload(sess, problems);
-      const attempts = await db.getMockAttempts(req.user.username, id);
+      const attempts = await db.getMockAttempts(req.user.username, id, sess.version);
       payload.attempts = attempts.length;
       res.json(payload);
     })
@@ -1247,9 +1331,11 @@ async function main() {
         return fail(res, 404, 'Attempt not found.');
       }
       const answers = parseAnswersJson(sess.answers_json);
-      const problems = await db.getMockProblems(id);
+      const problems = await db.getMockProblems(id, sess.version);
       res.json({
         ok: true,
+        version: sess.version,
+        versionLabel: db.versionLabel(sess.version),
         attempt: {
           id: sess.id,
           submittedAt: sess.submitted_at,
