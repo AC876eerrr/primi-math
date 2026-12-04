@@ -49,12 +49,14 @@ const SCHEMA = [
     student_email TEXT NOT NULL DEFAULT '',
     birthdate TEXT NOT NULL DEFAULT '',
     school TEXT NOT NULL DEFAULT '',
+    country TEXT NOT NULL DEFAULT '',
+    state TEXT NOT NULL DEFAULT '',
     parent_email_confirmed INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   )`,
   // ---- Per-month contest roster (Nov 30, 2026) ----
   // One row per user per contest (contest_key is the contest date,
-  // e.g. '2027-01-16'). Registering for a contest creates a row here;
+  // e.g. '2027-02-20'). Registering for a contest creates a row here;
   // rollover deletes ALL rows here and nothing else about the student.
   // The organizer roster reads from this table.
   // grade_verified: 1 once Anderson has seen grade proof (teacher email,
@@ -190,9 +192,9 @@ const SCHEMA = [
 ];
 
 // ---- mock catalog versions (Dec 2026) ----
-// One mock set per contest month: "2026-12" is the December 2026 set,
-// "2027-01" the January 2027 set (sold from Jan 17, 2027, the day after
-// the Jan 16 contest), and so on. The version id is the year-month of
+// One mock set per contest: "2026-12" is the December 2026 set,
+// "2027-02" the February 2027 set (sold from Feb 21, 2027, the day after
+// the Feb 20 contest), and so on. The version id is the year-month of
 // the contest just held. data/mock-tests/current-version.json names the
 // version currently for sale; the catalog files live in
 // data/mock-tests/<version>/division-N.json. No em/en dashes in any
@@ -278,8 +280,36 @@ async function ensureReady() {
     }
     // Seed default settings (INSERT OR IGNORE keeps existing values).
     await client.execute(
-      "INSERT OR IGNORE INTO settings (key, value) VALUES ('contest_key', '2027-01-16'), ('announcement', ''), ('results_published', '0')"
+      "INSERT OR IGNORE INTO settings (key, value) VALUES ('contest_key', '2027-02-20'), ('announcement', ''), ('results_published', '0')"
     );
+    // --- Dec 3, 2026 migration: monthly contests -> quarterly, Jan 16 cancelled ---
+    // Contests are now one per quarter (3rd Saturday of February, August,
+    // November only). The January 16, 2027 contest is cancelled; the first
+    // contest is now February 20, 2027. The live DB still has
+    // contest_key '2027-01-16' and its problems table holds the January
+    // problems Anderson edited himself in the organizer, which are now
+    // the February contest problems. If the key stayed '2027-01-16',
+    // the rollover on Jan 17 would fire and DELETE those problems.
+    // So move the key to '2027-02-20' here, before any rollover check
+    // can run. This migration wipes NOTHING: problems, entries, sessions
+    // and users are untouched. Idempotent: after the first run the key
+    // is already '2027-02-20', so the UPDATE changes 0 rows.
+    const moved = await client.execute(
+      "UPDATE settings SET value = '2027-02-20' WHERE key = 'contest_key' AND value = '2027-01-16'"
+    );
+    const movedCount = Number((moved && (moved.rowsAffected ?? moved.changes)) || 0);
+    if (movedCount) console.log('Moved contest_key 2027-01-16 -> 2027-02-20 (January contest cancelled, problems kept).');
+    // --- Dec 3, 2026 migration: users gain country + state ---
+    // Signup now asks for country and state instead of a student email.
+    // Idempotent: after the first run both columns exist, so this is a
+    // no-op. Existing users keep student_email as-is; new users get ''.
+    const userCols = await tableColumns('users');
+    if (userCols.length && !userCols.includes('country')) {
+      await client.execute("ALTER TABLE users ADD COLUMN country TEXT NOT NULL DEFAULT ''");
+    }
+    if (userCols.length && !userCols.includes('state')) {
+      await client.execute("ALTER TABLE users ADD COLUMN state TEXT NOT NULL DEFAULT ''");
+    }
     // --- Nov 30, 2026 migration: signups -> users + contest_entries ---
     // The old `signups` table held accounts AND the roster in one table
     // and was wiped at every rollover, so students lost their logins.
@@ -478,7 +508,7 @@ async function setSetting(key, value) {
   );
 }
 async function getContestKey() {
-  return (await getSetting('contest_key')) || '2027-01-16';
+  return (await getSetting('contest_key')) || '2027-02-20';
 }
 
 // ---- divisions ----
@@ -517,10 +547,10 @@ function divisionGrades(division) {
 // adds a contest_entries row for that contest's date; rollover deletes
 // the entry rows only. `signup_id` columns elsewhere (test_sessions,
 // cheat_events, mock_purchases, mock_sessions) hold a users.id.
-async function createUser(studentName, grade, division, parentEmail, studentEmail, birthdate, school, username, passwordHash) {
+async function createUser(studentName, grade, division, parentEmail, birthdate, school, country, state, username, passwordHash) {
   const info = await run(
-    'INSERT INTO users (student_name, grade, division, parent_email, student_email, birthdate, school, username, password_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-    [studentName, grade, division || divisionForGrade(grade), parentEmail, studentEmail, birthdate, school, username, passwordHash]
+    'INSERT INTO users (student_name, grade, division, parent_email, student_email, birthdate, school, country, state, username, password_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+    [studentName, grade, division || divisionForGrade(grade), parentEmail, '', birthdate, school, country, state, username, passwordHash]
   );
   return findUserById(Number(info.lastInsertRowid));
 }

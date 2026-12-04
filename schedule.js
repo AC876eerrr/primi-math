@@ -1,11 +1,11 @@
 // schedule.js — pure date functions for the Primi Math contest calendar.
 // No side effects, no I/O. All dates are YYYY-MM-DD strings.
 //
-// Contest rule: the 3rd Saturday of every month, August through May.
-// June and July are skipped (summer break).
-// Launch floor: no contest date may ever be before 2027-01-16 (first contest).
+// Contest rule: one contest a quarter, on the 3rd Saturday of February,
+// August, and November only. Three contests a year.
+// Launch floor: no contest date may ever be before 2027-02-20 (first contest).
 
-const LAUNCH_FLOOR = '2027-01-16';
+const LAUNCH_FLOOR = '2027-02-20';
 
 // monthIndex is 0-based (0 = January, 11 = December).
 // The third Saturday is the first Saturday of the month + 14 days.
@@ -18,10 +18,10 @@ function thirdSaturday(year, monthIndex) {
   return toDateStr(d);
 }
 
-// Season months: August (7) through December (11) and January (0) through
-// May (4). June (5) and July (6) are skipped.
+// Contest months: February (1), August (7), November (10) only.
+// Every other month has no contest.
 function isSeasonMonth(monthIndex) {
-  return monthIndex === 5 || monthIndex === 6 ? false : true;
+  return monthIndex === 1 || monthIndex === 7 || monthIndex === 10;
 }
 
 function toDateStr(d) {
@@ -37,13 +37,13 @@ function parseDateStr(dateStr) {
 }
 
 // The next n contest dates strictly after dateStr (YYYY-MM-DD).
-// NEVER returns a date before 2027-01-16 (the launch floor).
+// NEVER returns a date before 2027-02-20 (the launch floor).
 function contestDatesAfter(dateStr, n) {
   const count = Math.max(0, Math.floor(Number(n) || 0));
   if (count === 0) return [];
   // Floor: anything at or before the day before launch behaves as if the
-  // cursor were 2027-01-15, so the first date returned is 2027-01-16.
-  const cursor = String(dateStr) < LAUNCH_FLOOR ? '2027-01-15' : String(dateStr);
+  // cursor were 2027-02-19, so the first date returned is 2027-02-20.
+  const cursor = String(dateStr) < LAUNCH_FLOOR ? '2027-02-19' : String(dateStr);
   const { y, m } = parseDateStr(cursor);
   const out = [];
   let year = y;
