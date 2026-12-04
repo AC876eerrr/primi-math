@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<title>Primi Math: Monthly Math Competition, Grades 3 to 8</title>
-<meta name="description" content="Primi Math is a free monthly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a month.">
+<title>Primi Math: Quarterly Math Competition, Grades 3 to 8</title>
+<meta name="description" content="Primi Math is a free quarterly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a quarter.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Primi Math">
-<meta property="og:title" content="Primi Math: Monthly Math Competition, Grades 3 to 8">
-<meta property="og:description" content="Primi Math is a free monthly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a month. Free for every student.">
+<meta property="og:title" content="Primi Math: Quarterly Math Competition, Grades 3 to 8">
+<meta property="og:description" content="Primi Math is a free quarterly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a quarter. Free for every student.">
 <meta property="og:url" content="https://primimath.com/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Primi Math: Monthly Math Competition, Grades 3 to 8">
-<meta name="twitter:description" content="Primi Math is a free monthly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a month. Free for every student.">
+<meta name="twitter:title" content="Primi Math: Quarterly Math Competition, Grades 3 to 8">
+<meta name="twitter:description" content="Primi Math is a free quarterly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a quarter. Free for every student.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Primi Math","url":"https://primimath.com/","description":"A free monthly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a month."}
+{"@context":"https://schema.org","@type":"WebSite","name":"Primi Math","url":"https://primimath.com/","description":"A free quarterly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a quarter."}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,9 +86,10 @@
     <section class="hero">
       <div class="hero-bg" aria-hidden="true"><img src="/prime-spiral.svg" alt=""></div>
       <div class="hero-inner">
-        <p class="eyebrow">A monthly math competition · Grades 3 to 8</p>
+        <p class="eyebrow">A quarterly math competition · Grades 3 to 8</p>
         <h1>Where primes<br>take <span class="accent">center stage.</span></h1>
-        <p class="lede">Fifteen questions. Thirty minutes. One Saturday a month. Free for every student, no entry fee, no payment.</p>
+        <p class="lede">Fifteen questions. Thirty minutes. One Saturday a quarter. Free for every student, no entry fee, no payment.</p>
+        <div class="sponsor-row hero-sponsor"><span>Sponsored by</span><img class="sponsor-logo" src="/aops-logo.svg" alt="Art of Problem Solving logo"><span class="hero-sponsor-text">Each division champion wins a $25 AoPS coupon</span></div>
         <div class="countdown" id="countdown" aria-live="off">
           <div class="count-box"><div class="num" id="cd-days">0</div><div class="lbl">Days</div></div>
           <div class="count-box"><div class="num" id="cd-hours">0</div><div class="lbl">Hours</div></div>
@@ -174,7 +175,7 @@
         <div class="sec-body">
         <p class="sec-sub">Most math competitions happen once a year, cost money, and hand you problems written by adults who never compete. Primi Math is built differently.</p>
         <div class="steps">
-          <div class="step"><div class="step-n">01</div><h3>Every month, not once a year</h3><p>A new contest on the 3rd Saturday of every month, August through May. You don't wait a year for your next shot.</p></div>
+          <div class="step"><div class="step-n">01</div><h3>Every quarter, not once a year</h3><p>A new contest on the 3rd Saturday of February, August, and November. You don't wait a year for your next shot.</p></div>
           <div class="step"><div class="step-n">02</div><h3>Free to enter</h3><p>No entry fee.</p></div>
           <div class="step"><div class="step-n">03</div><h3>Written by an experienced math student</h3><p>Every problem is written by Anderson, an experienced math student. Problems from someone who actually takes these contests.</p></div>
           <div class="step"><div class="step-n">04</div><h3>Different levels of difficulty</h3><p>Division 1 runs from easy AMC 8 to hard AMC 8, and Division 2 runs from hard AMC 8 to early AIME. The problems cover different levels of difficulty, so every student gets a real challenge.</p></div>
@@ -267,12 +268,6 @@
             <p class="field-error" id="err-parent-email"></p>
           </div>
           <div class="field">
-            <label for="reg-student-email">Student email</label>
-            <input type="email" id="reg-student-email" name="studentEmail" autocomplete="email" placeholder="student@example.com">
-            <p class="hint">Required, your registration details go here. It must be different from the parent email.</p>
-            <p class="field-error" id="err-student-email"></p>
-          </div>
-          <div class="field">
             <label for="reg-birthdate">Birthdate</label>
             <input type="date" id="reg-birthdate" name="birthdate">
             <p class="hint">Required, we check that your grade matches your age.</p>
@@ -283,6 +278,18 @@
             <input type="text" id="reg-school" name="school" autocomplete="organization" placeholder="Your school name">
             <p class="hint">Required, shown on the public standings. Homeschoolers can type &ldquo;Homeschool&rdquo;.</p>
             <p class="field-error" id="err-school"></p>
+          </div>
+          <div class="field">
+            <label for="reg-country">Country</label>
+            <input type="text" id="reg-country" name="country" autocomplete="country-name" placeholder="Your country">
+            <p class="hint">Required.</p>
+            <p class="field-error" id="err-country"></p>
+          </div>
+          <div class="field">
+            <label for="reg-state">State</label>
+            <input type="text" id="reg-state" name="state" autocomplete="address-level1" placeholder="State / Province / Region">
+            <p class="hint">Required, type your state, province, or region.</p>
+            <p class="field-error" id="err-state"></p>
           </div>
           <fieldset class="fieldset-box">
             <div class="legend">Testing portal login, chosen now, used on contest day</div>
@@ -531,7 +538,7 @@
           <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Season schedule section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
         </div>
         <div class="sec-body">
-        <p class="sec-sub">Contests run on the third Saturday of every month, August through May. There are no contests in June or July.</p>
+        <p class="sec-sub">Contests run on the third Saturday of February, August, and November. Three contests a year.</p>
         <ul class="sched-list" id="schedule-list">
           <li><span class="sched-date">Loading schedule…</span></li>
         </ul>
@@ -564,11 +571,11 @@
         </div>
         <div class="sec-body">
         <p class="sec-sub">Tap a question to see the answer.</p>
-        <details class="sample-answer faq-item"><summary>What is Primi Math?</summary><p>A free monthly online math competition for students in grades 3 to 8, with two divisions: Division 1 for grades 3 to 5 and Division 2 for grades 6 to 8. Every problem is written by Anderson, an AIME qualifier.</p></details>
-        <details class="sample-answer faq-item"><summary>When is the contest?</summary><p>The 3rd Saturday of every month, August through May (we skip June and July). The first contest is Saturday, January 16, 2027. The test is open all day on contest day, take it any time that works for you.</p></details>
+        <details class="sample-answer faq-item"><summary>What is Primi Math?</summary><p>A free quarterly online math competition for students in grades 3 to 8, with two divisions: Division 1 for grades 3 to 5 and Division 2 for grades 6 to 8. Every problem is written by Anderson, an AIME qualifier.</p></details>
+        <details class="sample-answer faq-item"><summary>When is the contest?</summary><p>The 3rd Saturday of February, August, and November. The first contest is Saturday, February 20, 2027. The test is open all day on contest day, take it any time that works for you.</p></details>
         <details class="sample-answer faq-item"><summary>What is the format?</summary><p>15 multiple-choice questions in 30 minutes. No calculators. Scratch paper and pencils are encouraged.</p></details>
-        <details class="sample-answer faq-item"><summary>How do I sign up?</summary><p>Create an account on the site with a username and password, plus a parent email address and a student email address. The student email must be different from the parent email. You will get a confirmation email with your registration details.</p></details>
-        <details class="sample-answer faq-item"><summary>Do I have to re-register every month?</summary><p>No. Your account stays yours month to month, and contest registration is separate from mock test access. Mock test access lasts 1 month for a single test and 6 months for a bundle, counted from purchase. Only each month's contest results reset.</p></details>
+        <details class="sample-answer faq-item"><summary>How do I sign up?</summary><p>Create an account on the site with a username and password, plus a parent email address, your school, country, and state. You will get a confirmation email with your registration details.</p></details>
+        <details class="sample-answer faq-item"><summary>Do I have to re-register for every contest?</summary><p>No. Your account stays yours from contest to contest, and contest registration is separate from mock test access. Mock test access lasts 1 month for a single test and 6 months for a bundle, counted from purchase. Only each contest's results reset.</p></details>
         <details class="sample-answer faq-item"><summary>What if I forget my username or password?</summary><p>Use the "Forgot username / password" link on the login page. We will send a reset link to your parent's email address.</p></details>
         <details class="sample-answer faq-item"><summary>What happens if my page refreshes or my Wi-Fi drops during the test?</summary><p>Log back in and you will pick up where you left off, your answers are saved and the timer keeps running from when you started, so refreshing does not give you extra time. If your Wi-Fi drops, the timer keeps running, so reconnect quickly and double-check your answers before submitting.</p></details>
         <details class="sample-answer faq-item"><summary>What are the rules during the test?</summary><p>No calculators. Do not switch tabs, open other apps, or click outside the test window, losing focus means you cannot win prizes. No copying, pasting, or opening developer tools. Before you start, close other tabs, silence notifications, and go full-screen.</p></details>
@@ -632,8 +639,8 @@
       <div class="stat-row" id="roster-stats"></div>
       <div class="table-scroll">
         <table>
-          <thead><tr><th>Name</th><th>Grade</th><th>Division</th><th>School</th><th>Username</th><th>Parent email</th><th>Student email</th><th>Test status</th><th>Violations</th><th></th></tr></thead>
-          <tbody id="roster-body"><tr><td colspan="10" class="muted">Loading roster…</td></tr></tbody>
+          <thead><tr><th>Name</th><th>Grade</th><th>Division</th><th>School</th><th>Username</th><th>Parent email</th><th>Country</th><th>State</th><th>Test status</th><th>Violations</th><th></th></tr></thead>
+          <tbody id="roster-body"><tr><td colspan="11" class="muted">Loading roster…</td></tr></tbody>
         </table>
       </div>
     </div>
