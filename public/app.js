@@ -547,6 +547,7 @@ function showResult(result) {
   const dq = !!(result.prizeDisqualified);
   $('#result-noprizes').classList.toggle('hidden', !dq);
   $('#result-ok').classList.toggle('hidden', dq);
+  renderReportOffer($('#result-report'), result.report);
   $('#portal-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -587,7 +588,7 @@ function enterPortal(student, test) {
   loadMyMocks();
   loadMockShop();
   if (test && (test.status === 'submitted' || test.status === 'complete' || test.score != null)) {
-    showResult({ score: test.score, total: 15, elapsedSeconds: test.elapsedSeconds, prizeDisqualified: test.prizeDisqualified });
+    showResult({ score: test.score, total: 15, elapsedSeconds: test.elapsedSeconds, prizeDisqualified: test.prizeDisqualified, report: test.report });
     return;
   }
   if (test && test.prizeDisqualified) state.disqualified = true;
@@ -655,7 +656,7 @@ async function handleStartTest() {
       return;
     }
     if (data.submitted) {
-      showResult({ score: data.score, total: 15, elapsedSeconds: data.elapsedSeconds, prizeDisqualified: data.prizeDisqualified });
+      showResult({ score: data.score, total: 15, elapsedSeconds: data.elapsedSeconds, prizeDisqualified: data.prizeDisqualified, report: data.report });
       return;
     }
     if (!data.problems || !data.problems.length) {
@@ -794,6 +795,7 @@ async function submitTest(auto) {
       total: data.total || 15,
       elapsedSeconds: data.elapsedSeconds,
       prizeDisqualified: data.prizeDisqualified,
+      report: data.report,
     });
   } catch (e) {
     state.testSubmitted = false;
@@ -1055,6 +1057,55 @@ async function handleMockBuy(id, btn) {
   }
 }
 
+async function handleReportBuy(reportKey, btn) {
+  var note = btn.parentElement ? btn.parentElement.querySelector('.report-note') : null;
+  btn.disabled = true;
+  var old = btn.textContent;
+  btn.textContent = 'Opening checkout…';
+  try {
+    var r = await api('/api/score-report/buy', { method: 'POST', body: JSON.stringify({ reportKey: reportKey }) });
+    var data = r.data || {};
+    if (data && data.owned) { window.location.href = '/score-report.html?report=' + encodeURIComponent(reportKey); return; }
+    if (data && data.redirectUrl) { window.location.href = data.redirectUrl; return; }
+    if (note) { note.textContent = (data && data.error) || 'Payment setup is coming soon, score reports are not open yet. Check back shortly.'; note.classList.remove('hidden'); }
+  } catch (e) {
+    if (note) { note.textContent = 'Could not reach the server. Please try again.'; note.classList.remove('hidden'); }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = old;
+  }
+}
+
+/* ---------- detailed score report offer ($4.99 per report) ---------- */
+// Shown after a contest or mock test is submitted, and next to each
+// past mock attempt. Owned: a link to the report page. Not owned and
+// payment ready: a Buy button that goes through Stripe. Not owned and
+// payment not ready: a "coming soon" note, never a charge.
+function reportOfferHtml(offer) {
+  if (!offer || !offer.reportKey) return '';
+  var url = '/score-report.html?report=' + encodeURIComponent(offer.reportKey);
+  if (offer.owned) {
+    return '<div class="report-offer owned"><strong>Your detailed score report is ready.</strong>'
+      + '<p>Topic-by-topic strengths and weak spots, what caused each miss, and a 2-week practice plan, built from your answers.</p>'
+      + '<a class="btn" href="' + url + '">View your detailed score report</a></div>';
+  }
+  if (!offer.paymentReady) {
+    return '<div class="report-offer soon"><strong>Detailed score report: $4.99</strong>'
+      + '<p>Topic-by-topic strengths and weak spots, what caused each miss, and a 2-week practice plan, built from your answers. Payment setup is coming soon, check back shortly.</p></div>';
+  }
+  return '<div class="report-offer"><strong>Get your detailed score report: $4.99</strong>'
+    + '<p>Topic-by-topic strengths and weak spots, what caused each miss, and a 2-week practice plan, built from your answers. One report covers this test only.</p>'
+    + '<button type="button" class="btn" data-report-buy="' + esc(offer.reportKey) + '">Get your detailed score report: $4.99</button>'
+    + '<p class="report-note hidden"></p></div>';
+}
+
+function renderReportOffer(wrap, offer) {
+  if (!wrap) return;
+  wrap.innerHTML = reportOfferHtml(offer);
+  var btn = wrap.querySelector('[data-report-buy]');
+  if (btn) btn.addEventListener('click', function () { handleReportBuy(btn.getAttribute('data-report-buy'), btn); });
+}
+
 async function loadMyMocks() {
   const list = $('#my-mocks-list');
   const panel = $('#portal-mocks');
@@ -1097,7 +1148,16 @@ async function loadMyMocks() {
               const reviewBtn = a.id != null
                 ? ' <button type="button" class="btn dark small attempt-review-btn" data-mock-id="' + esc(t.id) + '" data-attempt-id="' + esc(a.id) + '">Review answers</button>'
                 : '';
-              return '<li class="attempt-row"><span>' + esc(when) + ' · <strong>' + a.score + ' / 15</strong> · ' + fmtMMSS(a.elapsedSeconds || 0) + '</span>' + reviewBtn + '<div class="attempt-review" hidden></div></li>';
+              // Detailed score report for this attempt ($4.99, one
+              // purchase covers this attempt only).
+              const reportBtn = a.reportKey
+                ? (a.reportOwned
+                  ? ' <a class="btn small" href="/score-report.html?report=' + encodeURIComponent(a.reportKey) + '">Score report</a>'
+                  : (a.reportPaymentReady
+                    ? ' <button type="button" class="btn small" data-report-buy="' + esc(a.reportKey) + '">Score report: $4.99</button>'
+                    : ''))
+                : '';
+              return '<li class="attempt-row"><span>' + esc(when) + ' · <strong>' + a.score + ' / 15</strong> · ' + fmtMMSS(a.elapsedSeconds || 0) + '</span>' + reviewBtn + reportBtn + '<div class="attempt-review" hidden></div></li>';
             }).join('')
           + '</ul></details>'
         : '';
@@ -1107,6 +1167,7 @@ async function loadMyMocks() {
     });
     $$('[data-mock-start]', list).forEach((btn) => btn.addEventListener('click', () => startMockTest(btn.getAttribute('data-mock-start'))));
     $$('.attempt-review-btn', list).forEach((btn) => btn.addEventListener('click', () => toggleAttemptReview(btn)));
+    $$('[data-report-buy]', list).forEach((btn) => btn.addEventListener('click', () => handleReportBuy(btn.getAttribute('data-report-buy'), btn)));
   } catch (e) {
     list.innerHTML = '<p class="muted">Could not load your mock tests.</p>';
   }
@@ -1374,6 +1435,7 @@ function showMockResult(data) {
   $('#mock-result-score').textContent = data.score != null ? data.score : 0;
   $('#mock-result-time').textContent = fmtMMSS(data.elapsedSeconds || 0);
   $('#mock-result-attempts').textContent = data.attempts != null ? data.attempts : '0';
+  renderReportOffer($('#mock-result-report'), data.report);
   const review = $('#mock-review');
   review.innerHTML = (data.review || []).map(reviewItemHtml).join('');
   loadMyMocks();

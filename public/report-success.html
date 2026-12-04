@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Score report purchase: Primi Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="org-login" style="max-width:560px">
+  <div class="form-card" style="max-width:560px">
+    <p class="sec-num">Primi Math</p>
+    <h2 class="sec-title" id="success-title" style="margin-top:0">Thanks for your purchase!</h2>
+    <p class="sec-sub" id="success-text">Confirming your payment…</p>
+    <p class="form-error" id="success-error" role="alert"></p>
+    <div id="success-actions" class="hidden">
+      <a class="btn block" href="/#portal" id="success-view">View your detailed score report</a>
+      <p class="hint mt">Your report is built from your submitted answers: topic-by-topic strengths and weak spots, what caused each miss, and a 2-week practice plan.</p>
+    </div>
+    <div id="success-login" class="hidden">
+      <p class="sec-sub">Please sign in with the same portal account you bought with, then come back here to finish.</p>
+      <a class="btn block" href="/#portal">Go to the testing portal to sign in</a>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var errorBox = document.getElementById('success-error');
+  var text = document.getElementById('success-text');
+  var title = document.getElementById('success-title');
+
+  function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.classList.add('show');
+    text.textContent = '';
+  }
+
+  // Which report was just bought is kept in the buyer's portal session
+  // by the buy endpoint (the single $4.99 Payment Link has one fixed
+  // success URL, so the report key cannot ride in the URL).
+  fetch('/api/score-report/pending')
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      var reportKey = (data && data.reportKey) || '';
+      if (!reportKey) {
+        title.textContent = 'Almost done';
+        text.textContent = 'Your payment went through. Find your detailed score report on your result page in the portal.';
+        document.getElementById('success-actions').classList.remove('hidden');
+        document.getElementById('success-view').textContent = 'Go to the portal';
+        document.getElementById('success-view').href = '/#portal';
+        return;
+      }
+      document.getElementById('success-view').href = '/score-report.html?report=' + encodeURIComponent(reportKey);
+      pollConfirm(reportKey);
+    })
+    .catch(function () {
+      title.textContent = 'Something went wrong';
+      showError('Could not reach the server. Your payment may still have gone through, check your result page in the portal, or email help@primimath.com with your receipt.');
+    });
+
+  // Ownership is granted ONLY by the Stripe webhook, which can take a
+  // few seconds to arrive after the buyer lands here. So this page does
+  // NOT record anything itself — it polls the check-only confirm
+  // endpoint (up to ~60 seconds) until the purchase shows up, and only
+  // then says the report is ready.
+  var MAX_TRIES = 20;
+  var POLL_MS = 3000;
+  var tries = 0;
+
+  function showReady() {
+    text.textContent = 'Your detailed score report is ready: topic-by-topic strengths and weak spots, what caused each miss, and a 2-week practice plan, all built from your submitted answers.';
+    document.getElementById('success-actions').classList.remove('hidden');
+  }
+
+  function showStillProcessing() {
+    title.textContent = 'Still processing';
+    text.textContent = 'Your payment is still being confirmed, check your result page in a few minutes, or email help@primimath.com with your receipt if it does not appear.';
+    document.getElementById('success-actions').classList.remove('hidden');
+  }
+
+  function pollConfirm(reportKey) {
+    function checkOnce() {
+      tries++;
+      fetch('/api/score-report/confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ reportKey: reportKey }) })
+        .then(function (res) { return res.json().then(function (data) { return { status: res.status, data: data }; }); })
+        .then(function (r) {
+          if (r.status === 401 || (r.data && r.data.error && /log in/i.test(r.data.error))) {
+            title.textContent = 'Almost done: sign in first';
+            text.textContent = '';
+            document.getElementById('success-login').classList.remove('hidden');
+            return;
+          }
+          if (!r.data || !r.data.ok) {
+            title.textContent = 'Something went wrong';
+            showError((r.data && r.data.error) || 'Your purchase could not be confirmed. Please email help@primimath.com with your receipt.');
+            return;
+          }
+          if (r.data.owned) {
+            showReady();
+            return;
+          }
+          if (tries >= MAX_TRIES) {
+            showStillProcessing();
+            return;
+          }
+          text.textContent = 'Confirming your payment…';
+          setTimeout(checkOnce, POLL_MS);
+        })
+        .catch(function () {
+          if (tries >= MAX_TRIES) {
+            title.textContent = 'Something went wrong';
+            showError('Could not reach the server. Your payment may still have gone through, check your result page, or email help@primimath.com with your receipt.');
+            return;
+          }
+          text.textContent = 'Confirming your payment…';
+          setTimeout(checkOnce, POLL_MS);
+        });
+    }
+    checkOnce();
+  }
+})();
+</script>
+</body>
+</html>

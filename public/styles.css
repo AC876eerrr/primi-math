@@ -257,6 +257,16 @@ section.block{padding:64px 0;border-bottom:1px solid var(--border)}
 .result-meta strong{color:var(--text)}
 .cert-box{border:1px solid var(--lime);background:var(--lime-tint-2);padding:20px;margin-top:22px}
 .cert-box h4{font-size:1.1rem;margin-bottom:6px}
+
+/* Detailed score report offer ($4.99, Dec 2026): shown after a contest
+   or mock test is submitted, and next to past mock attempts. Gold
+   treatment so it reads as a paid extra, not part of the free result. */
+.report-offer{border:1px solid var(--gold);background:var(--gold-bg);padding:20px;margin-top:22px;border-radius:10px}
+.report-offer strong{font-size:1.05rem}
+.report-offer p{color:var(--muted);margin:8px 0 14px;font-size:.95rem}
+.report-offer .btn{margin-top:2px}
+.report-offer.owned{border-color:var(--lime);background:var(--lime-tint-2)}
+.report-note{color:var(--danger);margin-top:10px;font-size:.9rem}
 .cert-box p{color:var(--muted);margin-bottom:14px}
 
 /* ---------- Schedule ---------- */
