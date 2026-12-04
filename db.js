@@ -312,6 +312,50 @@ async function ensureReady() {
     );
     const movedEntriesCount = Number((movedEntries && (movedEntries.rowsAffected ?? movedEntries.changes)) || 0);
     if (movedEntriesCount) console.log(`Moved ${movedEntriesCount} contest ${movedEntriesCount === 1 ? 'entry' : 'entries'} 2027-01-16 -> 2027-02-20 (January registrants now February registrants).`);
+    // --- Dec 3, 2026 migration (evening fix 3): rebuild test_sessions FK ---
+    // ROOT CAUSE of the "no such table: main.signups" delete failures.
+    // The live test_sessions table was created when `signups` was the
+    // users table, so its signup_id FK points to signups(id). The signups
+    // table was dropped Nov 30, but CREATE TABLE IF NOT EXISTS never
+    // updated the old definition. Every DELETE FROM test_sessions (in
+    // deleteUserAccount and in the test-account cleanup) then throws
+    // "no such table: main.signups" on live Turso — which is why Anderson
+    // could not remove test accounts himself and why both cleanup
+    // attempts were skipped. Rebuild the table with the FK pointing to
+    // users(id), preserving any rows. Idempotent: after the first run
+    // the FK already points to users, so this is a no-op. Runs BEFORE
+    // the test-account cleanup below, so the cleanup's test_sessions
+    // DELETE works.
+    try {
+      const ts = await client.execute(
+        "SELECT sql FROM sqlite_master WHERE type='table' AND name='test_sessions'"
+      );
+      const tsSql = (ts.rows[0] && ts.rows[0].sql) || '';
+      if (tsSql.includes('REFERENCES signups')) {
+        await client.execute(
+          `CREATE TABLE test_sessions_new (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            signup_id INTEGER UNIQUE NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            started_at TEXT NOT NULL,
+            ends_at TEXT NOT NULL,
+            submitted_at TEXT,
+            answers_json TEXT NOT NULL DEFAULT '{}',
+            score INTEGER,
+            elapsed_seconds INTEGER,
+            prize_disqualified INTEGER NOT NULL DEFAULT 0,
+            created_at TEXT NOT NULL DEFAULT (datetime('now'))
+          )`
+        );
+        await client.execute(
+          'INSERT INTO test_sessions_new (id, signup_id, started_at, ends_at, submitted_at, answers_json, score, elapsed_seconds, prize_disqualified, created_at) SELECT id, signup_id, started_at, ends_at, submitted_at, answers_json, score, elapsed_seconds, prize_disqualified, created_at FROM test_sessions'
+        );
+        await client.execute('DROP TABLE test_sessions');
+        await client.execute('ALTER TABLE test_sessions_new RENAME TO test_sessions');
+        console.log('Rebuilt test_sessions with FK to users(id) (was signups(id)).');
+      }
+    } catch (e) {
+      console.error('test_sessions FK rebuild skipped (site still boots):', e.message);
+    }
     // --- Dec 3, 2026 migration (evening fix 2): delete test accounts ---
     // Anderson asked to delete all test accounts, keeping only the two
     // real students (Evelyn Cheng and Ethan Wang). The organizer "Delete
