@@ -312,6 +312,24 @@ async function ensureReady() {
     );
     const movedEntriesCount = Number((movedEntries && (movedEntries.rowsAffected ?? movedEntries.changes)) || 0);
     if (movedEntriesCount) console.log(`Moved ${movedEntriesCount} contest ${movedEntriesCount === 1 ? 'entry' : 'entries'} 2027-01-16 -> 2027-02-20 (January registrants now February registrants).`);
+    // --- Dec 3, 2026 migration (evening fix 2): delete test accounts ---
+    // Anderson asked to delete all test accounts, keeping only the two
+    // real students (Evelyn Cheng and Ethan Wang). The organizer "Delete
+    // account" button currently errors on live (signups-table bug), so
+    // this one-time boot migration removes the 5 known test accounts via
+    // the existing deleteUserAccount (full cleanup: roster entries, mock
+    // sessions/purchases, cheat events, tokens, test sessions).
+    // Idempotent: after the first run the usernames are gone, so
+    // findUserByUsername returns null. Only these exact usernames are
+    // touched; Evelyn Cheng and Ethan Wang are never deleted here.
+    const TEST_USERNAMES = ['test_kid', 'live_test', 'sg_test', 'sg_test2', 'sg_test3'];
+    for (const uname of TEST_USERNAMES) {
+      const tu = await findUserByUsername(uname);
+      if (tu) {
+        await deleteUserAccount(tu.id);
+        console.log(`Deleted test account '${uname}' (Anderson cleanup).`);
+      }
+    }
     // --- Dec 3, 2026 migration: users gain country + state ---
     // Signup now asks for country and state instead of a student email.
     // Idempotent: after the first run both columns exist, so this is a
