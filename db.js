@@ -327,13 +327,25 @@ async function ensureReady() {
     // (Dec 3, 9:00 PM: this migration threw on live and took the whole
     // DB down — "no such table: main.signups" — so boot must continue
     // even if a test account cannot be deleted.)
+    // NOTE (Dec 3, 9:11 PM): the first version used deleteUserAccount
+    // (which runs a client.batch transaction) and it threw the same
+    // "no such table: main.signups" error on live Turso, so the cleanup
+    // was skipped and the test accounts stayed. This version deletes
+    // with plain single statements (no batch) so each step is isolated
+    // and a failure names the exact table.
     try {
       for (const uname of TEST_USERNAMES) {
         const tu = await findUserByUsername(uname);
-        if (tu) {
-          await deleteUserAccount(tu.id);
-          console.log(`Deleted test account '${uname}' (Anderson cleanup).`);
-        }
+        if (!tu) continue;
+        const uid = tu.id;
+        await client.execute({ sql: 'DELETE FROM cheat_events WHERE signup_id = ?', args: [uid] });
+        await client.execute({ sql: 'DELETE FROM test_sessions WHERE signup_id = ?', args: [uid] });
+        await client.execute({ sql: 'DELETE FROM mock_sessions WHERE signup_id = ? OR username = ?', args: [uid, uname] });
+        await client.execute({ sql: 'DELETE FROM mock_purchases WHERE signup_id = ? OR username = ?', args: [uid, uname] });
+        await client.execute({ sql: 'DELETE FROM email_tokens WHERE user_id = ?', args: [uid] });
+        await client.execute({ sql: 'DELETE FROM contest_entries WHERE user_id = ?', args: [uid] });
+        await client.execute({ sql: 'DELETE FROM users WHERE id = ?', args: [uid] });
+        console.log(`Deleted test account '${uname}' (Anderson cleanup).`);
       }
     } catch (e) {
       console.error('Test-account cleanup skipped (site still boots):', e.message);
