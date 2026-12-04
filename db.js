@@ -323,12 +323,20 @@ async function ensureReady() {
     // findUserByUsername returns null. Only these exact usernames are
     // touched; Evelyn Cheng and Ethan Wang are never deleted here.
     const TEST_USERNAMES = ['test_kid', 'live_test', 'sg_test', 'sg_test2', 'sg_test3'];
-    for (const uname of TEST_USERNAMES) {
-      const tu = await findUserByUsername(uname);
-      if (tu) {
-        await deleteUserAccount(tu.id);
-        console.log(`Deleted test account '${uname}' (Anderson cleanup).`);
+    // Wrapped in try/catch: a cleanup failure must never break boot.
+    // (Dec 3, 9:00 PM: this migration threw on live and took the whole
+    // DB down — "no such table: main.signups" — so boot must continue
+    // even if a test account cannot be deleted.)
+    try {
+      for (const uname of TEST_USERNAMES) {
+        const tu = await findUserByUsername(uname);
+        if (tu) {
+          await deleteUserAccount(tu.id);
+          console.log(`Deleted test account '${uname}' (Anderson cleanup).`);
+        }
       }
+    } catch (e) {
+      console.error('Test-account cleanup skipped (site still boots):', e.message);
     }
     // --- Dec 3, 2026 migration: users gain country + state ---
     // Signup now asks for country and state instead of a student email.
@@ -349,23 +357,31 @@ async function ensureReady() {
     // legacy rows) and give each migrated user a contest entry for the
     // current contest, then drop the old table. Idempotent: after the
     // first run there is no `signups` table left, so this is a no-op.
-    const signupCols = await tableColumns('signups');
-    if (signupCols.length) {
-      const divisionExpr = signupCols.includes('division')
-        ? 'division'
-        : "CASE WHEN grade <= 5 THEN 'division-1' ELSE 'division-2' END";
-      await client.execute(
-        `INSERT OR IGNORE INTO users (username, password_hash, student_name, grade, division, parent_email, student_email, created_at)
-         SELECT username, password_hash, student_name, grade, ${divisionExpr}, email, '', created_at FROM signups`
-      );
-      const contestKey = await getContestKey();
-      await client.execute(
-        `INSERT OR IGNORE INTO contest_entries (user_id, contest_key)
-         SELECT u.id, ? FROM users u JOIN signups s ON s.username = u.username`,
-        [contestKey]
-      );
-      await client.execute('DROP TABLE signups');
-      console.log('Migrated signups -> users + contest_entries.');
+    // Wrapped in try/catch (Dec 3, 2026): on live Turso the
+    // PRAGMA table_info check can report the table as present even when
+    // it is gone, so the INSERT below throws "no such table: main.signups"
+    // and must never break boot.
+    try {
+      const signupCols = await tableColumns('signups');
+      if (signupCols.length) {
+        const divisionExpr = signupCols.includes('division')
+          ? 'division'
+          : "CASE WHEN grade <= 5 THEN 'division-1' ELSE 'division-2' END";
+        await client.execute(
+          `INSERT OR IGNORE INTO users (username, password_hash, student_name, grade, division, parent_email, student_email, created_at)
+           SELECT username, password_hash, student_name, grade, ${divisionExpr}, email, '', created_at FROM signups`
+        );
+        const contestKey = await getContestKey();
+        await client.execute(
+          `INSERT OR IGNORE INTO contest_entries (user_id, contest_key)
+           SELECT u.id, ? FROM users u JOIN signups s ON s.username = u.username`,
+          [contestKey]
+        );
+        await client.execute('DROP TABLE signups');
+        console.log('Migrated signups -> users + contest_entries.');
+      }
+    } catch (e) {
+      console.error('Signups migration skipped (site still boots):', e.message);
     }
     const problemCols = await tableColumns('problems');
     if (problemCols.length && !problemCols.includes('division')) {
