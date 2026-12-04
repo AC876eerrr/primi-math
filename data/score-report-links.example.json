@@ -1,0 +1,36 @@
+// Example Stripe Payment Link for the Detailed Score Report.
+// Copy this file to score-report-links.json and replace the value with
+// the real Payment Link URL (from the Stripe dashboard:
+// Products > Payment Links > Create payment link).
+//   cp data/score-report-links.example.json data/score-report-links.json
+//
+// The score report needs ONE link only, not one per test:
+//   - 1 x $4.99, the report: "report" (every contest report and every
+//     mock-test report, any test, any version)
+//
+// Why one link is enough: the buy endpoint carries the report key in
+// the checkout's client_reference_id ("username|reportKey"), so the
+// Stripe webhook knows which report the payment buys. One link covers
+// every contest (Feb, Aug, Nov) and every mock test forever, no new
+// link is ever needed for a new contest or a new mock version.
+//
+// Rules:
+// - Only https://buy.stripe.com/... or https://checkout.stripe.com/...
+//   URLs are accepted; anything else is ignored (the report offer stays
+//   on "Payment setup is coming soon").
+// - The Payment Link's "After payment" confirmation page MUST point at:
+//     <BASE_URL>/report-success.html
+//   e.g. https://primimath.com/report-success.html
+//   with NO query string (the pending report key is kept in the
+//   buyer's portal session). Do NOT use mock-success.html here.
+// - With no entry here, the report cannot be bought: its offer shows
+//   "Payment setup is coming soon" and no charge can happen.
+// - Links are read fresh on every buy request, so adding a link takes
+//   effect without restarting the server.
+// - Do NOT commit score-report-links.json (it is git-ignored). Only
+//   this example file is committed.
+// - On Render, the link can instead be set as the SCORE_REPORT_LINKS_JSON
+//   environment variable (same JSON, env var wins over the file).
+{
+  "report": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK"
+}
