@@ -6,11 +6,11 @@
 // Safe to run any time: when today has not passed the current contest date
 // it changes nothing.
 //
-// What rollover wipes (Nov 30, 2026): ONLY the per-month contest data —
+// What rollover wipes (Nov 30, 2026): ONLY the per-contest data —
 // problems, cheat_events, test_sessions and contest_entries (the roster).
 // It NEVER touches users (permanent accounts) or mock_purchases /
 // mock_sessions, so a student keeps their login and every mock test
-// they paid for across months. The organizer "Start the next contest"
+// they paid for across contests. The organizer "Start the next contest"
 // button runs the same wipe via advanceContest().
 const db = require('../db');
 const schedule = require('../schedule');
@@ -51,7 +51,7 @@ async function main() {
   if (result.rolledOver) {
     console.log(`Rolled over to contest ${result.contestDate}. Problems, contest entries, sessions and cheat events were wiped.`);
     console.log('Accounts and mock purchases were kept.');
-    console.log('Load next month\'s problems with: node scripts/load-problems.js data/problems-YYYY-MM.json');
+    console.log('Load next contest\'s problems with: node scripts/load-problems.js data/problems-YYYY-MM.json');
   } else {
     console.log(`No rollover needed. Current contest is ${result.contestDate} (today ${result.today}).`);
   }
