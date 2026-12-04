@@ -299,6 +299,19 @@ async function ensureReady() {
     );
     const movedCount = Number((moved && (moved.rowsAffected ?? moved.changes)) || 0);
     if (movedCount) console.log('Moved contest_key 2027-01-16 -> 2027-02-20 (January contest cancelled, problems kept).');
+    // --- Dec 3, 2026 migration (evening fix): move contest ENTRIES too ---
+    // The key migration above moved the contest date, but the roster rows
+    // (contest_entries) still said '2027-01-16', so the organizer roster
+    // (which reads entries for the current key) showed 0 students — Ethan
+    // Wang and every other January registrant vanished from the list even
+    // though their accounts were never deleted. Move those rows to
+    // '2027-02-20' so January registrants are now February registrants.
+    // Idempotent: after the first run no rows are left on '2027-01-16'.
+    const movedEntries = await client.execute(
+      "UPDATE contest_entries SET contest_key = '2027-02-20' WHERE contest_key = '2027-01-16'"
+    );
+    const movedEntriesCount = Number((movedEntries && (movedEntries.rowsAffected ?? movedEntries.changes)) || 0);
+    if (movedEntriesCount) console.log(`Moved ${movedEntriesCount} contest ${movedEntriesCount === 1 ? 'entry' : 'entries'} 2027-01-16 -> 2027-02-20 (January registrants now February registrants).`);
     // --- Dec 3, 2026 migration: users gain country + state ---
     // Signup now asks for country and state instead of a student email.
     // Idempotent: after the first run both columns exist, so this is a
