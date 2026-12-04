@@ -379,8 +379,11 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 .sponsor-logo{height:34px;width:auto;background:#fff;padding:6px 10px;border-radius:8px}
 
 /* Hero sponsor row (Dec 3, 2026): same AoPS chip as the Prizes section,
-   plus the champion prize in normal case so it reads as a sentence. */
-.hero-sponsor{margin:18px 0 4px}
+   plus the champion prize in normal case so it reads as a sentence.
+   justify-content:center: the hero is text-align:center, but
+   .sponsor-row is display:flex, which defaults to left-aligned, so on
+   wide screens the row hugged the left edge. (Dec 3, 2026 fix.) */
+.hero-sponsor{margin:18px 0 4px;justify-content:center}
 .hero-sponsor .hero-sponsor-text{text-transform:none;letter-spacing:0;font-size:1rem;color:var(--text)}
 
 /* ---------- Sticky header: topbar + site nav move together ---------- */
