@@ -108,6 +108,7 @@ const SCHEMA = [
     ends_at TEXT NOT NULL,
     submitted_at TEXT,
     answers_json TEXT NOT NULL DEFAULT '{}',
+    answer_times_json TEXT NOT NULL DEFAULT '{}',
     score INTEGER,
     elapsed_seconds INTEGER,
     prize_disqualified INTEGER NOT NULL DEFAULT 0,
@@ -157,6 +158,23 @@ const SCHEMA = [
     purchased_at TEXT NOT NULL DEFAULT (datetime('now')),
     UNIQUE (username, mock_test_id, version)
   )`,
+  // ---- Detailed Score Reports (paid, $4.99 per report; Dec 2026) ----
+  // One purchase covers ONE test: one contest attempt or one mock
+  // attempt. report_key is 'contest-2027-02-20' for a contest report
+  // or 'mock-d1-m1-2026-12-a42' for mock attempt 42. Purchases are
+  // recorded ONLY by the Stripe webhook (POST /api/stripe/webhook),
+  // exactly like mock purchases; the confirm endpoint is check-only.
+  // Rollover never touches this table: a bought report stays readable.
+  `CREATE TABLE IF NOT EXISTS report_purchases (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    signup_id INTEGER,
+    username TEXT NOT NULL,
+    report_key TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'purchased',
+    stripe_payment_link TEXT NOT NULL DEFAULT '',
+    purchased_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE (username, report_key)
+  )`,
   `CREATE TABLE IF NOT EXISTS mock_sessions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     signup_id INTEGER,
@@ -167,6 +185,7 @@ const SCHEMA = [
     ends_at TEXT NOT NULL,
     submitted_at TEXT,
     answers_json TEXT NOT NULL DEFAULT '{}',
+    answer_times_json TEXT NOT NULL DEFAULT '{}',
     score INTEGER,
     elapsed_seconds INTEGER,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
@@ -563,6 +582,23 @@ async function ensureReady() {
       // catalog and the shop still work, only old reviews stay wrong.
       console.error('Legacy mock catalog migration skipped:', e.message);
     }
+    // --- Dec 3, 2026 migration: per-question answer times for score reports ---
+    // Sessions store only a TOTAL elapsed time, so a report cannot say
+    // how long a student spent on each question. From now on the
+    // answers endpoints record the first time each question is answered
+    // (answer_times_json: {questionNumber: ISO timestamp}); the report
+    // derives per-question durations from those timestamps. Sessions
+    // recorded before this change keep answer_times_json empty and the
+    // report shows total time only, never invented per-question times.
+    // Idempotent: after the first run both columns exist.
+    const testSessionCols = await tableColumns('test_sessions');
+    if (testSessionCols.length && !testSessionCols.includes('answer_times_json')) {
+      await client.execute("ALTER TABLE test_sessions ADD COLUMN answer_times_json TEXT NOT NULL DEFAULT '{}'");
+    }
+    const mockSessionCols2 = await tableColumns('mock_sessions');
+    if (mockSessionCols2.length && !mockSessionCols2.includes('answer_times_json')) {
+      await client.execute("ALTER TABLE mock_sessions ADD COLUMN answer_times_json TEXT NOT NULL DEFAULT '{}'");
+    }
     ready = true;
     console.log(`Database ready — ${backendLabel}`);
   } catch (e) {
@@ -744,6 +780,7 @@ async function deleteUserAccount(userId) {
     { sql: 'DELETE FROM test_sessions WHERE signup_id = ?', args: [userId] },
     { sql: 'DELETE FROM mock_sessions WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
     { sql: 'DELETE FROM mock_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
+    { sql: 'DELETE FROM report_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
     { sql: 'DELETE FROM email_tokens WHERE user_id = ?', args: [userId] },
     { sql: 'DELETE FROM contest_entries WHERE user_id = ?', args: [userId] },
     { sql: 'DELETE FROM users WHERE id = ?', args: [userId] },
@@ -1207,13 +1244,68 @@ async function submitMockSession(sessionId, answersJson, score, elapsedSeconds) 
 async function getMockAttempts(username, mockTestId, version) {
   if (version) {
     return getAll(
-      "SELECT id, submitted_at AS submittedAt, score, elapsed_seconds AS elapsedSeconds FROM mock_sessions WHERE username = ? AND mock_test_id = ? AND version = ? AND submitted_at IS NOT NULL ORDER BY id DESC",
+      "SELECT id, version, submitted_at AS submittedAt, score, elapsed_seconds AS elapsedSeconds FROM mock_sessions WHERE username = ? AND mock_test_id = ? AND version = ? AND submitted_at IS NOT NULL ORDER BY id DESC",
       [username, mockTestId, version]
     );
   }
   return getAll(
-    "SELECT id, submitted_at AS submittedAt, score, elapsed_seconds AS elapsedSeconds FROM mock_sessions WHERE username = ? AND mock_test_id = ? AND submitted_at IS NOT NULL ORDER BY id DESC",
+    "SELECT id, version, submitted_at AS submittedAt, score, elapsed_seconds AS elapsedSeconds FROM mock_sessions WHERE username = ? AND mock_test_id = ? AND submitted_at IS NOT NULL ORDER BY id DESC",
     [username, mockTestId]
+  );
+}
+
+// ---- Detailed Score Report purchases ($4.99 per report; Dec 2026) ----
+// One purchase covers ONE test (one contest attempt or one mock
+// attempt). report_key is 'contest-2027-02-20' or
+// 'mock-d1-m1-2026-12-a42'. Recorded ONLY by the Stripe webhook.
+async function recordReportPurchase(signupId, username, reportKey, stripePaymentLink) {
+  await run(
+    `INSERT INTO report_purchases (signup_id, username, report_key, stripe_payment_link)
+     VALUES (?, ?, ?, ?)
+     ON CONFLICT(username, report_key) DO UPDATE SET status = 'purchased', purchased_at = datetime('now')`,
+    [signupId || null, username, reportKey, stripePaymentLink || '']
+  );
+  return findReportPurchase(username, reportKey);
+}
+async function findReportPurchase(username, reportKey) {
+  return (await getOne('SELECT * FROM report_purchases WHERE username = ? AND report_key = ?', [username, reportKey])) || null;
+}
+async function hasReportPurchase(username, reportKey) {
+  const row = await findReportPurchase(username, reportKey);
+  return !!(row && row.status === 'purchased');
+}
+
+// Per-question answer times (first time each question was answered),
+// recorded by the answers endpoints so score reports can show real
+// per-question durations. Only sets timestamps for questions that do
+// not have one yet; changing an answer does not move its timestamp.
+async function updateSessionAnswerTimes(sessionId, timesJson) {
+  await run('UPDATE test_sessions SET answer_times_json = ? WHERE id = ?', [timesJson, sessionId]);
+}
+async function updateMockSessionAnswerTimes(sessionId, timesJson) {
+  await run('UPDATE mock_sessions SET answer_times_json = ? WHERE id = ?', [timesJson, sessionId]);
+}
+
+// All submitted contest sessions in one division (for report rank,
+// percentile and division averages). answers_json is included so the
+// per-topic division averages are computed from real answers.
+async function getSubmittedContestSessions(division) {
+  return getAll(
+    `SELECT t.id, t.score, t.elapsed_seconds AS elapsedSeconds, t.answers_json AS answersJson
+     FROM test_sessions t
+     JOIN users s ON s.id = t.signup_id
+     WHERE t.submitted_at IS NOT NULL
+       AND (s.division = ? OR (s.division IS NULL AND
+            CASE WHEN s.grade <= 5 THEN 'division-1' ELSE 'division-2' END = ?))`,
+    [division, division]
+  );
+}
+// All submitted sessions for one mock test + version (same purpose).
+async function getSubmittedMockSessions(mockTestId, version) {
+  return getAll(
+    `SELECT id, username, score, elapsed_seconds AS elapsedSeconds, answers_json AS answersJson
+     FROM mock_sessions WHERE mock_test_id = ? AND version = ? AND submitted_at IS NOT NULL`,
+    [mockTestId, version]
   );
 }
 
@@ -1314,6 +1406,13 @@ module.exports = {
   updateMockSessionAnswers,
   submitMockSession,
   getMockAttempts,
+  recordReportPurchase,
+  findReportPurchase,
+  hasReportPurchase,
+  updateSessionAnswerTimes,
+  updateMockSessionAnswerTimes,
+  getSubmittedContestSessions,
+  getSubmittedMockSessions,
   findSessionBySignup,
   createTestSession,
   updateSessionAnswers,
