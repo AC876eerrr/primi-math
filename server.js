@@ -193,7 +193,7 @@ async function autoSubmit(sess, user) {
 // passed the current contest date, wipe the contest data and advance
 // contest_key to the next contest date. Idempotent — running twice changes
 // nothing the second time, and it never runs before the first contest
-// (contest_key starts at 2027-01-16 and schedule.js enforces the floor).
+// (contest_key starts at 2027-02-20 and schedule.js enforces the floor).
 async function maybeRollover() {
   return runRollover(schedule.today());
 }
@@ -498,9 +498,10 @@ async function main() {
       const studentName = String(body.studentName || '').trim();
       const grade = Number(body.grade);
       const parentEmail = String(body.parentEmail || '').trim();
-      const studentEmail = String(body.studentEmail || '').trim();
       const birthdate = String(body.birthdate || '').trim();
       const school = String(body.school || '').trim();
+      const country = String(body.country || '').trim();
+      const state = String(body.state || '').trim();
       const username = String(body.username || '').trim();
       const password = String(body.password || '');
       const nameParts = studentName.split(/\s+/).filter(Boolean);
@@ -513,12 +514,6 @@ async function main() {
       if (!EMAIL_RE.test(parentEmail)) {
         return fail(res, 400, 'Parent email: please enter a valid email address.');
       }
-      if (!EMAIL_RE.test(studentEmail)) {
-        return fail(res, 400, 'Student email: please enter a valid email address.');
-      }
-      if (parentEmail.toLowerCase() === studentEmail.toLowerCase()) {
-        return fail(res, 400, 'Parent and student email must be different. Please use a different email address for the student.');
-      }
       if (!birthdate || ageOnDate(birthdate, await db.getContestKey()) == null) {
         return fail(res, 400, 'Birthdate: please enter a valid date.');
       }
@@ -528,6 +523,12 @@ async function main() {
       }
       if (school.length < 1 || school.length > 120) {
         return fail(res, 400, 'School: please enter your school name (homeschoolers can type "Homeschool").');
+      }
+      if (country.length < 1 || country.length > 80) {
+        return fail(res, 400, 'Country: please enter your country.');
+      }
+      if (state.length < 1 || state.length > 80) {
+        return fail(res, 400, 'State: please enter your state, province, or region.');
       }
       if (!USERNAME_RE.test(username)) {
         return fail(res, 400, 'Username must be 3-20 characters: lowercase letters, numbers, and underscores only.');
@@ -542,7 +543,7 @@ async function main() {
         const hash = await bcrypt.hash(password, 10);
         // Grade maps to a division: grades 3-5 -> Division 1, 6-8 -> Division 2.
         const division = db.divisionForGrade(grade);
-        const user = await db.createUser(studentName, grade, division, parentEmail, studentEmail, birthdate, school, username, hash);
+        const user = await db.createUser(studentName, grade, division, parentEmail, birthdate, school, country, state, username, hash);
         await db.registerForContest(user.id, contestDate);
         // Emails are best-effort: registration succeeds even if mail is
         // down or not configured yet — the parent can ask for a new
@@ -556,7 +557,7 @@ async function main() {
           ...email.parentConfirmationEmail({ studentName, confirmUrl }),
         }).catch(() => {});
         email.sendMail({
-          to: [parentEmail, studentEmail],
+          to: parentEmail,
           bcc: email.REGISTRATION_BCC,
           ...email.registrationDetailsEmail({
             studentName, grade, divisionLabel, username,
@@ -1605,6 +1606,8 @@ async function main() {
             grade: s.grade,
             division,
             school: s.school || '',
+            country: s.country || '',
+            state: s.state || '',
             parentEmail: s.parent_email,
             studentEmail: s.student_email,
             email: s.parent_email,

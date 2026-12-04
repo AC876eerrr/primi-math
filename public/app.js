@@ -1,7 +1,7 @@
 'use strict';
 /* Primi Math — landing page, testing portal, organizer panel.
    All contest data comes from /api. Dates are formatted from the API
-   response or computed with the 3rd-Saturday Aug–May rule (skip Jun/Jul). */
+   response or computed with the 3rd-Saturday Feb/Aug/Nov quarterly rule. */
 
 const $ = (sel, root) => (root || document).querySelector(sel);
 const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
@@ -11,7 +11,7 @@ const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /* The earliest contest date the schedule may ever show. */
-const SCHEDULE_FLOOR = '2027-01-16';
+const SCHEDULE_FLOOR = '2027-02-20';
 
 const state = {
   settings: null,
@@ -175,7 +175,7 @@ function startCountdown() {
   countdownTimerId = setInterval(tick, 1000);
 }
 
-/* ---------- season schedule (3rd Saturday, Aug–May, skip Jun/Jul) ---------- */
+/* ---------- season schedule (3rd Saturday of Feb, Aug, Nov only) ---------- */
 function thirdSaturday(year, monthZeroBased) {
   const first = new Date(year, monthZeroBased, 1);
   const firstSat = 1 + ((6 - first.getDay()) % 7);
@@ -192,7 +192,7 @@ function upcomingContestDates(count) {
   let y = earliest.getFullYear();
   let m = earliest.getMonth();
   while (out.length < count) {
-    if (m !== 5 && m !== 6) { // skip June and July
+    if (m === 1 || m === 7 || m === 10) { // contests only in Feb, Aug, Nov
       const d = thirdSaturday(y, m);
       if (d >= earliest) out.push(d);
     }
@@ -225,9 +225,10 @@ function saveDraft() {
     studentName: $('#reg-name').value,
     grade: (document.querySelector('input[name="grade"]:checked') || {}).value || '',
     parentEmail: $('#reg-parent-email').value,
-    studentEmail: $('#reg-student-email').value,
     birthdate: $('#reg-birthdate').value,
     school: $('#reg-school').value,
+    country: $('#reg-country').value,
+    state: $('#reg-state').value,
     username: $('#reg-username').value,
   };
   try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch (e) { /* storage unavailable */ }
@@ -238,9 +239,10 @@ function restoreDraft() {
   if (d.studentName) $('#reg-name').value = d.studentName;
   if (d.parentEmail) $('#reg-parent-email').value = d.parentEmail;
   else if (d.email) $('#reg-parent-email').value = d.email; // old single-email draft
-  if (d.studentEmail) $('#reg-student-email').value = d.studentEmail;
   if (d.birthdate) $('#reg-birthdate').value = d.birthdate;
   if (d.school) $('#reg-school').value = d.school;
+  if (d.country) $('#reg-country').value = d.country;
+  if (d.state) $('#reg-state').value = d.state;
   if (d.username) $('#reg-username').value = d.username;
   if (d.grade) {
     const radio = document.querySelector('input[name="grade"][value="' + d.grade + '"]');
@@ -261,7 +263,7 @@ function setFieldError(fieldId, errId, message) {
 }
 
 function clearRegisterErrors() {
-  ['name', 'grade', 'parent-email', 'student-email', 'birthdate', 'school', 'username', 'password'].forEach((f) => setFieldError('reg-' + f, 'err-' + f, ''));
+  ['name', 'grade', 'parent-email', 'birthdate', 'school', 'country', 'state', 'username', 'password'].forEach((f) => setFieldError('reg-' + f, 'err-' + f, ''));
   const fe = $('#register-form-error');
   fe.textContent = '';
   fe.classList.remove('show');
@@ -282,9 +284,10 @@ async function handleRegisterSubmit(event) {
   const gradeEl = document.querySelector('input[name="grade"]:checked');
   const grade = gradeEl ? Number(gradeEl.value) : null;
   const parentEmail = $('#reg-parent-email').value.trim();
-  const studentEmail = $('#reg-student-email').value.trim();
   const birthdate = $('#reg-birthdate').value;
   const school = $('#reg-school').value.trim();
+  const country = $('#reg-country').value.trim();
+  const state = $('#reg-state').value.trim();
   const username = $('#reg-username').value.trim();
   const password = $('#reg-password').value;
 
@@ -299,14 +302,6 @@ async function handleRegisterSubmit(event) {
     setFieldError('reg-parent-email', 'err-parent-email', 'Please enter a valid parent email address.');
     firstBad = firstBad || 'reg-parent-email';
   }
-  if (!EMAIL_RE.test(studentEmail)) {
-    setFieldError('reg-student-email', 'err-student-email', 'Please enter a valid student email address.');
-    firstBad = firstBad || 'reg-student-email';
-  }
-  if (EMAIL_RE.test(parentEmail) && EMAIL_RE.test(studentEmail) && parentEmail.toLowerCase() === studentEmail.toLowerCase()) {
-    setFieldError('reg-student-email', 'err-student-email', 'Parent and student email must be different. Please use a different email address for the student.');
-    firstBad = firstBad || 'reg-student-email';
-  }
   if (!birthdate) {
     setFieldError('reg-birthdate', 'err-birthdate', 'Please enter your birthdate.');
     firstBad = firstBad || 'reg-birthdate';
@@ -314,6 +309,14 @@ async function handleRegisterSubmit(event) {
   if (!school) {
     setFieldError('reg-school', 'err-school', 'Please enter your school name (homeschoolers can type "Homeschool").');
     firstBad = firstBad || 'reg-school';
+  }
+  if (!country) {
+    setFieldError('reg-country', 'err-country', 'Please enter your country.');
+    firstBad = firstBad || 'reg-country';
+  }
+  if (!state) {
+    setFieldError('reg-state', 'err-state', 'Please enter your state, province, or region.');
+    firstBad = firstBad || 'reg-state';
   }
   if (!USERNAME_RE.test(username)) {
     setFieldError('reg-username', 'err-username', 'Username must be 3 to 20 characters: lowercase letters, numbers and underscores only.');
@@ -331,7 +334,7 @@ async function handleRegisterSubmit(event) {
   try {
     const { status, data } = await api('/api/register', {
       method: 'POST',
-      body: JSON.stringify({ studentName: name, grade, parentEmail, studentEmail, birthdate, school, username, password }),
+      body: JSON.stringify({ studentName: name, grade, parentEmail, birthdate, school, country, state, username, password }),
     });
     if (status === 201 || data.ok) {
       try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ }
@@ -350,10 +353,11 @@ async function handleRegisterSubmit(event) {
     let target = null;
     if (lower.indexOf('username') !== -1) { setFieldError('reg-username', 'err-username', message); target = 'reg-username'; }
     else if (lower.indexOf('parent email') !== -1) { setFieldError('reg-parent-email', 'err-parent-email', message); target = 'reg-parent-email'; }
-    else if (lower.indexOf('student email') !== -1) { setFieldError('reg-student-email', 'err-student-email', message); target = 'reg-student-email'; }
     else if (lower.indexOf('email') !== -1) { setFieldError('reg-parent-email', 'err-parent-email', message); target = 'reg-parent-email'; }
     else if (lower.indexOf('birthdate') !== -1) { setFieldError('reg-birthdate', 'err-birthdate', message); target = 'reg-birthdate'; }
     else if (lower.indexOf('school') !== -1) { setFieldError('reg-school', 'err-school', message); target = 'reg-school'; }
+    else if (lower.indexOf('country') !== -1) { setFieldError('reg-country', 'err-country', message); target = 'reg-country'; }
+    else if (lower.indexOf('state') !== -1) { setFieldError('reg-state', 'err-state', message); target = 'reg-state'; }
     else if (lower.indexOf('password') !== -1) { setFieldError('reg-password', 'err-password', message); target = 'reg-password'; }
     else if (lower.indexOf('grade') !== -1) {
       const err = $('#err-grade'); err.textContent = message; err.classList.add('show'); target = 'reg-name';
@@ -1490,7 +1494,7 @@ async function loadRoster() {
       + '<div class="stat"><div class="stat-num">' + rows.length + '</div><div class="stat-lbl">Total registered</div></div>'
       + '<div class="stat"><div class="stat-num">' + dupCount + '</div><div class="stat-lbl">Possible duplicates</div></div>';
     if (!rows.length) {
-      body.innerHTML = '<tr><td colspan="10" class="muted">No sign-ups yet.</td></tr>';
+      body.innerHTML = '<tr><td colspan="11" class="muted">No sign-ups yet.</td></tr>';
       return;
     }
     const sorted = rows.slice().sort((a, b) => {
@@ -1505,11 +1509,12 @@ async function loadRoster() {
       const violations = (r.violations != null ? r.violations : (r.violationCount != null ? r.violationCount : (r.test && r.test.violations) || 0));
       tr.innerHTML = '<td>' + esc(r.studentName || r.name || '') + '</td>'
         + '<td>' + esc(r.grade) + '</td>'
-        + '<td>' + esc(r.division === 'division-1' ? 'Division 1' : r.division === 'division-2' ? 'Division 2' : 'Unknown') + '</td>'        
-         + '<td>' + esc(r.school || '') + '</td>'
+        + '<td>' + esc(r.division === 'division-1' ? 'Division 1' : r.division === 'division-2' ? 'Division 2' : 'Unknown') + '</td>'
+        + '<td>' + esc(r.school || '') + '</td>'
         + '<td>@' + esc(r.username || '') + '</td>'
-        + '<td>' + esc(r.parentEmail || r.email || '') + (r.parentEmailConfirmed ? '<br><span class="flag-ok">Parent email confirmed</span>' : '<br><span class="flag-noprizes">Parent email not confirmed</span>') + (r.auditFlagged ? '<br><span class="flag-noprizes">Audit flagged</span>' : '') + ((r.duplicateFlags || []).map((f) => '<br><span class="flag-noprizes">' + esc(dupLabel(f)) + '</span>').join('')) + '</td>' 
-         + '<td>' + esc(r.studentEmail || '') + '</td>'
+        + '<td>' + esc(r.parentEmail || r.email || '') + (r.parentEmailConfirmed ? '<br><span class="flag-ok">Parent email confirmed</span>' : '<br><span class="flag-noprizes">Parent email not confirmed</span>') + (r.auditFlagged ? '<br><span class="flag-noprizes">Audit flagged</span>' : '') + ((r.duplicateFlags || []).map((f) => '<br><span class="flag-noprizes">' + esc(dupLabel(f)) + '</span>').join('')) + '</td>'
+        + '<td>' + esc(r.country || '') + '</td>'
+        + '<td>' + esc(r.state || '') + '</td>'
         + '<td>' + esc(status) + '</td>'
         + '<td>' + esc(violations) + '</td>'
         + '<td><button type="button" class="btn dark small" data-cert-id="' + esc(r.id) + '">Certificate</button> '
@@ -1548,7 +1553,7 @@ async function loadRoster() {
       });
     });
   } catch (e) {
-    body.innerHTML = '<tr><td colspan="10" class="muted">Could not load the roster.</td></tr>';
+    body.innerHTML = '<tr><td colspan="11" class="muted">Could not load the roster.</td></tr>';
   }
 }
 
@@ -1981,7 +1986,7 @@ function init() {
   initSiteNav();
   // Registration draft
   restoreDraft();
-  ['reg-name', 'reg-parent-email', 'reg-student-email', 'reg-birthdate', 'reg-school', 'reg-username'].forEach((id) => {
+  ['reg-name', 'reg-parent-email', 'reg-birthdate', 'reg-school', 'reg-country', 'reg-state', 'reg-username'].forEach((id) => {
     document.getElementById(id).addEventListener('input', saveDraft);
   });
   $$('input[name="grade"]').forEach((r) => r.addEventListener('change', saveDraft));
