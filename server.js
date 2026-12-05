@@ -724,6 +724,7 @@ async function main() {
       number: p.problemNumber,
       prompt: p.prompt,
       options: JSON.parse(p.optionsJson),
+      diagram: p.diagram || '',
     }));
   }
 
@@ -888,6 +889,7 @@ async function main() {
       number: p.problemNumber,
       prompt: p.prompt,
       options: JSON.parse(p.optionsJson),
+      diagram: p.diagram || '',
     }));
   }
 
@@ -901,6 +903,7 @@ async function main() {
         yourAnswer,
         correctAnswer: p.correctAnswer,
         working: p.working || '',
+        diagram: p.diagram || '',
         correct: yourAnswer === p.correctAnswer,
       };
     });
@@ -1357,6 +1360,7 @@ async function main() {
           options: JSON.parse(p.optionsJson),
           correctAnswer: p.correctAnswer,
           working: p.working || '',
+          diagram: p.diagram || '',
           // answers_json stores the option text the student chose.
           yourAnswer: answers[String(p.problemNumber)] || null,
         })),
@@ -1673,6 +1677,7 @@ async function main() {
           prompt: p.prompt,
           options: JSON.parse(p.optionsJson),
           correctAnswer: p.correctAnswer,
+          diagram: p.diagram || '',
         });
       }
       res.json({
@@ -1716,7 +1721,7 @@ async function main() {
           await db.deleteProblem(p.division, p.problemNumber);
           deleted++;
         } else {
-          await db.upsertProblem(p.division, p.problemNumber, prompt, p.options, p.correctAnswer);
+          await db.upsertProblem(p.division, p.problemNumber, prompt, p.options, p.correctAnswer, p.diagram || '');
           upserted++;
         }
       }
