@@ -1,0 +1,1015 @@
+{
+  "division": "division-2",
+  "grades": [
+    6,
+    7,
+    8
+  ],
+  "tests": [
+    {
+      "testNumber": 1,
+      "title": "Division 2 Mock Test 1",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "What is the largest number of integers that can be chosen from 1, 2, 3, …, 20 so that no chosen number is exactly twice another chosen number?",
+          "options": [
+            "14",
+            "13",
+            "15",
+            "16"
+          ],
+          "correctAnswer": "14",
+          "working": "Split 1 through 20 into chains by doubling the odd part: 1, 2, 4, 8, 16 and 3, 6, 12 and 5, 10, 20 and 7, 14 and 9, 18, plus the singletons 11, 13, 15, 17, 19. From a chain of length L at most the ceiling of L/2 numbers can be taken, giving 3 + 2 + 2 + 1 + 1 + 5 = 14.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "What is the sum of all the digits used when the integers 1 through 100 are written out?",
+          "options": [
+            "900",
+            "902",
+            "901",
+            "910"
+          ],
+          "correctAnswer": "901",
+          "working": "The digit sums of the numbers 1 to 99 total 900, since each of the units and tens places contributes 45 x 10 = 450. Adding the digit sum of 100, which is 1, gives 901.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "A kangaroo starts at 0 on the number line. Its first hop has length 1, its second has length 2, its third has length 3, and so on; before each hop it chooses whether to hop left or right. What is the fewest number of hops after which it can land exactly on 2026?",
+          "options": [
+            "63",
+            "64",
+            "65",
+            "66"
+          ],
+          "correctAnswer": "64",
+          "working": "The sum 1 + 2 + ... + 63 = 2016 is short of 2026, while 1 + 2 + ... + 64 = 2080 exceeds it by 54, an even number. So after 64 hops the kangaroo can choose directions to land exactly on 2026, and no fewer hops can reach that far.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "A long strip of paper is folded in half four times, each time bringing the right end onto the left end. The folded strip is then cut once, straight across, exactly halfway between its two ends. Into how many pieces does the strip fall when it is unfolded?",
+          "options": [
+            "16",
+            "18",
+            "32",
+            "17"
+          ],
+          "correctAnswer": "17",
+          "working": "After four folds the strip has 16 layers. The single cut crosses all 16 layers at 16 distinct places, so it divides the unfolded strip into 17 pieces.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "Four fair dice are rolled. The probability that their sum is 14 is m/n in lowest terms. What is m + n?",
+          "options": [
+            "721",
+            "720",
+            "722",
+            "725"
+          ],
+          "correctAnswer": "721",
+          "working": "Exactly 146 of the 1296 outcomes of four dice sum to 14, giving probability 146/1296 = 73/648 in lowest terms. Hence m + n = 73 + 648 = 721.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "How many different values does ⌊n²/100⌋ take as n runs through 1, 2, 3, …, 100?",
+          "options": [
+            "75",
+            "76",
+            "77",
+            "100"
+          ],
+          "correctAnswer": "76",
+          "working": "As n runs from 1 to 100, floor(n squared / 100) takes the values 0 through 100 with some gaps at the top end. Counting the values actually attained gives 76 distinct values.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "A 6×6 grid of unit squares is drawn, and its center point is marked. How many rectangles formed by the grid lines contain the center point strictly inside them?",
+          "options": [
+            "64",
+            "80",
+            "81",
+            "100"
+          ],
+          "correctAnswer": "81",
+          "working": "The center point is the intersection of the middle grid lines, with 3 grid lines on each side of it in both directions. Choose the left and right sides of the rectangle in 3 ways each, and the bottom and top in 3 ways each, giving 3 to the fourth = 81 rectangles.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "Twelve people sit around a round table. Each is either a knight, who always tells the truth, or a knave, who always lies. Every one of them says, \"Exactly one of my two neighbors is a knave.\" How many different knight/knave assignments to the twelve seats are consistent with these statements?",
+          "options": [
+            "2",
+            "6",
+            "8",
+            "4"
+          ],
+          "correctAnswer": "4",
+          "working": "The consistent assignments are all twelve knaves, plus the three rotations of the repeating pattern knight, knight, knave around the table. In the repeating pattern each knight has exactly one knave neighbor and each knave has two knight neighbors, so all statements check out. That is 4 assignments in all.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "Triangle ABC has area 70. Points D, E, F lie on sides BC, CA, AB with BD/DC = CE/EA = AF/FB = 1/2, and segments AD, BE, CF are drawn, as shown. What is the area of the shaded triangle in the middle?",
+          "options": [
+            "7",
+            "9",
+            "10",
+            "14"
+          ],
+          "correctAnswer": "10",
+          "working": "By Routh's theorem with all three ratios equal to 2, the middle triangle has fraction (2 x 2 x 2 - 1) squared / (7 x 7 x 7) = 49/343 = 1/7 of the whole area. One seventh of 70 is 10.",
+          "diagram": "/diagrams/set12-q9-triangle-cevians.png"
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "What is the value of 2(sin²1° + sin²2° + sin²3° + ⋯ + sin²89°)?",
+          "options": [
+            "89",
+            "44",
+            "45",
+            "90"
+          ],
+          "correctAnswer": "89",
+          "working": "Pair sin squared k degrees with sin squared (90 - k) degrees: each pair sums to 1, and there are 44 such pairs, plus sin squared 45 degrees = 1/2. The sum is 44.5, and twice it is 89.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "The polynomial x⁴ − 10x³ + ax² + bx + 24 has four distinct integer roots that form an arithmetic progression. What is a?",
+          "options": [
+            "33",
+            "35",
+            "34",
+            "36"
+          ],
+          "correctAnswer": "35",
+          "working": "The four roots sum to 10 and multiply to 24. The only four distinct integers in arithmetic progression with sum 10 and product 24 are 1, 2, 3, and 4. The sum of their pairwise products is 2 + 3 + 4 + 6 + 8 + 12 = 35, so a = 35.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "Four fair dice are rolled. The probability that the product of the four numbers is a perfect square is m/n in lowest terms. What is m + n?",
+          "options": [
+            "185",
+            "186",
+            "188",
+            "187"
+          ],
+          "correctAnswer": "187",
+          "working": "The product of four dice is a perfect square in 200 of the 1296 outcomes, which is 25/162 in lowest terms. Hence m + n = 25 + 162 = 187.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "For each nonempty subset of {1, 2, 3, …, 10}, write down its largest element. What is the sum of all the numbers written?",
+          "options": [
+            "9217",
+            "9216",
+            "9218",
+            "10240"
+          ],
+          "correctAnswer": "9217",
+          "working": "A subset whose largest element is k contributes k, and there are 2 to the (k - 1) such subsets. Summing k x 2 to the (k - 1) for k = 1 to 10 gives 9217.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "How many right triangles have all three vertices among the 25 points (x, y) with x, y ∈ {0, 1, 2, 3, 4}?",
+          "options": [
+            "590",
+            "600",
+            "596",
+            "640"
+          ],
+          "correctAnswer": "596",
+          "working": "Count by choosing the right-angle vertex: for each of the 25 grid points, count the pairs of other points that form perpendicular segments through it. Summing over all 25 points gives 596 right triangles.",
+          "diagram": "/diagrams/set12-q14-dot-array-5x5.png"
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "In triangle ABC, AB = 10, AC = 15, and BC = 20. The bisector of angle A meets BC at D. What is AD²?",
+          "options": [
+            "50",
+            "54",
+            "56",
+            "60"
+          ],
+          "correctAnswer": "54",
+          "working": "By the angle bisector theorem and Stewart's theorem, AD squared = 10 x 15 x (1 - 20 squared / 25 squared) = 150 x 225/625 = 54.",
+          "diagram": ""
+        }
+      ]
+    },
+    {
+      "testNumber": 2,
+      "title": "Division 2 Mock Test 2",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "A 24-hour digital clock shows times from 00:00 to 23:59 using four seven-segment digits, drawn below with the number of lit segments under each digit. For how many times during a day are exactly 24 segments lit in total (the colon does not count)?",
+          "options": [
+            "30",
+            "36",
+            "35",
+            "40"
+          ],
+          "correctAnswer": "35",
+          "working": "The seven-segment counts are 0:6, 1:2, 2:5, 3:5, 4:4, 5:5, 6:6, 7:3, 8:7, 9:6. Counting the times from 00:00 to 23:59 whose four digits have segment counts totaling 24 gives 35 times.",
+          "diagram": "/diagrams/set13-q1-seven-segment.png"
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "Three gears mesh in a row: the first has 12 teeth, the second 18, and the third 30. Each gear has a dot painted on one tooth, and all three dots start at the top. What is the fewest number of full turns the first gear must make so that all three dots are back at the top at the same time?",
+          "options": [
+            "12",
+            "18",
+            "30",
+            "15"
+          ],
+          "correctAnswer": "15",
+          "working": "The dots realign after lcm(12, 18, 30) = 180 teeth have passed the top. The first gear has 12 teeth, so it must make 180 / 12 = 15 full turns.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "How many of the integers 1, 2, 3, …, 2026 are neither perfect squares nor perfect cubes?",
+          "options": [
+            "1970",
+            "1972",
+            "1971",
+            "1975"
+          ],
+          "correctAnswer": "1972",
+          "working": "There are 45 perfect squares and 12 perfect cubes up to 2026, and 3 numbers are both (1, 64, and 729). So the count of numbers that are neither is 2026 - 45 - 12 + 3 = 1972.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "What is the sum of all 81 numbers in the 9×9 multiplication table (rows and columns labeled 1 through 9)?",
+          "options": [
+            "2025",
+            "2024",
+            "2026",
+            "2045"
+          ],
+          "correctAnswer": "2025",
+          "working": "The sum of the whole 9 by 9 table is (1 + 2 + ... + 9) squared = 45 squared = 2025.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "How many ordered pairs of positive integers (a, b) satisfy 1/a + 1/b = 1/12?",
+          "options": [
+            "12",
+            "14",
+            "16",
+            "15"
+          ],
+          "correctAnswer": "15",
+          "working": "Clearing denominators gives (a - 12)(b - 12) = 144. Each positive divisor of 144 gives one ordered pair (a, b), and 144 has 15 positive divisors.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "An ant walks along the edges of a cube from one corner to the opposite corner, never visiting any corner twice. How many different paths can it take?",
+          "options": [
+            "12",
+            "16",
+            "18",
+            "24"
+          ],
+          "correctAnswer": "18",
+          "working": "The ant must use 3, 5, or 7 edges to get from one corner to the opposite corner without revisiting a corner. There are 6 paths of length 3, 6 of length 5, and 6 of length 7, for 18 paths in all.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "For how many integers n with 1 ≤ n ≤ 1000 is n² + 1 divisible by 65?",
+          "options": [
+            "62",
+            "60",
+            "61",
+            "64"
+          ],
+          "correctAnswer": "62",
+          "working": "The congruence n squared = -1 mod 5 gives n = 2 or 3 mod 5, and n squared = -1 mod 13 gives n = 5 or 8 mod 13. Combining these gives the four residues 8, 18, 47, and 57 mod 65. In 1 to 1000 there are 15 full cycles of 65 (60 numbers) plus the residues 8 and 18 in the final partial cycle, for 62 in all.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "A drawer holds 5 different pairs of socks (10 socks). Four socks are pulled out at random. The probability that they include at least one matching pair is m/n in lowest terms. What is m + n?",
+          "options": [
+            "33",
+            "34",
+            "35",
+            "55"
+          ],
+          "correctAnswer": "34",
+          "working": "To draw no matching pair, choose 4 of the 5 pairs and one sock from each, giving 5 x 16 = 80 selections out of C(10,4) = 210. So the probability of at least one pair is 130/210 = 13/21, and m + n = 13 + 21 = 34.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "In how many ways can a 2×6 rectangle be completely covered, without overlap, by 1×1 squares and 1×2 dominoes (placed in either direction)?",
+          "options": [
+            "700",
+            "731",
+            "733",
+            "750"
+          ],
+          "correctAnswer": "733",
+          "working": "Fill the board column by column, tracking which cells of the next column are already covered by a horizontal domino. The transfer count over 6 columns gives 733 complete coverings.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "What are the last two digits of 3²⁰²⁶? (Give them as a two-digit number.)",
+          "options": [
+            "27",
+            "49",
+            "69",
+            "29"
+          ],
+          "correctAnswer": "29",
+          "working": "Powers of 3 mod 100 repeat with period 20, since 3 to the 20th is 1 mod 100. Now 2026 = 20 x 101 + 6, so 3 to the 2026 is 3 to the 6th = 729 = 29 mod 100.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "How many 3-element subsets of {1, 2, 3, …, 20} have elements that can be arranged into an arithmetic progression?",
+          "options": [
+            "90",
+            "80",
+            "89",
+            "100"
+          ],
+          "correctAnswer": "90",
+          "working": "For a fixed common difference d, an arithmetic progression a - d, a, a + d inside 1 to 20 has 20 - 2d choices for a. Summing over d = 1 to 9 gives 18 + 16 + ... + 2 = 90.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "A fair die is rolled until each of the numbers 2, 4, and 6 has appeared at least once. What is the expected number of rolls?",
+          "options": [
+            "10",
+            "12",
+            "11",
+            "14"
+          ],
+          "correctAnswer": "11",
+          "working": "Let E be the expected remaining rolls when k of the numbers 2, 4, 6 have been seen. With 3 seen the wait is 0; with 2 seen it is 6 rolls; with 1 seen it is 9 rolls; with 0 seen it is 11 rolls.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "A complex number x satisfies x + 1/x = 2cos 20°. What is x⁹ + 1/x⁹?",
+          "options": [
+            "-1",
+            "-2",
+            "0",
+            "2"
+          ],
+          "correctAnswer": "-2",
+          "working": "Take x = cos 20 degrees + i sin 20 degrees, so x + 1/x = 2 cos 20 degrees. Then x to the ninth + 1 over x to the ninth = 2 cos(9 x 20 degrees) = 2 cos 180 degrees = -2.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "A path goes from (0, 0) to (6, 6) using unit steps right or up along the grid below, and it may not pass through any point whose two coordinates are both odd (marked ×). How many such paths are there?",
+          "options": [
+            "20",
+            "18",
+            "21",
+            "24"
+          ],
+          "correctAnswer": "20",
+          "working": "Dynamic programming over the grid, skipping every point whose two coordinates are both odd, counts 20 paths from (0, 0) to (6, 6).",
+          "diagram": "/diagrams/set13-q14-grid-path.png"
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "How many non-congruent triangles with whole-number side lengths have perimeter 2026? Find the remainder when this number is divided by 1000.",
+          "options": [
+            "512",
+            "514",
+            "513",
+            "515"
+          ],
+          "correctAnswer": "514",
+          "working": "The number of non-congruent triangles with whole-number sides and perimeter 2026 is 85514. The remainder when 85514 is divided by 1000 is 514.",
+          "diagram": ""
+        }
+      ]
+    },
+    {
+      "testNumber": 3,
+      "title": "Division 2 Mock Test 3",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "A ball is dropped from a height of 160 feet. Each time it hits the ground it bounces back up to 3/4 of the height it fell from. How many feet has the ball traveled in total when it hits the ground for the fourth time?",
+          "options": [
+            "700",
+            "715",
+            "710",
+            "720"
+          ],
+          "correctAnswer": "715",
+          "working": "The ball first falls 160 feet. It then rises and falls 120 feet, then 90 feet, then 67.5 feet. The total distance when it hits the ground the fourth time is 160 + 2 x (120 + 90 + 67.5) = 715 feet.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "The sequence 1, 2, 4, 7, 11, 16, … starts with 1, and each term is found by adding 1, then 2, then 3, and so on to the term before. What is the 50th term?",
+          "options": [
+            "1226",
+            "1225",
+            "1227",
+            "1275"
+          ],
+          "correctAnswer": "1226",
+          "working": "The 50th term is 1 + (1 + 2 + ... + 49) = 1 + 1225 = 1226.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "In a survey of 100 students, 85 like apples, 80 like bananas, and 75 like cherries. What is the smallest possible number of students who like all three fruits?",
+          "options": [
+            "35",
+            "45",
+            "40",
+            "50"
+          ],
+          "correctAnswer": "40",
+          "working": "The number who like all three fruits is at least 85 + 80 + 75 - 2 x 100 = 40, by inclusion-exclusion, and 40 can be attained, so the smallest possible number is 40.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "The dots below are spaced 1 unit apart horizontally and vertically. What is the area of the shaded triangle?",
+          "options": [
+            "12",
+            "14",
+            "15",
+            "13"
+          ],
+          "correctAnswer": "13",
+          "working": "On the dot grid the triangle has vertices at (0, 0), (2, 5), and (6, 2). By the shoelace formula its area is |2 x 2 - 6 x 5| / 2 = 26 / 2 = 13.",
+          "diagram": "/diagrams/set14-q4-dot-triangle.png"
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "Two different numbers are chosen at random from 1, 2, 3, …, 20. The probability that their product is divisible by 6 is m/n in lowest terms. What is m + n?",
+          "options": [
+            "52",
+            "54",
+            "53",
+            "55"
+          ],
+          "correctAnswer": "53",
+          "working": "Exactly 75 of the C(20,2) = 190 pairs have a product divisible by 6. The probability is 75/190 = 15/38 in lowest terms, so m + n = 15 + 38 = 53.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "How many right triangles with whole-number side lengths have perimeter 60?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "correctAnswer": "2",
+          "working": "With sides a at most b at most c and a + b + c = 60, the equation a squared + b squared = c squared has only the solutions (10, 24, 26) and (15, 20, 25).",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "When 2026! is written in base 12, how many zeros does it end with?",
+          "options": [
+            "1009",
+            "1008",
+            "1010",
+            "1013"
+          ],
+          "correctAnswer": "1009",
+          "working": "The exponent of 2 in 2026! is 2018 and the exponent of 3 is 1010, by Legendre's formula. Since 12 = 2 squared x 3, the number of trailing zeros in base 12 is the smaller of 2018/2 and 1010, which is 1009.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "A sequence starts with 1, and each later term is the previous term plus the sum of its digits: 1, 2, 4, 8, 16, 23, 28, 38, …. What is the first term of the sequence that is greater than 2026?",
+          "options": [
+            "2027",
+            "2029",
+            "2031",
+            "2030"
+          ],
+          "correctAnswer": "2030",
+          "working": "Iterating the rule, the terms pass 2011, then 2015, then 2023, then 2030. The first term greater than 2026 is 2030.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "Five hikers must cross a narrow bridge at night. At most two people can be on the bridge at once, they have one flashlight, and anyone crossing must carry it (so it must be walked back). Alone, the hikers need 1, 3, 4, 8, and 9 minutes; a pair walks at the slower person's pace. What is the fewest total minutes needed to get everyone across?",
+          "options": [
+            "23",
+            "24",
+            "25",
+            "26"
+          ],
+          "correctAnswer": "24",
+          "working": "Send 1 and 3 across (3 minutes), 1 back (1), 8 and 9 across (9), 3 back (3), 1 and 3 across (3), 1 back (1), then 1 and 4 across (4). The total is 24 minutes, and no faster schedule exists.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "For how many integers n with 1 ≤ n ≤ 2026 is n² + n + 1 divisible by 7?",
+          "options": [
+            "578",
+            "580",
+            "579",
+            "581"
+          ],
+          "correctAnswer": "579",
+          "working": "The congruence n squared + n + 1 = 0 mod 7 holds exactly when n = 2 or 4 mod 7. Since 2026 = 289 x 7 + 3, there are 289 x 2 = 578 such n in the full cycles plus n = 2025, for 579 in all.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "Two positive divisors of 720 are chosen independently and at random (they may be equal). The probability that they are relatively prime is m/n in lowest terms. What is m + n?",
+          "options": [
+            "23",
+            "21",
+            "22",
+            "24"
+          ],
+          "correctAnswer": "23",
+          "working": "For the prime 2 to the fourth, the chance the two chosen divisors are not both even is 1 - (4/5) squared = 9/25. For 3 squared it is 5/9, and for 5 it is 3/4. Multiplying gives 3/20, so m + n = 3 + 20 = 23.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "Let r, s, t be the roots of x³ − 3x + 1 = 0. What is r³ + s³ + t³?",
+          "options": [
+            "-2",
+            "0",
+            "3",
+            "-3"
+          ],
+          "correctAnswer": "-3",
+          "working": "Each root satisfies r cubed = 3r - 1. Summing over the three roots and using r + s + t = 0 gives r cubed + s cubed + t cubed = -3.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "For how many integers k does x² + kx + 2026 factor as (x + p)(x + q) with p and q integers?",
+          "options": [
+            "3",
+            "5",
+            "4",
+            "8"
+          ],
+          "correctAnswer": "4",
+          "working": "We need p x q = 2026 = 2 x 1013. The factor pairs (p, q) are (1, 2026), (2, 1013), (1013, 2), (2026, 1) and their negatives. The distinct sums p + q are 2027, 1015, -1015, and -2027, so there are 4 values of k.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "Find the sum of all positive integers n for which n² + 12n − 1989 is a perfect square.",
+          "options": [
+            "1811",
+            "1850",
+            "1849",
+            "1851"
+          ],
+          "correctAnswer": "1850",
+          "working": "Write n squared + 12n - 1989 = m squared as (n + 6) squared - m squared = 2025, so (n + 6 - m)(n + 6 + m) = 2025. The factor pairs of 2025 give n = 39, 45, 47, 69, 111, 199, 333, and 1007, whose sum is 1850.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "How many strings of twelve 0s and 1s have the property that every maximal block of consecutive 1s has even length? (The all-0 string counts.)",
+          "options": [
+            "233",
+            "232",
+            "234",
+            "256"
+          ],
+          "correctAnswer": "233",
+          "working": "Track the parity of the current block of 1s as the string is built: a block must end after an even number of 1s. The two-state recurrence over 12 positions gives 233 valid strings, including the all-zero string.",
+          "diagram": ""
+        }
+      ]
+    },
+    {
+      "testNumber": 4,
+      "title": "Division 2 Mock Test 4",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "A robot starts with the number 1 on its screen. Each move, it either doubles the number or adds 1 to it. What is the fewest number of moves needed to reach exactly 20?",
+          "options": [
+            "4",
+            "6",
+            "7",
+            "5"
+          ],
+          "correctAnswer": "5",
+          "working": "Work backwards from 20. Since 20 is even, the last move was a doubling from 10. From 10, halve to 5. From 5, which is odd, the last move was adding 1 to 4. From 4, halve to 2, then halve to 1. That is 5 moves: 1, 2, 4, 5, 10, 20. Four moves can reach at most 16, so 5 is the fewest.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "A mother is exactly 27 years older than her son. Writing ages with two digits (so 7 is written 07), on how many of her birthdays up to age 99 will her age be the son's age with its two digits reversed?",
+          "options": [
+            "6",
+            "8",
+            "7",
+            "9"
+          ],
+          "correctAnswer": "7",
+          "working": "If the son's age is 10a + b, the mother's age is 10b + a, and their difference is 9(b - a) = 27, so b - a = 3. With a from 0 to 6 this gives the 7 pairs of ages (30, 03), (41, 14), (52, 25), (63, 36), (74, 47), (85, 58), and (96, 69).",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "A chess knight moves two squares in one direction and then one square at a right angle. On the 5×5 board below, the shaded center square is off-limits. What is the fewest number of moves the knight needs to go from S to E?",
+          "options": [
+            "4",
+            "3",
+            "5",
+            "6"
+          ],
+          "correctAnswer": "4",
+          "working": "With S at the bottom-left corner (0, 0) and E at the top-right corner (4, 4), the knight can go (0, 0) to (2, 1) to (4, 2) to (2, 3) to (4, 4) in 4 moves, never landing on the shaded center square. No 3-move route reaches E, so 4 is the fewest.",
+          "diagram": "/diagrams/set15-q3-knight-board.png"
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "Five positive integers have mean 10, median 9, and a unique mode of 8. What is the largest possible value of the greatest of them?",
+          "options": [
+            "14",
+            "15",
+            "16",
+            "23"
+          ],
+          "correctAnswer": "15",
+          "working": "The two 8s must be the two smallest numbers, since the median is 9, and the fourth number must be greater than 9 so that 8 stays the unique mode. The largest possible set is 8, 8, 9, 10, 15, whose greatest number is 15.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "How many triples of positive integers x < y < z satisfy x + y + z = 15?",
+          "options": [
+            "12",
+            "11",
+            "13",
+            "14"
+          ],
+          "correctAnswer": "12",
+          "working": "Count the partitions of 15 into three distinct positive parts: 1+2+12, 1+3+11, 1+4+10, 1+5+9, 1+6+8, 2+3+10, 2+4+9, 2+5+8, 2+6+7, 3+4+8, 3+5+7, and 4+5+6, for 12 triples in all.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "A fair coin is flipped 6 times. The probability that, after every flip, the number of heads so far is greater than the number of tails so far is m/n in lowest terms. What is m + n?",
+          "options": [
+            "36",
+            "38",
+            "69",
+            "37"
+          ],
+          "correctAnswer": "37",
+          "working": "Exactly 10 of the 64 flip sequences keep the number of heads strictly greater than the number of tails after every flip. The probability is 10/64 = 5/32, so m + n = 5 + 32 = 37.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "The lines y = x/2, y = 3x, and x + y = 14 bound a triangle. Its area is m/n in lowest terms. What is m + n?",
+          "options": [
+            "250",
+            "252",
+            "251",
+            "253"
+          ],
+          "correctAnswer": "251",
+          "working": "The three lines meet at (0, 0), (28/3, 14/3), and (7/2, 21/2). By the shoelace formula the triangle has area 245/6, so m + n = 245 + 6 = 251.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "A staircase has 12 steps. Each move climbs either 1 step or 2 steps, but two 2-step moves are never made one right after the other. In how many ways can the top be reached?",
+          "options": [
+            "87",
+            "88",
+            "89",
+            "233"
+          ],
+          "correctAnswer": "88",
+          "working": "Count compositions of 12 into 1s and 2s with no two 2s adjacent, by the number of 2s: 1 way with none, 11 with one, 36 with two, 35 with three, and 5 with four. The total is 1 + 11 + 36 + 35 + 5 = 88.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "Each side of a 9×9 square is divided at the point 3 units from one corner, going around the square in the same direction, and the four division points are joined to form the shaded square shown. What is the area of the shaded square?",
+          "options": [
+            "36",
+            "54",
+            "81",
+            "45"
+          ],
+          "correctAnswer": "45",
+          "working": "The division points are (3, 0), (9, 3), (6, 9), and (0, 6). Adjacent points are the square root of 45 apart, so the inner square has area 45.",
+          "diagram": "/diagrams/set15-q9-square-divided.png"
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "A triangle has medians of lengths 9, 12, and 15. What is its area?",
+          "options": [
+            "72",
+            "54",
+            "70",
+            "108"
+          ],
+          "correctAnswer": "72",
+          "working": "The three medians form a 9-12-15 right triangle of area 54. A triangle's area is 4/3 of the area of its median triangle, so the area is 4/3 x 54 = 72.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "How many ordered pairs of integers (m, n) satisfy m² + mn + n² = 49?",
+          "options": [
+            "12",
+            "16",
+            "18",
+            "24"
+          ],
+          "correctAnswer": "18",
+          "working": "The equation m squared + mn + n squared = 49 forces |m| and |n| to be at most 7. Checking the 15 by 15 possibilities gives 18 integer pairs (m, n).",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "How many functions f from {1, 2, 3, 4, 5} to itself satisfy f(f(x)) = f(x) for every x?",
+          "options": [
+            "192",
+            "196",
+            "195",
+            "200"
+          ],
+          "correctAnswer": "196",
+          "working": "Choose the image set of size k in C(5, k) ways; each of the other 5 - k elements can map to any of the k image points. Summing C(5, k) x k to the (5 - k) over k = 1 to 5 gives 196.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "What is ⌊√1⌋ + ⌊√2⌋ + ⌊√3⌋ + ⋯ + ⌊√100⌋?",
+          "options": [
+            "625",
+            "620",
+            "624",
+            "630"
+          ],
+          "correctAnswer": "625",
+          "working": "The value floor of the square root of n equals k for 2k + 1 values of n, for k = 1 to 9, and floor of the square root of 100 is 10. The sum is 1 x 3 + 2 x 5 + ... + 9 x 19 + 10 = 625.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "In how many ways can 20 be written as a sum of distinct positive integers, if the order of the terms does not matter? (20 by itself counts.)",
+          "options": [
+            "63",
+            "64",
+            "65",
+            "66"
+          ],
+          "correctAnswer": "64",
+          "working": "The partitions of 20 into distinct positive integers number 64, counting 20 by itself as one partition.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "The product (2³ − 1)/(2³ + 1) · (3³ − 1)/(3³ + 1) · ⋯ · (50³ − 1)/(50³ + 1) equals m/n in lowest terms. Find the remainder when m + n is divided by 1000.",
+          "options": [
+            "375",
+            "377",
+            "376",
+            "636"
+          ],
+          "correctAnswer": "376",
+          "working": "Factoring k cubed - 1 and k cubed + 1, the product telescopes to 2551/3825 in lowest terms. Then m + n = 6376, and the remainder when 6376 is divided by 1000 is 376.",
+          "diagram": ""
+        }
+      ]
+    },
+    {
+      "testNumber": 5,
+      "title": "Division 2 Mock Test 5",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "Three boxes are weighed in pairs. The pairs weigh 122, 125, and 127 pounds. How many pounds does the heaviest box weigh?",
+          "options": [
+            "62",
+            "65",
+            "63",
+            "64"
+          ],
+          "correctAnswer": "65",
+          "working": "The three boxes together weigh (122 + 125 + 127)/2 = 187 pounds. The heaviest box weighs 187 - 122 = 65 pounds, since 122 is the weight of the other two boxes together.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "A 1×10 strip is to be covered by tiles of three kinds: red 1×1 squares, blue 1×1 squares, and green 1×2 rectangles. In how many ways can this be done?",
+          "options": [
+            "5740",
+            "5742",
+            "5741",
+            "5778"
+          ],
+          "correctAnswer": "5741",
+          "working": "Let a(n) be the number of tilings of a 1 by n strip. Then a(n) = 2 a(n - 1) + a(n - 2), with a(0) = 1 and a(1) = 2. The sequence runs 2, 5, 12, 29, 70, 169, 408, 985, 2378, 5741, so a(10) = 5741.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "A square has side length 16. The midpoints of its sides are joined to form a second square, the midpoints of that square's sides are joined to form a third, and so on, as shown. What is the area of the fifth square (shaded)?",
+          "options": [
+            "16",
+            "8",
+            "32",
+            "64"
+          ],
+          "correctAnswer": "16",
+          "working": "Joining the midpoints of a square halves its area each time. The areas run 256, 128, 64, 32, 16, so the fifth square has area 16.",
+          "diagram": "/diagrams/set16-q3-nested-squares.png"
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "The pages of a book are numbered 1, 2, 3, … in order, and each sheet carries two consecutive page numbers, an odd one followed by the next even one. One sheet is torn out, and the page numbers that remain add up to 2026. What is the sum of the two page numbers on the missing sheet?",
+          "options": [
+            "118",
+            "120",
+            "121",
+            "119"
+          ],
+          "correctAnswer": "119",
+          "working": "If the book has N pages, the remaining sum is N(N + 1)/2 minus the missing sheet. For N = 64 the missing sum would be 54, which cannot be a sheet (an odd page plus the next even page is odd). For N = 65 the missing sum is 119, the sheet with pages 59 and 60.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "How many five-digit numbers have digits that never decrease from left to right (like 11359 or 22222)?",
+          "options": [
+            "1287",
+            "1286",
+            "1288",
+            "2002"
+          ],
+          "correctAnswer": "1287",
+          "working": "Nondecreasing 5-digit strings over the digits 0 to 9 number C(14, 5) = 2002. Those starting with 0 number C(13, 4) = 715. The difference, 2002 - 715 = 1287, counts the five-digit numbers with nondecreasing digits.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "Some cells of a 2×6 board are colored black so that no two black cells share a side. Including the coloring with no black cells, how many colorings are possible?",
+          "options": [
+            "238",
+            "239",
+            "240",
+            "256"
+          ],
+          "correctAnswer": "239",
+          "working": "Track each column's pattern: empty, top cell black, or bottom cell black. A black cell cannot be followed horizontally by a black cell in the same row, and the two cells of a column cannot both be black. The transfer count over 6 columns gives 239 colorings.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "How many of the integers 1, 2, 3, …, 1000 can be written as the difference of the squares of two integers?",
+          "options": [
+            "749",
+            "751",
+            "750",
+            "800"
+          ],
+          "correctAnswer": "750",
+          "working": "A number is a difference of two squares exactly when it is odd or divisible by 4. The numbers from 1 to 1000 that are 2 mod 4 number 250, so 1000 - 250 = 750 can be written this way.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "How many four-digit multiples of 9 contain neither the digit 0 nor the digit 9?",
+          "options": [
+            "455",
+            "457",
+            "460",
+            "456"
+          ],
+          "correctAnswer": "456",
+          "working": "Counting the four-digit multiples of 9 whose digits are all from 1 to 8, so that neither 0 nor 9 appears, gives 456 numbers.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "Three people choose seats at random around a round table with 8 equally spaced seats. The probability that no two of them sit in adjacent seats is m/n in lowest terms. What is m + n?",
+          "options": [
+            "8",
+            "9",
+            "10",
+            "11"
+          ],
+          "correctAnswer": "9",
+          "working": "Fix one person's seat. The other two must be chosen from the 5 seats not adjacent to it, with no two adjacent to each other: 6 of the C(7, 2) = 21 choices work. The probability is 6/21 = 2/7, so m + n = 2 + 7 = 9.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "For how many integers n with 1 ≤ n ≤ 1000 is n³ − n divisible by 120?",
+          "options": [
+            "375",
+            "374",
+            "376",
+            "400"
+          ],
+          "correctAnswer": "375",
+          "working": "The product n(n - 1)(n + 1) is always divisible by 3. It is divisible by 8 unless n is even but not divisible by 8, and by 5 unless n is 2 or 3 mod 5. Counting the n from 1 to 1000 satisfying both conditions gives 375.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "Let S = 1·i + 2·i² + 3·i³ + ⋯ + 2026·i²⁰²⁶, where i² = −1. What is |S|²?",
+          "options": [
+            "2054364",
+            "2054366",
+            "2054370",
+            "2054365"
+          ],
+          "correctAnswer": "2054365",
+          "working": "Grouping the terms by k mod 4, the powers of i cycle through i, -1, -i, 1, and the sum is S = -1014 + 1013i. Hence |S| squared = 1014 squared + 1013 squared = 2054365.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "How many real numbers x with 0 ≤ x < 2π satisfy sin 5x = sin x?",
+          "options": [
+            "7",
+            "9",
+            "8",
+            "10"
+          ],
+          "correctAnswer": "8",
+          "working": "The equation sin 5x = sin x gives x = k pi / 2, which has 4 values in [0, 2 pi), or x = pi/6 + k pi / 3, which has 6 values. Two values overlap, leaving 4 + 6 - 2 = 8 solutions.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "In how many permutations of 1, 2, 3, 4, 5, 6, 7 is every number after the first either larger than all the numbers before it or smaller than all the numbers before it?",
+          "options": [
+            "64",
+            "32",
+            "63",
+            "128"
+          ],
+          "correctAnswer": "64",
+          "working": "Build the permutation from left to right. Each number after the first must be larger than all the numbers before it or smaller than all of them, giving 2 choices at each of the 6 later positions, for 2 to the sixth = 64 permutations.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "Each face of a cube is painted with one of four colors so that faces sharing an edge always get different colors (not every color has to be used). Two paintings are the same if the cube can be rotated so they look identical. How many different paintings are there?",
+          "options": [
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          "correctAnswer": "10",
+          "working": "Casework on how many pairs of opposite faces share a color, counting distinct colorings up to rotation of the cube, gives 10 different paintings.",
+          "diagram": ""
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "A token starts at one vertex of a regular hexagon. Each second it moves to one of the two neighboring vertices, chosen at random. What is the expected number of seconds until it first reaches the vertex directly opposite its start?",
+          "options": [
+            "8",
+            "10",
+            "9",
+            "12"
+          ],
+          "correctAnswer": "9",
+          "working": "Let E be the expected time from distance d from the start. Then E3 = 0, E2 = 1 + E1/2, E1 = 1 + E0/2 + E2/2, and E0 = 1 + E1. Solving gives E1 = 8 and E0 = 9 seconds.",
+          "diagram": ""
+        }
+      ]
+    }
+  ]
+}

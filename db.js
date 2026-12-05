@@ -97,6 +97,7 @@ const SCHEMA = [
     prompt TEXT NOT NULL,
     options_json TEXT NOT NULL,
     correct_answer TEXT NOT NULL,
+    diagram TEXT NOT NULL DEFAULT '',
     PRIMARY KEY (division, problem_number)
   )`,
   // signup_id references users(id) — the permanent account. A test
@@ -144,6 +145,7 @@ const SCHEMA = [
     options_json TEXT NOT NULL,
     correct_answer TEXT NOT NULL,
     working TEXT NOT NULL DEFAULT '',
+    diagram TEXT NOT NULL DEFAULT '',
     PRIMARY KEY (version, mock_test_id, problem_number)
   )`,
   `CREATE TABLE IF NOT EXISTS mock_purchases (
@@ -485,10 +487,11 @@ async function ensureReady() {
         options_json TEXT NOT NULL,
         correct_answer TEXT NOT NULL,
         working TEXT NOT NULL DEFAULT '',
+        diagram TEXT NOT NULL DEFAULT '',
         PRIMARY KEY (version, mock_test_id, problem_number)
       )`);
-      await client.execute(`INSERT INTO mock_problems_new (version, mock_test_id, problem_number, prompt, options_json, correct_answer, working)
-        SELECT '2026-12', mock_test_id, problem_number, prompt, options_json, correct_answer, working FROM mock_problems`);
+      await client.execute(`INSERT INTO mock_problems_new (version, mock_test_id, problem_number, prompt, options_json, correct_answer, working, diagram)
+        SELECT '2026-12', mock_test_id, problem_number, prompt, options_json, correct_answer, working, COALESCE(diagram, '') FROM mock_problems`);
       await client.execute('DROP TABLE mock_problems');
       await client.execute('ALTER TABLE mock_problems_new RENAME TO mock_problems');
     }
@@ -562,6 +565,72 @@ async function ensureReady() {
       // A legacy-catalog failure must never break boot: the current
       // catalog and the shop still work, only old reviews stay wrong.
       console.error('Legacy mock catalog migration skipped:', e.message);
+    }
+    // --- Dec 4, 2026 migration: problem diagrams ---
+    // Problems can carry a figure (an image path under /diagrams/, e.g.
+    // "/diagrams/set1-q2-grid-5x5.png"). The problems and mock_problems
+    // tables gain a diagram column; the site renders the image under the
+    // prompt when it is set. Idempotent: after the first run both columns
+    // exist. Problems without a figure keep diagram empty.
+    const problemCols2 = await tableColumns('problems');
+    if (problemCols2.length && !problemCols2.includes('diagram')) {
+      await client.execute("ALTER TABLE problems ADD COLUMN diagram TEXT NOT NULL DEFAULT ''");
+    }
+    const mockProblemCols2 = await tableColumns('mock_problems');
+    if (mockProblemCols2.length && !mockProblemCols2.includes('diagram')) {
+      await client.execute("ALTER TABLE mock_problems ADD COLUMN diagram TEXT NOT NULL DEFAULT ''");
+    }
+    // --- Dec 4, 2026 migration: load February 2027 Set 1 contest problems ---
+    // Anderson approved loading Set 1 (from the Dec 4 PDFs:
+    // Division1_AMC8_Sets.pdf + Division2_AMC10-AIME_Sets.pdf,
+    // verified 480/480 vs the key) as the February 20, 2027 contest,
+    // replacing the January set he edited himself in the organizer.
+    // Runs ONLY when LOAD_FEBRUARY_2027_SET1=1 is set as an env var
+    // (set on the LIVE Render service only, never staging), so staging
+    // boots skip it and staging contest data is untouched. Before
+    // replacing, the current problems rows are preserved in
+    // problems_backup_2027_01 in the database itself (plus the file
+    // backup taken Dec 3 in the workspace). Idempotent: after the
+    // first run the problems table already holds Set 1 (checked by
+    // the Division 1 Q1 prompt), so this is a no-op. Wrapped in
+    // try/catch: a load failure must never break boot.
+    try {
+      if (String(process.env.LOAD_FEBRUARY_2027_SET1 || '').trim() === '1') {
+        const febFile = path.join(__dirname, 'data', 'problems-2027-02.json');
+        if (fs.existsSync(febFile)) {
+          const febData = JSON.parse(fs.readFileSync(febFile, 'utf8'));
+          const febD1Q1 = febData && febData.divisions && febData.divisions['division-1'] && febData.divisions['division-1'].problems && febData.divisions['division-1'].problems[0] && febData.divisions['division-1'].problems[0].prompt;
+          const curD1Q1 = await getOne("SELECT prompt FROM problems WHERE division = 'division-1' AND problem_number = 1");
+          const alreadyLoaded = curD1Q1 && curD1Q1.prompt === febD1Q1;
+          if (!alreadyLoaded) {
+            await client.execute(`CREATE TABLE IF NOT EXISTS problems_backup_2027_01 (
+              division TEXT NOT NULL,
+              problem_number INTEGER NOT NULL,
+              prompt TEXT NOT NULL,
+              options_json TEXT NOT NULL,
+              correct_answer TEXT NOT NULL,
+              diagram TEXT NOT NULL DEFAULT '',
+              backed_up_at TEXT NOT NULL DEFAULT (datetime('now')),
+              PRIMARY KEY (division, problem_number)
+            )`);
+            const backupCount = await getOne('SELECT COUNT(*) AS n FROM problems_backup_2027_01');
+            if (Number((backupCount && backupCount.n) || 0) === 0) {
+              await client.execute('INSERT INTO problems_backup_2027_01 (division, problem_number, prompt, options_json, correct_answer, diagram) SELECT division, problem_number, prompt, options_json, correct_answer, diagram FROM problems');
+              const kept = await getOne('SELECT COUNT(*) AS n FROM problems_backup_2027_01');
+              console.log(`Backed up ${Number((kept && kept.n) || 0)} current February problems to problems_backup_2027_01.`);
+            }
+            // Lazy require: seed-problems requires this module, so it
+            // can only be loaded once this file has finished loading.
+            const { loadProblemData } = require('./scripts/seed-problems');
+            const result = await loadProblemData(febData);
+            console.log(`Loaded February 2027 Set 1: ${result.loaded} problems for contest ${result.contestDate}.`);
+          }
+        } else {
+          console.error('February Set 1 load skipped: data/problems-2027-02.json missing.');
+        }
+      }
+    } catch (e) {
+      console.error('February Set 1 load skipped (site still boots):', e.message);
     }
     ready = true;
     console.log(`Database ready — ${backendLabel}`);
@@ -818,24 +887,25 @@ async function countProblems() {
 }
 async function getProblemsByDivision(division) {
   return getAll(
-    'SELECT division, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer FROM problems WHERE division = ? ORDER BY problem_number ASC',
+    'SELECT division, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer, diagram FROM problems WHERE division = ? ORDER BY problem_number ASC',
     [division]
   );
 }
 async function getAllProblems() {
   return getAll(
-    'SELECT division, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer FROM problems ORDER BY division ASC, problem_number ASC'
+    'SELECT division, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer, diagram FROM problems ORDER BY division ASC, problem_number ASC'
   );
 }
-async function upsertProblem(division, problemNumber, prompt, options, correctAnswer) {
+async function upsertProblem(division, problemNumber, prompt, options, correctAnswer, diagram) {
   await run(
-    `INSERT INTO problems (division, problem_number, prompt, options_json, correct_answer)
-     VALUES (?, ?, ?, ?, ?)
+    `INSERT INTO problems (division, problem_number, prompt, options_json, correct_answer, diagram)
+     VALUES (?, ?, ?, ?, ?, ?)
      ON CONFLICT(division, problem_number) DO UPDATE SET
        prompt = excluded.prompt,
        options_json = excluded.options_json,
-       correct_answer = excluded.correct_answer`,
-    [division, problemNumber, prompt, JSON.stringify(options), correctAnswer]
+       correct_answer = excluded.correct_answer,
+       diagram = excluded.diagram`,
+    [division, problemNumber, prompt, JSON.stringify(options), correctAnswer, diagram || '']
   );
 }
 async function deleteProblem(division, problemNumber) {
@@ -899,17 +969,18 @@ async function upsertMockTest(id, division, testNumber, title, priceCents, versi
     [v, id, division, testNumber, title, priceCents]
   );
 }
-async function upsertMockProblem(mockTestId, problemNumber, prompt, options, correctAnswer, working, version) {
+async function upsertMockProblem(mockTestId, problemNumber, prompt, options, correctAnswer, working, version, diagram) {
   const v = version || getCurrentMockVersion();
   await run(
-    `INSERT INTO mock_problems (version, mock_test_id, problem_number, prompt, options_json, correct_answer, working)
-     VALUES (?, ?, ?, ?, ?, ?, ?)
+    `INSERT INTO mock_problems (version, mock_test_id, problem_number, prompt, options_json, correct_answer, working, diagram)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(version, mock_test_id, problem_number) DO UPDATE SET
        prompt = excluded.prompt,
        options_json = excluded.options_json,
        correct_answer = excluded.correct_answer,
-       working = excluded.working`,
-    [v, mockTestId, problemNumber, prompt, JSON.stringify(options), correctAnswer, working || '']
+       working = excluded.working,
+       diagram = excluded.diagram`,
+    [v, mockTestId, problemNumber, prompt, JSON.stringify(options), correctAnswer, working || '', diagram || '']
   );
 }
 async function getAllMockTests(version) {
@@ -923,7 +994,7 @@ async function findMockTest(id, version) {
 async function getMockProblems(mockTestId, version) {
   const v = version || getCurrentMockVersion();
   return getAll(
-    'SELECT version, mock_test_id AS mockTestId, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer, working FROM mock_problems WHERE mock_test_id = ? AND version = ? ORDER BY problem_number ASC',
+    'SELECT version, mock_test_id AS mockTestId, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer, working, diagram FROM mock_problems WHERE mock_test_id = ? AND version = ? ORDER BY problem_number ASC',
     [mockTestId, v]
   );
 }

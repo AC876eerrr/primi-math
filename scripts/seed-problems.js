@@ -96,7 +96,7 @@ async function loadProblemData(data) {
   if (!check.ok) throw new Error(check.error);
   await db.run('DELETE FROM problems', []);
   for (const p of flattenProblemFile(data)) {
-    await db.upsertProblem(p.division, p.problemNumber, p.prompt, p.options, p.correctAnswer);
+    await db.upsertProblem(p.division, p.problemNumber, p.prompt, p.options, p.correctAnswer, p.diagram || '');
   }
   return { loaded: 30, contestDate: data.contestDate };
 }

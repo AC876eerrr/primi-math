@@ -1,0 +1,2020 @@
+{
+ "division": "division-1",
+ "grades": [
+  3,
+  4,
+  5
+ ],
+ "tests": [
+  {
+   "testNumber": 1,
+   "title": "Division 1 Mock Test 1",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "The bar graph shows how many books five friends read over the summer. How many more books did the friends who read more than 5 books read in total than the friends who read fewer than 5 books?",
+     "options": [
+      "7",
+      "5",
+      "6",
+      "13"
+     ],
+     "correctAnswer": "6",
+     "working": "Ben read 7 books and Dee read 6, a total of 13, which is more than 5 each. Ava read 4 and Cy read 3, a total of 7, which is fewer than 5 each. The difference is 13 - 7 = 6.",
+     "diagram": "/diagrams/d1-set2-q1-bar-graph.svg"
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A digital clock shows 4:47. How many minutes is it until the clock next shows a time with all the same digits?",
+     "options": [
+      "67",
+      "69",
+      "108",
+      "68"
+     ],
+     "correctAnswer": "68",
+     "working": "The next time with all the same digits is 5:55, which is 68 minutes after 4:47.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "What is the smallest four-digit multiple of 7?",
+     "options": [
+      "1000",
+      "1008",
+      "994",
+      "1001"
+     ],
+     "correctAnswer": "1001",
+     "working": "7 × 143 = 1001, and 1001 is the first multiple of 7 with four digits.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "In 5 years, Sam will be twice as old as he was 4 years ago. How old is Sam now?",
+     "options": [
+      "13",
+      "12",
+      "14",
+      "9"
+     ],
+     "correctAnswer": "13",
+     "working": "Let his age be x. Then x + 5 = 2(x - 4), so x = 13.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "Three siblings were born exactly 3 years apart, and their ages now add up to 30. How old is the oldest?",
+     "options": [
+      "12",
+      "14",
+      "10",
+      "13"
+     ],
+     "correctAnswer": "13",
+     "working": "The ages are x, x + 3, and x + 6, with sum 3x + 9 = 30, so x = 7 and the oldest is 13.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "How many days are in the first three months (January, February, March) of the leap year 2028?",
+     "options": [
+      "90",
+      "91",
+      "92",
+      "89"
+     ],
+     "correctAnswer": "91",
+     "working": "January has 31 days, February has 29 days in a leap year, and March has 31, for 31 + 29 + 31 = 91.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A pinwheel is drawn inside a 6×6 square: each blade is a triangle with one corner at the center, one at the midpoint of a side, and one halfway between that midpoint and a corner, as shown. What percent of the square is shaded?",
+     "options": [
+      "25",
+      "20",
+      "30",
+      "50"
+     ],
+     "correctAnswer": "25",
+     "working": "Each blade is a triangle with legs 3 and 1.5, so its area is 2.25. Four blades give 9, and 9 out of 36 is 25%.",
+     "diagram": "/diagrams/d1-set2-q7-pinwheel.svg"
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A diagonal is drawn across a 4×6 grid of unit squares, as shown. Through how many of the unit squares does the diagonal pass (not just touching a corner)?",
+     "options": [
+      "9",
+      "8",
+      "10",
+      "7"
+     ],
+     "correctAnswer": "8",
+     "working": "The diagonal crosses 3 inside horizontal lines and 5 inside vertical lines, but passes through 1 grid point where it crosses both at once, so it enters 1 + 3 + 5 - 1 = 8 squares.",
+     "diagram": "/diagrams/d1-set2-q8-diagonal-4x6.svg"
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "How many diagonals does an octagon have?",
+     "options": [
+      "16",
+      "20",
+      "28",
+      "24"
+     ],
+     "correctAnswer": "20",
+     "working": "An 8-sided polygon has 8 × 5 / 2 = 20 diagonals.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "Four books are placed on a shelf. In how many orders can they be placed if two particular books must be next to each other?",
+     "options": [
+      "6",
+      "24",
+      "12",
+      "18"
+     ],
+     "correctAnswer": "12",
+     "working": "Treat the pair as one block: 3! = 6 orders of the blocks, times 2 orders inside the block, gives 12.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "Two different numbers are chosen at random from 1, 2, ..., 10. The probability that their product is even is m/n in lowest terms. What is m + n?",
+     "options": [
+      "16",
+      "15",
+      "17",
+      "13"
+     ],
+     "correctAnswer": "16",
+     "working": "The product is odd only if both numbers are odd. There are 5 odd numbers, so 10 of the 45 pairs give an odd product, and 35 give an even one. That is 35/45 = 7/9, so m + n = 7 + 9 = 16.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A cube has a different whole number on each face, and opposite faces add to the same total. The visible faces show 5, 9, and 13, and the hidden faces are all primes. What is the smallest possible sum of the three hidden numbers?",
+     "options": [
+      "21",
+      "20",
+      "22",
+      "27"
+     ],
+     "correctAnswer": "21",
+     "working": "If opposite faces add to S, the hidden numbers are S - 5, S - 9, and S - 13, all prime. The smallest S that works is 16, giving 11, 7, and 3, which add to 21.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "Mila writes the numbers 1 to 30 on cards. She removes every card whose number is a multiple of 2 or 3. What is the sum of the numbers on the remaining cards?",
+     "options": [
+      "149",
+      "150",
+      "151",
+      "145"
+     ],
+     "correctAnswer": "150",
+     "working": "The numbers left are 1, 5, 7, 11, 13, 17, 19, 23, 25, and 29, which add to 150.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "How many two-digit primes stay prime when their digits are reversed (for example, 13 and 31)?",
+     "options": [
+      "8",
+      "10",
+      "9",
+      "11"
+     ],
+     "correctAnswer": "9",
+     "working": "They are 11, 13, 17, 31, 37, 71, 73, 79, and 97, which is 9 numbers.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "How many whole numbers from 1 to 1000 are divisible by 4 or 6 but not by 12?",
+     "options": [
+      "333",
+      "249",
+      "250",
+      "251"
+     ],
+     "correctAnswer": "250",
+     "working": "There are 250 multiples of 4 and 166 multiples of 6, with 83 counted twice, so 250 + 166 - 83 = 333 are divisible by 4 or 6. Removing the 83 multiples of 12 leaves 250.",
+     "diagram": ""
+    }
+   ]
+  },
+  {
+   "testNumber": 2,
+   "title": "Division 1 Mock Test 2",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "At a game booth, 3 blue chips can be traded for 5 red chips, and 2 red chips can be traded for 7 green chips. How many green chips can be traded for 6 blue chips?",
+     "options": [
+      "30",
+      "35",
+      "42",
+      "21"
+     ],
+     "correctAnswer": "35",
+     "working": "6 blue chips trade for 10 red chips, and 10 red chips trade for 5 × 7 = 35 green chips.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A rook in a corner of an empty 8×8 chessboard can move any number of squares along its row or column. How many squares can it reach in one move?",
+     "options": [
+      "15",
+      "14",
+      "13",
+      "16"
+     ],
+     "correctAnswer": "14",
+     "working": "It can reach 7 squares along its row and 7 along its column, for 14 in all.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "How many minutes does it take the minute hand of a clock to turn through 252°?",
+     "options": [
+      "42",
+      "41",
+      "43",
+      "72"
+     ],
+     "correctAnswer": "42",
+     "working": "The minute hand turns 360° in 60 minutes, which is 6° per minute, so 252° takes 42 minutes.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "The triangle below is drawn on a grid of unit squares. What is its area?",
+     "options": [
+      "18",
+      "20",
+      "32",
+      "24"
+     ],
+     "correctAnswer": "24",
+     "working": "The triangle has base 8 and height 6, so its area is 8 × 6 / 2 = 24.",
+     "diagram": "/diagrams/d1-set3-q4-triangle-grid.svg"
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "How many three-digit numbers have only odd digits?",
+     "options": [
+      "125",
+      "100",
+      "120",
+      "150"
+     ],
+     "correctAnswer": "125",
+     "working": "Each of the three digits can be 1, 3, 5, 7, or 9, giving 5 × 5 × 5 = 125.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "What is the smaller angle, in degrees, between the hands of a clock at 2:30?",
+     "options": [
+      "105",
+      "100",
+      "110",
+      "75"
+     ],
+     "correctAnswer": "105",
+     "working": "At 2:30 the minute hand is at 180° and the hour hand is at 60 + 15 = 75°, so the angle between them is 105°.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "Two different numbers are removed from the list 1, 2, 3, ..., 10, and the average of the remaining eight numbers is 6. How many different pairs could have been removed?",
+     "options": [
+      "2",
+      "4",
+      "3",
+      "5"
+     ],
+     "correctAnswer": "3",
+     "working": "The remaining 8 numbers must total 48, so the removed pair adds to 55 - 48 = 7. The pairs are (1, 6), (2, 5), and (3, 4), which is 3 pairs.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A 5×5 checkerboard has black corners. How many of its 25 squares are black?",
+     "options": [
+      "12",
+      "14",
+      "13",
+      "11"
+     ],
+     "correctAnswer": "13",
+     "working": "On a board with black corners, black squares outnumber white ones by one, so there are (25 + 1) / 2 = 13 black squares.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "A line passes through the points (2, 3) and (6, 11). At what y-value does it cross the vertical line x = 10?",
+     "options": [
+      "18",
+      "20",
+      "21",
+      "19"
+     ],
+     "correctAnswer": "19",
+     "working": "The slope is (11 - 3) / (6 - 2) = 2, so the line is y = 2x - 1. At x = 10, y = 19.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "How many three-digit numbers are divisible by both 6 and 15?",
+     "options": [
+      "29",
+      "31",
+      "30",
+      "33"
+     ],
+     "correctAnswer": "30",
+     "working": "Divisible by both means divisible by 30. From 120 to 990 there are 30 multiples of 30.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "How many positive divisors of 720 are odd?",
+     "options": [
+      "5",
+      "7",
+      "12",
+      "6"
+     ],
+     "correctAnswer": "6",
+     "working": "720 = 2⁴ × 3² × 5. Odd divisors come from 3² × 5, which has 3 × 2 = 6 divisors.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "How many three-digit even numbers have digits that add up to 10?",
+     "options": [
+      "29",
+      "28",
+      "30",
+      "25"
+     ],
+     "correctAnswer": "29",
+     "working": "Counting by the even last digit: for last digits 0, 2, 4, 6, and 8, the first two digits must add to 10, 8, 6, 4, and 2, giving 9 + 7 + 6 + 4 + 3 = 29 numbers.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "The average of 7 consecutive odd numbers is 41. What is the largest of them?",
+     "options": [
+      "45",
+      "47",
+      "49",
+      "43"
+     ],
+     "correctAnswer": "47",
+     "working": "The middle (4th) number is 41, and the largest is 3 steps of 2 higher, so 41 + 6 = 47.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "Ava and Ben each pick a whole number from 1 to 6 at random. The probability that their numbers differ by at most 1 is m/n in lowest terms. What is m + n?",
+     "options": [
+      "12",
+      "14",
+      "13",
+      "15"
+     ],
+     "correctAnswer": "13",
+     "working": "There are 6 pairs with equal numbers and 10 ordered pairs differing by 1, so 16 of the 36 outcomes work. That is 16/36 = 4/9, so m + n = 4 + 9 = 13.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "The sum 1/(1 × 2) + 1/(2 × 3) + 1/(3 × 4) + ... + 1/(9 × 10) equals m/n in lowest terms. What is m + n?",
+     "options": [
+      "18",
+      "19",
+      "20",
+      "11"
+     ],
+     "correctAnswer": "19",
+     "working": "Each term is 1/k - 1/(k + 1), so the sum telescopes to 1 - 1/10 = 9/10, and m + n = 9 + 10 = 19.",
+     "diagram": ""
+    }
+   ]
+  },
+  {
+   "testNumber": 3,
+   "title": "Division 1 Mock Test 3",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "Rosa walks 3 km at 6 km per hour and then runs 6 km at 12 km per hour. How many minutes does her whole trip take?",
+     "options": [
+      "50",
+      "60",
+      "90",
+      "30"
+     ],
+     "correctAnswer": "60",
+     "working": "Walking takes 3 / 6 = 1/2 hour and running takes 6 / 12 = 1/2 hour, for 1 hour = 60 minutes in all.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A straight fence is 60 meters long. Posts stand at both ends and every 4 meters in between. How many posts are there?",
+     "options": [
+      "15",
+      "16",
+      "17",
+      "14"
+     ],
+     "correctAnswer": "16",
+     "working": "60 / 4 = 15 gaps, and there is one more post than gaps, so 16 posts.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "How many squares with side length 2 fit inside a 9 by 7 rectangle without overlapping?",
+     "options": [
+      "11",
+      "13",
+      "14",
+      "12"
+     ],
+     "correctAnswer": "12",
+     "working": "Four fit across the 9 side and three fit down the 7 side, so 4 × 3 = 12 fit.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "The trapezoid shown has parallel sides of lengths 6 and 10 and height 5. What is its area?",
+     "options": [
+      "35",
+      "45",
+      "50",
+      "40"
+     ],
+     "correctAnswer": "40",
+     "working": "The area is (6 + 10) / 2 × 5 = 40.",
+     "diagram": "/diagrams/d1-set4-q4-trapezoid.svg"
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "What is the smallest positive number that leaves a remainder of 1 when divided by 2, 3, 4, 5, or 6?",
+     "options": [
+      "61",
+      "60",
+      "62",
+      "31"
+     ],
+     "correctAnswer": "61",
+     "working": "The number minus 1 must be divisible by 2, 3, 4, 5, and 6, and the smallest such number is 60, so the answer is 61.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "What is the smallest number greater than 2 that leaves a remainder of 2 when divided by 3, by 4, and by 5?",
+     "options": [
+      "61",
+      "62",
+      "63",
+      "122"
+     ],
+     "correctAnswer": "62",
+     "working": "The number minus 2 must be a multiple of 3, 4, and 5, and the smallest such multiple is 60, so the answer is 62.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A circle is drawn inside a 10×10 square, touching all four sides. The shaded region inside the square but outside the circle has area a - bπ. What is a + b?",
+     "options": [
+      "125",
+      "120",
+      "130",
+      "75"
+     ],
+     "correctAnswer": "125",
+     "working": "The square has area 100 and the circle (radius 5) has area 25π. The shaded area is 100 - 25π, so a + b = 100 + 25 = 125.",
+     "diagram": "/diagrams/d1-set4-q7-circle-square.svg"
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "Six unit squares are joined edge to edge to make a flat shape. What is the largest possible perimeter of the shape?",
+     "options": [
+      "12",
+      "16",
+      "18",
+      "14"
+     ],
+     "correctAnswer": "14",
+     "working": "Six squares have 24 edges in all. Joining them needs at least 5 shared edges, each removing 2 from the perimeter, so the perimeter is at most 24 - 10 = 14. A straight row of 6 squares reaches 14.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "Two trains start 300 km apart and travel toward each other at 70 km/h and 80 km/h. A bird starts at the front of one train and flies back and forth between them at 120 km/h until the trains meet. How many kilometers does the bird fly?",
+     "options": [
+      "240",
+      "200",
+      "300",
+      "360"
+     ],
+     "correctAnswer": "240",
+     "working": "The trains close the gap at 150 km/h, so they meet after 2 hours. The bird flies at 120 km/h for 2 hours, which is 240 km.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "How many zeros are at the end of 50! = 50 × 49 × 48 × ... × 2 × 1?",
+     "options": [
+      "10",
+      "11",
+      "12",
+      "13"
+     ],
+     "correctAnswer": "12",
+     "working": "Count factors of 5: there are 50 / 5 = 10 multiples of 5 and 50 / 25 = 2 multiples of 25, so 10 + 2 = 12 zeros.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A whole number from 1 to 100 is chosen at random. The probability that it has an odd number of positive divisors is m/n in lowest terms. What is m + n?",
+     "options": [
+      "10",
+      "12",
+      "11",
+      "21"
+     ],
+     "correctAnswer": "11",
+     "working": "Only perfect squares have an odd number of divisors, and there are 10 of them from 1 to 100, so the probability is 10/100 = 1/10 and m + n = 1 + 10 = 11.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "How many integers from 1 to 500 do not contain the digit 7?",
+     "options": [
+      "400",
+      "404",
+      "405",
+      "406"
+     ],
+     "correctAnswer": "405",
+     "working": "Counting three-digit strings from 000 to 499 with no 7 gives 5 × 9 × 9 = 405. This counts 000 and leaves out 500, and those two cancel, so the answer is 405.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A target has a center circle and an outer ring split into 4 regions, as shown. Each of the 5 regions is painted one of 4 colors, and regions sharing a border must be different colors. How many paintings are possible?",
+     "options": [
+      "64",
+      "96",
+      "72",
+      "48"
+     ],
+     "correctAnswer": "72",
+     "working": "The center has 4 choices. The 4 ring regions form a cycle using the other 3 colors, which can be colored in 18 ways, so the total is 4 × 18 = 72.",
+     "diagram": "/diagrams/d1-set4-q13-target.svg"
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "How many different ways can the letters of BANANA be arranged in a row?",
+     "options": [
+      "60",
+      "120",
+      "30",
+      "90"
+     ],
+     "correctAnswer": "60",
+     "working": "There are 6 letters with A repeated 3 times and N repeated 2 times, so the count is 6! / (3! × 2!) = 60.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "The positive integers are written in rows: 1; 2 3; 4 5 6; 7 8 9 10; and so on, with each row one longer than the row before. What is the first number in the 20th row?",
+     "options": [
+      "190",
+      "191",
+      "192",
+      "210"
+     ],
+     "correctAnswer": "191",
+     "working": "The first 19 rows contain 1 + 2 + ... + 19 = 190 numbers, so row 20 starts with 191.",
+     "diagram": ""
+    }
+   ]
+  },
+  {
+   "testNumber": 4,
+   "title": "Division 1 Mock Test 4",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A car's odometer reads 13531 miles, which reads the same forwards and backwards. What is the fewest number of miles the car must travel before the odometer again reads the same forwards and backwards?",
+     "options": [
+      "100",
+      "99",
+      "101",
+      "110"
+     ],
+     "correctAnswer": "100",
+     "working": "Five-digit palindromes look like abcba. The next one after 13531 is 13631, which is 100 miles later.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Three apples weigh the same as two pears, and four pears weigh the same as five plums. How many plums weigh the same as 12 apples?",
+     "options": [
+      "9",
+      "11",
+      "10",
+      "15"
+     ],
+     "correctAnswer": "10",
+     "working": "12 apples weigh as much as 8 pears, and 8 pears weigh as much as 10 plums.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A rectangle has whole-number side lengths and area 36. What is the largest possible perimeter?",
+     "options": [
+      "74",
+      "72",
+      "48",
+      "36"
+     ],
+     "correctAnswer": "74",
+     "working": "The perimeter is largest when the rectangle is as long and thin as possible: 1 × 36 gives 2(1 + 36) = 74.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "What is the value of 100 - 99 + 98 - 97 + ... + 4 - 3 + 2 - 1?",
+     "options": [
+      "50",
+      "49",
+      "51",
+      "100"
+     ],
+     "correctAnswer": "50",
+     "working": "Group the terms in pairs (100 - 99), (98 - 97), ..., (2 - 1). Each pair is 1, and there are 50 pairs, so the sum is 50.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "A box contains red and blue marbles. There are 3 times as many red marbles as blue ones. If 12 blue marbles are added, there are twice as many red marbles as blue ones. How many red marbles are there?",
+     "options": [
+      "72",
+      "71",
+      "73",
+      "48"
+     ],
+     "correctAnswer": "72",
+     "working": "Let the blue count be b, so red is 3b. Then 3b = 2(b + 12), so b = 24 and the red count is 72.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "How many whole numbers from 1 to 200 are perfect squares or perfect cubes?",
+     "options": [
+      "18",
+      "19",
+      "16",
+      "17"
+     ],
+     "correctAnswer": "17",
+     "working": "There are 14 squares (1² to 14²) and 5 cubes (1³ to 5³) up to 200. 1 and 64 are both, so 14 + 5 - 2 = 17.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "Four friends plan to share a restaurant bill equally. Two more friends join, sharing equally too, and now each person pays $4 less. How many dollars is the bill?",
+     "options": [
+      "44",
+      "52",
+      "48",
+      "40"
+     ],
+     "correctAnswer": "48",
+     "working": "If each of the 4 originally paid x, then 4x = 6(x - 4), so x = 12 and the bill is 48.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A 3×4×5 box is built from unit cubes and painted on the outside. How many of the unit cubes have no paint at all?",
+     "options": [
+      "5",
+      "6",
+      "7",
+      "12"
+     ],
+     "correctAnswer": "6",
+     "working": "The unpainted cubes form the inside block (3 - 2) × (4 - 2) × (5 - 2) = 1 × 2 × 3 = 6.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "How many whole numbers n satisfy 2 < √n < 6?",
+     "options": [
+      "30",
+      "31",
+      "32",
+      "33"
+     ],
+     "correctAnswer": "31",
+     "working": "Squaring, 4 < n < 36, so n = 5, ..., 35, which is 31 values.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "A card is drawn from twenty cards numbered 1 to 20. The probability that its number is a multiple of 3 or of 4 is m/n in lowest terms. What is m + n?",
+     "options": [
+      "2",
+      "4",
+      "3",
+      "5"
+     ],
+     "correctAnswer": "3",
+     "working": "The multiples of 3 or 4 are 3, 4, 6, 8, 9, 12, 15, 16, 18, 20, which is 10 of 20. The probability is 1/2, so m + n = 1 + 2 = 3.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "What is the area of the shaded quadrilateral drawn on the grid of unit squares below?",
+     "options": [
+      "26",
+      "28",
+      "24",
+      "27"
+     ],
+     "correctAnswer": "27",
+     "working": "The corners are (1, 0), (7, 1), (5, 6), and (0, 4). By the shoelace formula the area is 27. You can also subtract the four corner triangles from the 7 × 6 box: 42 - 3 - 5 - 5 - 2 = 27.",
+     "diagram": "/diagrams/d1-set5-q11-quadrilateral.svg"
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "How many whole numbers n make (n + 12)/n a whole number?",
+     "options": [
+      "5",
+      "7",
+      "6",
+      "12"
+     ],
+     "correctAnswer": "6",
+     "working": "(n + 12)/n = 1 + 12/n, so n must divide 12. There are 6 divisors of 12.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "Moving only right or up along the grid lines, a bug travels from A to B. It must avoid the two corners marked with large dots (they are puddles). How many routes are possible?",
+     "options": [
+      "25",
+      "24",
+      "23",
+      "35"
+     ],
+     "correctAnswer": "24",
+     "working": "Fill in each corner with the number of routes to it (the sum of the counts from the left and from below), using 0 at the puddles. The count at B is 24.",
+     "diagram": "/diagrams/d1-set5-q13-bug-grid.svg"
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "In 12 hours (from noon to midnight, not counting noon), how many times do the hour and minute hands of a clock point in exactly the same direction?",
+     "options": [
+      "10",
+      "12",
+      "13",
+      "11"
+     ],
+     "correctAnswer": "11",
+     "working": "The minute hand gains a full lap on the hour hand 11 times in 12 hours, so they line up 11 times (the last one at midnight).",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "How many triangles with positive area can be made using three different sticks chosen from sticks of lengths 2, 3, 4, 5, 6, and 7?",
+     "options": [
+      "12",
+      "13",
+      "14",
+      "20"
+     ],
+     "correctAnswer": "13",
+     "working": "Check all 20 triples of lengths from 2 to 7 for the triangle inequality (the two shorter sides must add to more than the longest). 13 of them work.",
+     "diagram": ""
+    }
+   ]
+  },
+  {
+   "testNumber": 5,
+   "title": "Division 1 Mock Test 5",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A gardener plants a row of 12 trees. Between every two neighboring trees she plants 2 bushes. How many bushes does she plant?",
+     "options": [
+      "21",
+      "23",
+      "22",
+      "24"
+     ],
+     "correctAnswer": "22",
+     "working": "There are 11 gaps between 12 trees, and each gap gets 2 bushes, so 11 × 2 = 22.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A timer is started at 9:00 in the morning and rings exactly 1000 minutes later. How many minutes after midnight is that?",
+     "options": [
+      "99",
+      "101",
+      "100",
+      "1400"
+     ],
+     "correctAnswer": "100",
+     "working": "9:00 a.m. is 540 minutes after midnight, so the timer rings 1540 minutes after midnight. A day has 1440 minutes, so that is 100 minutes after the next midnight.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "How many whole numbers round to 300 when rounded to the nearest ten?",
+     "options": [
+      "9",
+      "11",
+      "10",
+      "20"
+     ],
+     "correctAnswer": "10",
+     "working": "The numbers 295 through 304 round to 300, which is 10 numbers.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A 2×2 square is cut from each corner of an 8×5 sheet of cardboard, as shown, and the sides are folded up to make an open box. What is the volume of the box?",
+     "options": [
+      "8",
+      "6",
+      "10",
+      "16"
+     ],
+     "correctAnswer": "8",
+     "working": "The base of the box is (8 - 4) by (5 - 4) = 4 × 1, and the height is 2, so the volume is 8.",
+     "diagram": "/diagrams/d1-set6-q4-box-net.svg"
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "Five points lie on a circle. How many segments can be drawn that join two of the points?",
+     "options": [
+      "9",
+      "10",
+      "11",
+      "20"
+     ],
+     "correctAnswer": "10",
+     "working": "Each segment is a choice of 2 of the 5 points, so there are 10.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "How many non-congruent triangles have whole-number side lengths and perimeter 12?",
+     "options": [
+      "3",
+      "2",
+      "4",
+      "5"
+     ],
+     "correctAnswer": "3",
+     "working": "The triangles are 2-5-5, 3-4-5, and 4-4-4, which is 3.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A father is three times as old as his son. In 12 years he will be twice as old as his son. How old is the son now?",
+     "options": [
+      "11",
+      "12",
+      "13",
+      "24"
+     ],
+     "correctAnswer": "12",
+     "working": "Let the son be s. Then 3s + 12 = 2(s + 12), so s = 12.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A staircase has 8 steps. You climb either 1 or 2 steps at a time. In how many ways can you reach the top?",
+     "options": [
+      "33",
+      "35",
+      "34",
+      "21"
+     ],
+     "correctAnswer": "34",
+     "working": "The number of ways w(n) satisfies w(n) = w(n - 1) + w(n - 2), giving 1, 2, 3, 5, 8, 13, 21, 34 for n = 1 to 8.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "How many rectangles of any size, including squares, are formed by the grid lines of the 2×4 grid below?",
+     "options": [
+      "28",
+      "32",
+      "20",
+      "30"
+     ],
+     "correctAnswer": "30",
+     "working": "A rectangle is chosen by picking 2 of the 3 horizontal lines and 2 of the 5 vertical lines: 3 × 10 = 30.",
+     "diagram": "/diagrams/d1-set6-q9-grid-2x4.svg"
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "Each spinner below is divided into equal parts and spun once. The probability that the product of the two numbers is even is m/n in lowest terms. What is m + n?",
+     "options": [
+      "4",
+      "6",
+      "7",
+      "5"
+     ],
+     "correctAnswer": "5",
+     "working": "The product is odd only when both numbers are odd, which happens in 2 × 2 = 4 of the 12 outcomes. So the probability of even is 8/12 = 2/3, and m + n = 2 + 3 = 5.",
+     "diagram": "/diagrams/d1-set6-q10-spinners.svg"
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "What is the sum of all four-digit palindromes (numbers like 3443 that read the same forwards and backwards)?",
+     "options": [
+      "494999",
+      "495001",
+      "450000",
+      "495000"
+     ],
+     "correctAnswer": "495000",
+     "working": "A palindrome abba equals 1001a + 110b. Summing over a = 1 to 9 and b = 0 to 9: 10 × 1001 × 45 + 9 × 110 × 45 = 450450 + 44550 = 495000.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "How many fractions n/30 with 0 < n < 30 are already in lowest terms?",
+     "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     "correctAnswer": "8",
+     "working": "These are the numbers from 1 to 29 that share no factor with 30: 1, 7, 11, 13, 17, 19, 23, and 29, which is 8.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "In how many ways can the numbers 1, 2, ..., 8 be split into two groups of four with equal sums? (Swapping the two groups does not count as different.)",
+     "options": [
+      "4",
+      "3",
+      "5",
+      "8"
+     ],
+     "correctAnswer": "4",
+     "working": "Each group must total 18. There are 8 sets of four numbers from 1 to 8 with sum 18, which pair up into 4 splits.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "How many integers between 100 and 999 have all three digits different and in decreasing order from left to right (like 931)?",
+     "options": [
+      "120",
+      "119",
+      "121",
+      "90"
+     ],
+     "correctAnswer": "120",
+     "working": "Any 3 different digits can be arranged in decreasing order in exactly one way, with a nonzero first digit, so the count is the number of 3-digit choices from 10 digits, which is 120.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "Balls are stacked in a pyramid with a triangular base. The top layer has 1 ball, the next has 3, the next 6, and so on, with 6 layers in all. How many balls are in the pyramid?",
+     "options": [
+      "55",
+      "56",
+      "57",
+      "35"
+     ],
+     "correctAnswer": "56",
+     "working": "The layers have 1, 3, 6, 10, 15, and 21 balls, which total 56.",
+     "diagram": ""
+    }
+   ]
+  },
+  {
+   "testNumber": 6,
+   "title": "Division 1 Mock Test 6",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "The ratio of cats to dogs at a shelter is 3 : 5, and there are 12 more dogs than cats. How many cats and dogs are there altogether?",
+     "options": [
+      "47",
+      "48",
+      "49",
+      "42"
+     ],
+     "correctAnswer": "48",
+     "working": "The difference of 5 - 3 = 2 parts is 12 animals, so one part is 6 and the total of 8 parts is 48.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "The year 2002 reads the same forwards and backwards. How many years after 2026 is the next year that does?",
+     "options": [
+      "85",
+      "87",
+      "86",
+      "76"
+     ],
+     "correctAnswer": "86",
+     "working": "Four-digit palindromic years look like abba. After 2002 the next one is 2112, which is 86 years after 2026.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "How many integers from 1 to 100 are multiples of 3 or multiples of 5?",
+     "options": [
+      "46",
+      "47",
+      "48",
+      "53"
+     ],
+     "correctAnswer": "47",
+     "working": "There are 33 multiples of 3 and 20 multiples of 5, but the 6 multiples of 15 are counted twice: 33 + 20 - 6 = 47.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A 3×3×3 cube is painted on the outside and cut into 27 unit cubes. How many unit cubes have paint on exactly two faces?",
+     "options": [
+      "11",
+      "12",
+      "13",
+      "8"
+     ],
+     "correctAnswer": "12",
+     "working": "Cubes with exactly two painted faces are the middle cubes of the 12 edges, one per edge, so 12.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "Toothpicks are used to make a row of squares: 1 square takes 4 toothpicks, 2 squares take 7, and 3 squares take 10, as shown. How many toothpicks are needed for a row of 20 squares?",
+     "options": [
+      "61",
+      "60",
+      "62",
+      "80"
+     ],
+     "correctAnswer": "61",
+     "working": "The first square uses 4 toothpicks and each new square adds 3, so 20 squares use 4 + 3 × 19 = 61.",
+     "diagram": "/diagrams/d1-set7-q5-toothpicks.svg"
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "A list of consecutive integers starts at -20. The sum of the list is 66. How many integers are in the list?",
+     "options": [
+      "43",
+      "45",
+      "23",
+      "44"
+     ],
+     "correctAnswer": "44",
+     "working": "The numbers -20 through 20 add to 0. Then 21 + 22 + 23 = 66, so the list is -20 through 23, which is 44 numbers.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "What is the largest number of Sundays that can occur in the first 100 days of a year?",
+     "options": [
+      "14",
+      "16",
+      "15",
+      "13"
+     ],
+     "correctAnswer": "15",
+     "working": "100 days are 14 weeks plus 2 days, so there are at least 14 Sundays, and 15 if one of the 2 extra days is a Sunday.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "Dana drives to her aunt's house at 30 miles per hour and drives back along the same road at 60 miles per hour. What is her average speed for the whole round trip, in miles per hour?",
+     "options": [
+      "40",
+      "45",
+      "35",
+      "50"
+     ],
+     "correctAnswer": "40",
+     "working": "For a distance d each way, the time is d/30 + d/60 = d/20, so the average speed is 2d divided by d/20, which is 40.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "Twelve dots are equally spaced around a circle like the hours on a clock. A triangle is formed by joining the dots at 12, 4, and 8 o'clock. What is the measure of each of its angles, in degrees?",
+     "options": [
+      "59",
+      "61",
+      "60",
+      "90"
+     ],
+     "correctAnswer": "60",
+     "working": "The dots at 12, 4, and 8 are equally spaced, so the triangle is equilateral and each angle is 60°.",
+     "diagram": "/diagrams/d1-set7-q9-clock-dots.svg"
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "How many two-digit numbers have digits that differ by exactly 3?",
+     "options": [
+      "12",
+      "13",
+      "14",
+      "7"
+     ],
+     "correctAnswer": "13",
+     "working": "The digit pairs are 14, 25, 36, 47, 58, 69, 30, 41, 52, 63, 74, 85, and 96, which is 13 numbers.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "2026 can be written as a sum of different powers of 2 (1, 2, 4, 8, 16, ...) in exactly one way. How many terms are in that sum?",
+     "options": [
+      "8",
+      "7",
+      "9",
+      "11"
+     ],
+     "correctAnswer": "8",
+     "working": "In binary, 2026 = 11111101010, which has 8 ones, so the sum has 8 terms.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "The tilted square below has its corners at grid points. What is its area?",
+     "options": [
+      "16",
+      "18",
+      "17",
+      "25"
+     ],
+     "correctAnswer": "17",
+     "working": "Each side of the square goes 4 right and 1 up, so the side length squared is 4² + 1² = 17, which is the area.",
+     "diagram": "/diagrams/d1-set7-q12-tilted-square.svg"
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "Three 4×4 squares are placed in a row so that each overlaps the next by a 1×4 strip, as shown. What is the total area covered?",
+     "options": [
+      "36",
+      "44",
+      "48",
+      "40"
+     ],
+     "correctAnswer": "40",
+     "working": "The squares cover from x = 0 to x = 10, all 4 tall, with no gaps: 10 × 4 = 40.",
+     "diagram": "/diagrams/d1-set7-q13-overlap-squares.svg"
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A 5×5×5 cube is built from unit cubes. Standing at one corner, how many unit cubes can you see at most (from one viewpoint, seeing three faces)?",
+     "options": [
+      "61",
+      "60",
+      "62",
+      "64"
+     ],
+     "correctAnswer": "61",
+     "working": "You see every cube except the hidden 4×4×4 block in the far corner: 125 - 64 = 61.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "Two different cells of a 3×3 grid are chosen at random. The probability that they share a side is m/n in lowest terms. What is m + n?",
+     "options": [
+      "3",
+      "5",
+      "7",
+      "4"
+     ],
+     "correctAnswer": "4",
+     "working": "A 3×3 grid has 12 pairs of cells sharing a side out of 36 pairs in all, so the probability is 12/36 = 1/3 and m + n = 1 + 3 = 4.",
+     "diagram": ""
+    }
+   ]
+  },
+  {
+   "testNumber": 7,
+   "title": "Division 1 Mock Test 7",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "What is the sum of the first 50 odd positive integers?",
+     "options": [
+      "2500",
+      "2499",
+      "2501",
+      "2450"
+     ],
+     "correctAnswer": "2500",
+     "working": "The sum of the first n odd numbers is n², so the answer is 50² = 2500.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "In a basketball game, Maya made 9 baskets worth 2 or 3 points each and scored 22 points. How many 3-point baskets did she make?",
+     "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "correctAnswer": "4",
+     "working": "If all 9 baskets were 2-pointers she would have 18 points. Each 3-pointer adds 1 more, and she has 4 more points, so 4 three-pointers.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A rope 45 cm long is cut into 3 pieces. The first piece is twice as long as the second, and the third piece is 5 cm longer than the second. How long is the first piece, in centimeters?",
+     "options": [
+      "19",
+      "21",
+      "15",
+      "20"
+     ],
+     "correctAnswer": "20",
+     "working": "Let the second piece be x cm. Then x + 2x + (x + 5) = 45, so 4x = 40 and x = 10. The first piece is 2 × 10 = 20 cm.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Bus A leaves the station every 12 minutes and bus B every 18 minutes. They both leave at 8:00. How many minutes later do they next leave together?",
+     "options": [
+      "35",
+      "37",
+      "30",
+      "36"
+     ],
+     "correctAnswer": "36",
+     "working": "They leave together again after the least common multiple of 12 and 18, which is 36 minutes.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "How many perfect squares are between 50 and 500?",
+     "options": [
+      "14",
+      "16",
+      "15",
+      "13"
+     ],
+     "correctAnswer": "15",
+     "working": "8² = 64 is the first square above 50, and 22² = 484 is the last below 500. That is 22 - 8 + 1 = 15 squares.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "The mean, median, and mode of five whole numbers are all 10, and the largest number is 15. What is the smallest possible value of the smallest number?",
+     "options": [
+      "0",
+      "2",
+      "5",
+      "1"
+     ],
+     "correctAnswer": "1",
+     "working": "The numbers total 50. Try a, 10, 10, d, 15 with d between 10 and 15: a + d = 15, so d = 14 gives a = 1, and 10 is still the only mode.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A right triangle has legs 15 and 20. What is the length of the altitude from the right angle to the hypotenuse?",
+     "options": [
+      "11",
+      "12",
+      "13",
+      "25"
+     ],
+     "correctAnswer": "12",
+     "working": "The hypotenuse is 25, and twice the area is 15 × 20 = 25 × h, so h = 12.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "How many three-digit numbers have digits whose product is 12?",
+     "options": [
+      "14",
+      "16",
+      "15",
+      "18"
+     ],
+     "correctAnswer": "15",
+     "working": "The digit sets with product 12 are {1, 2, 6}, {1, 3, 4}, and {2, 2, 3}. They give 6 + 6 + 3 = 15 numbers.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "The net below is folded into a cube. What is the sum of the numbers on the four faces that share an edge with the face labeled 1?",
+     "options": [
+      "17",
+      "16",
+      "18",
+      "20"
+     ],
+     "correctAnswer": "17",
+     "working": "When folded, 1 is opposite 3 and 5 is opposite 6, so the faces next to 1 are 2, 4, 5, and 6, which add to 17.",
+     "diagram": "/diagrams/d1-set8-q9-cube-net.svg"
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "Two parallel lines are cut by a third line. The angles marked are (3x)° and (2x + 30)°, as shown, and they are equal because the lines are parallel. What is x?",
+     "options": [
+      "30",
+      "29",
+      "31",
+      "15"
+     ],
+     "correctAnswer": "30",
+     "working": "Set 3x = 2x + 30, so x = 30.",
+     "diagram": "/diagrams/d1-set8-q10-parallel-lines.svg"
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "The four regions of a flag are in a row, as shown. Each region is colored red, white, or blue, and regions that share a side must be different colors. How many colorings are possible?",
+     "options": [
+      "18",
+      "27",
+      "24",
+      "12"
+     ],
+     "correctAnswer": "24",
+     "working": "A has 3 choices and each later region has 2 (anything but its neighbor's color): 3 × 2 × 2 × 2 = 24.",
+     "diagram": "/diagrams/d1-set8-q11-flag.svg"
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "In how many ways can a 2×8 rectangle be covered by eight 1×2 dominoes?",
+     "options": [
+      "34",
+      "33",
+      "35",
+      "21"
+     ],
+     "correctAnswer": "34",
+     "working": "For a 2×n strip, the left end is covered by one vertical domino or two stacked horizontal ones, so the counts follow 1, 2, 3, 5, 8, .... For n = 8 there are 34 ways.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "How many ordered triples of positive integers (x, y, z) have x + y + z = 10?",
+     "options": [
+      "35",
+      "36",
+      "37",
+      "45"
+     ],
+     "correctAnswer": "36",
+     "working": "Place 2 dividers among the 9 gaps between 10 objects: there are 36 ways.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A bag has 3 red and 2 blue marbles. Two marbles are drawn without putting the first back. The probability that they are different colors is m/n in lowest terms. What is m + n?",
+     "options": [
+      "7",
+      "8",
+      "9",
+      "13"
+     ],
+     "correctAnswer": "8",
+     "working": "Different colors happen in 3 × 2 = 6 of the 10 pairs, so the probability is 6/10 = 3/5 and m + n = 3 + 5 = 8.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "What is the sum of the whole numbers n for which n + 5 divides n² + 5 (n positive)?",
+     "options": [
+      "40",
+      "42",
+      "41",
+      "30"
+     ],
+     "correctAnswer": "41",
+     "working": "n² + 5 = (n + 5)(n - 5) + 30, so n + 5 must divide 30. That gives n = 1, 5, 10, and 25, which add to 41.",
+     "diagram": ""
+    }
+   ]
+  },
+  {
+   "testNumber": 8,
+   "title": "Division 1 Mock Test 8",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "An ice cream shop has 5 flavors. A double cup holds two scoops of different flavors, and the order of the scoops does not matter. How many different double cups are possible?",
+     "options": [
+      "9",
+      "10",
+      "11",
+      "20"
+     ],
+     "correctAnswer": "10",
+     "working": "Choose 2 of the 5 flavors: there are 10 ways.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Kai scored 84, 90, and 78 on his first three quizzes. What score does he need on the fourth quiz so that the average of all four is exactly 85?",
+     "options": [
+      "87",
+      "88",
+      "89",
+      "85"
+     ],
+     "correctAnswer": "88",
+     "working": "An average of 85 over four quizzes needs a total of 340. The first three total 252, so he needs 340 - 252 = 88.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "The number halfway between 1/3 and 1/2 is m/n in lowest terms. What is m + n?",
+     "options": [
+      "16",
+      "18",
+      "17",
+      "12"
+     ],
+     "correctAnswer": "17",
+     "working": "The midpoint is the average: (1/3 + 1/2) / 2 = (5/6) / 2 = 5/12, so m + n = 5 + 12 = 17.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Jamal saves $3 the first week, $6 the second week, $9 the third, and so on, adding $3 more each week. After how many weeks will his total savings first reach at least $200?",
+     "options": [
+      "11",
+      "12",
+      "13",
+      "10"
+     ],
+     "correctAnswer": "12",
+     "working": "After w weeks he has saved 3 × w(w + 1) / 2 dollars. At w = 11 that is 198, and at w = 12 it is 234, so the answer is 12.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "How many digits are used to number the pages of a 120-page book, starting with page 1?",
+     "options": [
+      "251",
+      "253",
+      "240",
+      "252"
+     ],
+     "correctAnswer": "252",
+     "working": "Pages 1 to 9 use 9 digits, pages 10 to 99 use 90 × 2 = 180, and pages 100 to 120 use 21 × 3 = 63, for 252.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "How many whole numbers between 1 and 1000 have digits that add up to 3?",
+     "options": [
+      "9",
+      "11",
+      "10",
+      "12"
+     ],
+     "correctAnswer": "10",
+     "working": "They are 3, 12, 21, 30, 102, 111, 120, 201, 210, and 300, which is 10 numbers.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "What is the greatest number of pieces a round pizza can be cut into with 4 straight cuts (the pieces need not be the same size)?",
+     "options": [
+      "10",
+      "12",
+      "11",
+      "8"
+     ],
+     "correctAnswer": "11",
+     "working": "The kth cut can cross all earlier cuts and add k pieces: 1 + 1 + 2 + 3 + 4 = 11.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "In how many ways can 30 cents be paid using only nickels, dimes, and quarters?",
+     "options": [
+      "5",
+      "4",
+      "6",
+      "3"
+     ],
+     "correctAnswer": "5",
+     "working": "With one quarter, the other 5 cents must be a nickel. With no quarters, 30 cents from dimes and nickels can use 3, 2, 1, or 0 dimes. That is 1 + 4 = 5 ways.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "A triangle has sides of length 5 and 9. How many whole-number lengths are possible for the third side?",
+     "options": [
+      "8",
+      "10",
+      "5",
+      "9"
+     ],
+     "correctAnswer": "9",
+     "working": "The third side must be between 9 - 5 = 4 and 9 + 5 = 14, so it is one of 5 through 13, which is 9 values.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "The floor plan of an L-shaped room is shown, with lengths in meters. What is the area of the floor, in square meters?",
+     "options": [
+      "69",
+      "71",
+      "54",
+      "70"
+     ],
+     "correctAnswer": "70",
+     "working": "Split the room into a 6 × 9 rectangle and a 4 × 4 square: 54 + 16 = 70.",
+     "diagram": "/diagrams/d1-set9-q10-floor-plan.svg"
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "What is the largest number of kings that can be placed on a 4×4 chessboard so that no two kings are on squares that touch, even at a corner?",
+     "options": [
+      "3",
+      "5",
+      "4",
+      "8"
+     ],
+     "correctAnswer": "4",
+     "working": "Split the board into four 2×2 blocks; each can hold at most one king, and one king per block works, so 4.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "What is the remainder when 2⁵⁰ is divided by 7?",
+     "options": [
+      "4",
+      "3",
+      "5",
+      "1"
+     ],
+     "correctAnswer": "4",
+     "working": "The remainders of powers of 2 when divided by 7 repeat 1, 2, 4, 1, 2, 4, .... Since 50 leaves remainder 2 when divided by 3, 2⁵⁰ leaves remainder 4.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "What is the smallest positive integer that has exactly 10 positive divisors?",
+     "options": [
+      "47",
+      "48",
+      "49",
+      "60"
+     ],
+     "correctAnswer": "48",
+     "working": "A number with 10 divisors has the form p⁹ or p⁴q. The smallest is 2⁴ × 3 = 48.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "How many four-digit numbers have digits that strictly increase from left to right?",
+     "options": [
+      "126",
+      "125",
+      "127",
+      "84"
+     ],
+     "correctAnswer": "126",
+     "working": "Choose any 4 different digits from 1 to 9; there is exactly one increasing order. There are 126 such choices.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "A 3×3 grid of unit squares is drawn. How many rectangles made from the grid lines contain the center square?",
+     "options": [
+      "16",
+      "15",
+      "17",
+      "9"
+     ],
+     "correctAnswer": "16",
+     "working": "The left edge can be on either of the 2 lines left of the center square and the right edge on either of the 2 lines to its right, and the same vertically: 2 × 2 × 2 × 2 = 16.",
+     "diagram": ""
+    }
+   ]
+  },
+  {
+   "testNumber": 9,
+   "title": "Division 1 Mock Test 9",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "What is the largest three-digit number whose digits are all different and add up to 20?",
+     "options": [
+      "983",
+      "982",
+      "984",
+      "974"
+     ],
+     "correctAnswer": "983",
+     "working": "Use 9 and 8 for the first two digits; the third must be 20 - 17 = 3. The number is 983.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Two-digit numbers are written from 10 to 99. How many of them have a digit sum of 9?",
+     "options": [
+      "8",
+      "9",
+      "10",
+      "11"
+     ],
+     "correctAnswer": "9",
+     "working": "The numbers are 18, 27, 36, 45, 54, 63, 72, 81, and 90, which is 9 numbers.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "Theo reads 10 pages on Monday, and each day after that he reads 5 more pages than the day before. How many pages has he read in total after 7 days?",
+     "options": [
+      "175",
+      "174",
+      "176",
+      "140"
+     ],
+     "correctAnswer": "175",
+     "working": "He reads 10, 15, 20, 25, 30, 35, and 40 pages, which adds to 175.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "What is the sum of the digits of 2¹⁰?",
+     "options": [
+      "6",
+      "7",
+      "8",
+      "10"
+     ],
+     "correctAnswer": "7",
+     "working": "2¹⁰ = 1024, and 1 + 0 + 2 + 4 = 7.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "I think of a number, multiply it by 3, add 7, and divide the result by 2. I get 20. What was my number?",
+     "options": [
+      "10",
+      "12",
+      "13",
+      "11"
+     ],
+     "correctAnswer": "11",
+     "working": "Work backwards: 20 × 2 = 40, then 40 - 7 = 33, then 33 / 3 = 11.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "A pyramid of cubes has a 4×4 bottom layer, a 3×3 layer on top of it, then 2×2, then a single cube. How many cubes are used?",
+     "options": [
+      "29",
+      "30",
+      "31",
+      "25"
+     ],
+     "correctAnswer": "30",
+     "working": "16 + 9 + 4 + 1 = 30.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "Ten numbers have an average of 20. Two of them, whose average is 32, are removed. What is the average of the remaining eight?",
+     "options": [
+      "16",
+      "18",
+      "20",
+      "17"
+     ],
+     "correctAnswer": "17",
+     "working": "The total is 200, and the two removed numbers total 64, so the average is 136 / 8 = 17.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A triangle is drawn inside a 12×12 square: one corner is at the bottom-left corner of the square, one is on the right side 4 units above the bottom, and one is on the top side 4 units right of the left edge, as shown. What is the area of the shaded triangle?",
+     "options": [
+      "63",
+      "65",
+      "64",
+      "72"
+     ],
+     "correctAnswer": "64",
+     "working": "With corners (0, 0), (12, 4), and (4, 12), the area is |12 × 12 - 4 × 4| / 2 = 64. You can also subtract the three corner triangles from 144: 144 - 24 - 24 - 32 = 64.",
+     "diagram": "/diagrams/d1-set10-q8-triangle-square.svg"
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "A fair coin is flipped 3 times. The probability of getting at least 2 heads is m/n in lowest terms. What is m + n?",
+     "options": [
+      "2",
+      "4",
+      "5",
+      "3"
+     ],
+     "correctAnswer": "3",
+     "working": "Getting 2 or 3 heads happens in 3 + 1 = 4 of the 8 outcomes, so the probability is 4/8 = 1/2 and m + n = 1 + 2 = 3.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "In how many ways can 5 people be chosen from 6 to form a team, and then one of the 5 named captain?",
+     "options": [
+      "29",
+      "30",
+      "31",
+      "36"
+     ],
+     "correctAnswer": "30",
+     "working": "There are 6 choices of team, each with 5 choices of captain: 30.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "How many strings of 5 letters, each A or B, have no two B's next to each other?",
+     "options": [
+      "13",
+      "12",
+      "14",
+      "8"
+     ],
+     "correctAnswer": "13",
+     "working": "Strings of length n with no two B's next to each other follow 2, 3, 5, 8, 13, so the answer for n = 5 is 13.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "A diagonal is drawn across a 12×18 rectangle made of unit squares. Through how many unit squares does it pass (not just touching a corner)?",
+     "options": [
+      "23",
+      "25",
+      "24",
+      "30"
+     ],
+     "correctAnswer": "24",
+     "working": "The diagonal of an m × n grid passes through m + n - gcd(m, n) squares: 12 + 18 - 6 = 24.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A rectangular field is 3 times as long as it is wide. If the width were increased by 10 m and the length decreased by 10 m, the field would be a square. What is the area of the field, in square meters?",
+     "options": [
+      "300",
+      "299",
+      "301",
+      "200"
+     ],
+     "correctAnswer": "300",
+     "working": "Width w and length 3w: w + 10 = 3w - 10 gives w = 10, so the area is 10 × 30 = 300.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "Five people stand in a line. Amy does not want to be first, and Bo does not want to be last. How many lineups make both of them happy?",
+     "options": [
+      "77",
+      "79",
+      "78",
+      "96"
+     ],
+     "correctAnswer": "78",
+     "working": "There are 120 lineups in all. Amy first: 24; Bo last: 24; both: 6. So 120 - 24 - 24 + 6 = 78.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "How many perfect squares divide 2⁴ × 3⁴ × 5²?",
+     "options": [
+      "17",
+      "19",
+      "18",
+      "12"
+     ],
+     "correctAnswer": "18",
+     "working": "A square divisor uses even exponents: 2⁰, 2², 2⁴ (3 ways), 3⁰, 3², 3⁴ (3 ways), 5⁰, 5² (2 ways), for 3 × 3 × 2 = 18.",
+     "diagram": ""
+    }
+   ]
+  },
+  {
+   "testNumber": 10,
+   "title": "Division 1 Mock Test 10",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "How many different ways can the letters of the word MATH be arranged in a row?",
+     "options": [
+      "24",
+      "23",
+      "25",
+      "12"
+     ],
+     "correctAnswer": "24",
+     "working": "4 × 3 × 2 × 1 = 24.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A snail at the bottom of a 10-foot wall climbs 3 feet each day and slides back 2 feet each night. On which day does it first reach the top?",
+     "options": [
+      "7",
+      "9",
+      "10",
+      "8"
+     ],
+     "correctAnswer": "8",
+     "working": "Each full day and night gains 1 foot. After 7 days and nights the snail is at 7 feet, and on day 8 it climbs 3 feet to reach 10.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "Movie tickets cost $9 for an adult and $6 for a child. Two adults and three children pay with a $50 bill. How many dollars of change do they get?",
+     "options": [
+      "13",
+      "15",
+      "14",
+      "36"
+     ],
+     "correctAnswer": "14",
+     "working": "The tickets cost 2 × 9 + 3 × 6 = 36 dollars, so the change is 50 - 36 = 14.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A rectangle is twice as long as it is wide, and its perimeter is 48. What is its area?",
+     "options": [
+      "127",
+      "129",
+      "64",
+      "128"
+     ],
+     "correctAnswer": "128",
+     "working": "With width w, the perimeter is 2(w + 2w) = 6w = 48, so w = 8. The area is 8 × 16 = 128.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "How many squares of any size are formed by the grid lines in the 3×3 grid below?",
+     "options": [
+      "14",
+      "13",
+      "15",
+      "9"
+     ],
+     "correctAnswer": "14",
+     "working": "There are 9 small squares, 4 squares of size 2×2, and 1 of size 3×3, for 14.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "What is the remainder when 1 + 2 + 3 + ... + 100 is divided by 9?",
+     "options": [
+      "0",
+      "2",
+      "1",
+      "10"
+     ],
+     "correctAnswer": "1",
+     "working": "The sum is 5050, and its digits add to 10, so the remainder on dividing by 9 is 1.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A large equilateral triangle is divided into 9 small equilateral triangles, as shown. How many triangles of any size are in the figure?",
+     "options": [
+      "12",
+      "14",
+      "9",
+      "13"
+     ],
+     "correctAnswer": "13",
+     "working": "There are 9 small triangles, 3 triangles of side 2 (pointing up), and the 1 big triangle, for 13.",
+     "diagram": "/diagrams/d1-set11-q7-triangle-nine.svg"
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A 3×3×3 cube is painted on the outside and cut into 27 unit cubes. One unit cube is picked at random. The probability that it has paint on exactly one face is m/n in lowest terms. What is m + n?",
+     "options": [
+      "10",
+      "12",
+      "11",
+      "8"
+     ],
+     "correctAnswer": "11",
+     "working": "Only the 6 face-center cubes have exactly one painted face, so the probability is 6/27 = 2/9 and m + n = 2 + 9 = 11.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "M is the midpoint of the top side of a 12×8 rectangle. What is the area of the shaded triangle?",
+     "options": [
+      "47",
+      "49",
+      "48",
+      "96"
+     ],
+     "correctAnswer": "48",
+     "working": "The triangle has base 12 and height 8, so its area is 48, half the rectangle.",
+     "diagram": "/diagrams/d1-set11-q9-rectangle-m.svg"
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "Bowling pins are set up in a triangle with 1 pin in the front row, 2 in the next, and so on. How many pins are in a triangle with 15 rows?",
+     "options": [
+      "119",
+      "120",
+      "121",
+      "105"
+     ],
+     "correctAnswer": "120",
+     "working": "1 + 2 + ... + 15 = 120.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "How many perfect squares less than 1000 have digits that add up to 9?",
+     "options": [
+      "8",
+      "7",
+      "9",
+      "10"
+     ],
+     "correctAnswer": "8",
+     "working": "The squares under 1000 with digit sum 9 are 9, 36, 81, 144, 225, 324, 441, and 900, which is 8.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "How many five-digit palindromes (numbers that read the same forwards and backwards, like 12321) are divisible by 9?",
+     "options": [
+      "99",
+      "100",
+      "101",
+      "90"
+     ],
+     "correctAnswer": "100",
+     "working": "A palindrome abcba has digit sum 2a + 2b + c, which must be a multiple of 9. For each a (1 to 9) and b (0 to 9), the digit c is forced, except when a + b is 9 or 18, where both c = 0 and c = 9 work. That happens for 10 of the 90 pairs (a, b), so the count is 90 + 10 = 100.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "How many positive integers less than 100 have exactly four positive divisors?",
+     "options": [
+      "32",
+      "31",
+      "33",
+      "30"
+     ],
+     "correctAnswer": "32",
+     "working": "Numbers with exactly four divisors have the form pq or p³. Under 100 there are 30 of the form pq and 2 of the form p³ (8 and 27), for 32.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A right triangle has legs 6 and 8. Semicircles are drawn outward on the two legs. A third semicircle is drawn on the hypotenuse, on the same side as the triangle (dashed), so that it passes through the right-angle corner. The parts of the two small semicircles that lie outside the dashed semicircle are two crescent shapes. What is their total area?",
+     "options": [
+      "23",
+      "24",
+      "25",
+      "48"
+     ],
+     "correctAnswer": "24",
+     "working": "By the Pythagorean Theorem, the two small semicircles together have the same area as the big one. Subtracting the overlap from both sides shows that the crescents together equal the triangle, 6 × 8 / 2 = 24.",
+     "diagram": "/diagrams/d1-set11-q14-lunes.svg"
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "A straight line is drawn from one corner of a 3×4×5 box made of unit cubes to the opposite corner. Through how many unit cubes does it pass (not just touching an edge or corner)?",
+     "options": [
+      "9",
+      "10",
+      "11",
+      "12"
+     ],
+     "correctAnswer": "10",
+     "working": "For an a × b × c box the count is a + b + c - gcd(a, b) - gcd(b, c) - gcd(c, a) + gcd(a, b, c) = 12 - 3 + 1 = 10.",
+     "diagram": ""
+    }
+   ]
+  }
+ ]
+}
