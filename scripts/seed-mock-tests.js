@@ -124,7 +124,7 @@ async function loadMockData(data, version) {
     const id = mockTestId(division, Number(t.testNumber));
     await db.upsertMockTest(id, division, Number(t.testNumber), String(t.title).trim(), MOCK_PRICE_CENTS, v);
     for (const p of t.problems) {
-      await db.upsertMockProblem(id, Number(p.problemNumber), p.prompt, p.options, p.correctAnswer, p.working, v);
+      await db.upsertMockProblem(id, Number(p.problemNumber), p.prompt, p.options, p.correctAnswer, p.working, v, p.diagram || '');
       loaded++;
     }
   }
