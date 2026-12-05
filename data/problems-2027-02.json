@@ -10,197 +10,197 @@
    "problems": [
     {
      "problemNumber": 1,
-     "prompt": "How many two-digit numbers have a tens digit that is exactly twice the units digit?",
+     "prompt": "Maya bakes muffins in trays of 6. She fills 7 trays completely and has 4 muffins left over. How many muffins did Maya bake in all?",
      "options": [
-      "3",
-      "5",
-      "4",
-      "6"
+      "46",
+      "42",
+      "48",
+      "44"
      ],
-     "correctAnswer": "4",
-     "working": "The units digit can be 1, 2, 3, or 4, giving 21, 42, 63, and 84, so there are 4 such numbers.",
+     "correctAnswer": "46",
+     "working": "7 trays of 6 muffins are 42 muffins, plus 4 left over gives 46.",
      "diagram": ""
     },
     {
      "problemNumber": 2,
-     "prompt": "A pizza is cut into 12 equal slices. Ana eats 1/4 of the pizza, and then Ben eats 1/3 of the slices that are left. How many slices remain?",
+     "prompt": "Leo plants carrots in rows. Each row has 8 carrots. He plants 9 rows, then picks 5 carrots for dinner. How many carrots are left in the garden?",
      "options": [
-      "3",
-      "9",
-      "5",
-      "6"
+      "72",
+      "67",
+      "62",
+      "77"
      ],
-     "correctAnswer": "6",
-     "working": "Ana eats 12 / 4 = 3 slices, leaving 9. Ben eats 9 / 3 = 3 of those, so 6 remain.",
+     "correctAnswer": "67",
+     "working": "9 rows of 8 carrots are 72 carrots. After picking 5, there are 72 - 5 = 67 left.",
      "diagram": ""
     },
     {
      "problemNumber": 3,
-     "prompt": "Pencils cost 3 for $1 and pens cost 2 for $3. How many dollars do 12 pencils and 8 pens cost?",
+     "prompt": "A train leaves the station at 2:15 PM and arrives at its destination at 4:05 PM. How many minutes long is the train ride?",
      "options": [
-      "13",
-      "16",
-      "15",
-      "12"
+      "100",
+      "120",
+      "110",
+      "90"
      ],
-     "correctAnswer": "16",
-     "working": "12 pencils are 4 groups of 3, costing $4. 8 pens are 4 groups of 2, costing $12. The total is $16.",
+     "correctAnswer": "110",
+     "working": "From 2:15 PM to 4:15 PM is 2 hours, which is 120 minutes. The train arrives 10 minutes early, so the ride is 120 - 10 = 110 minutes.",
      "diagram": ""
     },
     {
      "problemNumber": 4,
-     "prompt": "A train travels 240 km in 3 hours. At the same speed, how many minutes does it take to travel 100 km?",
+     "prompt": "A pet shop has 4 cages with 5 hamsters in each cage and 3 cages with 4 gerbils in each cage. How many animals are there in the shop in all?",
      "options": [
-      "80",
-      "60",
-      "75",
-      "125"
+      "30",
+      "34",
+      "36",
+      "32"
      ],
-     "correctAnswer": "75",
-     "working": "The speed is 80 km per hour, so 100 km takes 100 / 80 hours, which is 75 minutes.",
+     "correctAnswer": "32",
+     "working": "The hamsters number 4 × 5 = 20 and the gerbils number 3 × 4 = 12, so there are 20 + 12 = 32 animals in all.",
      "diagram": ""
     },
     {
      "problemNumber": 5,
-     "prompt": "One paper cup is 12 cm tall. When cups are stacked inside each other, each additional cup adds 2 cm to the height. How tall, in centimeters, is a stack of 20 cups?",
+     "prompt": "Six soccer teams play in a league. Every team plays every other team exactly once. How many games are played in all?",
      "options": [
-      "52",
-      "50",
-      "40",
-      "48"
+      "15",
+      "12",
+      "18",
+      "10"
      ],
-     "correctAnswer": "50",
-     "working": "The first cup is 12 cm and the other 19 cups add 2 cm each, so the height is 12 + 38 = 50 cm.",
+     "correctAnswer": "15",
+     "working": "Each of the 6 teams plays 5 other teams, which is 6 × 5 = 30 team appearances, but every game is counted twice, so there are 30 / 2 = 15 games.",
      "diagram": ""
     },
     {
      "problemNumber": 6,
-     "prompt": "The product of two consecutive positive integers is 702. What is their sum?",
+     "prompt": "A notebook costs $4 and a pen costs $3. Zoe buys 5 notebooks and 4 pens and pays with a $40 bill. How much change does she get, in dollars?",
      "options": [
-      "52",
-      "53",
-      "54",
-      "51"
+      "6",
+      "8",
+      "10",
+      "12"
      ],
-     "correctAnswer": "53",
-     "working": "26 × 27 = 702, so the two numbers are 26 and 27, and their sum is 53.",
+     "correctAnswer": "8",
+     "working": "The notebooks cost 5 × $4 = $20 and the pens cost 4 × $3 = $12, for $32 in all. Her change is $40 - $32 = $8.",
      "diagram": ""
     },
     {
      "problemNumber": 7,
-     "prompt": "What is the 2026th digit after the decimal point in the decimal for 1/7 = 0.142857142857...?",
+     "prompt": "A bike lock uses a 3-digit code. Each digit is 1, 2, or 3, and no digit may be used more than once. How many different codes are possible?",
      "options": [
-      "7",
-      "5",
-      "8",
-      "2"
+      "9",
+      "27",
+      "6",
+      "18"
      ],
-     "correctAnswer": "8",
-     "working": "The digits repeat in blocks of 6: 142857. Since 2026 = 6 × 337 + 4, the 2026th digit is the 4th digit of the block, which is 8.",
+     "correctAnswer": "6",
+     "working": "There are 3 choices for the first digit, then 2 choices left for the second digit, then 1 choice for the last digit, giving 3 × 2 × 1 = 6 codes.",
      "diagram": ""
     },
     {
      "problemNumber": 8,
-     "prompt": "A two-digit number AB plus its reversal BA equals 121, and A is greater than B. How many such numbers AB are there?",
+     "prompt": "Four friends run a relay race. Ana runs her 400 meters in 80 seconds, Ben in 70 seconds, Cleo in 90 seconds, and Dan in 75 seconds. What is the team's total time?",
      "options": [
-      "4",
-      "5",
-      "3",
-      "6"
+      "4 minutes 55 seconds",
+      "5 minutes 5 seconds",
+      "5 minutes 25 seconds",
+      "5 minutes 15 seconds"
      ],
-     "correctAnswer": "4",
-     "working": "AB + BA = 11(A + B) = 121, so A + B = 11. With A > B, the numbers are 92, 83, 74, and 65, which is 4 numbers.",
+     "correctAnswer": "5 minutes 15 seconds",
+     "working": "The times add to 80 + 70 + 90 + 75 = 315 seconds. Since 315 = 5 × 60 + 15, the total time is 5 minutes 15 seconds.",
      "diagram": ""
     },
     {
      "problemNumber": 9,
-     "prompt": "What is 1³ + 2³ + 3³ + 4³ + 5³?",
+     "prompt": "Sam collects stickers in albums that each hold 24 stickers. He has filled 2 albums completely, and a third album is 3/4 full. How many stickers does Sam have in all?",
      "options": [
-      "224",
-      "225",
-      "200",
-      "250"
+      "66",
+      "60",
+      "72",
+      "68"
      ],
-     "correctAnswer": "225",
-     "working": "1 + 8 + 27 + 64 + 125 = 225. This is also (1 + 2 + 3 + 4 + 5)².",
+     "correctAnswer": "66",
+     "working": "Two full albums hold 2 × 24 = 48 stickers, and 3/4 of 24 is 18 stickers, so Sam has 48 + 18 = 66 stickers.",
      "diagram": ""
     },
     {
      "problemNumber": 10,
-     "prompt": "How many squares with sides along the grid lines can be drawn on a 5×5 grid of dots (4×4 squares of cells)?",
+     "prompt": "A treasure map is a grid 4 squares wide and 5 squares tall. A path starts at the bottom-left corner and ends at the top-right corner, moving only right or up along the grid lines. How many different paths are there?",
      "options": [
-      "25",
-      "29",
-      "30",
-      "31"
+      "120",
+      "126",
+      "90",
+      "60"
      ],
-     "correctAnswer": "30",
-     "working": "There are 16 squares of size 1×1, 9 of size 2×2, 4 of size 3×3, and 1 of size 4×4, for 16 + 9 + 4 + 1 = 30.",
-     "diagram": "/diagrams/d1-set1-q10-dots-5x5.svg"
+     "correctAnswer": "126",
+     "working": "Any path needs 4 moves right and 5 moves up, a total of 9 moves. Choose which 4 of the 9 moves are right moves: there are 9 × 8 × 7 × 6 / (4 × 3 × 2 × 1) = 126 ways.",
+     "diagram": "/diagrams/d1-set1-q10-treasure-grid.svg"
     },
     {
      "problemNumber": 11,
-     "prompt": "An ant crawls on the outside surface of a 1×1×2 box, from one corner to the opposite corner (the one farthest away). What is the square of the length of the shortest such path?",
+     "prompt": "Mia writes the numbers 1 to 50 on cards and picks one card at random. The probability that the number on the card is a multiple of 3 or a multiple of 4 is m/n in lowest terms. What is m + n?",
      "options": [
-      "8",
-      "10",
-      "9",
-      "5"
+      "35",
+      "38",
+      "37",
+      "36"
      ],
-     "correctAnswer": "8",
-     "working": "Unfold two faces flat. The best unfolding gives a right triangle with legs 2 and 2, so the shortest path has square 2² + 2² = 8.",
-     "diagram": "/diagrams/d1-set1-q11-box-1x1x2.svg"
-    },
-    {
-     "problemNumber": 12,
-     "prompt": "The digits 1, 2, 3, 4 are each used once to make two two-digit numbers. What is the largest possible product of the two numbers?",
-     "options": [
-      "1312",
-      "1302",
-      "1311",
-      "1320"
-     ],
-     "correctAnswer": "1312",
-     "working": "Put the largest digits in the tens places, 4 and 3. Then 41 × 32 = 1312 beats 42 × 31 = 1302.",
+     "correctAnswer": "37",
+     "working": "There are 16 multiples of 3 and 12 multiples of 4 from 1 to 50, but the 4 multiples of 12 are counted twice, so 16 + 12 - 4 = 24 cards work. The probability is 24/50 = 12/25, so m + n = 12 + 25 = 37.",
      "diagram": ""
     },
     {
-     "problemNumber": 13,
-     "prompt": "Ten lily pads are arranged in a circle and numbered 0 to 9. A frog starts on pad 0 and always jumps 4 pads clockwise. How many different pads does it ever land on, counting pad 0?",
+     "problemNumber": 12,
+     "prompt": "A rectangular box 5 cm long, 4 cm wide, and 3 cm high is built from unit cubes and painted red on the outside. How many of the unit cubes have paint on exactly one face?",
      "options": [
-      "4",
-      "6",
-      "10",
-      "5"
+      "20",
+      "24",
+      "18",
+      "22"
      ],
-     "correctAnswer": "5",
-     "working": "The frog lands on 0, 4, 8, 2, 6, and then back to 0, so it visits 5 different pads.",
+     "correctAnswer": "22",
+     "working": "On each 5 by 4 face, the cubes with exactly one painted face form a 3 by 2 rectangle, giving 6 per face and 12 in all. On each 5 by 3 face they form a 3 by 1 strip, giving 3 per face and 6 in all. On each 4 by 3 face they form a 2 by 1 strip, giving 2 per face and 4 in all. The total is 12 + 6 + 4 = 22.",
+     "diagram": "/diagrams/d1-set1-q12-painted-box.svg"
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "How many three-digit numbers have digits that add up to 5?",
+     "options": [
+      "15",
+      "12",
+      "18",
+      "10"
+     ],
+     "correctAnswer": "15",
+     "working": "Write the number as ABC with A at least 1. Put A' = A - 1, so A' + B + C = 4. The number of ways to split 4 into three nonnegative parts is the number of ways to place 2 dividers among 6 spots, which is 15.",
      "diagram": ""
     },
     {
      "problemNumber": 14,
-     "prompt": "Each side of an equilateral triangle is divided into three equal parts, and the three small triangles at the corners are cut off, leaving the shaded hexagon. The hexagon's area is what fraction of the original triangle's area? Write it as m/n in lowest terms and give m + n.",
+     "prompt": "Six children stand in a circle. In how many ways can two of them be chosen so that they are not standing next to each other?",
      "options": [
-      "5",
-      "6",
-      "7",
-      "4"
+      "8",
+      "9",
+      "10",
+      "12"
      ],
-     "correctAnswer": "5",
-     "working": "The triangle splits into 9 small equilateral triangles. Cutting off the 3 corner ones leaves 6 of 9, which is 2/3, so m + n = 2 + 3 = 5.",
-     "diagram": "/diagrams/d1-set1-q14-hexagon.svg"
+     "correctAnswer": "9",
+     "working": "There are 15 pairs of children in all. Exactly 6 of those pairs are neighbors in the circle, one for each gap between neighbors, so 15 - 6 = 9 pairs are not neighbors.",
+     "diagram": "/diagrams/d1-set1-q14-circle-children.svg"
     },
     {
      "problemNumber": 15,
-     "prompt": "What is the smallest triangular number (1, 3, 6, 10, 15, ...) that is greater than 1000?",
+     "prompt": "What is the smallest positive integer that is divisible by 6, 8, and 9, and whose digits add up to 9?",
      "options": [
-      "990",
-      "1034",
-      "1036",
-      "1035"
+      "144",
+      "108",
+      "72",
+      "216"
      ],
-     "correctAnswer": "1035",
-     "working": "Triangular numbers are 1, 3, 6, 10, ... The 44th is 44 × 45 / 2 = 990 and the 45th is 45 × 46 / 2 = 1035, so 1035 is the first one above 1000.",
+     "correctAnswer": "72",
+     "working": "The least common multiple of 6, 8, and 9 is 72, so any number divisible by all three is a multiple of 72. The smallest multiple is 72 itself, and its digits add to 7 + 2 = 9, so 72 is the answer.",
      "diagram": ""
     }
    ]
