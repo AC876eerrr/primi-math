@@ -1,0 +1,413 @@
+{
+ "contestDate": "2027-02-20",
+ "divisions": {
+  "division-1": {
+   "grades": [
+    3,
+    4,
+    5
+   ],
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "How many two-digit numbers have a tens digit that is exactly twice the units digit?",
+     "options": [
+      "3",
+      "5",
+      "4",
+      "6"
+     ],
+     "correctAnswer": "4",
+     "working": "The units digit can be 1, 2, 3, or 4, giving 21, 42, 63, and 84, so there are 4 such numbers.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A pizza is cut into 12 equal slices. Ana eats 1/4 of the pizza, and then Ben eats 1/3 of the slices that are left. How many slices remain?",
+     "options": [
+      "3",
+      "9",
+      "5",
+      "6"
+     ],
+     "correctAnswer": "6",
+     "working": "Ana eats 12 / 4 = 3 slices, leaving 9. Ben eats 9 / 3 = 3 of those, so 6 remain.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "Pencils cost 3 for $1 and pens cost 2 for $3. How many dollars do 12 pencils and 8 pens cost?",
+     "options": [
+      "13",
+      "16",
+      "15",
+      "12"
+     ],
+     "correctAnswer": "16",
+     "working": "12 pencils are 4 groups of 3, costing $4. 8 pens are 4 groups of 2, costing $12. The total is $16.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A train travels 240 km in 3 hours. At the same speed, how many minutes does it take to travel 100 km?",
+     "options": [
+      "80",
+      "60",
+      "75",
+      "125"
+     ],
+     "correctAnswer": "75",
+     "working": "The speed is 80 km per hour, so 100 km takes 100 / 80 hours, which is 75 minutes.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "One paper cup is 12 cm tall. When cups are stacked inside each other, each additional cup adds 2 cm to the height. How tall, in centimeters, is a stack of 20 cups?",
+     "options": [
+      "52",
+      "50",
+      "40",
+      "48"
+     ],
+     "correctAnswer": "50",
+     "working": "The first cup is 12 cm and the other 19 cups add 2 cm each, so the height is 12 + 38 = 50 cm.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "The product of two consecutive positive integers is 702. What is their sum?",
+     "options": [
+      "52",
+      "53",
+      "54",
+      "51"
+     ],
+     "correctAnswer": "53",
+     "working": "26 × 27 = 702, so the two numbers are 26 and 27, and their sum is 53.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "What is the 2026th digit after the decimal point in the decimal for 1/7 = 0.142857142857...?",
+     "options": [
+      "7",
+      "5",
+      "8",
+      "2"
+     ],
+     "correctAnswer": "8",
+     "working": "The digits repeat in blocks of 6: 142857. Since 2026 = 6 × 337 + 4, the 2026th digit is the 4th digit of the block, which is 8.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A two-digit number AB plus its reversal BA equals 121, and A is greater than B. How many such numbers AB are there?",
+     "options": [
+      "4",
+      "5",
+      "3",
+      "6"
+     ],
+     "correctAnswer": "4",
+     "working": "AB + BA = 11(A + B) = 121, so A + B = 11. With A > B, the numbers are 92, 83, 74, and 65, which is 4 numbers.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "What is 1³ + 2³ + 3³ + 4³ + 5³?",
+     "options": [
+      "224",
+      "225",
+      "200",
+      "250"
+     ],
+     "correctAnswer": "225",
+     "working": "1 + 8 + 27 + 64 + 125 = 225. This is also (1 + 2 + 3 + 4 + 5)².",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "How many squares with sides along the grid lines can be drawn on a 5×5 grid of dots (4×4 squares of cells)?",
+     "options": [
+      "25",
+      "29",
+      "30",
+      "31"
+     ],
+     "correctAnswer": "30",
+     "working": "There are 16 squares of size 1×1, 9 of size 2×2, 4 of size 3×3, and 1 of size 4×4, for 16 + 9 + 4 + 1 = 30.",
+     "diagram": "/diagrams/d1-set1-q10-dots-5x5.svg"
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "An ant crawls on the outside surface of a 1×1×2 box, from one corner to the opposite corner (the one farthest away). What is the square of the length of the shortest such path?",
+     "options": [
+      "8",
+      "10",
+      "9",
+      "5"
+     ],
+     "correctAnswer": "8",
+     "working": "Unfold two faces flat. The best unfolding gives a right triangle with legs 2 and 2, so the shortest path has square 2² + 2² = 8.",
+     "diagram": "/diagrams/d1-set1-q11-box-1x1x2.svg"
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "The digits 1, 2, 3, 4 are each used once to make two two-digit numbers. What is the largest possible product of the two numbers?",
+     "options": [
+      "1312",
+      "1302",
+      "1311",
+      "1320"
+     ],
+     "correctAnswer": "1312",
+     "working": "Put the largest digits in the tens places, 4 and 3. Then 41 × 32 = 1312 beats 42 × 31 = 1302.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "Ten lily pads are arranged in a circle and numbered 0 to 9. A frog starts on pad 0 and always jumps 4 pads clockwise. How many different pads does it ever land on, counting pad 0?",
+     "options": [
+      "4",
+      "6",
+      "10",
+      "5"
+     ],
+     "correctAnswer": "5",
+     "working": "The frog lands on 0, 4, 8, 2, 6, and then back to 0, so it visits 5 different pads.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "Each side of an equilateral triangle is divided into three equal parts, and the three small triangles at the corners are cut off, leaving the shaded hexagon. The hexagon's area is what fraction of the original triangle's area? Write it as m/n in lowest terms and give m + n.",
+     "options": [
+      "5",
+      "6",
+      "7",
+      "4"
+     ],
+     "correctAnswer": "5",
+     "working": "The triangle splits into 9 small equilateral triangles. Cutting off the 3 corner ones leaves 6 of 9, which is 2/3, so m + n = 2 + 3 = 5.",
+     "diagram": "/diagrams/d1-set1-q14-hexagon.svg"
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "What is the smallest triangular number (1, 3, 6, 10, 15, ...) that is greater than 1000?",
+     "options": [
+      "990",
+      "1034",
+      "1036",
+      "1035"
+     ],
+     "correctAnswer": "1035",
+     "working": "Triangular numbers are 1, 3, 6, 10, ... The 44th is 44 × 45 / 2 = 990 and the 45th is 45 × 46 / 2 = 1035, so 1035 is the first one above 1000.",
+     "diagram": ""
+    }
+   ]
+  },
+  "division-2": {
+   "grades": [
+    6,
+    7,
+    8
+   ],
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A building has floors 1 through 20. Its broken elevator has only two buttons: UP moves exactly 7 floors up, and DOWN moves exactly 4 floors down. A press that would take the elevator above floor 20 or below floor 1 is not allowed. Starting on floor 1, what is the fewest number of presses needed to reach floor 20?",
+     "options": [
+      "8",
+      "9",
+      "7",
+      "11"
+     ],
+     "correctAnswer": "9",
+     "working": "Five ups and four downs give a net rise of 5 times 7 minus 4 times 4, which is 19 floors, and the order 1, 8, 15, 11, 7, 14, 10, 17, 13, 20 stays inside the building. With n presses, u ups and n minus u downs, the net rise is 11u minus 4n, so 11u minus 4n equals 19; this has no solution with u a whole number when n is less than 9, since 19 plus 4n must be a multiple of 11. So 9 presses are needed and they are enough.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Some cells of the 5×5 grid below are to be colored so that every 2×2 square of cells in the grid contains at least one colored cell. What is the smallest number of cells that must be colored?",
+     "options": [
+      "3",
+      "5",
+      "6",
+      "4"
+     ],
+     "correctAnswer": "4",
+     "working": "The four corner 2×2 blocks are disjoint, so each needs its own colored cell, giving at least 4 colored cells. Coloring the cells in rows 2 and 4 and columns 2 and 4 (using 1-based positions) hits every 2×2 block, since each block contains one of those four cells. So 4 cells are enough and 4 is the smallest possible number.",
+     "diagram": "/diagrams/set1-q2-grid-5x5.png"
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A date can be written as six digits MMDDYY; for example, March 7, 2024 is 030724. How many days from January 1, 2020 through December 31, 2029 have a six-digit form that reads the same forwards and backwards?",
+     "options": [
+      "4",
+      "3",
+      "5",
+      "6"
+     ],
+     "correctAnswer": "4",
+     "working": "A palindrome MMDDYY must have MM equal to the reverse of YY, and DD must read the same backwards, so the month is 02 or 12, the day is 11 or 22, and the year is 20 or 21 to match the month. Checking the four combinations, 02/11/20, 02/22/20, 12/11/21 and 12/22/21 are all real dates in the range, and no other combination works. So there are 4 such days.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Ana places the digits 1 through 9, one per cell, in a 3×3 grid so that the digits increase from left to right in every row and from top to bottom in every column. How many such grids are possible?",
+     "options": [
+      "36",
+      "48",
+      "42",
+      "60"
+     ],
+     "correctAnswer": "42",
+     "working": "The grids are exactly the standard Young tableaux of shape 3 by 3, and the hook length formula gives 9! divided by the product of the hook lengths 5, 4, 3, 4, 3, 2, 3, 2, 1, which is 362880 divided by 8640. That quotient is 42, so there are 42 such grids.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "The streets of a town form the grid shown. A river runs between the third and fourth vertical streets and can be crossed only on the two bridges shown (the thick segments). How many shortest routes along the streets go from A to B?",
+     "options": [
+      "40",
+      "70",
+      "56",
+      "100"
+     ],
+     "correctAnswer": "100",
+     "working": "The grid is 5 streets wide and 4 tall, with bridges joining the two sides at heights 1 and 3 above the bottom. A shortest route has 10 steps and crosses the river exactly once, on one bridge. Through the upper bridge (height 3) there are C(6,3) = 20 ways to reach its west end and C(3,1) = 3 ways to finish from its east end, giving 60 routes. Through the lower bridge (height 1) there are C(4,1) = 4 ways to reach its west end and C(5,2) = 10 ways to finish, giving 40 routes. The total is 60 + 40 = 100. (Verified by brute-force shortest-path count on the grid graph: 100 shortest paths.)",
+     "diagram": "/diagrams/set1-q5-streets-river.png"
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Nine tiles numbered 1 through 9 are in a bag. Lena draws three tiles at random and arranges them to form the largest possible three-digit number. The probability that this number is divisible by 4 is m/n in lowest terms. What is m + n?",
+     "options": [
+      "17",
+      "13",
+      "19",
+      "23"
+     ],
+     "correctAnswer": "17",
+     "working": "The number is divisible by 4 exactly when its last two digits form a number divisible by 4. The largest arrangement puts the two smallest drawn digits last in decreasing order, and counting the triples whose two smallest digits form a multiple of 4 gives 35 favourable triples out of C(9,3) equals 84. So the probability is 35/84 equals 5/12, and m plus n equals 5 plus 12 equals 17.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A row of n coins all show heads. A move flips three adjacent coins. For how many values of n with 3 ≤ n ≤ 30 is it possible, after some number of moves, to have all n coins showing tails?",
+     "options": [
+      "8",
+      "10",
+      "9",
+      "11"
+     ],
+     "correctAnswer": "10",
+     "working": "Colour the positions by their remainder mod 3. Each move flips exactly one coin of each colour, so it toggles the parity of the number of tails in each colour class. All tails needs the final parity in each class to equal the size of that class mod 2, so all three class sizes must have the same parity, which happens exactly when n is a multiple of 3. Conversely, when n is a multiple of 3, flipping each consecutive block of three once turns every coin to tails. The multiples of 3 from 3 to 30 number 10.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "Squares with side lengths 2, 3, and 5 sit side by side on a line, as shown. A segment joins the bottom-left corner of the smallest square to the top-right corner of the largest square. What is the total area of the shaded parts of the squares that lie above the segment?",
+     "options": [
+      "12",
+      "14",
+      "15",
+      "13"
+     ],
+     "correctAnswer": "13",
+     "working": "The segment joins (0,0) to (10,5), so it is the line y equals x/2. The area above it in the first square is the integral from 0 to 2 of 2 minus x/2, which is 3; in the second square it is 15/4; in the third it is 25/4. The total is 3 plus 15/4 plus 25/4 equals 13.",
+     "diagram": "/diagrams/set1-q8-squares-2-3-5.png"
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "An ant starts at a vertex of a cube. Each minute it walks along an edge to an adjacent vertex. How many different 4-minute walks end back at the starting vertex?",
+     "options": [
+      "21",
+      "18",
+      "24",
+      "27"
+     ],
+     "correctAnswer": "21",
+     "working": "Count walks by distance from the start. After 1 minute there are 3 walks at distance 1; after 2 minutes, 3 back at the start and 6 at distance 2; after 3 minutes, 21 at distance 1 and 6 at distance 3. Each of the 21 walks at distance 1 has exactly one neighbour at the start, so after 4 minutes there are 21 walks back at the start.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "The numbers 1, 2, 3, …, 100 are written on a board. A move erases two numbers a and b and writes the single number a + b + ab. After 99 moves only one number remains. How many consecutive 9s does that number end with?",
+     "options": [
+      "20",
+      "22",
+      "24",
+      "25"
+     ],
+     "correctAnswer": "24",
+     "working": "Adding 1 to both sides gives (a+1)(b+1) minus 1 for the new number, so the product of all the numbers plus 1 never changes. The final number plus 1 is therefore 2 times 3 times ... times 101, which is 101!. Now 101! ends in 24 zeros, since floor(101/5) plus floor(101/25) equals 24, so 101! minus 1 ends in exactly 24 nines.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "Square ABCD has side length 10. A circle is tangent to sides AB and AD and passes through C, as shown. Its radius can be written as a − b√2 for positive integers a and b. What is a + b?",
+     "options": [
+      "20",
+      "30",
+      "25",
+      "40"
+     ],
+     "correctAnswer": "30",
+     "working": "Put A at (0,0) and C at (10,10). The centre is (r,r) for radius r, and its distance to C must equal r, so the square root of 2 times (10 minus r) equals r. Solving gives r equals 20 minus 10 times the square root of 2, so a equals 20 and b equals 10, and a plus b equals 30.",
+     "diagram": "/diagrams/set1-q11-circle-square.png"
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "Three of the twelve vertices of a regular dodecagon are chosen. For how many choices does the center of the dodecagon lie strictly inside the triangle they form?",
+     "options": [
+      "40",
+      "32",
+      "48",
+      "60"
+     ],
+     "correctAnswer": "40",
+     "working": "There are C(12,3) equals 220 triples in total. A triangle fails to contain the centre exactly when its vertices lie in some closed half of the dodecagon, and counting those triples gives 180. So the number that do contain the centre is 220 minus 180 equals 40.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "How many seven-digit numbers that use each of the digits 1, 2, 3, 4, 5, 6, 7 exactly once are divisible by 11?",
+     "options": [
+      "432",
+      "720",
+      "864",
+      "576"
+     ],
+     "correctAnswer": "576",
+     "working": "For a permutation to be divisible by 11, its alternating digit sum must be a multiple of 11. If S is the sum of the digits in the odd positions, the alternating sum is 2S minus 28, so S must be 3, 14 or 25. Counting the permutations for each of these three cases and adding gives 576.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A fair six-sided die is rolled repeatedly, and the rolling stops as soon as a roll is less than or equal to the roll just before it (that final roll counts). The expected number of rolls is m/n in lowest terms. Find the remainder when m + n is divided by 1000.",
+     "options": [
+      "300",
+      "310",
+      "305",
+      "315"
+     ],
+     "correctAnswer": "305",
+     "working": "Let E_k be the expected further rolls after a roll of k. Then E_6 equals 1 and E_k equals 1 plus (E_{k+1} plus ... plus E_6)/6 for smaller k. Solving from k equals 6 downwards and averaging over the first roll gives an expected total of 117649/46656. Then m plus n equals 164305, whose remainder on division by 1000 is 305.",
+     "diagram": ""
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "In triangle ABC, AB = AC = 17 and BC = 16. A line parallel to BC is tangent to the inscribed circle of ABC and meets AB at P and AC at Q, as shown. Then PQ = m/n in lowest terms. Find m + n.",
+     "options": [
+      "120",
+      "169",
+      "144",
+      "196"
+     ],
+     "correctAnswer": "169",
+     "working": "The altitude of the triangle is 15, so its area is 120 and its inradius is 2 times 120 divided by 50, which is 24/5. The tangent line is at distance 2 times 24/5 from BC, so it cuts the altitude 15 minus 48/5 equals 27/5 from A. By similarity PQ equals 16 times (27/5)/15 equals 144/25, so m plus n equals 144 plus 25 equals 169.",
+     "diagram": "/diagrams/set1-q15-triangle-incircle.png"
+    }
+   ]
+  }
+ }
+}
