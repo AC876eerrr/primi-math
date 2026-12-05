@@ -748,6 +748,11 @@ function renderQuestion() {
   if (!p) return;
   $('#q-num').textContent = 'Question ' + p.number + ' of ' + state.test.problems.length;
   $('#q-prompt').textContent = p.prompt;
+  // Figure for this question, when the problem has one (an image path
+  // under /diagrams/). Hidden when the problem has no figure.
+  const dg = $('#q-diagram');
+  const dgImg = $('#q-diagram-img');
+  if (p.diagram) { dgImg.src = p.diagram; dg.hidden = false; } else { dg.hidden = true; dgImg.removeAttribute('src'); }
   const box = $('#q-options');
   box.innerHTML = '';
   const keys = ['A', 'B', 'C', 'D'];
@@ -1136,6 +1141,7 @@ function reviewItemHtml(r) {
   }).join('');
   return '<div class="' + cls + '"><div class="review-head"><strong>Question ' + esc(r.number) + '</strong> <span class="review-verdict">' + verdict + missedTag + '</span></div>'
     + '<div class="review-prompt">' + esc(r.prompt) + '</div>'
+    + (r.diagram ? '<div class="q-diagram"><img src="' + esc(r.diagram) + '" alt="Figure for this question"></div>' : '')
     + optsHtml
     + (r.working ? '<div class="review-working"><strong>How it works:</strong> ' + esc(r.working) + '</div>' : '')
     + '</div>';
@@ -1308,6 +1314,11 @@ function renderMockQuestion() {
   if (!p) return;
   $('#mock-q-num').textContent = 'Question ' + p.number + ' of ' + state.mockTest.problems.length;
   $('#mock-q-prompt').textContent = p.prompt;
+  // Figure for this question, when the problem has one (an image path
+  // under /diagrams/). Hidden when the problem has no figure.
+  const dg = $('#mock-q-diagram');
+  const dgImg = $('#mock-q-diagram-img');
+  if (p.diagram) { dgImg.src = p.diagram; dg.hidden = false; } else { dg.hidden = true; dgImg.removeAttribute('src'); }
   const box = $('#mock-q-options');
   box.innerHTML = '';
   const keys = ['A', 'B', 'C', 'D'];
@@ -1581,7 +1592,9 @@ function buildProblemSlots() {
       + '<div class="correct-row"><label>Correct answer</label>'
       + '<select class="slot-correct"><option value="">Choose</option>'
       + [0, 1, 2, 3].map((i) => '<option value="' + i + '"' + (correctIdx === i ? ' selected' : '') + '>Option ' + 'ABCD'[i] + '</option>').join('')
-      + '</select></div>';
+      + '</select></div>'
+      + '<div class="field" style="margin-bottom:0"><label>Figure (optional image path, e.g. /diagrams/set1-q2-grid-5x5.png)</label>'
+      + '<input type="text" class="slot-diagram" value="' + esc(p.diagram || '') + '" placeholder="/diagrams/..."></div>';
     wrap.appendChild(slot);
   }
   updateProblemsFilled();
@@ -1626,10 +1639,11 @@ async function saveProblems() {
     const prompt = $('.slot-prompt', slot).value.trim();
     const opts = $$('.slot-opt', slot).map((i) => i.value.trim());
     const correctSel = $('.slot-correct', slot).value;
+    const diagram = ($('.slot-diagram', slot) || { value: '' }).value.trim();
     if (!prompt && opts.every((o) => !o) && correctSel === '') return; // empty slot, skip
     if (!prompt || opts.some((o) => !o) || correctSel === '') { badSlot = badSlot || n; return; }
     problems.push({
-      division, problemNumber: n, prompt, options: opts, correctAnswer: opts[Number(correctSel)],
+      division, problemNumber: n, prompt, options: opts, correctAnswer: opts[Number(correctSel)], diagram,
     });
   });
   if (badSlot != null) {

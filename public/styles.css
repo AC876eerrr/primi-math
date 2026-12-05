@@ -241,6 +241,10 @@ section.block{padding:64px 0;border-bottom:1px solid var(--border)}
 .q-card{border:1px solid var(--border);background:var(--panel-2);padding:22px;margin-bottom:18px}
 .q-card .q-num{color:var(--lime);font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
 .q-card .q-prompt{font-size:1.15rem;font-weight:600;margin:10px 0 18px;line-height:1.5}
+/* Figure for a problem (a diagram image under /diagrams/). Centered,
+   capped so a wide strip stays readable on a phone. */
+.q-diagram{margin:0 0 18px;text-align:center}
+.q-diagram img{max-width:100%;height:auto;border:1px solid var(--border);background:#fff;padding:8px}
 .opt{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--border);color:var(--text);padding:13px 16px;margin-bottom:10px;font-size:1rem}
 .opt:hover{border-color:var(--lime)}
 .opt.selected{border-color:var(--lime);background:var(--lime-tint)}
