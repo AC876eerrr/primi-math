@@ -585,7 +585,9 @@ function enterPortal(student, test) {
     $('#portal-student-line').textContent = 'Grade ' + student.grade + (divLabel ? ' · ' + divLabel : '') + ' · @' + student.username;
   }
   loadMyMocks();
+  loadMyShop();
   loadMockShop();
+  loadShop();
   if (test && (test.status === 'submitted' || test.status === 'complete' || test.score != null)) {
     showResult({ score: test.score, total: 15, elapsedSeconds: test.elapsedSeconds, prizeDisqualified: test.prizeDisqualified });
     return;
@@ -618,6 +620,8 @@ async function handlePortalLogout() {
   updateLandingAuthState();
   portalShowLogin();
   loadMockShop();
+  loadMyShop();
+  loadShop();
 }
 
 /* ----- test run ----- */
@@ -1057,6 +1061,121 @@ async function handleMockBuy(id, btn) {
   } finally {
     btn.disabled = false;
     btn.textContent = old;
+  }
+}
+
+/* ---------- shop (paid PDFs: drill packs, Chronos Vault, posters) ---------- */
+function shopPriceLabel(cents) {
+  return '$' + (Number(cents || 0) / 100).toFixed(2);
+}
+
+function shopTagLabel(p) {
+  if (p.category === 'drill') return p.level ? p.level + ' drill' : 'Drill pack';
+  if (p.category === 'logic') return 'Logic pack';
+  if (p.category === 'poster') return 'Poster';
+  return 'Shop';
+}
+
+function shopCardHtml(p, loggedIn) {
+  const price = shopPriceLabel(p.priceCents);
+  let action = '';
+  if (p.owned) {
+    action = (p.files || []).map((f) => '<a class="btn small" href="/api/shop/' + esc(p.id) + '/download?file=' + esc(f.key) + '">Download: ' + esc(f.label) + '</a>').join(' ');
+  } else if (!loggedIn) {
+    action = '<button type="button" class="btn ghost small" data-shop-signin="1">Sign in to buy</button>';
+  } else if (!p.paymentReady) {
+    action = '<button type="button" class="btn dark small" disabled>Payment setup coming soon</button>';
+  } else {
+    action = '<button type="button" class="btn small" data-shop-buy="' + esc(p.id) + '">Buy: ' + price + '</button>';
+  }
+  return '<div class="div-tile mock-card"><span class="grade-tag">' + esc(shopTagLabel(p)) + '</span><h3>' + esc(p.title) + '</h3>'
+    + '<div class="mock-meta">' + esc(p.description || '') + '</div>'
+    + (p.owned ? '<div class="mock-meta">You own this.</div>' : '')
+    + '<div class="mock-price">' + price + '</div>'
+    + '<div class="mock-action">' + action + '</div></div>';
+}
+
+async function loadShop() {
+  const grid = $('#shop-grid');
+  if (!grid) return;
+  try {
+    const { data } = await api('/api/shop');
+    state.shopCatalog = data;
+    const products = (data && data.products) || [];
+    if (!products.length) {
+      grid.innerHTML = '<p class="muted">The shop is not available yet, check back soon.</p>';
+      return;
+    }
+    const loggedIn = !!(state.portalStudent);
+    grid.innerHTML = '';
+    const groups = [
+      ['AMC 8 drills · $4.99 each', (p) => p.category === 'drill' && p.level === 'AMC 8'],
+      ['AMC 10 drills · $4.99 each', (p) => p.category === 'drill' && p.level === 'AMC 10'],
+      ['The Chronos Vault · $4.99', (p) => p.category === 'logic'],
+      ['Posters · $2.99 each', (p) => p.category === 'poster'],
+    ];
+    groups.forEach(([heading, match]) => {
+      const list = products.filter(match);
+      if (!list.length) return;
+      const group = document.createElement('div');
+      group.className = 'shop-grade';
+      group.innerHTML = '<h3>' + esc(heading) + '</h3><div class="div-grid">' + list.map((p) => shopCardHtml(p, loggedIn)).join('') + '</div>';
+      grid.appendChild(group);
+    });
+    $$('[data-shop-buy]', grid).forEach((btn) => btn.addEventListener('click', () => handleShopBuy(btn.getAttribute('data-shop-buy'), btn)));
+    $$('[data-shop-signin]', grid).forEach((btn) => btn.addEventListener('click', () => {
+      document.getElementById('portal').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => $('#portal-username').focus(), 600);
+    }));
+  } catch (e) {
+    grid.innerHTML = '<p class="muted">Could not load the shop. Please refresh the page.</p>';
+  }
+}
+
+async function handleShopBuy(id, btn) {
+  const note = $('#shop-note');
+  note.classList.add('hidden');
+  btn.disabled = true;
+  const old = btn.textContent;
+  btn.textContent = 'Opening checkout…';
+  try {
+    const { data } = await api('/api/shop/' + encodeURIComponent(id) + '/buy', { method: 'POST', body: JSON.stringify({}) });
+    if (data && data.owned) { await loadShop(); await loadMyShop(); return; }
+    if (data && data.redirectUrl) { window.location.href = data.redirectUrl; return; }
+    note.textContent = (data && data.error) || 'Payment setup is coming soon, shop purchases are not open yet. Check back shortly.';
+    note.classList.remove('hidden');
+  } catch (e) {
+    note.textContent = 'Could not reach the server. Please try again.';
+    note.classList.remove('hidden');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = old;
+  }
+}
+
+async function loadMyShop() {
+  const list = $('#my-shop-list');
+  const panel = $('#portal-shop');
+  if (!panel || !list) return;
+  if (!state.portalStudent) { panel.classList.add('hidden'); return; }
+  panel.classList.remove('hidden');
+  try {
+    const { data } = await api('/api/shop/mine');
+    const products = (data && data.products) || [];
+    if (!products.length) {
+      list.innerHTML = '<p class="muted">You have not bought anything from the shop yet.</p>';
+      return;
+    }
+    list.innerHTML = '';
+    products.forEach((p) => {
+      const row = document.createElement('div');
+      row.className = 'mock-owned-row';
+      const links = (p.files || []).map((f) => '<a class="btn small" href="/api/shop/' + esc(p.id) + '/download?file=' + esc(f.key) + '">Download: ' + esc(f.label) + '</a>').join(' ');
+      row.innerHTML = '<div><strong>' + esc(p.title) + '</strong></div><div>' + links + '</div>';
+      list.appendChild(row);
+    });
+  } catch (e) {
+    list.innerHTML = '<p class="muted">Could not load your shop downloads.</p>';
   }
 }
 
@@ -2099,6 +2218,7 @@ function init() {
   loadSettings();
   loadPublicStandings();
   loadMockShop();
+  loadShop();
   restorePortalSession();
 }
 
