@@ -77,6 +77,70 @@ function readPaymentLinks() {
   }
 }
 
+// ---------- shop payment links (Stripe Payment Links) ----------
+// Same pattern as the mock-test links, for the shop (drill packs,
+// Chronos Vault, posters — data/shop-products.json). Anderson adds one
+// Stripe Payment Link URL per product in data/shop-payment-links.json —
+// {"drill-amc8-number-theory": "https://buy.stripe.com/...", ...}.
+// No entry (or no file) means that product's Buy button shows
+// "Payment setup coming soon" and no charge can happen. Only genuine
+// Stripe checkout hosts are accepted. Each Payment Link's "after
+// payment" page must point at <BASE_URL>/shop-success.html?product=<id>
+// so the buyer lands back here and can download their files.
+// Purchases are recorded ONLY by the Stripe webhook.
+const SHOP_PAYMENT_LINKS_FILE = path.join(__dirname, 'data', 'shop-payment-links.json');
+function readShopLinks() {
+  // Two sources, env var wins: on Render the links come from the
+  // SHOP_PAYMENT_LINKS_JSON environment variable (the file is
+  // git-ignored, so a git push can never deliver it to the server);
+  // locally they come from data/shop-payment-links.json.
+  const fromEnv = (process.env.SHOP_PAYMENT_LINKS_JSON || '').trim();
+  let rawText = fromEnv;
+  if (!rawText && fs.existsSync(SHOP_PAYMENT_LINKS_FILE)) {
+    rawText = fs.readFileSync(SHOP_PAYMENT_LINKS_FILE, 'utf8');
+  }
+  try {
+    if (!rawText) return {};
+    const raw = JSON.parse(rawText);
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    const out = {};
+    for (const [k, v] of Object.entries(raw)) {
+      if (typeof v === 'string' && /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(v.trim())) {
+        out[k] = v.trim();
+      }
+    }
+    return out;
+  } catch (_) {
+    return {};
+  }
+}
+
+// ---------- shop product catalog ----------
+// data/shop-products.json is the shop catalog: 17 products, each with
+// an id, title, description, price in cents, category, and the files
+// a buyer gets (usually one PDF; the Chronos Vault has two: the pack
+// and its answer key). Read fresh on every request so a catalog edit
+// takes effect without restarting the server. A product id here is
+// the only thing the webhook and the download endpoint will ever
+// trust: unknown ids are rejected everywhere.
+const SHOP_PRODUCTS_FILE = path.join(__dirname, 'data', 'shop-products.json');
+function readShopProducts() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(SHOP_PRODUCTS_FILE, 'utf8'));
+    const list = raw && Array.isArray(raw.products) ? raw.products : [];
+    return list.filter((p) => p && typeof p.id === 'string' && p.id
+      && typeof p.title === 'string' && Number.isInteger(p.priceCents) && p.priceCents > 0
+      && Array.isArray(p.files) && p.files.length
+      && p.files.every((f) => f && typeof f.key === 'string' && typeof f.file === 'string'
+        && /^[^/\\]+$/.test(f.file) && typeof f.label === 'string'));
+  } catch (_) {
+    return [];
+  }
+}
+function findShopProduct(id) {
+  return readShopProducts().find((p) => p.id === id) || null;
+}
+
 // ---------- config ----------
 const PORT = Number(process.env.PORT) || 3000;
 const BASE_URL = (process.env.BASE_URL || `http://localhost:${PORT}`).replace(/\/+$/, '');
@@ -129,6 +193,17 @@ function testIdFromSuccessUrl(successUrl) {
   try {
     const u = new URL(String(successUrl || ''));
     return (u.searchParams.get('test') || '').trim();
+  } catch (_) {
+    return '';
+  }
+}
+
+// The shop product id a Payment Link was configured with, read from its
+// "after payment" URL: <BASE_URL>/shop-success.html?product=<id>.
+function productIdFromSuccessUrl(successUrl) {
+  try {
+    const u = new URL(String(successUrl || ''));
+    return (u.searchParams.get('product') || '').trim();
   } catch (_) {
     return '';
   }
@@ -315,6 +390,32 @@ async function main() {
         return res.json({ ok: true, received: true, ignored: event.type });
       }
       const session = (event.data && event.data.object) || {};
+      // ---- Shop purchase (drill packs, Chronos Vault, posters) ----
+      // Shop checkouts land on shop-success.html?product=<id> and carry
+      // the buyer's portal username in client_reference_id. Only a
+      // completed checkout grants, and only for a product in the
+      // catalog, so a hand-crafted reference cannot grant a file the
+      // student never bought.
+      if (/\/shop-success\.html(\?|$)/.test(String(session.success_url || ''))) {
+        const shopUsername = String(session.client_reference_id || '').trim();
+        const productId = productIdFromSuccessUrl(session.success_url);
+        const product = productId ? findShopProduct(productId) : null;
+        if (!shopUsername || !product) {
+          console.error('STRIPE WEBHOOK: shop checkout without username/product —', {
+            sessionId: session.id || null,
+            successUrl: session.success_url || null,
+          });
+          return res.json({ ok: true, received: true, ignored: 'missing-reference' });
+        }
+        const shopUser = await db.findUserByUsername(shopUsername);
+        if (!shopUser) {
+          console.error('STRIPE WEBHOOK: shop checkout for unknown username —', shopUsername);
+          return res.json({ ok: true, received: true, ignored: 'unknown-user' });
+        }
+        await db.recordShopPurchase(shopUser.id, shopUser.username, product.id, '');
+        console.log(`STRIPE WEBHOOK: shop product ${product.id} recorded for ${shopUser.username} (session ${session.id}).`);
+        return res.json({ ok: true, received: true });
+      }
       const username = String(session.client_reference_id || '').trim();
       const testId = testIdFromSuccessUrl(session.success_url);
       if (!username || !testId) {
@@ -1368,6 +1469,134 @@ async function main() {
     })
   );
 
+  // ---------- shop (paid PDFs: drill packs, Chronos Vault, posters) ----------
+  // The shop sells files, not tests: buying a product grants permanent
+  // download access to its files (the Chronos Vault has two: the pack
+  // and its answer key). Same pattern as the mock tests: the catalog
+  // and the Buy buttons come from data/shop-products.json and
+  // data/shop-payment-links.json, the buy endpoint redirects to the
+  // product's Stripe Payment Link, and ownership is granted ONLY by
+  // the Stripe webhook. The confirm endpoint is check-only.
+  // Files live in public/shop-files/, but they are NOT freely
+  // downloadable: the guard below (before express.static) blocks
+  // direct /shop-files/* requests from anyone who does not own the
+  // product, so the only way to get a file is the download endpoint.
+  app.get(
+    '/api/shop',
+    ah(async (req, res) => {
+      const products = readShopProducts();
+      const links = readShopLinks();
+      const user = await currentUser(req);
+      const owned = new Set();
+      if (user) {
+        for (const p of await db.getShopPurchasesByUsername(user.username)) owned.add(p.product_id);
+      }
+      res.json({
+        ok: true,
+        products: products.map((p) => ({
+          id: p.id,
+          title: p.title,
+          description: p.description,
+          category: p.category,
+          level: p.level,
+          priceCents: p.priceCents,
+          files: p.files.map((f) => ({ key: f.key, label: f.label })),
+          owned: owned.has(p.id),
+          paymentReady: Boolean(links[p.id]),
+        })),
+      });
+    })
+  );
+
+  // The logged-in student's owned shop products, with their files.
+  app.get(
+    '/api/shop/mine',
+    requireLogin,
+    ah(async (req, res) => {
+      const products = readShopProducts();
+      const byId = new Map(products.map((p) => [p.id, p]));
+      const out = [];
+      for (const p of await db.getShopPurchasesByUsername(req.user.username)) {
+        const product = byId.get(p.product_id);
+        if (!product) continue;
+        out.push({
+          id: product.id,
+          title: product.title,
+          purchasedAt: p.purchased_at,
+          files: product.files.map((f) => ({ key: f.key, label: f.label })),
+        });
+      }
+      res.json({ ok: true, products: out });
+    })
+  );
+
+  // Buy a shop product: redirect to its Stripe Payment Link when
+  // configured. Until a link is configured, this reports
+  // payment-not-configured and nothing is charged or recorded.
+  // Buying a product already owned is a no-op (already owned). The
+  // redirect carries the buyer's portal username as
+  // ?client_reference_id= so the Stripe webhook can tell whose
+  // account the payment belongs to — ownership is granted ONLY by
+  // the webhook, never by the return page.
+  app.post(
+    '/api/shop/:id/buy',
+    requireLogin,
+    ah(async (req, res) => {
+      const id = String(req.params.id);
+      const product = findShopProduct(id);
+      if (!product) return fail(res, 404, 'Shop product not found.');
+      if (await db.hasShopPurchase(req.user.username, id)) {
+        return res.json({ ok: true, owned: true, productId: id });
+      }
+      const link = readShopLinks()[id];
+      if (!link) {
+        return fail(res, 503, 'Payment setup is coming soon, shop purchases are not open yet. Check back shortly.');
+      }
+      res.json({ ok: true, productId: id, redirectUrl: paymentLinkForUser(link, req.user.username) });
+    })
+  );
+
+  // CHECK-ONLY: after the buyer returns from Stripe, this reports
+  // whether the logged-in user owns this product. It NEVER records
+  // a purchase — ownership is granted ONLY by the Stripe webhook.
+  app.post(
+    '/api/shop/:id/confirm',
+    requireLogin,
+    ah(async (req, res) => {
+      const id = String(req.params.id);
+      const product = findShopProduct(id);
+      if (!product) return fail(res, 404, 'Shop product not found.');
+      const owned = await db.hasShopPurchase(req.user.username, id);
+      res.json({ ok: true, productId: id, owned, files: owned ? product.files.map((f) => ({ key: f.key, label: f.label })) : [] });
+    })
+  );
+
+  // Download one file of an owned shop product. The file key names
+  // which file (?file=pack or ?file=key for the Chronos Vault); it
+  // defaults to the product's first file. The filename comes from
+  // the catalog, never from the request, so no path can escape the
+  // shop files directory.
+  app.get(
+    '/api/shop/:id/download',
+    requireLogin,
+    ah(async (req, res) => {
+      const id = String(req.params.id);
+      const product = findShopProduct(id);
+      if (!product) return fail(res, 404, 'Shop product not found.');
+      if (!(await db.hasShopPurchase(req.user.username, id))) {
+        return fail(res, 403, 'You do not own this product yet. Buy it from the shop first.');
+      }
+      const fileKey = String(req.query.file || product.files[0].key);
+      const file = product.files.find((f) => f.key === fileKey);
+      if (!file) return fail(res, 404, 'File not found for this product.');
+      const filePath = path.join(__dirname, 'public', 'shop-files', file.file);
+      res.setHeader('Cache-Control', 'no-store');
+      res.download(filePath, file.file, (err) => {
+        if (err && !res.headersSent) fail(res, 404, 'File not found.');
+      });
+    })
+  );
+
   // ---------- certificates ----------
   // A certificate is issued to every student who submitted a test in the
   // current contest. Four tiers, by place among prize-eligible students in
@@ -2019,6 +2248,24 @@ async function main() {
       res.json({ ok: true, rolledOver: result.rolledOver, contestDate: result.contestDate });
     })
   );
+
+  // ---------- shop files guard ----------
+  // Product PDFs live in public/shop-files/, but a static file is
+  // downloadable by anyone who knows its URL, so direct requests
+  // here are gated on ownership, exactly like the download endpoint.
+  // Anyone who does not own the product behind a file gets a 403 and
+  // never reaches the static handler.
+  app.use('/shop-files', ah(async (req, res, next) => {
+    const file = String(req.path || '').replace(/^\/+/, '');
+    const products = readShopProducts();
+    const product = products.find((p) => p.files.some((f) => f.file === file));
+    if (!product) return fail(res, 404, 'File not found.');
+    const user = await currentUser(req);
+    if (!user || !(await db.hasShopPurchase(user.username, product.id))) {
+      return fail(res, 403, 'This file is part of a paid shop product. Buy it from the shop first.');
+    }
+    next();
+  }));
 
   // ---------- static frontend ----------
   app.use(express.static(path.join(__dirname, 'public')));

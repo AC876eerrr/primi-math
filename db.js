@@ -159,6 +159,22 @@ const SCHEMA = [
     purchased_at TEXT NOT NULL DEFAULT (datetime('now')),
     UNIQUE (username, mock_test_id, version)
   )`,
+  // ---- Shop purchases (paid PDFs: drill packs, Chronos Vault, posters) ----
+  // One purchase covers ONE product, forever: shop files never expire and
+  // no version applies. Purchases are recorded ONLY by the Stripe webhook
+  // (POST /api/stripe/webhook), exactly like mock purchases; the confirm
+  // endpoint is check-only. Rollover never touches this table: a bought
+  // file stays downloadable.
+  `CREATE TABLE IF NOT EXISTS shop_purchases (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    signup_id INTEGER,
+    username TEXT NOT NULL,
+    product_id TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'purchased',
+    stripe_payment_link TEXT NOT NULL DEFAULT '',
+    purchased_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE (username, product_id)
+  )`,
   `CREATE TABLE IF NOT EXISTS mock_sessions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     signup_id INTEGER,
@@ -813,6 +829,7 @@ async function deleteUserAccount(userId) {
     { sql: 'DELETE FROM test_sessions WHERE signup_id = ?', args: [userId] },
     { sql: 'DELETE FROM mock_sessions WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
     { sql: 'DELETE FROM mock_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
+    { sql: 'DELETE FROM shop_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
     { sql: 'DELETE FROM email_tokens WHERE user_id = ?', args: [userId] },
     { sql: 'DELETE FROM contest_entries WHERE user_id = ?', args: [userId] },
     { sql: 'DELETE FROM users WHERE id = ?', args: [userId] },
@@ -1006,6 +1023,27 @@ async function findMockPurchase(username, mockTestId, version) {
 }
 async function getMockPurchasesByUsername(username) {
   return getAll('SELECT * FROM mock_purchases WHERE username = ? ORDER BY purchased_at ASC, id ASC', [username]);
+}
+// ---- Shop purchases (paid PDFs; Dec 2026) ----
+// One row per (username, product_id). Permanent ownership: no version,
+// no expiry. Recorded ONLY by the Stripe webhook.
+async function findShopPurchase(username, productId) {
+  return (await getOne('SELECT * FROM shop_purchases WHERE username = ? AND product_id = ?', [username, productId])) || null;
+}
+async function hasShopPurchase(username, productId) {
+  return !!(await findShopPurchase(username, productId));
+}
+async function getShopPurchasesByUsername(username) {
+  return getAll('SELECT * FROM shop_purchases WHERE username = ? ORDER BY purchased_at ASC, id ASC', [username]);
+}
+async function recordShopPurchase(signupId, username, productId, stripePaymentLink) {
+  await run(
+    `INSERT INTO shop_purchases (signup_id, username, product_id, stripe_payment_link)
+     VALUES (?, ?, ?, ?)
+     ON CONFLICT(username, product_id) DO NOTHING`,
+    [signupId || null, username, productId, stripePaymentLink || '']
+  );
+  return findShopPurchase(username, productId);
 }
 async function recordMockPurchase(signupId, username, mockTestId, stripePaymentLink, version) {
   const v = version || getCurrentMockVersion();
@@ -1367,6 +1405,10 @@ module.exports = {
   getMockPurchasesByUsername,
   recordMockPurchase,
   recordBundlePurchase,
+  findShopPurchase,
+  hasShopPurchase,
+  getShopPurchasesByUsername,
+  recordShopPurchase,
   hasBundlePurchase,
   hasBundlePurchaseVersion,
   mockAccessExpiry,
