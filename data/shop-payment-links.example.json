@@ -1,0 +1,42 @@
+// Example Stripe Payment Links for the Primi Math shop.
+// Copy this file to shop-payment-links.json and replace each value with the
+// real Payment Link URL for that product (from the Stripe dashboard:
+// Products > Payment Links > Create payment link).
+//   cp data/shop-payment-links.example.json data/shop-payment-links.json
+//
+// The shop sells 17 products: 8 drill packs at $4.99, the Chronos Vault
+// logic pack at $4.99, and 8 posters at $2.99 — 17 Payment Links in total.
+//
+// Rules:
+// - Only https://buy.stripe.com/... or https://checkout.stripe.com/...
+//   URLs are accepted; anything else is ignored (the product stays on
+//   "Payment setup coming soon").
+// - Each Payment Link's "After payment" confirmation page MUST point at:
+//     https://primimath.com/shop-success.html?product=<product id>
+//   e.g. https://primimath.com/shop-success.html?product=drill-amc8-number-theory
+//   That page checks the purchase and shows the download.
+// - A product with no entry here cannot be bought: its Buy button shows
+//   "Payment setup coming soon" and no charge can happen.
+// - Links are read fresh on every shop/buy request, so adding a link
+//   takes effect without restarting the server.
+// - Do NOT commit shop-payment-links.json (it is git-ignored). Only this
+//   example file is committed.
+{
+  "drill-amc8-number-theory": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "drill-amc8-counting-probability": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "drill-amc8-algebra": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "drill-amc8-geometry": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "drill-amc10-number-theory": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "drill-amc10-counting-probability": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "drill-amc10-algebra": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "drill-amc10-geometry": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "chronos-vault": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "poster-multiplication-tables": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "poster-competition-formulas": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "poster-euclid": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "poster-gauss": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "poster-euler": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "poster-ada-lovelace": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "poster-ramanujan": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "poster-maryam-mirzakhani": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK"
+}
