@@ -411,6 +411,13 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
   display:flex;align-items:center;gap:6px;
 }
 .nav-group-btn:hover,.nav-group.open .nav-group-btn{color:var(--lime)}
+.nav-link{
+  background:none;border:none;color:var(--text);text-decoration:none;
+  font-weight:700;font-size:.92rem;padding:11px 12px;
+  display:flex;align-items:center;gap:6px;
+}
+.nav-link:hover{color:var(--lime)}
+.nav-link:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
 .nav-group-btn:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
 .nav-caret{font-size:.7rem;transition:transform .15s}
 .nav-group.open .nav-caret{transform:rotate(180deg)}
