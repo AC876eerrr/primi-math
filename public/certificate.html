@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Certificate: Primi Math</title>
+<title>Primi Math Certificate</title>
 <meta name="description" content="Your Primi Math certificate.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -288,8 +288,8 @@ function render(data) {
     : tier.kicker;
   document.getElementById('cert-name').textContent = data.fullName;
   document.getElementById('cert-reason').textContent = word
-    ? 'for finishing in ' + word.toLowerCase() + ' in the ' + divLabel + ' (' + gradesText + ') of the Primi Math monthly mathematics competition.'
-    : 'for participating in the Primi Math monthly mathematics competition.';
+    ? 'for finishing in ' + word.toLowerCase() + ' in the ' + divLabel + ' (' + gradesText + ') of the Primi Math quarterly mathematics competition.'
+    : 'for participating in the Primi Math quarterly mathematics competition.';
   document.getElementById('cert-details').innerHTML =
     divLabel + ' (' + esc(gradesText) + ') &nbsp;·&nbsp; ' + esc(fmtLong(data.contestDate))
     + ' &nbsp;·&nbsp; Score <strong>' + esc(data.score) + ' / ' + esc(data.total || 15) + '</strong>';
@@ -329,7 +329,7 @@ async function load() {
     if (data && data.error === 'not-submitted') {
       showStatus('<strong>Your certificate is not ready yet.</strong> Certificates are issued after you complete the contest, finish your test, then come back here.');
     } else if (res.status === 401) {
-      showStatus('<strong>Please sign in first.</strong> <a href="/#portal">Sign in to the testing portal</a>, then open your certificate from your result page. Organizers: sign in to the organizer panel first.');
+      showStatus('<strong>Please sign in first.</strong> <a href="/portal.html">Sign in to the testing portal</a>, then open your certificate from your result page. Organizers: sign in to the organizer panel first.');
     } else if (res.status === 404) {
       showStatus('<strong>Certificate not found.</strong> This student has no submitted test for the current contest.');
     } else {
