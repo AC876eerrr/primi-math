@@ -3,7 +3,7 @@
 // set; otherwise falls back to a local SQLite file (local dev).
 // Tables: settings, users, contest_entries, problems, test_sessions,
 // cheat_events, mock_tests, mock_problems, mock_purchases, mock_sessions,
-// sessions.
+// potw_problems, potw_submissions, potw_champions, sessions.
 // Accounts live in `users` FOREVER — the monthly rollover never touches
 // them. The per-month contest roster is `contest_entries` (one row per
 // user per contest); rollover wipes contest_entries, problems,
@@ -13,6 +13,7 @@
 const fs = require('fs');
 const path = require('path');
 const { createClient } = require('@libsql/client');
+const schedule = require('./schedule');
 
 let client = null;
 let ready = false;
@@ -109,6 +110,7 @@ const SCHEMA = [
     ends_at TEXT NOT NULL,
     submitted_at TEXT,
     answers_json TEXT NOT NULL DEFAULT '{}',
+    flags_json TEXT NOT NULL DEFAULT '{}',
     score INTEGER,
     elapsed_seconds INTEGER,
     prize_disqualified INTEGER NOT NULL DEFAULT 0,
@@ -185,11 +187,48 @@ const SCHEMA = [
     ends_at TEXT NOT NULL,
     submitted_at TEXT,
     answers_json TEXT NOT NULL DEFAULT '{}',
+    flags_json TEXT NOT NULL DEFAULT '{}',
     score INTEGER,
     elapsed_seconds INTEGER,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   )`,
   `CREATE INDEX IF NOT EXISTS idx_mock_sessions_user_test ON mock_sessions(username, mock_test_id)`,
+  // ---- Problem of the Week (Dec 7, 2026) ----
+  // One multiple-choice problem per week (Monday 00:00 Chicago start),
+  // 10 XP per correct answer. XP is computed as SUM(xp_earned) over
+  // potw_submissions, never a denormalized counter. Rollover NEVER
+  // touches these tables: weekly history and XP survive quarters.
+  `CREATE TABLE IF NOT EXISTS potw_problems (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    week_start TEXT NOT NULL UNIQUE,
+    prompt TEXT NOT NULL,
+    options_json TEXT NOT NULL,
+    correct_answer TEXT NOT NULL,
+    solution TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
+  `CREATE TABLE IF NOT EXISTS potw_submissions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL,
+    problem_id INTEGER NOT NULL REFERENCES potw_problems(id),
+    answer TEXT NOT NULL,
+    correct INTEGER NOT NULL DEFAULT 0,
+    xp_earned INTEGER NOT NULL DEFAULT 0,
+    submitted_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(username, problem_id)
+  )`,
+  // ---- Problem of the Week champions (Dec 7, 2026) ----
+  // One published champion per calendar year, crowned by the organizer
+  // only (never automatic). Rollover NEVER touches this table.
+  `CREATE TABLE IF NOT EXISTS potw_champions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    year TEXT NOT NULL UNIQUE,
+    username TEXT NOT NULL,
+    total_xp INTEGER NOT NULL,
+    published INTEGER NOT NULL DEFAULT 1,
+    published_at TEXT NOT NULL DEFAULT (datetime('now')),
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
   `CREATE TABLE IF NOT EXISTS cheat_events (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     session_id INTEGER,
@@ -208,6 +247,32 @@ const SCHEMA = [
   )`,
   `CREATE INDEX IF NOT EXISTS idx_sessions_expired ON sessions(expired)`,
 ];
+
+// ---- Problem of the Week, week 1 seed (Dec 7, 2026) ----
+// LaTeX backslashes are escaped here (\\frac) so the stored text holds
+// single backslashes (\\frac in source -> \frac in the database).
+// Seeded idempotently in ensureReady() via INSERT OR IGNORE on the
+// UNIQUE week_start. Correct answer is C.
+const POTW_WEEK_1 = {
+  weekStart: '2026-12-07',
+  prompt:
+    "There is a lamp at each of the 12 hour marks of a circular clock face with radius $1$. A firefly starts at the 12 o'clock lamp and lights it. It then hops clockwise $1$ hour mark and lights the lamp where it lands. Next it hops $2$ marks, then $3$, then $4$, and so on forever. Each hop is one mark longer than the last, and every lamp it lands on is lit. Lamps stay lit once they're on. Eventually the lit lamps are the vertices of a convex polygon. What is the area of that polygon?",
+  options: [
+    '$\\frac{5}{2}$',
+    '$\\frac{3\\sqrt{3}}{2}$',
+    '$1 + \\sqrt{3}$',
+    '$2 + \\frac{\\sqrt{3}}{2}$',
+    '$3$',
+  ],
+  correctAnswer: 'C',
+  solution: [
+    '<b>Where the firefly lands.</b> After $n$ hops the firefly has moved $1 + 2 + \\cdots + n = \\frac{n(n+1)}{2}$ marks, so the lit lamps are the triangular numbers, read mod $12$.',
+    '<b>The pattern repeats.</b> $T(n+24) - T(n) = 24n + 300$, and both $24n$ and $300$ are multiples of $12$, so $T(n+24)$ is congruent to $T(n)$ mod $12$. Checking $n = 0$ to $23$ is enough. The landing spots are $0, 1, 3, 6, 10, 3, 9, 4, 0, 9, 7, 6, 6, 7, 9, 0, 4, 9, 3, 10, 6, 3, 1, 0$.',
+    '<b>Which lamps light up.</b> The lit lamps are $12, 1, 3, 4, 6, 7, 9, 10$. The lamps that never light are $2, 5, 8, 11$, one in each quarter of the clock.',
+    '<b>The area.</b> The regular $12$-gon with radius $1$ has area $12 \\cdot \\frac{1}{2} \\cdot \\sin 30^\\circ = 3$. Our octagon is that $12$-gon with four thin triangles cut off, one at each unlit lamp. Each cut-off triangle has two sides equal to the $12$-gon\'s side $s$ with a $150^\\circ$ angle between them, so its area is $\\frac{1}{2} s^2 \\sin 150^\\circ = \\frac{s^2}{4}$. By the law of cosines, $s^2 = 2 - 2\\cos 30^\\circ = 2 - \\sqrt{3}$, so each triangle has area $\\frac{2 - \\sqrt{3}}{4}$. All four together have area $2 - \\sqrt{3}$.',
+    'Area $= 3 - (2 - \\sqrt{3}) = 1 + \\sqrt{3}$. Answer (C).',
+  ].join('\n\n'),
+};
 
 // ---- mock catalog versions (Dec 2026) ----
 // One mock set per contest: "2026-12" is the December 2026 set,
@@ -276,6 +341,14 @@ async function ensureReady() {
     for (const stmt of SCHEMA) {
       await client.execute(stmt);
     }
+    // --- Dec 7, 2026: seed Problem of the Week, week 1 ---
+    // INSERT OR IGNORE on the UNIQUE week_start: idempotent, the
+    // first run inserts the week 1 problem and later runs change
+    // nothing. Later weeks are added the same way (one row per week).
+    await client.execute({
+      sql: 'INSERT OR IGNORE INTO potw_problems (week_start, prompt, options_json, correct_answer, solution) VALUES (?, ?, ?, ?, ?)',
+      args: [POTW_WEEK_1.weekStart, POTW_WEEK_1.prompt, JSON.stringify(POTW_WEEK_1.options), POTW_WEEK_1.correctAnswer, POTW_WEEK_1.solution],
+    });
     // --- Dec 2, 2026 backfill: mock access expiry needs purchased_at. ---
     // Rows with no usable purchased_at get today, so their expiry is 1
     // month (single test) or 6 months (bundle) from the day this code
@@ -595,6 +668,19 @@ async function ensureReady() {
     const mockProblemCols2 = await tableColumns('mock_problems');
     if (mockProblemCols2.length && !mockProblemCols2.includes('diagram')) {
       await client.execute("ALTER TABLE mock_problems ADD COLUMN diagram TEXT NOT NULL DEFAULT ''");
+    }
+    // --- Dec 7, 2026 migration: question flags on test and mock sessions ---
+    // test_sessions and mock_sessions gain flags_json (same pattern as
+    // answers_json): keys 1-15 with boolean values, persisted next to
+    // answers so the two can never disagree. Idempotent: after the
+    // first run both columns exist. Old sessions keep '{}'.
+    const testSessionCols = await tableColumns('test_sessions');
+    if (testSessionCols.length && !testSessionCols.includes('flags_json')) {
+      await client.execute("ALTER TABLE test_sessions ADD COLUMN flags_json TEXT NOT NULL DEFAULT '{}'");
+    }
+    const mockSessionCols2 = await tableColumns('mock_sessions');
+    if (mockSessionCols2.length && !mockSessionCols2.includes('flags_json')) {
+      await client.execute("ALTER TABLE mock_sessions ADD COLUMN flags_json TEXT NOT NULL DEFAULT '{}'");
     }
     // --- Dec 4, 2026 migration: load February 2027 Set 1 contest problems ---
     // Anderson approved loading Set 1 (from the Dec 4 PDFs:
@@ -942,6 +1028,12 @@ async function createTestSession(signupId, startedAt, endsAt) {
 }
 async function updateSessionAnswers(sessionId, answersJson) {
   await run('UPDATE test_sessions SET answers_json = ? WHERE id = ?', [answersJson, sessionId]);
+}
+// One combined writer for answers + flags: the save endpoints send
+// {answers, flags} in one body, so both land in one call and can
+// never disagree. Flags are keys 1-15 with boolean values.
+async function updateSessionAnswersAndFlags(sessionId, answersJson, flagsJson) {
+  await run('UPDATE test_sessions SET answers_json = ?, flags_json = ? WHERE id = ?', [answersJson, flagsJson, sessionId]);
 }
 async function submitSession(sessionId, answersJson, score, elapsedSeconds) {
   await run(
@@ -1306,6 +1398,10 @@ async function createMockSession(signupId, username, mockTestId, startedAt, ends
 async function updateMockSessionAnswers(sessionId, answersJson) {
   await run('UPDATE mock_sessions SET answers_json = ? WHERE id = ?', [answersJson, sessionId]);
 }
+// Combined writer for mock answers + flags (see updateSessionAnswersAndFlags).
+async function updateMockSessionAnswersAndFlags(sessionId, answersJson, flagsJson) {
+  await run('UPDATE mock_sessions SET answers_json = ?, flags_json = ? WHERE id = ?', [answersJson, flagsJson, sessionId]);
+}
 async function submitMockSession(sessionId, answersJson, score, elapsedSeconds) {
   await run(
     "UPDATE mock_sessions SET answers_json = ?, score = ?, elapsed_seconds = ?, submitted_at = datetime('now') WHERE id = ?",
@@ -1324,6 +1420,194 @@ async function getMockAttempts(username, mockTestId, version) {
     "SELECT id, submitted_at AS submittedAt, score, elapsed_seconds AS elapsedSeconds FROM mock_sessions WHERE username = ? AND mock_test_id = ? AND submitted_at IS NOT NULL ORDER BY id DESC",
     [username, mockTestId]
   );
+}
+
+// ---- Problem of the Week (Dec 7, 2026) ----
+// XP is only for Problem of the Week: 10 XP per correct weekly
+// problem, computed as SUM(xp_earned) over potw_submissions. No
+// denormalized counter on users, so nothing can drift.
+async function getPotwProblemForWeek(weekStart) {
+  return (await getOne('SELECT * FROM potw_problems WHERE week_start = ?', [weekStart])) || null;
+}
+async function getPotwProblemById(id) {
+  return (await getOne('SELECT * FROM potw_problems WHERE id = ?', [id])) || null;
+}
+async function getPotwProblemWeeks() {
+  const rows = await getAll('SELECT week_start AS weekStart FROM potw_problems ORDER BY week_start ASC');
+  return rows.map((r) => r.weekStart);
+}
+async function insertPotwSubmission(username, problemId, answer, correct, xpEarned) {
+  const info = await run(
+    'INSERT INTO potw_submissions (username, problem_id, answer, correct, xp_earned) VALUES (?, ?, ?, ?, ?)',
+    [username, problemId, answer, correct ? 1 : 0, xpEarned]
+  );
+  return getOne('SELECT * FROM potw_submissions WHERE id = ?', [Number(info.lastInsertRowid)]);
+}
+async function getPotwSubmission(username, problemId) {
+  return (await getOne('SELECT * FROM potw_submissions WHERE username = ? AND problem_id = ?', [username, problemId])) || null;
+}
+// All-time board: total XP DESC, ties broken by earliest first
+// correct submission (early solvers outrank late ones on equal XP).
+async function getPotwLeaderboard(limit) {
+  const n = Math.max(1, Math.min(100, Math.floor(Number(limit) || 20)));
+  return getAll(
+    `SELECT username,
+            SUM(xp_earned) AS totalXp,
+            SUM(correct) AS problemsCorrect,
+            MIN(CASE WHEN correct = 1 THEN submitted_at END) AS firstCorrectAt
+     FROM potw_submissions
+     GROUP BY username
+     ORDER BY totalXp DESC, firstCorrectAt ASC NULLS LAST
+     LIMIT ?`,
+    [n]
+  );
+}
+// This week's board: correct first (10 XP), then earliest submission.
+async function getPotwWeekLeaderboard(problemId, limit) {
+  const n = Math.max(1, Math.min(100, Math.floor(Number(limit) || 20)));
+  return getAll(
+    `SELECT username, xp_earned AS xpEarned, correct, submitted_at AS submittedAt
+     FROM potw_submissions
+     WHERE problem_id = ?
+     ORDER BY xpEarned DESC, submittedAt ASC
+     LIMIT ?`,
+    [problemId, n]
+  );
+}
+async function getUserPotwXp(username) {
+  const row = await getOne(
+    'SELECT COALESCE(SUM(xp_earned), 0) AS totalXp, COALESCE(SUM(correct), 0) AS problemsCorrect FROM potw_submissions WHERE username = ?',
+    [username]
+  );
+  return {
+    totalXp: Number((row && row.totalXp) || 0),
+    problemsCorrect: Number((row && row.problemsCorrect) || 0),
+  };
+}
+// The student's all-time rank (1-based), even outside the top 20:
+// 1 + the number of students strictly ahead on total XP, or tied on
+// XP with an earlier first correct submission. Null when the student
+// has never submitted a weekly problem.
+async function getPotwUserRank(username) {
+  const mine = await getOne(
+    `SELECT COUNT(*) AS submissions,
+            COALESCE(SUM(xp_earned), 0) AS totalXp,
+            COALESCE(SUM(correct), 0) AS problemsCorrect,
+            MIN(CASE WHEN correct = 1 THEN submitted_at END) AS firstCorrectAt
+     FROM potw_submissions WHERE username = ?`,
+    [username]
+  );
+  if (!mine || Number(mine.submissions) === 0) return null;
+  const totalXp = Number(mine.totalXp);
+  const firstCorrectAt = mine.firstCorrectAt || null;
+  const ahead = await getOne(
+    `SELECT COUNT(*) AS n FROM (
+       SELECT username FROM potw_submissions GROUP BY username
+       HAVING SUM(xp_earned) > ?
+          OR (SUM(xp_earned) = ? AND ? IS NOT NULL
+              AND MIN(CASE WHEN correct = 1 THEN submitted_at END) IS NOT NULL
+              AND MIN(CASE WHEN correct = 1 THEN submitted_at END) < ?)
+     )`,
+    [totalXp, totalXp, firstCorrectAt, firstCorrectAt]
+  );
+  return {
+    rank: Number((ahead && ahead.n) || 0) + 1,
+    totalXp,
+    problemsCorrect: Number(mine.problemsCorrect),
+  };
+}
+
+// ---- Problem of the Week champions (Dec 7, 2026) ----
+// One champion per calendar year, crowned by the organizer only, never
+// automatic. A year counts by the week_start year of its problems.
+// Top student for a year: total XP DESC, ties broken by earliest first
+// correct submission. weeks is the number of weekly problems the
+// student answered correctly that year.
+async function getPotwYearTop(year) {
+  const row = await getOne(
+    `SELECT s.username,
+            SUM(s.xp_earned) AS totalXp,
+            SUM(s.correct) AS weeks,
+            MIN(CASE WHEN s.correct = 1 THEN s.submitted_at END) AS firstCorrectAt
+     FROM potw_submissions s
+     JOIN potw_problems p ON p.id = s.problem_id
+     WHERE substr(p.week_start, 1, 4) = ?
+     GROUP BY s.username
+     ORDER BY totalXp DESC, firstCorrectAt ASC NULLS LAST
+     LIMIT 1`,
+    [String(year)]
+  );
+  if (!row) return null;
+  return {
+    username: row.username,
+    totalXp: Number(row.totalXp),
+    weeks: Number(row.weeks),
+  };
+}
+// Top students for a calendar year, same ordering as getPotwYearTop.
+async function getPotwYearLeaders(year, limit) {
+  const n = Math.max(1, Math.min(100, Math.floor(Number(limit) || 10)));
+  const rows = await getAll(
+    `SELECT s.username,
+            SUM(s.xp_earned) AS totalXp,
+            SUM(s.correct) AS weeks,
+            MIN(CASE WHEN s.correct = 1 THEN s.submitted_at END) AS firstCorrectAt
+     FROM potw_submissions s
+     JOIN potw_problems p ON p.id = s.problem_id
+     WHERE substr(p.week_start, 1, 4) = ?
+     GROUP BY s.username
+     ORDER BY totalXp DESC, firstCorrectAt ASC NULLS LAST
+     LIMIT ?`,
+    [String(year), n]
+  );
+  return rows.map((r) => ({
+    username: r.username,
+    totalXp: Number(r.totalXp),
+    weeks: Number(r.weeks),
+  }));
+}
+// Top students for the current calendar year (Chicago "today", so the
+// year flips on the same clock the weekly rotation uses).
+async function getPotwCurrentYearLeaders(limit) {
+  const year = schedule.today().slice(0, 4);
+  return getPotwYearLeaders(year, limit);
+}
+async function getPotwPublishedChampions() {
+  const rows = await getAll(
+    `SELECT year, username, total_xp AS totalXp, published_at AS publishedAt
+     FROM potw_champions WHERE published = 1 ORDER BY year DESC`
+  );
+  return rows.map((r) => ({
+    year: r.year,
+    username: r.username,
+    totalXp: Number(r.totalXp),
+    publishedAt: r.publishedAt,
+  }));
+}
+// Publish (or replace) the champion row for a year. Crowning is an
+// organizer action only; this helper only writes the row.
+async function upsertPotwChampion(year, username, totalXp) {
+  await run(
+    `INSERT INTO potw_champions (year, username, total_xp, published) VALUES (?, ?, ?, 1)
+     ON CONFLICT(year) DO UPDATE SET username = excluded.username, total_xp = excluded.total_xp, published = 1, published_at = datetime('now')`,
+    [String(year), username, totalXp]
+  );
+  return getOne('SELECT * FROM potw_champions WHERE year = ?', [String(year)]);
+}
+// The latest published championship for a user, if any.
+async function getPotwChampionForUser(username) {
+  const row = await getOne(
+    `SELECT year, username, total_xp AS totalXp, published_at AS publishedAt
+     FROM potw_champions WHERE username = ? AND published = 1 ORDER BY year DESC LIMIT 1`,
+    [username]
+  );
+  if (!row) return null;
+  return {
+    year: row.year,
+    username: row.username,
+    totalXp: Number(row.totalXp),
+    publishedAt: row.publishedAt,
+  };
 }
 
 // ---- sessions (used by the express-session store) ----
@@ -1425,15 +1709,32 @@ module.exports = {
   findMockSessionById,
   createMockSession,
   updateMockSessionAnswers,
+  updateMockSessionAnswersAndFlags,
   submitMockSession,
   getMockAttempts,
   findSessionBySignup,
   createTestSession,
   updateSessionAnswers,
+  updateSessionAnswersAndFlags,
   submitSession,
   disqualifySession,
   countCheatEvents,
   logCheatEvent,
+  getPotwProblemForWeek,
+  getPotwProblemById,
+  getPotwProblemWeeks,
+  insertPotwSubmission,
+  getPotwSubmission,
+  getPotwLeaderboard,
+  getPotwWeekLeaderboard,
+  getUserPotwXp,
+  getPotwUserRank,
+  getPotwYearTop,
+  getPotwYearLeaders,
+  getPotwCurrentYearLeaders,
+  getPotwPublishedChampions,
+  upsertPotwChampion,
+  getPotwChampionForUser,
   getSession,
   setSession,
   touchSession,

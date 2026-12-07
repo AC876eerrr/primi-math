@@ -229,6 +229,19 @@ function cleanAnswers(input) {
   return out;
 }
 
+// Keep only flags for problem numbers 1-15 with boolean values.
+// Flags are validated separately from answers: booleans only, never
+// run through cleanAnswers.
+function cleanFlags(input) {
+  const out = {};
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return out;
+  for (const [k, v] of Object.entries(input)) {
+    const n = Number(k);
+    if (Number.isInteger(n) && n >= 1 && n <= 15 && typeof v === 'boolean') out[String(n)] = v;
+  }
+  return out;
+}
+
 function scoreAnswers(answers, gradeProblems) {
   let score = 0;
   for (const p of gradeProblems) {
@@ -538,6 +551,15 @@ async function main() {
     res.json({ ok: true, db: db.isReady() ? 'ready' : 'unavailable' });
   });
 
+  // ---------- server clock (public, no login) ----------
+  // The test timer runs off the server clock, not the browser clock:
+  // /start and every /answers response carry serverNow, and this
+  // lightweight endpoint lets the client re-sync mid-test. It returns
+  // only the server time, so it needs no auth.
+  app.get('/api/time', (req, res) => {
+    res.json({ serverNow: new Date().toISOString() });
+  });
+
   // ---------- public settings / counts ----------
   app.get(
     '/api/settings',
@@ -795,7 +817,8 @@ async function main() {
       const student = publicStudent(user);
       student.registeredForContest = await db.isRegisteredForContest(user.id, contestDate);
       student.parentEmailConfirmed = !!user.parent_email_confirmed;
-      res.json({ ok: true, student, test: await testStatusFor(user) });
+      const potw = await db.getUserPotwXp(user.username);
+      res.json({ ok: true, student, test: await testStatusFor(user), totalXp: potw.totalXp });
     })
   );
 
@@ -880,7 +903,11 @@ async function main() {
         endsAt: sess.ends_at,
         windowEnd: windowEnd.toISOString(),
         remainingSeconds,
+        // Server clock at response time: the client derives its
+        // countdown from the server clock, not the browser clock.
+        serverNow: now.toISOString(),
         answers: parseAnswersJson(sess.answers_json),
+        flags: parseAnswersJson(sess.flags_json),
         // Resume must carry the flag: without it, beginTest() resets
         // state.disqualified to false and the NO PRIZES banner vanishes
         // on refresh even though the server still has the student
@@ -898,17 +925,23 @@ async function main() {
       if (!sess || sess.submitted_at) {
         return fail(res, 400, 'No test in progress.');
       }
-      // Past the contest window end (11:59 PM Central on the contest
-      // date) the test is over: auto-submit with saved answers.
-      const contestDate = await db.getContestKey();
-      if (Date.parse(sess.ends_at) <= Date.now() || Date.now() > schedule.contestWindowEnd(contestDate).getTime()) {
-        const done = await autoSubmit(sess, req.user);
-        return res.json(submittedResult(done));
-      }
+      // Merge the incoming answers and flags into the saved set FIRST,
+      // then auto-submit on expiry, exactly like /submit does: the
+      // last answer clicked as time runs out is kept, not dropped.
       const saved = parseAnswersJson(sess.answers_json);
       Object.assign(saved, cleanAnswers(req.body && req.body.answers));
-      await db.updateSessionAnswers(sess.id, JSON.stringify(saved));
-      res.json({ ok: true, saved: true });
+      const savedFlags = parseAnswersJson(sess.flags_json);
+      Object.assign(savedFlags, cleanFlags(req.body && req.body.flags));
+      // Past the contest window end (11:59 PM Central on the contest
+      // date) the test is over: auto-submit with the merged answers.
+      const contestDate = await db.getContestKey();
+      if (Date.parse(sess.ends_at) <= Date.now() || Date.now() > schedule.contestWindowEnd(contestDate).getTime()) {
+        await db.updateSessionAnswersAndFlags(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags));
+        const done = await autoSubmit({ ...sess, answers_json: JSON.stringify(saved) }, req.user);
+        return res.json(submittedResult(done));
+      }
+      await db.updateSessionAnswersAndFlags(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags));
+      res.json({ ok: true, saved: true, serverNow: new Date().toISOString() });
     })
   );
 
@@ -1374,7 +1407,10 @@ async function main() {
         startedAt: sess.started_at,
         endsAt: sess.ends_at,
         remainingSeconds,
+        // Server clock at response time (see /api/test/start).
+        serverNow: new Date().toISOString(),
         answers: parseAnswersJson(sess.answers_json),
+        flags: parseAnswersJson(sess.flags_json),
       });
     })
   );
@@ -1386,15 +1422,20 @@ async function main() {
       const id = String(req.params.id);
       let sess = await db.findMockSession(req.user.username, id, true);
       if (!sess) return fail(res, 400, 'No mock test in progress.');
+      // Merge the incoming answers and flags into the saved set FIRST,
+      // then auto-submit on expiry, exactly like /submit does.
+      const saved = parseAnswersJson(sess.answers_json);
+      Object.assign(saved, cleanAnswers(req.body && req.body.answers));
+      const savedFlags = parseAnswersJson(sess.flags_json);
+      Object.assign(savedFlags, cleanFlags(req.body && req.body.flags));
       if (Date.parse(sess.ends_at) <= Date.now()) {
-        const done = await autoSubmitMock(sess, id);
+        await db.updateMockSessionAnswersAndFlags(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags));
+        const done = await autoSubmitMock({ ...sess, answers_json: JSON.stringify(saved) }, id);
         const problems = await db.getMockProblems(id, sess.version);
         return res.json(mockResultPayload(done, problems));
       }
-      const saved = parseAnswersJson(sess.answers_json);
-      Object.assign(saved, cleanAnswers(req.body && req.body.answers));
-      await db.updateMockSessionAnswers(sess.id, JSON.stringify(saved));
-      res.json({ ok: true, saved: true });
+      await db.updateMockSessionAnswersAndFlags(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags));
+      res.json({ ok: true, saved: true, serverNow: new Date().toISOString() });
     })
   );
 
@@ -1465,6 +1506,251 @@ async function main() {
           // answers_json stores the option text the student chose.
           yourAnswer: answers[String(p.problemNumber)] || null,
         })),
+      });
+    })
+  );
+
+  // ---------- Problem of the Week (Dec 7, 2026) ----------
+  // One multiple-choice problem per week (Monday 00:00 Chicago start),
+  // 10 XP per correct answer, username leaderboard. The problem page is
+  // public to read; submitting requires login. One submission per
+  // student per week, first submission locks. The correct answer and
+  // solution are never returned before the student submits.
+  // A YYYY-MM-DD date plus n days, as a YYYY-MM-DD string.
+  function addDaysStr(dateStr, n) {
+    const [y, m, d] = String(dateStr).split('-').map(Number);
+    const dt = new Date(y, m - 1, d + n);
+    const mm = String(dt.getMonth() + 1).padStart(2, '0');
+    const dd = String(dt.getDate()).padStart(2, '0');
+    return `${dt.getFullYear()}-${mm}-${dd}`;
+  }
+  // Midnight (00:00:00.000) Chicago time on the given YYYY-MM-DD date,
+  // as an ISO instant. The contest window end of that day is 23:59:59.999
+  // Chicago, so midnight is a full day minus 1 ms earlier.
+  function chicagoMidnightIso(dateStr) {
+    return new Date(schedule.contestWindowEnd(dateStr).getTime() - 86399999).toISOString();
+  }
+
+  app.get(
+    '/api/potw',
+    ah(async (req, res) => {
+      const weekStart = schedule.weekStart(schedule.today());
+      const deadline = chicagoMidnightIso(addDaysStr(weekStart, 7));
+      const problem = await db.getPotwProblemForWeek(weekStart);
+      const user = await currentUser(req);
+      const out = { ok: true, weekStart, deadline, prompt: null, options: [] };
+      if (user) {
+        const potw = await db.getUserPotwXp(user.username);
+        out.totalXp = potw.totalXp;
+      }
+      if (!problem) return res.json(out);
+      out.prompt = problem.prompt;
+      out.options = JSON.parse(problem.options_json);
+      if (user) {
+        const sub = await db.getPotwSubmission(user.username, problem.id);
+        out.alreadyAnswered = Boolean(sub);
+        if (sub) {
+          out.myAnswer = sub.answer;
+          out.correct = sub.correct === 1;
+          // Solution only after submitting, so a returning student can
+          // re-read it after a refresh.
+          out.solution = problem.solution;
+        }
+      }
+      return res.json(out);
+    })
+  );
+
+  app.post(
+    '/api/potw/submit',
+    requireLogin,
+    ah(async (req, res) => {
+      const weekStart = schedule.weekStart(schedule.today());
+      const problem = await db.getPotwProblemForWeek(weekStart);
+      if (!problem) return fail(res, 404, 'No problem this week yet. The next problem arrives Monday.');
+      const answer = String((req.body && req.body.answer) || '').trim().toUpperCase();
+      if (!['A', 'B', 'C', 'D', 'E'].includes(answer)) {
+        return fail(res, 400, 'Answer must be a letter from A to E.');
+      }
+      const existing = await db.getPotwSubmission(req.user.username, problem.id);
+      if (existing) {
+        return res.status(409).json({
+          ok: false,
+          error: 'already-answered',
+          correct: existing.correct === 1,
+          xpEarned: existing.xp_earned,
+          solution: problem.solution,
+        });
+      }
+      const correct = answer === problem.correct_answer;
+      const xpEarned = correct ? 10 : 0;
+      try {
+        await db.insertPotwSubmission(req.user.username, problem.id, answer, correct, xpEarned);
+      } catch (e) {
+        // A simultaneous second submit can pass the check above and hit
+        // the UNIQUE(username, problem_id) constraint: treat it as the
+        // same already-answered case instead of a 500.
+        const again = await db.getPotwSubmission(req.user.username, problem.id);
+        if (again) {
+          return res.status(409).json({
+            ok: false,
+            error: 'already-answered',
+            correct: again.correct === 1,
+            xpEarned: again.xp_earned,
+            solution: problem.solution,
+          });
+        }
+        throw e;
+      }
+      const potw = await db.getUserPotwXp(req.user.username);
+      res.json({ ok: true, correct, xpEarned, totalXp: potw.totalXp, solution: problem.solution });
+    })
+  );
+
+  app.get(
+    '/api/potw/leaderboard',
+    ah(async (req, res) => {
+      const weekStart = schedule.weekStart(schedule.today());
+      const problem = await db.getPotwProblemForWeek(weekStart);
+      const allTimeRows = await db.getPotwLeaderboard(20);
+      const weekRows = problem ? await db.getPotwWeekLeaderboard(problem.id, 20) : [];
+      const out = {
+        ok: true,
+        weekStart,
+        allTime: allTimeRows.map((r, i) => ({
+          rank: i + 1,
+          username: r.username,
+          totalXp: Number(r.totalXp),
+          problemsCorrect: Number(r.problemsCorrect),
+        })),
+        thisWeek: weekRows.map((r, i) => ({
+          rank: i + 1,
+          username: r.username,
+          xpEarned: Number(r.xpEarned),
+          correct: r.correct === 1,
+        })),
+      };
+      const user = await currentUser(req);
+      if (user) {
+        const mine = await db.getPotwUserRank(user.username);
+        out.myRank = mine ? mine.rank : null;
+        out.myTotalXp = mine ? mine.totalXp : 0;
+        out.myProblemsCorrect = mine ? mine.problemsCorrect : 0;
+      }
+      res.json(out);
+    })
+  );
+
+  // ---------- Problem of the Week champions (Dec 7, 2026) ----------
+  // One champion per calendar year, crowned by the organizer only and
+  // never automatic. The Hall of Fame and the badge are free; no
+  // payment is involved anywhere here.
+  // The last Monday of a calendar year, as a YYYY-MM-DD string.
+  function lastMondayOfYear(year) {
+    const dt = new Date(Number(year), 11, 31);
+    dt.setDate(dt.getDate() - ((dt.getDay() + 6) % 7));
+    const mm = String(dt.getMonth() + 1).padStart(2, '0');
+    const dd = String(dt.getDate()).padStart(2, '0');
+    return `${dt.getFullYear()}-${mm}-${dd}`;
+  }
+
+  app.get(
+    '/api/potw/champions',
+    ah(async (req, res) => {
+      const champions = await db.getPotwPublishedChampions();
+      const leaders = await db.getPotwCurrentYearLeaders(10);
+      // Names come from the users table (student_name).
+      const nameByUsername = new Map();
+      for (const u of [...new Set([...champions.map((c) => c.username), ...leaders.map((l) => l.username)])]) {
+        const found = await db.findUserByUsername(u);
+        if (found) nameByUsername.set(u, found.student_name);
+      }
+      res.json({
+        ok: true,
+        champions: champions.map((c) => ({
+          year: c.year,
+          name: nameByUsername.get(c.username) || c.username,
+          username: c.username,
+          totalXp: Number(c.totalXp),
+          publishedAt: c.publishedAt,
+        })),
+        currentYearLeaders: leaders.map((l) => ({
+          username: l.username,
+          name: nameByUsername.get(l.username) || l.username,
+          totalXp: Number(l.totalXp),
+        })),
+      });
+    })
+  );
+
+  app.get(
+    '/api/potw/champion-preview',
+    requireOrganizer,
+    ah(async (req, res) => {
+      const year = String(req.query.year || '').trim();
+      if (!/^\d{4}$/.test(year)) return fail(res, 400, 'Year must be a four digit year, like 2027.');
+      const top = await db.getPotwYearTop(year);
+      if (!top) return fail(res, 404, 'No Problem of the Week submissions in that year yet.');
+      const user = await db.findUserByUsername(top.username);
+      res.json({
+        ok: true,
+        year,
+        username: top.username,
+        name: user ? user.student_name : top.username,
+        totalXp: Number(top.totalXp),
+        weeks: Number(top.weeks),
+      });
+    })
+  );
+
+  app.post(
+    '/api/potw/crown',
+    requireOrganizer,
+    ah(async (req, res) => {
+      const year = String((req.body && req.body.year) || '').trim();
+      if (!/^\d{4}$/.test(year)) return fail(res, 400, 'Year must be a four digit year, like 2027.');
+      // The year must be complete: its last Monday has passed.
+      if (schedule.today() <= lastMondayOfYear(year)) {
+        return fail(res, 400, 'That year is not complete yet. A champion can only be crowned after the last Monday of the year has passed.');
+      }
+      // The year must have at least 20 weekly problems. This excludes
+      // 2026, the partial launch year of 4 weeks; the first crowned
+      // year is 2027, the first full year.
+      const weeks = (await db.getPotwProblemWeeks()).filter((w) => w.startsWith(year));
+      if (weeks.length < 20) {
+        return fail(res, 400, 'That year has fewer than 20 weekly problems, so no champion can be crowned for it.');
+      }
+      const top = await db.getPotwYearTop(year);
+      if (!top) return fail(res, 400, 'No Problem of the Week submissions in that year yet.');
+      const champion = await db.upsertPotwChampion(year, top.username, Number(top.totalXp));
+      const user = await db.findUserByUsername(top.username);
+      res.json({
+        ok: true,
+        champion: {
+          year: champion.year,
+          username: champion.username,
+          name: user ? user.student_name : champion.username,
+          totalXp: Number(champion.total_xp),
+          publishedAt: champion.published_at,
+        },
+      });
+    })
+  );
+
+  app.get(
+    '/api/potw/my-badge',
+    requireLogin,
+    ah(async (req, res) => {
+      const champion = await db.getPotwChampionForUser(req.user.username);
+      if (!champion) return res.json({ ok: true, isChampion: false });
+      res.json({
+        ok: true,
+        isChampion: true,
+        champion: {
+          year: champion.year,
+          name: req.user.student_name,
+          totalXp: Number(champion.totalXp),
+        },
       });
     })
   );
