@@ -3,4 +3,5 @@ node_modules
 data/*.db
 data/*.db-journal
 data/mock-payment-links.json
+data/score-report-links.json
 data/shop-payment-links.json

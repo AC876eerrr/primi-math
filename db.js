@@ -110,6 +110,7 @@ const SCHEMA = [
     ends_at TEXT NOT NULL,
     submitted_at TEXT,
     answers_json TEXT NOT NULL DEFAULT '{}',
+    answer_times_json TEXT NOT NULL DEFAULT '{}',
     flags_json TEXT NOT NULL DEFAULT '{}',
     score INTEGER,
     elapsed_seconds INTEGER,
@@ -148,6 +149,8 @@ const SCHEMA = [
     correct_answer TEXT NOT NULL,
     working TEXT NOT NULL DEFAULT '',
     diagram TEXT NOT NULL DEFAULT '',
+    hint TEXT NOT NULL DEFAULT '',
+    topic TEXT NOT NULL DEFAULT '',
     PRIMARY KEY (version, mock_test_id, problem_number)
   )`,
   `CREATE TABLE IF NOT EXISTS mock_purchases (
@@ -160,6 +163,23 @@ const SCHEMA = [
     stripe_payment_link TEXT NOT NULL DEFAULT '',
     purchased_at TEXT NOT NULL DEFAULT (datetime('now')),
     UNIQUE (username, mock_test_id, version)
+  )`,
+  // ---- Detailed Score Reports (contest $4.99 per report; mock included free) ----
+  // One purchase covers ONE test: one contest attempt or one mock
+  // attempt. report_key is 'contest-2027-02-20' for a contest report
+  // or 'mock-d1-m1-2027-02-a42' for mock attempt 42. Purchases are
+  // recorded ONLY by the Stripe webhook (POST /api/stripe/webhook),
+  // exactly like mock purchases; the confirm endpoint is check-only.
+  // Rollover never touches this table: a bought report stays readable.
+  `CREATE TABLE IF NOT EXISTS report_purchases (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    signup_id INTEGER,
+    username TEXT NOT NULL,
+    report_key TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'purchased',
+    stripe_payment_link TEXT NOT NULL DEFAULT '',
+    purchased_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE (username, report_key)
   )`,
   // ---- Shop purchases (paid PDFs: drill packs, Chronos Vault, posters) ----
   // One purchase covers ONE product, forever: shop files never expire and
@@ -187,6 +207,7 @@ const SCHEMA = [
     ends_at TEXT NOT NULL,
     submitted_at TEXT,
     answers_json TEXT NOT NULL DEFAULT '{}',
+    answer_times_json TEXT NOT NULL DEFAULT '{}',
     flags_json TEXT NOT NULL DEFAULT '{}',
     score INTEGER,
     elapsed_seconds INTEGER,
@@ -669,6 +690,21 @@ async function ensureReady() {
     if (mockProblemCols2.length && !mockProblemCols2.includes('diagram')) {
       await client.execute("ALTER TABLE mock_problems ADD COLUMN diagram TEXT NOT NULL DEFAULT ''");
     }
+    // --- Dec 6, 2026 migration: mock problem hints and topics ---
+    // Each 2027-02 mock problem carries a one-line hint (a nudge, never
+    // the answer) and a topic label ("Bucket: Specific skill", e.g.
+    // "Geometry: 3D Geometry"). mock_problems gains hint and topic
+    // columns, same pattern as the diagram migration above: add only if
+    // missing. Idempotent: after the first run both columns exist.
+    // Problems without a hint/topic keep both empty (2026-12 rows are
+    // never backfilled).
+    const mockProblemCols3 = await tableColumns('mock_problems');
+    if (mockProblemCols3.length && !mockProblemCols3.includes('hint')) {
+      await client.execute("ALTER TABLE mock_problems ADD COLUMN hint TEXT NOT NULL DEFAULT ''");
+    }
+    if (mockProblemCols3.length && !mockProblemCols3.includes('topic')) {
+      await client.execute("ALTER TABLE mock_problems ADD COLUMN topic TEXT NOT NULL DEFAULT ''");
+    }
     // --- Dec 7, 2026 migration: question flags on test and mock sessions ---
     // test_sessions and mock_sessions gain flags_json (same pattern as
     // answers_json): keys 1-15 with boolean values, persisted next to
@@ -733,6 +769,23 @@ async function ensureReady() {
       }
     } catch (e) {
       console.error('February Set 1 load skipped (site still boots):', e.message);
+    }
+    // --- Dec 3, 2026 migration: per-question answer times for score reports ---
+    // Sessions store only a TOTAL elapsed time, so a report cannot say
+    // how long a student spent on each question. From now on the
+    // answers endpoints record the first time each question is answered
+    // (answer_times_json: {questionNumber: ISO timestamp}); the report
+    // derives per-question durations from those timestamps. Sessions
+    // recorded before this change keep answer_times_json empty and the
+    // report shows total time only, never invented per-question times.
+    // Idempotent: after the first run both columns exist.
+    const testSessionCols3 = await tableColumns('test_sessions');
+    if (testSessionCols3.length && !testSessionCols3.includes('answer_times_json')) {
+      await client.execute("ALTER TABLE test_sessions ADD COLUMN answer_times_json TEXT NOT NULL DEFAULT '{}'");
+    }
+    const mockSessionCols3 = await tableColumns('mock_sessions');
+    if (mockSessionCols3.length && !mockSessionCols3.includes('answer_times_json')) {
+      await client.execute("ALTER TABLE mock_sessions ADD COLUMN answer_times_json TEXT NOT NULL DEFAULT '{}'");
     }
     ready = true;
     console.log(`Database ready — ${backendLabel}`);
@@ -915,6 +968,7 @@ async function deleteUserAccount(userId) {
     { sql: 'DELETE FROM test_sessions WHERE signup_id = ?', args: [userId] },
     { sql: 'DELETE FROM mock_sessions WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
     { sql: 'DELETE FROM mock_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
+    { sql: 'DELETE FROM report_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
     { sql: 'DELETE FROM shop_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
     { sql: 'DELETE FROM email_tokens WHERE user_id = ?', args: [userId] },
     { sql: 'DELETE FROM contest_entries WHERE user_id = ?', args: [userId] },
@@ -1078,18 +1132,20 @@ async function upsertMockTest(id, division, testNumber, title, priceCents, versi
     [v, id, division, testNumber, title, priceCents]
   );
 }
-async function upsertMockProblem(mockTestId, problemNumber, prompt, options, correctAnswer, working, version, diagram) {
+async function upsertMockProblem(mockTestId, problemNumber, prompt, options, correctAnswer, working, version, diagram, hint, topic) {
   const v = version || getCurrentMockVersion();
   await run(
-    `INSERT INTO mock_problems (version, mock_test_id, problem_number, prompt, options_json, correct_answer, working, diagram)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `INSERT INTO mock_problems (version, mock_test_id, problem_number, prompt, options_json, correct_answer, working, diagram, hint, topic)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(version, mock_test_id, problem_number) DO UPDATE SET
        prompt = excluded.prompt,
        options_json = excluded.options_json,
        correct_answer = excluded.correct_answer,
        working = excluded.working,
-       diagram = excluded.diagram`,
-    [v, mockTestId, problemNumber, prompt, JSON.stringify(options), correctAnswer, working || '', diagram || '']
+       diagram = excluded.diagram,
+       hint = excluded.hint,
+       topic = excluded.topic`,
+    [v, mockTestId, problemNumber, prompt, JSON.stringify(options), correctAnswer, working || '', diagram || '', hint || '', topic || '']
   );
 }
 async function getAllMockTests(version) {
@@ -1103,7 +1159,7 @@ async function findMockTest(id, version) {
 async function getMockProblems(mockTestId, version) {
   const v = version || getCurrentMockVersion();
   return getAll(
-    'SELECT version, mock_test_id AS mockTestId, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer, working, diagram FROM mock_problems WHERE mock_test_id = ? AND version = ? ORDER BY problem_number ASC',
+    'SELECT version, mock_test_id AS mockTestId, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer, working, diagram, hint, topic FROM mock_problems WHERE mock_test_id = ? AND version = ? ORDER BY problem_number ASC',
     [mockTestId, v]
   );
 }
@@ -1412,12 +1468,12 @@ async function submitMockSession(sessionId, answersJson, score, elapsedSeconds) 
 async function getMockAttempts(username, mockTestId, version) {
   if (version) {
     return getAll(
-      "SELECT id, submitted_at AS submittedAt, score, elapsed_seconds AS elapsedSeconds FROM mock_sessions WHERE username = ? AND mock_test_id = ? AND version = ? AND submitted_at IS NOT NULL ORDER BY id DESC",
+      "SELECT id, version, submitted_at AS submittedAt, score, elapsed_seconds AS elapsedSeconds FROM mock_sessions WHERE username = ? AND mock_test_id = ? AND version = ? AND submitted_at IS NOT NULL ORDER BY id DESC",
       [username, mockTestId, version]
     );
   }
   return getAll(
-    "SELECT id, submitted_at AS submittedAt, score, elapsed_seconds AS elapsedSeconds FROM mock_sessions WHERE username = ? AND mock_test_id = ? AND submitted_at IS NOT NULL ORDER BY id DESC",
+    "SELECT id, version, submitted_at AS submittedAt, score, elapsed_seconds AS elapsedSeconds FROM mock_sessions WHERE username = ? AND mock_test_id = ? AND submitted_at IS NOT NULL ORDER BY id DESC",
     [username, mockTestId]
   );
 }
@@ -1610,6 +1666,63 @@ async function getPotwChampionForUser(username) {
   };
 }
 
+// ---- Detailed Score Report purchases (contest $4.99 per report; Dec 2026) ----
+// One purchase covers ONE test (one contest attempt or one mock
+// attempt). report_key is 'contest-2027-02-20' or
+// 'mock-d1-m1-2027-02-a42'. Recorded ONLY by the Stripe webhook.
+// Mock reports are included free with the mock test and never need a
+// row here; the contest flow is the only writer.
+async function recordReportPurchase(signupId, username, reportKey, stripePaymentLink) {
+  await run(
+    `INSERT INTO report_purchases (signup_id, username, report_key, stripe_payment_link)
+     VALUES (?, ?, ?, ?)
+     ON CONFLICT(username, report_key) DO UPDATE SET status = 'purchased', purchased_at = datetime('now')`,
+    [signupId || null, username, reportKey, stripePaymentLink || '']
+  );
+  return findReportPurchase(username, reportKey);
+}
+async function findReportPurchase(username, reportKey) {
+  return (await getOne('SELECT * FROM report_purchases WHERE username = ? AND report_key = ?', [username, reportKey])) || null;
+}
+async function hasReportPurchase(username, reportKey) {
+  const row = await findReportPurchase(username, reportKey);
+  return !!(row && row.status === 'purchased');
+}
+
+// Per-question answer times (first time each question was answered),
+// recorded by the answers endpoints so score reports can show real
+// per-question durations. Only sets timestamps for questions that do
+// not have one yet; changing an answer does not move its timestamp.
+async function updateSessionAnswerTimes(sessionId, timesJson) {
+  await run('UPDATE test_sessions SET answer_times_json = ? WHERE id = ?', [timesJson, sessionId]);
+}
+async function updateMockSessionAnswerTimes(sessionId, timesJson) {
+  await run('UPDATE mock_sessions SET answer_times_json = ? WHERE id = ?', [timesJson, sessionId]);
+}
+
+// All submitted contest sessions in one division (for report rank,
+// percentile and division averages). answers_json is included so the
+// per-topic division averages are computed from real answers.
+async function getSubmittedContestSessions(division) {
+  return getAll(
+    `SELECT t.id, t.score, t.elapsed_seconds AS elapsedSeconds, t.answers_json AS answersJson
+     FROM test_sessions t
+     JOIN users s ON s.id = t.signup_id
+     WHERE t.submitted_at IS NOT NULL
+       AND (s.division = ? OR (s.division IS NULL AND
+            CASE WHEN s.grade <= 5 THEN 'division-1' ELSE 'division-2' END = ?))`,
+    [division, division]
+  );
+}
+// All submitted sessions for one mock test + version (same purpose).
+async function getSubmittedMockSessions(mockTestId, version) {
+  return getAll(
+    `SELECT id, username, score, elapsed_seconds AS elapsedSeconds, answers_json AS answersJson
+     FROM mock_sessions WHERE mock_test_id = ? AND version = ? AND submitted_at IS NOT NULL`,
+    [mockTestId, version]
+  );
+}
+
 // ---- sessions (used by the express-session store) ----
 async function getSession(sid) {
   const row = await getOne('SELECT sess FROM sessions WHERE sid = ? AND expired > ?', [sid, Date.now()]);
@@ -1712,6 +1825,13 @@ module.exports = {
   updateMockSessionAnswersAndFlags,
   submitMockSession,
   getMockAttempts,
+  recordReportPurchase,
+  findReportPurchase,
+  hasReportPurchase,
+  updateSessionAnswerTimes,
+  updateMockSessionAnswerTimes,
+  getSubmittedContestSessions,
+  getSubmittedMockSessions,
   findSessionBySignup,
   createTestSession,
   updateSessionAnswers,

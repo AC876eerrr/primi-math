@@ -26,6 +26,7 @@ const stripe = require('stripe')(
 
 const db = require('./db');
 const schedule = require('./schedule');
+const scoreReport = require('./lib/score-report');
 const { createSessionStore } = require('./session-store');
 const { runRollover, advanceContest } = require('./scripts/rollover');
 const email = require('./lib/email');
@@ -75,6 +76,52 @@ function readPaymentLinks() {
   } catch (_) {
     return {};
   }
+}
+
+// ---------- detailed score report payment link (Stripe Payment Link) ----------
+// ONE $4.99 link covers every CONTEST report: the buy endpoint carries
+// the report key in the checkout's client_reference_id
+// ("username|reportKey"), so Dad only ever creates one link instead of
+// one per test. Mock reports are included free with the mock test and
+// never go through this link. The link's "after payment" page must
+// point at <BASE_URL>/report-success.html (no query string; the
+// pending report key is kept in the buyer's portal session).
+// Same sources as the mock links: SCORE_REPORT_LINKS_JSON env var wins,
+// else data/score-report-links.json. {"report": "https://buy.stripe.com/..."}.
+// No entry (or no file) means the contest report offer shows "coming
+// soon" and no charge can happen. Only genuine Stripe checkout hosts
+// are accepted.
+const REPORT_PRICE_CENTS = 499;
+const SCORE_REPORT_LINKS_FILE = path.join(__dirname, 'data', 'score-report-links.json');
+function readReportLinks() {
+  const fromEnv = (process.env.SCORE_REPORT_LINKS_JSON || '').trim();
+  let rawText = fromEnv;
+  if (!rawText && fs.existsSync(SCORE_REPORT_LINKS_FILE)) {
+    rawText = fs.readFileSync(SCORE_REPORT_LINKS_FILE, 'utf8');
+  }
+  try {
+    if (!rawText) return {};
+    const raw = JSON.parse(rawText);
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+    const out = {};
+    for (const [k, v] of Object.entries(raw)) {
+      if (typeof v === 'string' && /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(v.trim())) {
+        out[k] = v.trim();
+      }
+    }
+    return out;
+  } catch (_) {
+    return {};
+  }
+}
+
+// A Payment Link URL with the buyer's username AND the report key
+// attached, so the Stripe webhook can tell whose account the payment
+// belongs to and which report it buys. client_reference_id is the one
+// free-form value Payment Links carry through to the webhook.
+function reportLinkForUser(link, username, reportKey) {
+  const sep = link.includes('?') ? '&' : '?';
+  return link + sep + 'client_reference_id=' + encodeURIComponent(username + '|' + reportKey);
 }
 
 // ---------- shop payment links (Stripe Payment Links) ----------
@@ -229,6 +276,19 @@ function cleanAnswers(input) {
   return out;
 }
 
+// Per-question answer times for score reports: record the first time
+// each question is answered (ISO timestamp). Changing an answer does
+// not move its timestamp. Returns the merged times object. Sessions
+// recorded before this change keep an empty times object and their
+// reports show total time only, never invented per-question times.
+function mergeAnswerTimes(existingTimesJson, answers, nowIso) {
+  const times = parseAnswersJson(existingTimesJson);
+  for (const k of Object.keys(answers || {})) {
+    if (times[k] == null) times[k] = nowIso;
+  }
+  return times;
+}
+
 // Keep only flags for problem numbers 1-15 with boolean values.
 // Flags are validated separately from answers: booleans only, never
 // run through cleanAnswers.
@@ -250,7 +310,7 @@ function scoreAnswers(answers, gradeProblems) {
   return score;
 }
 
-function submittedResult(sess) {
+function submittedResult(sess, report) {
   return {
     ok: true,
     submitted: true,
@@ -258,6 +318,9 @@ function submittedResult(sess) {
     total: 15,
     elapsedSeconds: sess.elapsed_seconds,
     prizeDisqualified: sess.prize_disqualified ? 1 : 0,
+    // The detailed score report offer for this contest attempt
+    // (null until the student has submitted; see reportOfferForContest).
+    report: report || null,
   };
 }
 
@@ -429,6 +492,54 @@ async function main() {
         console.log(`STRIPE WEBHOOK: shop product ${product.id} recorded for ${shopUser.username} (session ${session.id}).`);
         return res.json({ ok: true, received: true });
       }
+      // ---- Detailed Score Report purchase ($4.99, one generic link) ----
+      // Report checkouts land on report-success.html and carry
+      // "username|reportKey" in client_reference_id (the buy endpoint
+      // sets it). The report key names one test: contest-2027-02-20 or
+      // mock-d1-m1-2027-02-a42. Only a completed checkout grants, and
+      // only for a real submitted session belonging to that user.
+      // Mock reports are included free with the mock test, so a mock
+      // buy can never reach Stripe; this branch stays for contest
+      // reports only.
+      if (/\/report-success\.html(\?|$)/.test(String(session.success_url || ''))) {
+        const rawRef = String(session.client_reference_id || '').trim();
+        const pipe = rawRef.indexOf('|');
+        const reportUsername = pipe >= 0 ? rawRef.slice(0, pipe).trim() : '';
+        const reportKey = pipe >= 0 ? rawRef.slice(pipe + 1).trim() : '';
+        const parsed = scoreReport.parseReportKey(reportKey);
+        if (!reportUsername || !parsed) {
+          console.error('STRIPE WEBHOOK: report checkout without username/report key:', {
+            sessionId: session.id || null,
+            successUrl: session.success_url || null,
+          });
+          return res.json({ ok: true, received: true, ignored: 'missing-reference' });
+        }
+        const reportUser = await db.findUserByUsername(reportUsername);
+        if (!reportUser) {
+          console.error('STRIPE WEBHOOK: report checkout for unknown username:', reportUsername);
+          return res.json({ ok: true, received: true, ignored: 'unknown-user' });
+        }
+        // The key must name a real submitted session owned by this user,
+        // so a hand-crafted reference cannot grant a report for a test
+        // the student never took.
+        let reportSessionOk = false;
+        if (parsed.kind === 'contest') {
+          const sess = await db.findSessionBySignup(reportUser.id);
+          const contestKey = await db.getContestKey();
+          reportSessionOk = !!(sess && sess.submitted_at && parsed.contestKey === contestKey);
+        } else {
+          const attempt = await db.findMockSessionById(parsed.attemptId);
+          reportSessionOk = !!(attempt && attempt.submitted_at && attempt.username === reportUser.username
+            && attempt.mock_test_id === parsed.mockTestId && attempt.version === parsed.version);
+        }
+        if (!reportSessionOk) {
+          console.error('STRIPE WEBHOOK: report checkout for unknown/unsubmitted session:', reportKey);
+          return res.json({ ok: true, received: true, ignored: 'unknown-report' });
+        }
+        await db.recordReportPurchase(reportUser.id, reportUser.username, reportKey, '');
+        console.log(`STRIPE WEBHOOK: score report ${reportKey} recorded for ${reportUser.username} (session ${session.id}).`);
+        return res.json({ ok: true, received: true });
+      }
       const username = String(session.client_reference_id || '').trim();
       const testId = testIdFromSuccessUrl(session.success_url);
       if (!username || !testId) {
@@ -525,6 +636,7 @@ async function main() {
         score: sess.score,
         elapsedSeconds: sess.elapsed_seconds,
         prizeDisqualified: sess.prize_disqualified ? 1 : 0,
+        report: await reportOfferForContest(user, sess),
       };
     }
     return {
@@ -872,7 +984,7 @@ async function main() {
         return res.status(403).json({ ok: false, error: 'email-not-confirmed', contestDate });
       }
       let sess = await db.findSessionBySignup(req.user.id);
-      if (sess && sess.submitted_at) return res.json(submittedResult(sess));
+      if (sess && sess.submitted_at) return res.json(submittedResult(sess, await reportOfferForContest(req.user, sess)));
       const now = new Date();
       // Contest window: 12:00 AM to 11:59 PM Central Time on the contest
       // date. Past the window end the test is over, even if the 30
@@ -881,7 +993,7 @@ async function main() {
       if (sess && (Date.parse(sess.ends_at) <= now.getTime() || now.getTime() > windowEnd.getTime())) {
         // Time ran out while away — auto-submit with saved answers.
         sess = await autoSubmit(sess, req.user);
-        return res.json(submittedResult(sess));
+        return res.json(submittedResult(sess, await reportOfferForContest(req.user, sess)));
       }
       if (!sess) {
         const startedAt = now.toISOString();
@@ -929,7 +1041,8 @@ async function main() {
       // then auto-submit on expiry, exactly like /submit does: the
       // last answer clicked as time runs out is kept, not dropped.
       const saved = parseAnswersJson(sess.answers_json);
-      Object.assign(saved, cleanAnswers(req.body && req.body.answers));
+      const incoming = cleanAnswers(req.body && req.body.answers);
+      Object.assign(saved, incoming);
       const savedFlags = parseAnswersJson(sess.flags_json);
       Object.assign(savedFlags, cleanFlags(req.body && req.body.flags));
       // Past the contest window end (11:59 PM Central on the contest
@@ -937,10 +1050,14 @@ async function main() {
       const contestDate = await db.getContestKey();
       if (Date.parse(sess.ends_at) <= Date.now() || Date.now() > schedule.contestWindowEnd(contestDate).getTime()) {
         await db.updateSessionAnswersAndFlags(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags));
+        const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
+        await db.updateSessionAnswerTimes(sess.id, JSON.stringify(times));
         const done = await autoSubmit({ ...sess, answers_json: JSON.stringify(saved) }, req.user);
-        return res.json(submittedResult(done));
+        return res.json(submittedResult(done, await reportOfferForContest(req.user, done)));
       }
       await db.updateSessionAnswersAndFlags(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags));
+      const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
+      await db.updateSessionAnswerTimes(sess.id, JSON.stringify(times));
       res.json({ ok: true, saved: true, serverNow: new Date().toISOString() });
     })
   );
@@ -954,14 +1071,17 @@ async function main() {
         return fail(res, 400, 'No test in progress.');
       }
       const saved = parseAnswersJson(sess.answers_json);
-      Object.assign(saved, cleanAnswers(req.body && req.body.answers));
+      const incoming = cleanAnswers(req.body && req.body.answers);
+      Object.assign(saved, incoming);
+      const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
+      await db.updateSessionAnswerTimes(sess.id, JSON.stringify(times));
       const done = await autoSubmit({ ...sess, answers_json: JSON.stringify(saved) }, req.user);
       // Past the contest window end (11:59 PM Central on the contest
       // date) the test is over: the submit above already auto-submitted
       // with the saved answers, so return the submitted result.
       const contestDate = await db.getContestKey();
       if (Date.now() > schedule.contestWindowEnd(contestDate).getTime()) {
-        return res.json(submittedResult(done));
+        return res.json(submittedResult(done, await reportOfferForContest(req.user, done)));
       }
       res.json({
         ok: true,
@@ -969,6 +1089,7 @@ async function main() {
         total: 15,
         elapsedSeconds: done.elapsed_seconds,
         prizeDisqualified: done.prize_disqualified ? 1 : 0,
+        report: await reportOfferForContest(req.user, done),
       });
     })
   );
@@ -1003,7 +1124,7 @@ async function main() {
       if (!sess || !sess.submitted_at) {
         return fail(res, 404, 'not-submitted');
       }
-      res.json(submittedResult(sess));
+      res.json(submittedResult(sess, await reportOfferForContest(req.user, sess)));
     })
   );
 
@@ -1024,6 +1145,8 @@ async function main() {
       prompt: p.prompt,
       options: JSON.parse(p.optionsJson),
       diagram: p.diagram || '',
+      topic: p.topic || '',
+      hint: p.hint || '',
     }));
   }
 
@@ -1038,6 +1161,8 @@ async function main() {
         correctAnswer: p.correctAnswer,
         working: p.working || '',
         diagram: p.diagram || '',
+        topic: p.topic || '',
+        hint: p.hint || '',
         correct: yourAnswer === p.correctAnswer,
       };
     });
@@ -1055,7 +1180,7 @@ async function main() {
     return db.submitMockSession(sess.id, JSON.stringify(answers), score, elapsed);
   }
 
-  function mockResultPayload(sess, mockProblems) {
+  function mockResultPayload(sess, mockProblems, report) {
     const answers = parseAnswersJson(sess.answers_json);
     const version = sess.version || db.getCurrentMockVersion();
     return {
@@ -1067,6 +1192,10 @@ async function main() {
       total: 15,
       elapsedSeconds: sess.elapsed_seconds,
       review: buildMockReview(mockProblems, answers),
+      // The detailed score report offer for this mock attempt, included
+      // free with the mock test (null until submitted; see
+      // reportOfferForMock).
+      report: report || null,
     };
   }
 
@@ -1236,12 +1365,17 @@ async function main() {
           attempts: attempts.length,
           lastScore: latest ? latest.score : null,
           lastElapsedSeconds: latest ? latest.elapsedSeconds : null,
-          history: attempts.map((a) => ({
+          history: await Promise.all(attempts.map(async (a) => ({
             id: a.id,
             submittedAt: a.submittedAt,
             score: a.score,
             elapsedSeconds: a.elapsedSeconds,
-          })),
+            version: a.version || v,
+            // The report for this attempt is included with the mock
+            // test: owned means owning the test, never a purchase.
+            reportKey: scoreReport.mockReportKey(test.id, a.version || v, a.id),
+            reportOwned: await db.ownsMockTest(req.user.username, test.id),
+          }))),
         });
       }
       const bundlesOwned = {};
@@ -1380,7 +1514,7 @@ async function main() {
       if (sess && Date.parse(sess.ends_at) <= Date.now()) {
         sess = await autoSubmitMock(sess, id);
         const problems = await db.getMockProblems(id, sess.version);
-        return res.json(mockResultPayload(sess, problems));
+        return res.json(mockResultPayload(sess, problems, await reportOfferForMock(req.user, sess)));
       }
       if (!sess) {
         const now = new Date();
@@ -1425,16 +1559,21 @@ async function main() {
       // Merge the incoming answers and flags into the saved set FIRST,
       // then auto-submit on expiry, exactly like /submit does.
       const saved = parseAnswersJson(sess.answers_json);
-      Object.assign(saved, cleanAnswers(req.body && req.body.answers));
+      const incoming = cleanAnswers(req.body && req.body.answers);
+      Object.assign(saved, incoming);
       const savedFlags = parseAnswersJson(sess.flags_json);
       Object.assign(savedFlags, cleanFlags(req.body && req.body.flags));
       if (Date.parse(sess.ends_at) <= Date.now()) {
         await db.updateMockSessionAnswersAndFlags(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags));
+        const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
+        await db.updateMockSessionAnswerTimes(sess.id, JSON.stringify(times));
         const done = await autoSubmitMock({ ...sess, answers_json: JSON.stringify(saved) }, id);
         const problems = await db.getMockProblems(id, sess.version);
-        return res.json(mockResultPayload(done, problems));
+        return res.json(mockResultPayload(done, problems, await reportOfferForMock(req.user, done)));
       }
       await db.updateMockSessionAnswersAndFlags(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags));
+      const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
+      await db.updateMockSessionAnswerTimes(sess.id, JSON.stringify(times));
       res.json({ ok: true, saved: true, serverNow: new Date().toISOString() });
     })
   );
@@ -1447,10 +1586,13 @@ async function main() {
       const sess = await db.findMockSession(req.user.username, id, true);
       if (!sess) return fail(res, 400, 'No mock test in progress.');
       const saved = parseAnswersJson(sess.answers_json);
-      Object.assign(saved, cleanAnswers(req.body && req.body.answers));
+      const incoming = cleanAnswers(req.body && req.body.answers);
+      Object.assign(saved, incoming);
+      const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
+      await db.updateMockSessionAnswerTimes(sess.id, JSON.stringify(times));
       const done = await autoSubmitMock({ ...sess, answers_json: JSON.stringify(saved) }, id);
       const problems = await db.getMockProblems(id, sess.version);
-      res.json(mockResultPayload(done, problems));
+      res.json(mockResultPayload(done, problems, await reportOfferForMock(req.user, done)));
     })
   );
 
@@ -1462,7 +1604,7 @@ async function main() {
       const sess = await db.findMockSession(req.user.username, id, false);
       if (!sess || !sess.submitted_at) return fail(res, 404, 'not-submitted');
       const problems = await db.getMockProblems(id, sess.version);
-      const payload = mockResultPayload(sess, problems);
+      const payload = mockResultPayload(sess, problems, await reportOfferForMock(req.user, sess));
       const attempts = await db.getMockAttempts(req.user.username, id, sess.version);
       payload.attempts = attempts.length;
       res.json(payload);
@@ -1503,6 +1645,8 @@ async function main() {
           correctAnswer: p.correctAnswer,
           working: p.working || '',
           diagram: p.diagram || '',
+          topic: p.topic || '',
+          hint: p.hint || '',
           // answers_json stores the option text the student chose.
           yourAnswer: answers[String(p.problemNumber)] || null,
         })),
@@ -1880,6 +2024,239 @@ async function main() {
       res.download(filePath, file.file, (err) => {
         if (err && !res.headersSent) fail(res, 404, 'File not found.');
       });
+    })
+  );
+
+  // ---------- detailed score reports ----------
+  // A report is generated from the student's ACTUAL session: their real
+  // answers, real per-question times (when recorded), real topic
+  // breakdown from the actual problems, and real strengths/weak spots
+  // derived from their answers. The score itself, the certificate and
+  // the mock-style review stay free.
+  // Mock reports are INCLUDED with the mock test: gated on mock
+  // ownership (db.ownsMockTest), never on a purchase, and never through
+  // Stripe. Contest reports are $4.99 each: one purchase covers ONE
+  // contest attempt (reportKey 'contest-2027-02-20'); a mock report
+  // covers one mock attempt ('mock-d1-m1-2027-02-a42'). The offer is
+  // shown after a contest or mock test is submitted. Contest buying
+  // goes through ONE $4.99 Stripe Payment Link (see readReportLinks);
+  // ownership is granted ONLY by the Stripe webhook, never by the
+  // return page. The confirm endpoint below is check-only, mirroring
+  // the mock confirm endpoint. With no link configured, contest
+  // reports show "coming soon" and cannot be bought.
+  async function reportOfferForContest(user, sess) {
+    if (!sess || !sess.submitted_at) return null;
+    const contestKey = await db.getContestKey();
+    const reportKey = scoreReport.contestReportKey(contestKey);
+    return {
+      reportKey,
+      kind: 'contest',
+      priceCents: REPORT_PRICE_CENTS,
+      owned: await db.hasReportPurchase(user.username, reportKey),
+      paymentReady: Boolean(readReportLinks().report),
+    };
+  }
+
+  async function reportOfferForMock(user, sess) {
+    if (!sess || !sess.submitted_at) return null;
+    const reportKey = scoreReport.mockReportKey(sess.mock_test_id, sess.version, sess.id);
+    return {
+      reportKey,
+      kind: 'mock',
+      mockTestId: sess.mock_test_id,
+      version: sess.version,
+      attemptId: sess.id,
+      priceCents: REPORT_PRICE_CENTS,
+      owned: await db.ownsMockTest(user.username, sess.mock_test_id),
+      paymentReady: false, // mock reports are never bought; no Stripe link is consulted
+    };
+  }
+
+  // Division sessions for report stats: every submitted session in
+  // this division for this test, with real answers. The student's own
+  // session is included (rank/percentile are computed against everyone).
+  function reportSessionsForStats(rows, mySession) {
+    const out = rows.map((r) => ({
+      id: r.id,
+      score: r.score,
+      elapsedSeconds: r.elapsedSeconds,
+      answers: parseAnswersJson(r.answersJson),
+    }));
+    if (mySession && !out.some((s) => s.id === mySession.id)) {
+      out.push({
+        id: mySession.id,
+        score: mySession.score,
+        elapsedSeconds: mySession.elapsed_seconds,
+        answers: parseAnswersJson(mySession.answers_json),
+      });
+    }
+    return out;
+  }
+
+  async function buildContestReport(user, sess) {
+    const division = user.division || db.divisionForGrade(user.grade);
+    const contestKey = await db.getContestKey();
+    const problems = (await db.getProblemsByDivision(division)).map((p) => ({
+      number: p.problemNumber,
+      prompt: p.prompt,
+      options: JSON.parse(p.optionsJson),
+      correctAnswer: p.correctAnswer,
+      working: '',
+      topic: p.topic || null,
+      skill: p.skill || '',
+    }));
+    const rows = await db.getSubmittedContestSessions(division);
+    return scoreReport.buildScoreReport({
+      kind: 'contest',
+      reportKey: scoreReport.contestReportKey(contestKey),
+      testLabel: scoreReport.contestLabel(contestKey),
+      division,
+      divisionLabel: scoreReport.divisionLabel(division),
+      contestDate: contestKey,
+      submittedAt: sess.submitted_at,
+      studentName: user.student_name,
+      grade: user.grade,
+      problems,
+      answers: parseAnswersJson(sess.answers_json),
+      answerTimes: parseAnswersJson(sess.answer_times_json),
+      session: sess,
+      sessions: reportSessionsForStats(rows, sess),
+    });
+  }
+
+  async function buildMockReport(user, sess) {
+    const test = await db.findMockTest(sess.mock_test_id, sess.version);
+    const problems = (await db.getMockProblems(sess.mock_test_id, sess.version)).map((p) => ({
+      number: p.problemNumber,
+      prompt: p.prompt,
+      options: JSON.parse(p.optionsJson),
+      correctAnswer: p.correctAnswer,
+      working: p.working || '',
+      topic: p.topic || null,
+      skill: p.skill || '',
+    }));
+    const rows = await db.getSubmittedMockSessions(sess.mock_test_id, sess.version);
+    return scoreReport.buildScoreReport({
+      kind: 'mock',
+      reportKey: scoreReport.mockReportKey(sess.mock_test_id, sess.version, sess.id),
+      testLabel: test ? test.title : sess.mock_test_id,
+      division: test ? test.division : db.divisionForGrade(user.grade),
+      divisionLabel: test ? scoreReport.divisionLabel(test.division) : '',
+      contestDate: null,
+      submittedAt: sess.submitted_at,
+      studentName: user.student_name,
+      grade: user.grade,
+      problems,
+      answers: parseAnswersJson(sess.answers_json),
+      answerTimes: parseAnswersJson(sess.answer_times_json),
+      session: sess,
+      sessions: reportSessionsForStats(rows, sess),
+      mockTestId: sess.mock_test_id,
+      version: sess.version,
+    });
+  }
+
+  // Buy a contest score report: redirect to the ONE $4.99 Stripe
+  // Payment Link when configured. Until a link is configured, this
+  // reports payment-not-configured and nothing is charged or recorded.
+  // The redirect carries the buyer's username AND the report key as
+  // ?client_reference_id=username|reportKey so the Stripe webhook can
+  // tell whose account the payment belongs to and which report it buys.
+  // Ownership is granted ONLY by the webhook, never by the return page.
+  // The pending report key is kept in the buyer's portal session so the
+  // success page knows which report to check for. Mock reports are
+  // never bought: they are included with the mock test.
+  app.post(
+    '/api/score-report/buy',
+    requireLogin,
+    ah(async (req, res) => {
+      const reportKey = String((req.body && req.body.reportKey) || '').trim();
+      const parsed = scoreReport.parseReportKey(reportKey);
+      if (!parsed) return fail(res, 400, 'Unknown score report.');
+      let sess = null;
+      if (parsed.kind === 'contest') {
+        const contestKey = await db.getContestKey();
+        if (parsed.contestKey !== contestKey) return fail(res, 400, 'That contest report is no longer available.');
+        sess = await db.findSessionBySignup(req.user.id);
+      } else {
+        sess = await db.findMockSessionById(parsed.attemptId);
+        if (!sess || sess.username !== req.user.username || sess.mock_test_id !== parsed.mockTestId || sess.version !== parsed.version) {
+          return fail(res, 404, 'Attempt not found.');
+        }
+      }
+      if (!sess || !sess.submitted_at) return fail(res, 400, 'Take the test first, the report is built from your submitted answers.');
+      if (parsed.kind === 'mock') {
+        return fail(res, 400, 'Mock score reports are included with your mock test. Open the report from your result page.');
+      }
+      if (await db.hasReportPurchase(req.user.username, reportKey)) {
+        return res.json({ ok: true, owned: true, reportKey });
+      }
+      const link = readReportLinks().report;
+      if (!link) {
+        return fail(res, 503, 'Payment setup is coming soon, score reports are not open yet. Check back shortly.');
+      }
+      req.session.pendingReportKey = reportKey;
+      res.json({ ok: true, reportKey, priceCents: REPORT_PRICE_CENTS, redirectUrl: reportLinkForUser(link, req.user.username, reportKey) });
+    })
+  );
+
+  // CHECK-ONLY: after the buyer returns from Stripe, this reports
+  // whether the logged-in user owns this report. It NEVER records a
+  // purchase: ownership is granted ONLY by the Stripe webhook after
+  // Stripe confirms the payment.
+  app.post(
+    '/api/score-report/confirm',
+    requireLogin,
+    ah(async (req, res) => {
+      const reportKey = String((req.body && req.body.reportKey) || '').trim();
+      if (!scoreReport.parseReportKey(reportKey)) return fail(res, 400, 'Unknown score report.');
+      const owned = await db.hasReportPurchase(req.user.username, reportKey);
+      res.json({ ok: true, owned, reportKey });
+    })
+  );
+
+  // Which report the buyer just paid for (kept in the portal session
+  // by the buy endpoint), so the success page knows what to check.
+  app.get(
+    '/api/score-report/pending',
+    requireLogin,
+    ah(async (req, res) => {
+      const reportKey = (req.session && req.session.pendingReportKey) || '';
+      res.json({ ok: true, reportKey: scoreReport.parseReportKey(reportKey) ? reportKey : '' });
+    })
+  );
+
+  // View a report: the generated analysis for that test. Only the
+  // owning student may fetch it; any other report key (or another
+  // student's report) is a 404, so report keys cannot be used to probe
+  // other students. Contest reports need a purchase; mock reports need
+  // mock ownership (they are included with the mock test).
+  app.get(
+    '/api/score-report/view',
+    requireLogin,
+    ah(async (req, res) => {
+      const reportKey = String((req.query && req.query.report) || '').trim();
+      const parsed = scoreReport.parseReportKey(reportKey);
+      if (!parsed) return fail(res, 404, 'Score report not found.');
+      let report = null;
+      if (parsed.kind === 'contest') {
+        if (!(await db.hasReportPurchase(req.user.username, reportKey))) {
+          return fail(res, 403, 'This score report has not been purchased yet.');
+        }
+        const sess = await db.findSessionBySignup(req.user.id);
+        if (!sess || !sess.submitted_at) return fail(res, 404, 'Score report not found.');
+        report = await buildContestReport(req.user, sess);
+      } else {
+        const sess = await db.findMockSessionById(parsed.attemptId);
+        if (!sess || sess.username !== req.user.username || sess.mock_test_id !== parsed.mockTestId || sess.version !== parsed.version || !sess.submitted_at) {
+          return fail(res, 404, 'Score report not found.');
+        }
+        if (!(await db.ownsMockTest(req.user.username, sess.mock_test_id))) {
+          return fail(res, 403, 'This mock test is not in your library, so its detailed score report is not available.');
+        }
+        report = await buildMockReport(req.user, sess);
+      }
+      res.json(report);
     })
   );
 
