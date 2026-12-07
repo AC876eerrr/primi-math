@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<title>Primi Math: Quarterly Math Competition, Grades 3 to 8</title>
+<title>Primi Math Quarterly Math Competition, Grades 3 to 8</title>
 <meta name="description" content="Primi Math is a free quarterly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a quarter.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Primi Math">
-<meta property="og:title" content="Primi Math: Quarterly Math Competition, Grades 3 to 8">
+<meta property="og:title" content="Primi Math Quarterly Math Competition, Grades 3 to 8">
 <meta property="og:description" content="Primi Math is a free quarterly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a quarter. Free for every student.">
 <meta property="og:url" content="https://primimath.com/">
 <meta name="twitter:card" content="summary">
@@ -22,14 +22,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
+<body data-page="home">
 
 <!-- ============ LANDING VIEW ============ -->
 <div id="view-landing">
   <div class="sticky-head">
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="wordmark">PRIMI <span class="accent">MATH</span>™</div>
+      <a class="wordmark" href="/" style="color:var(--text);text-decoration:none">PRIMI <span class="accent">MATH</span>™</a>
       <div class="topbar-right">
         <div class="chip" id="top-chip">Loading next contest…</div>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark mode">☀ Light</button>
@@ -39,42 +39,17 @@
 
   <nav class="site-nav" aria-label="Site sections">
     <div class="nav-inner">
-      <div class="nav-group">
-        <button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true">Contest <span class="nav-caret" aria-hidden="true">▾</span></button>
-        <div class="nav-menu">
-          <a href="#divisions">Divisions</a>
-          <a href="#how-it-works">How contest day works</a>
-          <a href="#schedule">Season schedule</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true">Practice <span class="nav-caret" aria-hidden="true">▾</span></button>
-        <div class="nav-menu">
-          <a href="#samples">Sample problems</a>
-          <a href="#mock-tests">Mock tests</a>
-        </div>
-      </div>
-      <a class="nav-link" href="#shop">Shop</a>
-      <div class="nav-group">
-        <button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true">Results <span class="nav-caret" aria-hidden="true">▾</span></button>
-        <div class="nav-menu">
-          <a href="#standings">Standings</a>
-          <a href="#prizes">Prizes</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true">Account <span class="nav-caret" aria-hidden="true">▾</span></button>
-        <div class="nav-menu">
-          <a href="#register">Register</a>
-          <a href="#portal">Testing portal</a>
-        </div>
-      </div>
-      <div class="nav-group">
-        <button type="button" class="nav-group-btn" aria-expanded="false" aria-haspopup="true">Help <span class="nav-caret" aria-hidden="true">▾</span></button>
-        <div class="nav-menu">
-          <a href="#why-different">Why Primi Math is different</a>
-          <a href="#faq">FAQ</a>
-        </div>
+      <a class="nav-link active" href="/" aria-current="page">Home</a>
+      <a class="nav-link" href="/contest.html">Contest</a>
+      <a class="nav-link" href="/practice.html">Practice</a>
+      <a class="nav-link" href="/mock-tests.html">Mock Tests</a>
+      <a class="nav-link" href="/shop.html">Shop</a>
+      <a class="nav-link" href="/prizes.html">Prizes</a>
+      <a class="nav-link" href="/results.html">Results</a>
+      <a class="nav-link" href="/faq.html">FAQ</a>
+      <div class="nav-actions">
+        <a class="btn small" href="/register.html">Register</a>
+        <a class="btn ghost small" href="/portal.html">Testing portal</a>
       </div>
     </div>
   </nav>
@@ -83,7 +58,6 @@
   <div class="refresh-banner" role="note"><strong>New mock tests after every contest.</strong> Every mock test refreshes after each contest with all-new problems, and they are very hard.</div>
 
   <main>
-    <!-- Hero -->
     <section class="hero">
       <div class="hero-bg" aria-hidden="true"><img src="/prime-spiral.svg" alt=""></div>
       <div class="hero-inner">
@@ -100,515 +74,72 @@
         <p class="countdown-note" id="countdown-note">Loading next contest…</p>
         <div class="announcement hidden" id="announcement"><strong>Announcement:</strong> <span id="announcement-text"></span></div>
         <div class="hero-cta">
-          <a class="btn" href="#register" id="hero-register-cta">Register, free entry</a>
-          <a class="btn ghost" href="#portal">Testing portal</a>
-          <a class="btn ghost" href="#mock-tests">Mock tests, $2.99</a>
-          <a class="btn ghost" href="#faq">FAQ</a>
+          <a class="btn" href="/register.html" id="hero-register-cta">Register, free entry</a>
+          <a class="btn ghost" href="/portal.html">Testing portal</a>
+          <a class="btn ghost" href="/mock-tests.html">Mock tests, $2.99</a>
+          <a class="btn ghost" href="/faq.html">FAQ</a>
         </div>
       </div>
     </section>
 
-    <!-- 01 Divisions -->
-    <section class="block" id="divisions">
+    <!-- Stats -->
+    <section class="block">
+      <div class="wrap">
+        <div class="stats-row">
+          <div class="stat-card"><div class="stat-num">3</div><div class="stat-lbl">contests a year</div></div>
+          <div class="stat-card"><div class="stat-num">2</div><div class="stat-lbl">divisions</div></div>
+          <div class="stat-card"><div class="stat-num">15</div><div class="stat-lbl">questions &middot; 30 minutes</div></div>
+          <div class="stat-card"><div class="stat-num">$25</div><div class="stat-lbl">AoPS coupon per champion</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What is Primi Math -->
+    <section class="block">
       <div class="wrap">
         <div class="sec-head">
-          <p class="sec-num">01</p>
+          <h2 class="sec-title">What is Primi Math</h2>
+        </div>
+        <div class="sec-body">
+        <p class="sec-sub">Primi Math is a free quarterly online math competition for students in grades 3 to 8, with two divisions: Division 1 for grades 3 to 5 and Division 2 for grades 6 to 8. Fifteen questions, thirty minutes, one Saturday a quarter &mdash; free for every student, no entry fee, no payment. Every problem is written by Anderson, an AIME qualifier.</p>
+        <p><a href="/contest.html">Learn how the contest works &rarr;</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divisions -->
+    <section class="block">
+      <div class="wrap">
+        <div class="sec-head">
           <h2 class="sec-title">Divisions</h2>
-          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Divisions section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
         </div>
         <div class="sec-body">
-        <p class="sec-sub">Two divisions, each with its own questions and its own standings. Grades 3 to 5 compete in Division 1, with problems from easy AMC 8 to hard AMC 8; grades 6 to 8 compete in Division 2, with problems from hard AMC 8 to early AIME.</p>
-        <div class="div-grid" id="division-grid">
-          <div class="div-tile"><span class="grade-tag">Division 1</span><h3>Grades 3 to 5</h3></div>
-          <div class="div-tile"><span class="grade-tag">Division 2</span><h3>Grades 6 to 8</h3></div>
+        <div class="div-grid">
+          <a class="div-tile" href="/contest.html" style="color:var(--text);text-decoration:none"><span class="grade-tag">Division 1</span><h3>Grades 3 to 5</h3><p>Problems from easy AMC 8 to hard AMC 8.</p></a>
+          <a class="div-tile" href="/contest.html" style="color:var(--text);text-decoration:none"><span class="grade-tag">Division 2</span><h3>Grades 6 to 8</h3><p>Problems from hard AMC 8 to early AIME.</p></a>
         </div>
         </div>
       </div>
     </section>
 
-    <!-- 02 How contest day works -->
-    <section class="block" id="how-it-works">
+    <!-- Next contest -->
+    <section class="block">
       <div class="wrap">
         <div class="sec-head">
-          <p class="sec-num">02</p>
-          <h2 class="sec-title">How contest day works</h2>
-          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse How contest day works section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
+          <h2 class="sec-title">Next contest</h2>
         </div>
         <div class="sec-body">
-        <p class="sec-sub">Five steps, start to finish.</p>
-        <div class="steps">
-          <div class="step"><div class="step-n">Step 1</div><h3>Register</h3><p>Sign up below with your name, grade, and a portal username and password. It is free, and it takes about a minute.</p></div>
-          <div class="step"><div class="step-n">Step 2</div><h3>Sign in to the testing portal</h3><p>On contest day, sign in below with the username and password you chose when you registered.</p></div>
-          <div class="step"><div class="step-n">Step 3</div><h3>Read the rules</h3><p>Read the test rules and fair-play rules carefully, then check the box to agree before you start.</p></div>
-          <div class="step"><div class="step-n">Step 4</div><h3>Take the test</h3><p>Answer 15 multiple-choice questions in 30 minutes. Move freely between questions, your answers save automatically.</p></div>
-          <div class="step"><div class="step-n">Step 5</div><h3>See your results</h3><p>Your score appears right after you submit. Standings for every division are posted after the contest.</p></div>
-        </div>
+        <p class="sec-sub">Contests run on the 3rd Saturday of February, August, and November &mdash; three contests a year. See the <a href="/contest.html">season schedule on the contest page</a> for upcoming dates.</p>
         </div>
       </div>
     </section>
 
-    <!-- 03 Prizes -->
-    <section class="block" id="prizes">
+    <!-- CTA row -->
+    <section class="block">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="sec-num">03</p>
-          <h2 class="sec-title">Prizes</h2>
-          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Prizes section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
-        </div>
-        <div class="sec-body">
-        <p class="sec-sub">Prizes are awarded per division, each division has its own top 3 (gold, silver, bronze), plus a participation certificate for every student who submits.</p>
-        <div class="prize-box">
-          <p><strong>Sponsored by AoPS:</strong> the first-place finisher in each division wins a <strong>$25 AoPS coupon</strong>, good for AoPS products at aops.com.</p>
-          <div class="sponsor-row"><span>Sponsored by</span><img class="sponsor-logo" src="/aops-logo.svg" alt="Art of Problem Solving logo"></div>
-          <p>Fair play matters: students who break the fair-play rules during the test are not eligible for prizes, even with a top score.</p>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Why Primi Math is different -->
-    <section class="block" id="why-different">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 class="sec-title">Why Primi Math is different</h2>
-          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Why Primi Math is different section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
-        </div>
-        <div class="sec-body">
-        <p class="sec-sub">Most math competitions happen once a year, cost money, and hand you problems written by adults who never compete. Primi Math is built differently.</p>
-        <div class="steps">
-          <div class="step"><div class="step-n">01</div><h3>Every quarter, not once a year</h3><p>A new contest on the 3rd Saturday of February, August, and November. You don't wait a year for your next shot.</p></div>
-          <div class="step"><div class="step-n">02</div><h3>Free to enter</h3><p>No entry fee.</p></div>
-          <div class="step"><div class="step-n">03</div><h3>Written by an experienced math student</h3><p>Every problem is written by Anderson, an experienced math student. Problems from someone who actually takes these contests.</p></div>
-          <div class="step"><div class="step-n">04</div><h3>Different levels of difficulty</h3><p>Division 1 runs from easy AMC 8 to hard AMC 8, and Division 2 runs from hard AMC 8 to early AIME. The problems cover different levels of difficulty, so every student gets a real challenge.</p></div>
-          <div class="step"><div class="step-n">05</div><h3>Everyone gets a certificate</h3><p>Every participant gets one with their name on it. Top 3 in each division get gold, silver, and bronze certificates.</p></div>
-          <div class="step"><div class="step-n">06</div><h3>Fair play is enforced</h3><p>No calculators, and switching tabs or losing focus means no prizes.</p></div>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Free sample problems -->
-    <section class="block" id="samples">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 class="sec-title">Try two free sample problems</h2>
-          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Try two free sample problems section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
-        </div>
-        <div class="sec-body">
-        <p class="sec-sub">One from each division, free for everyone, no sign-up needed. These are samples only and will never appear in a real contest.</p>
-        <div class="steps">
-<div class="step">
-  <div class="step-n">Division 1 · Grades 3 to 5</div>
-  <h3>Sample problem 1</h3>
-  <p>Maya wants to pay exactly 75 cents using only quarters, dimes, and nickels. In how many different ways can she do it? Two ways are different if they use a different number of quarters, dimes, or nickels.</p>
-  <p class="sample-options">A. 16 &nbsp; B. 17 &nbsp; C. 18 &nbsp; D. 20</p>
-  <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: C, 18.</strong> Count the ways by how many quarters Maya uses. She cannot use 4 quarters, since that is already $1.00, so she uses 0, 1, 2, or 3 quarters. With 0 quarters, she has 75 cents left for dimes and nickels, so she can use 0, 1, 2, 3, 4, 5, 6, or 7 dimes, and the nickels make up the rest, giving 8 ways. With 1 quarter, 50 cents are left, so she can use 0 to 5 dimes, giving 6 ways. With 2 quarters, 25 cents are left, so she can use 0, 1, or 2 dimes, giving 3 ways. With 3 quarters, she has exactly 75 cents, giving 1 way. In each case the number of dimes fixes the number of nickels, so every way is counted exactly once, and the total is 8 + 6 + 3 + 1 = 18.</p></details>
-</div>
-<div class="step">
-  <div class="step-n">Division 2 · Grades 6 to 8</div>
-  <h3>Sample problem 2</h3>
-  <p>ABCD is a square with side length 6, and its corners are labelled in order. Point P lies inside the square. The distances from P to three of the corners are PA = &radic;5, PB = &radic;17, and PC = &radic;41. What is the distance from P to the fourth corner, PD?</p>
-  <p class="sample-options">A. 6 &nbsp; B. &radic;29 &nbsp; C. &radic;53 &nbsp; D. 2&radic;7</p>
-  <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: B, &radic;29.</strong> Let a be the distance from P to the side AD, and let b be the distance from P to the side AB. By Pythagoras, PA&sup2; = a&sup2; + b&sup2;, PB&sup2; = (6 &minus; a)&sup2; + b&sup2;, PC&sup2; = (6 &minus; a)&sup2; + (6 &minus; b)&sup2;, and PD&sup2; = a&sup2; + (6 &minus; b)&sup2;. Adding the first and third equations gives PA&sup2; + PC&sup2; = a&sup2; + b&sup2; + (6 &minus; a)&sup2; + (6 &minus; b)&sup2;, and adding the second and fourth gives exactly the same sum, so PA&sup2; + PC&sup2; = PB&sup2; + PD&sup2; for any point P. Therefore PD&sup2; = PA&sup2; + PC&sup2; &minus; PB&sup2; = 5 + 41 &minus; 17 = 29, so PD = &radic;29. This pins down PD completely, so no other option is possible.</p></details>
-</div>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Standings -->
-    <section class="block" id="standings">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 class="sec-title">Standings</h2>
-          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Standings section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
-        </div>
-        <div class="sec-body">
-        <p class="sec-sub">Standings for the latest contest appear here after the organizer publishes the results.</p>
-        <div id="public-standings"><p class="muted">Loading standings…</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 Register -->
-    <section class="block" id="register">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="sec-num">04</p>
-          <h2 class="sec-title" id="register-heading">Register</h2>
-          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Register section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
-        </div>
-        <div class="sec-body">
-        <p class="sec-sub">Free for every student, no payment.</p>
-
-        <form class="form-card" id="register-form" novalidate>
-          <div class="form-error" id="register-form-error" role="alert"></div>
-          <div class="field">
-            <label for="reg-name">Full name</label>
-            <input type="text" id="reg-name" name="studentName" autocomplete="name" placeholder="Your full name">
-            <p class="hint">First and last name, this is the name printed on your certificate.</p>
-            <p class="field-error" id="err-name"></p>
-          </div>
-          <div class="field">
-            <label id="reg-grade-label">Grade</label>
-            <div class="radio-row" role="radiogroup" aria-labelledby="reg-grade-label">
-              <label class="radio-pill"><input type="radio" name="grade" value="3"><span>Grade 3</span></label>
-              <label class="radio-pill"><input type="radio" name="grade" value="4"><span>Grade 4</span></label>
-              <label class="radio-pill"><input type="radio" name="grade" value="5"><span>Grade 5</span></label>
-              <label class="radio-pill"><input type="radio" name="grade" value="6"><span>Grade 6</span></label>
-              <label class="radio-pill"><input type="radio" name="grade" value="7"><span>Grade 7</span></label>
-              <label class="radio-pill"><input type="radio" name="grade" value="8"><span>Grade 8</span></label>
-            </div>
-            <p class="hint">Grades 3 to 5 compete in Division 1; grades 6 to 8 compete in Division 2.</p>
-            <p class="field-error" id="err-grade"></p>
-          </div>
-          <div class="field">
-            <label for="reg-parent-email">Parent / guardian email</label>
-            <input type="email" id="reg-parent-email" name="parentEmail" autocomplete="email" placeholder="parent@example.com">
-            <p class="hint">Required, we email the parent to confirm this address, and password resets go here.</p>
-            <p class="field-error" id="err-parent-email"></p>
-          </div>
-          <div class="field">
-            <label for="reg-birthdate">Birthdate</label>
-            <input type="date" id="reg-birthdate" name="birthdate">
-            <p class="hint">Required, we check that your grade matches your age.</p>
-            <p class="field-error" id="err-birthdate"></p>
-          </div>
-          <div class="field">
-            <label for="reg-school">School</label>
-            <input type="text" id="reg-school" name="school" autocomplete="organization" placeholder="Your school name">
-            <p class="hint">Required, shown on the public standings. Homeschoolers can type &ldquo;Homeschool&rdquo;.</p>
-            <p class="field-error" id="err-school"></p>
-          </div>
-          <div class="field">
-            <label for="reg-country">Country</label>
-            <input type="text" id="reg-country" name="country" autocomplete="country-name" placeholder="Your country">
-            <p class="hint">Required.</p>
-            <p class="field-error" id="err-country"></p>
-          </div>
-          <div class="field">
-            <label for="reg-state">State</label>
-            <input type="text" id="reg-state" name="state" autocomplete="address-level1" placeholder="State / Province / Region">
-            <p class="hint">Required, type your state, province, or region.</p>
-            <p class="field-error" id="err-state"></p>
-          </div>
-          <fieldset class="fieldset-box">
-            <div class="legend">Testing portal login, chosen now, used on contest day</div>
-            <p class="box-sub">Pick a username and password you will remember. You will sign in with these on contest day.</p>
-            <div class="field">
-              <label for="reg-username">Portal username</label>
-              <input type="text" id="reg-username" name="username" autocomplete="username" placeholder="e.g. mathstar_27" autocapitalize="off" spellcheck="false">
-              <p class="hint">3 to 20 characters, lowercase letters, numbers and underscores.</p>
-              <p class="field-error" id="err-username"></p>
-            </div>
-            <div class="field" style="margin-bottom:0">
-              <label for="reg-password">Password</label>
-              <input type="password" id="reg-password" name="password" autocomplete="new-password" placeholder="At least 6 characters">
-              <p class="hint">At least 6 characters.</p>
-              <p class="field-error" id="err-password"></p>
-            </div>
-          </fieldset>
-          <button type="submit" class="btn block" id="register-submit">Register, free entry</button>
-        </form>
-
-        <div class="success-box hidden" id="register-success">
-          <h3 id="register-success-title">You&rsquo;re in!</h3>
-          <p id="register-success-text"></p>
-          <p>Sign in on contest day with your username and password.</p>
-          <button type="button" class="btn" id="goto-portal-btn">Go to testing portal</button>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 Testing portal -->
-    <section class="block" id="portal">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="sec-num">05</p>
-          <h2 class="sec-title">Testing portal</h2>
-          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Testing portal section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
-        </div>
-        <div class="sec-body">
-        <p class="sec-sub">Sign in with the username and password you chose when you registered.</p>
-
-        <div class="portal-box" id="portal-box">
-          <!-- Login state -->
-          <div id="portal-login">
-            <form id="portal-login-form" novalidate>
-              <div class="form-error" id="portal-login-error" role="alert"></div>
-              <div class="field">
-                <label for="portal-username">Username</label>
-                <input type="text" id="portal-username" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Your portal username">
-              </div>
-              <div class="field">
-                <label for="portal-password">Password</label>
-                <input type="password" id="portal-password" autocomplete="current-password" placeholder="Your password">
-              </div>
-              <button type="submit" class="btn block">Sign in</button>
-            </form>
-            <p class="muted small" style="margin-top:12px">
-              <a href="#" id="forgot-username-link">Forgot username?</a> &middot;
-              <a href="#" id="forgot-password-link">Forgot password?</a>
-            </p>
-            <div class="hidden" id="forgot-box" style="margin-top:12px">
-              <div class="field">
-                <label for="forgot-email">Parent / guardian email</label>
-                <input type="email" id="forgot-email" autocomplete="email" placeholder="parent@example.com">
-              </div>
-              <button type="button" class="btn dark block" id="forgot-submit">Send</button>
-              <p class="muted small" id="forgot-note"></p>
-            </div>
-          </div>
-
-          <!-- Logged-in: rules / waiting / test / result -->
-          <div id="portal-main" class="hidden">
-            <div class="portal-head">
-              <div>
-                <h3 id="portal-welcome">Welcome</h3>
-                <p class="muted small" id="portal-student-line"></p>
-              </div>
-              <button type="button" class="link-btn" id="portal-logout">Sign out</button>
-            </div>
-
-            <!-- Rules -->
-            <div id="portal-rules">
-              <div class="notice hidden" id="portal-opens-notice"></div>
-              <div class="notice hidden" id="portal-register-notice">
-                <strong>You are not registered for the <span id="portal-register-date"></span> contest yet.</strong>
-                <button type="button" class="btn" id="register-contest-btn">Register for this contest, free</button>
-                <span class="muted small" id="register-contest-note"></span>
-              </div>
-              <div class="notice hidden" id="portal-confirm-notice">
-                <strong>Your parent hasn&rsquo;t confirmed their email yet.</strong> You can sign in and use practice tests, but you cannot start the contest test until they click the confirmation link we emailed them.
-                <button type="button" class="btn dark" id="resend-confirm-btn">Resend confirmation email</button>
-                <span class="muted small" id="resend-confirm-note"></span>
-              </div>
-              <div class="rules">
-                <h4>How the test works</h4>
-                <ul>
-                  <li>15 multiple-choice questions, 30 minutes.</li>
-                  <li>Move freely between questions, use Previous, Next, or the question navigator.</li>
-                  <li>Your answers autosave every time you pick an option.</li>
-                  <li>The test submits automatically when the timer reaches zero.</li>
-                </ul>
-                <h4>Scoring and ties</h4>
-                <ul>
-                  <li>Your score is the number of questions you answer correctly, out of 15.</li>
-                  <li>Score comes first. The fastest submission time breaks ties within your division.</li>
-                  <li>An exact tie on score and time shares the place.</li>
-                </ul>
-                <h4>Fair-play rules</h4>
-                <ul>
-                  <li><strong>No calculators of any kind.</strong></li>
-                  <li><strong>No switching tabs or apps.</strong></li>
-                  <li><strong>No losing focus</strong>, keep this window in front for the whole test.</li>
-                  <li><strong>No copying or pasting.</strong></li>
-                  <li><strong>No DevTools.</strong></li>
-                  <li>A tab switch or focus loss means <strong>NO PRIZES</strong>, and the organizer is notified.</li>
-                </ul>
-                <div class="notice lime"><strong>Before you start:</strong> close all other tabs, silence notifications, and use full-screen. Keep this window in front for the whole test, do not click outside it.</div>
-                <div class="notice"><strong>If your page refreshes or your Wi-Fi drops:</strong> refreshing does NOT count as cheating. Sign back in and you will pick up where you left off, your saved answers stay, and the 30-minute clock keeps running from when you started. If your Wi-Fi drops, the clock keeps running, and any answer you clicked while offline may not have saved, reconnect and re-click it before submitting.</div>
-              </div>
-              <label class="check-row">
-                <input type="checkbox" id="rules-agree">
-                <span>I have read the rules and I agree to follow them.</span>
-              </label>
-              <button type="button" class="btn block" id="start-test-btn" disabled>Start test</button>
-              <p class="form-error" id="start-test-error" role="alert"></p>
-            </div>
-
-            <!-- Test -->
-            <div id="portal-test" class="hidden">
-              <div class="notice red hidden" id="cheat-banner"><strong>NO PRIZES: a tab switch or focus loss was recorded.</strong> Your score still counts, but you are not eligible for prizes in this contest. The organizer has been notified.</div>
-              <div class="test-topbar">
-                <div>
-                  <div class="test-timer-label">Time remaining</div>
-                  <div class="test-timer" id="test-timer">30:00</div>
-                </div>
-                <div style="text-align:right">
-                  <div class="test-timer-label">Answered</div>
-                  <div class="test-timer" id="test-answered" style="font-size:1.2rem">0 / 15</div>
-                </div>
-              </div>
-              <div class="nav-grid" id="question-nav" role="navigation" aria-label="Questions"></div>
-              <div class="q-card" id="question-card">
-                <div class="q-num" id="q-num">Question 1 of 15</div>
-                <div class="q-prompt" id="q-prompt"></div>
-                <div class="q-diagram" id="q-diagram" hidden><img id="q-diagram-img" alt="Figure for this question"></div>
-                <div id="q-options"></div>
-              </div>
-              <div class="test-nav">
-                <button type="button" class="btn dark" id="prev-q-btn">← Previous</button>
-                <span class="autosave-note" id="autosave-note">Answers save automatically.</span>
-                <button type="button" class="btn dark" id="next-q-btn">Next →</button>
-              </div>
-              <div class="submit-row">
-                <button type="button" class="btn block" id="submit-test-btn">Submit test</button>
-                <div class="confirm-box hidden" id="submit-confirm">
-                  <p><strong>Submit your test now?</strong> You cannot change answers after submitting. Unanswered questions count as incorrect.</p>
-                  <div class="confirm-actions">
-                    <button type="button" class="btn" id="confirm-submit-btn">Yes, submit my test</button>
-                    <button type="button" class="btn ghost" id="cancel-submit-btn">Keep working</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Result -->
-            <div id="portal-result" class="hidden">
-              <h3>Your result</h3>
-              <div class="result-score mt"><span id="result-score">0</span><small> / 15</small></div>
-              <p class="result-meta">Submission time: <strong id="result-time">0</strong></p>
-              <div class="notice red hidden" id="result-noprizes"><strong>NO PRIZES: a tab switch or focus loss was recorded during your test.</strong> Your score stands, but you are not eligible for prizes in this contest.</div>
-              <div class="notice lime hidden" id="result-ok"><strong>Results stand, standings are posted after the contest.</strong></div>
-              <div class="cert-box" id="result-cert">
-                <h4>Your certificate</h4>
-                <p>Every participant gets a certificate with their full name on it. Print it or save it as a PDF.</p>
-                <a class="btn" href="/certificate.html" target="_blank" rel="noopener">View / download my certificate</a>
-              </div>
-            </div>
-
-            <!-- My mock tests -->
-            <div id="portal-mocks" class="hidden">
-              <h3 class="mt">My mock tests</h3>
-              <div class="notice red hidden" id="mock-expired-notice" role="alert"></div>
-              <p class="muted small">Practice tests you own. Take them any time while your access lasts, your score and the correct answers are shown after each attempt.</p>
-              <div id="my-mocks-list"><p class="muted">Loading your mock tests…</p></div>
-              <p class="mt"><a href="#mock-tests">Browse all 20 mock tests, $2.99 each, or $25 per division's 10 tests</a></p>
-            </div>
-
-            <!-- My shop downloads -->
-            <div id="portal-shop" class="hidden">
-              <h3 class="mt">My shop downloads</h3>
-              <p class="muted small">Files you own from the shop. Yours to keep, download them any time.</p>
-              <div id="my-shop-list"><p class="muted">Loading your shop downloads…</p></div>
-              <p class="mt"><a href="#shop">Browse the shop</a></p>
-            </div>
-
-            <!-- Mock test -->
-            <div id="portal-mock-test" class="hidden">
-              <div class="notice lime"><strong>Practice mode.</strong> No prizes, no penalties, just you and the problems. Your score and the correct answers are shown when you submit.</div>
-              <div class="test-topbar">
-                <div>
-                  <div class="test-timer-label">Time remaining</div>
-                  <div class="test-timer" id="mock-timer">30:00</div>
-                </div>
-                <div style="text-align:right">
-                  <div class="test-timer-label">Answered</div>
-                  <div class="test-timer" id="mock-answered" style="font-size:1.2rem">0 / 15</div>
-                </div>
-              </div>
-              <div class="nav-grid" id="mock-nav" role="navigation" aria-label="Questions"></div>
-              <div class="q-card" id="mock-question-card">
-                <div class="q-num" id="mock-q-num">Question 1 of 15</div>
-                <div class="q-prompt" id="mock-q-prompt"></div>
-                <div class="q-diagram" id="mock-q-diagram" hidden><img id="mock-q-diagram-img" alt="Figure for this question"></div>
-                <div id="mock-q-options"></div>
-              </div>
-              <div class="test-nav">
-                <button type="button" class="btn dark" id="mock-prev-q-btn">← Previous</button>
-                <span class="autosave-note" id="mock-autosave-note">Answers save automatically.</span>
-                <button type="button" class="btn dark" id="mock-next-q-btn">Next →</button>
-              </div>
-              <div class="submit-row">
-                <button type="button" class="btn block" id="mock-submit-test-btn">Submit mock test</button>
-                <div class="confirm-box hidden" id="mock-submit-confirm">
-                  <p><strong>Submit your mock test now?</strong> You cannot change answers after submitting. Unanswered questions count as incorrect. Your score and the correct answers will be shown right away.</p>
-                  <div class="confirm-actions">
-                    <button type="button" class="btn" id="mock-confirm-submit-btn">Yes, submit my test</button>
-                    <button type="button" class="btn ghost" id="mock-cancel-submit-btn">Keep working</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Mock result -->
-            <div id="portal-mock-result" class="hidden">
-              <h3 id="mock-result-title">Your mock test result</h3>
-              <div class="result-score mt"><span id="mock-result-score">0</span><small> / 15</small></div>
-              <p class="result-meta">Submission time: <strong id="mock-result-time">0</strong> · Attempts on this test: <strong id="mock-result-attempts">0</strong></p>
-              <div id="mock-review"></div>
-              <div class="test-nav mt">
-                <button type="button" class="btn dark" id="mock-back-btn">Back to my mock tests</button>
-                <button type="button" class="btn" id="mock-retake-btn">Retake this test</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06 Season schedule -->
-    <section class="block" id="schedule">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="sec-num">06</p>
-          <h2 class="sec-title">Season schedule</h2>
-          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Season schedule section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
-        </div>
-        <div class="sec-body">
-        <p class="sec-sub">Contests run on the third Saturday of February, August, and November. Three contests a year.</p>
-        <ul class="sched-list" id="schedule-list">
-          <li><span class="sched-date">Loading schedule…</span></li>
-        </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 07 Mock tests -->
-    <section class="block" id="mock-tests">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="sec-num">07</p>
-          <h2 class="sec-title">Mock tests</h2>
-          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Mock tests section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
-        </div>
-        <div class="sec-body">
-        <p class="sec-sub">Practice like it is contest day. Every mock test is 15 multiple-choice questions in 30 minutes, written for your division. Take it any time, as many times as you like while your access lasts, your score and the correct answers are shown right after you finish. <strong>$2.99 per test, or $25 per division's 10 tests.</strong> A single test gives you access for 1 month and a bundle gives you access for 6 months, both counted from purchase.</p>
-        <div class="notice hidden" id="mock-shop-note"></div>
-        <div id="mock-shop-grid"><p class="muted">Loading mock tests…</p></div>
-        </div>
-      </div>
-    </section>
-    <!-- 08 FAQ -->
-    <section class="block" id="faq">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="sec-num">08</p>
-          <h2 class="sec-title">Frequently asked questions</h2>
-          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Frequently asked questions section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
-        </div>
-        <div class="sec-body">
-        <p class="sec-sub">Tap a question to see the answer.</p>
-        <details class="sample-answer faq-item"><summary>What is Primi Math?</summary><p>A free quarterly online math competition for students in grades 3 to 8, with two divisions: Division 1 for grades 3 to 5 and Division 2 for grades 6 to 8. Every problem is written by Anderson, an AIME qualifier.</p></details>
-        <details class="sample-answer faq-item"><summary>When is the contest?</summary><p>The 3rd Saturday of February, August, and November. The first contest is Saturday, February 20, 2027. The test is open all day on contest day, take it any time that works for you.</p></details>
-        <details class="sample-answer faq-item"><summary>What is the format?</summary><p>15 multiple-choice questions in 30 minutes. No calculators. Scratch paper and pencils are encouraged.</p></details>
-        <details class="sample-answer faq-item"><summary>How do I sign up?</summary><p>Create an account on the site with a username and password, plus a parent email address, your school, country, and state. You will get a confirmation email with your registration details.</p></details>
-        <details class="sample-answer faq-item"><summary>Do I have to re-register for every contest?</summary><p>No. Your account stays yours from contest to contest, and contest registration is separate from mock test access. Mock test access lasts 1 month for a single test and 6 months for a bundle, counted from purchase. Only each contest's results reset.</p></details>
-        <details class="sample-answer faq-item"><summary>What if I forget my username or password?</summary><p>Use the "Forgot username / password" link on the login page. We will send a reset link to your parent's email address.</p></details>
-        <details class="sample-answer faq-item"><summary>What happens if my page refreshes or my Wi-Fi drops during the test?</summary><p>Log back in and you will pick up where you left off, your answers are saved and the timer keeps running from when you started, so refreshing does not give you extra time. If your Wi-Fi drops, the timer keeps running, so reconnect quickly and double-check your answers before submitting.</p></details>
-        <details class="sample-answer faq-item"><summary>What are the rules during the test?</summary><p>No calculators. Do not switch tabs, open other apps, or click outside the test window, losing focus means you cannot win prizes. No copying, pasting, or opening developer tools. Before you start, close other tabs, silence notifications, and go full-screen.</p></details>
-        <details class="sample-answer faq-item"><summary>How are ties broken?</summary><p>Your score comes first. If two students in the same division have the same score, the one who submitted faster wins.</p></details>
-        <details class="sample-answer faq-item"><summary>What do I win?</summary><p>Every participant gets a certificate with their full name on it. The top 3 in each division get gold (1st), silver (2nd), and bronze (3rd) certificates, published after the organizer reviews the results. The first-place finisher in each division also wins a $25 AoPS coupon. Sponsored by AoPS.</p></details>
-        <details class="sample-answer faq-item"><summary>What are mock tests?</summary><p>Full 15-question, 30-minute practice sets you can take any time in the Mock Tests section. They cost $2.99 each, or $25 for all 10 tests in one division, and you can retake them as many times as you like while your access lasts. A single test gives you access for 1 month and a bundle gives you access for 6 months, both counted from purchase.</p></details>
-        <details class="sample-answer faq-item"><summary>Who runs Primi Math?</summary><p>Anderson, an AIME qualifier, writes every problem and runs the competition. Questions? Email help@primimath.com.</p></details>
-        </div>
-      </div>
-    </section>
-    <!-- 09 Shop -->
-    <section class="block" id="shop">
-      <div class="wrap">
-        <div class="sec-head">
-          <p class="sec-num">09</p>
-          <h2 class="sec-title">Shop</h2>
-          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Shop section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
-        </div>
-        <div class="sec-body">
-        <p class="sec-sub">Practice packs, puzzle packs, and posters to print and hang up. Every file is yours to keep once you buy it: download it any time from My shop downloads in the testing portal. Drill packs are 50 hard problems with worked solutions and an answer key. The Chronos Vault answer key comes with your purchase so you can check your own work.</p>
-        <div class="notice hidden" id="shop-note"></div>
-        <div id="shop-grid"><p class="muted">Loading the shop…</p></div>
+        <div class="hero-cta">
+          <a class="btn" href="/register.html">Register free</a>
+          <a class="btn ghost" href="/mock-tests.html">Browse mock tests</a>
         </div>
       </div>
     </section>
@@ -618,7 +149,7 @@
     <div class="wrap foot-inner">
       <div class="foot-wordmark"><span class="primi-trigger" id="primi-trigger" title="Organizer">PRIMI</span> <span class="accent">MATH</span>™</div>
       <p class="foot-contact">Questions? Contact us at <a href="mailto:help@primimath.com">help@primimath.com</a></p>
-      <p class="foot-contact"><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="#faq">FAQ</a></p>
+      <p class="foot-contact"><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/faq.html">FAQ</a></p>
       <p class="foot-contact">© 2026 Primi Math™. All rights reserved.</p>
     </div>
   </footer>

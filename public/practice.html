@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Primi Math: Practice</title>
+<meta name="description" content="Try two free sample problems from Primi Math, one from each division, free for everyone, no sign-up needed.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Primi Math">
+<meta property="og:title" content="Primi Math: Practice">
+<meta property="og:description" content="Try two free sample problems from Primi Math, one from each division, free for everyone, no sign-up needed.">
+<meta property="og:url" content="https://primimath.com/practice.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Primi Math: Practice">
+<meta name="twitter:description" content="Try two free sample problems from Primi Math, one from each division, free for everyone, no sign-up needed.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Primi Math","url":"https://primimath.com/","description":"A free quarterly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a quarter."}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="practice">
+
+<div class="sticky-head">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="wordmark" href="/" style="color:var(--text);text-decoration:none">PRIMI <span class="accent">MATH</span>&trade;</a>
+    <div class="topbar-right">
+      <div class="chip" id="top-chip">Loading next contest&hellip;</div>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark mode">&#9728; Light</button>
+    </div>
+  </div>
+</header>
+
+<nav class="site-nav" aria-label="Site sections">
+  <div class="nav-inner">
+      <a class="nav-link" href="/">Home</a>
+      <a class="nav-link" href="/contest.html">Contest</a>
+      <a class="nav-link active" href="/practice.html" aria-current="page">Practice</a>
+      <a class="nav-link" href="/mock-tests.html">Mock Tests</a>
+      <a class="nav-link" href="/shop.html">Shop</a>
+      <a class="nav-link" href="/prizes.html">Prizes</a>
+      <a class="nav-link" href="/results.html">Results</a>
+      <a class="nav-link" href="/faq.html">FAQ</a>
+      <div class="nav-actions">
+        <a class="btn small" href="/register.html">Register</a>
+        <a class="btn ghost small" href="/portal.html">Testing portal</a>
+      </div>
+  </div>
+</nav>
+</div>
+
+<main>
+<div class="wrap" style="padding-top:32px">
+  <div class="notice lime"><strong>Want more?</strong> Full 15-question mock tests, $2.99 each. <a href="/mock-tests.html">Browse mock tests</a></div>
+</div>
+
+    <!-- Free sample problems -->
+    <section class="block" id="samples">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">Try two free sample problems</h2>
+          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Try two free sample problems section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="sec-body">
+        <p class="sec-sub">One from each division, free for everyone, no sign-up needed. These are samples only and will never appear in a real contest.</p>
+        <div class="steps">
+<div class="step">
+  <div class="step-n">Division 1 · Grades 3 to 5</div>
+  <h3>Sample problem 1</h3>
+  <p>Maya wants to pay exactly 75 cents using only quarters, dimes, and nickels. In how many different ways can she do it? Two ways are different if they use a different number of quarters, dimes, or nickels.</p>
+  <p class="sample-options">A. 16 &nbsp; B. 17 &nbsp; C. 18 &nbsp; D. 20</p>
+  <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: C, 18.</strong> Count the ways by how many quarters Maya uses. She cannot use 4 quarters, since that is already $1.00, so she uses 0, 1, 2, or 3 quarters. With 0 quarters, she has 75 cents left for dimes and nickels, so she can use 0, 1, 2, 3, 4, 5, 6, or 7 dimes, and the nickels make up the rest, giving 8 ways. With 1 quarter, 50 cents are left, so she can use 0 to 5 dimes, giving 6 ways. With 2 quarters, 25 cents are left, so she can use 0, 1, or 2 dimes, giving 3 ways. With 3 quarters, she has exactly 75 cents, giving 1 way. In each case the number of dimes fixes the number of nickels, so every way is counted exactly once, and the total is 8 + 6 + 3 + 1 = 18.</p></details>
+</div>
+<div class="step">
+  <div class="step-n">Division 2 · Grades 6 to 8</div>
+  <h3>Sample problem 2</h3>
+  <p>ABCD is a square with side length 6, and its corners are labelled in order. Point P lies inside the square. The distances from P to three of the corners are PA = &radic;5, PB = &radic;17, and PC = &radic;41. What is the distance from P to the fourth corner, PD?</p>
+  <p class="sample-options">A. 6 &nbsp; B. &radic;29 &nbsp; C. &radic;53 &nbsp; D. 2&radic;7</p>
+  <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: B, &radic;29.</strong> Let a be the distance from P to the side AD, and let b be the distance from P to the side AB. By Pythagoras, PA&sup2; = a&sup2; + b&sup2;, PB&sup2; = (6 &minus; a)&sup2; + b&sup2;, PC&sup2; = (6 &minus; a)&sup2; + (6 &minus; b)&sup2;, and PD&sup2; = a&sup2; + (6 &minus; b)&sup2;. Adding the first and third equations gives PA&sup2; + PC&sup2; = a&sup2; + b&sup2; + (6 &minus; a)&sup2; + (6 &minus; b)&sup2;, and adding the second and fourth gives exactly the same sum, so PA&sup2; + PC&sup2; = PB&sup2; + PD&sup2; for any point P. Therefore PD&sup2; = PA&sup2; + PC&sup2; &minus; PB&sup2; = 5 + 41 &minus; 17 = 29, so PD = &radic;29. This pins down PD completely, so no other option is possible.</p></details>
+</div>
+        </div>
+        </div>
+      </div>
+    </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-wordmark"><a href="/" style="color:var(--text);text-decoration:none">PRIMI <span class="accent">MATH</span>&trade;</a></div>
+    <p class="foot-contact">Questions? Contact us at <a href="mailto:help@primimath.com">help@primimath.com</a></p>
+    <p class="foot-contact"><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/faq.html">FAQ</a></p>
+    <p class="foot-contact">&copy; 2026 Primi Math&trade;. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

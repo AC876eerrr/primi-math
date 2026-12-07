@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Register — Primi Math</title>
+<meta name="description" content="Primi Math is a free quarterly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a quarter.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Primi Math">
+<meta property="og:title" content="Register — Primi Math">
+<meta property="og:description" content="Primi Math is a free quarterly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a quarter. Free for every student.">
+<meta property="og:url" content="https://primimath.com/register.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Register — Primi Math">
+<meta name="twitter:description" content="Primi Math is a free quarterly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a quarter. Free for every student.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Primi Math","url":"https://primimath.com/register.html","description":"A free quarterly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a quarter."}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="register">
+
+  <div class="sticky-head">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="wordmark" href="/">PRIMI <span class="accent">MATH</span>™</a>
+      <div class="topbar-right">
+        <div class="chip" id="top-chip">Loading next contest…</div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark mode">☀ Light</button>
+      </div>
+    </div>
+  </header>
+  <nav class="site-nav" aria-label="Site sections">
+    <div class="nav-inner">
+      <a class="nav-link" href="/">Home</a>
+      <a class="nav-link" href="/contest.html">Contest</a>
+      <a class="nav-link" href="/practice.html">Practice</a>
+      <a class="nav-link" href="/mock-tests.html">Mock Tests</a>
+      <a class="nav-link" href="/shop.html">Shop</a>
+      <a class="nav-link" href="/prizes.html">Prizes</a>
+      <a class="nav-link" href="/results.html">Results</a>
+      <a class="nav-link" href="/faq.html">FAQ</a>
+      <div class="nav-actions">
+        <a class="btn small active" href="/register.html" aria-current="page">Register</a>
+        <a class="btn ghost small" href="/portal.html">Testing portal</a>
+      </div>
+    </div>
+  </nav>
+  </div>
+
+  <main>
+<section class="block" id="register">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title" id="register-heading">Register</h2>
+          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Register section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="sec-body">
+        <p class="sec-sub">Free for every student, no payment.</p>
+
+        <form class="form-card" id="register-form" novalidate>
+          <div class="form-error" id="register-form-error" role="alert"></div>
+          <div class="field">
+            <label for="reg-name">Full name</label>
+            <input type="text" id="reg-name" name="studentName" autocomplete="name" placeholder="Your full name">
+            <p class="hint">First and last name, this is the name printed on your certificate.</p>
+            <p class="field-error" id="err-name"></p>
+          </div>
+          <div class="field">
+            <label id="reg-grade-label">Grade</label>
+            <div class="radio-row" role="radiogroup" aria-labelledby="reg-grade-label">
+              <label class="radio-pill"><input type="radio" name="grade" value="3"><span>Grade 3</span></label>
+              <label class="radio-pill"><input type="radio" name="grade" value="4"><span>Grade 4</span></label>
+              <label class="radio-pill"><input type="radio" name="grade" value="5"><span>Grade 5</span></label>
+              <label class="radio-pill"><input type="radio" name="grade" value="6"><span>Grade 6</span></label>
+              <label class="radio-pill"><input type="radio" name="grade" value="7"><span>Grade 7</span></label>
+              <label class="radio-pill"><input type="radio" name="grade" value="8"><span>Grade 8</span></label>
+            </div>
+            <p class="hint">Grades 3 to 5 compete in Division 1; grades 6 to 8 compete in Division 2.</p>
+            <p class="field-error" id="err-grade"></p>
+          </div>
+          <div class="field">
+            <label for="reg-parent-email">Parent / guardian email</label>
+            <input type="email" id="reg-parent-email" name="parentEmail" autocomplete="email" placeholder="parent@example.com">
+            <p class="hint">Required, we email the parent to confirm this address, and password resets go here.</p>
+            <p class="field-error" id="err-parent-email"></p>
+          </div>
+          <div class="field">
+            <label for="reg-birthdate">Birthdate</label>
+            <input type="date" id="reg-birthdate" name="birthdate">
+            <p class="hint">Required, we check that your grade matches your age.</p>
+            <p class="field-error" id="err-birthdate"></p>
+          </div>
+          <div class="field">
+            <label for="reg-school">School</label>
+            <input type="text" id="reg-school" name="school" autocomplete="organization" placeholder="Your school name">
+            <p class="hint">Required, shown on the public standings. Homeschoolers can type &ldquo;Homeschool&rdquo;.</p>
+            <p class="field-error" id="err-school"></p>
+          </div>
+          <div class="field">
+            <label for="reg-country">Country</label>
+            <input type="text" id="reg-country" name="country" autocomplete="country-name" placeholder="Your country">
+            <p class="hint">Required.</p>
+            <p class="field-error" id="err-country"></p>
+          </div>
+          <div class="field">
+            <label for="reg-state">State</label>
+            <input type="text" id="reg-state" name="state" autocomplete="address-level1" placeholder="State / Province / Region">
+            <p class="hint">Required, type your state, province, or region.</p>
+            <p class="field-error" id="err-state"></p>
+          </div>
+          <fieldset class="fieldset-box">
+            <div class="legend">Testing portal login, chosen now, used on contest day</div>
+            <p class="box-sub">Pick a username and password you will remember. You will sign in with these on contest day.</p>
+            <div class="field">
+              <label for="reg-username">Portal username</label>
+              <input type="text" id="reg-username" name="username" autocomplete="username" placeholder="e.g. mathstar_27" autocapitalize="off" spellcheck="false">
+              <p class="hint">3 to 20 characters, lowercase letters, numbers and underscores.</p>
+              <p class="field-error" id="err-username"></p>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="reg-password">Password</label>
+              <input type="password" id="reg-password" name="password" autocomplete="new-password" placeholder="At least 6 characters">
+              <p class="hint">At least 6 characters.</p>
+              <p class="field-error" id="err-password"></p>
+            </div>
+          </fieldset>
+          <button type="submit" class="btn block" id="register-submit">Register, free entry</button>
+        </form>
+
+        <div class="success-box hidden" id="register-success">
+          <h3 id="register-success-title">You&rsquo;re in!</h3>
+          <p id="register-success-text"></p>
+          <p>Sign in on contest day with your username and password.</p>
+          <button type="button" class="btn" id="goto-portal-btn">Go to testing portal</button>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <div class="foot-wordmark"><a href="/">PRIMI <span class="accent">MATH</span>™</a></div>
+      <p class="foot-contact">Questions? Contact us at <a href="mailto:help@primimath.com">help@primimath.com</a></p>
+      <p class="foot-contact"><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/faq.html">FAQ</a></p>
+      <p class="foot-contact">© 2026 Primi Math™. All rights reserved.</p>
+    </div>
+  </footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
