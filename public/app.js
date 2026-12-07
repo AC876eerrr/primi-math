@@ -24,6 +24,11 @@ const state = {
   testTimerId: null,
   testSubmitted: false,
   disqualified: false,
+  testFlags: {},
+  mockFlags: {},
+  clockOffset: 0,
+  testHeartbeatId: null,
+  mockHeartbeatId: null,
   mockCatalog: null,
   myMocks: null,
   mockTest: null,      // { mockTestId, title, problems, endsAt, answers }
@@ -33,6 +38,448 @@ const state = {
   orgProblems: [],
   orgProblemsDivision: 'division-1',
 };
+
+/* ---------- Features 1, 2, 4: autosave, flags, server clock ---------- */
+const TEST_BACKUP_KEY = 'ptm-test-backup';
+const SAVE_BACKOFF_MS = [1000, 3000, 10000];
+const saveState = {
+  contest: { timer: null, attempt: 0, pending: false, seq: 0 },
+  mock: { timer: null, attempt: 0, pending: false, seq: 0 },
+};
+
+function mockBackupKey(id) { return 'ptm-mock-backup-' + id; }
+function scratchKey(kind, sessionId) { return 'ptm-scratch-' + kind + '-' + sessionId; }
+
+/* Flags are keyed by problem id (1-15). The save body carries an explicit
+   boolean for every problem so unflagging overwrites a stored true. */
+function flagsBody(problems, flags) {
+  const out = {};
+  (problems || []).forEach((p) => { out[p.id] = !!(flags && flags[p.id]); });
+  return out;
+}
+
+/* Server clock: serverNow (ISO string) from /start, /answers, /api/time. */
+function syncClock(serverNow) {
+  const t = serverNow ? Date.parse(serverNow) : NaN;
+  if (!isNaN(t)) state.clockOffset = t - Date.now();
+}
+function remainingSeconds(endsAtMs) {
+  return Math.max(0, Math.floor((endsAtMs - (Date.now() + (state.clockOffset || 0))) / 1000));
+}
+
+/* Autosave note: three states, never a blocking error. */
+function setAutosaveNote(kind, which) {
+  const el = kind === 'mock' ? $('#mock-autosave-note') : $('#autosave-note');
+  if (!el) return;
+  if (which === 'saving') el.textContent = 'Saving…';
+  else if (which === 'saved') el.textContent = 'Saved just now.';
+  else if (which === 'offline') el.textContent = 'Connection lost, will save when you are back online.';
+}
+
+/* Local backup: written synchronously on every click, a fallback only.
+   The server is the source of truth and wins on any conflict. */
+function writeTestBackup(kind) {
+  try {
+    if (kind === 'mock') {
+      if (!state.mockTest) return;
+      window.localStorage.setItem(mockBackupKey(state.mockTest.mockTestId), JSON.stringify({
+        sessionId: state.mockTest.sessionId, answers: state.mockTest.answers,
+        questionIndex: state.mockTestIndex, flags: state.mockFlags, savedAt: new Date().toISOString(),
+      }));
+    } else {
+      if (!state.test) return;
+      window.localStorage.setItem(TEST_BACKUP_KEY, JSON.stringify({
+        sessionId: state.test.sessionId, answers: state.test.answers,
+        questionIndex: state.testIndex, flags: state.testFlags, savedAt: new Date().toISOString(),
+      }));
+    }
+  } catch (e) { /* storage unavailable or full, the server save still runs */ }
+}
+function readTestBackup(kind, mockId) {
+  try {
+    const raw = window.localStorage.getItem(kind === 'mock' ? mockBackupKey(mockId) : TEST_BACKUP_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return (parsed && typeof parsed === 'object') ? parsed : null;
+  } catch (e) { return null; }
+}
+function clearTestBackup(kind, mockId) {
+  try { window.localStorage.removeItem(kind === 'mock' ? mockBackupKey(mockId) : TEST_BACKUP_KEY); } catch (e) { /* ignore */ }
+}
+
+/* After /start returns the server answers, re-send any backup answers the
+   server does not have yet (compare key by key, server wins on conflict),
+   then clear the backup once the server confirms the merged set. */
+async function mergeBackupAfterStart(kind) {
+  const isMock = kind === 'mock';
+  const t = isMock ? state.mockTest : state.test;
+  if (!t) return;
+  const backup = readTestBackup(kind, isMock ? t.mockTestId : null);
+  if (!backup || backup.sessionId !== t.sessionId) return;
+  const missing = {};
+  let hasMissing = false;
+  Object.keys(backup.answers || {}).forEach((k) => {
+    if (t.answers[k] == null && backup.answers[k] != null) { missing[k] = backup.answers[k]; hasMissing = true; }
+  });
+  const flags = isMock ? state.mockFlags : state.testFlags;
+  let flagsMerged = false;
+  Object.keys(backup.flags || {}).forEach((k) => {
+    if (backup.flags[k] === true && !flags[k]) { flags[k] = true; flagsMerged = true; }
+  });
+  if (hasMissing) Object.assign(t.answers, missing);
+  if (hasMissing || flagsMerged) {
+    saveAnswers(kind);
+    if (isMock) { renderMockQuestion(); updateMockAnsweredCount(); }
+    else { renderQuestion(); updateAnsweredCount(); }
+  } else {
+    clearTestBackup(kind, isMock ? t.mockTestId : null);
+  }
+}
+
+/* Saver with retry: only the latest answers object is ever sent. A newer
+   click supersedes a pending retry (seq guard). Retries while the test is
+   open, with backoff 1s, 3s, 10s. */
+function saveAnswers(kind) {
+  const s = saveState[kind];
+  const t = kind === 'mock' ? state.mockTest : state.test;
+  if (!t) return;
+  if (s.timer) { clearTimeout(s.timer); s.timer = null; }
+  s.seq += 1;
+  s.attempt = 0;
+  s.pending = true;
+  writeTestBackup(kind);
+  attemptSave(kind, s.seq);
+}
+function cancelSave(kind) {
+  const s = saveState[kind];
+  if (s.timer) { clearTimeout(s.timer); s.timer = null; }
+  s.pending = false;
+  s.attempt = 0;
+}
+async function attemptSave(kind, seq) {
+  const s = saveState[kind];
+  const isMock = kind === 'mock';
+  const t = isMock ? state.mockTest : state.test;
+  if (!t || !s.pending || seq !== s.seq) return;
+  if (isMock ? state.mockSubmitted : state.testSubmitted) { s.pending = false; return; }
+  setAutosaveNote(kind, 'saving');
+  const path = isMock
+    ? '/api/mock-tests/' + encodeURIComponent(t.mockTestId) + '/answers'
+    : '/api/test/answers';
+  let res = null;
+  try {
+    res = await api(path, {
+      method: 'POST',
+      body: JSON.stringify({
+        answers: t.answers,
+        flags: flagsBody(t.problems, isMock ? state.mockFlags : state.testFlags),
+      }),
+    });
+  } catch (e) { res = null; }
+  if (!s.pending || seq !== s.seq) return; // a newer click superseded this attempt
+  if (res && res.data && (res.data.submitted || res.data.review)) {
+    // The server auto-submitted at expiry; show the result, do not retry.
+    s.pending = false;
+    if (isMock) showMockResult(res.data);
+    else showResult({ score: res.data.score, total: 15, elapsedSeconds: res.data.elapsedSeconds, prizeDisqualified: res.data.prizeDisqualified });
+    return;
+  }
+  if (res && res.ok && res.data && res.data.ok) {
+    if (res.data.serverNow) syncClock(res.data.serverNow);
+    s.pending = false;
+    s.attempt = 0;
+    setAutosaveNote(kind, 'saved');
+    clearTestBackup(kind, isMock ? t.mockTestId : null);
+    return;
+  }
+  // Retry on network failure or a 5xx; a 4xx means there is no test in
+  // progress, so stop instead of looping.
+  if (res && res.status && res.status < 500) {
+    s.pending = false;
+    setAutosaveNote(kind, 'offline');
+    return;
+  }
+  const delay = SAVE_BACKOFF_MS[Math.min(s.attempt, SAVE_BACKOFF_MS.length - 1)];
+  s.attempt += 1;
+  setAutosaveNote(kind, 'offline');
+  s.timer = setTimeout(() => attemptSave(kind, seq), delay);
+}
+
+/* Heartbeat: GET /api/time every 30s while a test is open. Re-syncs the
+   clock offset and doubles as the connectivity check. */
+function startTestHeartbeat() {
+  stopTestHeartbeat();
+  state.testHeartbeatId = setInterval(() => heartbeatTick('contest'), 30000);
+}
+function stopTestHeartbeat() {
+  if (state.testHeartbeatId) { clearInterval(state.testHeartbeatId); state.testHeartbeatId = null; }
+}
+function startMockHeartbeat() {
+  stopMockHeartbeat();
+  state.mockHeartbeatId = setInterval(() => heartbeatTick('mock'), 30000);
+}
+function stopMockHeartbeat() {
+  if (state.mockHeartbeatId) { clearInterval(state.mockHeartbeatId); state.mockHeartbeatId = null; }
+}
+async function heartbeatTick(kind) {
+  const isMock = kind === 'mock';
+  const active = isMock ? (state.mockTest && !state.mockSubmitted) : (state.test && state.testActive && !state.testSubmitted);
+  if (!active) return;
+  try {
+    const { ok, data } = await api('/api/time');
+    if (ok && data && data.serverNow) syncClock(data.serverNow);
+    else setAutosaveNote(kind, 'offline');
+  } catch (e) {
+    setAutosaveNote(kind, 'offline');
+  }
+}
+
+/* Resume: the rules view shows a button when an unsubmitted in-progress
+   test exists. Never auto-starts. Clicking calls the existing /start
+   endpoint; beginTest/beginMockTest restore the question index from the
+   local backup, and the timer continues from the server endsAt. */
+function latestMockBackup() {
+  let best = null;
+  try {
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const key = window.localStorage.key(i);
+      if (!key || key.indexOf('ptm-mock-backup-') !== 0) continue;
+      let parsed = null;
+      try { parsed = JSON.parse(window.localStorage.getItem(key)); } catch (e) { parsed = null; }
+      if (parsed && parsed.sessionId) {
+        const entry = { id: key.slice('ptm-mock-backup-'.length), savedAt: parsed.savedAt || '', sessionId: parsed.sessionId };
+        if (!best || String(entry.savedAt) > String(best.savedAt)) best = entry;
+      }
+    }
+  } catch (e) { return null; }
+  return best;
+}
+function mockTitleFor(id) {
+  const found = (state.myMocks || []).find((t) => String(t.id) === String(id));
+  return found ? found.title : '';
+}
+function updateResumeButtons() {
+  const contestNotice = $('#portal-resume-notice');
+  if (contestNotice) {
+    contestNotice.classList.toggle('hidden', !(state.portalTest && state.portalTest.status === 'in-progress'));
+  }
+  const mockNotice = $('#portal-resume-mock-notice');
+  if (mockNotice) {
+    const backup = latestMockBackup();
+    mockNotice.classList.toggle('hidden', !backup);
+    if (backup) {
+      const label = $('#resume-mock-label');
+      if (label) label.textContent = mockTitleFor(backup.id) || backup.id;
+    }
+  }
+}
+async function handleResumeTest() {
+  const btn = $('#resume-test-btn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Resuming…'; }
+  try {
+    const { data } = await api('/api/test/start', { method: 'POST', body: JSON.stringify({}) });
+    if (data && data.submitted) {
+      showResult({ score: data.score, total: 15, elapsedSeconds: data.elapsedSeconds, prizeDisqualified: data.prizeDisqualified });
+      return;
+    }
+    if (data && data.problems && data.problems.length) { beginTest(data); return; }
+    portalShowRules();
+  } catch (e) {
+    portalShowRules();
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Resume your test'; }
+  }
+}
+function handleResumeMockTest() {
+  const backup = latestMockBackup();
+  if (!backup) { portalShowRules(); return; }
+  startMockTest(backup.id);
+}
+
+/* ---------- Feature 2: flagging ---------- */
+function toggleFlag(kind) {
+  const isMock = kind === 'mock';
+  const t = isMock ? state.mockTest : state.test;
+  if (!t) return;
+  const idx = isMock ? state.mockTestIndex : state.testIndex;
+  const p = t.problems[idx];
+  if (!p) return;
+  const flags = isMock ? state.mockFlags : state.testFlags;
+  if (flags[p.id]) delete flags[p.id]; else flags[p.id] = true;
+  writeTestBackup(kind);
+  updateFlagButton(kind);
+  if (isMock) renderMockQuestion(); else renderQuestion();
+  saveAnswers(kind);
+}
+function updateFlagButton(kind) {
+  const isMock = kind === 'mock';
+  const btn = $(isMock ? '#mock-flag-q-btn' : '#flag-q-btn');
+  const t = isMock ? state.mockTest : state.test;
+  if (!btn || !t) return;
+  const p = t.problems[isMock ? state.mockTestIndex : state.testIndex];
+  const flagged = !!(p && (isMock ? state.mockFlags : state.testFlags)[p.id]);
+  btn.textContent = flagged ? 'Flagged, tap to unflag' : 'Flag for review';
+  btn.setAttribute('aria-pressed', flagged ? 'true' : 'false');
+}
+
+/* ---------- Feature 3: scratchpad (one shared canvas per test session) ----------
+   Local only, never sent to the server. Drawing, collapsing and clearing
+   trigger no cheat events. */
+const scratchpads = {
+  contest: { canvas: null, ctx: null, ready: false, drawing: false, erasing: false, last: null, saveTimer: null, imageUrl: null },
+  mock: { canvas: null, ctx: null, ready: false, drawing: false, erasing: false, last: null, saveTimer: null, imageUrl: null },
+};
+
+function setupScratchpad(kind) {
+  const s = scratchpads[kind];
+  if (s.ready) return;
+  const canvas = $(kind === 'mock' ? '#mock-scratchpad-canvas' : '#scratchpad-canvas');
+  if (!canvas) return;
+  s.canvas = canvas;
+  s.ctx = canvas.getContext('2d');
+  s.ready = true;
+  canvas.addEventListener('pointerdown', (e) => scratchStrokeStart(kind, e));
+  canvas.addEventListener('pointermove', (e) => scratchStrokeMove(kind, e));
+  canvas.addEventListener('pointerup', () => scratchStrokeEnd(kind));
+  canvas.addEventListener('pointercancel', () => scratchStrokeEnd(kind));
+  window.addEventListener('resize', () => {
+    const body = $(kind === 'mock' ? '#mock-scratchpad-body' : '#scratchpad-body');
+    if (body && !body.classList.contains('hidden')) sizeScratchpadCanvas(kind);
+  });
+  sizeScratchpadCanvas(kind);
+}
+function scratchPos(e, canvas) {
+  const r = canvas.getBoundingClientRect();
+  return {
+    x: (e.clientX - r.left) * (canvas.width / r.width),
+    y: (e.clientY - r.top) * (canvas.height / r.height),
+  };
+}
+function scratchStrokeStart(kind, e) {
+  const s = scratchpads[kind];
+  if (!s.canvas) return;
+  e.preventDefault();
+  try { s.canvas.setPointerCapture(e.pointerId); } catch (err) { /* older browser */ }
+  s.drawing = true;
+  s.last = scratchPos(e, s.canvas);
+  const ctx = s.ctx;
+  ctx.beginPath();
+  ctx.moveTo(s.last.x, s.last.y);
+  ctx.lineTo(s.last.x + 0.1, s.last.y + 0.1);
+  ctx.strokeStyle = s.erasing ? '#ffffff' : '#1a1a1a';
+  ctx.lineWidth = (s.erasing ? 18 : 3) * (window.devicePixelRatio || 1);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+}
+function scratchStrokeMove(kind, e) {
+  const s = scratchpads[kind];
+  if (!s.drawing || !s.last) return;
+  e.preventDefault();
+  const pos = scratchPos(e, s.canvas);
+  const ctx = s.ctx;
+  ctx.beginPath();
+  ctx.moveTo(s.last.x, s.last.y);
+  ctx.lineTo(pos.x, pos.y);
+  ctx.strokeStyle = s.erasing ? '#ffffff' : '#1a1a1a';
+  ctx.lineWidth = (s.erasing ? 18 : 3) * (window.devicePixelRatio || 1);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+  s.last = pos;
+}
+function scratchStrokeEnd(kind) {
+  const s = scratchpads[kind];
+  if (!s.drawing) return;
+  s.drawing = false;
+  s.last = null;
+  scheduleScratchSave(kind);
+}
+function sizeScratchpadCanvas(kind) {
+  const s = scratchpads[kind];
+  if (!s.canvas) return;
+  const rect = s.canvas.getBoundingClientRect();
+  if (!rect.width || rect.width < 10) return;
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.round(rect.width * dpr);
+  const h = Math.round(rect.height * dpr);
+  if (s.canvas.width === w && s.canvas.height === h) return;
+  const prev = s.imageUrl;
+  s.canvas.width = w;
+  s.canvas.height = h;
+  const ctx = s.ctx;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, w, h);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  if (prev) {
+    const img = new Image();
+    img.onload = () => { ctx.drawImage(img, 0, 0, w, h); };
+    img.src = prev;
+  }
+}
+function scheduleScratchSave(kind) {
+  const s = scratchpads[kind];
+  if (s.saveTimer) clearTimeout(s.saveTimer);
+  s.saveTimer = setTimeout(() => saveScratchpad(kind), 300);
+}
+function saveScratchpad(kind) {
+  const s = scratchpads[kind];
+  const t = kind === 'mock' ? state.mockTest : state.test;
+  if (!s.canvas || !t) return;
+  try {
+    const url = s.canvas.toDataURL('image/png');
+    s.imageUrl = url;
+    window.localStorage.setItem(scratchKey(kind, t.sessionId), url);
+  } catch (e) { /* quota or unavailable, never break the test */ }
+}
+function restoreScratchpad(kind) {
+  const s = scratchpads[kind];
+  const t = kind === 'mock' ? state.mockTest : state.test;
+  if (!s.canvas || !t) return;
+  let url = null;
+  try { url = window.localStorage.getItem(scratchKey(kind, t.sessionId)); } catch (e) { url = null; }
+  const ctx = s.ctx;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, s.canvas.width, s.canvas.height);
+  if (!url) { s.imageUrl = null; return; }
+  const img = new Image();
+  img.onload = () => { ctx.drawImage(img, 0, 0, s.canvas.width, s.canvas.height); s.imageUrl = url; };
+  img.src = url;
+}
+function toggleScratchpad(kind) {
+  const body = $(kind === 'mock' ? '#mock-scratchpad-body' : '#scratchpad-body');
+  const btn = $(kind === 'mock' ? '#mock-scratchpad-toggle' : '#scratchpad-toggle');
+  if (!body || !btn) return;
+  const opening = body.classList.contains('hidden');
+  body.classList.toggle('hidden', !opening);
+  btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+  if (opening) {
+    requestAnimationFrame(() => { sizeScratchpadCanvas(kind); restoreScratchpad(kind); });
+  }
+}
+function setScratchTool(kind, erasing) {
+  const s = scratchpads[kind];
+  s.erasing = erasing;
+  const penBtn = $(kind === 'mock' ? '#mock-scratchpad-pen' : '#scratchpad-pen');
+  const erBtn = $(kind === 'mock' ? '#mock-scratchpad-eraser' : '#scratchpad-eraser');
+  if (penBtn) penBtn.classList.toggle('active', !erasing);
+  if (erBtn) erBtn.classList.toggle('active', erasing);
+}
+function clearScratchpad(kind, skipConfirm) {
+  const s = scratchpads[kind];
+  if (!skipConfirm && !window.confirm('Clear the scratchpad?')) return;
+  const t = kind === 'mock' ? state.mockTest : state.test;
+  if (s.canvas && s.ctx) {
+    s.ctx.fillStyle = '#ffffff';
+    s.ctx.fillRect(0, 0, s.canvas.width, s.canvas.height);
+  }
+  s.imageUrl = null;
+  if (t) {
+    try { window.localStorage.removeItem(scratchKey(kind, t.sessionId)); } catch (e) { /* ignore */ }
+  }
+}
+
 
 /* ---------- Light / Dark toggle (choice saved for the next visit) ---------- */
 (function initTheme() {
@@ -457,6 +904,7 @@ function portalShowRules() {
   $('#portal-mocks').classList.remove('hidden');
   updatePortalOpensNotice();
   updatePortalNotices();
+  updateResumeButtons();
 }
 
 function updatePortalNotices() {
@@ -544,6 +992,7 @@ function updateStartButton() {
 
 function showResult(result) {
   stopTestTimer();
+  stopTestHeartbeat();
   detachAntiCheat();
   state.testActive = false;
   $('#portal-rules').classList.add('hidden');
@@ -630,6 +1079,10 @@ async function handlePortalLogout() {
   state.mockSubmitted = false;
   stopTestTimer();
   stopMockTimer();
+  stopTestHeartbeat();
+  stopMockHeartbeat();
+  cancelSave('contest');
+  cancelSave('mock');
   detachAntiCheat();
   $('#portal-password').value = '';
   updateLandingAuthState();
@@ -694,13 +1147,28 @@ async function handleStartTest() {
 }
 
 function beginTest(data) {
+  const backup = readTestBackup('contest');
+  const sameSession = !!(backup && backup.sessionId === data.sessionId);
   state.test = {
     sessionId: data.sessionId,
     problems: data.problems.slice().sort((a, b) => a.number - b.number),
     endsAt: data.endsAt ? new Date(data.endsAt).getTime() : Date.now() + (data.remainingSeconds || 1800) * 1000,
     answers: data.answers || {},
   };
-  state.testIndex = 0;
+  // Flags: the server wins on conflict, the local backup fills keys the
+  // server does not have yet.
+  state.testFlags = {};
+  const serverFlags = (data.flags && typeof data.flags === 'object') ? data.flags : {};
+  Object.keys(serverFlags).forEach((k) => { if (serverFlags[k] === true) state.testFlags[k] = true; });
+  if (sameSession && backup.flags) {
+    Object.keys(backup.flags).forEach((k) => {
+      if (backup.flags[k] === true && serverFlags[k] == null) state.testFlags[k] = true;
+    });
+  }
+  syncClock(data.serverNow);
+  state.testIndex = sameSession
+    ? Math.max(0, Math.min(Number(backup.questionIndex) || 0, state.test.problems.length - 1))
+    : 0;
   state.testSubmitted = false;
   state.disqualified = !!data.prizeDisqualified;
   $('#cheat-banner').classList.toggle('hidden', !state.disqualified);
@@ -717,6 +1185,10 @@ function beginTest(data) {
   attachAntiCheat();
   state.testActive = true;
   startTestTimer();
+  startTestHeartbeat();
+  setupScratchpad('contest');
+  restoreScratchpad('contest');
+  mergeBackupAfterStart('contest');
   $('#portal-test').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -724,7 +1196,7 @@ function startTestTimer() {
   stopTestTimer();
   function tick() {
     if (!state.test || state.testSubmitted) return;
-    const remaining = Math.max(0, Math.floor((state.test.endsAt - Date.now()) / 1000));
+    const remaining = remainingSeconds(state.test.endsAt);
     $('#test-timer').textContent = fmtMMSS(remaining);
     $('#test-timer').classList.toggle('low', remaining <= 300);
     if (remaining <= 0) submitTest(true);
@@ -751,7 +1223,11 @@ function renderQuestionNav() {
 function updateNavState() {
   $$('#question-nav .nav-btn').forEach((btn, i) => {
     const p = state.test.problems[i];
-    btn.classList.toggle('answered', !!(p && state.test.answers[p.id] != null));
+    const answered = !!(p && state.test.answers[p.id] != null);
+    const flagged = !!(p && state.testFlags[p.id]);
+    btn.classList.toggle('answered', answered);
+    btn.classList.toggle('unanswered', !answered);
+    btn.classList.toggle('flagged', flagged);
     btn.classList.toggle('current', i === state.testIndex);
   });
 }
@@ -786,22 +1262,14 @@ function renderQuestion() {
   $('#prev-q-btn').disabled = state.testIndex === 0;
   $('#next-q-btn').disabled = state.testIndex === state.test.problems.length - 1;
   updateNavState();
+  updateFlagButton('contest');
 }
 
 async function selectOption(problem, option) {
   state.test.answers[problem.id] = option;
   renderQuestion();
   updateAnsweredCount();
-  $('#autosave-note').textContent = 'Saving…';
-  try {
-    await api('/api/test/answers', {
-      method: 'POST',
-      body: JSON.stringify({ answers: state.test.answers }),
-    });
-    $('#autosave-note').textContent = 'Answers save automatically. Saved just now.';
-  } catch (e) {
-    $('#autosave-note').textContent = 'Answers save automatically. Save failed. Please stay on this page.';
-  }
+  saveAnswers('contest');
 }
 
 async function submitTest(auto) {
@@ -813,6 +1281,10 @@ async function submitTest(auto) {
       method: 'POST',
       body: JSON.stringify({ answers: state.test.answers }),
     });
+    stopTestHeartbeat();
+    cancelSave('contest');
+    clearScratchpad('contest', true);
+    clearTestBackup('contest');
     showResult({
       score: data.score,
       total: data.total || 15,
@@ -1249,6 +1721,7 @@ async function loadMyMocks() {
   } catch (e) {
     list.innerHTML = '<p class="muted">Could not load your mock tests.</p>';
   }
+  updateResumeButtons();
 }
 
 /* ----- mock attempt review (one question: prompt, options with your
@@ -1342,7 +1815,7 @@ function stopMockTimer() {
   if (state.mockTimerId) { clearInterval(state.mockTimerId); state.mockTimerId = null; }
 }
 
-async function startMockTest(id) {
+async function startMockTest(id, opts) {
   if (!state.portalStudent) {
     document.getElementById('portal').scrollIntoView({ behavior: 'smooth' });
     setTimeout(() => $('#portal-username').focus(), 600);
@@ -1368,13 +1841,15 @@ async function startMockTest(id) {
       window.alert('The mock test could not be loaded. Please try again.');
       return;
     }
-    beginMockTest(data);
+    beginMockTest(data, opts);
   } catch (e) {
     window.alert('Could not reach the server. Please try again.');
   }
 }
 
-function beginMockTest(data) {
+function beginMockTest(data, opts) {
+  const backup = readTestBackup('mock', data.mockTestId);
+  const sameSession = !!(backup && backup.sessionId === data.sessionId);
   state.mockTest = {
     mockTestId: data.mockTestId,
     title: data.title,
@@ -1382,7 +1857,20 @@ function beginMockTest(data) {
     endsAt: data.endsAt ? new Date(data.endsAt).getTime() : Date.now() + (data.remainingSeconds || 1800) * 1000,
     answers: data.answers || {},
   };
-  state.mockTestIndex = 0;
+  // Flags: the server wins on conflict, the local backup fills keys the
+  // server does not have yet.
+  state.mockFlags = {};
+  const serverFlags = (data.flags && typeof data.flags === 'object') ? data.flags : {};
+  Object.keys(serverFlags).forEach((k) => { if (serverFlags[k] === true) state.mockFlags[k] = true; });
+  if (sameSession && backup.flags) {
+    Object.keys(backup.flags).forEach((k) => {
+      if (backup.flags[k] === true && serverFlags[k] == null) state.mockFlags[k] = true;
+    });
+  }
+  syncClock(data.serverNow);
+  state.mockTestIndex = sameSession
+    ? Math.max(0, Math.min(Number(backup.questionIndex) || 0, state.mockTest.problems.length - 1))
+    : 0;
   state.mockSubmitted = false;
   $('#mock-submit-confirm').classList.add('hidden');
   $('#mock-submit-test-btn').classList.remove('hidden');
@@ -1398,6 +1886,10 @@ function beginMockTest(data) {
   renderMockQuestion();
   updateMockAnsweredCount();
   startMockTimer();
+  startMockHeartbeat();
+  setupScratchpad('mock');
+  restoreScratchpad('mock');
+  mergeBackupAfterStart('mock');
   $('#portal-mock-test').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -1405,7 +1897,7 @@ function startMockTimer() {
   stopMockTimer();
   function tick() {
     if (!state.mockTest || state.mockSubmitted) return;
-    const remaining = Math.max(0, Math.floor((state.mockTest.endsAt - Date.now()) / 1000));
+    const remaining = remainingSeconds(state.mockTest.endsAt);
     $('#mock-timer').textContent = fmtMMSS(remaining);
     $('#mock-timer').classList.toggle('low', remaining <= 300);
     if (remaining <= 0) submitMockTest(true);
@@ -1432,7 +1924,11 @@ function renderMockNav() {
 function updateMockNavState() {
   $$('#mock-nav .nav-btn').forEach((btn, i) => {
     const p = state.mockTest.problems[i];
-    btn.classList.toggle('answered', !!(p && state.mockTest.answers[p.id] != null));
+    const answered = !!(p && state.mockTest.answers[p.id] != null);
+    const flagged = !!(p && state.mockFlags[p.id]);
+    btn.classList.toggle('answered', answered);
+    btn.classList.toggle('unanswered', !answered);
+    btn.classList.toggle('flagged', flagged);
     btn.classList.toggle('current', i === state.mockTestIndex);
   });
 }
@@ -1467,22 +1963,14 @@ function renderMockQuestion() {
   $('#mock-prev-q-btn').disabled = state.mockTestIndex === 0;
   $('#mock-next-q-btn').disabled = state.mockTestIndex === state.mockTest.problems.length - 1;
   updateMockNavState();
+  updateFlagButton('mock');
 }
 
 async function selectMockOption(problem, option) {
   state.mockTest.answers[problem.id] = option;
   renderMockQuestion();
   updateMockAnsweredCount();
-  $('#mock-autosave-note').textContent = 'Saving…';
-  try {
-    await api('/api/mock-tests/' + encodeURIComponent(state.mockTest.mockTestId) + '/answers', {
-      method: 'POST',
-      body: JSON.stringify({ answers: state.mockTest.answers }),
-    });
-    $('#mock-autosave-note').textContent = 'Answers save automatically. Saved just now.';
-  } catch (e) {
-    $('#mock-autosave-note').textContent = 'Answers save automatically. Save failed. Please stay on this page.';
-  }
+  saveAnswers('mock');
 }
 
 async function submitMockTest(auto) {
@@ -1494,6 +1982,10 @@ async function submitMockTest(auto) {
       method: 'POST',
       body: JSON.stringify({ answers: state.mockTest.answers }),
     });
+    stopMockHeartbeat();
+    cancelSave('mock');
+    clearScratchpad('mock', true);
+    clearTestBackup('mock', state.mockTest.mockTestId);
     showMockResult(data);
   } catch (e) {
     state.mockSubmitted = false;
@@ -1505,6 +1997,7 @@ async function submitMockTest(auto) {
 
 function showMockResult(data) {
   stopMockTimer();
+  stopMockHeartbeat();
   state.mockSubmitted = true;
   $('#portal-rules').classList.add('hidden');
   $('#portal-test').classList.add('hidden');
@@ -2167,6 +2660,13 @@ function init() {
     $('#submit-test-btn').classList.remove('hidden');
   });
   on('confirm-submit-btn', 'click', () => submitTest(false));
+  on('flag-q-btn', 'click', () => toggleFlag('contest'));
+  on('resume-test-btn', 'click', handleResumeTest);
+  on('resume-mock-btn', 'click', handleResumeMockTest);
+  on('scratchpad-toggle', 'click', () => toggleScratchpad('contest'));
+  on('scratchpad-pen', 'click', () => setScratchTool('contest', false));
+  on('scratchpad-eraser', 'click', () => setScratchTool('contest', true));
+  on('scratchpad-clear', 'click', () => clearScratchpad('contest', false));
 
   // Mock tests
   on('mock-prev-q-btn', 'click', () => {
@@ -2184,6 +2684,11 @@ function init() {
     $('#mock-submit-test-btn').classList.remove('hidden');
   });
   on('mock-confirm-submit-btn', 'click', () => submitMockTest(false));
+  on('mock-flag-q-btn', 'click', () => toggleFlag('mock'));
+  on('mock-scratchpad-toggle', 'click', () => toggleScratchpad('mock'));
+  on('mock-scratchpad-pen', 'click', () => setScratchTool('mock', false));
+  on('mock-scratchpad-eraser', 'click', () => setScratchTool('mock', true));
+  on('mock-scratchpad-clear', 'click', () => clearScratchpad('mock', false));
   on('mock-back-btn', 'click', () => { portalShowRules(); loadMyMocks(); });
   on('mock-retake-btn', 'click', () => {
     if (state.mockTest) startMockTest(state.mockTest.mockTestId);
@@ -2232,7 +2737,495 @@ function init() {
   loadPublicStandings();
   loadMockShop();
   loadShop();
+  setupScratchpad('contest');
+  setupScratchpad('mock');
   restorePortalSession();
 }
 
 document.addEventListener('DOMContentLoaded', init);
+
+/* ================= Problem of the Week (Feature 5) =================
+   Client for GET /api/potw, POST /api/potw/submit,
+   GET /api/potw/leaderboard, GET /api/potw/champions,
+   GET /api/potw/champion-preview, POST /api/potw/crown,
+   GET /api/potw/my-badge, and the totalXp field on /api/portal/me.
+   The server never returns correct_answer before or after a submit,
+   so the client marks only the student's own choice correct or wrong;
+   the solution text names the correct answer. KaTeX renders the
+   stored LaTeX as-is through \sqrt{...} with braces, so every square
+   root keeps its radical bar over the whole radicand. If KaTeX fails
+   to load, the LaTeX source stays visible and the page still works. */
+
+const POTW_LETTERS = ['A', 'B', 'C', 'D', 'E'];
+const potwState = { data: null, selected: null, answered: false, myAnswer: null, correct: false };
+
+/* Run KaTeX auto-render over $...$ and $$...$$ in one container.
+   Guarded: when the CDN scripts did not load, this is a no-op and the
+   LaTeX source the page already shows stays visible. */
+function potwRenderMath(root) {
+  if (!root || typeof window.renderMathInElement !== 'function') return;
+  try {
+    window.renderMathInElement(root, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false },
+      ],
+      throwOnError: false,
+    });
+  } catch (e) { /* leave the LaTeX source visible */ }
+}
+
+function potwPlain(text) {
+  return String(text || '').replace(/\$/g, '');
+}
+
+function potwTeaserText(text) {
+  const plain = potwPlain(text).replace(/\s+/g, ' ').trim();
+  if (plain.length <= 180) return plain;
+  const cut = plain.slice(0, 180);
+  const sp = cut.lastIndexOf(' ');
+  return (sp > 100 ? cut.slice(0, sp) : cut) + '...';
+}
+
+function potwDeadlineText(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+}
+
+/* ----- Problem of the Week page ----- */
+function potwShowSolution(solution) {
+  const box = $('#potw-solution');
+  if (!box) return;
+  box.innerHTML = '';
+  String(solution || '').split(/\n\s*\n/).forEach((para) => {
+    const p = document.createElement('p');
+    p.innerHTML = para;
+    box.appendChild(p);
+  });
+  potwRenderMath(box);
+}
+
+function potwShowResult(correct, xpEarned, totalXp) {
+  const wrap = $('#potw-result');
+  if (!wrap) return;
+  wrap.classList.remove('hidden');
+  const okBox = $('#potw-result-correct');
+  const badBox = $('#potw-result-wrong');
+  if (okBox) okBox.classList.toggle('hidden', !correct);
+  if (badBox) badBox.classList.toggle('hidden', !!correct);
+  const xpLine = $('#potw-result-xp');
+  if (xpLine) {
+    xpLine.textContent = 'You earned ' + (xpEarned == null ? (correct ? 10 : 0) : xpEarned) + ' XP this week.'
+      + (totalXp != null ? ' Your total XP is now ' + totalXp + '.' : '');
+  }
+}
+
+function potwMarkOptions() {
+  const box = $('#potw-options');
+  if (!box) return;
+  Array.from(box.querySelectorAll('.opt')).forEach((btn) => {
+    const letter = btn.getAttribute('data-potw-letter');
+    btn.disabled = true;
+    if (letter && letter === potwState.myAnswer) {
+      btn.classList.add(potwState.correct ? 'correct' : 'wrong');
+    }
+  });
+}
+
+function potwRenderProblem(data) {
+  potwState.data = data;
+  const weekLine = $('#potw-week-line');
+  if (weekLine) {
+    weekLine.textContent = data.weekStart
+      ? 'Week of ' + fmtLong(data.weekStart) + '. Answers close ' + potwDeadlineText(data.deadline) + '.'
+      : '';
+  }
+  const xpLine = $('#potw-xp-line');
+  if (xpLine) {
+    xpLine.textContent = ('totalXp' in data) ? 'Your total XP: ' + (data.totalXp || 0) : '';
+  }
+  const promptEl = $('#potw-prompt');
+  const optionsBox = $('#potw-options');
+  const submitBtn = $('#potw-submit-btn');
+  const signin = $('#potw-signin');
+  if (!promptEl || !optionsBox) return;
+  if (!data.prompt || !(data.options || []).length) {
+    promptEl.textContent = 'The next problem arrives Monday.';
+    optionsBox.innerHTML = '';
+    if (submitBtn) submitBtn.hidden = true;
+    return;
+  }
+  promptEl.textContent = data.prompt;
+  potwRenderMath(promptEl);
+  optionsBox.innerHTML = '';
+  potwState.selected = null;
+  (data.options || []).forEach((opt, i) => {
+    const letter = POTW_LETTERS[i] || String(i + 1);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt';
+    b.setAttribute('data-potw-letter', letter);
+    const key = document.createElement('span');
+    key.className = 'opt-key';
+    key.textContent = letter;
+    const val = document.createElement('span');
+    val.textContent = opt;
+    b.appendChild(key);
+    b.appendChild(val);
+    b.addEventListener('click', () => {
+      if (potwState.answered) return;
+      potwState.selected = letter;
+      Array.from(optionsBox.querySelectorAll('.opt')).forEach((x) => x.classList.remove('selected'));
+      b.classList.add('selected');
+      const err = $('#potw-error');
+      if (err) err.textContent = '';
+    });
+    optionsBox.appendChild(b);
+  });
+  potwRenderMath(optionsBox);
+  const loggedIn = ('totalXp' in data);
+  if (submitBtn) submitBtn.hidden = !loggedIn || !!data.alreadyAnswered;
+  if (signin) signin.hidden = loggedIn;
+  if (data.alreadyAnswered) {
+    potwState.answered = true;
+    potwState.myAnswer = data.myAnswer || null;
+    potwState.correct = !!data.correct;
+    potwMarkOptions();
+    potwShowResult(!!data.correct, data.correct ? 10 : 0, data.totalXp);
+    if (data.solution) potwShowSolution(data.solution);
+  }
+}
+
+async function potwSubmit() {
+  const err = $('#potw-error');
+  if (!potwState.selected) {
+    if (err) err.textContent = 'Pick an answer first.';
+    return;
+  }
+  const btn = $('#potw-submit-btn');
+  if (btn) btn.disabled = true;
+  try {
+    const { status, data } = await api('/api/potw/submit', {
+      method: 'POST',
+      body: JSON.stringify({ answer: potwState.selected }),
+    });
+    if (status === 401) {
+      if (err) err.textContent = 'Sign in to answer. Go to the testing portal to sign in, then come back here.';
+      if (btn) btn.disabled = false;
+      return;
+    }
+    if (status === 409) {
+      potwState.answered = true;
+      potwState.myAnswer = potwState.selected;
+      potwState.correct = !!data.correct;
+      potwMarkOptions();
+      potwShowResult(!!data.correct, data.xpEarned, null);
+      if (data.solution) potwShowSolution(data.solution);
+      if (err) err.textContent = 'You already answered this week, so this answer was not counted again.';
+      return;
+    }
+    if (!data || !data.ok) {
+      if (err) err.textContent = (data && data.error) || 'Could not submit your answer. Please try again.';
+      if (btn) btn.disabled = false;
+      return;
+    }
+    potwState.answered = true;
+    potwState.myAnswer = potwState.selected;
+    potwState.correct = !!data.correct;
+    potwMarkOptions();
+    potwShowResult(!!data.correct, data.xpEarned, data.totalXp);
+    if (data.solution) potwShowSolution(data.solution);
+    if (btn) btn.hidden = true;
+    const xpLine = $('#potw-xp-line');
+    if (xpLine && data.totalXp != null) xpLine.textContent = 'Your total XP: ' + data.totalXp;
+    loadPotwLeaderboard();
+  } catch (e) {
+    if (err) err.textContent = 'Could not submit your answer. Please try again.';
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function loadPotwLeaderboard() {
+  const allBody = $('#potw-board-alltime');
+  const weekBody = $('#potw-board-week');
+  if (!allBody && !weekBody) return;
+  try {
+    const { data } = await api('/api/potw/leaderboard');
+    const myRank = data.myRank != null ? data.myRank : null;
+    if (allBody) {
+      const rows = data.allTime || [];
+      allBody.innerHTML = rows.length ? '' : '<tr><td colspan="4" class="muted">No answers yet. Be the first to earn XP.</td></tr>';
+      rows.forEach((r) => {
+        const tr = document.createElement('tr');
+        if (myRank != null && r.rank === myRank) tr.className = 'potw-leader-me';
+        tr.innerHTML = '<td>' + r.rank + '</td><td>@' + esc(r.username) + '</td><td>' + r.totalXp + '</td><td>' + r.problemsCorrect + '</td>';
+        allBody.appendChild(tr);
+      });
+    }
+    if (weekBody) {
+      const rows = data.thisWeek || [];
+      weekBody.innerHTML = rows.length ? '' : '<tr><td colspan="4" class="muted">Nobody has answered this week yet.</td></tr>';
+      rows.forEach((r) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + r.rank + '</td><td>@' + esc(r.username) + '</td><td>' + r.xpEarned + '</td><td>' + (r.correct ? 'Correct' : 'Answered') + '</td>';
+        weekBody.appendChild(tr);
+      });
+    }
+    const mine = $('#potw-my-rank');
+    if (mine) {
+      if (myRank != null) {
+        mine.textContent = 'Your rank: ' + myRank + ' of all time, with ' + (data.myTotalXp || 0) + ' total XP and ' + (data.myProblemsCorrect || 0) + ' correct.';
+      } else if ('myRank' in data) {
+        mine.textContent = 'You have not answered a Problem of the Week yet. Your first correct answer puts you on the board.';
+      } else {
+        mine.textContent = '';
+      }
+    }
+  } catch (e) {
+    if (allBody) allBody.innerHTML = '<tr><td colspan="4" class="muted">Could not load the leaderboard.</td></tr>';
+    if (weekBody) weekBody.innerHTML = '<tr><td colspan="4" class="muted">Could not load the leaderboard.</td></tr>';
+  }
+}
+
+async function loadPotwPage() {
+  if (!$('#potw-prompt')) return;
+  try {
+    const { data } = await api('/api/potw');
+    potwRenderProblem(data || {});
+  } catch (e) {
+    const promptEl = $('#potw-prompt');
+    if (promptEl) promptEl.textContent = 'Could not load this week\u2019s problem. Please refresh the page.';
+  }
+  loadPotwLeaderboard();
+}
+
+/* ----- Homepage teaser ----- */
+async function loadPotwTeaser() {
+  const textEl = $('#potw-teaser-text');
+  if (!textEl) return;
+  try {
+    const { data } = await api('/api/potw');
+    if (data && data.prompt) {
+      textEl.textContent = potwTeaserText(data.prompt);
+      const weekEl = $('#potw-teaser-week');
+      if (weekEl && data.weekStart) weekEl.textContent = 'Week of ' + fmtLong(data.weekStart) + '. A correct answer earns 10 XP.';
+    } else {
+      textEl.textContent = 'One new problem every Monday, around mid AMC 10 to hard AMC 10 level. A correct answer earns 10 XP. The next problem arrives Monday.';
+    }
+  } catch (e) { /* teaser keeps its fallback text */ }
+}
+
+/* ----- Hall of Fame ----- */
+async function loadHallOfFame() {
+  const champBody = $('#hof-champions');
+  if (!champBody) return;
+  try {
+    const { data } = await api('/api/potw/champions');
+    const champions = data.champions || [];
+    const emptyNote = $('#hof-empty-note');
+    if (emptyNote) emptyNote.hidden = champions.length > 0;
+    champBody.innerHTML = champions.length ? '' : '<tr><td colspan="4" class="muted">No champion has been crowned yet.</td></tr>';
+    champions.forEach((c) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + esc(c.year) + '</td><td>' + esc(c.name) + '</td><td>@' + esc(c.username) + '</td><td>' + c.totalXp + '</td>';
+      champBody.appendChild(tr);
+    });
+    const leaderBody = $('#hof-leaders');
+    if (leaderBody) {
+      const leaders = data.currentYearLeaders || [];
+      leaderBody.innerHTML = leaders.length ? '' : '<tr><td colspan="4" class="muted">No answers this year yet.</td></tr>';
+      leaders.forEach((l, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + (i + 1) + '</td><td>@' + esc(l.username) + '</td><td>' + esc(l.name) + '</td><td>' + l.totalXp + '</td>';
+        leaderBody.appendChild(tr);
+      });
+    }
+  } catch (e) {
+    champBody.innerHTML = '<tr><td colspan="4" class="muted">Could not load the champions.</td></tr>';
+  }
+}
+
+/* ----- Champion badge page ----- */
+function potwBadgeSpiral() {
+  const svg = $('#potw-badge-spiral');
+  if (!svg) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const primes = new Set([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59]);
+  for (let i = 1; i <= 60; i++) {
+    const angle = i * 2.39996;
+    const r = 5 + Math.sqrt(i) * 6.4;
+    const cx = 60 + r * Math.cos(angle);
+    const cy = 60 + r * Math.sin(angle);
+    const dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('cx', cx.toFixed(1));
+    dot.setAttribute('cy', cy.toFixed(1));
+    dot.setAttribute('r', primes.has(i) ? '3.4' : '2.2');
+    dot.setAttribute('fill', primes.has(i) ? '#C6F24E' : '#3A4A63');
+    svg.appendChild(dot);
+  }
+}
+
+async function loadPotwBadge() {
+  const badge = $('#potw-badge');
+  if (!badge) return;
+  const status = $('#potw-badge-status');
+  try {
+    const { status: httpStatus, data } = await api('/api/potw/my-badge');
+    if (httpStatus === 401 || !data || !data.ok) {
+      if (status) status.textContent = 'Sign in to see your badge. Go to the testing portal to sign in, then come back here.';
+      return;
+    }
+    if (!data.isChampion || !data.champion) {
+      if (status) status.textContent = 'You are not a published Problem of the Week champion yet. Champions are crowned by the organizer after each full year of weekly problems, and the badge appears here only after crowning.';
+      return;
+    }
+    const c = data.champion;
+    if (status) status.textContent = '';
+    $('#potw-badge-name').textContent = c.name;
+    $('#potw-badge-year').textContent = c.year;
+    $('#potw-badge-xp').textContent = c.totalXp + ' total XP in ' + c.year;
+    badge.classList.remove('hidden');
+    const actions = $('#potw-badge-actions');
+    if (actions) actions.hidden = false;
+    potwBadgeSpiral();
+  } catch (e) {
+    if (status) status.textContent = 'Could not load your badge. Please refresh the page.';
+  }
+}
+
+/* ----- Portal: XP line and badge link ----- */
+async function fillPortalPotw() {
+  const xpEl = $('#portal-xp');
+  const slot = $('#potw-badge-slot');
+  if (!xpEl && !slot) return;
+  const main = $('#portal-main');
+  if (main && main.classList.contains('hidden')) return;
+  try {
+    const { data } = await api('/api/portal/me');
+    if (xpEl && data && typeof data.totalXp === 'number') {
+      xpEl.textContent = 'Your XP: ' + data.totalXp;
+    }
+  } catch (e) { /* not signed in; leave the XP line blank */ }
+  if (slot) {
+    try {
+      const { data } = await api('/api/potw/my-badge');
+      if (data && data.isChampion && data.champion) {
+        slot.innerHTML = '';
+        const a = document.createElement('a');
+        a.href = '/potw-badge.html';
+        a.textContent = 'View your ' + data.champion.year + ' Problem of the Week Champion badge';
+        slot.appendChild(a);
+      } else {
+        slot.innerHTML = '';
+      }
+    } catch (e) { /* not signed in or no badge; leave the slot blank */ }
+  }
+}
+
+/* ----- Organizer crowning (index.html organizer view, Settings tab) -----
+   Auth reuses the existing organizer pattern exactly: the organizer signs
+   in with the organizer password (POST /api/organizer/login), which sets
+   req.session.organizer on the session cookie. Preview and crown calls
+   go through the same api() helper, so the same cookie is sent, and the
+   server's requireOrganizer check (401 without it) is the only gate.
+   No new auth scheme, no token in the page. Crowning never happens
+   automatically; only the Publish button below calls POST /api/potw/crown. */
+function potwCrownYear() {
+  const input = $('#potw-crown-year');
+  const year = String(input ? input.value : '').trim();
+  return /^\d{4}$/.test(year) ? year : '';
+}
+
+function potwCrownError(msg) {
+  const err = $('#potw-crown-error');
+  if (err) {
+    err.textContent = msg || '';
+    err.classList.toggle('show', !!msg);
+  }
+}
+
+async function potwCrownPreview() {
+  const year = potwCrownYear();
+  const preview = $('#potw-crown-preview');
+  const msg = $('#potw-crown-msg');
+  if (msg) msg.textContent = '';
+  if (!year) { potwCrownError('Enter a four digit year, like 2027.'); return; }
+  potwCrownError('');
+  if (preview) preview.textContent = 'Loading preview…';
+  try {
+    const { status, data } = await api('/api/potw/champion-preview?year=' + encodeURIComponent(year));
+    if (status === 401) {
+      if (preview) preview.textContent = '';
+      potwCrownError('Sign in as the organizer first.');
+      return;
+    }
+    if (!data || !data.ok) {
+      if (preview) preview.textContent = '';
+      potwCrownError((data && data.error) || 'Could not preview a champion for that year.');
+      return;
+    }
+    if (preview) {
+      preview.textContent = 'Computed champion for ' + data.year + ': ' + data.name + ' (@' + data.username + '), '
+        + data.totalXp + ' total XP across ' + data.weeks + ' correct weeks. Nothing is published yet.';
+    }
+  } catch (e) {
+    if (preview) preview.textContent = '';
+    potwCrownError('Could not preview a champion for that year.');
+  }
+}
+
+async function potwCrownPublish() {
+  const year = potwCrownYear();
+  const msg = $('#potw-crown-msg');
+  const preview = $('#potw-crown-preview');
+  if (msg) msg.textContent = '';
+  if (!year) { potwCrownError('Enter a four digit year, like 2027.'); return; }
+  potwCrownError('');
+  try {
+    const { status, data } = await api('/api/potw/crown', {
+      method: 'POST',
+      body: JSON.stringify({ year }),
+    });
+    if (status === 401) { potwCrownError('Sign in as the organizer first.'); return; }
+    if (!data || !data.ok) {
+      potwCrownError((data && data.error) || 'Could not crown a champion for that year.');
+      return;
+    }
+    const c = data.champion;
+    if (preview) preview.textContent = '';
+    if (msg) {
+      msg.textContent = 'Published. The ' + c.year + ' Problem of the Week Champion is ' + c.name + ' (@' + c.username + '), '
+        + c.totalXp + ' total XP. The champion now appears in the Hall of Fame and can print the badge from the portal.';
+    }
+  } catch (e) {
+    potwCrownError('Could not crown a champion for that year.');
+  }
+}
+
+function initPotwCrown() {
+  const yearInput = $('#potw-crown-year');
+  if (!yearInput) return;
+  yearInput.value = String(new Date().getFullYear() - 1);
+  on('potw-crown-preview-btn', 'click', potwCrownPreview);
+  on('potw-crown-publish-btn', 'click', potwCrownPublish);
+}
+
+/* ----- POTW wiring (own DOMContentLoaded listener, after init) ----- */
+function initPotw() {
+  on('potw-submit-btn', 'click', potwSubmit);
+  on('potw-badge-print-btn', 'click', () => window.print());
+  loadPotwPage();
+  loadPotwTeaser();
+  loadHallOfFame();
+  loadPotwBadge();
+  initPotwCrown();
+  fillPortalPotw();
+  const main = $('#portal-main');
+  if (main && window.MutationObserver) {
+    new MutationObserver(() => fillPortalPotw()).observe(main, { attributes: true, attributeFilter: ['class'] });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initPotw);
