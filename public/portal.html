@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Testing portal — Primi Math</title>
+<meta name="description" content="Primi Math is a free quarterly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a quarter.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Primi Math">
+<meta property="og:title" content="Testing portal — Primi Math">
+<meta property="og:description" content="Primi Math is a free quarterly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a quarter. Free for every student.">
+<meta property="og:url" content="https://primimath.com/portal.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Testing portal — Primi Math">
+<meta name="twitter:description" content="Primi Math is a free quarterly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a quarter. Free for every student.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Primi Math","url":"https://primimath.com/portal.html","description":"A free quarterly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a quarter."}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="portal">
+
+  <div class="sticky-head">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="wordmark" href="/">PRIMI <span class="accent">MATH</span>™</a>
+      <div class="topbar-right">
+        <div class="chip" id="top-chip">Loading next contest…</div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark mode">☀ Light</button>
+      </div>
+    </div>
+  </header>
+  <nav class="site-nav" aria-label="Site sections">
+    <div class="nav-inner">
+      <a class="nav-link" href="/">Home</a>
+      <a class="nav-link" href="/contest.html">Contest</a>
+      <a class="nav-link" href="/practice.html">Practice</a>
+      <a class="nav-link" href="/mock-tests.html">Mock Tests</a>
+      <a class="nav-link" href="/shop.html">Shop</a>
+      <a class="nav-link" href="/prizes.html">Prizes</a>
+      <a class="nav-link" href="/results.html">Results</a>
+      <a class="nav-link" href="/faq.html">FAQ</a>
+      <div class="nav-actions">
+        <a class="btn small" href="/register.html">Register</a>
+        <a class="btn ghost small active" href="/portal.html" aria-current="page">Testing portal</a>
+      </div>
+    </div>
+  </nav>
+  </div>
+
+  <main>
+<section class="block" id="portal">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">Testing portal</h2>
+          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Testing portal section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="sec-body">
+        <p class="sec-sub">Sign in with the username and password you chose when you registered.</p>
+
+        <div class="portal-box" id="portal-box">
+          <!-- Login state -->
+          <div id="portal-login">
+            <form id="portal-login-form" novalidate>
+              <div class="form-error" id="portal-login-error" role="alert"></div>
+              <div class="field">
+                <label for="portal-username">Username</label>
+                <input type="text" id="portal-username" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Your portal username">
+              </div>
+              <div class="field">
+                <label for="portal-password">Password</label>
+                <input type="password" id="portal-password" autocomplete="current-password" placeholder="Your password">
+              </div>
+              <button type="submit" class="btn block">Sign in</button>
+            </form>
+            <p class="muted small" style="margin-top:12px">
+              <a href="#" id="forgot-username-link">Forgot username?</a> &middot;
+              <a href="#" id="forgot-password-link">Forgot password?</a>
+            </p>
+            <div class="hidden" id="forgot-box" style="margin-top:12px">
+              <div class="field">
+                <label for="forgot-email">Parent / guardian email</label>
+                <input type="email" id="forgot-email" autocomplete="email" placeholder="parent@example.com">
+              </div>
+              <button type="button" class="btn dark block" id="forgot-submit">Send</button>
+              <p class="muted small" id="forgot-note"></p>
+            </div>
+          </div>
+
+          <!-- Logged-in: rules / waiting / test / result -->
+          <div id="portal-main" class="hidden">
+            <div class="portal-head">
+              <div>
+                <h3 id="portal-welcome">Welcome</h3>
+                <p class="muted small" id="portal-student-line"></p>
+              </div>
+              <button type="button" class="link-btn" id="portal-logout">Sign out</button>
+            </div>
+
+            <!-- Rules -->
+            <div id="portal-rules">
+              <div class="notice hidden" id="portal-opens-notice"></div>
+              <div class="notice hidden" id="portal-register-notice">
+                <strong>You are not registered for the <span id="portal-register-date"></span> contest yet.</strong>
+                <button type="button" class="btn" id="register-contest-btn">Register for this contest, free</button>
+                <span class="muted small" id="register-contest-note"></span>
+              </div>
+              <div class="notice hidden" id="portal-confirm-notice">
+                <strong>Your parent hasn&rsquo;t confirmed their email yet.</strong> You can sign in and use practice tests, but you cannot start the contest test until they click the confirmation link we emailed them.
+                <button type="button" class="btn dark" id="resend-confirm-btn">Resend confirmation email</button>
+                <span class="muted small" id="resend-confirm-note"></span>
+              </div>
+              <div class="rules">
+                <h4>How the test works</h4>
+                <ul>
+                  <li>15 multiple-choice questions, 30 minutes.</li>
+                  <li>Move freely between questions, use Previous, Next, or the question navigator.</li>
+                  <li>Your answers autosave every time you pick an option.</li>
+                  <li>The test submits automatically when the timer reaches zero.</li>
+                </ul>
+                <h4>Scoring and ties</h4>
+                <ul>
+                  <li>Your score is the number of questions you answer correctly, out of 15.</li>
+                  <li>Score comes first. The fastest submission time breaks ties within your division.</li>
+                  <li>An exact tie on score and time shares the place.</li>
+                </ul>
+                <h4>Fair-play rules</h4>
+                <ul>
+                  <li><strong>No calculators of any kind.</strong></li>
+                  <li><strong>No switching tabs or apps.</strong></li>
+                  <li><strong>No losing focus</strong>, keep this window in front for the whole test.</li>
+                  <li><strong>No copying or pasting.</strong></li>
+                  <li><strong>No DevTools.</strong></li>
+                  <li>A tab switch or focus loss means <strong>NO PRIZES</strong>, and the organizer is notified.</li>
+                </ul>
+                <div class="notice lime"><strong>Before you start:</strong> close all other tabs, silence notifications, and use full-screen. Keep this window in front for the whole test, do not click outside it.</div>
+                <div class="notice"><strong>If your page refreshes or your Wi-Fi drops:</strong> refreshing does NOT count as cheating. Sign back in and you will pick up where you left off, your saved answers stay, and the 30-minute clock keeps running from when you started. If your Wi-Fi drops, the clock keeps running, and any answer you clicked while offline may not have saved, reconnect and re-click it before submitting.</div>
+              </div>
+              <label class="check-row">
+                <input type="checkbox" id="rules-agree">
+                <span>I have read the rules and I agree to follow them.</span>
+              </label>
+              <button type="button" class="btn block" id="start-test-btn" disabled>Start test</button>
+              <p class="form-error" id="start-test-error" role="alert"></p>
+            </div>
+
+            <!-- Test -->
+            <div id="portal-test" class="hidden">
+              <div class="notice red hidden" id="cheat-banner"><strong>NO PRIZES: a tab switch or focus loss was recorded.</strong> Your score still counts, but you are not eligible for prizes in this contest. The organizer has been notified.</div>
+              <div class="test-topbar">
+                <div>
+                  <div class="test-timer-label">Time remaining</div>
+                  <div class="test-timer" id="test-timer">30:00</div>
+                </div>
+                <div style="text-align:right">
+                  <div class="test-timer-label">Answered</div>
+                  <div class="test-timer" id="test-answered" style="font-size:1.2rem">0 / 15</div>
+                </div>
+              </div>
+              <div class="nav-grid" id="question-nav" role="navigation" aria-label="Questions"></div>
+              <div class="q-card" id="question-card">
+                <div class="q-num" id="q-num">Question 1 of 15</div>
+                <div class="q-prompt" id="q-prompt"></div>
+                <div class="q-diagram" id="q-diagram" hidden><img id="q-diagram-img" alt="Figure for this question"></div>
+                <div id="q-options"></div>
+              </div>
+              <div class="test-nav">
+                <button type="button" class="btn dark" id="prev-q-btn">← Previous</button>
+                <span class="autosave-note" id="autosave-note">Answers save automatically.</span>
+                <button type="button" class="btn dark" id="next-q-btn">Next →</button>
+              </div>
+              <div class="submit-row">
+                <button type="button" class="btn block" id="submit-test-btn">Submit test</button>
+                <div class="confirm-box hidden" id="submit-confirm">
+                  <p><strong>Submit your test now?</strong> You cannot change answers after submitting. Unanswered questions count as incorrect.</p>
+                  <div class="confirm-actions">
+                    <button type="button" class="btn" id="confirm-submit-btn">Yes, submit my test</button>
+                    <button type="button" class="btn ghost" id="cancel-submit-btn">Keep working</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Result -->
+            <div id="portal-result" class="hidden">
+              <h3>Your result</h3>
+              <div class="result-score mt"><span id="result-score">0</span><small> / 15</small></div>
+              <p class="result-meta">Submission time: <strong id="result-time">0</strong></p>
+              <div class="notice red hidden" id="result-noprizes"><strong>NO PRIZES: a tab switch or focus loss was recorded during your test.</strong> Your score stands, but you are not eligible for prizes in this contest.</div>
+              <div class="notice lime hidden" id="result-ok"><strong>Results stand, standings are posted after the contest.</strong></div>
+              <div class="cert-box" id="result-cert">
+                <h4>Your certificate</h4>
+                <p>Every participant gets a certificate with their full name on it. Print it or save it as a PDF.</p>
+                <a class="btn" href="/certificate.html" target="_blank" rel="noopener">View / download my certificate</a>
+              </div>
+            </div>
+
+            <!-- My mock tests -->
+            <div id="portal-mocks" class="hidden">
+              <h3 class="mt">My mock tests</h3>
+              <div class="notice red hidden" id="mock-expired-notice" role="alert"></div>
+              <p class="muted small">Practice tests you own. Take them any time while your access lasts, your score and the correct answers are shown after each attempt.</p>
+              <div id="my-mocks-list"><p class="muted">Loading your mock tests…</p></div>
+              <p class="mt"><a href="/mock-tests.html">Browse all 20 mock tests, $2.99 each, or $25 per division's 10 tests</a></p>
+            </div>
+
+            <!-- My shop downloads -->
+            <div id="portal-shop" class="hidden">
+              <h3 class="mt">My shop downloads</h3>
+              <p class="muted small">Files you own from the shop. Yours to keep, download them any time.</p>
+              <div id="my-shop-list"><p class="muted">Loading your shop downloads…</p></div>
+              <p class="mt"><a href="/shop.html">Browse the shop</a></p>
+            </div>
+
+            <!-- Mock test -->
+            <div id="portal-mock-test" class="hidden">
+              <div class="notice lime"><strong>Practice mode.</strong> No prizes, no penalties, just you and the problems. Your score and the correct answers are shown when you submit.</div>
+              <div class="test-topbar">
+                <div>
+                  <div class="test-timer-label">Time remaining</div>
+                  <div class="test-timer" id="mock-timer">30:00</div>
+                </div>
+                <div style="text-align:right">
+                  <div class="test-timer-label">Answered</div>
+                  <div class="test-timer" id="mock-answered" style="font-size:1.2rem">0 / 15</div>
+                </div>
+              </div>
+              <div class="nav-grid" id="mock-nav" role="navigation" aria-label="Questions"></div>
+              <div class="q-card" id="mock-question-card">
+                <div class="q-num" id="mock-q-num">Question 1 of 15</div>
+                <div class="q-prompt" id="mock-q-prompt"></div>
+                <div class="q-diagram" id="mock-q-diagram" hidden><img id="mock-q-diagram-img" alt="Figure for this question"></div>
+                <div id="mock-q-options"></div>
+              </div>
+              <div class="test-nav">
+                <button type="button" class="btn dark" id="mock-prev-q-btn">← Previous</button>
+                <span class="autosave-note" id="mock-autosave-note">Answers save automatically.</span>
+                <button type="button" class="btn dark" id="mock-next-q-btn">Next →</button>
+              </div>
+              <div class="submit-row">
+                <button type="button" class="btn block" id="mock-submit-test-btn">Submit mock test</button>
+                <div class="confirm-box hidden" id="mock-submit-confirm">
+                  <p><strong>Submit your mock test now?</strong> You cannot change answers after submitting. Unanswered questions count as incorrect. Your score and the correct answers will be shown right away.</p>
+                  <div class="confirm-actions">
+                    <button type="button" class="btn" id="mock-confirm-submit-btn">Yes, submit my test</button>
+                    <button type="button" class="btn ghost" id="mock-cancel-submit-btn">Keep working</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mock result -->
+            <div id="portal-mock-result" class="hidden">
+              <h3 id="mock-result-title">Your mock test result</h3>
+              <div class="result-score mt"><span id="mock-result-score">0</span><small> / 15</small></div>
+              <p class="result-meta">Submission time: <strong id="mock-result-time">0</strong> · Attempts on this test: <strong id="mock-result-attempts">0</strong></p>
+              <div id="mock-review"></div>
+              <div class="test-nav mt">
+                <button type="button" class="btn dark" id="mock-back-btn">Back to my mock tests</button>
+                <button type="button" class="btn" id="mock-retake-btn">Retake this test</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <div class="foot-wordmark"><a href="/">PRIMI <span class="accent">MATH</span>™</a></div>
+      <p class="foot-contact">Questions? Contact us at <a href="mailto:help@primimath.com">help@primimath.com</a></p>
+      <p class="foot-contact"><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/faq.html">FAQ</a></p>
+      <p class="foot-contact">© 2026 Primi Math™. All rights reserved.</p>
+    </div>
+  </footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

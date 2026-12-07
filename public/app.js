@@ -5,6 +5,7 @@
 
 const $ = (sel, root) => (root || document).querySelector(sel);
 const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
 
 const DRAFT_KEY = 'ptm-register-draft';
 const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
@@ -104,9 +105,12 @@ function fmtAccessDate(iso) {
 }
 
 function showView(name) {
-  $('#view-landing').classList.toggle('hidden', name !== 'landing');
-  $('#view-org-login').classList.toggle('hidden', name !== 'org-login');
-  $('#view-organizer').classList.toggle('hidden', name !== 'organizer');
+  const landing = $('#view-landing');
+  const orgLogin = $('#view-org-login');
+  const organizer = $('#view-organizer');
+  if (landing) landing.classList.toggle('hidden', name !== 'landing');
+  if (orgLogin) orgLogin.classList.toggle('hidden', name !== 'org-login');
+  if (organizer) organizer.classList.toggle('hidden', name !== 'organizer');
   window.scrollTo(0, 0);
 }
 
@@ -122,15 +126,19 @@ async function loadSettings() {
   if (!data || !data.contestDate) return;
   state.settings = data;
 
-  $('#top-chip').textContent = 'Next contest · ' + fmtLong(data.contestDate);
-  $('#register-heading').textContent = 'Register for ' + fmtLong(data.contestDate);
+  const topChip = $('#top-chip');
+  if (topChip) topChip.textContent = 'Next contest · ' + fmtLong(data.contestDate);
+  const regHeading = $('#register-heading');
+  if (regHeading) regHeading.textContent = 'Register for ' + fmtLong(data.contestDate);
 
   const ann = (data.announcement || '').trim();
+  const annText = $('#announcement-text');
+  const annBox = $('#announcement');
   if (ann) {
-    $('#announcement-text').textContent = ann;
-    $('#announcement').classList.remove('hidden');
-  } else {
-    $('#announcement').classList.add('hidden');
+    if (annText) annText.textContent = ann;
+    if (annBox) annBox.classList.remove('hidden');
+  } else if (annBox) {
+    annBox.classList.add('hidden');
   }
 
   renderSchedule();
@@ -141,6 +149,7 @@ async function loadSettings() {
 
 function startCountdown() {
   if (!state.settings || !state.settings.contestDate) return;
+  if (!$('#cd-days')) return;
   const target = new Date(state.settings.contestDate + 'T00:00:00');
   const note = $('#countdown-note');
   const chip = $('#top-chip');
@@ -204,6 +213,7 @@ function upcomingContestDates(count) {
 
 function renderSchedule() {
   const list = $('#schedule-list');
+  if (!list) return;
   const dates = upcomingContestDates(10);
   const nextDate = state.settings ? state.settings.contestDate : null;
   list.innerHTML = dates.map((d) => {
@@ -235,6 +245,7 @@ function saveDraft() {
 }
 
 function restoreDraft() {
+  if (!$('#register-form')) return;
   const d = readDraft();
   if (d.studentName) $('#reg-name').value = d.studentName;
   if (d.parentEmail) $('#reg-parent-email').value = d.parentEmail;
@@ -505,6 +516,7 @@ async function handleResendConfirm() {
 
 function updatePortalOpensNotice() {
   const notice = $('#portal-opens-notice');
+  if (!notice) return;
   if (!state.settings) return;
   const open = !!state.settings.testOpen;
   if (open) {
@@ -518,7 +530,9 @@ function updatePortalOpensNotice() {
 
 function updateStartButton() {
   const btn = $('#start-test-btn');
-  const agreed = $('#rules-agree').checked;
+  const agreeEl = $('#rules-agree');
+  if (!btn || !agreeEl) return;
+  const agreed = agreeEl.checked;
   const open = !!(state.settings && state.settings.testOpen);
   const registered = !!(state.portalStudent && state.portalStudent.registeredForContest);
   const confirmed = !!(state.portalStudent && state.portalStudent.parentEmailConfirmed);
@@ -597,6 +611,7 @@ function enterPortal(student, test) {
 }
 
 async function restorePortalSession() {
+  if (!$('#portal-main')) return;
   try {
     const { data } = await api('/api/portal/me');
     if (data && (data.student || data.ok)) {
@@ -1513,6 +1528,7 @@ function showMockResult(data) {
 /* ---------- public standings ---------- */
 async function loadPublicStandings() {
   const wrap = $('#public-standings');
+  if (!wrap) return;
   try {
     const { data } = await api('/api/standings');
     if (!data || !data.ok) { wrap.innerHTML = '<p class="muted">Could not load standings.</p>'; return; }
@@ -2087,7 +2103,7 @@ function initSiteNav() {
 
   // Collapsible landing sections: the heading row toggles, the button
   // is the accessible control and shows the state.
-  $$('#view-landing section.block').forEach((section) => {
+  $$('main section.block').forEach((section) => {
     const head = $('.sec-head', section);
     const btn = $('.sec-toggle', section);
     if (!head || !btn) return;
@@ -2120,66 +2136,63 @@ function init() {
   // Registration draft
   restoreDraft();
   ['reg-name', 'reg-parent-email', 'reg-birthdate', 'reg-school', 'reg-country', 'reg-state', 'reg-username'].forEach((id) => {
-    document.getElementById(id).addEventListener('input', saveDraft);
+    on(id, 'input', saveDraft);
   });
   $$('input[name="grade"]').forEach((r) => r.addEventListener('change', saveDraft));
-  $('#register-form').addEventListener('submit', handleRegisterSubmit);
-  $('#goto-portal-btn').addEventListener('click', () => {
-    document.getElementById('portal').scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => $('#portal-username').focus(), 600);
-  });
+  on('register-form', 'submit', handleRegisterSubmit);
+  on('goto-portal-btn', 'click', () => { window.location.href = '/portal.html'; });
 
   // Portal
-  $('#portal-login-form').addEventListener('submit', handlePortalLogin);
-  $('#forgot-username-link').addEventListener('click', (e) => { e.preventDefault(); showForgot('username'); });
-  $('#forgot-password-link').addEventListener('click', (e) => { e.preventDefault(); showForgot('password'); });
-  $('#forgot-submit').addEventListener('click', handleForgotSubmit);
-  $('#register-contest-btn').addEventListener('click', handleRegisterContest);
-  $('#resend-confirm-btn').addEventListener('click', handleResendConfirm);
-  $('#portal-logout').addEventListener('click', handlePortalLogout);
-  $('#rules-agree').addEventListener('change', updateStartButton);
-  $('#start-test-btn').addEventListener('click', handleStartTest);
-  $('#prev-q-btn').addEventListener('click', () => {
+  on('portal-login-form', 'submit', handlePortalLogin);
+  on('forgot-username-link', 'click', (e) => { e.preventDefault(); showForgot('username'); });
+  on('forgot-password-link', 'click', (e) => { e.preventDefault(); showForgot('password'); });
+  on('forgot-submit', 'click', handleForgotSubmit);
+  on('register-contest-btn', 'click', handleRegisterContest);
+  on('resend-confirm-btn', 'click', handleResendConfirm);
+  on('portal-logout', 'click', handlePortalLogout);
+  on('rules-agree', 'change', updateStartButton);
+  on('start-test-btn', 'click', handleStartTest);
+  on('prev-q-btn', 'click', () => {
     if (state.testIndex > 0) { state.testIndex -= 1; renderQuestion(); }
   });
-  $('#next-q-btn').addEventListener('click', () => {
+  on('next-q-btn', 'click', () => {
     if (state.test && state.testIndex < state.test.problems.length - 1) { state.testIndex += 1; renderQuestion(); }
   });
-  $('#submit-test-btn').addEventListener('click', () => {
+  on('submit-test-btn', 'click', () => {
     $('#submit-confirm').classList.remove('hidden');
     $('#submit-test-btn').classList.add('hidden');
   });
-  $('#cancel-submit-btn').addEventListener('click', () => {
+  on('cancel-submit-btn', 'click', () => {
     $('#submit-confirm').classList.add('hidden');
     $('#submit-test-btn').classList.remove('hidden');
   });
-  $('#confirm-submit-btn').addEventListener('click', () => submitTest(false));
+  on('confirm-submit-btn', 'click', () => submitTest(false));
 
   // Mock tests
-  $('#mock-prev-q-btn').addEventListener('click', () => {
+  on('mock-prev-q-btn', 'click', () => {
     if (state.mockTestIndex > 0) { state.mockTestIndex -= 1; renderMockQuestion(); }
   });
-  $('#mock-next-q-btn').addEventListener('click', () => {
+  on('mock-next-q-btn', 'click', () => {
     if (state.mockTest && state.mockTestIndex < state.mockTest.problems.length - 1) { state.mockTestIndex += 1; renderMockQuestion(); }
   });
-  $('#mock-submit-test-btn').addEventListener('click', () => {
+  on('mock-submit-test-btn', 'click', () => {
     $('#mock-submit-confirm').classList.remove('hidden');
     $('#mock-submit-test-btn').classList.add('hidden');
   });
-  $('#mock-cancel-submit-btn').addEventListener('click', () => {
+  on('mock-cancel-submit-btn', 'click', () => {
     $('#mock-submit-confirm').classList.add('hidden');
     $('#mock-submit-test-btn').classList.remove('hidden');
   });
-  $('#mock-confirm-submit-btn').addEventListener('click', () => submitMockTest(false));
-  $('#mock-back-btn').addEventListener('click', () => { portalShowRules(); loadMyMocks(); });
-  $('#mock-retake-btn').addEventListener('click', () => {
+  on('mock-confirm-submit-btn', 'click', () => submitMockTest(false));
+  on('mock-back-btn', 'click', () => { portalShowRules(); loadMyMocks(); });
+  on('mock-retake-btn', 'click', () => {
     if (state.mockTest) startMockTest(state.mockTest.mockTestId);
   });
 
   // Organizer trigger (footer wordmark)
-  $('#primi-trigger').addEventListener('click', openOrganizer);
-  $('#org-login-cancel').addEventListener('click', () => showView('landing'));
-  $('#org-login-form').addEventListener('submit', async (event) => {
+  on('primi-trigger', 'click', openOrganizer);
+  on('org-login-cancel', 'click', () => showView('landing'));
+  on('org-login-form', 'submit', async (event) => {
     event.preventDefault();
     const errBox = $('#org-login-error');
     errBox.textContent = '';
@@ -2200,19 +2213,19 @@ function init() {
       $('#org-password').focus();
     }
   });
-  $('#org-logout-btn').addEventListener('click', async () => {
+  on('org-logout-btn', 'click', async () => {
     try { await api('/api/organizer/logout', { method: 'POST' }); } catch (e) { /* ignore */ }
     orgAuthed = false;
     showView('landing');
   });
   $$('.tab-btn').forEach((b) => b.addEventListener('click', () => switchOrgTab(b.dataset.tab)));
-  $('#problems-grade').addEventListener('change', (e) => {
+  on('problems-grade', 'change', (e) => {
     state.orgProblemsDivision = e.target.value;
     buildProblemSlots();
   });
-  $('#problems-save-btn').addEventListener('click', saveProblems);
-  $('#announcement-save-btn').addEventListener('click', saveAnnouncement);
-  $('#reset-btn').addEventListener('click', handleReset);
+  on('problems-save-btn', 'click', saveProblems);
+  on('announcement-save-btn', 'click', saveAnnouncement);
+  on('reset-btn', 'click', handleReset);
 
   // Initial data
   loadSettings();
