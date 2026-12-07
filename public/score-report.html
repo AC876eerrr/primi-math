@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<script>try{var _t=window.localStorage.getItem('primi-theme');if(_t==='light'||_t==='dark')document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
+<title>Detailed Score Report | Primi Math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Detailed Score Report page. Layout mirrors the approved sample
+   report (Dec 3, 2026): hero with score ring, stats, verdict,
+   strengths and weak spots, topic breakdown, difficulty and time,
+   question-by-question review, practice plan, for-parents.
+   Colors are the site tokens: navy #070B14, panel #0D1524, lime
+   #C6F24E identity, teal #2DD4BF Mock Tests accent, with the gold,
+   coral and violet page accents. Light theme uses the dark readable
+   text variants (teal #0F766E, lime #4E7300, coral #B23A0E, violet
+   #5B21B6, gold #8A6A14) on white. The theme follows the site toggle
+   (localStorage primi-theme); dark is the default. */
+:root{
+  --bg:#070B14; --surface:#0D1524; --surface2:#0A111E; --ink:#F3F4F6; --muted:#9AA7B8; --line:#22304A;
+  --navy:#070B14; --teal:#2DD4BF; --teal-text:#2DD4BF; --teal-bg:#0F2E2B;
+  --gold:#E8C468; --gold-text:#E8C468; --gold-bg:#221D0E;
+  --coral:#FF7A59; --coral-text:#FF7A59; --coral-bg:#331A18;
+  --violet:#9B7BFF; --violet-text:#9B7BFF; --violet-bg:#1D1836;
+  --lime:#C6F24E; --lime-text:#C6F24E; --lime-bg:#16210A;
+  --radius:18px;
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#F6F7F2; --surface:#FFFFFF; --surface2:#EEF1E6; --ink:#131A26; --muted:#4E5B6B; --line:#D3DAC4;
+  --navy:#070B14; --teal:#0F766E; --teal-text:#0F766E; --teal-bg:#DFF3EF;
+  --gold:#8A6A14; --gold-text:#8A6A14; --gold-bg:#FBF3D9;
+  --coral:#B23A0E; --coral-text:#B23A0E; --coral-bg:#FBE9E4;
+  --violet:#5B21B6; --violet-text:#5B21B6; --violet-bg:#ECE9FB;
+  --lime:#C6F24E; --lime-text:#4E7300; --lime-bg:#EAF3D2;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55}
+a{color:var(--teal-text)}
+button{min-height:40px}
+.wrap{max-width:1060px;margin:0 auto;padding:20px 18px 48px}
+.report-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:14px;padding:12px 16px}
+.report-bar b{letter-spacing:.14em;font-size:11px;text-transform:uppercase}
+.report-bar span{font-size:13px;opacity:.85}
+.report-bar .pill{background:var(--lime);color:#0A1005;font-weight:800;font-size:12px;padding:6px 10px;border-radius:999px;letter-spacing:.06em}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;margin-top:16px;overflow:hidden}
+.hero-top{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:800}
+h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(30px,5vw,44px);line-height:.95;margin:6px 0 8px}
+h1 i{color:var(--teal)}
+.sub{color:var(--muted);max-width:560px;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1px solid var(--line);background:var(--surface2);padding:7px 11px;border-radius:999px;font-size:13px;font-weight:600}
+.score-ring{width:168px;height:168px;flex-shrink:0;position:relative}
+.score-ring svg{transform:rotate(-90deg)}
+.score-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.score-center strong{font-family:"JetBrains Mono",monospace;font-size:36px;line-height:1}
+.score-center small{color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:11px;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.score-ring{margin:0 auto}}
+.stat{background:var(--surface2);border-radius:14px;padding:14px}
+.stat label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.stat b{display:block;font-size:22px;margin-top:4px}
+.stat p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.verdict{margin-top:16px;border-left:4px solid var(--teal);background:var(--teal-bg);padding:14px 16px;border-radius:0 12px 12px 0;font-size:15px}
+.verdict b{color:var(--teal)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h2{font-size:20px;margin:0 0 4px;line-height:1.1}
+.card h3{margin:0}
+.kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.kicker.green{color:var(--teal-text)} .kicker.red{color:var(--coral-text)} .kicker.blue{color:var(--violet-text)} .kicker.gold{color:var(--gold-text)}
+.lede{color:var(--muted);font-size:14px;margin:6px 0 16px}
+.strength,.weak{padding:14px 0;border-top:1px solid var(--line)}
+.strength:first-of-type,.weak:first-of-type{border-top:none;padding-top:4px}
+.strength h3,.weak h3{font-size:16px;display:flex;justify-content:space-between;gap:10px}
+.badge{font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.badge.g{background:var(--teal-bg);color:var(--teal-text)} .badge.r{background:var(--coral-bg);color:var(--coral-text)} .badge.y{background:var(--gold-bg);color:var(--gold-text)}
+.strength p,.weak p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.evidence{margin-top:8px;font-size:13px;background:var(--surface2);padding:9px 11px;border-radius:8px}
+.evidence b{color:var(--ink)}
+.section{margin-top:16px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.section-head h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:28px;margin:0}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:14px;max-width:620px}
+.topic{padding:16px 0;border-top:1px solid var(--line);cursor:pointer}
+.topic:first-child{border-top:none}
+.topic-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.topic-head b{font-size:16px}
+.topic-score{font-family:"JetBrains Mono",monospace;font-weight:700}
+.bar-track{height:10px;background:var(--surface2);border-radius:999px;position:relative;margin:10px 0 6px;overflow:visible}
+.bar-fill{height:100%;border-radius:999px;width:0;transition:width .9s ease}
+.avg-mark{position:absolute;top:-4px;width:2px;height:18px;background:var(--ink);opacity:.7}
+.avg-mark::after{content:"Div. avg";position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:10px;white-space:nowrap;color:var(--muted);font-weight:700}
+.bar-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.topic-detail{display:none;margin-top:10px;font-size:14px;color:var(--muted);background:var(--surface2);padding:12px;border-radius:10px}
+.topic.open .topic-detail{display:block}
+.topic-detail b{color:var(--ink)}
+.diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.diff-grid{grid-template-columns:1fr}}
+.diff{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface)}
+.diff b{font-size:28px}
+.diff span{display:block;color:var(--muted);font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 14px;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit}
+.filters button.active{background:var(--lime);color:#0A1005;border-color:var(--lime)}
+[data-theme="light"] .filters button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.q-list{display:grid;gap:10px}
+.q{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+@media(max-width:560px){.q{grid-template-columns:42px 1fr}.q .time{grid-column:2}}
+.qnum{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-family:"JetBrains Mono",monospace;font-size:14px}
+.qnum.ok{background:var(--teal-bg);color:var(--teal-text)} .qnum.no{background:var(--coral-bg);color:var(--coral-text)}
+.q h4{margin:0;font-size:15px}
+.q p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.q .tags{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;padding:3px 7px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+.time{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);text-align:right}
+.time b{display:block;color:var(--ink);font-size:14px}
+.q.hidden{display:none}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.plan{grid-template-columns:1fr}}
+.week{border:1px solid var(--line);border-radius:14px;padding:16px}
+.week h3{margin:0 0 8px}
+.week ul{margin:0;padding:0;list-style:none}
+.week li{padding:9px 0 9px 28px;position:relative;border-top:1px dashed var(--line);font-size:14px}
+.week li:first-child{border-top:none}
+.week li::before{content:"→";position:absolute;left:4px;font-weight:800;color:var(--teal)}
+.week li span{color:var(--muted);display:block;font-size:13px}
+.parent{background:var(--navy);color:#fff;border-radius:18px;padding:22px;margin-top:16px}
+.parent h2{color:#fff;margin:0 0 8px;font-family:"DM Serif Display",serif;font-weight:400;font-size:26px}
+.parent p{opacity:.9;margin:0;font-size:15px;max-width:700px}
+.parent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+@media(max-width:700px){.parent-grid{grid-template-columns:1fr}}
+.parent-grid div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px;font-size:14px}
+.parent-grid b{display:block;margin-bottom:4px}
+.foot{margin-top:18px;color:var(--muted);font-size:13px;text-align:center;line-height:1.6}
+.state{max-width:560px;margin:80px auto;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:32px 24px}
+.state h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:28px;margin:0 0 8px}
+.state p{color:var(--muted);margin:0 0 16px}
+.state a{font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="state" id="state"><h2>Loading your report…</h2><p>Generating the analysis from your submitted answers.</p></div>
+</div>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var reportKey = params.get('report') || '';
+  var wrap = document.getElementById('wrap');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>\"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtMMSS(s) {
+    s = Math.max(0, Math.round(s || 0));
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+  function ordinal(n) {
+    var s = ['th', 'st', 'nd', 'rd'], v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+  function showState(title, html) {
+    wrap.innerHTML = '<div class="state"><h2>' + esc(title) + '</h2><p>' + html + '</p></div>';
+  }
+
+  if (!reportKey) {
+    showState('No report selected', 'Open your report from the result page in the portal, or <a href="/portal.html">go to the portal</a>.');
+    return;
+  }
+
+  fetch('/api/score-report/view?report=' + encodeURIComponent(reportKey))
+    .then(function (res) { return res.json().then(function (data) { return { status: res.status, data: data }; }); })
+    .then(function (r) {
+      var d = r.data || {};
+      if (r.status === 401) {
+        showState('Sign in to see your report', 'Please <a href="/portal.html">sign in with the portal account</a> that bought this report, then come back here.');
+        return;
+      }
+      if (r.status === 403) {
+        showState('Report not available', esc(d.error || 'This report could not be loaded.') + ' <a href="/portal.html">Go back to the portal</a> to open it from your result page.');
+        return;
+      }
+      if (!d.ok) {
+        showState('Report not found', esc(d.error || 'This report could not be loaded.') + ' <a href="/portal.html">Back to the portal</a>.');
+        return;
+      }
+      render(d);
+    })
+    .catch(function () {
+      showState('Could not load the report', 'The server did not answer. Please try again, or <a href="/portal.html">back to the portal</a>.');
+    });
+
+  function render(d) {
+    var pct = d.percent;
+    var ringOffset = Math.round(452 * (1 - pct / 100));
+    var firstName = String(d.studentName || '').split(' ')[0];
+    var dateLabel = d.contestDate
+      ? new Date(d.contestDate + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+      : (d.submittedAt ? new Date(String(d.submittedAt).replace(' ', 'T')).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '');
+    var vsAvg = d.divisionAverage != null ? (d.score - d.divisionAverage) : null;
+    var vsAvgText = vsAvg == null ? 'Division average not available yet'
+      : (vsAvg > 0 ? '+' + vsAvg.toFixed(1) + ' pts' : vsAvg < 0 ? vsAvg.toFixed(1) + ' pts' : 'At the division average');
+    var vsAvgSub = d.divisionAverage != null ? 'Division average was ' + d.divisionAverage + ' / ' + d.total : '';
+
+    var html = '';
+    var pillText = d.kind === 'mock' ? 'INCLUDED WITH MOCK' : '$4.99 REPORT';
+    html += '<div class="report-bar"><div><b>Primi Math</b> &nbsp;·&nbsp; <span>Detailed Score Report</span></div><span class="pill">' + pillText + '</span></div>';
+    html += '<section class="hero"><div class="hero-top"><div>'
+      + '<div class="eyebrow">' + esc(d.testLabel) + ' · ' + esc(d.divisionLabel || d.division) + '</div>'
+      + '<h1>' + esc(firstName) + '<br><i>scored ' + d.score + ' out of ' + d.total + '.</i></h1>'
+      + '<p class="sub">' + esc(d.verdict) + '</p>'
+      + '<div class="meta">'
+      + '<span class="chip">' + esc(d.studentName) + (d.grade ? ' · Grade ' + d.grade : '') + '</span>'
+      + (dateLabel ? '<span class="chip">' + esc(dateLabel) + '</span>' : '')
+      + '<span class="chip">' + d.total + ' problems · 30 minutes</span>'
+      + '<span class="chip">' + esc(d.divisionLabel || d.division) + '</span>'
+      + '</div></div>'
+      + '<div class="score-ring" aria-label="Score ' + d.score + ' out of ' + d.total + ', ' + pct + ' percent">'
+      + '<svg width="168" height="168" viewBox="0 0 168 168"><circle cx="84" cy="84" r="72" fill="none" stroke="var(--line)" stroke-width="12"/>'
+      + '<circle cx="84" cy="84" r="72" fill="none" style="stroke:var(--teal)" stroke-width="12" stroke-linecap="round" stroke-dasharray="452" stroke-dashoffset="' + ringOffset + '"/></svg>'
+      + '<div class="score-center"><strong>' + d.score + '/' + d.total + '</strong><small>' + pct + '% correct</small></div>'
+      + '</div></div>'
+      + '<div class="stats">'
+      + '<div class="stat"><label>Percentile</label><b>' + (d.percentile != null ? ordinal(d.percentile) : '-') + '</b><p>' + (d.percentile != null ? 'Scored higher than ' + d.percentile + '% of ' + esc(d.divisionLabel || 'the division') : 'Not enough students yet to rank') + '</p></div>'
+      + '<div class="stat"><label>Division Rank</label><b>' + (d.rank != null ? ordinal(d.rank) + ' / ' + d.totalStudents : '-') + '</b><p>' + (d.rank != null ? 'Of ' + d.totalStudents + ' students in ' + esc(d.divisionLabel || 'the division') : '') + '</p></div>'
+      + '<div class="stat"><label>Time Used</label><b>' + fmtMMSS(d.elapsedSeconds) + '</b><p>of 30:00</p></div>'
+      + '<div class="stat"><label>vs. Division Avg</label><b>' + esc(vsAvgText) + '</b><p>' + esc(vsAvgSub) + '</p></div>'
+      + '</div>'
+      + '<div class="verdict"><b>The one-sentence verdict:</b> ' + esc(d.verdict) + '</div>'
+      + '</section>';
+
+    // Strengths + weak spots
+    html += '<div class="grid2">';
+    html += '<article class="card"><div class="kicker green">✓ Strengths: Keep Building On These</div><h2 style="margin-top:6px">What ' + esc(firstName) + ' does really well</h2><p class="lede">These are not just “got it right”, the patterns show real fluency, not lucky guesses.</p>';
+    if (!d.strengths.length) html += '<p class="lede">No topic was perfect this time, but the misses were spread out, so there is no single weak topic to fix.</p>';
+    d.strengths.forEach(function (s) {
+      html += '<div class="strength"><h3>' + esc(s.topic) + ' <span class="badge g">' + s.correct + ' / ' + s.total + ' · ' + s.percent + '%</span></h3>'
+        + '<p>' + esc(s.note) + '</p>'
+        + '<div class="evidence"><b>Evidence:</b> ' + esc(s.evidence) + ' Questions: ' + s.numbers.map(function (n) { return 'Q' + n; }).join(', ') + '.</div></div>';
+    });
+    html += '</article>';
+    html += '<article class="card"><div class="kicker red">◎ Weak Spots: Where Points Were Lost</div><h2 style="margin-top:6px">Exactly what to fix</h2><p class="lede">' + (d.missedCount ? 'All ' + d.missedCount + ' missed point' + (d.missedCount === 1 ? ' is' : 's are') + ' explained below.' : 'No points were missed.') + '</p>';
+    if (!d.weakSpots.length) html += '<p class="lede">Nothing here: every topic was at or above the division average.</p>';
+    d.weakSpots.forEach(function (w) {
+      var badgeClass = w.severity === 'gap' ? 'r' : 'y';
+      var badgeText = w.correct + ' / ' + w.total + ' · ' + w.percent + '%';
+      html += '<div class="weak"><h3>' + esc(w.topic) + ' <span class="badge ' + badgeClass + '">' + esc(badgeText) + '</span></h3>'
+        + '<p>' + esc(w.cause) + '</p>'
+        + '<div class="evidence"><b>Fix:</b> ' + esc(w.fix) + '</div>'
+        + (w.recommendedPack ? '<div class="evidence"><b>Recommended:</b> <a href="/shop.html">' + esc(w.recommendedPack.title) + '</a> ($4.99 in the shop)</div>' : '')
+        + '</div>';
+    });
+    html += '</article></div>';
+
+    // Topic breakdown
+    html += '<section class="card section"><div class="section-head"><div><h2>Topic-by-topic breakdown</h2><p>Score in each topic vs. the division average (black tick). Tap any topic for the detail behind the bar.</p></div></div><div id="topics">';
+    d.topics.forEach(function (t, i) {
+      html += '<div class="topic' + (i === 0 ? ' open' : '') + '"><div class="topic-head"><b>' + esc(t.name) + '</b><span class="topic-score">' + t.correct + ' / ' + t.total + ' · ' + t.percent + '%</span></div>'
+        + '<div class="bar-track"><div class="bar-fill" data-w="' + t.percent + '" style="background:' + esc(t.color) + ';width:' + t.percent + '%"></div>'
+        + (t.divisionAveragePercent != null ? '<div class="avg-mark" style="left:' + t.divisionAveragePercent + '%"></div>' : '')
+        + '</div><div class="bar-meta"><span>' + esc(firstName) + ': ' + t.percent + '%</span><span>Division average: ' + (t.divisionAveragePercent != null ? t.divisionAveragePercent + '%' : 'not available yet') + '</span></div>'
+        + '<div class="topic-detail">' + esc(t.detail) + ' Questions: ' + t.numbers.map(function (n) { return 'Q' + n; }).join(', ') + '.</div></div>';
+    });
+    html += '</div><p style="font-size:12px;color:var(--muted);margin:12px 0 0">Reading this: a bar shorter than the tick means the student is behind the division in that topic, even if the raw score looks okay.</p></section>';
+
+    // Difficulty + time
+    html += '<section class="card section"><div class="section-head"><div><h2>Difficulty &amp; time analysis</h2><p>Where the student stands as problems get harder, and how time was spent. Problems run easiest to hardest, so Q1-4 are Easy, Q5-9 Medium, Q10-15 Hard.</p></div></div><div class="diff-grid">';
+    d.difficulty.forEach(function (g) {
+      var kickerClass = g.label === 'Easy' ? 'green' : (g.label === 'Medium' ? 'gold' : 'red');
+      html += '<div class="diff"><label class="kicker ' + kickerClass + '">' + esc(g.label) + ' · ' + g.questions + ' questions</label><b>' + g.correct + ' / ' + g.total + '</b><span>' + g.percent + '% (Division avg ' + (g.divisionAveragePercent != null ? g.divisionAveragePercent + '%' : 'not available yet') + ').</span></div>';
+    });
+    html += '</div>';
+    if (d.time && d.time.hasTimes) {
+      var t = d.time;
+      html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px" class="time-grid">'
+        + '<div class="evidence" style="margin:0"><b>Fastest:</b> Q' + t.fastest.number + ': ' + fmtMMSS(t.fastest.seconds) + '.<br><b>Average:</b> ' + fmtMMSS(t.averageSeconds) + ' per question.</div>'
+        + '<div class="evidence" style="margin:0">'
+        + (t.stall ? '<b>Longest stall:</b> Q' + t.stall.number + ': ' + fmtMMSS(t.stall.seconds) + ' (missed).<br>' : '<b>Longest:</b> Q' + t.longest.number + ': ' + fmtMMSS(t.longest.seconds) + '.<br>')
+        + (t.rushed.length ? '<b>Most rushed:</b> ' + t.rushed.map(function (q) { return 'Q' + q.number + ': ' + fmtMMSS(q.seconds); }).join(', ') + ' (missed). Skip-and-return would likely have saved a point here.' : 'No rushed misses at the end.')
+        + '</div></div>';
+    } else {
+      html += '<p style="font-size:13px;color:var(--muted);margin-top:12px">Per-question times were not recorded for this attempt, so only the total time is shown. New attempts record the time of each answer.</p>';
+    }
+    html += '</section>';
+
+    // Question by question
+    var missedCount = d.questions.filter(function (q) { return !q.correct; }).length;
+    html += '<section class="section"><div class="section-head"><div><h2>Every question, explained</h2><p>What each problem tested, the result, how long it took, and for misses, what went wrong and the correct approach in one line.</p></div>'
+      + '<div class="filters" role="group" aria-label="Filter questions"><button class="active" data-filter="all">All ' + d.questions.length + '</button><button data-filter="missed">Missed only (' + missedCount + ')</button><button data-filter="correct">Correct only (' + (d.questions.length - missedCount) + ')</button></div></div>'
+      + '<div class="q-list" id="qlist">';
+    d.questions.forEach(function (q) {
+      var tags = '<span class="tag">' + esc(q.topic) + '</span>' + (q.skill ? '<span class="tag">' + esc(q.skill) + '</span>' : '');
+      var line = q.correct
+        ? 'Correct. ' + (q.working ? 'Working: ' + q.working : '')
+        : 'Your answer: ' + (q.yourAnswer == null ? 'no answer' : q.yourAnswer) + '. Correct answer: ' + q.correctAnswer + '. ' + (q.working ? 'Working: ' + q.working : 'Review the topic above for the fix.');
+      html += '<div class="q" data-correct="' + (q.correct ? '1' : '0') + '"><div class="qnum ' + (q.correct ? 'ok' : 'no') + '">' + q.number + '</div>'
+        + '<div><h4>Q' + q.number + ': ' + esc(q.prompt) + '</h4><p>' + esc(line) + '</p><div class="tags">' + tags + '</div></div>'
+        + '<div class="time">' + (q.seconds != null ? '<b>' + fmtMMSS(q.seconds) + '</b>on this question' : 'time not recorded') + '</div></div>';
+    });
+    html += '</div></section>';
+
+    // Practice plan
+    html += '<section class="card section"><div class="section-head"><div><h2>' + esc(firstName) + '’s 2-week practice plan</h2><p>Built only from this test’s misses, about 15-20 minutes a day. This is the plan we would give a tutor.</p></div></div><div class="plan">';
+    d.practicePlan.forEach(function (w) {
+      html += '<div class="week"><h3>' + esc(w.title) + '</h3><ul>';
+      w.items.forEach(function (it) {
+        html += '<li><b>' + esc(it.title) + '</b><span>' + esc(it.detail) + '</span></li>';
+      });
+      html += '</ul></div>';
+    });
+    html += '</div>';
+    if (d.projected) html += '<div class="verdict" style="margin-top:16px"><b>Projected impact:</b> ' + esc(d.projected.note) + '</div>';
+    html += '</section>';
+
+    // For parents
+    html += '<section class="parent"><h2>For parents: what this means</h2>'
+      + '<p>The free score tells you <i>how many</i> ' + esc(firstName) + ' got right. This report tells you <i>why</i>, which topic, which exact misunderstanding, and whether it was knowledge, carelessness, or time. That is the difference between “practice more math” and “practice these two things for two weeks.”</p>'
+      + '<div class="parent-grid">'
+      + '<div><b>One priority</b>' + esc(d.parents.priority) + '</div>'
+      + '<div><b>A real strength</b>' + esc(d.parents.strength) + '</div>'
+      + '<div><b>What to watch</b>' + esc(d.parents.watch) + '</div>'
+      + '</div></section>';
+
+    html += '<p class="foot">Primi Math: Detailed Score Report · Generated from ' + esc(d.studentName) + '’s actual answers on ' + esc(d.testLabel) + '.<br><a href="/portal.html">Back to the portal</a></p>';
+    wrap.innerHTML = html;
+
+    // Topic expand + question filters
+    Array.prototype.forEach.call(wrap.querySelectorAll('.topic'), function (el) {
+      el.addEventListener('click', function () { el.classList.toggle('open'); });
+    });
+    Array.prototype.forEach.call(wrap.querySelectorAll('.filters button'), function (btn) {
+      btn.addEventListener('click', function () {
+        Array.prototype.forEach.call(wrap.querySelectorAll('.filters button'), function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var f = btn.getAttribute('data-filter');
+        Array.prototype.forEach.call(wrap.querySelectorAll('#qlist .q'), function (q) {
+          var ok = f === 'all' || (f === 'missed' && q.getAttribute('data-correct') === '0') || (f === 'correct' && q.getAttribute('data-correct') === '1');
+          q.classList.toggle('hidden', !ok);
+        });
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

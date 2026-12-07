@@ -21,7 +21,9 @@
      ],
      "correctAnswer": "5",
      "working": "2027 is not a leap year, and January 1 is a Friday. A month has five Fridays exactly when it has 31 days and starts on a Friday, Saturday or Sunday. Checking the twelve months, this happens for January, May, July, August and October, a total of 5 months.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Weekday counts in calendar months",
+     "hint": "Figure out which weekday each month starts on by tracking how many days the previous month had."
     },
     {
      "problemNumber": 2,
@@ -34,7 +36,9 @@
      ],
      "correctAnswer": "25",
      "working": "Tracking the top face through the tips: after north it is 2, after north again 6, after east 4, after south 2, after east 1, after east 5, after north 4, after west 1. The sum is 2 plus 6 plus 4 plus 2 plus 1 plus 5 plus 4 plus 1 equals 25.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Tracking a die's top face through tipping",
+     "hint": "Track the top face after each tip, remembering that opposite faces always add to seven."
     },
     {
      "problemNumber": 3,
@@ -47,7 +51,9 @@
      ],
      "correctAnswer": "34",
      "working": "A two-digit number ab takes exactly two steps when the product ab is a two-digit number whose own digit product is a single digit. Counting the pairs (a,b) with 10 ≤ ab ≤ 99 and the digits of ab multiplying to less than 10 gives 34 numbers.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Counting numbers by multiplicative persistence",
+     "hint": "Ask what the product of two digits can be for the process to finish in exactly one more step."
     },
     {
      "problemNumber": 4,
@@ -60,7 +66,9 @@
      ],
      "correctAnswer": "45",
      "working": "The middle digit b is determined by the first digit a and last digit c through 2b equals a plus c, so a and c must have the same parity. There are 5 odd choices for a and 5 odd choices for c, giving 25 pairs, and 4 even choices for a and 5 even choices for c, giving 20 pairs. The total is 25 plus 20 equals 45.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Digits in arithmetic progression",
+     "hint": "Check what the first and last digits must share for the middle digit to come out whole."
     },
     {
      "problemNumber": 5,
@@ -73,7 +81,9 @@
      ],
      "correctAnswer": "125",
      "working": "The two circles meet at points forming 60 degree angles at A and B, so the overlap inside the square is half of the full lens between the two circles. The full lens has area 200π/3 minus 50√3, so the shaded half has area 100π/3 minus 25√3. Thus a equals 100 and b equals 25, and a plus b equals 125.",
-     "diagram": "/diagrams/set2-q5-quarter-circles.png"
+     "diagram": "/diagrams/set2-q5-quarter-circles.png",
+     "topic": "Geometry: Area of overlapping quarter-circles",
+     "hint": "Find the angles at the centers formed where the two quarter-circles meet."
     },
     {
      "problemNumber": 6,
@@ -86,7 +96,9 @@
      ],
      "correctAnswer": "14",
      "working": "Working backwards from 2026, each step is either halving (when even) or subtracting 3, and the chain 2026, 1013, 1010, 505, 502, 251, 248, 124, 62, 31, 28, 14, 7, 4, 1 uses 14 steps. Reversing it gives the forward presses 1, 4, 7, 14, 28, 31, 62, 124, 248, 251, 502, 505, 1010, 1013, 2026, and a breadth-first search over the reverse moves shows no shorter chain exists.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Minimum operations to reach a target number",
+     "hint": "Work backwards from the target, choosing at each stage the undo that shrinks the number most."
     },
     {
      "problemNumber": 7,
@@ -99,7 +111,9 @@
      ],
      "correctAnswer": "35",
      "working": "Write the digits as a, b, c, d with each gap at least 2. Subtracting 0, 2, 4, 6 from a, b, c, d turns the code into a strictly increasing choice of 4 digits from 0 to 6, with no other restriction. There are C(7,4) equals 35 such choices.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Codes with a minimum gap between consecutive digits",
+     "hint": "Try shifting each digit down by a fixed amount to turn the gap rule into a plain increasing choice."
     },
     {
      "problemNumber": 8,
@@ -112,7 +126,9 @@
      ],
      "correctAnswer": "29",
      "working": "Fix which die is the sum: if it shows c, the other two must be a positive pair adding to c, giving c minus 1 pairs, and c runs from 2 to 6, giving 1 plus 2 plus 3 plus 4 plus 5 equals 15 outcomes. With 3 choices for which die is the sum, there are 45 favourable outcomes out of 216. So the probability is 45/216 equals 5/24, and m plus n equals 5 plus 24 equals 29.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Probability that a die shows the sum of the others",
+     "hint": "Start by fixing which die is the one showing the sum."
     },
     {
      "problemNumber": 9,
@@ -125,7 +141,9 @@
      ],
      "correctAnswer": "309",
      "working": "There are 6! equals 720 lineups in total, and 5 forbidden adjacencies: 1 before 2, 2 before 3, 3 before 4, 4 before 5, and 5 before 6. Inclusion-exclusion over these adjacencies, treating each chosen set of adjacencies as a block, subtracts the lineups containing at least one of them and leaves 309 lineups with none of them.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Inclusion-exclusion with forbidden adjacencies",
+     "hint": "Apply inclusion-exclusion over the five forbidden adjacent pairs."
     },
     {
      "problemNumber": 10,
@@ -138,7 +156,9 @@
      ],
      "correctAnswer": "2213",
      "working": "Put A at (0,0) and M at (6,9). The crease is the perpendicular bisector of AM, with midpoint (3, 9/2) and slope minus 2/3, so it meets the left edge at (0, 13/2) and the bottom edge at (39/4, 0). Its squared length is (39/4)² plus (13/2)² equals 2197/16, so m plus n equals 2197 plus 16 equals 2213.",
-     "diagram": "/diagrams/set2-q10-fold-rectangle.png"
+     "diagram": "/diagrams/set2-q10-fold-rectangle.png",
+     "topic": "Geometry: Fold crease as a perpendicular bisector",
+     "hint": "The crease is the perpendicular bisector of the segment joining the corner to its landing point."
     },
     {
      "problemNumber": 11,
@@ -151,7 +171,9 @@
      ],
      "correctAnswer": "25920",
      "working": "A row or column sum is odd exactly when it contains an odd number of odd digits. The 5 odd digits must occupy positions with an odd count in every row and column, and there are 9 such patterns: one full row of odd digits, with the other two odd digits stacked in a single column. The odd digits can be arranged in 5! ways and the even digits in 4! ways, giving 9 times 120 times 24 equals 25920.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Parity of row and column sums in a grid",
+     "hint": "Think about where the odd numbers must sit for every row and column to add to an odd total."
     },
     {
      "problemNumber": 12,
@@ -164,7 +186,9 @@
      ],
      "correctAnswer": "5",
      "working": "With sides a and b, the condition is ab equals 6a plus 6b, which rearranges to (a minus 6)(b minus 6) equals 36. The factor pairs of 36 with a ≤ b give (a,b) equal to (7,42), (8,24), (9,18), (10,15) and (12,12), a total of 5 rectangles.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Area-perimeter equations for rectangles",
+     "hint": "Rearrange the area-perimeter equation into a product equal to a constant."
     },
     {
      "problemNumber": 13,
@@ -177,7 +201,9 @@
      ],
      "correctAnswer": "667",
      "working": "Let f(x) equal floor(x) plus floor(2x) plus floor(3x). As x increases, f usually rises by 1, but at each integer it jumps by 3, skipping two values. The 166 integer jumps up to f equals 996 skip 332 values, and the jump at 167 skips 1000 itself, so 333 values from 1 to 1000 are missed and 1000 minus 333 equals 667 are attained.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Values of a sum of floor functions",
+     "hint": "Watch how the sum jumps as x passes each integer."
     },
     {
      "problemNumber": 14,
@@ -190,7 +216,9 @@
      ],
      "correctAnswer": "53",
      "working": "Let a(n) be the number of writings of n. Looking at how many 1s are used (0, 1 or 2) and halving what remains gives a recursion relating a(n) to values of a at about n/2. Evaluating this recursion up to n equals 2026 gives a(2026) equals 53.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Binary partitions with limited repetitions",
+     "hint": "Consider how many ones are used in the partition."
     },
     {
      "problemNumber": 15,
@@ -203,7 +231,9 @@
      ],
      "correctAnswer": "260",
      "working": "Put B at (0,0), C at (14,0) and A at (5,12). The incenter is at (6,4) and the excenter opposite A is at (8,-12). So IJ² equals (8 minus 6)² plus (-12 minus 4)² equals 4 plus 256 equals 260.",
-     "diagram": "/diagrams/set2-q15-incircle-excircle.png"
+     "diagram": "/diagrams/set2-q15-incircle-excircle.png",
+     "topic": "Geometry: Distance between incenter and excenter",
+     "hint": "Place the triangle on a coordinate grid to locate both centers."
     }
    ]
   },
@@ -222,7 +252,9 @@
      ],
      "correctAnswer": "12",
      "working": "Adding the three rotations gives 111 times (A plus B plus C) equals 2442, so A plus B plus C equals 22. Counting ordered triples of distinct nonzero digits summing to 22 gives 12 triples.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Digit rotations and digit sums",
+     "hint": "Add the three rotations together."
     },
     {
      "problemNumber": 2,
@@ -235,7 +267,9 @@
      ],
      "correctAnswer": "13",
      "working": "Let f(k) be the number of ways to reach pad k. Then f(k) equals f(k minus 2) plus f(k minus 3), with f(6) and f(11) equal to 0 for the sunk pads. Working up from f(0) equals 1 gives f(15) equals 13.",
-     "diagram": "/diagrams/set3-q2-lily-pads.png"
+     "diagram": "/diagrams/set3-q2-lily-pads.png",
+     "topic": "Counting: Jump paths with forbidden landing spots",
+     "hint": "Let the number of ways to reach each pad depend on the two pads before it, skipping the sunk ones."
     },
     {
      "problemNumber": 3,
@@ -248,7 +282,9 @@
      ],
      "correctAnswer": "22",
      "working": "The minute hand gains 330 degrees per hour on the hour hand, so the hands are perpendicular every 360/330 equals 12/11 hours. In 12 hours there are 12 divided by 12/11 equals 11 intervals for each of the two perpendicular positions, giving 22 times in total.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Perpendicular positions of clock hands",
+     "hint": "Work out how fast the minute hand gains on the hour hand."
     },
     {
      "problemNumber": 4,
@@ -261,7 +297,9 @@
      ],
      "correctAnswer": "72",
      "working": "The solid keeps 20 unit cubes. Counting the exposed unit faces of those cubes, outer faces plus the walls of the three tunnels, gives a total surface area of 72.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Surface area after removing cubes",
+     "hint": "Count exposed faces cube by cube, remembering that removing a cube can expose new faces inside."
     },
     {
      "problemNumber": 5,
@@ -274,7 +312,9 @@
      ],
      "correctAnswer": "50",
      "working": "A square is fixed by one side vector (a,b). Counting the placements for each possible side vector, axis-aligned and tilted, and adding over all orientations gives 50 squares.",
-     "diagram": "/diagrams/set3-q5-dot-array-5x5.png"
+     "diagram": "/diagrams/set3-q5-dot-array-5x5.png",
+     "topic": "Geometry: Counting squares in a lattice",
+     "hint": "Fix one side of a square as a slanted segment."
     },
     {
      "problemNumber": 6,
@@ -287,7 +327,9 @@
      ],
      "correctAnswer": "17",
      "working": "The crease is the perpendicular bisector of the diagonal AC, which has length 10. Its midpoint is the centre of the rectangle, and the crease meets the top edge at (7/4, 6) and the bottom edge at (25/4, 0) in coordinates with A at the origin. Its length is 15/2, so m plus n equals 15 plus 2 equals 17.",
-     "diagram": "/diagrams/set3-q6-fold-rectangle.png"
+     "diagram": "/diagrams/set3-q6-fold-rectangle.png",
+     "topic": "Geometry: Crease length from folding opposite corners together",
+     "hint": "Identify the crease as the perpendicular bisector of the diagonal."
     },
     {
      "problemNumber": 7,
@@ -300,7 +342,9 @@
      ],
      "correctAnswer": "1393",
      "working": "Let p_s be the chance of finishing exactly at 5 from a running total s. Then p_5 equals 1, p_4 equals 1/4, p_3 equals 5/16, p_2 equals 25/64, p_1 equals 125/256, and p_0 equals 369/1024. So m plus n equals 369 plus 1024 equals 1393.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Probability of stopping on an exact total",
+     "hint": "Work backwards from each running total, asking what spin would still let you finish exactly on target."
     },
     {
      "problemNumber": 8,
@@ -313,7 +357,9 @@
      ],
      "correctAnswer": "90",
      "working": "Writing N as abcd, the sum N plus its reversal is 9999 with no carries, so a plus d equals 9 and b plus c equals 9. There are 9 choices for the pair (a,d) with a nonzero and 10 choices for the pair (b,c), giving 9 times 10 equals 90 numbers.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Reversed-digit sums with complementary digit pairs",
+     "hint": "Start with what the outer digits must add to in the units column."
     },
     {
      "problemNumber": 9,
@@ -326,7 +372,9 @@
      ],
      "correctAnswer": "11",
      "working": "Divisibility by 25 forces the last two digits to be 00, and divisibility by 9 forces the digit sum to be a multiple of 9. The smallest such number uses nine 1s followed by 00, namely 11111111100, which has 11 digits.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Divisibility of binary-digit numbers",
+     "hint": "Split the divisibility condition into divisibility by 25 and by 9."
     },
     {
      "problemNumber": 10,
@@ -339,7 +387,9 @@
      ],
      "correctAnswer": "16",
      "working": "The shaded squares are the two diagonals of the board. A placement is a permutation of the columns with no rook on either diagonal, so it must avoid both pi(i) equals i and pi(i) equals 6 minus i. Counting those permutations gives 16 ways.",
-     "diagram": "/diagrams/set3-q10-rook-board.png"
+     "diagram": "/diagrams/set3-q10-rook-board.png",
+     "topic": "Counting: Rook placements avoiding forbidden squares",
+     "hint": "Think of each placement as a permutation of the columns."
     },
     {
      "problemNumber": 11,
@@ -352,7 +402,9 @@
      ],
      "correctAnswer": "5",
      "working": "There are only 512 light patterns, and a breadth-first search over the press moves shows the all-on pattern is 5 presses away from all off and no shorter sequence reaches it. So 5 presses are needed and 5 are enough.",
-     "diagram": "/diagrams/set3-q11-lights-panel.png"
+     "diagram": "/diagrams/set3-q11-lights-panel.png",
+     "topic": "Counting: Fewest presses to turn on a Lights Out board",
+     "hint": "Notice that pressing a light twice cancels out, so each light is pressed at most once."
     },
     {
      "problemNumber": 12,
@@ -365,7 +417,9 @@
      ],
      "correctAnswer": "56",
      "working": "The product of the roots is 64, so the middle root of the geometric sequence is the cube root of 64, which is 4. The sum of the roots is 14, so the other two roots are 2 and 8. Then k is the sum of the pairwise products, 8 plus 16 plus 32 equals 56.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Cubic with roots in geometric progression",
+     "hint": "Use the product of the roots to pin down the middle term of the geometric sequence."
     },
     {
      "problemNumber": 13,
@@ -378,7 +432,9 @@
      ],
      "correctAnswer": "32",
      "working": "The centre of the coin traces a rounded rectangle of sides 6 and 5 with corner radius 1. The union of the disks it sweeps has area 40 plus 4π, and subtracting the 12 square units of the rectangle itself leaves 28 plus 4π outside it. So a equals 28 and b equals 4, and a plus b equals 32.",
-     "diagram": "/diagrams/set3-q13-coin-rectangle.png"
+     "diagram": "/diagrams/set3-q13-coin-rectangle.png",
+     "topic": "Geometry: Area swept by a rolling coin",
+     "hint": "Trace the path of the coin's center as it rolls around the rectangle."
     },
     {
      "problemNumber": 14,
@@ -391,7 +447,9 @@
      ],
      "correctAnswer": "112",
      "working": "The path must be a simple 8-cycle on the lattice. A depth-first enumeration of the self-avoiding walks of length 8 that return to the origin without revisiting a point gives 112 such paths.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Self-avoiding walks returning to the origin",
+     "hint": "Start by listing the directions of the first few steps."
     },
     {
      "problemNumber": 15,
@@ -404,7 +462,9 @@
      ],
      "correctAnswer": "1707",
      "working": "Let h_k be the probability of ever landing on k. Then h_0 equals 1, h_1 equals 1/2, and h_k equals (h_{k-1} plus h_{k-2})/2 for k at least 2. Iterating gives h_10 equals 683/1024, so m plus n equals 683 plus 1024 equals 1707.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Probability of ever landing on a target point",
+     "hint": "Let the chance of ever reaching each point depend on the chances for the two points before it."
     }
    ]
   },
@@ -423,7 +483,9 @@
      ],
      "correctAnswer": "27",
      "working": "An amount is 5a plus 8b with a plus b at most 6 and not both zero. Listing the distinct values of 5a plus 8b for all such a and b gives 27 different amounts.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Distinct totals from limited stamp denominations",
+     "hint": "List the totals by how many of each stamp you use."
     },
     {
      "problemNumber": 2,
@@ -436,7 +498,9 @@
      ],
      "correctAnswer": "200",
      "working": "The 5 m/s runner gains 2 m/s on the 3 m/s runner, so it takes 400/2 equals 200 seconds for them to meet again at the same point. The 7 m/s runner also gains 2 m/s on the 5 m/s runner, so the same 200 seconds brings all three together for the first time.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Simultaneous meetings on a circular track",
+     "hint": "Compare the runners pairwise by when the faster gains one full lap."
     },
     {
      "problemNumber": 3,
@@ -449,7 +513,9 @@
      ],
      "correctAnswer": "35",
      "working": "The staircase has rows of lengths 4, 3, 2 and 1 from the bottom. For a choice of top and bottom rows, the width is limited by the shortest row in the interval, giving w(w plus 1)/2 rectangles for width w. Adding over all row intervals gives 35 rectangles.",
-     "diagram": "/diagrams/set4-q3-staircase.png"
+     "diagram": "/diagrams/set4-q3-staircase.png",
+     "topic": "Counting: Rectangles inside a staircase figure",
+     "hint": "Choose a band of rows first."
     },
     {
      "problemNumber": 4,
@@ -462,7 +528,9 @@
      ],
      "correctAnswer": "4",
      "working": "A breadth-first search over the 24 orders shows every order can be sorted in at most 4 flips, and some orders, such as 2, 4, 1, 3 from the top, need all 4 flips. So the smallest N that always works is 4.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Pancake sorting by prefix flips",
+     "hint": "Think about which pancake must reach the bottom first."
     },
     {
      "problemNumber": 5,
@@ -475,7 +543,9 @@
      ],
      "correctAnswer": "6",
      "working": "In the room graph every row is fully connected, the middle row connects down in all three columns, and the top row connects down only in the left and right columns. Counting the Hamiltonian paths starting in the bottom-left room gives 6 routes.",
-     "diagram": "/diagrams/set4-q5-museum-rooms.png"
+     "diagram": "/diagrams/set4-q5-museum-rooms.png",
+     "topic": "Counting: Hamiltonian paths through connected rooms",
+     "hint": "Sketch the room graph with doors as connections between rooms."
     },
     {
      "problemNumber": 6,
@@ -488,7 +558,9 @@
      ],
      "correctAnswer": "18",
      "working": "Joining alternate vertices gives triangles of side 6√3, since the chord spanning 120 degrees is 2 times 6 times sin 60 degrees. The two triangles trisect each other's sides, so the central hexagon has side 2√3. Its area is (3√3/2) times (2√3)² equals 18√3, so k equals 18.",
-     "diagram": "/diagrams/set4-q6-hexagram-star.png"
+     "diagram": "/diagrams/set4-q6-hexagram-star.png",
+     "topic": "Geometry: Area of the central hexagon of a hexagram",
+     "hint": "Find the side of the inner hexagon by seeing where the two big triangles cut each other's sides."
     },
     {
      "problemNumber": 7,
@@ -501,7 +573,9 @@
      ],
      "correctAnswer": "96",
      "working": "An isosceles right triangle is fixed by its right-angle vertex and a leg vector (a,b), with the hypotenuse vector obtained by rotating the leg by 90 degrees. Counting the placements for every leg vector in the 4×4 array gives 96 triangles.",
-     "diagram": "/diagrams/set4-q7-dot-array-4x4.png"
+     "diagram": "/diagrams/set4-q7-dot-array-4x4.png",
+     "topic": "Geometry: Counting isosceles right triangles in a lattice",
+     "hint": "Fix the right-angle vertex and a leg direction."
     },
     {
      "problemNumber": 8,
@@ -514,7 +588,9 @@
      ],
      "correctAnswer": "33",
      "working": "A mass m can be measured exactly when m is a signed sum of the weights 1, 4, 10 and 25, with each weight used at most once and with a plus or minus sign. Listing all 81 signed sums shows that 33 of the masses from 1 to 40 occur.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Measurable masses with a balance scale",
+     "hint": "Think of each weight as adding, subtracting, or unused."
     },
     {
      "problemNumber": 9,
@@ -527,7 +603,9 @@
      ],
      "correctAnswer": "150",
      "working": "After t minutes the first candle has fraction 1 minus t/180 of its height left and the second has 1 minus t/300 left. Setting 1 minus t/300 equal to 3 times (1 minus t/180) gives t times 4/300 equals 2, so t equals 150 minutes.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Comparing linear burn-down rates",
+     "hint": "Write each candle's remaining height as a fraction of the whole after the same time has passed."
     },
     {
      "problemNumber": 10,
@@ -540,7 +618,9 @@
      ],
      "correctAnswer": "89",
      "working": "The digits must multiply to 24, so the multiset of digits bigger than 1 is a factorisation of 24 into digits 2 to 9, with any number of 1s filling up to four digits. Counting the arrangements of each factorisation, including the 1s, gives 89 numbers.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Counting numbers by digit product",
+     "hint": "List the ways to write 24 as a product of digits."
     },
     {
      "problemNumber": 11,
@@ -553,7 +633,9 @@
      ],
      "correctAnswer": "7",
      "working": "The segments form a triangle when x plus y is greater than 1, and it is obtuse when x² plus y² is less than 1, since 1 is the longest side. The region in the unit square is the quarter disk of radius 1 minus the triangle x plus y ≤ 1, with area π/4 minus 1/2 equals (π minus 2)/4. So a equals 1, b equals 2 and c equals 4, and their sum is 7.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Probability of an obtuse triangle from random side lengths",
+     "hint": "Draw the unit square of possible pairs."
     },
     {
      "problemNumber": 12,
@@ -566,7 +648,9 @@
      ],
      "correctAnswer": "9",
      "working": "From a square k² the sequence adds k repeatedly, jumping over (k plus 1)², and it lands on a square again only when k doubles. The squares that occur are 1, 4, 16, 64, 256, 1024, 4096, 16384 and 65536, nine in total within the first 1000 terms.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Perfect squares in a recursive sequence",
+     "hint": "Watch what happens right after a square term."
     },
     {
      "problemNumber": 13,
@@ -579,7 +663,9 @@
      ],
      "correctAnswer": "14281",
      "working": "Put A at (0,0), B at (12,0) and E at (12,5). Reflecting B across the line AE gives B′ at (1428/169, 1440/169). With D at (0,12), B′D² equals 14112/169, so m plus n equals 14112 plus 169 equals 14281.",
-     "diagram": "/diagrams/set4-q13-square-fold.png"
+     "diagram": "/diagrams/set4-q13-square-fold.png",
+     "topic": "Geometry: Distance after a fold reflection",
+     "hint": "Reflect the corner across the fold line using coordinates."
     },
     {
      "problemNumber": 14,
@@ -592,7 +678,9 @@
      ],
      "correctAnswer": "232",
      "working": "Counting binary strings with no adjacent 1s is a Fibonacci count: there are F_{k+2} strings of length k. Splitting 2026 by its binary digits 11111101010 and counting the valid numbers below it by the position of the first 0 gives 232 numbers in total.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Counting binary numbers with no adjacent ones",
+     "hint": "Count valid strings by length."
     },
     {
      "problemNumber": 15,
@@ -605,7 +693,9 @@
      ],
      "correctAnswer": "238",
      "working": "Write ab plus 1 equals k², so ab equals (k minus 1)(k plus 1). For each k, the factor pairs of (k minus 1)(k plus 1) with both factors at most 100 and a less than b give the valid pairs. Counting over all k gives 238 pairs.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Pairs with product adjacent to a perfect square",
+     "hint": "Rewrite ab+1 as a perfect square to express ab as a difference of squares."
     }
    ]
   },
@@ -624,7 +714,9 @@
      ],
      "correctAnswer": "9",
      "working": "The grid is 4 by 4, with C at (2,2) and the marked points at (1,2) and (3,2). From A to C there are C(4,2) equals 6 routes, of which 3 pass through (1,2), leaving 3. From C to B there are also 3 routes avoiding (3,2). Multiplying gives 3 times 3 equals 9 routes.",
-     "diagram": "/diagrams/set5-q1-grid-walk.png"
+     "diagram": "/diagrams/set5-q1-grid-walk.png",
+     "topic": "Counting: Lattice paths through a required point with blocked points",
+     "hint": "Split the route at the required point."
     },
     {
      "problemNumber": 2,
@@ -637,7 +729,9 @@
      ],
      "correctAnswer": "371",
      "working": "The minute hand gains 330 degrees per hour on the hour hand. The next perpendicular position needs a relative gain of 180 degrees, which takes 180/330 hours, equal to 360/11 minutes. So m plus n equals 360 plus 11 equals 371.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Time until clock hands are perpendicular again",
+     "hint": "Find how fast the minute hand gains on the hour hand."
     },
     {
      "problemNumber": 3,
@@ -650,7 +744,9 @@
      ],
      "correctAnswer": "256",
      "working": "Write a time as digits d1 d2 : d3 d4. The reversed time is (10 d4 plus d3) : (10 d2 plus d1), which is valid when the reversed hour is below 24 and the reversed minute below 60. Counting the digit quadruples satisfying both conditions gives 256 times.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Times whose reversed digits form a valid time",
+     "hint": "Write the reversed time in terms of the four digits."
     },
     {
      "problemNumber": 4,
@@ -663,7 +759,9 @@
      ],
      "correctAnswer": "199",
      "working": "For the numbers 0 to 999 the digit sums are evenly spread over the five residues mod 5, giving 200 numbers with digit sum divisible by 5, and removing 0 itself leaves 199. The number 1000 has digit sum 1, so it adds nothing, and the answer is 199.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Counting numbers by digit sum divisibility",
+     "hint": "Look at the numbers in blocks of one hundred."
     },
     {
      "problemNumber": 5,
@@ -676,7 +774,9 @@
      ],
      "correctAnswer": "6",
      "working": "There are 15 equilateral triples among the 10 points. An exhaustive check shows no 7 points avoid all of them, while the apex, the two points below it on the left edge and the three right-hand points of the bottom row form 6 points with no equilateral triple. So the largest possible number is 6.",
-     "diagram": "/diagrams/set5-q5-triangular-dots.png"
+     "diagram": "/diagrams/set5-q5-triangular-dots.png",
+     "topic": "Geometry: Largest subset with no equilateral triangle",
+     "hint": "List all the equilateral triples first."
     },
     {
      "problemNumber": 6,
@@ -689,7 +789,9 @@
      ],
      "correctAnswer": "674",
      "working": "The lattice points on the segment are spaced by the step (2025/g, 1350/g) where g is the greatest common divisor of 2025 and 1350. Since gcd(2025, 1350) equals 675, there are 675 minus 1 equals 674 interior lattice points.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Lattice points on a line segment",
+     "hint": "Find the greatest common divisor of the two coordinate differences to get the step size."
     },
     {
      "problemNumber": 7,
@@ -702,7 +804,9 @@
      ],
      "correctAnswer": "10",
      "working": "Simulating the Josephus process with step 3 on 12 children removes them in order until only one remains. The last child left is number 10.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Last survivor in a Josephus elimination",
+     "hint": "Work through the circle step by step, crossing out every third child until one remains."
     },
     {
      "problemNumber": 8,
@@ -715,7 +819,9 @@
      ],
      "correctAnswer": "18",
      "working": "One-digit flippable numbers are 1 and 8. Two-digit ones are 11, 88, 69 and 96. Three-digit ones need a middle digit 0, 1 or 8 and outer digits from the same four pairs, giving 4 times 3 equals 12. The total is 2 plus 4 plus 12 equals 18.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Counting upside-down readable numbers",
+     "hint": "Think about which digits can appear in each position once the number is flipped over."
     },
     {
      "problemNumber": 9,
@@ -728,7 +834,9 @@
      ],
      "correctAnswer": "41",
      "working": "Choose 3 rows in C(4,3) equals 4 ways, 3 columns in 4 ways, and match them in 3! equals 6 ways, giving 96 favourable choices out of C(16,3) equals 560. The probability is 96/560 equals 6/35, so m plus n equals 6 plus 35 equals 41.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Probability of no shared row or column",
+     "hint": "Choose the rows and columns first."
     },
     {
      "problemNumber": 10,
@@ -741,7 +849,9 @@
      ],
      "correctAnswer": "10",
      "working": "The smallest of x, y, z is at most 3. Checking the cases gives the unordered solutions (2,3,6), (2,4,4) and (3,3,3). Their permutations number 6 plus 3 plus 1 equals 10 ordered triples.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Ordered triples with a given reciprocal sum",
+     "hint": "Bound the smallest denominator first, since it cannot be too large for the sum to reach one."
     },
     {
      "problemNumber": 11,
@@ -754,7 +864,9 @@
      ],
      "correctAnswer": "45",
      "working": "The odd squares sit at the bottom-right corners of the spiral layers: 45² equals 2025 is at (22, -22). The next number, 2026, is one step to the right at (23, -22). So |x| plus |y| equals 23 plus 22 equals 45.",
-     "diagram": "/diagrams/set5-q11-spiral.png"
+     "diagram": "/diagrams/set5-q11-spiral.png",
+     "topic": "Number Theory: Locating a number on a square spiral",
+     "hint": "Find the nearest perfect square below the number."
     },
     {
      "problemNumber": 12,
@@ -767,7 +879,9 @@
      ],
      "correctAnswer": "24",
      "working": "In base b, 26_b equals 2b plus 6 and 2026_b equals 2b³ plus 2b plus 6. Polynomial division shows 2b plus 6 divides 2026_b exactly when it divides 54, so 2b plus 6 is a divisor of 54 greater than 18. The divisors 27 and 54 give b equals 10.5 and b equals 24, so the only valid base is 24.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Finding a base from a divisibility condition",
+     "hint": "Write both numbers as polynomials in the base."
     },
     {
      "problemNumber": 13,
@@ -780,7 +894,9 @@
      ],
      "correctAnswer": "52",
      "working": "Let the central angles for sides 3 and 5 be 2A and 2B. Then 3A plus 3B equals 180 degrees, so A plus B equals 60 degrees, with sin A equals 3/(2R) and sin B equals 5/(2R). Solving gives R² equals 49/3, so m plus n equals 49 plus 3 equals 52.",
-     "diagram": "/diagrams/set5-q13-hexagon-circle.png"
+     "diagram": "/diagrams/set5-q13-hexagon-circle.png",
+     "topic": "Geometry: Circumradius of a cyclic hexagon",
+     "hint": "Use the central angles for the two side lengths and the fact that all six angles add to a full turn."
     },
     {
      "problemNumber": 14,
@@ -793,7 +909,9 @@
      ],
      "correctAnswer": "157",
      "working": "The hypotenuse is 10 and the altitude to it is 6 times 8 divided by 10 equals 24/5. If the square has side s, the small triangle above it is similar to the whole triangle with altitude 24/5 minus s, so s/10 equals (24/5 minus s)/(24/5). Solving gives s equals 120/37, so m plus n equals 120 plus 37 equals 157.",
-     "diagram": "/diagrams/set5-q14-triangle-square.png"
+     "diagram": "/diagrams/set5-q14-triangle-square.png",
+     "topic": "Geometry: Square inscribed on a triangle's hypotenuse",
+     "hint": "Compare the small triangle above the square with the whole triangle using the altitude to the hypotenuse."
     },
     {
      "problemNumber": 15,
@@ -806,7 +924,9 @@
      ],
      "correctAnswer": "809",
      "working": "A digit product is a perfect square exactly when every prime exponent in it is even. Counting the four-digit numbers with digits 1 to 9 whose prime exponents are all even, by cases on the digit multisets, gives 809 numbers.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Numbers whose digit product is a perfect square",
+     "hint": "Check the prime factors of each digit."
     }
    ]
   },
@@ -825,7 +945,9 @@
      ],
      "correctAnswer": "192",
      "working": "Count zeros by place. In the ones place there are 100 zeros, from 10, 20, and so on up to 1000. In the tens place there are 91 zeros, from the blocks 100 to 109, 200 to 209, and so on, plus the tens digit of 1000. In the hundreds place there is 1 zero, from 1000 itself. The total is 100 plus 91 plus 1 equals 192.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Counting zeros in a range of integers",
+     "hint": "Count the zeros place by place, looking at the ones, tens, and hundreds separately."
     },
     {
      "problemNumber": 2,
@@ -838,7 +960,9 @@
      ],
      "correctAnswer": "1",
      "working": "With January 1 a Friday, the 13th of each month falls on Wednesday, Saturday, Saturday, Tuesday, Thursday, Sunday, Tuesday, Friday, Monday, Wednesday, Saturday and Monday in turn. Only August has its 13th on a Friday, so the answer is 1.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Months containing a Friday the thirteenth",
+     "hint": "Work out the weekday of the thirteenth in each month, starting from New Year's Day."
     },
     {
      "problemNumber": 3,
@@ -851,7 +975,9 @@
      ],
      "correctAnswer": "13",
      "working": "A four-digit palindrome ABBA is divisible by 6 when A is even and 2A plus 2B is divisible by 3. For A equal to 2, 4, 6 and 8 the numbers of choices for B are 3, 3, 4 and 3, giving 3 plus 3 plus 4 plus 3 equals 13 palindromes.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Counting palindromes with a divisibility condition",
+     "hint": "Start with the first digit, which must be even."
     },
     {
      "problemNumber": 4,
@@ -864,7 +990,9 @@
      ],
      "correctAnswer": "18",
      "working": "Let the level part be L miles and the uphill part be U miles, with L plus U equals 22. The round trip time is L/5 plus U/6 plus U/15 equals 5 hours, which simplifies to L/5 plus 7U/30 equals 5. Substituting L equals 22 minus U gives U equals 18 miles.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Distance from round-trip time at different speeds",
+     "hint": "Let the uphill distance be the unknown."
     },
     {
      "problemNumber": 5,
@@ -877,7 +1005,9 @@
      ],
      "correctAnswer": "17",
      "working": "The sum of the reciprocals of the divisors of 360 equals the sum of the divisors divided by 360. The sum of the divisors is (1 plus 2 plus 4 plus 8)(1 plus 3 plus 9)(1 plus 5) equals 1170, so the sum is 1170/360 equals 13/4, and m plus n equals 13 plus 4 equals 17.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Sum of reciprocals of divisors",
+     "hint": "Relate the sum of reciprocals to the sum of the divisors themselves."
     },
     {
      "problemNumber": 6,
@@ -890,7 +1020,9 @@
      ],
      "correctAnswer": "322",
      "working": "There are 512 colourings in total. Inclusion-exclusion over the four 2×2 blocks, counting the colourings where at least one block is monochromatic, removes 190 colourings and leaves 512 minus 190 equals 322.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Grid colorings with no monochromatic block",
+     "hint": "Count all colorings first."
     },
     {
      "problemNumber": 7,
@@ -903,7 +1035,9 @@
      ],
      "correctAnswer": "80",
      "working": "Let T(n) be the minimum for n disks. To move the largest disk from A to C it must go through B, and the tower of n minus 1 smaller disks must be moved out of the way three times, so T(n) equals 3T(n minus 1) plus 2. With T(1) equals 2 this gives T(2) equals 8, T(3) equals 26 and T(4) equals 80.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Fewest moves in adjacent-peg Tower of Hanoi",
+     "hint": "Think about how many times the smaller disks must move aside so the largest disk can travel through the middle peg."
     },
     {
      "problemNumber": 8,
@@ -916,7 +1050,9 @@
      ],
      "correctAnswer": "466",
      "working": "Let a(n) be the number of good strings of length n. A good string ends in a run of length 1 or 2, giving a(n) equals a(n minus 1) plus a(n minus 2), with a(1) equals 2 and a(2) equals 4. Iterating gives a(12) equals 466.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Binary strings avoiding runs of equal digits",
+     "hint": "Build good strings by their last run."
     },
     {
      "problemNumber": 9,
@@ -929,7 +1065,9 @@
      ],
      "correctAnswer": "531",
      "working": "For a two-digit number 10a plus b, the condition is 10a plus b equals a plus b plus ab, which simplifies to 9a equals ab, so b equals 9. The numbers are 19, 29, 39, 49, 59, 69, 79, 89 and 99, and their sum is 531.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Numbers equal to their digit sum plus digit product",
+     "hint": "Write the number with its tens and units digits."
     },
     {
      "problemNumber": 10,
@@ -942,7 +1080,9 @@
      ],
      "correctAnswer": "90",
      "working": "Each row is a choice of 2 columns out of 4, and the four rows must give each column exactly two 1s. Counting the row patterns whose column totals are all 2 gives 90 matrices.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Binary matrices with a fixed number of ones per row and column",
+     "hint": "Choose the first row's ones."
     },
     {
      "problemNumber": 11,
@@ -955,7 +1095,9 @@
      ],
      "correctAnswer": "12",
      "working": "A triangle is fixed up to congruence by the three arc gaps between consecutive chosen vertices, which are positive integers summing to 12. The partitions of 12 into three positive parts, ignoring order, are 12 in number: (1,1,10), (1,2,9), (1,3,8), (1,4,7), (1,5,6), (2,2,8), (2,3,7), (2,4,6), (2,5,5), (3,3,6), (3,4,5) and (4,4,4).",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Non-congruent triangles from a regular polygon",
+     "hint": "Classify each triangle by the three gaps between its vertices around the polygon."
     },
     {
      "problemNumber": 12,
@@ -968,7 +1110,9 @@
      ],
      "correctAnswer": "85",
      "working": "Checking the possibilities in increasing order, the smallest 5-term prime arithmetic progression is 5, 11, 17, 23, 29, with common difference 6. Its sum is 5 plus 11 plus 17 plus 23 plus 29 equals 85.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Primes in arithmetic progression",
+     "hint": "Think about what the common difference must be divisible by for all five terms to stay prime."
     },
     {
      "problemNumber": 13,
@@ -981,7 +1125,9 @@
      ],
      "correctAnswer": "65",
      "working": "Put B at (0,0), C at (14,0) and A at (5,12). The incenter is at (6,4), since the inradius is 4 and it lies 4 units above BC. So AI² equals (6 minus 5)² plus (4 minus 12)² equals 1 plus 64 equals 65.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Distance from a vertex to the incenter",
+     "hint": "Place the triangle on a coordinate grid."
     },
     {
      "problemNumber": 14,
@@ -994,7 +1140,9 @@
      ],
      "correctAnswer": "127",
      "working": "Among 1 to 20 there are 6 numbers congruent to 0 mod 3, 7 congruent to 1 and 7 congruent to 2. A sum divisible by 3 needs residues (0,0,0), (1,1,1), (2,2,2) or (0,1,2), giving C(6,3) plus C(7,3) plus C(7,3) plus 6 times 7 times 7 equals 384 favourable triples out of C(20,3) equals 1140. The probability is 384/1140 equals 32/95, so m plus n equals 32 plus 95 equals 127.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Probability a sum is divisible by a given number",
+     "hint": "Sort the numbers by their remainder on division by three."
     },
     {
      "problemNumber": 15,
@@ -1007,7 +1155,9 @@
      ],
      "correctAnswer": "807",
      "working": "By linearity of expectation, the expected number of distinct values is 6 times the probability that a given value appears, which is 1 minus (5/6) to the power 6. This equals 31031/7776, so m plus n equals 31031 plus 7776 equals 38807, whose remainder on division by 1000 is 807.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Expected number of distinct values in repeated rolls",
+     "hint": "Count each face separately by asking how likely it is to show up at least once in the six rolls."
     }
    ]
   },
@@ -1026,7 +1176,9 @@
      ],
      "correctAnswer": "11",
      "working": "Counting the tilings by the placement of the dominoes in the first column gives a short recursion: a 3 by 4 board has 11 domino tilings.",
-     "diagram": "/diagrams/set7-q1-rectangle-3x4.png"
+     "diagram": "/diagrams/set7-q1-rectangle-3x4.png",
+     "topic": "Counting: Domino tilings of a rectangle",
+     "hint": "Consider how dominoes can cover the first column."
     },
     {
      "problemNumber": 2,
@@ -1039,7 +1191,9 @@
      ],
      "correctAnswer": "3",
      "working": "The numbers 1 to 9 contribute 9 digits and the numbers 10 to 19 contribute 20 digits, for 29 digits so far. The numbers 20 to 29 contribute the next 20 digits, taking the count to 49, so the 50th digit is the first digit of 30, which is 3.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Finding a digit in a concatenated counting sequence",
+     "hint": "Count the digits contributed by the one-digit numbers first."
     },
     {
      "problemNumber": 3,
@@ -1052,7 +1206,9 @@
      ],
      "correctAnswer": "589",
      "working": "Since 360 equals 2³ times 3² times 5, the digits must include a 5, and the remaining factor 72 must be split into digits at most 9. The fewest digits for 72 is two, namely 8 and 9, so the smallest number using the digits 5, 8 and 9 is 589.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Smallest number with a given digit product",
+     "hint": "Split 360 into prime factors to see which digits are forced."
     },
     {
      "problemNumber": 4,
@@ -1065,7 +1221,9 @@
      ],
      "correctAnswer": "6699",
      "working": "Three digits can add to at most 27, so at least four digits are needed. Checking the four-digit numbers with digit sum 30 in increasing order, the first divisible by 11 is 6699, since 6699 equals 11 times 609.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Smallest number with a given digit sum and divisibility",
+     "hint": "Find the smallest possible number of digits a digit sum of 30 allows."
     },
     {
      "problemNumber": 5,
@@ -1078,7 +1236,9 @@
      ],
      "correctAnswer": "32",
      "working": "Fix one person to remove rotations and arrange the other five people in 5! equals 120 ways. Counting the arrangements where no spouses are adjacent, including the wrap-around adjacency, leaves 32 seatings.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Circular arrangements with no spouses adjacent",
+     "hint": "Fix one person to remove rotations."
     },
     {
      "problemNumber": 6,
@@ -1091,7 +1251,9 @@
      ],
      "correctAnswer": "1054",
      "working": "Put B at (0,0), C at (12,0) and A at (6, 6√3), so P is at (4,0). The crease is the perpendicular bisector of AP, and it meets AB at (16/5, 16√3/5) and AC at (19/2, 5√3/2). The squared distance between those points is 1029/25, so m plus n equals 1029 plus 25 equals 1054.",
-     "diagram": "/diagrams/set7-q6-triangle-fold.png"
+     "diagram": "/diagrams/set7-q6-triangle-fold.png",
+     "topic": "Geometry: Crease length from folding a triangle",
+     "hint": "Identify the crease as the perpendicular bisector of the fold segment."
     },
     {
      "problemNumber": 7,
@@ -1104,7 +1266,9 @@
      ],
      "correctAnswer": "84",
      "working": "Place the regular pentagon with vertices on a circle and let F be the point inside making ABF equilateral. A coordinate computation of the vectors FE and FD gives the angle between them as 84 degrees.",
-     "diagram": "/diagrams/set7-q7-pentagon.png"
+     "diagram": "/diagrams/set7-q7-pentagon.png",
+     "topic": "Geometry: Angle chasing in a regular pentagon",
+     "hint": "Find the angles around the equilateral triangle's vertex inside the pentagon."
     },
     {
      "problemNumber": 8,
@@ -1117,7 +1281,9 @@
      ],
      "correctAnswer": "16",
      "working": "Let M be the midpoint of AB. By Apollonius, PA² plus PB² equals 2 PM² plus AB²/2, so 2 PM² plus 18 equals 50, giving PM equals 4. The locus is a circle of radius 4, with area 16π, so k equals 16.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Locus of points with a fixed sum of squared distances",
+     "hint": "Try the midpoint of the segment and express both squared distances in terms of the distance from that midpoint."
     },
     {
      "problemNumber": 9,
@@ -1130,7 +1296,9 @@
      ],
      "correctAnswer": "19",
      "working": "Put the right angle at the origin with legs on the axes, so the hypotenuse is 3x plus 4y equals 12. The centre is (r,r) for radius r, and lying on the hypotenuse gives 3r plus 4r equals 12, so r equals 12/7. Then m plus n equals 12 plus 7 equals 19.",
-     "diagram": "/diagrams/set7-q9-triangle-circle.png"
+     "diagram": "/diagrams/set7-q9-triangle-circle.png",
+     "topic": "Geometry: Circle tangent to the legs of a right triangle",
+     "hint": "Let the radius be r and place the center at equal distance from both legs."
     },
     {
      "problemNumber": 10,
@@ -1143,7 +1311,9 @@
      ],
      "correctAnswer": "-1",
      "working": "Putting x equals 2 gives f(2) plus 2f(1/2) equals 6, and putting x equals 1/2 gives f(1/2) plus 2f(2) equals 3/2. Solving these two equations gives f(1/2) equals 7/2 and f(2) equals negative 1.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Functional equations with reciprocal substitution",
+     "hint": "Plug in the reciprocal of your target value to get a second equation involving the same two unknowns."
     },
     {
      "problemNumber": 11,
@@ -1156,7 +1326,9 @@
      ],
      "correctAnswer": "304",
      "working": "The fractional parts of k/7 repeat with period 7 as 1/7, 2/7, 3/7, 4/7, 5/7, 6/7, 0, summing to 3 per period. There are 14 full periods in 100 terms, giving 42, plus the terms for k equals 99 and 100, which add 1/7 plus 2/7 equals 3/7. The total is 297/7, so m plus n equals 297 plus 7 equals 304.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Periodicity of fractional parts",
+     "hint": "Watch how the fractional parts repeat as the numerator grows."
     },
     {
      "problemNumber": 12,
@@ -1169,7 +1341,9 @@
      ],
      "correctAnswer": "5832",
      "working": "The sum of the distances from (0,8) to the foci is 8 plus 10 equals 18, so 2a equals 18 and a equals 9. With c equals 3, b² equals a² minus c² equals 72, so b equals 6√2. The area is πab equals 54√2 π, so A equals 54√2 and A² equals 5832.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Area of an ellipse from its foci",
+     "hint": "Use the ellipse's focal-distance sum to find its major axis."
     },
     {
      "problemNumber": 13,
@@ -1182,7 +1356,9 @@
      ],
      "correctAnswer": "936",
      "working": "Put the corner at the origin with the opposite face through (3,0,0), (0,4,0) and (0,0,12). The cross product of two edge vectors of that face is (48, 36, 12), with squared length 3744. The area is half that length, so its square is 3744/4 equals 936.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Area of the opposite face of a right-angled tetrahedron",
+     "hint": "Place the right-angled corner at the origin with edges along the axes."
     },
     {
      "problemNumber": 14,
@@ -1195,7 +1371,9 @@
      ],
      "correctAnswer": "91",
      "working": "For n chairs and k chosen with no two adjacent, the count is n/(n minus k) times C(n minus k, k). With n equals 13 and k equals 5 this is 13/8 times C(8,5) equals 13/8 times 56 equals 91.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Circular selections with no adjacent choices",
+     "hint": "Start by counting the choices on a straight line."
     },
     {
      "problemNumber": 15,
@@ -1208,7 +1386,9 @@
      ],
      "correctAnswer": "70",
      "working": "A number has exactly four divisors exactly when it is p³ or a product pq of two distinct primes. Counting the n below 1000 for which both n and n plus 1 are of one of these two forms gives 70 values.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Consecutive integers with a given divisor count",
+     "hint": "Recall the two shapes a number with exactly four divisors can take."
     }
    ]
   },
@@ -1227,7 +1407,9 @@
      ],
      "correctAnswer": "144",
      "working": "The overlap is a regular octagon: the first square with its four corner triangles cut off. Each corner triangle has legs 6 minus 3√2, so its area is 27 minus 18√2. The overlap area is 36 minus 4 times (27 minus 18√2) equals 72√2 minus 72, so a equals 72 and b equals 72, and a plus b equals 144.",
-     "diagram": "/diagrams/set8-q1-overlapping-squares.png"
+     "diagram": "/diagrams/set8-q1-overlapping-squares.png",
+     "topic": "Geometry: Area of overlapping rotated squares",
+     "hint": "View the overlap as the first square with its four corner triangles removed."
     },
     {
      "problemNumber": 2,
@@ -1240,7 +1422,9 @@
      ],
      "correctAnswer": "1584",
      "working": "Group the terms in threes: (3k plus 1) plus (3k plus 2) minus (3k plus 3) equals 3k. The groups run over k equals 0 to 32, so the sum is 3 times (0 plus 1 plus ... plus 32) equals 3 times 528 equals 1584.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Summing a repeating signed pattern",
+     "hint": "Group the terms in blocks of three."
     },
     {
      "problemNumber": 3,
@@ -1253,7 +1437,9 @@
      ],
      "correctAnswer": "98712",
      "working": "Divisibility by 72 needs divisibility by 8 and by 9. Trying five-digit numbers with distinct digits in decreasing order, 98712 is the first that is divisible by both 8 and 9, so it is the largest such number.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Largest number with distinct digits and a given divisibility",
+     "hint": "Check divisibility by 8 and by 9 separately."
     },
     {
      "problemNumber": 4,
@@ -1266,7 +1452,9 @@
      ],
      "correctAnswer": "45",
      "working": "Let the original average be A. Removing the largest L leaves average A minus 2, so 10A minus L equals 9A minus 18, giving L equals A plus 18. Removing the smallest s leaves average A plus 3, so 10A minus s equals 9A plus 27, giving s equals A minus 27. The difference is 18 plus 27 equals 45.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Finding a range from averages after removing extremes",
+     "hint": "Write the total in terms of the original average."
     },
     {
      "problemNumber": 5,
@@ -1279,7 +1467,9 @@
      ],
      "correctAnswer": "577",
      "working": "Each term telescopes: 1/(k(k plus 1)(k plus 2)) equals (1/2)(1/(k(k plus 1)) minus 1/((k plus 1)(k plus 2))). Summing from k equals 1 to 20 leaves (1/2)(1/2 minus 1/(21 times 22)) equals 115/462, so m plus n equals 115 plus 462 equals 577.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Telescoping sums with partial fractions",
+     "hint": "Try splitting each fraction into a difference of two simpler fractions."
     },
     {
      "problemNumber": 6,
@@ -1292,7 +1482,9 @@
      ],
      "correctAnswer": "143",
      "working": "The probability that the largest is at most k is (k/6)³, so the expected largest is the sum over k of 1 minus ((k minus 1)/6)³ for k from 1 to 6, which equals 119/24. Then m plus n equals 119 plus 24 equals 143.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Expected maximum of dice rolls",
+     "hint": "Work out the chance the largest roll is at most each value."
     },
     {
      "problemNumber": 7,
@@ -1305,7 +1497,9 @@
      ],
      "correctAnswer": "38",
      "working": "There are 4⁴ equals 256 numbers with all digits in {2, 3, 5, 7}. Testing each for primality leaves 38 primes, since any such number ending in 2 or 5 is composite and the rest must be checked individually.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Primes with only prime digits",
+     "hint": "Rule out the impossible last digits first."
     },
     {
      "problemNumber": 8,
@@ -1318,7 +1512,9 @@
      ],
      "correctAnswer": "22",
      "working": "The digit sum of n plus 1 is the digit sum of n minus 9t plus 1, where t is the number of trailing 9s of n. Both sums are divisible by 4 only when t equals 1 and the digit sum of n is a multiple of 4; counting those n up to 1000 gives 22.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Digit sums of consecutive integers",
+     "hint": "Think about how the digit sum changes when adding one, especially when the number ends in nines."
     },
     {
      "problemNumber": 9,
@@ -1331,7 +1527,9 @@
      ],
      "correctAnswer": "10",
      "working": "Under an out-shuffle a card in position i (0-based, except the last) moves to position 2i mod 11. The order of the shuffle is the order of 2 modulo 11, which is 10, since 2 to the power 10 is 1 mod 11 and no smaller power is.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Order of a perfect shuffle",
+     "hint": "Track where one card moves after each shuffle."
     },
     {
      "problemNumber": 10,
@@ -1344,7 +1542,9 @@
      ],
      "correctAnswer": "522",
      "working": "Let the common logarithm value be k. Then b equals a to the power k, c equals a to the power k squared, and 2 to the power 27 equals a to the power k cubed. Since a is an integer greater than 1, a must be 2 and k cubed equals 27, so k equals 3. Then b equals 8 and c equals 512, and a plus b plus c equals 522.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Equal logarithms and geometric progressions",
+     "hint": "Let the common logarithm value be a single unknown."
     },
     {
      "problemNumber": 11,
@@ -1357,7 +1557,9 @@
      ],
      "correctAnswer": "20",
      "working": "Angles in arithmetic progression have middle angle 60 degrees. The sides 5, 7 and 8 satisfy the cosine rule with the side 7 opposite 60 degrees, since 5² plus 8² minus 2 times 5 times 8 times cos 60 equals 49, and their angles are in arithmetic progression. So the perimeter is 5 plus 7 plus 8 equals 20.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Triangle sides from angles in arithmetic progression",
+     "hint": "Find the middle angle forced by the arithmetic progression."
     },
     {
      "problemNumber": 12,
@@ -1370,7 +1572,9 @@
      ],
      "correctAnswer": "108",
      "working": "The six roots have modulus 2 and are the vertices of a regular hexagon of side 2. Its area is (3√3/2) times 2² equals 6√3, so the square of its area is 108.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Area of a regular hexagon from complex roots",
+     "hint": "Find the modulus of the roots to get the hexagon's side length."
     },
     {
      "problemNumber": 13,
@@ -1383,7 +1587,9 @@
      ],
      "correctAnswer": "31",
      "working": "For each integer x, count the integers y with x²/16 plus y²/9 less than 1. The counts are 5 for x equals 0, 5 for x equals plus or minus 1, 5 for x equals plus or minus 2, and 3 for x equals plus or minus 3. The total is 5 plus 10 plus 10 plus 6 equals 31.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Lattice points inside an ellipse",
+     "hint": "Slice the ellipse into vertical columns."
     },
     {
      "problemNumber": 14,
@@ -1396,7 +1602,9 @@
      ],
      "correctAnswer": "54",
      "working": "There are 6!/(2! 2! 2!) equals 90 routes in total. A route through (1,1,1) has 3!/(1! 1! 1!) equals 6 ways to reach the centre and 6 ways to finish, giving 36 routes through it. So 90 minus 36 equals 54 routes avoid the centre.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Lattice paths in space avoiding a point",
+     "hint": "Count all routes to the corner without worrying about the center."
     },
     {
      "problemNumber": 15,
@@ -1409,7 +1617,9 @@
      ],
      "correctAnswer": "630",
      "working": "With seven digits and each of 1, 2 and 3 appearing at least twice, the counts must be (3, 2, 2) in some order. There are 3 choices for which digit appears three times, and 7!/(3! 2! 2!) equals 210 arrangements for each choice, giving 3 times 210 equals 630 numbers.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Numbers with restricted digits and minimum frequencies",
+     "hint": "Work out which counts of each digit are possible."
     }
    ]
   },
@@ -1428,7 +1638,9 @@
      ],
      "correctAnswer": "20",
      "working": "The top layer has 8 edge cubes with exactly two painted faces (top plus one side). Each of the two middle layers has 4 corner cubes with two painted side faces, giving 8 more. The bottom layer has 4 corner cubes with two painted side faces, since the bottom itself is unpainted. The total is 8 + 8 + 4 = 20.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Counting unit cubes by painted faces",
+     "hint": "Count layer by layer, checking which edges and corners carry paint on the top and sides but not the bottom."
     },
     {
      "problemNumber": 2,
@@ -1441,7 +1653,9 @@
      ],
      "correctAnswer": "65",
      "working": "For a one-digit hour h, the minute tens digit must lie strictly between h and 5, and the units digit must be larger still. This gives 22 times for h = 1, 15 for h = 2, 9 for h = 3, and 4 for h = 4. For two-digit hours only 12 works, giving 15 more times. The total is 22 + 15 + 9 + 4 + 15 = 65.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Strictly increasing clock displays",
+     "hint": "Split by the hour's length."
     },
     {
      "problemNumber": 3,
@@ -1454,7 +1668,9 @@
      ],
      "correctAnswer": "4",
      "working": "Every 16 commands the robot returns to the origin facing north, since each block of 4 commands turns it right once and the four blocks in a row cancel out. Now 2016 = 126 x 16, so after 2016 commands the robot is back at the origin. The last 10 commands are F, F, R, F, F, F, R, F, F, F, which end at (3, -1), so the Manhattan distance is 3 + 1 = 4.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Position after repeated robot commands",
+     "hint": "Find how many commands make one full cycle that returns the robot home."
     },
     {
      "problemNumber": 4,
@@ -1467,7 +1683,9 @@
      ],
      "correctAnswer": "240",
      "working": "The clock must gain a full 12 hours, or 720 minutes, to show the correct time again. At 3 minutes per hour this takes 720 / 3 = 240 hours.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: When a fast clock shows the correct time again",
+     "hint": "Work out how much fast time the clock must gain before it shows the correct time again."
     },
     {
      "problemNumber": 5,
@@ -1480,7 +1698,9 @@
      ],
      "correctAnswer": "8",
      "working": "Using the fewest coins for each amount, the amounts from 1 cent to 99 cents that need at least 8 coins are 69, 74, 84, 89, 93, 94, 98, and 99 cents. That is 8 amounts.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Coin counts under fewest-coin change",
+     "hint": "Think about which amounts force many small coins."
     },
     {
      "problemNumber": 6,
@@ -1493,7 +1713,9 @@
      ],
      "correctAnswer": "4",
      "working": "Each vertex of the decagon can be the apex of 4 isosceles triangles, since the other two vertices must be symmetric about the axis through that vertex, and no triangle is counted twice. So 40 of the 120 triples form isosceles triangles, giving probability 40/120 = 1/3, and m + n = 1 + 3 = 4.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Probability of an isosceles triangle from polygon vertices",
+     "hint": "Count the symmetric pairs around a fixed apex vertex."
     },
     {
      "problemNumber": 7,
@@ -1506,7 +1728,9 @@
      ],
      "correctAnswer": "23",
      "working": "A two-digit number 10a + b is divisible by a + b exactly when 9a is divisible by a + b, since 10a + b = 9a + (a + b). Checking the possible digit sums from 2 to 18 gives 23 such numbers.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Numbers divisible by their digit sum",
+     "hint": "Rewrite the number using its digit sum."
     },
     {
      "problemNumber": 8,
@@ -1519,7 +1743,9 @@
      ],
      "correctAnswer": "92",
      "working": "For strictly increasing digits, choose any 3 distinct digits from 1 to 9, which gives C(9,3) = 84 numbers. For strictly decreasing digits, choose any 3 distinct digits from 0 to 9, which gives C(10,3) = 120 numbers. The total is 204 out of 900, or 17/75 in lowest terms, so m + n = 17 + 75 = 92.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Probability of strictly increasing or decreasing digits",
+     "hint": "Notice that choosing the digits determines their order."
     },
     {
      "problemNumber": 9,
@@ -1532,7 +1758,9 @@
      ],
      "correctAnswer": "619",
      "working": "Each cut removes a tetrahedron with three perpendicular edges of length 2, whose volume is (1/6) x 2 cubed = 4/3. Eight cuts remove 32/3, so the remaining volume is 216 - 32/3 = 616/3, and m + n = 616 + 3 = 619.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Volume remaining after slicing off cube corners",
+     "hint": "Find the volume of one small corner piece."
     },
     {
      "problemNumber": 10,
@@ -1545,7 +1773,9 @@
      ],
      "correctAnswer": "7",
      "working": "Taking absolute values in z to the fifth = z bar gives |z| to the fifth = |z|, so |z| = 0 or |z| = 1. The number z = 0 works. If |z| = 1 then z bar = 1/z, so z to the sixth = 1, which has 6 solutions. The total is 1 + 6 = 7.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Complex solutions of a conjugate equation",
+     "hint": "Compare the sizes of both sides first."
     },
     {
      "problemNumber": 11,
@@ -1558,7 +1788,9 @@
      ],
      "correctAnswer": "2031",
      "working": "The sequence repeats with period 3: 2, -1, 1/2, 2, -1, 1/2, and so on, with period sum 3/2. Since 2026 = 3 x 675 + 1, the sum of the first 2026 terms is 675 x 3/2 + 2 = 2029/2, so m + n = 2029 + 2 = 2031.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Sums of a periodic recursive sequence",
+     "hint": "Compute the first few terms until the pattern repeats."
     },
     {
      "problemNumber": 12,
@@ -1571,7 +1803,9 @@
      ],
      "correctAnswer": "512",
      "working": "In any binary string the numbers of 01 blocks and 10 blocks differ by at most 1, and they are equal exactly when the first and last bits agree. There are 2 choices for the shared first and last bit and 2 to the eighth choices for the middle 8 bits, giving 2 x 256 = 512 strings.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Binary strings with balanced adjacent blocks",
+     "hint": "Think about what the first and last bits tell you about how the two kinds of blocks balance."
     },
     {
      "problemNumber": 13,
@@ -1584,7 +1818,9 @@
      ],
      "correctAnswer": "1024",
      "working": "The numbers 1 through 12 contain each residue mod 4 exactly three times, so the subset sums are spread equally over the four residues mod 4. The total number of subsets is 2 to the twelfth = 4096, so 4096 / 4 = 1024 of them have a sum divisible by 4.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Subsets with a sum divisible by a given number",
+     "hint": "Group the numbers by their remainders modulo 4."
     },
     {
      "problemNumber": 14,
@@ -1597,7 +1833,9 @@
      ],
      "correctAnswer": "6205",
      "working": "The Fibonacci numbers mod 7 repeat with period 16: 1, 1, 2, 3, 5, 1, 6, 0, 6, 6, 5, 4, 2, 6, 1, 0, and these sum to 49 per period. Since 2026 = 126 x 16 + 10, the required sum is 126 x 49 + 31 = 6205, where 31 is the sum of the first 10 terms of the period.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Fibonacci remainders and their period",
+     "hint": "List the remainders until they repeat."
     },
     {
      "problemNumber": 15,
@@ -1610,7 +1848,9 @@
      ],
      "correctAnswer": "3600",
      "working": "The squares mod 5 are 0, 1, and 4. Among the numbers 1 to 100, exactly 20 have square 0 mod 5, 40 have square 1 mod 5, and 40 have square 4 mod 5. The pairs whose squares sum to 0 mod 5 number 20 x 20 + 40 x 40 + 40 x 40 = 3600.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Pairs with a sum of two squares divisible by a given number",
+     "hint": "List the possible remainders of a square mod five."
     }
    ]
   },
@@ -1629,7 +1869,9 @@
      ],
      "correctAnswer": "43",
      "working": "Locker n is toggled once for each distinct prime divisor of n, so it ends open exactly when n has an odd number of distinct prime factors. Counting the numbers from 1 to 100 with an odd number of distinct prime factors gives 43.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Lockers toggled by distinct prime divisors",
+     "hint": "Count how many distinct prime factors each locker number has."
     },
     {
      "problemNumber": 2,
@@ -1642,7 +1884,9 @@
      ],
      "correctAnswer": "225",
      "working": "If the 7 is in the hundreds place, the other two digits have 9 choices each, giving 81 numbers. If the 7 is in the tens place, the hundreds digit has 8 choices and the units digit 9, giving 72 numbers, and the same count of 72 holds when the 7 is in the units place. The total is 81 + 72 + 72 = 225.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Numbers with a specified count of a given digit",
+     "hint": "Split by where the seven sits, counting the free choices for the other digits in each case."
     },
     {
      "problemNumber": 3,
@@ -1655,7 +1899,9 @@
      ],
      "correctAnswer": "180",
      "working": "Joining each vertex to the vertices three steps away draws the {7/3} star polygon. The sum of its seven tip angles is (7 - 2 x 3) x 180 degrees = 180 degrees.",
-     "diagram": "/diagrams/set10-q3-heptagram-star.png"
+     "diagram": "/diagrams/set10-q3-heptagram-star.png",
+     "topic": "Geometry: Sum of tip angles in a star polygon",
+     "hint": "Trace the star as a single polygon."
     },
     {
      "problemNumber": 4,
@@ -1668,7 +1914,9 @@
      ],
      "correctAnswer": "2",
      "working": "If the sides are a and b, then a + b = 49 and a squared + b squared must be a perfect square. Checking the possibilities gives only (9, 40, 41) and (21, 28, 35), so there are 2 such rectangles.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Rectangles with integer sides and an integer diagonal",
+     "hint": "The sides add to a fixed total, so look for Pythagorean triples whose legs add to that total."
     },
     {
      "problemNumber": 5,
@@ -1681,7 +1929,9 @@
      ],
      "correctAnswer": "13",
      "working": "The 3 long diagonals all pass through the center, giving 1 point. The 6 short diagonals cross each other and the long diagonals in 12 further distinct interior points. The total is 1 + 12 = 13.",
-     "diagram": "/diagrams/set10-q5-hexagon-diagonals.png"
+     "diagram": "/diagrams/set10-q5-hexagon-diagonals.png",
+     "topic": "Geometry: Interior intersection points of the diagonals of a regular hexagon",
+     "hint": "Count the center separately."
     },
     {
      "problemNumber": 6,
@@ -1694,7 +1944,9 @@
      ],
      "correctAnswer": "11",
      "working": "Walking around the hexagon with 60 degree turns and applying the shoelace formula to the vertices gives area 11 times the square root of 3 over 2, so k = 11.",
-     "diagram": "/diagrams/set10-q6-hexagon-sides.png"
+     "diagram": "/diagrams/set10-q6-hexagon-sides.png",
+     "topic": "Geometry: Area of an equiangular hexagon",
+     "hint": "Extend the sides to complete a large equilateral triangle."
     },
     {
      "problemNumber": 7,
@@ -1707,7 +1959,9 @@
      ],
      "correctAnswer": "18225",
      "working": "The number 10 to the 2026 minus 2026 consists of 2022 nines followed by 7974. Its digit sum is 2022 x 9 + 7 + 9 + 7 + 4 = 18198 + 27 = 18225.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Digit sum of a power of ten minus a number",
+     "hint": "Write out the subtraction's shape first: a long run of nines followed by a small tail."
     },
     {
      "problemNumber": 8,
@@ -1720,7 +1974,9 @@
      ],
      "correctAnswer": "47",
      "working": "For a fixed denominator b, the numerators 1 through b - 1 sum to (b - 1) x b / 2, so their contribution is (b - 1)/2. Summing over b = 2 to 10 gives (1 + 2 + ... + 9)/2 = 45/2, so m + n = 45 + 2 = 47.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Fractions: Sum of all proper fractions with bounded denominators",
+     "hint": "Add the fractions sharing one denominator first."
     },
     {
      "problemNumber": 9,
@@ -1733,7 +1989,9 @@
      ],
      "correctAnswer": "100",
      "working": "The exponent of 5 in the product is 5 + 10 + 15 + 20 + 50 = 100, since the multiples of 5 up to 25 contribute 5, 10, 15, 20, and 50 (for 25 squared). The exponent of 2 is larger, so the product ends in 100 zeros.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Trailing zeros of a product of powers",
+     "hint": "Count the scarcer of the two primes that make factors of ten."
     },
     {
      "problemNumber": 10,
@@ -1746,7 +2004,9 @@
      ],
      "correctAnswer": "62",
      "working": "For k = 1 to 31, floor(1000/k) takes the 31 distinct values 1000 down to 32. For larger k it takes every value from 31 down to 1, giving 31 more distinct values. The total is 31 + 31 = 62.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Distinct values of a floor function",
+     "hint": "For small divisors the values are all different, while for large divisors every small value appears."
     },
     {
      "problemNumber": 11,
@@ -1759,7 +2019,9 @@
      ],
      "correctAnswer": "30",
      "working": "Count the arrangements of A, A, B, B, C, C with no two equal letters adjacent. Placing the letters one pair at a time and excluding the arrangements where a pair sits together gives 30 valid arrangements.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Arrangements of repeated letters with no identical neighbors",
+     "hint": "Start by placing one pair with a gap."
     },
     {
      "problemNumber": 12,
@@ -1772,7 +2034,9 @@
      ],
      "correctAnswer": "16",
      "working": "Write s = x + y and p = xy. Then s squared - 2p = 25 with s and p integers, so s must be odd, and |s| is at most 7. There are 8 possible values of s, and each gives 2 ordered pairs (x, y), for 16 pairs in all.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Integer sum and product of coordinates on a circle",
+     "hint": "Express the circle equation through s = x + y and p = xy."
     },
     {
      "problemNumber": 13,
@@ -1785,7 +2049,9 @@
      ],
      "correctAnswer": "27",
      "working": "The region is a hexagon with vertices (3, 0), (0, 3), (-3, 3), (-3, 0), (0, -3), and (3, -3). By the shoelace formula its area is 27.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Area of a region defined by absolute values",
+     "hint": "Sketch the region by checking each sign case."
     },
     {
      "problemNumber": 14,
@@ -1798,7 +2064,9 @@
      ],
      "correctAnswer": "288",
      "working": "The triangular number n(n + 1)/2 is a perfect square exactly for n = 0, 1, 8, 49, 288, and so on, by the Pell equation. The values of n greater than 1 are 8, 49, 288, so the third one is 288.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Triangular numbers that are perfect squares",
+     "hint": "Rewrite the triangular number formula set equal to a square."
     },
     {
      "problemNumber": 15,
@@ -1811,7 +2079,9 @@
      ],
      "correctAnswer": "61",
      "working": "For circles tangent to a line, the curvatures satisfy 1 over the square root of r = 1 over the square root of 4 + 1 over the square root of 9 = 5/6. Hence r = 36/25, and m + n = 36 + 25 = 61.",
-     "diagram": "/diagrams/set10-q15-tangent-circles.png"
+     "diagram": "/diagrams/set10-q15-tangent-circles.png",
+     "topic": "Geometry: Radius of a tangent circle in a gap between circles and a line",
+     "hint": "Work with the reciprocal square roots of the radii."
     }
    ]
   },
@@ -1830,7 +2100,9 @@
      ],
      "correctAnswer": "20",
      "working": "The four quarter circles together make one full circle of radius 2, with area 4 pi. The shaded area is 16 - 4 pi, so a = 16 and b = 4, giving a + b = 20.",
-     "diagram": "/diagrams/set11-q1-quarter-circles.png"
+     "diagram": "/diagrams/set11-q1-quarter-circles.png",
+     "topic": "Geometry: Area of a square minus quarter circles",
+     "hint": "Combine the four quarter circles into one full circle."
     },
     {
      "problemNumber": 2,
@@ -1843,7 +2115,9 @@
      ],
      "correctAnswer": "8",
      "working": "The sum of a two-digit number and its reversal is 11(a + b), where a and b are its digits. For this to be a three-digit palindrome it must be 121, so a + b = 11. With both digits nonzero there are 8 such pairs, from (2, 9) to (9, 2).",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Reversal sums that are palindromes",
+     "hint": "Write the sum in terms of the digit sum."
     },
     {
      "problemNumber": 3,
@@ -1856,7 +2130,9 @@
      ],
      "correctAnswer": "22",
      "working": "The interior angle of a regular n-gon is 180 - 360/n degrees, which is a whole number exactly when n divides 360. The number 360 has 24 divisors, and 22 of them are at least 3.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Regular polygons with whole-number interior angles",
+     "hint": "Write the interior angle as a whole number minus a fraction."
     },
     {
      "problemNumber": 4,
@@ -1869,7 +2145,9 @@
      ],
      "correctAnswer": "14",
      "working": "Writing a number as a sum of consecutive positive integers corresponds to its odd divisors. Since 2025 = 3 to the fourth x 5 squared, it has 5 x 3 = 15 odd divisors, and all but the divisor 1 give a sum of two or more terms, so there are 14 ways.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Writing a number as a sum of consecutive integers",
+     "hint": "A sum of consecutive integers is tied to the odd divisors of the number, so factor it first."
     },
     {
      "problemNumber": 5,
@@ -1882,7 +2160,9 @@
      ],
      "correctAnswer": "6",
      "working": "The ball first reaches a corner after traveling lcm(10, 6) = 30 units, crossing 3 table widths and 5 table heights. It bounces each time it hits a wall before the final corner, giving (3 - 1) + (5 - 1) = 6 bounces.",
-     "diagram": "/diagrams/set11-q5-billiard-table.png"
+     "diagram": "/diagrams/set11-q5-billiard-table.png",
+     "topic": "Geometry: Billiard bounces on a rectangular table",
+     "hint": "Unfold the bounces into a straight diagonal across copies of the table."
     },
     {
      "problemNumber": 6,
@@ -1895,7 +2175,9 @@
      ],
      "correctAnswer": "36",
      "working": "Let angle A be x degrees. Then angles B and C are each 90 - x/2 degrees. Since BD = BC, angle BDC equals angle C, but angle BDC is also x + B/2 as an exterior angle. Solving B = x + B/2 gives B = 2x, and x + 2B = 180 gives x = 36.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Vertex angle in an isosceles triangle with an angle bisector",
+     "hint": "Express every angle in terms of the vertex angle."
     },
     {
      "problemNumber": 7,
@@ -1908,7 +2190,9 @@
      ],
      "correctAnswer": "43",
      "working": "A positive integer is a sum of two squares (allowing 0) exactly when every prime congruent to 3 mod 4 occurs to an even power in it. Counting the numbers from 1 to 100 with this property gives 43.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Counting numbers that are sums of two squares",
+     "hint": "Recall which primes can block a number from being a sum of two squares."
     },
     {
      "problemNumber": 8,
@@ -1921,7 +2205,9 @@
      ],
      "correctAnswer": "6",
      "working": "Fill the 8-liter jug, pour into the 5-liter jug (leaving 3 liters), empty the 5-liter jug, pour the 3 liters in, fill the 8-liter jug, and top up the 5-liter jug. Exactly 6 liters remain in the 8-liter jug, after 6 steps, and no shorter sequence works.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Measuring a target volume with jugs",
+     "hint": "Work backward from the goal amount."
     },
     {
      "problemNumber": 9,
@@ -1934,7 +2220,9 @@
      ],
      "correctAnswer": "17",
      "working": "The triangle has height 4. By similar triangles, if the square has side s then s/6 = (4 - s)/4, so s = 12/5. Hence m + n = 12 + 5 = 17.",
-     "diagram": "/diagrams/set11-q9-triangle-square.png"
+     "diagram": "/diagrams/set11-q9-triangle-square.png",
+     "topic": "Geometry: Inscribed square in an isosceles triangle",
+     "hint": "Use the triangle's height and the similar triangles above the square to relate its side to the base."
     },
     {
      "problemNumber": 10,
@@ -1947,7 +2235,9 @@
      ],
      "correctAnswer": "30",
      "working": "Factoring gives (x - y)(x + y) = 2025, where both factors are odd divisors of 2025. There are 15 positive divisors, hence 30 ordered factor pairs counting signs, and each gives one integer pair (x, y).",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Integer solutions of a difference of squares",
+     "hint": "Factor the left side as a difference of squares."
     },
     {
      "problemNumber": 11,
@@ -1960,7 +2250,9 @@
      ],
      "correctAnswer": "4052",
      "working": "Write z = cos theta + i sin theta. Then z to the 2026 minus z is real exactly when sin(2026 theta) = sin theta. This gives 2027 solutions from cos(2027 theta / 2) = 0 and 2025 from sin(2025 theta / 2) = 0, with no overlap, since an overlap would force an odd number to equal an even one. The total is 2027 + 2025 = 4052.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Real values of a complex expression on the unit circle",
+     "hint": "Write the number in angle form."
     },
     {
      "problemNumber": 12,
@@ -1973,7 +2265,9 @@
      ],
      "correctAnswer": "-1",
      "working": "Since omega cubed = 1 and omega is not 1, we have 1 + omega = -omega squared and 1 + omega squared = -omega. Raising to the even power 2026 removes the minus signs, giving omega to the 4052 plus omega to the 2026, which is omega squared + omega = -1.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Powers of cube roots of unity",
+     "hint": "Simplify each base using the relation among the cube roots of unity."
     },
     {
      "problemNumber": 13,
@@ -1986,7 +2280,9 @@
      ],
      "correctAnswer": "27",
      "working": "The six edge midpoints form a regular hexagon of side the square root of 2. Its area is (3 times the square root of 3 over 2) x 2 = 3 times the square root of 3, and the square of this area is 27.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Regular hexagon cross-section of a cube",
+     "hint": "Find the side length of the hexagonal slice from the edge midpoints."
     },
     {
      "problemNumber": 14,
@@ -1999,7 +2295,9 @@
      ],
      "correctAnswer": "520",
      "working": "Grouping the values k = 1 to 100 by gcd(k, 100) and using how many k share each divisor of 100, the sum of gcd(k, 100) over all k is 520.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Summing greatest common divisors",
+     "hint": "Group the terms by their gcd with the fixed number."
     },
     {
      "problemNumber": 15,
@@ -2012,7 +2310,9 @@
      ],
      "correctAnswer": "7360",
      "working": "There are 6 to the sixth = 46656 functions in total. Inclusion-exclusion over the elements x with f(f(x)) = x removes those with at least one such x and leaves 7360 functions with f(f(x)) different from x for every x.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Functions with no point fixed by repeated application",
+     "hint": "Use inclusion-exclusion over the elements that could violate the condition."
     }
    ]
   }

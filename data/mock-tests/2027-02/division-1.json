@@ -21,7 +21,9 @@
      ],
      "correctAnswer": "127",
      "working": "5 trays of 24 cookies are 120 cookies, plus 7 left over gives 127.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Multiplication and addition with a remainder",
+     "hint": "Work out how many cookies fill the five trays."
     },
     {
      "problemNumber": 2,
@@ -34,7 +36,9 @@
      ],
      "correctAnswer": "5:35 PM",
      "working": "1 hour after 3:40 PM is 4:40 PM, and 55 more minutes makes 5:35 PM.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Elapsed time",
+     "hint": "Add the whole hours to the starting time first."
     },
     {
      "problemNumber": 3,
@@ -47,7 +51,9 @@
      ],
      "correctAnswer": "100",
      "working": "The perimeter is 2 × (30 + 20) = 100 meters.",
-     "diagram": "/diagrams/d1-set2-q3-playground.svg"
+     "diagram": "/diagrams/d1-set2-q3-playground.svg",
+     "topic": "Geometry: Perimeter of a rectangle",
+     "hint": "Look at the diagram and add up all four sides of the rectangle."
     },
     {
      "problemNumber": 4,
@@ -60,7 +66,9 @@
      ],
      "correctAnswer": "315",
      "working": "3 weeks are 21 days, and 21 × 15 = 315 pages.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Unit conversion and multiplication",
+     "hint": "Convert the three weeks into days."
     },
     {
      "problemNumber": 5,
@@ -73,7 +81,9 @@
      ],
      "correctAnswer": "13",
      "working": "Work backwards: before 7 was added, the result was 33 - 7 = 26, and before doubling, the number was 26 / 2 = 13.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Working backwards to find an unknown",
+     "hint": "Undo the steps in reverse order, starting with the last thing that was done."
     },
     {
      "problemNumber": 6,
@@ -86,7 +96,9 @@
      ],
      "correctAnswer": "24",
      "working": "The pencils cost 2 × $6 = $12 and the erasers cost 3 × $4 = $12, for $24 in all.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Multiplication and addition for total cost",
+     "hint": "Work out the cost of the pencils first."
     },
     {
      "problemNumber": 7,
@@ -99,7 +111,9 @@
      ],
      "correctAnswer": "14",
      "working": "If all 24 animals were chickens, there would be 48 legs. There are 20 extra legs, and each rabbit adds 2 legs, so there are 10 rabbits and 24 - 10 = 14 chickens.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Heads-and-legs problems",
+     "hint": "Imagine every animal were a chicken with two legs."
     },
     {
      "problemNumber": 8,
@@ -112,7 +126,9 @@
      ],
      "correctAnswer": "128",
      "working": "Let the width be w, so the length is 2w. The perimeter is 2(w + 2w) = 6w = 48, so w = 8 and the length is 16. The area is 8 × 16 = 128.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Area of a rectangle from its perimeter and ratio",
+     "hint": "Use the perimeter to find the rectangle's width."
     },
     {
      "problemNumber": 9,
@@ -125,7 +141,9 @@
      ],
      "correctAnswer": "18",
      "working": "Each group of 5 marbles has 3 red ones. There are 30 / 5 = 6 groups, so there are 6 × 3 = 18 red marbles.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Finding a part from a ratio and a total",
+     "hint": "Split the marbles into equal groups of five."
     },
     {
      "problemNumber": 10,
@@ -138,7 +156,9 @@
      ],
      "correctAnswer": "100",
      "working": "There are 5 choices for the first letter, 4 choices left for the second letter, and 5 choices for the digit, giving 5 × 4 × 5 = 100 codes.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Multiplication principle for codes without repetition",
+     "hint": "Count the choices for each spot in the code, remembering the two letters must be different."
     },
     {
      "problemNumber": 11,
@@ -151,7 +171,9 @@
      ],
      "correctAnswer": "1/3",
      "working": "The garden has area 8 × 6 = 48 square meters. The four beds cover 4 × 4 = 16 square meters, and 16/48 = 1/3.",
-     "diagram": "/diagrams/d1-set2-q11-garden-beds.svg"
+     "diagram": "/diagrams/d1-set2-q11-garden-beds.svg",
+     "topic": "Fractions: Fraction of an area covered",
+     "hint": "Find the area of the whole garden first."
     },
     {
      "problemNumber": 12,
@@ -164,7 +186,9 @@
      ],
      "correctAnswer": "2500",
      "working": "The odd numbers from 1 to 99 are 1, 3, 5, ..., 99, which is 50 numbers. They pair up as (1 + 99), (3 + 97), and so on, giving 25 pairs of 100, so the sum is 2500.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Sum of consecutive odd numbers",
+     "hint": "Pair the smallest odd number with the largest one."
     },
     {
      "problemNumber": 13,
@@ -177,7 +201,9 @@
      ],
      "correctAnswer": "44",
      "working": "There are 66 multiples of 3 up to 200, and 22 multiples of 9. Every multiple of 9 is a multiple of 3, so 66 - 22 = 44 numbers are divisible by 3 but not by 9.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Counting numbers with divisibility restrictions",
+     "hint": "Count how many multiples of three there are up to 200."
     },
     {
      "problemNumber": 14,
@@ -190,7 +216,9 @@
      ],
      "correctAnswer": "5",
      "working": "The students who play at least one sport number 18 + 12 - 5 = 25, since the 5 who play both were counted twice. So 30 - 25 = 5 students play neither sport.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Counting with inclusion-exclusion",
+     "hint": "Draw a Venn diagram and be careful not to count the students who play both sports twice."
     },
     {
      "problemNumber": 15,
@@ -203,7 +231,9 @@
      ],
      "correctAnswer": "52",
      "working": "Check numbers above 50: 51 has divisors 1, 3, 17, 51, which is 4 divisors, but 52 has divisors 1, 2, 4, 13, 26, 52, which is exactly 6 divisors. So 52 is the smallest.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Smallest number with a given divisor count",
+     "hint": "Test numbers just above fifty by listing their divisors."
     }
    ]
   },
@@ -222,7 +252,9 @@
      ],
      "correctAnswer": "45",
      "working": "The bus picks up 6 × 8 = 48 students, and 3 get off, leaving 48 - 3 = 45 students.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Multiplication and subtraction for a remaining total",
+     "hint": "Multiply to find how many students boarded the bus."
     },
     {
      "problemNumber": 2,
@@ -235,7 +267,9 @@
      ],
      "correctAnswer": "9",
      "working": "6 cups of sugar is 3 times the 2 cups in the recipe, so the flour is 3 × 3 = 9 cups.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Scaling a ratio",
+     "hint": "Ask how many times bigger the new amount of sugar is."
     },
     {
      "problemNumber": 3,
@@ -248,7 +282,9 @@
      ],
      "correctAnswer": "8",
      "working": "Half the perimeter is 15 cm, which is the length plus the width. The length is 15 - 7 = 8 cm.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Length of a rectangle from its perimeter",
+     "hint": "Half the perimeter gives the length plus the width, so subtract the width you already know."
     },
     {
      "problemNumber": 4,
@@ -261,7 +297,9 @@
      ],
      "correctAnswer": "23",
      "working": "Each week adds $2, so week 10 is 9 steps past week 1: $5 + 9 × $2 = $23.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Later term of an arithmetic sequence",
+     "hint": "Work out how many times the amount has grown since the first week."
     },
     {
      "problemNumber": 5,
@@ -274,7 +312,9 @@
      ],
      "correctAnswer": "100",
      "working": "From 7:20 to 8:20 is 60 minutes, and from 8:20 to 9:00 is 40 more minutes, for 100 minutes in all.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Elapsed time",
+     "hint": "Count forward to the next whole hour first."
     },
     {
      "problemNumber": 6,
@@ -287,7 +327,9 @@
      ],
      "correctAnswer": "1",
      "working": "She starts with 5 × 12 = 60 apples and sells 17, leaving 43. Since 43 = 6 × 7 + 1, she fills 6 bags with 1 apple left over.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Division with a remainder",
+     "hint": "Find how many apples are left after the sale."
     },
     {
      "problemNumber": 7,
@@ -300,7 +342,9 @@
      ],
      "correctAnswer": "90",
      "working": "Let the angles be x, 2x, and 3x degrees. They add to 180, so 6x = 180 and x = 30. The largest angle is 3 × 30 = 90 degrees.",
-     "diagram": "/diagrams/d1-set3-q7-angle-triangle.svg"
+     "diagram": "/diagrams/d1-set3-q7-angle-triangle.svg",
+     "topic": "Geometry: Largest angle of a triangle from a ratio",
+     "hint": "The three angles share 180 degrees in the ratio given, so find what one part is worth."
     },
     {
      "problemNumber": 8,
@@ -313,7 +357,9 @@
      ],
      "correctAnswer": "19",
      "working": "There are 12 balls in all, and 4 + 3 = 7 of them are not blue. The probability is 7/12, so m + n = 7 + 12 = 19.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Probability from favourable and total outcomes",
+     "hint": "Count the balls that are not blue."
     },
     {
      "problemNumber": 9,
@@ -326,7 +372,9 @@
      ],
      "correctAnswer": "4",
      "working": "The square has side 8 cm, since 8 × 8 = 64. The rectangle is 64 / 16 = 4 cm wide. The difference is 8 - 4 = 4 cm.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Side lengths from equal areas",
+     "hint": "Find the square's side from its area."
     },
     {
      "problemNumber": 10,
@@ -339,7 +387,9 @@
      ],
      "correctAnswer": "34",
      "working": "Count by the last digit C. For C = 0, A + B = 12 with A from 3 to 9, giving 7 numbers. For C = 2, A + B = 10, giving 9 numbers. For C = 4, A + B = 8, giving 8 numbers. For C = 6, A + B = 6, giving 6 numbers. For C = 8, A + B = 4, giving 4 numbers. The total is 7 + 9 + 8 + 6 + 4 = 34.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Counting numbers with a given digit sum and an even last digit",
+     "hint": "Fix the last digit first, since it must be even."
     },
     {
      "problemNumber": 11,
@@ -352,7 +402,9 @@
      ],
      "correctAnswer": "√13 km",
      "working": "The trail is the diagonal of the rectangle, with length √(6² + 4²) = √52 = 2√13 km. The bench is at the midpoint, so it is half the diagonal from each corner: √13 km.",
-     "diagram": "/diagrams/d1-set3-q11-park-map.svg"
+     "diagram": "/diagrams/d1-set3-q11-park-map.svg",
+     "topic": "Geometry: Distance to the midpoint of a diagonal",
+     "hint": "The bench is halfway along the diagonal, so look at the right triangle the diagonal makes with the sides."
     },
     {
      "problemNumber": 12,
@@ -365,7 +417,9 @@
      ],
      "correctAnswer": "1",
      "working": "The two-digit multiples of 7 are 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84, 91, and 98. Their digit sums are 5, 3, 10, 8, 6, 13, 11, 9, 7, 14, 12, 10, and 17, and only 63 has digit sum 9, so there is 1 such number.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Multiples with a given digit sum",
+     "hint": "List the two-digit multiples of seven."
     },
     {
      "problemNumber": 13,
@@ -378,7 +432,9 @@
      ],
      "correctAnswer": "336",
      "working": "There are 8 choices for gold, then 7 choices left for silver, then 6 choices left for bronze, giving 8 × 7 × 6 = 336 ways.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Counting ordered arrangements with the multiplication principle",
+     "hint": "Count the choices for the gold medal first."
     },
     {
      "problemNumber": 14,
@@ -391,7 +447,9 @@
      ],
      "correctAnswer": "1",
      "working": "The remainders of powers of 3 divided by 5 repeat 3, 4, 2, 1, 3, 4, 2, 1, and so on, with period 4. Since 20 is a multiple of 4, 3²⁰ leaves the same remainder as 3⁴, which is 1.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Remainder of a power from a repeating cycle",
+     "hint": "Write out the remainders of the first few powers of three."
     },
     {
      "problemNumber": 15,
@@ -404,7 +462,9 @@
      ],
      "correctAnswer": "72",
      "working": "A diagonal of the square is a diameter of the circle, so it is 12 cm long. A square with diagonal d has area d² / 2, so the area is 144 / 2 = 72.",
-     "diagram": "/diagrams/d1-set3-q15-circle-square.svg"
+     "diagram": "/diagrams/d1-set3-q15-circle-square.svg",
+     "topic": "Geometry: Area of a square inscribed in a circle",
+     "hint": "Look at the diagram: the square's diagonal stretches right across the circle."
     }
    ]
   },
@@ -423,7 +483,9 @@
      ],
      "correctAnswer": "99",
      "working": "There are 9 × 11 = 99 corn plants.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Multiplication for equal groups",
+     "hint": "Multiply the number of rows by the plants in each row."
     },
     {
      "problemNumber": 2,
@@ -436,7 +498,9 @@
      ],
      "correctAnswer": "196",
      "working": "The first shelves hold 4 × 35 = 140 books and the other shelves hold 2 × 28 = 56 books, for 140 + 56 = 196 books in all.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Multiplication and addition across groups",
+     "hint": "Work out how many books sit on the four bigger shelves."
     },
     {
      "problemNumber": 3,
@@ -449,7 +513,9 @@
      ],
      "correctAnswer": "60",
      "working": "The tank now holds 3/4 of 240 = 180 liters, so 240 - 180 = 60 more liters are needed.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Fractions: Finding a missing fraction of a whole",
+     "hint": "Find how much water is already in the tank."
     },
     {
      "problemNumber": 4,
@@ -462,7 +528,9 @@
      ],
      "correctAnswer": "20",
      "working": "5 meters is 500 cm, and 500 / 25 = 20 pieces.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Unit conversion and division",
+     "hint": "Change the meters into centimeters first so both lengths use the same unit."
     },
     {
      "problemNumber": 5,
@@ -475,7 +543,9 @@
      ],
      "correctAnswer": "27",
      "working": "The middle age is 75 / 3 = 25, since the three ages are evenly spread around the middle one. The oldest is 2 years older than the middle, so she is 27.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Oldest of consecutive odd numbers",
+     "hint": "Three consecutive odd ages are evenly spread around the middle one, so start there."
     },
     {
      "problemNumber": 6,
@@ -488,7 +558,9 @@
      ],
      "correctAnswer": "163",
      "working": "The small pizzas bring in 9 × $8 = $72 and the large pizzas bring in 7 × $13 = $91, for $72 + $91 = $163.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Multiplication and addition for total earnings",
+     "hint": "Work out the money from the small pizzas first."
     },
     {
      "problemNumber": 7,
@@ -501,7 +573,9 @@
      ],
      "correctAnswer": "100",
      "working": "The rectangle has perimeter 2 × (14 + 6) = 40 cm, so the square has side 40 / 4 = 10 cm and area 10 × 10 = 100.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Area of a square with the same perimeter as a rectangle",
+     "hint": "Find the rectangle's perimeter first."
     },
     {
      "problemNumber": 8,
@@ -514,7 +588,9 @@
      ],
      "correctAnswer": "8",
      "working": "The pairs that add to 9 are (1, 8), (2, 7), (3, 6), (4, 5), (5, 4), (6, 3), (7, 2), and (8, 1), which is 8 outcomes.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Counting ordered pairs with a given sum",
+     "hint": "List the pairs of spins that add to nine, remembering that order matters."
     },
     {
      "problemNumber": 9,
@@ -527,7 +603,9 @@
      ],
      "correctAnswer": "25",
      "working": "Row n has 3 + 2(n - 1) tiles. For row 12, that is 3 + 2 × 11 = 25 tiles.",
-     "diagram": "/diagrams/d1-set4-q9-tile-rows.svg"
+     "diagram": "/diagrams/d1-set4-q9-tile-rows.svg",
+     "topic": "Algebra: Later term of an arithmetic sequence",
+     "hint": "Look for the rule that links the row number to the number of tiles in that row."
     },
     {
      "problemNumber": 10,
@@ -540,7 +618,9 @@
      ],
      "correctAnswer": "120",
      "working": "Let the distance be d km. The trip out takes d/60 hours and the trip back takes d/40 hours, so d/60 + d/40 = 5. That gives 5d/120 = 5, so d = 120.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Round-trip distance from times and speeds",
+     "hint": "Write the out-and-back times in terms of the unknown distance."
     },
     {
      "problemNumber": 11,
@@ -553,7 +633,9 @@
      ],
      "correctAnswer": "21",
      "working": "The digit triples with product 24 are (1, 3, 8), (1, 4, 6), (2, 2, 6), and (2, 3, 4). The first, second, and fourth triples can be arranged in 6 ways each, and (2, 2, 6) can be arranged in 3 ways, giving 6 + 6 + 3 + 6 = 21 numbers.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Counting numbers with a given digit product",
+     "hint": "Find all the groups of three digits that multiply to twenty-four."
     },
     {
      "problemNumber": 12,
@@ -566,7 +648,9 @@
      ],
      "correctAnswer": "84",
      "working": "The bottom is 6 × 4 = 24. The two long sides are 6 × 3 = 18 each, and the two short sides are 4 × 3 = 12 each. The total is 24 + 18 + 18 + 12 + 12 = 84.",
-     "diagram": "/diagrams/d1-set4-q12-open-box.svg"
+     "diagram": "/diagrams/d1-set4-q12-open-box.svg",
+     "topic": "Geometry: Surface area of an open box",
+     "hint": "Look at the diagram and add up the bottom plus all four sides, remembering there is no lid."
     },
     {
      "problemNumber": 13,
@@ -579,7 +663,9 @@
      ],
      "correctAnswer": "9",
      "working": "Work backwards: before dividing by 4, the result was 8 × 4 = 32. Before adding 5, it was 32 - 5 = 27. Before multiplying by 3, the number was 27 / 3 = 9.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Working backwards to find an unknown",
+     "hint": "Undo the steps one at a time, starting from the final result and reversing the last operation first."
     },
     {
      "problemNumber": 14,
@@ -592,7 +678,9 @@
      ],
      "correctAnswer": "5",
      "working": "There are 4 small triangles and the 1 large triangle that contains them all, so there are 5 triangles in all.",
-     "diagram": "/diagrams/d1-set4-q14-four-triangles.svg"
+     "diagram": "/diagrams/d1-set4-q14-four-triangles.svg",
+     "topic": "Geometry: Counting triangles in a figure",
+     "hint": "Count the small triangles in the diagram first."
     },
     {
      "problemNumber": 15,
@@ -605,7 +693,9 @@
      ],
      "correctAnswer": "20",
      "working": "The digit 3 appears 10 times in the units place, in 3, 13, 23, 33, 43, 53, 63, 73, 83, and 93, and 10 times in the tens place, in 30 through 39, for 20 times in all.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Counting occurrences of a digit",
+     "hint": "Count the threes in the units place first."
     }
    ]
   },
@@ -624,7 +714,9 @@
      ],
      "correctAnswer": "36",
      "working": "The 3 boxes hold 3 × 8 = 24 crayons and the 2 boxes hold 2 × 6 = 12 crayons, for 24 + 12 = 36 in all.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Multiplication and addition across groups",
+     "hint": "Work out the crayons in the three boxes of eight first."
     },
     {
      "problemNumber": 2,
@@ -637,7 +729,9 @@
      ],
      "correctAnswer": "3:20",
      "working": "45 minutes after 2:15 is 3:00, and 20 more minutes makes 3:20.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Elapsed time",
+     "hint": "Add the baking time and the cooling time together."
     },
     {
      "problemNumber": 3,
@@ -650,7 +744,9 @@
      ],
      "correctAnswer": "24",
      "working": "There are 12 dogs, 9 cats, and 3 rabbits, for 12 + 9 + 3 = 24 in all.",
-     "diagram": "/diagrams/d1-set5-q3-pet-bar-graph.svg"
+     "diagram": "/diagrams/d1-set5-q3-pet-bar-graph.svg",
+     "topic": "Arithmetic: Adding values from a bar graph",
+     "hint": "Read the height of each bar in the graph to find how many of each pet there are."
     },
     {
      "problemNumber": 4,
@@ -663,7 +759,9 @@
      ],
      "correctAnswer": "11:20",
      "working": "The train leaves at 9:55 and the trip takes 1 hour 25 minutes, so it arrives at 11:20.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Elapsed time with a delayed start",
+     "hint": "Find the actual departure time first."
     },
     {
      "problemNumber": 5,
@@ -676,7 +774,9 @@
      ],
      "correctAnswer": "12",
      "working": "Undo the steps: 31 - 7 = 24, and 24 / 2 = 12.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Working backwards to find an unknown",
+     "hint": "Undo the steps in reverse, starting by taking away the number that was added last."
     },
     {
      "problemNumber": 6,
@@ -689,7 +789,9 @@
      ],
      "correctAnswer": "36",
      "working": "14 notebooks are 3 packs of 4 plus 2 singles. The packs cost 3 × 10 = 30 dollars and the singles cost 2 × 3 = 6 dollars, for 36 dollars in all.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Cost with packs and singles",
+     "hint": "Use as many packs of four as fit into fourteen."
     },
     {
      "problemNumber": 7,
@@ -702,7 +804,9 @@
      ],
      "correctAnswer": "300",
      "working": "The perimeter is 2 × (18 + 12) = 60 meters, and 60 × 5 = 300 dollars.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Fencing cost from a rectangle's perimeter",
+     "hint": "Find the distance all the way around the playground first."
     },
     {
      "problemNumber": 8,
@@ -715,7 +819,9 @@
      ],
      "correctAnswer": "19",
      "working": "The tickets cost 2 × 8 + 3 × 5 = 16 + 15 = 31 dollars, so the change is 50 - 31 = 19 dollars.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Finding change after a purchase",
+     "hint": "Work out the total cost of all the tickets first."
     },
     {
      "problemNumber": 9,
@@ -728,7 +834,9 @@
      ],
      "correctAnswer": "384",
      "working": "Let the third digit be x. Then the second digit is 2x, and 3 + 2x + x = 15, so 3x = 12 and x = 4. The digits are 3, 8, and 4, so the code is 384.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Finding a number from digit clues",
+     "hint": "Let the third digit be the unknown."
     },
     {
      "problemNumber": 10,
@@ -741,7 +849,9 @@
      ],
      "correctAnswer": "20",
      "working": "The robot must make 3 moves right and 3 moves up in some order, which is 6 moves in all. The number of orders is 6! / (3! × 3!) = 20.",
-     "diagram": "/diagrams/d1-set5-q10-street-grid.svg"
+     "diagram": "/diagrams/d1-set5-q10-street-grid.svg",
+     "topic": "Counting: Lattice paths with right and up moves",
+     "hint": "Count how many moves right and up the robot must make."
     },
     {
      "problemNumber": 11,
@@ -754,7 +864,9 @@
      ],
      "correctAnswer": "10",
      "working": "There are 15 multiples of 4 up to 60. A number is both a multiple of 4 and of 6 exactly when it is a multiple of 12, and there are 5 of those. So 15 - 5 = 10 circled numbers are not crossed out.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Counting multiples using the LCM",
+     "hint": "A number is circled and crossed out exactly when it is a multiple of both four and six."
     },
     {
      "problemNumber": 12,
@@ -767,7 +879,9 @@
      ],
      "correctAnswer": "84",
      "working": "The big rectangle has area 12 × 8 = 96 and the pond has area 4 × 3 = 12, so the garden has area 96 - 12 = 84 square meters.",
-     "diagram": "/diagrams/d1-set5-q12-notched-rectangle.svg"
+     "diagram": "/diagrams/d1-set5-q12-notched-rectangle.svg",
+     "topic": "Geometry: Area of a rectangle with a piece cut out",
+     "hint": "Find the area of the big rectangle first."
     },
     {
      "problemNumber": 13,
@@ -780,7 +894,9 @@
      ],
      "correctAnswer": "41",
      "working": "There are 36 equally likely pairs. The pairs adding to 8 are (2, 6), (3, 5), (4, 4), (5, 3), and (6, 2), which is 5 pairs. The probability is 5/36, so m + n = 5 + 36 = 41.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Probability of a dice sum",
+     "hint": "List all the pairs of dice that add to eight."
     },
     {
      "problemNumber": 14,
@@ -793,7 +909,9 @@
      ],
      "correctAnswer": "21",
      "working": "The sets of three digits from 1 to 9 with product 36 are {1, 4, 9}, {1, 6, 6}, {2, 2, 9}, {2, 3, 6}, and {3, 3, 4}. Their arrangements give 6 + 3 + 3 + 6 + 3 = 21 numbers.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Counting numbers with a given digit product",
+     "hint": "Find every set of three digits that multiply to thirty-six."
     },
     {
      "problemNumber": 15,
@@ -806,7 +924,9 @@
      ],
      "correctAnswer": "968",
      "working": "Numbers leaving remainder 2 when divided by 7 are 2, 9, 16, 23, 30, and so on. The first one that also leaves remainder 3 when divided by 5 is 23, and numbers with both properties repeat every 35. The largest one below 1000 is 23 + 35 × 27 = 968.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Finding a number from given remainders",
+     "hint": "Find the smallest number that works."
     }
    ]
   },
@@ -825,7 +945,9 @@
      ],
      "correctAnswer": "47",
      "working": "The 5 tanks hold 5 × 7 = 35 fish and the 3 tanks hold 3 × 4 = 12 fish, for 35 + 12 = 47 in all.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Multiplication and addition across groups",
+     "hint": "Work out the fish in the five tanks of seven first."
     },
     {
      "problemNumber": 2,
@@ -838,7 +960,9 @@
      ],
      "correctAnswer": "21",
      "working": "The full rows hold 5 × 4 = 20 people, plus 7 more, so 27 seats are taken. That leaves 48 - 27 = 21 empty seats.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Finding what is left by subtraction",
+     "hint": "Find how many seats are taken first."
     },
     {
      "problemNumber": 3,
@@ -851,7 +975,9 @@
      ],
      "correctAnswer": "48",
      "working": "The perimeter is 2 × (15 + 9) = 48 cm.",
-     "diagram": "/diagrams/d1-set6-q3-rectangle.svg"
+     "diagram": "/diagrams/d1-set6-q3-rectangle.svg",
+     "topic": "Geometry: Perimeter of a rectangle",
+     "hint": "Add the length and the width of the rectangle."
     },
     {
      "problemNumber": 4,
@@ -864,7 +990,9 @@
      ],
      "correctAnswer": "78",
      "working": "Tuesday she reads 2 × 18 = 36 pages and Wednesday she reads 36 - 12 = 24 pages, for 18 + 36 + 24 = 78 pages in all.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Multiplication and addition with dependent amounts",
+     "hint": "Work out how many pages Sara reads on Tuesday."
     },
     {
      "problemNumber": 5,
@@ -877,7 +1005,9 @@
      ],
      "correctAnswer": "9",
      "working": "Undo the steps: 40 + 14 = 54, and 54 / 6 = 9.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Working backwards to find an unknown",
+     "hint": "Undo the last step first by adding back what was taken away."
     },
     {
      "problemNumber": 6,
@@ -890,7 +1020,9 @@
      ],
      "correctAnswer": "20",
      "working": "The triangle has a base of 10 units and a height of 4 units, so its area is 10 × 4 / 2 = 20.",
-     "diagram": "/diagrams/d1-set6-q6-triangle-grid.svg"
+     "diagram": "/diagrams/d1-set6-q6-triangle-grid.svg",
+     "topic": "Geometry: Area of a triangle on a grid",
+     "hint": "Look at the diagram to spot the triangle's base and its height on the grid."
     },
     {
      "problemNumber": 7,
@@ -903,7 +1035,9 @@
      ],
      "correctAnswer": "70",
      "working": "Grade 3 has 3/8 × 240 = 90 students and grade 4 has 1/3 × 240 = 80 students, so grade 5 has 240 - 90 - 80 = 70 students.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Fractions: Finding the remaining part of a whole",
+     "hint": "Work out how many students are in grade three."
     },
     {
      "problemNumber": 8,
@@ -916,7 +1050,9 @@
      ],
      "correctAnswer": "5",
      "working": "If all 8 packs were packs of 6, she would have 48 pencils. She has 20 more, and each pack of 10 adds 4 pencils, so she has 20 / 4 = 5 packs of 10.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Solving a pack mixture problem",
+     "hint": "Imagine all eight packs were the smaller kind."
     },
     {
      "problemNumber": 9,
@@ -929,7 +1065,9 @@
      ],
      "correctAnswer": "144",
      "working": "The side of the square is 9 meters, since 9 × 9 = 81. The perimeter is 4 × 9 = 36 meters, and 36 × 4 = 144 dollars.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Fencing cost from a square's area",
+     "hint": "Find the side of the square from its area first."
     },
     {
      "problemNumber": 10,
@@ -942,7 +1080,9 @@
      ],
      "correctAnswer": "95",
      "working": "From 3:25 to 4:00 is 35 minutes and from 4:00 to 5:00 is 60 minutes, for 35 + 60 = 95 minutes.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Elapsed time",
+     "hint": "Count forward to the next whole hour first."
     },
     {
      "problemNumber": 11,
@@ -955,7 +1095,9 @@
      ],
      "correctAnswer": "4",
      "working": "The worst luck is taking one marble of each color, which is 3 marbles. The next marble must match one of those colors, so 4 marbles are enough to be sure.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Pigeonhole principle",
+     "hint": "Think about the unluckiest draws and how many marbles you could take without ever getting a matching pair."
     },
     {
      "problemNumber": 12,
@@ -968,7 +1110,9 @@
      ],
      "correctAnswer": "20",
      "working": "The sum of 1 through n is n(n + 1) / 2. For n = 20 this is 20 × 21 / 2 = 210.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Finding n from a triangular number sum",
+     "hint": "The numbers add up in a neat pattern, so look for the triangular number that matches the total."
     },
     {
      "problemNumber": 13,
@@ -981,7 +1125,9 @@
      ],
      "correctAnswer": "36",
      "working": "A rectangle is chosen by picking 2 of the 4 horizontal lines and 2 of the 4 vertical lines. There are 6 ways to pick each pair, so there are 6 × 6 = 36 rectangles.",
-     "diagram": "/diagrams/d1-set6-q13-grid-3x3.svg"
+     "diagram": "/diagrams/d1-set6-q13-grid-3x3.svg",
+     "topic": "Counting: Counting rectangles in a grid",
+     "hint": "A rectangle is picked by choosing two horizontal lines and two vertical lines, so count the choices for each."
     },
     {
      "problemNumber": 14,
@@ -994,7 +1140,9 @@
      ],
      "correctAnswer": "63",
      "working": "Let the tens digit be a. Then 10a + 3 = 7(a + 3), so 3a = 18 and a = 6. The number is 63, and indeed 6 + 3 = 9 and 7 × 9 = 63.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Finding a number from digit-sum clues",
+     "hint": "Write the number in terms of its tens digit."
     },
     {
      "problemNumber": 15,
@@ -1007,7 +1155,9 @@
      ],
      "correctAnswer": "4536",
      "working": "The first digit has 9 choices (1 to 9), the second has 9 choices (any digit except the first), the third has 8, and the fourth has 7, for 9 × 9 × 8 × 7 = 4536 codes.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Counting codes with no repeated digits",
+     "hint": "Count the choices for each digit in turn, remembering the first digit cannot be zero and no digit repeats."
     }
    ]
   },
@@ -1026,7 +1176,9 @@
      ],
      "correctAnswer": "10",
      "working": "The cookies fill 24 / 6 = 4 boxes and the muffins fill 30 / 5 = 6 boxes, for 4 + 6 = 10 boxes in all.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Division into equal groups and addition",
+     "hint": "Work out how many boxes the cookies fill."
     },
     {
      "problemNumber": 2,
@@ -1039,7 +1191,9 @@
      ],
      "correctAnswer": "450",
      "working": "The speed is 180 / 2 = 90 km per hour, so in 5 hours it travels 5 × 90 = 450 km.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Unit rate and scaling",
+     "hint": "Find how far the train goes in a single hour."
     },
     {
      "problemNumber": 3,
@@ -1052,7 +1206,9 @@
      ],
      "correctAnswer": "264",
      "working": "The lawn has area 20 × 14 = 280 and the flower bed has area 4 × 4 = 16, so the lawn left has area 280 - 16 = 264 square meters.",
-     "diagram": "/diagrams/d1-set7-q3-lawn.svg"
+     "diagram": "/diagrams/d1-set7-q3-lawn.svg",
+     "topic": "Geometry: Area of a rectangle minus a square",
+     "hint": "Find the area of the whole lawn."
     },
     {
      "problemNumber": 4,
@@ -1065,7 +1221,9 @@
      ],
      "correctAnswer": "109",
      "working": "The number is 8 × 13 + 5 = 104 + 5 = 109.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Reconstructing a dividend from quotient and remainder",
+     "hint": "Think about what division with a remainder really means."
     },
     {
      "problemNumber": 5,
@@ -1078,7 +1236,9 @@
      ],
      "correctAnswer": "26",
      "working": "The players scored 6, 4, 8, 3, and 5 goals, for 6 + 4 + 8 + 3 + 5 = 26 goals in all.",
-     "diagram": "/diagrams/d1-set7-q5-goals-bar-graph.svg"
+     "diagram": "/diagrams/d1-set7-q5-goals-bar-graph.svg",
+     "topic": "Arithmetic: Adding values from a bar graph",
+     "hint": "Read each player's bar height carefully from the graph."
     },
     {
      "problemNumber": 6,
@@ -1091,7 +1251,9 @@
      ],
      "correctAnswer": "15",
      "working": "Soccer has 36 / 4 = 9 students and basketball has 36 / 3 = 12 students, so 36 - 9 - 12 = 15 students play neither sport.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Fractions: Finding the remaining fraction of a whole",
+     "hint": "Work out how many students play soccer."
     },
     {
      "problemNumber": 7,
@@ -1104,7 +1266,9 @@
      ],
      "correctAnswer": "27",
      "working": "The box holds 3 × 12 = 36 chocolates. Ana eats 36 / 4 = 9 of them, leaving 36 - 9 = 27.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Fractions: Finding the fraction of a quantity remaining",
+     "hint": "Count every chocolate in the box."
     },
     {
      "problemNumber": 8,
@@ -1117,7 +1281,9 @@
      ],
      "correctAnswer": "32",
      "working": "Her savings grow by $3 each week, so in week 10 she saves 5 + 9 × 3 = 5 + 27 = 32 dollars.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Later term of an arithmetic sequence",
+     "hint": "Look for how much the weekly amount grows each time."
     },
     {
      "problemNumber": 9,
@@ -1130,7 +1296,9 @@
      ],
      "correctAnswer": "6",
      "working": "The square has perimeter 4 × 10 = 40, so the rectangle also has perimeter 40. Then 2 × (14 + width) = 40, so the width is 6.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Rectangle side length from a shared perimeter",
+     "hint": "Use the square to find the shared perimeter."
     },
     {
      "problemNumber": 10,
@@ -1143,7 +1311,9 @@
      ],
      "correctAnswer": "3",
      "working": "The prime numbers from 1 to 8 are 2, 3, 5, and 7, which is 4 of the 8 sections. The probability is 4/8 = 1/2, so m + n = 1 + 2 = 3.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Probability of landing on a prime number",
+     "hint": "List which numbers on the spinner are prime."
     },
     {
      "problemNumber": 11,
@@ -1156,7 +1326,9 @@
      ],
      "correctAnswer": "25",
      "working": "There are 33 multiples of 6 up to 200. A number is a multiple of both 6 and 8 exactly when it is a multiple of 24, and there are 8 of those. So 33 - 8 = 25 numbers are divisible by 6 but not by 8.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Counting multiples with an exclusion",
+     "hint": "Count the multiples of 6 up to 200."
     },
     {
      "problemNumber": 12,
@@ -1169,7 +1341,9 @@
      ],
      "correctAnswer": "66",
      "working": "The rectangle has area 12 × 8 = 96 and the triangle has area 12 × 5 / 2 = 30, so the part outside the triangle has area 96 - 30 = 66.",
-     "diagram": "/diagrams/d1-set7-q12-triangle-rectangle.svg"
+     "diagram": "/diagrams/d1-set7-q12-triangle-rectangle.svg",
+     "topic": "Geometry: Area of a rectangle outside a triangle",
+     "hint": "Find the area of the whole rectangle."
     },
     {
      "problemNumber": 13,
@@ -1182,7 +1356,9 @@
      ],
      "correctAnswer": "161",
      "working": "Three-digit palindromes in order are 101, 111, 121, 131, 141, 151, 161, and so on. None of 101, 111, 121, 131, 141, or 151 is divisible by 7, but 161 = 7 × 23, so 161 is the smallest.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Smallest palindrome with a divisibility condition",
+     "hint": "Try the three-digit palindromes in increasing order and test each one for divisibility by seven."
     },
     {
      "problemNumber": 14,
@@ -1195,7 +1371,9 @@
      ],
      "correctAnswer": "24",
      "working": "A small cube has paint on exactly one face when it sits in the middle of a face of the big cube, not on an edge. Each face has a 2 by 2 block of 4 such cubes, and there are 6 faces, for 6 × 4 = 24 cubes.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Painted cubes with a single painted face",
+     "hint": "Picture where a small cube must sit to show paint on just one side."
     },
     {
      "problemNumber": 15,
@@ -1208,7 +1386,9 @@
      ],
      "correctAnswer": "51",
      "working": "The perfect squares up to 40 are 1, 4, 9, 16, 25, and 36, which is 6 numbers. The multiples of 7 are 7, 14, 21, 28, and 35, which is 5 numbers. No number is both, so 11 of the 40 cards work. The probability is 11/40, so m + n = 11 + 40 = 51.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Probability of a perfect square or a multiple",
+     "hint": "List the perfect squares from 1 to 40."
     }
    ]
   },
@@ -1227,7 +1407,9 @@
      ],
      "correctAnswer": "38",
      "working": "The kites cost 3 × 6 = 18 dollars and the balls cost 5 × 4 = 20 dollars, for 18 + 20 = 38 dollars in all.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Multiplication and addition for total cost",
+     "hint": "Work out what the 3 kites cost."
     },
     {
      "problemNumber": 2,
@@ -1240,7 +1422,9 @@
      ],
      "correctAnswer": "17",
      "working": "At first each shelf holds 96 / 8 = 12 books, and adding 5 more makes 12 + 5 = 17 books per shelf.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Division into equal shares and addition",
+     "hint": "Share the 96 books equally among the 8 shelves."
     },
     {
      "problemNumber": 3,
@@ -1253,7 +1437,9 @@
      ],
      "correctAnswer": "250",
      "working": "Maya swims 6 + 4 = 10 lengths, and 10 × 25 = 250 meters.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Total distance from repeated lengths",
+     "hint": "Count how many pool lengths Maya swims in all."
     },
     {
      "problemNumber": 4,
@@ -1266,7 +1452,9 @@
      ],
      "correctAnswer": "33",
      "working": "Undo the steps: 12 × 4 = 48, and 48 - 15 = 33.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Working backwards to find an unknown number",
+     "hint": "Undo the last step first."
     },
     {
      "problemNumber": 5,
@@ -1279,7 +1467,9 @@
      ],
      "correctAnswer": "22",
      "working": "The temperatures are 20, 24, 18, 26, and 22 degrees, which add to 110. The average is 110 / 5 = 22 degrees.",
-     "diagram": "/diagrams/d1-set8-q5-temperature-graph.svg"
+     "diagram": "/diagrams/d1-set8-q5-temperature-graph.svg",
+     "topic": "Arithmetic: Average from a line graph",
+     "hint": "Read the five daily temperatures from the line graph."
     },
     {
      "problemNumber": 6,
@@ -1292,7 +1482,9 @@
      ],
      "correctAnswer": "5",
      "working": "Each muffin needs 3 / 12 = 1/4 cup of flour, so 20 muffins need 20 × 1/4 = 5 cups.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Unit rate and scaling",
+     "hint": "Work out how much flour one muffin needs."
     },
     {
      "problemNumber": 7,
@@ -1305,7 +1497,9 @@
      ],
      "correctAnswer": "1320",
      "working": "One lap is the perimeter, 4 × 110 = 440 meters, so 3 laps are 3 × 440 = 1320 meters.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Perimeter of a square over multiple laps",
+     "hint": "Think about what one lap around a square track means."
     },
     {
      "problemNumber": 8,
@@ -1318,7 +1512,9 @@
      ],
      "correctAnswer": "14",
      "working": "Pizza gets 2/5 × 40 = 16 votes and burgers get 1/4 × 40 = 10 votes, so tacos get 40 - 16 - 10 = 14 votes.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Fractions: Finding the remaining fraction of a whole",
+     "hint": "Find how many students choose pizza."
     },
     {
      "problemNumber": 9,
@@ -1331,7 +1527,9 @@
      ],
      "correctAnswer": "12",
      "working": "The sheet has 3 × 5 = 15 stamps. The stamps not on the border form a 1 by 3 rectangle in the middle, which is 3 stamps, so the border has 15 - 3 = 12 stamps.",
-     "diagram": "/diagrams/d1-set8-q9-stamp-grid.svg"
+     "diagram": "/diagrams/d1-set8-q9-stamp-grid.svg",
+     "topic": "Geometry: Border cells of a rectangular grid",
+     "hint": "Count all the stamps on the sheet."
     },
     {
      "problemNumber": 10,
@@ -1344,7 +1542,9 @@
      ],
      "correctAnswer": "40",
      "working": "Buying 35 toys earns 35 / 7 = 5 free toys, so Ana takes home 35 + 5 = 40 toys.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Counting free items earned by division",
+     "hint": "Think about how many groups of bought toys Ana has, since each group earns one free toy."
     },
     {
      "problemNumber": 11,
@@ -1357,7 +1557,9 @@
      ],
      "correctAnswer": "8",
      "working": "The digit pairs adding to 11 are (2, 9), (3, 8), (4, 7), (5, 6), (6, 5), (7, 4), (8, 3), and (9, 2), which is 8 numbers.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Numbers with a given digit sum",
+     "hint": "Try the possible tens digits one at a time and see which units digit pairs with each to reach the target sum."
     },
     {
      "problemNumber": 12,
@@ -1370,7 +1572,9 @@
      ],
      "correctAnswer": "10:48",
      "working": "By 9:00 the first train has traveled 60 km, leaving 270 km between the trains. They close the gap at 60 + 90 = 150 km per hour, so they meet after 270 / 150 = 1.8 hours, which is 1 hour 48 minutes after 9:00, at 10:48.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Meeting time of trains travelling toward each other",
+     "hint": "Work out how far apart the trains are when the second one starts."
     },
     {
      "problemNumber": 13,
@@ -1383,7 +1587,9 @@
      ],
      "correctAnswer": "12.5",
      "working": "The diamond has diagonals 5 and 5, so its area is 5 × 5 / 2 = 12.5.",
-     "diagram": "/diagrams/d1-set8-q13-diamond.svg"
+     "diagram": "/diagrams/d1-set8-q13-diamond.svg",
+     "topic": "Geometry: Area of a rhombus from its diagonals",
+     "hint": "Look at the diamond's diagonals in the diagram and remember how a rhombus area uses its diagonals."
     },
     {
      "problemNumber": 14,
@@ -1396,7 +1602,9 @@
      ],
      "correctAnswer": "84",
      "working": "Any three different nonzero digits can be arranged in increasing order in exactly one way, so the count is the number of ways to choose 3 digits from 1 to 9, which is 84.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Choosing digits in increasing order",
+     "hint": "Think about choosing the three digits first, since putting chosen digits in increasing order can only be done one way."
     },
     {
      "problemNumber": 15,
@@ -1409,7 +1617,9 @@
      ],
      "correctAnswer": "4",
      "working": "The probability is 6/10 × 5/9 = 30/90 = 1/3, so m + n = 1 + 3 = 4.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Probability of drawing without replacement",
+     "hint": "Remember that the first draw changes how many red balls and total balls are left for the second draw."
     }
    ]
   },
@@ -1428,7 +1638,9 @@
      ],
      "correctAnswer": "55",
      "working": "The lemonade brings 14 × 2 = 28 dollars and the cookies bring 9 × 3 = 27 dollars, so the total is 28 + 27 = 55 dollars.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Multiplication and addition for total takings",
+     "hint": "Work out the money from the lemonade."
     },
     {
      "problemNumber": 2,
@@ -1441,7 +1653,9 @@
      ],
      "correctAnswer": "14",
      "working": "She has 7 × 12 + 5 = 89 muffins. Since 89 = 6 × 14 + 5, she fills 14 full boxes with 5 muffins left over.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Counting full groups by division",
+     "hint": "Count every muffin the baker makes."
     },
     {
      "problemNumber": 3,
@@ -1454,7 +1668,9 @@
      ],
      "correctAnswer": "4:20 PM",
      "working": "55 minutes after 3:25 PM is 35 minutes to 4:00 PM and then 20 more minutes, which is 4:20 PM.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Elapsed time",
+     "hint": "Count forward from 3:25 PM to the next whole hour."
     },
     {
      "problemNumber": 4,
@@ -1467,7 +1683,9 @@
      ],
      "correctAnswer": "40",
      "working": "The shop starts with 3 × 8 + 2 × 11 = 24 + 22 = 46 fish. Selling 6 leaves 46 - 6 = 40 fish.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Multiplication and subtraction across groups",
+     "hint": "Add up the fish in both kinds of tanks."
     },
     {
      "problemNumber": 5,
@@ -1480,7 +1698,9 @@
      ],
      "correctAnswer": "180",
      "working": "Weekdays give 5 × 18 = 90 pages and the weekend gives 2 × 45 = 90 pages, for 90 + 90 = 180 pages in all.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Multiplication and addition over a week",
+     "hint": "Work out how many pages Amir reads on weekdays."
     },
     {
      "problemNumber": 6,
@@ -1493,7 +1713,9 @@
      ],
      "correctAnswer": "58",
      "working": "The team wins 24 × 3/4 = 18 games and ties 4, so it earns 18 × 3 + 4 × 1 = 54 + 4 = 58 points.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Fractions: Fraction of a total with scoring",
+     "hint": "Find how many games the team won."
     },
     {
      "problemNumber": 7,
@@ -1506,7 +1728,9 @@
      ],
      "correctAnswer": "36",
      "working": "To reach the star the robot makes 2 moves right and 2 moves up in any order, which is 6 ways. From the star to the corner it again makes 2 moves right and 2 moves up, which is 6 ways. The total is 6 × 6 = 36 routes.",
-     "diagram": "/diagrams/d1-set9-q7-robot-grid.svg"
+     "diagram": "/diagrams/d1-set9-q7-robot-grid.svg",
+     "topic": "Counting: Lattice paths through a midpoint",
+     "hint": "Split the journey at the star in the diagram."
     },
     {
      "problemNumber": 8,
@@ -1519,7 +1743,9 @@
      ],
      "correctAnswer": "6",
      "working": "Each batch uses 3/4 cup, and 5 divided by 3/4 is 20/3, which is 6 and 2/3. So she can make 6 full batches.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Fractions: Division by a fraction",
+     "hint": "Think about how many batches fit into the sugar she has by seeing how the batch size divides it."
     },
     {
      "problemNumber": 9,
@@ -1532,7 +1758,9 @@
      ],
      "correctAnswer": "3",
      "working": "The real distance is 9 × 4 = 36 km. At 12 km per hour that takes 36 / 12 = 3 hours.",
-     "diagram": "/diagrams/d1-set9-q9-map-scale.svg"
+     "diagram": "/diagrams/d1-set9-q9-map-scale.svg",
+     "topic": "Arithmetic: Map scale and travel time",
+     "hint": "Use the map scale to turn the map distance into a real distance."
     },
     {
      "problemNumber": 10,
@@ -1545,7 +1773,9 @@
      ],
      "correctAnswer": "24",
      "working": "The first digit can be 2 or 4, which is 2 choices. Then the second digit has 4 choices left and the third has 3, so the total is 2 × 4 × 3 = 24 codes.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Codes with an even first digit and distinct digits",
+     "hint": "Count the choices for the first digit."
     },
     {
      "problemNumber": 11,
@@ -1558,7 +1788,9 @@
      ],
      "correctAnswer": "51",
      "working": "The garden has area 10 × 6 = 60 square meters and the pond takes 3 × 3 = 9 square meters, so the grass covers 60 - 9 = 51 square meters.",
-     "diagram": "/diagrams/d1-set9-q11-garden-pond.svg"
+     "diagram": "/diagrams/d1-set9-q11-garden-pond.svg",
+     "topic": "Geometry: Area of a rectangle minus a square",
+     "hint": "Find the area of the whole garden."
     },
     {
      "problemNumber": 12,
@@ -1571,7 +1803,9 @@
      ],
      "correctAnswer": "58",
      "working": "At first her tokens are worth 4 × 5 + 3 × 8 + 5 × 3 = 20 + 24 + 15 = 59 points. Trading away 2 blue tokens loses 16 points and gaining 5 green tokens adds 15 points, so she now has 59 - 16 + 15 = 58 points.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Total value after a trade",
+     "hint": "Work out the value of the collection before the trade."
     },
     {
      "problemNumber": 13,
@@ -1584,7 +1818,9 @@
      ],
      "correctAnswer": "74",
      "working": "If the units digit is u, the tens digit is u + 3, and their sum is 2u + 3 = 11, so u = 4 and the tens digit is 7. The number is 74.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Finding a number from digit clues",
+     "hint": "Let the units digit be unknown and use the two clues about the digits to pin it down."
     },
     {
      "problemNumber": 14,
@@ -1597,7 +1833,9 @@
      ],
      "correctAnswer": "8",
      "working": "There are 4 + 5 = 9 red or green marbles out of 15 in all, so the probability is 9/15 = 3/5, and m + n = 3 + 5 = 8.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Probability with combined favourable outcomes",
+     "hint": "Count the marbles that count as a win."
     },
     {
      "problemNumber": 15,
@@ -1610,7 +1848,9 @@
      ],
      "correctAnswer": "48",
      "working": "The triangle has 1 + 2 + ... + 12 = 78 cupcakes. The removed rows are 3, 6, 9, and 12, which hold 3 + 6 + 9 + 12 = 30 cupcakes. That leaves 78 - 30 = 48 cupcakes.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Triangular number with multiples removed",
+     "hint": "Add up the cupcakes row by row to find the whole triangle."
     }
    ]
   },
@@ -1629,7 +1869,9 @@
      ],
      "correctAnswer": "33",
      "working": "The adults cost 2 × 9 = 18 dollars and the children cost 3 × 5 = 15 dollars, for 18 + 15 = 33 dollars in all.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Multiplication and addition for total cost",
+     "hint": "Price the adult tickets."
     },
     {
      "problemNumber": 2,
@@ -1642,7 +1884,9 @@
      ],
      "correctAnswer": "132",
      "working": "The digits 2, 5, 0 can make 5:02 and 5:20 as later times. The soonest is 5:02, which is 2 hours 12 minutes, or 132 minutes, after 2:50.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Rearranging digits into later clock times",
+     "hint": "List the later times those digits can make."
     },
     {
      "problemNumber": 3,
@@ -1655,7 +1899,9 @@
      ],
      "correctAnswer": "8",
      "working": "Twelve lengths take 12 × 40 = 480 seconds. Since 60 seconds make a minute, that is 480 / 60 = 8 minutes.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Unit conversion and multiplication",
+     "hint": "Find the total swimming time in seconds."
     },
     {
      "problemNumber": 4,
@@ -1668,7 +1914,9 @@
      ],
      "correctAnswer": "3",
      "working": "Tom eats 3 slices and Sara eats 8 × 1/4 = 2 slices, so 3 + 2 = 5 slices are eaten and 8 - 5 = 3 slices are left.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Fractions: Remaining part after fractions are eaten",
+     "hint": "Work out how many slices each person eats, using the whole pizza as your starting point."
     },
     {
      "problemNumber": 5,
@@ -1681,7 +1929,9 @@
      ],
      "correctAnswer": "24",
      "working": "A full shelf holds 84 / 3 = 28 books. Taking 4 away leaves 28 - 4 = 24 books.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Division into equal groups and subtraction",
+     "hint": "Find how many books fit on a full shelf."
     },
     {
      "problemNumber": 6,
@@ -1694,7 +1944,9 @@
      ],
      "correctAnswer": "10",
      "working": "The east and north trips form the legs of a right triangle, so the straight distance is √(6² + 8²) = √100 = 10 blocks.",
-     "diagram": "/diagrams/d1-set10-q6-robot-path.svg"
+     "diagram": "/diagrams/d1-set10-q6-robot-path.svg",
+     "topic": "Geometry: Finding a hypotenuse with the Pythagorean theorem",
+     "hint": "Sketch the east and north trips as two sides of a right triangle and look at the diagram for the third side."
     },
     {
      "problemNumber": 7,
@@ -1707,7 +1959,9 @@
      ],
      "correctAnswer": "12",
      "working": "The top two teams scored 18 + 15 = 33 goals and the bottom two scored 12 + 9 = 21 goals, so the difference is 33 - 21 = 12 goals.",
-     "diagram": "/diagrams/d1-set10-q7-goals-bar-graph.svg"
+     "diagram": "/diagrams/d1-set10-q7-goals-bar-graph.svg",
+     "topic": "Arithmetic: Comparing combined totals from a bar graph",
+     "hint": "Read the four teams' totals from the bar graph."
     },
     {
      "problemNumber": 8,
@@ -1720,7 +1974,9 @@
      ],
      "correctAnswer": "Sunday",
      "working": "June 1, 8, 15, 22, and 29 are all Tuesdays, so June 27 is two days before a Tuesday, which is a Sunday.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Weekday from a weekly cycle",
+     "hint": "Count forward in weeks from the known Tuesday."
     },
     {
      "problemNumber": 9,
@@ -1733,7 +1989,9 @@
      ],
      "correctAnswer": "12",
      "working": "Let d be the number of dimes. Then 10d + 5(20 - d) = 160 cents, so 5d + 100 = 160, giving d = 12 dimes.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Solving a coin system",
+     "hint": "Try thinking about what happens if you swap one nickel for one dime and watch how the total value changes."
     },
     {
      "problemNumber": 10,
@@ -1746,7 +2004,9 @@
      ],
      "correctAnswer": "80",
      "working": "The three parts add to 2 + 3 + 4 = 9 parts, and the angles add to 180 degrees, so each part is 20 degrees. The largest angle is 4 × 20 = 80 degrees.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Geometry: Largest angle of a triangle from a ratio",
+     "hint": "Add up the parts of the ratio."
     },
     {
      "problemNumber": 11,
@@ -1759,7 +2019,9 @@
      ],
      "correctAnswer": "225",
      "working": "All odd digits give 5 × 5 × 5 = 125 numbers. All even digits give 4 choices for the first digit (2, 4, 6, 8) and 5 choices for each of the other two digits (0, 2, 4, 6, 8), which is 4 × 5 × 5 = 100 numbers. The total is 125 + 100 = 225.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Numbers with digits of the same parity",
+     "hint": "Split the count into all-odd numbers and all-even numbers, remembering the first digit cannot be zero."
     },
     {
      "problemNumber": 12,
@@ -1772,7 +2034,9 @@
      ],
      "correctAnswer": "12",
      "working": "The dot is 1 step right and 1 step up from the start, reached in 2 ways, and from the dot the ladybug needs 2 more steps right and 2 more steps up, which is 6 ways. The total is 2 × 6 = 12 routes.",
-     "diagram": "/diagrams/d1-set10-q12-ladybug-grid.svg"
+     "diagram": "/diagrams/d1-set10-q12-ladybug-grid.svg",
+     "topic": "Counting: Lattice paths through a marked point",
+     "hint": "Split each route at the marked dot in the diagram."
     },
     {
      "problemNumber": 13,
@@ -1785,7 +2049,9 @@
      ],
      "correctAnswer": "85",
      "working": "There are 12 balls, so 66 pairs in all. Same color pairs are 10 red pairs, 6 white pairs, and 3 blue pairs, for 19 pairs. The probability is 19/66, so m + n = 19 + 66 = 85.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Probability of matching draws without replacement",
+     "hint": "Count the pairs of each color separately."
     },
     {
      "problemNumber": 14,
@@ -1798,7 +2064,9 @@
      ],
      "correctAnswer": "216",
      "working": "The least common multiple of 6, 8, and 9 is 72. Its multiples are 72, 144, 216, and so on, with remainders 2, 4, and 1 when divided by 5, so 216 is the first that leaves remainder 1.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Common multiples with a remainder condition",
+     "hint": "Find the smallest number all three divisors share."
     },
     {
      "problemNumber": 15,
@@ -1811,7 +2079,9 @@
      ],
      "correctAnswer": "10:18",
      "working": "By 8:30 the first train has gone 30 km, so the trains are 270 km apart. They close the gap at 60 + 90 = 150 km per hour, so they meet 270 / 150 = 1.8 hours, or 1 hour 48 minutes, after 8:30, which is 10:18.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Meeting time of trains travelling toward each other",
+     "hint": "Work out how far apart the trains are when the second one leaves."
     }
    ]
   },
@@ -1830,7 +2100,9 @@
      ],
      "correctAnswer": "8",
      "working": "The cards cost 4 × 3 = 12 dollars, so his change is 20 - 12 = 8 dollars.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Multiplication and subtraction for change",
+     "hint": "Work out the total cost of the card packs."
     },
     {
      "problemNumber": 2,
@@ -1843,7 +2115,9 @@
      ],
      "correctAnswer": "8",
      "working": "Two meters is 200 cm, and 200 / 25 = 8, so there are 8 pieces.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Unit conversion and division",
+     "hint": "Change the ribbon's length into centimeters first so both lengths use the same unit."
     },
     {
      "problemNumber": 3,
@@ -1856,7 +2130,9 @@
      ],
      "correctAnswer": "204",
      "working": "The first group has 5 × 24 = 120 students and the second has 3 × 28 = 84 students, for 120 + 84 = 204 students in all.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Multiplication and addition with multiple groups",
+     "hint": "Work out the students in the 5 classes of 24."
     },
     {
      "problemNumber": 4,
@@ -1869,7 +2145,9 @@
      ],
      "correctAnswer": "108",
      "working": "If the width is w, the length is 3w, and the perimeter is 2(w + 3w) = 8w = 48, so w = 6 cm and the length is 18 cm. The area is 6 × 18 = 108 square centimeters.",
-     "diagram": "/diagrams/d1-set11-q4-rectangle-3x.svg"
+     "diagram": "/diagrams/d1-set11-q4-rectangle-3x.svg",
+     "topic": "Geometry: Area of a rectangle from perimeter and ratio",
+     "hint": "Use the perimeter and the length-to-width relationship to find the sides."
     },
     {
      "problemNumber": 5,
@@ -1882,7 +2160,9 @@
      ],
      "correctAnswer": "12",
      "working": "If there are c cars, there are 20 - c motorcycles, and 4c + 2(20 - c) = 64 gives 2c + 40 = 64, so c = 12 cars.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Solving a system with a total count and a total value",
+     "hint": "Imagine every vehicle had the fewest wheels first."
     },
     {
      "problemNumber": 6,
@@ -1895,7 +2175,9 @@
      ],
      "correctAnswer": "80",
      "working": "With both taps open the tank gains 8 - 5 = 3 liters per minute, so filling 240 liters takes 240 / 3 = 80 minutes.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Arithmetic: Net rate of filling",
+     "hint": "Work out the net gain per minute with both taps open."
     },
     {
      "problemNumber": 7,
@@ -1908,7 +2190,9 @@
      ],
      "correctAnswer": "49π",
      "working": "The area of a circle is πr², and with r = 7 that is π × 7² = 49π square meters.",
-     "diagram": "/diagrams/d1-set11-q7-circle-garden.svg"
+     "diagram": "/diagrams/d1-set11-q7-circle-garden.svg",
+     "topic": "Geometry: Area of a circle",
+     "hint": "Remember the formula for a circle's area and look at the radius shown in the diagram."
     },
     {
      "problemNumber": 8,
@@ -1921,7 +2205,9 @@
      ],
      "correctAnswer": "2296",
      "working": "If the last digit is 0, the first digit has 9 choices and the middle two have 8 × 7, giving 504 codes. If the last digit is 2, 4, 6, or 8, the first digit has 8 choices and the middle two have 8 × 7, giving 4 × 8 × 8 × 7 = 1792 codes. The total is 504 + 1792 = 2296.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Codes with distinct digits and an even last digit",
+     "hint": "Split the count by the last digit, since a zero there changes how many choices the first digit has."
     },
     {
      "problemNumber": 9,
@@ -1934,7 +2220,9 @@
      ],
      "correctAnswer": "41",
      "working": "The pairs that add to 8 are (2, 6), (3, 5), (4, 4), (5, 3), and (6, 2), which is 5 out of 36 outcomes. That is 5/36, so m + n = 5 + 36 = 41.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Probability of a spinner sum",
+     "hint": "List the pairs of spins that add to 8."
     },
     {
      "problemNumber": 10,
@@ -1947,7 +2235,9 @@
      ],
      "correctAnswer": "14",
      "working": "Multiples of 7 ending in 3 are 63, 133, 203, 273, 343, 413, 483, 553, 623, 693, 763, 833, 903, and 973, which is 14 numbers. They are 7 times 9, 19, 29, up to 139.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Number Theory: Multiples with a given units digit",
+     "hint": "Look for a pattern in the multiples of 7 that end in 3."
     },
     {
      "problemNumber": 11,
@@ -1960,7 +2250,9 @@
      ],
      "correctAnswer": "48",
      "working": "Cutting a square out of a corner replaces two pieces of the outer edge with two new inner edges of the same total length, so the perimeter is unchanged: 4 × 12 = 48 cm.",
-     "diagram": "/diagrams/d1-set11-q11-square-corner-cut.svg"
+     "diagram": "/diagrams/d1-set11-q11-square-corner-cut.svg",
+     "topic": "Geometry: Perimeter of a shape with a corner cut out",
+     "hint": "Trace the outline of the remaining shape in the diagram and notice which edge lengths stay the same."
     },
     {
      "problemNumber": 12,
@@ -1973,7 +2265,9 @@
      ],
      "correctAnswer": "7",
      "working": "Working backwards, before dividing by 6 the result was 8 × 6 = 48, before adding 13 it was 48 - 13 = 35, and before multiplying by 5 it was 35 / 5 = 7.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Working backwards to find an unknown number",
+     "hint": "Undo the last step first."
     },
     {
      "problemNumber": 13,
@@ -1986,7 +2280,9 @@
      ],
      "correctAnswer": "6",
      "working": "The only digit set with product 48 and sum 13 is {2, 3, 8}, and its digits can be arranged in 6 ways, so there are 6 numbers.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Numbers with a given digit product and sum",
+     "hint": "Find which set of three digits can give both the product and the sum."
     },
     {
      "problemNumber": 14,
@@ -1999,7 +2295,9 @@
      ],
      "correctAnswer": "134",
      "working": "Count the numbers divisible by 2, 3, or 5: 250 + 166 + 100 - 83 - 50 - 33 + 16 = 366. So the numbers not divisible by any of them are 500 - 366 = 134.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Counting: Inclusion-exclusion with divisibility",
+     "hint": "Count the numbers divisible by at least one of the three divisors."
     },
     {
      "problemNumber": 15,
@@ -2012,7 +2310,9 @@
      ],
      "correctAnswer": "100",
      "working": "If the orchard was n by n, adding a row and a column adds 2n + 1 trees. Since 2n + 1 = 21, n = 10, so at first there were 10 × 10 = 100 trees.",
-     "diagram": ""
+     "diagram": "",
+     "topic": "Algebra: Square size from an added row and column",
+     "hint": "Think about which new trees appear when the extra row and column are added, including the corner where they meet."
     }
    ]
   }
