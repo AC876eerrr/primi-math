@@ -154,6 +154,30 @@ function today() {
   return todayOverride() || todayInChicago();
 }
 
+// ---- Problem of the Week (Dec 7, 2026) ----
+// The week starts Monday 00:00 Chicago time. weekStart returns the
+// YYYY-MM-DD date of the Monday of the week containing the given date:
+// a Date (read in America/Chicago), a YYYY-MM-DD Chicago date string,
+// or, when called with nothing usable, today. Pure date math, no I/O.
+function weekStart(date) {
+  let y, m, d;
+  if (date instanceof Date) {
+    const w = chicagoWallParts(date);
+    y = w.y; m = w.m; d = w.d;
+  } else if (typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    const p = parseDateStr(date);
+    y = p.y; m = p.m + 1; d = p.d;
+  } else {
+    const p = parseDateStr(today());
+    y = p.y; m = p.m + 1; d = p.d;
+  }
+  const local = new Date(y, m - 1, d);
+  // JS getDay(): 0 = Sunday ... 6 = Saturday. Monday is 1.
+  const daysSinceMonday = (local.getDay() + 6) % 7;
+  local.setDate(local.getDate() - daysSinceMonday);
+  return toDateStr(local);
+}
+
 module.exports = {
   LAUNCH_FLOOR,
   thirdSaturday,
@@ -165,4 +189,5 @@ module.exports = {
   todayOverride,
   today,
   contestWindowEnd,
+  weekStart,
 };
