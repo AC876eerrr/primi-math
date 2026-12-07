@@ -186,7 +186,6 @@ img,svg{max-width:100%}
 
 /* ---------- Sections ---------- */
 section.block{padding:64px 0;border-bottom:1px solid var(--border)}
-.sec-num{color:var(--page-accent-text);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:.95rem;letter-spacing:.14em}
 .sec-title{font-size:clamp(1.7rem,4.5vw,2.4rem);margin:8px 0 10px}
 .sec-sub{color:var(--muted);max-width:640px;margin-bottom:28px}
 .sec-sub strong{color:var(--text)}
@@ -212,9 +211,9 @@ section.block{padding:64px 0;border-bottom:1px solid var(--border)}
 @media(min-width:720px){.steps{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:960px){.steps{grid-template-columns:repeat(3,1fr)}}
 .step{background:var(--panel);border:1px solid var(--border);padding:22px}
-.step .step-n{font-family:"Bricolage Grotesque",sans-serif;color:var(--lime-text);font-weight:800;font-size:1.1rem}
 .step h3{font-size:1.12rem;margin:8px 0 6px}
 .step p{color:var(--muted);font-size:.95rem}
+.step .div-label{font-family:"Bricolage Grotesque",sans-serif;color:var(--lime-text);font-weight:800;font-size:1.1rem}
 
 /* Prizes */
 .prize-box{background:var(--panel);border:1px solid var(--border);padding:28px;max-width:720px}
@@ -479,7 +478,6 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 
 /* ---------- Collapsible landing sections ---------- */
 .sec-head{display:flex;align-items:baseline;gap:12px;cursor:pointer}
-.sec-head .sec-num{flex:none}
 .sec-head .sec-title{flex:1}
 .sec-toggle{
   background:none;border:1px solid var(--border);color:var(--muted);
