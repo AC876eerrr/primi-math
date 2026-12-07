@@ -13,6 +13,10 @@
 //   {"division": "division-1", "grades": [3,4,5],
 //    "tests": [{"testNumber": 1, "title": "Division 1 Mock Test 1",
 //               "problems": [15 entries with working]}]}
+// The 2027-02 files also carry a "hint" (one-line nudge, never the
+// answer) and a "topic" ("Bucket: Specific skill") per problem; the
+// seed requires both non-empty for 2027-02 and passes them through
+// to mock_problems. Older versions (2026-12) have neither.
 // Test ids: d1-m1 … d1-m10, d2-m1 … d2-m10. Notation is real Unicode
 // superscripts/subscripts, never caret form. Problem text is never
 // changed here.
@@ -46,7 +50,10 @@ function mockTestId(division, testNumber) {
 }
 
 // Validate one parsed division file. Returns { ok, error }.
-function validateMockFile(data) {
+// `version` is the catalog version being loaded: for 2027-02 every
+// problem must also carry a non-empty hint and topic (2026-12 and
+// older versions have neither and are not backfilled).
+function validateMockFile(data, version) {
   if (!data || typeof data !== 'object') return { ok: false, error: 'Mock file is not a JSON object.' };
   const division = String(data.division || '');
   if (division !== 'division-1' && division !== 'division-2') {
@@ -105,6 +112,16 @@ function validateMockFile(data) {
       if (typeof p.working !== 'string' || !p.working.trim()) {
         return { ok: false, error: `${division} test ${num} problem ${pn} is missing a working.` };
       }
+      // 2027-02 only: every problem must carry a hint (one-line nudge,
+      // never the answer) and a topic ("Bucket: Specific skill").
+      if (version === '2027-02') {
+        if (typeof p.hint !== 'string' || !p.hint.trim()) {
+          return { ok: false, error: `${division} test ${num} problem ${pn} is missing a hint.` };
+        }
+        if (typeof p.topic !== 'string' || !p.topic.trim()) {
+          return { ok: false, error: `${division} test ${num} problem ${pn} is missing a topic.` };
+        }
+      }
       total++;
     }
   }
@@ -115,16 +132,16 @@ function validateMockFile(data) {
 // Insert/upsert every test and problem in a validated division file,
 // scoped to one catalog version.
 async function loadMockData(data, version) {
-  const check = validateMockFile(data);
+  const v = version || readCurrentVersion();
+  const check = validateMockFile(data, v);
   if (!check.ok) throw new Error(check.error);
   const division = String(data.division);
-  const v = version || readCurrentVersion();
   let loaded = 0;
   for (const t of data.tests) {
     const id = mockTestId(division, Number(t.testNumber));
     await db.upsertMockTest(id, division, Number(t.testNumber), String(t.title).trim(), MOCK_PRICE_CENTS, v);
     for (const p of t.problems) {
-      await db.upsertMockProblem(id, Number(p.problemNumber), p.prompt, p.options, p.correctAnswer, p.working, v, p.diagram || '');
+      await db.upsertMockProblem(id, Number(p.problemNumber), p.prompt, p.options, p.correctAnswer, p.working, v, p.diagram || '', p.hint || '', p.topic || '');
       loaded++;
     }
   }
@@ -150,7 +167,7 @@ async function loadAllMockFiles(dir, version) {
   }
   const parsed = files.map((f) => JSON.parse(fs.readFileSync(path.join(loadDir, f), 'utf8')));
   for (const data of parsed) {
-    const check = validateMockFile(data);
+    const check = validateMockFile(data, v);
     if (!check.ok) throw new Error(check.error);
   }
   await db.run('DELETE FROM mock_problems WHERE version = ?', [v]);
