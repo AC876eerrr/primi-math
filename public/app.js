@@ -26,6 +26,10 @@ const state = {
   disqualified: false,
   testFlags: {},
   mockFlags: {},
+  /* Hint open/closed state per mock problem id. Lives in state (not the
+     DOM) because selectMockOption() re-renders the question on every
+     answer click, which would collapse a DOM-only hint. */
+  mockHintsShown: {},
   clockOffset: 0,
   testHeartbeatId: null,
   mockHeartbeatId: null,
@@ -181,7 +185,7 @@ async function attemptSave(kind, seq) {
     // The server auto-submitted at expiry; show the result, do not retry.
     s.pending = false;
     if (isMock) showMockResult(res.data);
-    else showResult({ score: res.data.score, total: 15, elapsedSeconds: res.data.elapsedSeconds, prizeDisqualified: res.data.prizeDisqualified });
+    else showResult({ score: res.data.score, total: 15, elapsedSeconds: res.data.elapsedSeconds, prizeDisqualified: res.data.prizeDisqualified, report: res.data.report });
     return;
   }
   if (res && res.ok && res.data && res.data.ok) {
@@ -279,7 +283,7 @@ async function handleResumeTest() {
   try {
     const { data } = await api('/api/test/start', { method: 'POST', body: JSON.stringify({}) });
     if (data && data.submitted) {
-      showResult({ score: data.score, total: 15, elapsedSeconds: data.elapsedSeconds, prizeDisqualified: data.prizeDisqualified });
+      showResult({ score: data.score, total: 15, elapsedSeconds: data.elapsedSeconds, prizeDisqualified: data.prizeDisqualified, report: data.report });
       return;
     }
     if (data && data.problems && data.problems.length) { beginTest(data); return; }
@@ -1010,6 +1014,7 @@ function showResult(result) {
   const dq = !!(result.prizeDisqualified);
   $('#result-noprizes').classList.toggle('hidden', !dq);
   $('#result-ok').classList.toggle('hidden', dq);
+  renderReportOffer($('#result-report'), result.report);
   $('#portal-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -1052,7 +1057,7 @@ function enterPortal(student, test) {
   loadMockShop();
   loadShop();
   if (test && (test.status === 'submitted' || test.status === 'complete' || test.score != null)) {
-    showResult({ score: test.score, total: 15, elapsedSeconds: test.elapsedSeconds, prizeDisqualified: test.prizeDisqualified });
+    showResult({ score: test.score, total: 15, elapsedSeconds: test.elapsedSeconds, prizeDisqualified: test.prizeDisqualified, report: test.report });
     return;
   }
   if (test && test.prizeDisqualified) state.disqualified = true;
@@ -1127,7 +1132,7 @@ async function handleStartTest() {
       return;
     }
     if (data.submitted) {
-      showResult({ score: data.score, total: 15, elapsedSeconds: data.elapsedSeconds, prizeDisqualified: data.prizeDisqualified });
+      showResult({ score: data.score, total: 15, elapsedSeconds: data.elapsedSeconds, prizeDisqualified: data.prizeDisqualified, report: data.report });
       return;
     }
     if (!data.problems || !data.problems.length) {
@@ -1290,6 +1295,7 @@ async function submitTest(auto) {
       total: data.total || 15,
       elapsedSeconds: data.elapsedSeconds,
       prizeDisqualified: data.prizeDisqualified,
+      report: data.report,
     });
   } catch (e) {
     state.testSubmitted = false;
@@ -1444,7 +1450,7 @@ function mockCardHtml(t, loggedIn, bundleExpiries, topVersionMonth) {
   const divLabel = t.division === 'division-1' ? 'Division 1 · Grades 3 to 5' : t.division === 'division-2' ? 'Division 2 · Grades 6 to 8' : '';
   const expiry = ownedCurrent ? mockExpiryText(t, bundleExpiries) : '';
   return '<div class="div-tile mock-card"><span class="grade-tag">Mock test</span><h3>' + esc(t.title) + '</h3>'
-    + '<div class="mock-meta">15 problems · 30 minutes' + (divLabel ? ' · ' + esc(divLabel) : '') + (expiry ? ' · <span class="mock-expiry">' + esc(expiry) + '</span>' : '') + '</div>'
+    + '<div class="mock-meta">15 problems · 30 minutes · Hints + topics included' + (divLabel ? ' · ' + esc(divLabel) : '') + (expiry ? ' · <span class="mock-expiry">' + esc(expiry) + '</span>' : '') + '</div>'
     + (olderNote ? '<div class="mock-meta">' + olderNote + '</div>' : '')
     + '<div class="mock-price">' + price + '</div>'
     + '<div class="mock-action">' + action + '</div></div>';
@@ -1549,6 +1555,63 @@ async function handleMockBuy(id, btn) {
     btn.disabled = false;
     btn.textContent = old;
   }
+}
+
+async function handleReportBuy(reportKey, btn) {
+  var note = btn.parentElement ? btn.parentElement.querySelector('.report-note') : null;
+  btn.disabled = true;
+  var old = btn.textContent;
+  btn.textContent = 'Opening checkout…';
+  try {
+    var r = await api('/api/score-report/buy', { method: 'POST', body: JSON.stringify({ reportKey: reportKey }) });
+    var data = r.data || {};
+    if (data && data.owned) { window.location.href = '/score-report.html?report=' + encodeURIComponent(reportKey); return; }
+    if (data && data.redirectUrl) { window.location.href = data.redirectUrl; return; }
+    if (note) { note.textContent = (data && data.error) || 'Payment setup is coming soon, score reports are not open yet. Check back shortly.'; note.classList.remove('hidden'); }
+  } catch (e) {
+    if (note) { note.textContent = 'Could not reach the server. Please try again.'; note.classList.remove('hidden'); }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = old;
+  }
+}
+
+/* ---------- detailed score report offer ---------- */
+// Shown after a contest or mock test is submitted, and next to each
+// past mock attempt. Contest: owned renders a link, not owned and
+// payment ready renders a $4.99 Buy button, not ready renders a
+// "coming soon" note, never a charge. Mock: owned renders the
+// included-report link; not owned renders nothing, because mock
+// reports are included with the mock test and are never bought.
+function reportOfferHtml(offer) {
+  if (!offer || !offer.reportKey) return '';
+  var url = '/score-report.html?report=' + encodeURIComponent(offer.reportKey);
+  if (offer.owned) {
+    if (offer.kind === 'mock') {
+      return '<div class="report-offer owned"><strong>Your detailed score report is included with this mock test.</strong>'
+        + '<p>Topic-by-topic strengths and weak spots, what caused each miss, and a 2-week practice plan, built from your answers.</p>'
+        + '<a class="btn" href="' + url + '">View your detailed score report</a></div>';
+    }
+    return '<div class="report-offer owned"><strong>Your detailed score report is ready.</strong>'
+      + '<p>Topic-by-topic strengths and weak spots, what caused each miss, and a 2-week practice plan, built from your answers.</p>'
+      + '<a class="btn" href="' + url + '">View your detailed score report</a></div>';
+  }
+  if (offer.kind === 'mock') return '';
+  if (!offer.paymentReady) {
+    return '<div class="report-offer soon"><strong>Detailed score report: $4.99</strong>'
+      + '<p>Topic-by-topic strengths and weak spots, what caused each miss, and a 2-week practice plan, built from your answers. Payment setup is coming soon, check back shortly.</p></div>';
+  }
+  return '<div class="report-offer"><strong>Get your detailed score report: $4.99</strong>'
+    + '<p>Topic-by-topic strengths and weak spots, what caused each miss, and a 2-week practice plan, built from your answers. One report covers this test only.</p>'
+    + '<button type="button" class="btn" data-report-buy="' + esc(offer.reportKey) + '">Get your detailed score report: $4.99</button>'
+    + '<p class="report-note hidden"></p></div>';
+}
+
+function renderReportOffer(wrap, offer) {
+  if (!wrap) return;
+  wrap.innerHTML = reportOfferHtml(offer);
+  var btn = wrap.querySelector('[data-report-buy]');
+  if (btn) btn.addEventListener('click', function () { handleReportBuy(btn.getAttribute('data-report-buy'), btn); });
 }
 
 /* ---------- shop (paid PDFs: drill packs, Chronos Vault, posters) ---------- */
@@ -1708,7 +1771,13 @@ async function loadMyMocks() {
               const reviewBtn = a.id != null
                 ? ' <button type="button" class="btn dark small attempt-review-btn" data-mock-id="' + esc(t.id) + '" data-attempt-id="' + esc(a.id) + '">Review answers</button>'
                 : '';
-              return '<li class="attempt-row"><span>' + esc(when) + ' · <strong>' + a.score + ' / 15</strong> · ' + fmtMMSS(a.elapsedSeconds || 0) + '</span>' + reviewBtn + '<div class="attempt-review" hidden></div></li>';
+              // Detailed score report for this attempt: included with
+              // the mock test, so owned renders a link and anything
+              // else renders nothing (never a buy button for mocks).
+              const reportBtn = (a.reportKey && a.reportOwned)
+                ? ' <a class="btn small" href="/score-report.html?report=' + encodeURIComponent(a.reportKey) + '">Score report</a>'
+                : '';
+              return '<li class="attempt-row"><span>' + esc(when) + ' · <strong>' + a.score + ' / 15</strong> · ' + fmtMMSS(a.elapsedSeconds || 0) + '</span>' + reviewBtn + reportBtn + '<div class="attempt-review" hidden></div></li>';
             }).join('')
           + '</ul></details>'
         : '';
@@ -1718,6 +1787,7 @@ async function loadMyMocks() {
     });
     $$('[data-mock-start]', list).forEach((btn) => btn.addEventListener('click', () => startMockTest(btn.getAttribute('data-mock-start'))));
     $$('.attempt-review-btn', list).forEach((btn) => btn.addEventListener('click', () => toggleAttemptReview(btn)));
+    $$('[data-report-buy]', list).forEach((btn) => btn.addEventListener('click', () => handleReportBuy(btn.getAttribute('data-report-buy'), btn)));
   } catch (e) {
     list.innerHTML = '<p class="muted">Could not load your mock tests.</p>';
   }
@@ -1746,11 +1816,13 @@ function reviewItemHtml(r) {
     else if (isYours) tag = ' <span class="review-tag yours">Your answer</span>';
     return '<div class="' + optCls + '"><span class="opt-key">' + 'ABCD'[i] + '</span>' + esc(o) + tag + '</div>';
   }).join('');
-  return '<div class="' + cls + '"><div class="review-head"><strong>Question ' + esc(r.number) + '</strong> <span class="review-verdict">' + verdict + missedTag + '</span></div>'
+  const topicTag = r.topic ? ' <span class="review-tag q-topic-tag">' + esc(r.topic) + '</span>' : '';
+  return '<div class="' + cls + '"><div class="review-head"><strong>Question ' + esc(r.number) + '</strong>' + topicTag + ' <span class="review-verdict">' + verdict + missedTag + '</span></div>'
     + '<div class="review-prompt">' + esc(r.prompt) + '</div>'
     + (r.diagram ? '<div class="q-diagram"><img src="' + esc(r.diagram) + '" alt="Figure for this question"></div>' : '')
     + optsHtml
     + (r.working ? '<div class="review-working"><strong>How it works:</strong> ' + esc(r.working) + '</div>' : '')
+    + (r.hint ? '<div class="review-hint"><strong>Hint:</strong> ' + esc(r.hint) + '</div>' : '')
     + '</div>';
 }
 
@@ -1860,6 +1932,8 @@ function beginMockTest(data, opts) {
   // Flags: the server wins on conflict, the local backup fills keys the
   // server does not have yet.
   state.mockFlags = {};
+  // Hints start closed on every (re)start of a mock test.
+  state.mockHintsShown = {};
   const serverFlags = (data.flags && typeof data.flags === 'object') ? data.flags : {};
   Object.keys(serverFlags).forEach((k) => { if (serverFlags[k] === true) state.mockFlags[k] = true; });
   if (sameSession && backup.flags) {
@@ -1939,6 +2013,72 @@ function updateMockAnsweredCount() {
   $('#mock-answered').textContent = n + ' / ' + state.mockTest.problems.length;
 }
 
+/* Hint + topic elements for the mock test question card. The card itself
+   lives in portal.html, so these elements are created here once and reused
+   across renders; their content is refreshed by renderMockQuestion(). */
+function ensureMockHintEls() {
+  const card = $('#mock-question-card');
+  if (!card) return null;
+  let topic = $('#mock-q-topic');
+  if (!topic) {
+    topic = document.createElement('div');
+    topic.className = 'q-topic';
+    topic.id = 'mock-q-topic';
+    const num = $('#mock-q-num');
+    if (num && num.parentNode === card) num.after(topic);
+    else card.prepend(topic);
+  }
+  let btn = $('#mock-hint-btn');
+  let hint = $('#mock-q-hint');
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn ghost small mock-hint-btn';
+    btn.id = 'mock-hint-btn';
+    btn.addEventListener('click', toggleMockHint);
+    card.appendChild(btn);
+  }
+  if (!hint) {
+    hint = document.createElement('div');
+    hint.className = 'q-hint';
+    hint.id = 'mock-q-hint';
+    hint.hidden = true;
+    card.appendChild(hint);
+  }
+  return { topic, btn, hint };
+}
+
+function toggleMockHint() {
+  const t = state.mockTest;
+  if (!t) return;
+  const p = t.problems[state.mockTestIndex];
+  if (!p || !p.hint) return;
+  if (state.mockHintsShown[p.id]) delete state.mockHintsShown[p.id];
+  else state.mockHintsShown[p.id] = true;
+  syncMockHintEls();
+}
+
+/* Reflects state.mockHintsShown for the current question in the hint
+   button and hint box. Called from renderMockQuestion() and from the
+   toggle handler, so the open/closed state survives re-renders. The
+   30-minute timer is untouched: it keeps running while a hint is open. */
+function syncMockHintEls() {
+  const els = ensureMockHintEls();
+  const t = state.mockTest;
+  if (!els || !t) return;
+  const p = t.problems[state.mockTestIndex];
+  if (!p) return;
+  if (p.topic) { els.topic.textContent = p.topic; els.topic.hidden = false; }
+  else { els.topic.hidden = true; }
+  if (!p.hint) { els.btn.hidden = true; els.hint.hidden = true; return; }
+  els.btn.hidden = false;
+  const shown = !!state.mockHintsShown[p.id];
+  els.btn.textContent = shown ? 'Hide hint' : 'Show hint';
+  els.btn.setAttribute('aria-expanded', shown ? 'true' : 'false');
+  els.hint.innerHTML = '<strong>Hint:</strong> ' + esc(p.hint);
+  els.hint.hidden = !shown;
+}
+
 function renderMockQuestion() {
   const p = state.mockTest.problems[state.mockTestIndex];
   if (!p) return;
@@ -1963,6 +2103,7 @@ function renderMockQuestion() {
   $('#mock-prev-q-btn').disabled = state.mockTestIndex === 0;
   $('#mock-next-q-btn').disabled = state.mockTestIndex === state.mockTest.problems.length - 1;
   updateMockNavState();
+  syncMockHintEls();
   updateFlagButton('mock');
 }
 
@@ -2012,6 +2153,7 @@ function showMockResult(data) {
   $('#mock-result-score').textContent = data.score != null ? data.score : 0;
   $('#mock-result-time').textContent = fmtMMSS(data.elapsedSeconds || 0);
   $('#mock-result-attempts').textContent = data.attempts != null ? data.attempts : '0';
+  renderReportOffer($('#mock-result-report'), data.report);
   const review = $('#mock-review');
   review.innerHTML = (data.review || []).map(reviewItemHtml).join('');
   loadMyMocks();
