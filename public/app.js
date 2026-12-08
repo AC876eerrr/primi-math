@@ -2657,8 +2657,158 @@ async function loadResults() {
   }
 }
 
+/* ---------- contest reminders ("Remind me") ---------- */
+/* One form appears on the homepage and one on the contest page; both
+   use the same .remind-form markup, so wire every form on the page.
+   Submit shows a friendly success message inline, no redirect. */
+async function handleRemindSubmit(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const errBox = form.querySelector('.remind-error');
+  const okBox = form.querySelector('.remind-success');
+  const emailInput = form.querySelector('input[name="email"]');
+  const divisionInput = form.querySelector('select[name="division"]');
+  const honeypot = form.querySelector('input[name="website"]');
+  if (errBox) { errBox.textContent = ''; errBox.classList.remove('show'); }
+  if (okBox) okBox.classList.add('hidden');
+  const emailAddr = String(emailInput ? emailInput.value : '').trim();
+  if (!EMAIL_RE.test(emailAddr)) {
+    if (errBox) { errBox.textContent = 'Please enter a valid email address.'; errBox.classList.add('show'); }
+    if (emailInput) emailInput.focus();
+    return;
+  }
+  try {
+    const { data } = await api('/api/reminders/subscribe', {
+      method: 'POST',
+      body: JSON.stringify({ email: emailAddr, division: divisionInput ? divisionInput.value : '', website: honeypot ? honeypot.value : '' }),
+    });
+    if (!data || !data.ok) throw new Error((data && data.error) || 'Signup failed');
+    form.reset();
+    if (okBox) okBox.classList.remove('hidden');
+  } catch (e) {
+    if (errBox) { errBox.textContent = (e && e.message) || 'Could not sign you up. Please try again.'; errBox.classList.add('show'); }
+  }
+}
+
+function initRemindForms() {
+  $$('.remind-form').forEach((form) => form.addEventListener('submit', handleRemindSubmit));
+}
+
+/* Organizer reminders (Settings tab). Preview first shows how many
+   emails will go out; only the second button actually sends. */
+let remindStatsCache = null;
+
+function remindBox(type) {
+  return type === 'registration'
+    ? { preview: '#remind-registration-preview', sendBtn: '#remind-registration-send-btn', err: '#remind-registration-error', msg: '#remind-registration-msg' }
+    : { preview: '#remind-week-preview', sendBtn: '#remind-week-send-btn', err: '#remind-week-error', msg: '#remind-week-msg' };
+}
+
+async function loadReminders() {
+  const statsEl = $('#remind-stats');
+  try {
+    const { status, data } = await api('/api/organizer/reminders');
+    if (status === 401 || !data || !data.ok) {
+      if (statsEl) statsEl.textContent = 'Sign in as the organizer first.';
+      return;
+    }
+    remindStatsCache = data;
+    if (statsEl) {
+      statsEl.textContent = data.active + ' active subscriber' + (data.active === 1 ? '' : 's')
+        + ' (' + data.byDivision['division-1'] + ' Division 1, ' + data.byDivision['division-2'] + ' Division 2, '
+        + data.byDivision.unsure + ' not sure yet) out of ' + data.total + ' total.';
+    }
+    const reg = $('#remind-registration-contest');
+    if (reg) reg.textContent = 'for ' + data.types.registration.contestDateLong;
+    const regStatus = $('#remind-registration-status');
+    if (regStatus) regStatus.textContent = data.types.registration.sent ? 'Already sent for this contest.' : 'Not sent yet for this contest.';
+    const week = $('#remind-week-contest');
+    if (week) week.textContent = 'for ' + data.types['contest-week'].contestDateLong;
+    const weekStatus = $('#remind-week-status');
+    if (weekStatus) weekStatus.textContent = data.types['contest-week'].sent ? 'Already sent for this contest.' : 'Not sent yet for this contest.';
+    const regPreviewBtn = $('#remind-registration-preview-btn');
+    if (regPreviewBtn) regPreviewBtn.disabled = data.types.registration.sent;
+    const weekPreviewBtn = $('#remind-week-preview-btn');
+    if (weekPreviewBtn) weekPreviewBtn.disabled = data.types['contest-week'].sent;
+  } catch (e) {
+    if (statsEl) statsEl.textContent = 'Could not load reminder subscribers.';
+  }
+}
+
+async function remindPreview(type) {
+  const box = remindBox(type);
+  const errBox = $(box.err);
+  const msgBox = $(box.msg);
+  const previewEl = $(box.preview);
+  const sendBtn = $(box.sendBtn);
+  if (errBox) { errBox.textContent = ''; errBox.classList.remove('show'); }
+  if (msgBox) msgBox.textContent = '';
+  if (sendBtn) sendBtn.classList.add('hidden');
+  try {
+    const { status, data } = await api('/api/organizer/reminders/send', {
+      method: 'POST',
+      body: JSON.stringify({ type }),
+    });
+    if (status === 401) {
+      if (errBox) { errBox.textContent = 'Sign in as the organizer first.'; errBox.classList.add('show'); }
+      return;
+    }
+    if (!data || !data.ok) throw new Error((data && data.error) || 'Could not preview this send.');
+    if (data.alreadySent) {
+      if (errBox) { errBox.textContent = data.error; errBox.classList.add('show'); }
+      return;
+    }
+    if (previewEl) {
+      previewEl.textContent = data.count === 0
+        ? 'Nobody is signed up for reminders yet, so this would send 0 emails.'
+        : 'This will send to ' + data.count + ' active subscriber' + (data.count === 1 ? '' : 's') + '. This can only be sent once for this contest.';
+    }
+    if (sendBtn && data.count > 0) {
+      sendBtn.classList.remove('hidden');
+      sendBtn.textContent = 'Send to ' + data.count + ' subscriber' + (data.count === 1 ? '' : 's');
+    }
+  } catch (e) {
+    if (errBox) { errBox.textContent = (e && e.message) || 'Could not preview this send.'; errBox.classList.add('show'); }
+  }
+}
+
+async function remindSend(type) {
+  const box = remindBox(type);
+  const errBox = $(box.err);
+  const msgBox = $(box.msg);
+  const previewEl = $(box.preview);
+  const sendBtn = $(box.sendBtn);
+  if (errBox) { errBox.textContent = ''; errBox.classList.remove('show'); }
+  if (msgBox) msgBox.textContent = '';
+  try {
+    const { status, data } = await api('/api/organizer/reminders/send', {
+      method: 'POST',
+      body: JSON.stringify({ type, confirm: true }),
+    });
+    if (status === 401) {
+      if (errBox) { errBox.textContent = 'Sign in as the organizer first.'; errBox.classList.add('show'); }
+      return;
+    }
+    if (!data || !data.ok) throw new Error((data && data.error) || 'Could not send this reminder.');
+    if (sendBtn) sendBtn.classList.add('hidden');
+    if (previewEl) previewEl.textContent = '';
+    if (msgBox) msgBox.textContent = 'Sent to ' + data.sent + ' of ' + data.attempted + ' active subscribers.';
+    await loadReminders();
+  } catch (e) {
+    if (errBox) { errBox.textContent = (e && e.message) || 'Could not send this reminder.'; errBox.classList.add('show'); }
+  }
+}
+
+function initRemindOrganizer() {
+  on('remind-registration-preview-btn', 'click', () => remindPreview('registration'));
+  on('remind-registration-send-btn', 'click', () => remindSend('registration'));
+  on('remind-week-preview-btn', 'click', () => remindPreview('contest-week'));
+  on('remind-week-send-btn', 'click', () => remindSend('contest-week'));
+}
+
 /* Organizer settings */
 function loadOrgSettings() {
+  loadReminders();
   if (state.settings) {
     $('#settings-current-date').textContent = fmtLong(state.settings.contestDate);
     $('#settings-next-date').textContent = state.settings.followingContestDate ? fmtLong(state.settings.followingContestDate) : 'Not set';
@@ -2873,6 +3023,10 @@ function init() {
   on('problems-save-btn', 'click', saveProblems);
   on('announcement-save-btn', 'click', saveAnnouncement);
   on('reset-btn', 'click', handleReset);
+
+  // Remind me forms (homepage + contest page) and organizer reminders
+  initRemindForms();
+  initRemindOrganizer();
 
   // Initial data
   loadSettings();

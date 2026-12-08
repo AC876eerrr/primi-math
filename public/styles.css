@@ -71,10 +71,10 @@
 
 /* ---------- Per-page accent ----------
    Each page's <body> (or <html>) carries data-page="home|contest|practice|
-   mock-tests|shop|prizes|results|faq|register|portal|privacy|terms".
+   mock-tests|shop|prizes|results|faq|register|portal|privacy|terms|about-founder".
    --page-accent is the solid accent (blocks, borders); --page-accent-text
    is the readable text variant of the same accent. Default is lime
-   (home, contest, faq, register, portal, privacy, terms). */
+   (home, contest, faq, register, portal, privacy, terms, about-founder). */
 :root{
   --page-accent:var(--lime);
   --page-accent-text:var(--lime-text);
@@ -103,6 +103,12 @@ body[data-page="prizes"],html[data-page="prizes"]{
 .page-accent-bg{background:var(--page-accent)}
 .page-accent-border{border-color:var(--page-accent)}
 .accent-top{border-top:3px solid var(--page-accent)}
+
+/* Founder quote on the About the Founder page: a distinct pull quote in
+   brand colors, readable in both dark and light themes. */
+.founder-quote{border-left:4px solid var(--page-accent);margin:28px 0;padding:8px 0 8px 20px}
+.founder-quote p{font-family:"Bricolage Grotesque","Archivo",sans-serif;font-size:1.25rem;font-weight:700;line-height:1.4;color:var(--page-accent-text)}
+.founder-quote footer{margin-top:12px;font-size:.9rem;color:var(--muted)}
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -251,6 +257,12 @@ section.block{padding:64px 0;border-bottom:1px solid var(--border)}
 .fieldset-box{border:1px solid var(--border);padding:18px;margin:6px 0 20px;background:var(--panel-2)}
 .fieldset-box legend,.fieldset-box .legend{font-weight:700;font-size:.95rem;margin-bottom:4px}
 .fieldset-box .box-sub{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+/* ---------- Remind me (Dec 7, 2026) ---------- */
+/* Honeypot field: kept off screen for real visitors, filled only by bots. */
+.hp-field{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.remind-form .notice{margin-top:18px;margin-bottom:0}
+.remind-form .muted.small{margin-top:14px}
+
 .success-box{background:var(--panel);border:1px solid var(--lime);padding:28px;max-width:640px}
 .success-box h3{font-size:1.4rem;margin-bottom:10px}
 .success-box p{color:var(--muted);margin-bottom:8px}
@@ -548,3 +560,18 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 .review-tag.q-topic-tag{color:var(--muted)}
 .review-hint{color:var(--muted);font-size:.95rem;margin-top:10px}
 .review-hint strong{color:var(--text)}
+
+/* ---------- Journal articles: color, breathing room, hero images ----------
+   Each article sets --journal-accent / --journal-accent-text inline on
+   #journal-article (rotates lime, violet, teal, coral, gold). */
+#journal-article p{margin:0 0 20px;line-height:1.75}
+#journal-article p.muted{margin-bottom:16px}
+#journal-article h1{margin-bottom:10px}
+#journal-article h2.sec-title{margin:36px 0 16px;padding-left:14px;border-left:4px solid var(--journal-accent,var(--page-accent));color:var(--journal-accent-text,var(--page-accent-text))}
+#journal-article ul{list-style:none;margin:0 0 24px}
+#journal-article ul li{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--journal-accent,var(--page-accent));border-radius:12px;padding:14px 16px;margin:0 0 12px}
+#journal-article ul li strong{color:var(--journal-accent-text,var(--page-accent-text))}
+#journal-article p:nth-of-type(2){font-size:1.08rem}
+#journal-article p:last-of-type{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--journal-accent,var(--page-accent));border-radius:12px;padding:16px 18px}
+.journal-hero{margin:24px 0 28px;border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+.journal-hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}

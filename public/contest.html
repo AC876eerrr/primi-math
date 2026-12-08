@@ -47,6 +47,7 @@
       <a class="nav-link" href="/faq.html">FAQ</a>
       <a class="nav-link" href="/problem-of-the-week.html">Problem of the Week</a>
       <a class="nav-link" href="/hall-of-fame.html">Hall of Fame</a>
+      <a class="nav-link" href="/journal.html">Journal</a>
       <div class="nav-actions">
         <a class="btn small" href="/register.html">Register</a>
         <a class="btn ghost small" href="/portal.html">Testing portal</a>
@@ -81,7 +82,7 @@
         <div class="sec-body">
         <p class="sec-sub">Five steps, start to finish.</p>
         <div class="steps">
-          <div class="step"><h3>Step 1. Register</h3><p>Sign up on the <a href="/register.html">Register page</a> with your name, grade, and a portal username and password. It is free, and it takes about a minute.</p></div>
+          <div class="step"><h3>Step 1. Register</h3><p>Sign up on the <a href="/register.html">Register page</a> with your name, grade, and a portal username and password. It is free, and it takes around three minutes.</p></div>
           <div class="step"><h3>Step 2. Sign in to the testing portal</h3><p>On contest day, sign in on the <a href="/portal.html">Testing portal page</a> with the username and password you chose when you registered.</p></div>
           <div class="step"><h3>Step 3. Read the rules</h3><p>Read the test rules and fair-play rules carefully, then check the box to agree before you start.</p></div>
           <div class="step"><h3>Step 4. Take the test</h3><p>Answer 15 multiple-choice questions in 30 minutes. Move freely between questions, your answers save automatically.</p></div>
@@ -131,13 +132,47 @@
         </div>
       </div>
     </section>
+
+    <section class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">Remind me</h2>
+          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Remind me section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="sec-body">
+        <p class="sec-sub">Not ready to register yet? Leave a parent email and we will send a reminder before the next contest. No account needed, and only contest reminders, never anything else.</p>
+        <form class="remind-form form-card" novalidate>
+          <div class="field">
+            <label for="remind-email">Parent email</label>
+            <input type="email" id="remind-email" name="email" autocomplete="email" placeholder="parent@example.com" required>
+          </div>
+          <div class="field">
+            <label for="remind-division">Division (optional)</label>
+            <select id="remind-division" name="division">
+              <option value="">Not sure yet</option>
+              <option value="division-1">Division 1, grades 3 to 5</option>
+              <option value="division-2">Division 2, grades 6 to 8</option>
+            </select>
+          </div>
+          <div class="hp-field" aria-hidden="true">
+            <label for="remind-website">Leave this blank</label>
+            <input type="text" id="remind-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="form-error remind-error" role="alert"></p>
+          <button type="submit" class="btn block">Remind me</button>
+          <p class="notice lime hidden remind-success" role="status">You are on the list. We will email you before the next contest, and every reminder has an unsubscribe link.</p>
+          <p class="muted small">We use this email only for contest reminders. See the <a href="/privacy.html">Privacy Policy</a>.</p>
+        </form>
+        </div>
+      </div>
+    </section>
 </main>
 
 <footer>
   <div class="wrap foot-inner">
     <div class="foot-wordmark"><a href="/" style="color:var(--text);text-decoration:none">PRIMI <span class="accent">MATH</span>&trade;</a></div>
     <p class="foot-contact">Questions? Contact us at <a href="mailto:help@primimath.com">help@primimath.com</a></p>
-    <p class="foot-contact"><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/faq.html">FAQ</a></p>
+<p class="foot-contact"><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/faq.html">FAQ</a> &middot; <a href="/about-founder.html">About the Founder</a> &middot; <a href="/journal.html">Journal</a></p>
     <p class="foot-contact">&copy; 2026 Primi Math&trade;. All rights reserved.</p>
   </div>
 </footer>
