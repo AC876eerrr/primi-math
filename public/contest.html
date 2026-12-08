@@ -131,6 +131,40 @@
         </div>
       </div>
     </section>
+
+    <section class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title">Remind me</h2>
+          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Remind me section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="sec-body">
+        <p class="sec-sub">Not ready to register yet? Leave a parent email and we will send a reminder before the next contest. No account needed, and only contest reminders, never anything else.</p>
+        <form class="remind-form form-card" novalidate>
+          <div class="field">
+            <label for="remind-email">Parent email</label>
+            <input type="email" id="remind-email" name="email" autocomplete="email" placeholder="parent@example.com" required>
+          </div>
+          <div class="field">
+            <label for="remind-division">Division (optional)</label>
+            <select id="remind-division" name="division">
+              <option value="">Not sure yet</option>
+              <option value="division-1">Division 1, grades 3 to 5</option>
+              <option value="division-2">Division 2, grades 6 to 8</option>
+            </select>
+          </div>
+          <div class="hp-field" aria-hidden="true">
+            <label for="remind-website">Leave this blank</label>
+            <input type="text" id="remind-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="form-error remind-error" role="alert"></p>
+          <button type="submit" class="btn block">Remind me</button>
+          <p class="notice lime hidden remind-success" role="status">You are on the list. We will email you before the next contest, and every reminder has an unsubscribe link.</p>
+          <p class="muted small">We use this email only for contest reminders. See the <a href="/privacy.html">Privacy Policy</a>.</p>
+        </form>
+        </div>
+      </div>
+    </section>
 </main>
 
 <footer>

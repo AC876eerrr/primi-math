@@ -251,6 +251,12 @@ section.block{padding:64px 0;border-bottom:1px solid var(--border)}
 .fieldset-box{border:1px solid var(--border);padding:18px;margin:6px 0 20px;background:var(--panel-2)}
 .fieldset-box legend,.fieldset-box .legend{font-weight:700;font-size:.95rem;margin-bottom:4px}
 .fieldset-box .box-sub{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+/* ---------- Remind me (Dec 7, 2026) ---------- */
+/* Honeypot field: kept off screen for real visitors, filled only by bots. */
+.hp-field{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.remind-form .notice{margin-top:18px;margin-bottom:0}
+.remind-form .muted.small{margin-top:14px}
+
 .success-box{background:var(--panel);border:1px solid var(--lime);padding:28px;max-width:640px}
 .success-box h3{font-size:1.4rem;margin-bottom:10px}
 .success-box p{color:var(--muted);margin-bottom:8px}
