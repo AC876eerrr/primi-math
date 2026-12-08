@@ -900,6 +900,70 @@ async function main() {
     })
   );
 
+  // ---------- contest reminders ("Remind me", Dec 7, 2026) ----------
+  // A parent email + optional division, no account needed. Both reminder
+  // types are organizer-triggered ONLY: there is no cron and nothing
+  // sends automatically. Each type sends at most once per contest
+  // cycle (DB sent-at flags + the already-sent check below), and the
+  // rollover clears the flags for the next cycle.
+  const REMIND_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const REMINDER_TYPES = {
+    registration: { label: 'Registration open reminder', column: 'reg_reminder_sent_at' },
+    'contest-week': { label: 'Contest week reminder', column: 'contest_week_reminder_sent_at' },
+  };
+  function addDaysYMD(dateStr, days) {
+    const [y, m, d] = String(dateStr).split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d + days));
+    return dt.toISOString().slice(0, 10);
+  }
+  // Light bot protection: a honeypot field plus a per-IP throttle.
+  // No captcha. The honeypot answer is a plain ok so bots learn nothing.
+  const remindLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+    handler: (req, res) => fail(res, 429, 'Too many reminder signups from this address. Please wait a bit and try again.'),
+  });
+  app.post(
+    '/api/reminders/subscribe',
+    remindLimiter,
+    ah(async (req, res) => {
+      const body = req.body || {};
+      if (String(body.website || '').trim()) return res.json({ ok: true });
+      const emailAddr = String(body.email || '').trim().toLowerCase();
+      if (!emailAddr || emailAddr.length > 254 || !REMIND_EMAIL_RE.test(emailAddr)) {
+        return fail(res, 400, 'Please enter a valid email address.');
+      }
+      const division = body.division === 'division-1' || body.division === 'division-2' ? body.division : null;
+      await db.upsertReminder(emailAddr, division);
+      res.json({ ok: true });
+    })
+  );
+
+  // Unsubscribe link from a reminder email. GET so one click in the
+  // inbox is enough; the page itself is the confirmation.
+  app.get(
+    '/api/reminders/unsubscribe',
+    ah(async (req, res) => {
+      const token = String(req.query.token || '');
+      const result = token ? await db.unsubscribeReminder(token) : null;
+      const ok = Boolean(result);
+      res.status(ok ? 200 : 400).type('html').send(
+        '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
+        + '<meta name="viewport" content="width=device-width, initial-scale=1.0">'
+        + '<title>Primi Math Unsubscribe</title>'
+        + '<style>body{font-family:Arial,Helvetica,sans-serif;background:#F4F6FA;color:#1A2233;margin:0;padding:40px 16px}'
+        + '.card{max-width:560px;margin:0 auto;background:#fff;border-radius:14px;padding:32px 28px}'
+        + 'h1{color:#070B14;font-size:22px;margin:0 0 12px 0}a{color:#1A2233}</style></head><body><div class="card">'
+        + (ok
+          ? '<h1>You are unsubscribed.</h1><p>We will not send any more contest reminders to <strong>' + String(result.email).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</strong>. If you change your mind, just sign up for reminders again on primimath.com.</p>'
+          : '<h1>That unsubscribe link is not valid.</h1><p>It may already have been used or typed wrong. To stop reminders, write to <a href="mailto:help@primimath.com">help@primimath.com</a> and we will remove your address.</p>')
+        + '<p><a href="https://primimath.com">Back to Primi Math</a></p></div></body></html>'
+      );
+    })
+  );
+
   // ---------- student portal ----------
   app.post(
     '/api/portal/login',
@@ -2892,6 +2956,89 @@ async function main() {
       const announcement = String((req.body && req.body.announcement) || '').slice(0, 2000);
       await db.setSetting('announcement', announcement);
       res.json({ ok: true, announcement });
+    })
+  );
+
+  // ---------- organizer: contest reminders ----------
+  // Stats for the Settings tab: active subscriber count, breakdown by
+  // division, and whether each reminder type already went out this cycle.
+  app.get(
+    '/api/organizer/reminders',
+    requireOrganizer,
+    ah(async (req, res) => {
+      const stats = await db.getReminderStats();
+      const contestDate = await db.getContestKey();
+      const nextContestDate = schedule.contestDatesAfter(contestDate, 1)[0] || contestDate;
+      res.json({
+        ok: true,
+        ...stats,
+        contestDate,
+        contestDateLong: fmtLongDate(contestDate),
+        nextContestDate,
+        nextContestDateLong: fmtLongDate(nextContestDate),
+        registrationOpensLong: fmtLongDate(addDaysYMD(contestDate, 1)),
+        types: {
+          registration: { label: REMINDER_TYPES.registration.label, sent: stats.registrationSent, contestDate: nextContestDate, contestDateLong: fmtLongDate(nextContestDate) },
+          'contest-week': { label: REMINDER_TYPES['contest-week'].label, sent: stats.contestWeekSent, contestDate, contestDateLong: fmtLongDate(contestDate) },
+        },
+      });
+    })
+  );
+
+  // Send one reminder type. Two-step by design: without confirm:true
+  // the endpoint only answers how many emails would go out (the
+  // confirmation step); with confirm:true it sends. A second send of
+  // the same type in the same contest cycle is rejected with 409,
+  // never silently skipped. Unsubscribed addresses are never mailed.
+  app.post(
+    '/api/organizer/reminders/send',
+    requireOrganizer,
+    ah(async (req, res) => {
+      const type = String((req.body && req.body.type) || '');
+      if (!REMINDER_TYPES[type]) return fail(res, 400, 'Unknown reminder type.');
+      if (await db.reminderAlreadySent(type)) {
+        return res.status(409).json({
+          ok: false,
+          alreadySent: true,
+          error: `The ${REMINDER_TYPES[type].label.toLowerCase()} was already sent for this contest. Each reminder can only be sent once per contest.`,
+        });
+      }
+      const recipients = await db.getActiveReminders();
+      if (!req.body || req.body.confirm !== true) {
+        return res.json({ ok: true, needsConfirmation: true, type, count: recipients.length });
+      }
+      if (!recipients.length) {
+        return fail(res, 400, 'No active reminder subscribers yet, so there is nobody to send to.');
+      }
+      const contestDate = await db.getContestKey();
+      const nextContestDate = schedule.contestDatesAfter(contestDate, 1)[0] || contestDate;
+      let sent = 0;
+      for (const r of recipients) {
+        const token = await db.createReminderUnsubscribeToken(r.email);
+        const unsubscribeUrl = email.baseUrl() + '/api/reminders/unsubscribe?token=' + token;
+        const divisionLabel = r.division === 'division-1' ? 'Division 1 (grades 3 to 5)'
+          : r.division === 'division-2' ? 'Division 2 (grades 6 to 8)' : '';
+        const built = email.reminderEmail({
+          type,
+          divisionLabel,
+          contestDateLong: fmtLongDate(contestDate),
+          nextContestDateLong: fmtLongDate(nextContestDate),
+          registrationOpensLong: fmtLongDate(addDaysYMD(contestDate, 1)),
+          unsubscribeUrl,
+        });
+        const result = await email.sendMail({ to: r.email, ...built });
+        if (result.sent || result.captured) {
+          await db.markReminderSent(r.email, type);
+          sent += 1;
+        } else {
+          console.error(`Reminder ${type} failed for ${r.email}: ${result.reason || 'unknown'}`);
+        }
+      }
+      // If nothing at all went out, leave the flags unset so the
+      // organizer can fix mail and try again; a partial send still
+      // counts as the one send for this cycle.
+      console.log(`Reminder sent: type=${type} sent=${sent} of ${recipients.length} contest=${type === 'registration' ? nextContestDate : contestDate}`);
+      res.json({ ok: true, type, sent, attempted: recipients.length, contestDate: type === 'registration' ? nextContestDate : contestDate });
     })
   );
 

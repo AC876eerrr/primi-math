@@ -88,6 +88,29 @@ const SCHEMA = [
     used_at TEXT,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   )`,
+  // ---- Contest reminders (Dec 7, 2026) ----
+  // "Remind me" signups: a parent email, no account needed. One row
+  // per email (UNIQUE), so re-submitting updates the division instead
+  // of creating a duplicate. The sent-at flags are per contest cycle:
+  // each reminder type may be sent at most once per contest, and the
+  // rollover (scripts/rollover.js advanceContest) clears both flags so
+  // the next contest cycle can send each type once again. Rows are
+  // NEVER wiped by rollover: subscribers stay subscribed across
+  // contests until they unsubscribe. unsubscribe_token_hash holds the
+  // sha256 of the per-email unsubscribe token, same pattern as
+  // email_tokens; the raw token is generated at send time (the email
+  // is sent later by the organizer, so the token cannot be created
+  // at signup time) and stored only as a hash.
+  `CREATE TABLE IF NOT EXISTS contest_reminders (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT UNIQUE NOT NULL,
+    division TEXT,
+    unsubscribe_token_hash TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    reg_reminder_sent_at TEXT,
+    contest_week_reminder_sent_at TEXT,
+    unsubscribed_at TEXT
+  )`,
   // Contest problems are PER DIVISION (2 divisions x 15 problems):
   // division-1 = grades 3-5, division-2 = grades 6-8. Uniqueness is on
   // (division, problem_number). The old per-grade table (grade 3-8) was
@@ -1037,6 +1060,88 @@ async function findUserByParentEmail(email) {
   return (await getOne('SELECT * FROM users WHERE LOWER(parent_email) = LOWER(?) ORDER BY id DESC LIMIT 1', [email])) || null;
 }
 
+// ---- contest reminders ("Remind me", Dec 7, 2026) ----
+// Dedupe by email: re-submitting updates the division and, if the
+// address had unsubscribed, re-activates it, because re-submitting
+// is a fresh explicit opt-in. Never creates a duplicate row.
+async function upsertReminder(email, division) {
+  const div = division === 'division-1' || division === 'division-2' ? division : null;
+  await run(
+    `INSERT INTO contest_reminders (email, division) VALUES (?, ?)
+     ON CONFLICT(email) DO UPDATE SET
+       division = excluded.division,
+       unsubscribed_at = NULL`,
+    [email, div]
+  );
+  return getOne('SELECT * FROM contest_reminders WHERE email = ?', [email]);
+}
+async function getActiveReminders() {
+  return getAll(
+    "SELECT id, email, division FROM contest_reminders WHERE unsubscribed_at IS NULL ORDER BY created_at ASC"
+  );
+}
+async function getReminderStats() {
+  const total = await getOne('SELECT COUNT(*) AS n FROM contest_reminders');
+  const active = await getOne("SELECT COUNT(*) AS n FROM contest_reminders WHERE unsubscribed_at IS NULL");
+  const byDiv = await getAll(
+    "SELECT division, COUNT(*) AS n FROM contest_reminders WHERE unsubscribed_at IS NULL GROUP BY division"
+  );
+  const regSent = await getOne('SELECT COUNT(*) AS n FROM contest_reminders WHERE reg_reminder_sent_at IS NOT NULL');
+  const weekSent = await getOne('SELECT COUNT(*) AS n FROM contest_reminders WHERE contest_week_reminder_sent_at IS NOT NULL');
+  const byDivision = { 'division-1': 0, 'division-2': 0, unsure: 0 };
+  for (const r of byDiv) {
+    if (r.division === 'division-1') byDivision['division-1'] = Number(r.n);
+    else if (r.division === 'division-2') byDivision['division-2'] = Number(r.n);
+    else byDivision.unsure += Number(r.n);
+  }
+  return {
+    total: Number((total && total.n) || 0),
+    active: Number((active && active.n) || 0),
+    byDivision,
+    registrationSent: Number((regSent && regSent.n) || 0) > 0,
+    contestWeekSent: Number((weekSent && weekSent.n) || 0) > 0,
+  };
+}
+// True once any row carries a sent-at flag for this reminder type, so
+// a second send for the same contest cycle is rejected even if new
+// subscribers signed up after the first send.
+const REMINDER_SENT_COLUMNS = {
+  registration: 'reg_reminder_sent_at',
+  'contest-week': 'contest_week_reminder_sent_at',
+};
+async function reminderAlreadySent(type) {
+  const col = REMINDER_SENT_COLUMNS[type];
+  if (!col) return false;
+  const row = await getOne(`SELECT COUNT(*) AS n FROM contest_reminders WHERE ${col} IS NOT NULL`);
+  return Number((row && row.n) || 0) > 0;
+}
+async function markReminderSent(email, type) {
+  const col = REMINDER_SENT_COLUMNS[type];
+  if (!col) return;
+  await run(`UPDATE contest_reminders SET ${col} = datetime('now') WHERE email = ?`, [email]);
+}
+// Generate a fresh unsubscribe token for one subscriber at send time
+// and store only its sha256 hash. Returns the RAW token for the link.
+async function createReminderUnsubscribeToken(email) {
+  const raw = crypto.randomBytes(32).toString('hex');
+  await run('UPDATE contest_reminders SET unsubscribe_token_hash = ? WHERE email = ?', [hashToken(raw), email]);
+  return raw;
+}
+// Unsubscribe by token. Idempotent: clicking again after unsubscribing
+// still reports success. Returns the row, or null for an unknown token.
+async function unsubscribeReminder(rawToken) {
+  const row = await getOne(
+    'SELECT * FROM contest_reminders WHERE unsubscribe_token_hash = ?',
+    [hashToken(rawToken)]
+  );
+  if (!row) return null;
+  const already = Boolean(row.unsubscribed_at);
+  if (!already) {
+    await run("UPDATE contest_reminders SET unsubscribed_at = datetime('now') WHERE id = ?", [row.id]);
+  }
+  return { email: row.email, already };
+}
+
 // ---- problems (per division: division-1 / division-2, 15 each) ----
 async function countProblems() {
   const row = await getOne('SELECT COUNT(*) AS n FROM problems');
@@ -1780,6 +1885,13 @@ module.exports = {
   getEntryVerification,
   createEmailToken,
   consumeEmailToken,
+  upsertReminder,
+  getActiveReminders,
+  getReminderStats,
+  reminderAlreadySent,
+  markReminderSent,
+  createReminderUnsubscribeToken,
+  unsubscribeReminder,
   setParentEmailConfirmed,
   setPasswordHash,
   findUserByParentEmail,
