@@ -560,3 +560,18 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 .review-tag.q-topic-tag{color:var(--muted)}
 .review-hint{color:var(--muted);font-size:.95rem;margin-top:10px}
 .review-hint strong{color:var(--text)}
+
+/* ---------- Journal articles: color, breathing room, hero images ----------
+   Each article sets --journal-accent / --journal-accent-text inline on
+   #journal-article (rotates lime, violet, teal, coral, gold). */
+#journal-article p{margin:0 0 20px;line-height:1.75}
+#journal-article p.muted{margin-bottom:16px}
+#journal-article h1{margin-bottom:10px}
+#journal-article h2.sec-title{margin:36px 0 16px;padding-left:14px;border-left:4px solid var(--journal-accent,var(--page-accent));color:var(--journal-accent-text,var(--page-accent-text))}
+#journal-article ul{list-style:none;margin:0 0 24px}
+#journal-article ul li{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--journal-accent,var(--page-accent));border-radius:12px;padding:14px 16px;margin:0 0 12px}
+#journal-article ul li strong{color:var(--journal-accent-text,var(--page-accent-text))}
+#journal-article p:nth-of-type(2){font-size:1.08rem}
+#journal-article p:last-of-type{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--journal-accent,var(--page-accent));border-radius:12px;padding:16px 18px}
+.journal-hero{margin:24px 0 28px;border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+.journal-hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
