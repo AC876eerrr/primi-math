@@ -161,6 +161,7 @@ img,svg{max-width:100%}
 .hero h1{font-size:clamp(2.6rem,8vw,4.6rem);margin-bottom:18px}
 .hero h1 .accent{color:var(--lime-text)}
 .hero p.lede{max-width:640px;margin:0 auto 28px;color:var(--muted);font-size:1.12rem}
+.hero p.slogan{max-width:640px;margin:0 auto 20px;color:#E8C468;font-size:1.3rem;font-style:italic;font-weight:600}
 .countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .count-box{background:var(--panel);border:1px solid var(--border);min-width:84px;padding:14px 10px 10px}
 .count-box .num{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;font-weight:800;line-height:1;color:var(--text)}
@@ -365,6 +366,7 @@ footer{padding:48px 0 40px}
 .foot-wordmark .primi-trigger:hover{color:var(--lime-text)}
 .foot-wordmark .accent{color:var(--lime-text)}
 .foot-contact{color:var(--muted);font-size:.95rem}
+.foot-slogan{color:#E8C468;font-size:.95rem;font-style:italic}
 
 /* ---------- Organizer ---------- */
 .org-wrap{max-width:1080px;margin:0 auto;padding:28px 20px 64px}

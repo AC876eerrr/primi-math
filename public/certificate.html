@@ -26,7 +26,7 @@
 
   SIGNATURE: the page looks for /signature.png first. To use Anderson's
   real scanned signature, drop the image at public/signature.png and it
-  is used automatically. Otherwise the cursive "Anderson Cheng" text
+  is used automatically. Otherwise the cursive "Anderson" text
   (Great Vibes script font) is shown as the signature.
 -->
 <style>
@@ -190,9 +190,9 @@
     <p class="top3-flourish hidden" id="top3-flourish">&#9670; &#9670; &#9670;</p>
     <div class="cert-foot">
       <div class="cert-sig">
-        <div class="sig-mark" id="sig-mark"><span class="sig-script">Anderson Cheng</span></div>
+        <div class="sig-mark" id="sig-mark"><span class="sig-script">Anderson</span></div>
         <div class="sig-line"></div>
-        <div class="sig-caption"><strong>Anderson Cheng</strong><br>Founder, Primi Math</div>
+        <div class="sig-caption"><strong>Anderson</strong><br>Founder, Primi Math</div>
       </div>
       <div class="cert-date">
         <div class="sig-mark" style="align-items:flex-end;justify-content:flex-end"><span id="cert-date-text" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.15rem"></span></div>
@@ -250,7 +250,7 @@ function loadSignature() {
   img.onload = function () {
     const mark = document.getElementById('sig-mark');
     mark.innerHTML = '';
-    img.alt = 'Signature of Anderson Cheng';
+    img.alt = 'Signature of Anderson';
     img.className = 'sig-img';
     mark.appendChild(img);
   };
