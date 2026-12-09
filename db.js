@@ -993,7 +993,6 @@ async function deleteUserAccount(userId) {
     { sql: 'DELETE FROM mock_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
     { sql: 'DELETE FROM report_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
     { sql: 'DELETE FROM shop_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
-
     { sql: 'DELETE FROM potw_submissions WHERE username = ?', args: [user.username] },
     { sql: 'DELETE FROM email_tokens WHERE user_id = ?', args: [userId] },
     { sql: 'DELETE FROM contest_entries WHERE user_id = ?', args: [userId] },
@@ -1975,4 +1974,3 @@ module.exports = {
   destroySession,
   clearExpiredSessions,
 };
-{ sql: 'DELETE FROM potw_submissions WHERE username = ?', args: 
