@@ -509,8 +509,18 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
    justify-content:center: the hero is text-align:center, but
    .sponsor-row is display:flex, which defaults to left-aligned, so on
    wide screens the row hugged the left edge. (Dec 3, 2026 fix.) */
-.hero-sponsor{margin:18px 0 4px;justify-content:center}
+.hero-sponsor{margin:18px 0 4px;justify-content:center;flex-wrap:wrap}
 .hero-sponsor .hero-sponsor-text{text-transform:none;letter-spacing:0;font-size:1rem;color:var(--text)}
+
+/* Hero sponsor row on narrow screens (Dec 10, 2026): the row is a single
+   flex line, so on a phone "Sponsored by" wrapped to two lines and the
+   coupon sentence collided with the AoPS logo. Stack it on small screens
+   so the link sits on its own line and the sentence below it. */
+@media (max-width: 640px){
+  .hero-sponsor{flex-direction:column;gap:8px}
+  .hero-sponsor .sponsor-link span{white-space:nowrap}
+  .hero-sponsor .hero-sponsor-text{text-align:center}
+}
 
 /* Sponsor link (Dec 9, 2026): the AoPS logo + "Sponsored by" is a real link
    to artofproblemsolving.com, as agreed for the sponsorship. */
