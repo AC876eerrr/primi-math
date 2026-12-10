@@ -3537,13 +3537,14 @@ async function main() {
     next();
   }));
 
-  // ---------- Article of the Week (Dec 9, 2026) ----------
-  // Anderson's rule: starting Friday Dec 11, 2026 at 5:00 PM CT, only ONE
-  // journal article is live at a time, rotating each Friday at 5:00 PM CT
-  // in journal order 1..6, then back to 1. Before the anchor all six stay
-  // up as they are today. Nothing is deleted: the gating is server-side,
-  // every article file stays in the repo for its next turn. The rotation
-  // math lives in lib/article-of-week.js (pure, unit-testable).
+  // ---------- Article of the Week (Dec 9, 2026; anchor corrected Dec 10) ----------
+  // Anderson's rule: only ONE journal article is live at a time, rotating
+  // each Friday at 5:00 PM CT in journal order 1..6, then back to 1. The
+  // rotation is already running (anchor Friday Dec 4, 2026): article 1 is
+  // live now, article 2 goes up Friday Dec 11 at 5:00 PM CT. Nothing is
+  // deleted: the gating is server-side, every article file stays in the
+  // repo for its next turn. The rotation math lives in
+  // lib/article-of-week.js (pure, unit-testable).
   let journalTemplate = null;
   function journalTemplateHtml() {
     if (journalTemplate == null) {
