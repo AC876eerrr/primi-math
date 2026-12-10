@@ -2451,7 +2451,7 @@ async function main() {
       prompt: p.prompt,
       options: JSON.parse(p.optionsJson),
       correctAnswer: p.correctAnswer,
-      working: '',
+      working: p.working || '',
       workingDiagram: p.workingDiagram || '',
       topic: p.topic || null,
       skill: p.skill || '',

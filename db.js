@@ -142,6 +142,7 @@ const SCHEMA = [
     prompt TEXT NOT NULL,
     options_json TEXT NOT NULL,
     correct_answer TEXT NOT NULL,
+    working TEXT NOT NULL DEFAULT '',
     diagram TEXT NOT NULL DEFAULT '',
     working_diagram TEXT NOT NULL DEFAULT '',
     PRIMARY KEY (division, problem_number)
@@ -673,6 +674,16 @@ async function ensureReady() {
     if (problemCols.length && !problemCols.includes('division')) {
       await client.execute('DROP TABLE problems');
       await client.execute(SCHEMA.find((s) => s.includes('CREATE TABLE IF NOT EXISTS problems')));
+    }
+    // --- Dec 10, 2026 migration: contest workings reach the score report ---
+    // The problems table gains a `working` column (the step-by-step
+    // solution text from data/problems-2027-02.json). Before this, the
+    // workings lived only in the repo file and buildContestReport
+    // hardcoded working: ''. Idempotent: after the first run the column
+    // exists, so this is a no-op. Existing rows keep working '' until
+    // the February load fills them.
+    if (problemCols.length && !problemCols.includes('working')) {
+      await client.execute("ALTER TABLE problems ADD COLUMN working TEXT NOT NULL DEFAULT ''");
     }
     const mockCols = await tableColumns('mock_tests');
     if (mockCols.length && !mockCols.includes('division')) {
@@ -1357,21 +1368,23 @@ async function countProblems() {
 }
 async function getProblemsByDivision(division) {
   return getAll(
-    'SELECT division, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer, diagram, working_diagram AS workingDiagram FROM problems WHERE division = ? ORDER BY problem_number ASC',
+    'SELECT division, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer, working, diagram, working_diagram AS workingDiagram FROM problems WHERE division = ? ORDER BY problem_number ASC',
     [division]
   );
 }
 async function getAllProblems() {
   return getAll(
-    'SELECT division, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer, diagram, working_diagram AS workingDiagram FROM problems ORDER BY division ASC, problem_number ASC'
+    'SELECT division, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer, working, diagram, working_diagram AS workingDiagram FROM problems ORDER BY division ASC, problem_number ASC'
   );
 }
-async function upsertProblem(division, problemNumber, prompt, options, correctAnswer, diagram, workingDiagram) {
+async function upsertProblem(division, problemNumber, prompt, options, correctAnswer, diagram, workingDiagram, working) {
   // workingDiagram is optional: when it is undefined the stored
   // diagram is left alone, so an organizer edit that does not carry
   // the field (the panel edits prompt/options/diagram only) never
   // wipes a loaded geometry diagram. An explicit value, including
-  // '', always overwrites.
+  // '', always overwrites. `working` (the step-by-step solution text)
+  // follows the same rule, so a load that carries it overwrites and
+  // an organizer edit that does not carry it leaves it alone.
   const cols = ['division', 'problem_number', 'prompt', 'options_json', 'correct_answer', 'diagram'];
   const vals = [division, problemNumber, prompt, JSON.stringify(options), correctAnswer, diagram || ''];
   const sets = ['prompt = excluded.prompt', 'options_json = excluded.options_json', 'correct_answer = excluded.correct_answer', 'diagram = excluded.diagram'];
@@ -1379,6 +1392,11 @@ async function upsertProblem(division, problemNumber, prompt, options, correctAn
     cols.push('working_diagram');
     vals.push(workingDiagram || '');
     sets.push('working_diagram = excluded.working_diagram');
+  }
+  if (working !== undefined) {
+    cols.push('working');
+    vals.push(working || '');
+    sets.push('working = excluded.working');
   }
   await run(
     `INSERT INTO problems (${cols.join(', ')})
