@@ -288,7 +288,7 @@
      "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 190\" width=\"100%\" style=\"max-width:260px\" role=\"img\"><rect x=\"61\" y=\"25\" width=\"137\" height=\"120\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"129\" y=\"165\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">8 cm</text><text x=\"49\" y=\"85\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\" transform=\"rotate(-90 49 85)\">7 cm</text><text x=\"130\" y=\"184\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">length + width = half the perimeter</text></svg>",
      "diagram": "",
      "topic": "Geometry: Length of a rectangle from its perimeter",
-     "hint": "Half the perimeter gives the length plus the width, so subtract the width you already know."
+     "hint": "Start by finding half of the perimeter."
     },
     {
      "problemNumber": 4,
@@ -776,18 +776,18 @@
     },
     {
      "problemNumber": 5,
-     "prompt": "A number is doubled, then 7 is added, and the result is 31. What is the number?",
+     "prompt": "Sara thinks of a number. She subtracts 9, then multiplies the result by 4, and gets 52. What number did she think of?",
      "options": [
-      "12",
-      "19",
-      "15",
-      "11"
+      "22",
+      "13",
+      "31",
+      "43"
      ],
-     "correctAnswer": "12",
-     "working": "Step 1: Undo the addition. Before 7 was added, the result was 31 - 7 = 24. Step 2: Undo the doubling: 24 / 2 = 12.",
+     "correctAnswer": "22",
+     "working": "Work backwards: before the result was multiplied by 4, it was 52 / 4 = 13, and before 9 was subtracted, the number was 13 + 9 = 22.",
      "diagram": "",
      "topic": "Algebra: Working backwards to find an unknown",
-     "hint": "Undo the steps in reverse, starting by taking away the number that was added last."
+     "hint": "Undo the last step first: divide 52 by 4."
     },
     {
      "problemNumber": 6,
