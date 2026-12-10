@@ -1,7 +1,16 @@
 // seed-potw-week-2.js — seed the week of Dec 14, 2026 Problem of the
-// Week problems, one per division (family review items 14 and C).
+// Week problems, one per division.
 //
-// DRAFT. Both problems need Anderson's check before they go live.
+// Anderson's OWN problems, approved Dec 9, 2026 ("Yep these are
+// perfect"). They replace the earlier bracelet / Candy Jar drafts.
+// Both were verified by independent solving before seeding:
+//  - Laser maze: beam traced by hand from the maze picture, out at
+//    door 17, matching the answer key, including the two never-hit
+//    trick mirrors.
+//  - Vault of eleven: brute-forced all Latin squares of 1-5 against
+//    the 10 remainders, exactly ONE solution, diagonal 4+4+2+3+4 = 17.
+// Both answers are 17; that is a coincidence, not an error.
+//
 // This script seeds STAGING ONLY by default: it prints the two
 // problems and writes nothing unless you pass --yes, and it refuses
 // to run against the remote Turso database unless
@@ -19,50 +28,53 @@ const db = require('../db');
 // Week of Monday Dec 14, 2026.
 const WEEK_START = '2026-12-14';
 
-// Division 1: the bracelet problem from the item 14 gentler draft
-// (potw-gentler-draft-2026-12-09.md). Easy AMC 8 level, grades 3 to 5.
+// Division 1: The Laser Maze. Anderson's problem (grades 3-5).
+// The maze picture is part of the problem: it must show on the page.
 const POTW_WEEK_2_D1 = {
   weekStart: WEEK_START,
   division: 'division-1',
-  title: 'The Bracelet Stand',
+  title: 'The Laser Maze',
+  image: '/potw-week2-laser-maze.png',
   prompt:
-    'Lena is making friendship bracelets for her class. Each bracelet uses 4 red beads and 3 blue beads. Lena has 20 red beads and 18 blue beads. How many complete bracelets can she make?',
-  options: ['4', '5', '6', '7', '11'],
-  correctAnswer: 'B',
+    'Look at the picture above. Follow the laser and find where it comes out.\n\n' +
+    '1. The laser starts at the arrow on the left and shoots to the right.\n' +
+    '2. It moves in a straight line and goes right through empty squares.\n' +
+    '3. When it hits a mirror, it bounces and turns a corner.\n' +
+    '4. It keeps going until it leaves the grid through one of the numbered doors.\n\n' +
+    'How a mirror bounces a laser: a / mirror turns a beam going right up, and a \\ mirror turns a beam going right down. A beam coming from any direction turns a corner the same way, like a ball bouncing off a wall.\n\n' +
+    'Which door number does the laser come out of?',
+  options: ['6', '9', '11', '17', '19'],
+  correctAnswer: 'D',
   solution: [
-    '<b>Answer: (B) 5</b>',
-    'First, see how many bracelets the red beads allow. Each bracelet needs 4 red beads, and Lena has 20, so 20 / 4 = 5 bracelets.',
-    'Next, see how many bracelets the blue beads allow. Each bracelet needs 3 blue beads, and Lena has 18, so 18 / 3 = 6 bracelets.',
-    'The red beads run out first, so Lena can only make 5 complete bracelets. She will have 3 blue beads left over.',
-    '<b>Double check:</b> 5 bracelets use 5 x 4 = 20 red beads (all of them) and 5 x 3 = 15 blue beads, leaving 18 - 15 = 3 blue beads. A 6th bracelet would need 4 more red beads, and there are none left. So 5 is correct.',
+    '<b>Answer: (D) 17</b>',
+    'The laser bounces off 6 mirrors. It goes right, down, left, up, right and down, then turns left and comes out at door 17, right below where it started.',
+    'The mirror in the top-right corner and the one on the right side of the middle row are never hit; they are there to trick you.',
   ].join('\n\n'),
 };
 
-// Division 2: The Candy Jar Game. Easy to mid AMC 10 level: a
-// take-away strategy game (leave a multiple of 4). Original, written
-// Dec 9, 2026: no take-1-2-3 game, no "guarantee a win" problem, and
-// no candy-jar problem exists anywhere in the repo (checked against
-// every contest problem, mock, and drill). Answer (B) 2, solved from
-// scratch in potw-division-draft-2026-12-09.md.
+// Division 2: The Vault of Eleven. Anderson's problem (grades 6-8).
+// The grid picture is part of the problem: it must show on the page.
 const POTW_WEEK_2_D2 = {
   weekStart: WEEK_START,
   division: 'division-2',
-  title: 'The Candy Jar Game',
+  title: 'The Vault of Eleven',
+  image: '/potw-week2-vault.png',
   prompt:
-    'A jar holds 30 candies. Maya and her friend Leo play a game: they take turns taking candies out of the jar. On each turn, a player takes 1, 2, or 3 candies. The player who takes the last candy wins the jar. Maya goes first. If Maya plays perfectly, how many candies should she take on her first turn to make sure she wins?',
-  options: [
-    '1',
-    '2',
-    '3',
-    'Any first move works, she wins no matter what',
-    'Maya cannot make sure she wins, no matter what she does',
-  ],
-  correctAnswer: 'B',
+    'Look at the picture above. Fill the grid with digits.\n\n' +
+    '1. Write one digit, from 1 to 5, in every square.\n' +
+    '2. Every row uses the digits 1, 2, 3, 4 and 5 exactly once. So does every column.\n' +
+    '3. Read each row from left to right as a 5-digit number. Read each column from top to bottom as a 5-digit number.\n' +
+    '4. The boxed number at the end of each row, and below each column, is the remainder you get when you divide that 5-digit number by 11.\n\n' +
+    'Example: if a row were 1 2 3 4 5, its number would be 12,345. Since 12,345 divided by 11 is 1,122 remainder 3, the box beside that row would say 3.\n\n' +
+    'Once the grid is filled in, add up the 5 digits in the shaded squares (the diagonal from the top-left corner to the bottom-right corner). What is the total?',
+  options: ['13', '15', '17', '19', '21'],
+  correctAnswer: 'C',
   solution: [
-    '<b>Answer: (B) 2</b>',
-    'The trick is to always leave Leo a multiple of 4 candies. Maya takes 2 first, leaving 28. Then, whatever Leo takes, Maya takes enough to make 4 in total for the round: if Leo takes 1, Maya takes 3; if Leo takes 2, Maya takes 2; if Leo takes 3, Maya takes 1.',
-    'So after each of Maya\'s turns the jar holds 24, then 20, then 16, then 12, then 8, then 4, then 0 candies. Maya takes the last candy, so she wins.',
-    'Why the other first moves fail: if Maya takes 1, Leo takes 1 and leaves 28, and now Leo can use the same plan, so Leo wins if he plays well. If Maya takes 3, Leo takes 3 and leaves 24, and again Leo can use the same plan. So only 2 works.',
+    '<b>Answer: (C) 17</b>',
+    'Key insight: for a number with digits a b c d e, the remainder after dividing by 11 matches a - b + c - d + e. The digits 1 to 5 add to 15, so a - b + c - d + e = 15 - 2(b + d). Each remainder tells you the sum of the 2nd and 4th digits.',
+    'The completed grid is: row 1: 4 2 3 1 5; row 2: 3 4 5 2 1; row 3: 5 1 2 4 3; row 4: 1 5 4 3 2; row 5: 2 3 1 5 4.',
+    'The diagonal digits are 4, 4, 2, 3 and 4, and 4 + 4 + 2 + 3 + 4 = 17.',
+    'Think further: no arrangement of 1 to 5 is ever divisible by 11. Can you explain why?',
   ].join('\n\n'),
 };
 
@@ -80,18 +92,19 @@ async function main() {
   for (const p of PROBLEMS) {
     console.log(`--- ${p.division} (${p.title}), week ${p.weekStart} ---`);
     console.log(p.prompt);
+    console.log('Image: ' + (p.image || '(none)'));
     console.log('Options: ' + p.options.map((o, i) => `(${String.fromCharCode(65 + i)}) ${o}`).join(', '));
     console.log('Correct: (' + p.correctAnswer + ')');
   }
   if (!yes) {
-    console.log('\nDry run: nothing was written. Anderson must check both problems first.');
+    console.log('\nDry run: nothing was written.');
     console.log('To seed the local (staging) database, run: node scripts/seed-potw-week-2.js --yes');
     return;
   }
   await db.ensureReady();
   for (const p of PROBLEMS) {
     const result = await db.insertPotwProblem(
-      p.weekStart, p.division, p.title, p.prompt, p.options, p.correctAnswer, p.solution
+      p.weekStart, p.division, p.title, p.prompt, p.options, p.correctAnswer, p.solution, p.image
     );
     console.log(`${p.division} (${p.title}): ${result.inserted ? 'inserted' : 'already present, unchanged'} (id ${result.problem ? result.problem.id : '?'})`);
   }
