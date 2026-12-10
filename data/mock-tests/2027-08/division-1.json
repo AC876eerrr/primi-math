@@ -213,28 +213,28 @@
       "problems": [
         {
           "problemNumber": 1,
-          "prompt": "Maya bakes 5 trays of muffins with 12 muffins on each tray. At the school bake sale she sells 47 muffins. How many muffins does she have left?",
+          "prompt": "A baker packs donuts into boxes of 8. He has 7 full boxes, plus 6 loose donuts on the counter. How many donuts does he have in all?",
           "options": [
-            "13",
-            "12",
-            "14",
-            "17"
+            "62",
+            "56",
+            "64",
+            "58"
           ],
-          "correctAnswer": "13",
-          "working": "Maya bakes 5 × 12 = 60 muffins. She sells 47, so 60 - 47 = 13 muffins are left.",
+          "correctAnswer": "62",
+          "working": "7 boxes of 8 donuts are 56 donuts, plus 6 loose donuts gives 56 + 6 = 62 donuts in all.",
           "diagram": ""
         },
         {
           "problemNumber": 2,
-          "prompt": "Zoe plants carrots in 8 rows with 15 carrots in each row. Hungry rabbits eat all the carrots in 3 of the rows. How many carrots are left?",
+          "prompt": "A coach packs tennis balls into bags of 6. He fills 9 bags, then takes 8 balls out for practice. How many tennis balls are left in the bags?",
           "options": [
-            "70",
-            "75",
-            "80",
-            "65"
+            "46",
+            "54",
+            "48",
+            "44"
           ],
-          "correctAnswer": "75",
-          "working": "Zoe plants 8 × 15 = 120 carrots. The rabbits eat 3 × 15 = 45 carrots, so 120 - 45 = 75 carrots are left.",
+          "correctAnswer": "46",
+          "working": "9 bags of 6 tennis balls are 54 balls. After taking 8 out, 54 - 8 = 46 balls are left.",
           "diagram": ""
         },
         {
@@ -505,15 +505,15 @@
         },
         {
           "problemNumber": 8,
-          "prompt": "A bag holds 3 red marbles, 4 blue marbles, and 5 green marbles. Two marbles are drawn at random without replacement. The probability that both are blue is m/n in lowest terms. What is m + n?",
+          "prompt": "A pencil case holds 5 red pencils, 6 green pencils, and 4 yellow pencils. Two pencils are taken out at random without looking. The probability that both pencils are green is m/n in lowest terms. What is m + n?",
           "options": [
-            "11",
-            "13",
-            "10",
-            "12"
+            "8",
+            "9",
+            "7",
+            "10"
           ],
-          "correctAnswer": "12",
-          "working": "There are 12 marbles. The number of ways to draw 2 blue marbles is C(4, 2) = 6, and the number of ways to draw any 2 marbles is C(12, 2) = 66. The probability is 6/66 = 1/11, so m + n = 1 + 11 = 12.",
+          "correctAnswer": "8",
+          "working": "There are 15 pencils in all. The chance that the first pencil taken out is green is 6 out of 15. After one green pencil is out, 5 green pencils are left out of 14 pencils, so the chance that the second pencil is green too is 5 out of 14. Multiply the chances: 6/15 × 5/14 = 30/210 = 1/7, so m + n = 1 + 7 = 8.",
           "diagram": ""
         },
         {

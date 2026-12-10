@@ -22,7 +22,7 @@ async function loadProblemsFile(file) {
     { sql: 'DELETE FROM problems', args: [] },
   ]);
   for (const p of flattenProblemFile(data)) {
-    await db.upsertProblem(p.division, p.problemNumber, p.prompt, p.options, p.correctAnswer, p.diagram || '', p.workingDiagram || '');
+    await db.upsertProblem(p.division, p.problemNumber, p.prompt, p.options, p.correctAnswer, p.diagram || '', p.workingDiagram || '', p.working || '');
   }
   await db.setSetting('contest_key', data.contestDate);
   return { loaded: 30, contestDate: data.contestDate };

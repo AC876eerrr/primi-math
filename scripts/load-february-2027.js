@@ -42,7 +42,7 @@ async function main() {
   const incoming = [];
   for (const division of ['division-1', 'division-2']) {
     for (const p of data.divisions[division].problems) {
-      incoming.push({ division, problemNumber: p.problemNumber, prompt: p.prompt, options: p.options, correctAnswer: p.correctAnswer, diagram: p.diagram || '', workingDiagram: p.workingDiagram || '' });
+      incoming.push({ division, problemNumber: p.problemNumber, prompt: p.prompt, options: p.options, correctAnswer: p.correctAnswer, diagram: p.diagram || '', workingDiagram: p.workingDiagram || '', working: p.working || '' });
     }
   }
   console.log(`Current problems table: ${current.length} problems.`);
