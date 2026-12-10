@@ -4,8 +4,8 @@
 // Products > Payment Links > Create payment link).
 //   cp data/shop-payment-links.example.json data/shop-payment-links.json
 //
-// The shop sells 17 products: 8 drill packs at $4.99, the Chronos Vault
-// logic pack at $4.99, and 8 posters at $2.99 — 17 Payment Links in total.
+// The shop sells 16 products: 8 drill packs at $4.99 and 8 posters
+// at $2.99 — 16 Payment Links in total.
 //
 // Rules:
 // - Only https://buy.stripe.com/... or https://checkout.stripe.com/...
@@ -30,7 +30,6 @@
   "drill-amc10-counting-probability": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "drill-amc10-algebra": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "drill-amc10-geometry": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "chronos-vault": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "poster-multiplication-tables": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "poster-competition-formulas": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "poster-euclid": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",

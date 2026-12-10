@@ -119,26 +119,6 @@
       "level": "AMC 10",
       "priceCents": 499,
       "title": "AMC 10 Geometry Drill"
-    },
-    {
-      "category": "logic",
-      "description": "A 5-page high school math and logic puzzle pack. Break five security layers to reconstruct the 5-digit Master Key. The answer key comes with your purchase so you can check your own work.",
-      "files": [
-        {
-          "file": "chronos-vault-math-logic-pack-student.pdf",
-          "key": "pack",
-          "label": "Puzzle pack (PDF)"
-        },
-        {
-          "file": "chronos-vault-answer-key.pdf",
-          "key": "key",
-          "label": "Answer key (PDF)"
-        }
-      ],
-      "id": "chronos-vault",
-      "level": "High school",
-      "priceCents": 499,
-      "title": "The Chronos Vault: Math and Logic Pack"
     }
   ]
 }
