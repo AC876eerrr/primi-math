@@ -37,6 +37,7 @@
 .opt.wrong:disabled:hover{border-color:var(--danger)}
 .potw-solution p{margin-bottom:12px}
 .potw-solution p:last-child{margin-bottom:0}
+.potw-image{max-width:100%;height:auto;display:block;margin:0 auto 16px;border-radius:8px}
 </style>
 </head>
 <body data-page="problem-of-the-week">
@@ -79,92 +80,11 @@
           <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Problem of the Week section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
         </div>
         <div class="sec-body">
-          <p class="sec-sub">Two new problems every Monday, one for each division. Division 1 is gentler, Division 2 is stretchier, so everyone gets a problem at their level. A correct answer earns 10 XP. One answer per student per week, and the full solution shows after you answer. Free for every student, no prizes, just practice. Not signed in? You can read both problems below, then sign in to answer yours.</p>
+          <p class="sec-sub">Two new problems every Monday, one for each division. Division 1 is gentler, Division 2 is stretchier, so everyone gets a problem at their level. A correct answer earns 10 XP. One answer per student per week, and the full solution shows after you answer. Free for every student, no prizes, just practice. Sign in to see this week&rsquo;s problem for your division.</p>
           <p class="muted small" id="potw-week-line">Loading this week&rsquo;s problems…</p>
           <p class="muted small" id="potw-xp-line"></p>
 
           <div id="potw-problems"><p class="muted">Loading this week&rsquo;s problems…</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="potw-division-draft">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 class="sec-title">Problem of the Week by division (DRAFT)</h2>
-          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Problem of the Week by division draft section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
-        </div>
-        <div class="sec-body">
-          <p class="notice"><strong>DRAFT.</strong> These division problems are drafts and need Anderson&rsquo;s check before going live. They are not part of the weekly rotation and they earn no XP. This draft replaces the earlier gentler-problem draft: Division 1 keeps that bracelet problem, and Division 2 gets a stretchier game problem of its own.</p>
-          <p class="sec-sub">From the week of December 14, 2026, Problem of the Week comes in two versions: a gentler one for Division 1 (Grades 3 to 5) and a stretchier one for Division 2 (Grades 6 to 8). Signed-in students answer only their own division&rsquo;s problem. Visitors who are not signed in can read both.</p>
-
-          <h3>Division 1: The Bracelet Stand</h3>
-          <p class="sec-sub">A gentler start to the week. Warm up below, take your time, and give it a go. Every try makes you sharper.</p>
-          <h4>Warm-ups</h4>
-          <p class="sec-sub">Quick questions to warm up. Answers are tucked under each one.</p>
-          <ol>
-            <li>What is 7 &times; 8?
-              <details><summary>Answer</summary><p>56</p></details>
-            </li>
-            <li>What is 45 + 27?
-              <details><summary>Answer</summary><p>72</p></details>
-            </li>
-            <li>What is half of 36?
-              <details><summary>Answer</summary><p>18</p></details>
-            </li>
-            <li>Sara reads 15 pages every day. How many pages does she read in 4 days?
-              <details><summary>Answer</summary><p>60 pages. 15 &times; 4 = 60.</p></details>
-            </li>
-          </ol>
-          <div class="q-card">
-            <div class="q-num">Division 1, Grades 3 to 5 · The Bracelet Stand</div>
-            <div class="q-prompt">
-              <p>Lena is making friendship bracelets for her class. Each bracelet uses 4 red beads and 3 blue beads. Lena has 20 red beads and 18 blue beads. How many complete bracelets can she make?</p>
-              <p class="muted small">Topic: Division and Reasoning</p>
-            </div>
-            <ol type="A">
-              <li>4</li>
-              <li>5</li>
-              <li>6</li>
-              <li>7</li>
-              <li>11</li>
-            </ol>
-            <details>
-              <summary>Solution</summary>
-              <div class="potw-solution">
-                <p><strong>Answer: (B) 5</strong></p>
-                <p>First, see how many bracelets the red beads allow. Each bracelet needs 4 red beads, and Lena has 20, so 20 &divide; 4 = 5 bracelets.</p>
-                <p>Next, see how many bracelets the blue beads allow. Each bracelet needs 3 blue beads, and Lena has 18, so 18 &divide; 3 = 6 bracelets.</p>
-                <p>The red beads run out first, so Lena can only make 5 complete bracelets. She will have 3 blue beads left over.</p>
-              </div>
-            </details>
-          </div>
-
-          <h3>Division 2: The Candy Jar Game</h3>
-          <p class="sec-sub">A stretchier puzzle for this week. Stuck? Take a breath, sketch it out, and try one small step.</p>
-          <div class="q-card">
-            <div class="q-num">Division 2, Grades 6 to 8 · The Candy Jar Game</div>
-            <div class="q-prompt">
-              <p>A jar holds 30 candies. Maya and her friend Leo play a game: they take turns taking candies out of the jar. On each turn, a player takes 1, 2, or 3 candies. The player who takes the last candy wins the jar. Maya goes first. If Maya plays perfectly, how many candies should she take on her first turn to make sure she wins?</p>
-              <p class="muted small">Topic: Strategy and Remainders</p>
-            </div>
-            <ol type="A">
-              <li>1</li>
-              <li>2</li>
-              <li>3</li>
-              <li>Any first move works, she wins no matter what</li>
-              <li>Maya cannot make sure she wins, no matter what she does</li>
-            </ol>
-            <details>
-              <summary>Solution</summary>
-              <div class="potw-solution">
-                <p><strong>Answer: (B) 2</strong></p>
-                <p>The trick is to always leave Leo a multiple of 4 candies. Maya takes 2 first, leaving 28. Then, whatever Leo takes, Maya takes enough to make 4 in total for the round: if Leo takes 1, Maya takes 3; if Leo takes 2, Maya takes 2; if Leo takes 3, Maya takes 1.</p>
-                <p>So after each of Maya&rsquo;s turns the jar holds 24, then 20, then 16, then 12, then 8, then 4, then 0 candies. Maya takes the last candy, so she wins.</p>
-                <p>Why the other first moves fail: if Maya takes 1, Leo takes 1 and leaves 28, and now Leo can use the same plan, so Leo wins if he plays well. If Maya takes 3, Leo takes 3 and leaves 24, and again Leo can use the same plan. So only 2 works.</p>
-              </div>
-            </details>
-          </div>
         </div>
       </div>
     </section>

@@ -3875,6 +3875,14 @@ function potwBuildCard(problem, loggedIn) {
   cheer.className = 'muted small';
   cheer.textContent = potwCheer(problem);
   card.appendChild(cheer);
+  if (problem.image) {
+    const img = document.createElement('img');
+    img.className = 'potw-image';
+    img.src = problem.image;
+    img.alt = (problem.title ? problem.title : 'Problem of the Week') + ' diagram';
+    img.loading = 'lazy';
+    card.appendChild(img);
+  }
   const promptEl = document.createElement('div');
   promptEl.className = 'q-prompt';
   promptEl.textContent = problem.prompt;
@@ -3973,12 +3981,14 @@ function potwRenderProblem(data) {
   const holder = $('#potw-problems');
   if (!holder) return;
   holder.innerHTML = '';
+  const loggedIn = ('totalXp' in data);
   const problems = (data.problems && data.problems.length ? data.problems : []).filter((p) => p.prompt && (p.options || []).length);
   if (!problems.length) {
-    holder.innerHTML = '<p class="muted">The next problem arrives Monday.</p>';
+    holder.innerHTML = loggedIn
+      ? '<p class="muted">The next problem arrives Monday.</p>'
+      : '<p class="muted">Sign in to see this week&rsquo;s problem. <a href="/portal.html">Go to the testing portal to sign in</a>, then come back here.</p>';
     return;
   }
-  const loggedIn = ('totalXp' in data);
   problems.forEach((problem) => {
     holder.appendChild(potwBuildCard(problem, loggedIn));
   });

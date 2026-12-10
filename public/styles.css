@@ -512,6 +512,12 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 .hero-sponsor{margin:18px 0 4px;justify-content:center}
 .hero-sponsor .hero-sponsor-text{text-transform:none;letter-spacing:0;font-size:1rem;color:var(--text)}
 
+/* Sponsor link (Dec 9, 2026): the AoPS logo + "Sponsored by" is a real link
+   to artofproblemsolving.com, as agreed for the sponsorship. */
+.sponsor-link{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+.sponsor-link:hover span{text-decoration:underline}
+.sponsor-link:hover .sponsor-logo{box-shadow:0 0 0 2px var(--lime)}
+
 /* ---------- Sticky header: topbar + site nav move together ---------- */
 .sticky-head{position:sticky;top:0;z-index:50}
 .sticky-head .topbar{position:static}

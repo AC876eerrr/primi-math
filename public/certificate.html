@@ -290,8 +290,8 @@ function render(data) {
     : tier.kicker;
   document.getElementById('cert-name').textContent = data.fullName;
   document.getElementById('cert-reason').textContent = word
-    ? 'for finishing in ' + word.toLowerCase() + ' in the ' + divLabel + ' (' + gradesText + ') of the Primi Math quarterly mathematics competition.'
-    : 'for participating in the Primi Math quarterly mathematics competition.';
+    ? 'for finishing in ' + word.toLowerCase() + ' in the ' + divLabel + ' (' + gradesText + ') of the Primi Math triannual mathematics competition.'
+    : 'for participating in the Primi Math triannual mathematics competition.';
   document.getElementById('cert-details').innerHTML =
     divLabel + ' (' + esc(gradesText) + ') &nbsp;·&nbsp; ' + esc(fmtLong(data.contestDate))
     + ' &nbsp;·&nbsp; Score <strong>' + esc(data.score) + ' / ' + esc(data.total || 15) + '</strong>';
