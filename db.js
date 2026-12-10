@@ -59,10 +59,10 @@ const SCHEMA = [
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   )`,
   // ---- XP reward grants (Dec 9, 2026) ----
-  // One row per organizer grant: a theme color or a free mock test
-  // (each costs 100 spendable XP, deducted from users.xp_spent) or a
-  // badge reward (costs 0 XP; the note says what was given). Students
-  // never grant themselves: redemption is by email to
+  // One row per organizer grant: a theme color (costs 20 spendable XP)
+  // or a free mock test (costs 100 spendable XP, deducted from
+  // users.xp_spent) or a badge reward (costs 0 XP; the note says what
+  // was given). Students never grant themselves: redemption is by
   // help@primimath.com and only the organizer grants here. The table
   // is the audit trail, so a grant can always be checked later.
   // kind is 'theme', 'mock' or 'badge'; detail holds the theme id,
@@ -1630,6 +1630,16 @@ async function recordBundlePurchase(signupId, username, bundleId, stripePaymentL
   }
   return findMockPurchase(username, bundle.id, v);
 }
+// ---- Temporary grant: all mock owners take the current version (Dec 10, 2026) ----
+// Anderson, Dec 10, 2026: "all mock tests owners have the new version
+// test for now." While this is true, owning ANY version of a mock test
+// (or its division bundle) counts as owning the CURRENT version, so
+// every owner takes the current set. Their purchase rows are untouched
+// and expiry still follows their original purchase, so setting this
+// to false restores per-version access with no data cleanup. Expired
+// purchases stay expired, and past attempts keep the version they were
+// taken on. Revert by setting this to false and redeploying.
+const GRANT_CURRENT_MOCK_VERSION_TO_ALL_OWNERS = true;
 async function hasBundlePurchase(username, division) {
   if (division) {
     const id = bundleIdForDivision(division);
@@ -1643,7 +1653,14 @@ async function hasBundlePurchase(username, division) {
 async function hasBundlePurchaseVersion(username, division, version) {
   const v = version || getCurrentMockVersion();
   const id = bundleIdForDivision(division);
-  return id ? !!(await findMockPurchase(username, id, v)) : false;
+  if (!id) return false;
+  if (await findMockPurchase(username, id, v)) return true;
+  // Temporary grant (see flag below): owning any version of the bundle
+  // counts as owning the current version.
+  if (GRANT_CURRENT_MOCK_VERSION_TO_ALL_OWNERS && v === getCurrentMockVersion()) {
+    return !!(await findMockPurchase(username, id));
+  }
+  return false;
 }
 // ---- mock access expiry (Dec 2, 2026) ----
 // A single mock purchase gives 1 month of access from the moment that
@@ -1715,7 +1732,17 @@ async function mockAccessExpiryForVersion(username, mockTestId, version) {
     const bundleMs = addMonths(bundleAt, 6).getTime();
     if (!best || bundleMs >= best.expiresAtMs) best = { expiresAtMs: bundleMs, accessType: 'bundle' };
   }
-  if (!best) return null;
+  if (!best) {
+    // Temporary grant (see flag above): no current-version purchase row,
+    // so the current version's access expiry is the owner's latest
+    // purchase expiry, whatever version they bought.
+    if (GRANT_CURRENT_MOCK_VERSION_TO_ALL_OWNERS && v === getCurrentMockVersion()) {
+      const any = await mockAccessExpiry(username, mockTestId);
+      if (!any) return null;
+      return { expiresAt: any.expiresAt, accessType: any.accessType, expiresAtMs: any.expiresAtMs };
+    }
+    return null;
+  }
   return {
     expiresAt: isoDateOnly(new Date(best.expiresAtMs)),
     accessType: best.accessType,
@@ -1736,7 +1763,15 @@ async function mockBundleExpiry(username, bundleId) {
 async function mockBundleExpiryForVersion(username, bundleId, version) {
   const v = version || getCurrentMockVersion();
   const row = await findMockPurchase(username, bundleId, v);
-  if (!row) return null;
+  if (!row) {
+    // Temporary grant (see flag above): no current-version bundle row,
+    // so the current version's bundle expiry is the latest bundle
+    // expiry across the versions the student owns.
+    if (GRANT_CURRENT_MOCK_VERSION_TO_ALL_OWNERS && v === getCurrentMockVersion()) {
+      return mockBundleExpiry(username, bundleId);
+    }
+    return null;
+  }
   const at = parsePurchaseAt(row.purchased_at);
   if (!at) return null;
   return isoDateOnly(addMonths(at, 6));
@@ -1789,23 +1824,32 @@ async function getOwnedBundleVersions(username, bundleId) {
 // start a test: among the single and bundle purchase rows for the test,
 // the one with the latest expiry that is still valid. Returns
 // { version, expiresAt, expiresAtMs, accessType, valid: true }.
-// When purchases exist but all are expired, returns the latest-expired
-// one with valid: false (callers show its expiry). When the purchases
-// exist but no usable purchase date exists, fails open with valid: true
-// and the latest owned version. Null when no purchase rows exist.
+// Temporary grant (Dec 10, 2026, see flag above): while the grant is
+// on, a still-valid purchase returns the CURRENT version, not the
+// bought one; expiry still follows the purchase. When purchases exist
+// but all are expired, returns the latest-expired one with valid:
+// false (callers show its expiry). When the purchases exist but no
+// usable purchase date exists, fails open with valid: true and the
+// latest owned version. Null when no purchase rows exist.
 async function mockPurchaseVersion(username, mockTestId) {
   const versions = await getOwnedMockVersions(username, mockTestId);
   if (!versions.length) return null;
   const withExpiry = versions.filter((v) => v.expiresAtMs != null);
   if (!withExpiry.length) {
     const latest = versions[versions.length - 1];
-    return { version: latest.version, expiresAt: null, expiresAtMs: null, accessType: latest.accessType || 'single', valid: true };
+    // Temporary grant (see flag above): no usable purchase date, so
+    // fail open on the current version instead of the bought one.
+    const version = GRANT_CURRENT_MOCK_VERSION_TO_ALL_OWNERS ? getCurrentMockVersion() : latest.version;
+    return { version, expiresAt: null, expiresAtMs: null, accessType: latest.accessType || 'single', valid: true };
   }
   const now = Date.now();
   const valid = withExpiry.filter((v) => v.expiresAtMs > now);
   if (valid.length) {
     const best = valid.reduce((a, b) => (b.expiresAtMs >= a.expiresAtMs ? b : a));
-    return { version: best.version, expiresAt: best.expiresAt, expiresAtMs: best.expiresAtMs, accessType: best.accessType, valid: true };
+    // Temporary grant (see flag above): a still-valid purchase of any
+    // version takes the current version; expiry still follows the purchase.
+    const version = GRANT_CURRENT_MOCK_VERSION_TO_ALL_OWNERS ? getCurrentMockVersion() : best.version;
+    return { version, expiresAt: best.expiresAt, expiresAtMs: best.expiresAtMs, accessType: best.accessType, valid: true };
   }
   const latestExpired = withExpiry.reduce((a, b) => (b.expiresAtMs >= a.expiresAtMs ? b : a));
   return { version: latestExpired.version, expiresAt: latestExpired.expiresAt, expiresAtMs: latestExpired.expiresAtMs, accessType: latestExpired.accessType, valid: false };
@@ -1822,7 +1866,13 @@ async function ownsMockTestVersion(username, mockTestId, version) {
   if (await findMockPurchase(username, mockTestId, v)) return true;
   const division = await mockTestDivision(mockTestId);
   if (!division) return false;
-  return hasBundlePurchaseVersion(username, division, v);
+  if (await hasBundlePurchaseVersion(username, division, v)) return true;
+  // Temporary grant (see flag above): owning any version of the test
+  // counts as owning the current version.
+  if (GRANT_CURRENT_MOCK_VERSION_TO_ALL_OWNERS && v === getCurrentMockVersion()) {
+    return ownsMockTest(username, mockTestId);
+  }
+  return false;
 }
 // Every mock test id the student owns (each bundle expands to its
 // division's 10 tests only).
@@ -2199,6 +2249,7 @@ module.exports = {
   upsertProblem,
   deleteProblem,
   getCurrentMockVersion,
+  GRANT_CURRENT_MOCK_VERSION_TO_ALL_OWNERS,
   versionLabel,
   versionMonth,
   DEFAULT_MOCK_VERSION,
