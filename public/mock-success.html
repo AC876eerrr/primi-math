@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Primi Math Mock Test Purchase</title>
+<meta property="og:image" content="https://primimath.com/flyer.png">
+<meta name="twitter:image" content="https://primimath.com/flyer.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
@@ -17,7 +19,7 @@
     <p class="form-error" id="success-error" role="alert"></p>
     <div id="success-actions" class="hidden">
       <a class="btn block" href="/mock-tests.html" id="success-start">Go to my mock tests</a>
-      <p class="hint mt">Your purchase is yours to keep, take any mock test any time, as many times as you like.</p>
+      <p class="hint mt">Mock test access lasts 1 month for a single test and 6 months for a bundle, counted from purchase. Take any mock test any time while your access lasts, as many times as you like.</p>
     </div>
     <div id="success-login" class="hidden">
       <p class="sec-sub">Please sign in with the same portal account you bought with, then come back here to finish.</p>
@@ -62,8 +64,8 @@
 
   function showReady() {
     text.textContent = isBundle
-      ? 'All 10 ' + bundleDivision + ' mock tests are ready. You can take any of them any time, as many times as you like, your answers and the correct solutions are shown after each attempt.'
-      : 'Your mock test is ready. You can take it any time, as many times as you like, your answers and the correct solutions are shown after each attempt.';
+      ? 'All 10 ' + bundleDivision + ' mock tests are ready. Mock test access lasts 6 months for a bundle, counted from purchase. You can take any of them any time while your access lasts, as many times as you like, your answers and the correct solutions are shown after each attempt.'
+      : 'Your mock test is ready. Mock test access lasts 1 month for a single test, counted from purchase. You can take it any time while your access lasts, as many times as you like, your answers and the correct solutions are shown after each attempt.';
     document.getElementById('success-actions').classList.remove('hidden');
   }
 

@@ -5,17 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Primi Math Problem of the Week</title>
-<meta name="description" content="One new Primi Math problem every Monday, around mid AMC 10 to hard AMC 10 level. Answer it for 10 XP and climb the username leaderboard. Free for every student.">
+<meta name="description" content="Two new Primi Math problems every Monday, one for each division. Division 1 is gentler, Division 2 is stretchier. A correct answer earns 10 XP. Free for every student.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Primi Math">
 <meta property="og:title" content="Primi Math Problem of the Week">
-<meta property="og:description" content="One new Primi Math problem every Monday, around mid AMC 10 to hard AMC 10 level. Answer it for 10 XP and climb the username leaderboard. Free for every student.">
+<meta property="og:description" content="Two new Primi Math problems every Monday, one for each division. Division 1 is gentler, Division 2 is stretchier. A correct answer earns 10 XP. Free for every student.">
 <meta property="og:url" content="https://primimath.com/problem-of-the-week.html">
+<meta property="og:image" content="https://primimath.com/flyer.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Primi Math Problem of the Week">
-<meta name="twitter:description" content="One new Primi Math problem every Monday, around mid AMC 10 to hard AMC 10 level. Answer it for 10 XP and climb the username leaderboard. Free for every student.">
+<meta name="twitter:description" content="Two new Primi Math problems every Monday, one for each division. Division 1 is gentler, Division 2 is stretchier. A correct answer earns 10 XP. Free for every student.">
+<meta name="twitter:image" content="https://primimath.com/flyer.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Primi Math","url":"https://primimath.com/problem-of-the-week.html","description":"One new Primi Math problem every Monday, around mid AMC 10 to hard AMC 10 level. Answer it for 10 XP and climb the username leaderboard."}
+{"@context":"https://schema.org","@type":"WebSite","name":"Primi Math","url":"https://primimath.com/problem-of-the-week.html","description":"Two new Primi Math problems every Monday, one for each division. Division 1 is gentler, Division 2 is stretchier. A correct answer earns 10 XP."}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +35,6 @@
 .opt:disabled:hover{border-color:var(--border)}
 .opt.correct:disabled:hover{border-color:var(--lime)}
 .opt.wrong:disabled:hover{border-color:var(--danger)}
-.potw-leader-me{background:var(--lime-soft);font-weight:700}
 .potw-solution p{margin-bottom:12px}
 .potw-solution p:last-child{margin-bottom:0}
 </style>
@@ -61,7 +62,6 @@
       <a class="nav-link" href="/results.html">Results</a>
       <a class="nav-link" href="/faq.html">FAQ</a>
       <a class="nav-link active" href="/problem-of-the-week.html" aria-current="page">Problem of the Week</a>
-      <a class="nav-link" href="/hall-of-fame.html">Hall of Fame</a>
       <a class="nav-link" href="/journal.html">Journal</a>
       <div class="nav-actions">
         <a class="btn small" href="/register.html">Register</a>
@@ -79,59 +79,96 @@
           <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Problem of the Week section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
         </div>
         <div class="sec-body">
-          <p class="sec-sub">One new problem every Monday, around mid AMC 10 to hard AMC 10 level. A correct answer earns 10 XP. One answer per student per week, and the full solution shows after you answer. Free for every student, no prizes, just practice.</p>
-          <p class="muted small" id="potw-week-line">Loading this week&rsquo;s problem…</p>
+          <p class="sec-sub">Two new problems every Monday, one for each division. Division 1 is gentler, Division 2 is stretchier, so everyone gets a problem at their level. A correct answer earns 10 XP. One answer per student per week, and the full solution shows after you answer. Free for every student, no prizes, just practice. Not signed in? You can read both problems below, then sign in to answer yours.</p>
+          <p class="muted small" id="potw-week-line">Loading this week&rsquo;s problems…</p>
           <p class="muted small" id="potw-xp-line"></p>
 
-          <div class="q-card" id="potw-card">
-            <div class="q-num" id="potw-num">This week&rsquo;s problem</div>
-            <div class="q-prompt" id="potw-prompt"></div>
-            <div id="potw-options"></div>
-          </div>
-
-          <div class="submit-row" id="potw-submit-row">
-            <p class="form-error" id="potw-error" role="alert"></p>
-            <button type="button" class="btn block" id="potw-submit-btn">Submit my answer</button>
-            <p class="muted small" id="potw-signin" hidden>Sign in to answer. <a href="/portal.html">Go to the testing portal to sign in</a>, then come back here.</p>
-          </div>
-
-          <div id="potw-result" class="hidden">
-            <div class="notice lime hidden" id="potw-result-correct"><strong>Correct, you earned 10 XP.</strong></div>
-            <div class="notice red hidden" id="potw-result-wrong"><strong>Not quite, you earned 0 XP this week.</strong> The solution below shows how it works.</div>
-            <p class="result-meta" id="potw-result-xp"></p>
-            <h3>Solution</h3>
-            <div class="potw-solution" id="potw-solution"></div>
-          </div>
+          <div id="potw-problems"><p class="muted">Loading this week&rsquo;s problems…</p></div>
         </div>
       </div>
     </section>
 
-    <section class="block" id="potw-leaderboard">
+    <section class="block" id="potw-division-draft">
       <div class="wrap">
         <div class="sec-head">
-          <h2 class="sec-title">Leaderboard</h2>
-          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Leaderboard section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
+          <h2 class="sec-title">Problem of the Week by division (DRAFT)</h2>
+          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Problem of the Week by division draft section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
         </div>
         <div class="sec-body">
-          <p class="sec-sub">Ranked by total XP. Ties go to the student whose first correct answer came earliest.</p>
-          <p class="muted small" id="potw-my-rank"></p>
-          <h3>All time, top 20</h3>
-          <div class="table-scroll">
-            <table>
-              <thead><tr><th>Rank</th><th>Username</th><th>Total XP</th><th>Problems correct</th></tr></thead>
-              <tbody id="potw-board-alltime"><tr><td colspan="4" class="muted">Loading leaderboard…</td></tr></tbody>
-            </table>
+          <p class="notice"><strong>DRAFT.</strong> These division problems are drafts and need Anderson&rsquo;s check before going live. They are not part of the weekly rotation and they earn no XP. This draft replaces the earlier gentler-problem draft: Division 1 keeps that bracelet problem, and Division 2 gets a stretchier game problem of its own.</p>
+          <p class="sec-sub">From the week of December 14, 2026, Problem of the Week comes in two versions: a gentler one for Division 1 (Grades 3 to 5) and a stretchier one for Division 2 (Grades 6 to 8). Signed-in students answer only their own division&rsquo;s problem. Visitors who are not signed in can read both.</p>
+
+          <h3>Division 1: The Bracelet Stand</h3>
+          <p class="sec-sub">A gentler start to the week. Warm up below, take your time, and give it a go. Every try makes you sharper.</p>
+          <h4>Warm-ups</h4>
+          <p class="sec-sub">Quick questions to warm up. Answers are tucked under each one.</p>
+          <ol>
+            <li>What is 7 &times; 8?
+              <details><summary>Answer</summary><p>56</p></details>
+            </li>
+            <li>What is 45 + 27?
+              <details><summary>Answer</summary><p>72</p></details>
+            </li>
+            <li>What is half of 36?
+              <details><summary>Answer</summary><p>18</p></details>
+            </li>
+            <li>Sara reads 15 pages every day. How many pages does she read in 4 days?
+              <details><summary>Answer</summary><p>60 pages. 15 &times; 4 = 60.</p></details>
+            </li>
+          </ol>
+          <div class="q-card">
+            <div class="q-num">Division 1, Grades 3 to 5 · The Bracelet Stand</div>
+            <div class="q-prompt">
+              <p>Lena is making friendship bracelets for her class. Each bracelet uses 4 red beads and 3 blue beads. Lena has 20 red beads and 18 blue beads. How many complete bracelets can she make?</p>
+              <p class="muted small">Topic: Division and Reasoning</p>
+            </div>
+            <ol type="A">
+              <li>4</li>
+              <li>5</li>
+              <li>6</li>
+              <li>7</li>
+              <li>11</li>
+            </ol>
+            <details>
+              <summary>Solution</summary>
+              <div class="potw-solution">
+                <p><strong>Answer: (B) 5</strong></p>
+                <p>First, see how many bracelets the red beads allow. Each bracelet needs 4 red beads, and Lena has 20, so 20 &divide; 4 = 5 bracelets.</p>
+                <p>Next, see how many bracelets the blue beads allow. Each bracelet needs 3 blue beads, and Lena has 18, so 18 &divide; 3 = 6 bracelets.</p>
+                <p>The red beads run out first, so Lena can only make 5 complete bracelets. She will have 3 blue beads left over.</p>
+              </div>
+            </details>
           </div>
-          <h3 class="mt">This week, top 20</h3>
-          <div class="table-scroll">
-            <table>
-              <thead><tr><th>Rank</th><th>Username</th><th>XP</th><th>Result</th></tr></thead>
-              <tbody id="potw-board-week"><tr><td colspan="4" class="muted">Loading leaderboard…</td></tr></tbody>
-            </table>
+
+          <h3>Division 2: The Candy Jar Game</h3>
+          <p class="sec-sub">A stretchier puzzle for this week. Stuck? Take a breath, sketch it out, and try one small step.</p>
+          <div class="q-card">
+            <div class="q-num">Division 2, Grades 6 to 8 · The Candy Jar Game</div>
+            <div class="q-prompt">
+              <p>A jar holds 30 candies. Maya and her friend Leo play a game: they take turns taking candies out of the jar. On each turn, a player takes 1, 2, or 3 candies. The player who takes the last candy wins the jar. Maya goes first. If Maya plays perfectly, how many candies should she take on her first turn to make sure she wins?</p>
+              <p class="muted small">Topic: Strategy and Remainders</p>
+            </div>
+            <ol type="A">
+              <li>1</li>
+              <li>2</li>
+              <li>3</li>
+              <li>Any first move works, she wins no matter what</li>
+              <li>Maya cannot make sure she wins, no matter what she does</li>
+            </ol>
+            <details>
+              <summary>Solution</summary>
+              <div class="potw-solution">
+                <p><strong>Answer: (B) 2</strong></p>
+                <p>The trick is to always leave Leo a multiple of 4 candies. Maya takes 2 first, leaving 28. Then, whatever Leo takes, Maya takes enough to make 4 in total for the round: if Leo takes 1, Maya takes 3; if Leo takes 2, Maya takes 2; if Leo takes 3, Maya takes 1.</p>
+                <p>So after each of Maya&rsquo;s turns the jar holds 24, then 20, then 16, then 12, then 8, then 4, then 0 candies. Maya takes the last candy, so she wins.</p>
+                <p>Why the other first moves fail: if Maya takes 1, Leo takes 1 and leaves 28, and now Leo can use the same plan, so Leo wins if he plays well. If Maya takes 3, Leo takes 3 and leaves 24, and again Leo can use the same plan. So only 2 works.</p>
+              </div>
+            </details>
           </div>
         </div>
       </div>
     </section>
+
   </main>
 
   <footer>

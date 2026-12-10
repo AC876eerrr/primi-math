@@ -104,6 +104,37 @@ body[data-page="prizes"],html[data-page="prizes"]{
 .page-accent-border{border-color:var(--page-accent)}
 .accent-top{border-top:3px solid var(--page-accent)}
 
+/* ---------- XP theme colors (Dec 9, 2026) ----------
+   A student who redeems 100 XP for a theme color picks it on the
+   portal; the choice is stored per student and applied through
+   html[data-xp-theme]. Each theme recolors the lime accent family
+   only, so the navy brand and every page stay the same shape. The
+   default is lime: no data-xp-theme attribute means the brand theme.
+   Light variants use darker accents with white button ink so text
+   stays readable on the light background. */
+html[data-xp-theme="ocean"]{--lime:#38BDF8;--lime-dim:#7DD3FC;--lime-strong:#38BDF8;--lime-hover:#7DD3FC;--lime-soft:rgba(56,189,248,.12);--lime-tint:#0B2231;--lime-tint-2:#0A1B28;--lime-tint-text:#BAE6FD;--lime-text:#38BDF8;--btn-ink:#04121C}
+html[data-theme="light"][data-xp-theme="ocean"]{--lime:#0284C7;--lime-dim:#0369A1;--lime-strong:#0369A1;--lime-hover:#0284C7;--lime-soft:rgba(2,132,199,.12);--lime-tint:#E0F2FE;--lime-tint-2:#EFF8FF;--lime-tint-text:#075985;--lime-text:#0369A1;--btn-ink:#FFFFFF}
+html[data-xp-theme="sunset"]{--lime:#FB923C;--lime-dim:#FDBA74;--lime-strong:#FB923C;--lime-hover:#FDBA74;--lime-soft:rgba(251,146,60,.12);--lime-tint:#2E1A0C;--lime-tint-2:#241505;--lime-tint-text:#FED7AA;--lime-text:#FB923C;--btn-ink:#1C0E02}
+html[data-theme="light"][data-xp-theme="sunset"]{--lime:#EA580C;--lime-dim:#C2410C;--lime-strong:#C2410C;--lime-hover:#EA580C;--lime-soft:rgba(234,88,12,.12);--lime-tint:#FFEDD5;--lime-tint-2:#FFF7ED;--lime-tint-text:#7C2D12;--lime-text:#C2410C;--btn-ink:#FFFFFF}
+html[data-xp-theme="violet"]{--lime:#A78BFA;--lime-dim:#C4B5FD;--lime-strong:#A78BFA;--lime-hover:#C4B5FD;--lime-soft:rgba(167,139,250,.12);--lime-tint:#1E1633;--lime-tint-2:#171027;--lime-tint-text:#DDD6FE;--lime-text:#A78BFA;--btn-ink:#150A2E}
+html[data-theme="light"][data-xp-theme="violet"]{--lime:#7C3AED;--lime-dim:#6D28D9;--lime-strong:#6D28D9;--lime-hover:#7C3AED;--lime-soft:rgba(124,58,237,.12);--lime-tint:#EDE9FE;--lime-tint-2:#F5F3FF;--lime-tint-text:#5B21B6;--lime-text:#6D28D9;--btn-ink:#FFFFFF}
+html[data-xp-theme="rose"]{--lime:#FB7185;--lime-dim:#FDA4AF;--lime-strong:#FB7185;--lime-hover:#FDA4AF;--lime-soft:rgba(251,113,133,.12);--lime-tint:#2E1016;--lime-tint-2:#240B11;--lime-tint-text:#FECDD3;--lime-text:#FB7185;--btn-ink:#22060B}
+html[data-theme="light"][data-xp-theme="rose"]{--lime:#E11D48;--lime-dim:#BE123C;--lime-strong:#BE123C;--lime-hover:#E11D48;--lime-soft:rgba(225,29,72,.12);--lime-tint:#FFE4E6;--lime-tint-2:#FFF1F2;--lime-tint-text:#881337;--lime-text:#BE123C;--btn-ink:#FFFFFF}
+html[data-xp-theme="gold"]{--lime:#EAB308;--lime-dim:#FACC15;--lime-strong:#EAB308;--lime-hover:#FACC15;--lime-soft:rgba(234,179,8,.12);--lime-tint:#2A2307;--lime-tint-2:#201B05;--lime-tint-text:#FEF08A;--lime-text:#EAB308;--btn-ink:#1D1500}
+html[data-theme="light"][data-xp-theme="gold"]{--lime:#A16207;--lime-dim:#854D0E;--lime-strong:#854D0E;--lime-hover:#A16207;--lime-soft:rgba(161,98,7,.14);--lime-tint:#FEF9C3;--lime-tint-2:#FEFCE8;--lime-tint-text:#713F12;--lime-text:#854D0E;--btn-ink:#FFFFFF}
+html[data-xp-theme="mint"]{--lime:#2DD4BF;--lime-dim:#5EEAD4;--lime-strong:#2DD4BF;--lime-hover:#5EEAD4;--lime-soft:rgba(45,212,191,.12);--lime-tint:#0B2622;--lime-tint-2:#081D1A;--lime-tint-text:#99F6E4;--lime-text:#2DD4BF;--btn-ink:#03211C}
+html[data-theme="light"][data-xp-theme="mint"]{--lime:#0D9488;--lime-dim:#0F766E;--lime-strong:#0F766E;--lime-hover:#0D9488;--lime-soft:rgba(13,148,136,.12);--lime-tint:#CCFBF1;--lime-tint-2:#F0FDFD;--lime-tint-text:#115E59;--lime-text:#0F766E;--btn-ink:#FFFFFF}
+
+/* ---------- XP badges and themes (Dec 9, 2026) ---------- */
+.xp-badge-grid,.xp-theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}
+.xp-badge-card,.xp-theme-card{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);border-radius:12px;padding:12px}
+.xp-badge-card.locked{opacity:.65}
+.xp-badge-card.locked .xp-badge-art{filter:grayscale(1)}
+.xp-badge-art{flex:0 0 64px;width:64px;height:64px}
+.xp-badge-art svg{width:64px;height:64px;display:block}
+.xp-theme-card.active{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime)}
+.xp-theme-swatch{flex:0 0 28px;width:28px;height:28px;border-radius:50%;border:1px solid var(--border)}
+
 /* Founder quote on the About the Founder page: a distinct pull quote in
    brand colors, readable in both dark and light themes. */
 .founder-quote{border-left:4px solid var(--page-accent);margin:28px 0;padding:8px 0 8px 20px}
@@ -446,6 +477,14 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 .review-tag.yours{color:var(--danger)}
 .review-working{color:var(--muted);font-size:.95rem;margin-top:12px}
 .review-working strong{color:var(--text)}
+.review-working-diagram{margin-top:10px}
+.review-working-diagram svg{display:block;max-width:100%;height:auto}
+.review-scratch{margin-top:12px}
+.review-scratch strong{color:var(--text)}
+.review-scratch img{display:block;width:100%;max-width:700px;background:#fff;border:1px solid var(--border);margin-top:6px}
+.potw-card{margin-bottom:18px}
+.potw-card .potw-result{margin-top:14px}
+.scratchpad-q{margin:8px 0 0}
 .muted{color:var(--muted)}
 .small{font-size:.88rem}
 .mt{margin-top:16px}
