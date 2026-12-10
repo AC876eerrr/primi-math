@@ -26,6 +26,7 @@ const stripe = require('stripe')(
 
 const db = require('./db');
 const schedule = require('./schedule');
+const articleOfWeek = require('./lib/article-of-week');
 const scoreReport = require('./lib/score-report');
 const totp = require('./lib/totp');
 const { createSessionStore } = require('./session-store');
@@ -1946,6 +1947,7 @@ async function main() {
       id: problem.id,
       division: problem.division || '',
       title: problem.title || '',
+      image: problem.image || '',
       prompt: problem.prompt,
       options: JSON.parse(problem.options_json),
     };
@@ -1980,10 +1982,11 @@ async function main() {
         if (!problem) return res.json(out);
         out.problems = [await potwProblemView(problem, user)];
       } else {
-        // A signed-out visitor sees both divisions' problems, labeled
-        // by division, and must sign in to answer either one.
-        const problems = await db.getPotwProblemsForWeek(weekStart);
-        out.problems = await Promise.all(problems.map((p) => potwProblemView(p, null)));
+        // Signed-out visitors see nothing of Problem of the Week until
+        // they sign in (Anderson, Dec 9, 2026): no problems, no prompt
+        // and no options. The homepage teaser falls back to its generic
+        // text when prompt is empty.
+        return res.json(out);
       }
       if (out.problems.length) {
         // Legacy shape for the homepage teaser: the first problem.
@@ -3522,6 +3525,78 @@ async function main() {
     }
     next();
   }));
+
+  // ---------- Article of the Week (Dec 9, 2026) ----------
+  // Anderson's rule: starting Friday Dec 11, 2026 at 5:00 PM CT, only ONE
+  // journal article is live at a time, rotating each Friday at 5:00 PM CT
+  // in journal order 1..6, then back to 1. Before the anchor all six stay
+  // up as they are today. Nothing is deleted: the gating is server-side,
+  // every article file stays in the repo for its next turn. The rotation
+  // math lives in lib/article-of-week.js (pure, unit-testable).
+  let journalTemplate = null;
+  function journalTemplateHtml() {
+    if (journalTemplate == null) {
+      journalTemplate = fs.readFileSync(path.join(__dirname, 'public', 'journal.html'), 'utf8');
+    }
+    return journalTemplate;
+  }
+  function journalEsc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function articleGoneHtml(state) {
+    const a = state.article;
+    return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
+      + '<meta name="viewport" content="width=device-width, initial-scale=1.0">'
+      + '<title>Primi Math Article of the Week</title>'
+      + '<link rel="stylesheet" href="/styles.css"></head>'
+      + '<body data-page="journal"><main><div class="wrap" style="max-width:680px;padding-top:48px;padding-bottom:64px">'
+      + '<h1>This article is taking a break</h1>'
+      + '<p class="sec-sub">The Journal shows one article at a time now. This one comes back in a later rotation.</p>'
+      + '<p><a class="btn" href="/journal/' + a.slug + '.html">Read this week\'s article</a></p>'
+      + '<p class="muted small">This week: ' + journalEsc(a.title) + ' &middot; ' + a.minutes + ' minutes</p>'
+      + '<p><a href="/journal.html">Back to the Journal</a></p>'
+      + '</div></main></body></html>';
+  }
+  app.get('/journal.html', (req, res, next) => {
+    const state = articleOfWeek.articleOfWeek();
+    if (!state.live) return next(); // Before the anchor: all six, as today.
+    const tpl = journalTemplateHtml();
+    const start = tpl.indexOf('<article class="journal-card">');
+    const end = tpl.lastIndexOf('</article>');
+    if (start < 0 || end < 0 || end < start) return next(); // Fallback: serve the file as-is.
+    const a = state.article;
+    const card = '<article class="journal-card">'
+      + '<p class="eyebrow">Article of the Week</p>'
+      + '<h2><a href="/journal/' + a.slug + '.html">' + journalEsc(a.title) + '</a></h2>'
+      + '<p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: ' + a.minutes + ' minutes</p>'
+      + '<p>' + journalEsc(a.blurb) + '</p>'
+      + '</article>'
+      + '<p class="muted small">The next article arrives ' + fmtLongDate(state.nextFriday) + ' at 5:00 PM CT.</p>';
+    res.type('html').send(tpl.slice(0, start) + card + tpl.slice(end + '</article>'.length));
+  });
+  app.get('/journal/:slug', (req, res, next) => {
+    const slug = String(req.params.slug || '');
+    if (!/\.html$/i.test(slug)) return next(); // Hero images and other assets pass through.
+    const state = articleOfWeek.articleOfWeek();
+    if (!state.live) return next(); // Before the anchor: every article is live.
+    if (slug.toLowerCase() === state.article.slug + '.html') return next();
+    return res.status(404).type('html').send(articleGoneHtml(state));
+  });
+  app.get('/sitemap.xml', (req, res, next) => {
+    const state = articleOfWeek.articleOfWeek();
+    if (!state.live) return next(); // Before the anchor: all six articles listed.
+    let xml;
+    try {
+      xml = fs.readFileSync(path.join(__dirname, 'public', 'sitemap.xml'), 'utf8');
+    } catch (_) {
+      return next();
+    }
+    // Drop every journal-article <url> block except the current one, so
+    // no taken-down article stays listed (a 404 in the sitemap).
+    const currentLoc = 'https://primimath.com/journal/' + state.article.slug + '.html';
+    xml = xml.replace(/<url>\s*<loc>https:\/\/primimath\.com\/journal\/[^<]+\.html<\/loc>[\s\S]*?<\/url>/g, (block) => (block.indexOf(currentLoc) >= 0 ? block : ''));
+    res.type('application/xml').send(xml);
+  });
 
   // ---------- static frontend ----------
   app.use(express.static(path.join(__dirname, 'public')));

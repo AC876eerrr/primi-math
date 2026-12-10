@@ -292,12 +292,14 @@ const SCHEMA = [
   // problem for both divisions (week 1 only); 'division-1' and
   // 'division-2' are the per-division problems. title is the playful
   // per-problem title shown on the page ('' falls back to
-  // "This week's problem").
+  // "This week's problem"). image is the path of a diagram the problem
+  // needs ('' when the problem is text only), shown above the prompt.
   `CREATE TABLE IF NOT EXISTS potw_problems (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     week_start TEXT NOT NULL,
     division TEXT NOT NULL DEFAULT '',
     title TEXT NOT NULL DEFAULT '',
+    image TEXT NOT NULL DEFAULT '',
     prompt TEXT NOT NULL,
     options_json TEXT NOT NULL,
     correct_answer TEXT NOT NULL,
@@ -744,50 +746,94 @@ async function ensureReady() {
       await client.execute("ALTER TABLE mock_sessions ADD COLUMN version TEXT NOT NULL DEFAULT '2026-12'");
     }
     // --- Dec 9, 2026 migration: Problem of the Week by division ---
-    // potw_problems gains division + title and its UNIQUE key moves
-    // from (week_start) to (week_start, division), so a week can hold
-    // one problem per division. Old rows keep division '' (the single
-    // problem for both divisions). The table is rebuilt because a
-    // UNIQUE constraint cannot be altered in place; potw_submissions
-    // references potw_problems(id), so foreign keys are off only for
-    // the swap and back on right after. Idempotent: after the first
-    // run the new UNIQUE is present and this is a no-op. Fresh
-    // databases already get the new shape from SCHEMA above.
+    // potw_problems gains division + title + image and its UNIQUE key
+    // moves from (week_start) to (week_start, division), so a week can
+    // hold one problem per division. Old rows keep division '' (the
+    // single problem for both divisions).
+    //
+    // Why a rebuild, not ALTER TABLE: the old table declares
+    // `week_start TEXT NOT NULL UNIQUE` inline, which SQLite stores as
+    // an autoindex that cannot be dropped (there is no DROP CONSTRAINT
+    // and DROP INDEX refuses an autoindex). Adding columns alone would
+    // leave UNIQUE(week_start) in place, and the second problem for a
+    // week would be silently ignored by INSERT OR IGNORE.
+    //
+    // Why one executeMultiple call: potw_submissions references
+    // potw_problems(id) and Turso enforces foreign keys, so the DROP
+    // needs PRAGMA foreign_keys = OFF — and the HTTP client keeps no
+    // PRAGMA state between execute() calls, so the toggle and the swap
+    // must run on the same server-side connection. executeMultiple runs
+    // every statement in one request on one connection, outside any
+    // transaction (PRAGMA foreign_keys is a no-op inside a transaction,
+    // so batch() cannot be used here). The same call works on the local
+    // file client. The toggle is restored at the end of the same call,
+    // so the connection is never left with foreign keys off. A leftover
+    // potw_problems_new from the failed Dec 9 staging attempt is
+    // dropped first. Idempotent: after the first run the new UNIQUE is
+    // present and this is a no-op. Fresh databases already get the new
+    // shape from SCHEMA above. On any failure the site still boots and
+    // the error is logged; the old single-problem shape keeps working.
     try {
       const potwSqlRow = await client.execute(
         "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'potw_problems'"
       );
       const potwSql = String((potwSqlRow.rows[0] && potwSqlRow.rows[0].sql) || '');
-      if (potwSql && !potwSql.includes('UNIQUE (week_start, division)')) {
-        // Local SQLite enforces foreign keys, so they are off only for
-        // the swap. Remote Turso does not enforce them, so no toggle.
-        const isRemotePotw = resolveConfig().remote;
-        if (!isRemotePotw) await client.execute('PRAGMA foreign_keys = OFF');
-        try {
-          await client.execute(`CREATE TABLE potw_problems_new (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            week_start TEXT NOT NULL,
-            division TEXT NOT NULL DEFAULT '',
-            title TEXT NOT NULL DEFAULT '',
-            prompt TEXT NOT NULL,
-            options_json TEXT NOT NULL,
-            correct_answer TEXT NOT NULL,
-            solution TEXT NOT NULL,
-            created_at TEXT NOT NULL DEFAULT (datetime('now')),
-            UNIQUE (week_start, division)
-          )`);
-          await client.execute(`INSERT INTO potw_problems_new (id, week_start, division, title, prompt, options_json, correct_answer, solution, created_at)
-            SELECT id, week_start, '', '', prompt, options_json, correct_answer, solution, created_at FROM potw_problems`);
-          await client.execute('DROP TABLE potw_problems');
-          await client.execute('ALTER TABLE potw_problems_new RENAME TO potw_problems');
+      if (!potwSql) {
+        // No table yet (fresh database): SCHEMA above creates the new shape.
+      } else if (potwSql.includes('UNIQUE (week_start, division)')) {
+        // Already migrated: only make sure the image column exists
+        // (databases migrated before image support was added).
+        const potwCols = await tableColumns('potw_problems');
+        if (!potwCols.includes('image')) {
+          await client.execute("ALTER TABLE potw_problems ADD COLUMN image TEXT NOT NULL DEFAULT ''");
+          console.log('Added image column to potw_problems.');
+        }
+      } else {
+        // Old shape (week_start UNIQUE): check no week has two rows
+        // (impossible under the old UNIQUE, but checked so a hand-built
+        // database can never break the boot), then rebuild.
+        const dupeRow = await client.execute(
+          'SELECT week_start, COUNT(*) AS c FROM potw_problems GROUP BY week_start HAVING c > 1 LIMIT 1'
+        );
+        if (dupeRow.rows.length) {
+          console.error(
+            'POTW division migration skipped: duplicate week_start rows exist (' +
+              String(dupeRow.rows[0].week_start) +
+              '). Fix the duplicates by hand; the site still boots with the old single-problem shape.'
+          );
+        } else {
+          const oldCols = await tableColumns('potw_problems');
+          const divExpr = oldCols.includes('division') ? 'division' : "''";
+          const titleExpr = oldCols.includes('title') ? 'title' : "''";
+          const imgExpr = oldCols.includes('image') ? 'image' : "''";
+          await client.executeMultiple(
+            'PRAGMA foreign_keys = OFF;' +
+              'DROP TABLE IF EXISTS potw_problems_new;' +
+              `CREATE TABLE potw_problems_new (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                week_start TEXT NOT NULL,
+                division TEXT NOT NULL DEFAULT '',
+                title TEXT NOT NULL DEFAULT '',
+                image TEXT NOT NULL DEFAULT '',
+                prompt TEXT NOT NULL,
+                options_json TEXT NOT NULL,
+                correct_answer TEXT NOT NULL,
+                solution TEXT NOT NULL,
+                created_at TEXT NOT NULL DEFAULT (datetime('now')),
+                UNIQUE (week_start, division)
+              );` +
+              `INSERT INTO potw_problems_new (id, week_start, division, title, image, prompt, options_json, correct_answer, solution, created_at)
+                SELECT id, week_start, ${divExpr}, ${titleExpr}, ${imgExpr}, prompt, options_json, correct_answer, solution, created_at FROM potw_problems;` +
+              'DROP TABLE potw_problems;' +
+              'ALTER TABLE potw_problems_new RENAME TO potw_problems;' +
+              'PRAGMA foreign_keys = ON;'
+          );
           console.log('Migrated potw_problems to per-division weeks (UNIQUE week_start, division).');
-        } finally {
-          if (!isRemotePotw) await client.execute('PRAGMA foreign_keys = ON');
         }
       }
     } catch (e) {
       console.error('POTW division migration skipped (site still boots):', e.message);
-      try { if (!resolveConfig().remote) await client.execute('PRAGMA foreign_keys = ON'); } catch (_) { /* best effort */ }
+      try { await client.execute('PRAGMA foreign_keys = ON'); } catch (_) { /* best effort */ }
     }
     // --- Dec 3, 2026 migration: legacy 2026-11 mock catalog for pre-publish attempts ---
     // The Dec 2 live publish (Dec 2, 10:21 PM CST) replaced the December
@@ -1903,7 +1949,9 @@ async function getPotwProblemForWeek(weekStart, division) {
   );
 }
 // Every problem row for a week (one per division; one row for legacy
-// weeks). Signed-out visitors see all of them, labeled by division.
+// weeks). Kept for organizer tooling; the public API no longer returns
+// problems to signed-out visitors (Anderson, Dec 9, 2026: sign in to
+// see this week's problem).
 async function getPotwProblemsForWeek(weekStart) {
   return getAll(
     "SELECT * FROM potw_problems WHERE week_start = ? ORDER BY division ASC",
@@ -1912,11 +1960,11 @@ async function getPotwProblemsForWeek(weekStart) {
 }
 // Insert one division problem for a week (staging seed script use).
 // INSERT OR IGNORE on UNIQUE (week_start, division): re-running the
-// seed changes nothing.
-async function insertPotwProblem(weekStart, division, title, prompt, options, correctAnswer, solution) {
+// seed changes nothing. image is the diagram path ('' when text only).
+async function insertPotwProblem(weekStart, division, title, prompt, options, correctAnswer, solution, image) {
   const info = await run(
-    'INSERT OR IGNORE INTO potw_problems (week_start, division, title, prompt, options_json, correct_answer, solution) VALUES (?, ?, ?, ?, ?, ?, ?)',
-    [weekStart, division, title || '', prompt, JSON.stringify(options), correctAnswer, solution]
+    'INSERT OR IGNORE INTO potw_problems (week_start, division, title, image, prompt, options_json, correct_answer, solution) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+    [weekStart, division, title || '', image || '', prompt, JSON.stringify(options), correctAnswer, solution]
   );
   const row = await getOne(
     'SELECT * FROM potw_problems WHERE week_start = ? AND division = ?',

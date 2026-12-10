@@ -188,6 +188,7 @@ module.exports = {
   todayInChicago,
   todayOverride,
   today,
+  chicagoWallParts,
   contestWindowEnd,
   weekStart,
 };
