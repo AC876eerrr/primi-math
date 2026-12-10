@@ -977,7 +977,7 @@ async function removeFromContest(userId, contestKey) {
 // Unlike removeFromContest (roster-only), this removes the user row and
 // every row that references the account, so the username frees up and
 // the student can no longer log in or re-register for a contest.
-// Mock purchases/sessions are keyed by username (no FK), so they are
+// Mock purchases/sessions and POTW submissions are keyed by username (no FK), so they are
 // cleaned by username as well as by signup_id. Runs as one transaction
 // (batch) so a failure deletes nothing halfway. Returns the deleted
 // account's id/username, or null when no such user exists. A stale
@@ -993,6 +993,7 @@ async function deleteUserAccount(userId) {
     { sql: 'DELETE FROM mock_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
     { sql: 'DELETE FROM report_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
     { sql: 'DELETE FROM shop_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
+    { sql: 'DELETE FROM potw_submissions WHERE username = ?', args: [user.username] },
     { sql: 'DELETE FROM email_tokens WHERE user_id = ?', args: [userId] },
     { sql: 'DELETE FROM contest_entries WHERE user_id = ?', args: [userId] },
     { sql: 'DELETE FROM users WHERE id = ?', args: [userId] },
