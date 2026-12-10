@@ -894,15 +894,15 @@
         },
         {
           "problemNumber": 7,
-          "prompt": "How many of the integers 1, 2, 3, …, 1000 can be written as the difference of the squares of two integers?",
+          "prompt": "How many integers from 2 to 1000 inclusive can be written as the square, cube, or higher power of an integer greater than 1? (For example, 64 counts, since 64 = 8².)",
           "options": [
-            "749",
-            "751",
-            "750",
-            "800"
+            "39",
+            "42",
+            "40",
+            "41"
           ],
-          "correctAnswer": "750",
-          "working": "A number is a difference of two squares exactly when it is odd or divisible by 4. The numbers from 1 to 1000 that are 2 mod 4 number 250, so 1000 - 250 = 750 can be written this way.",
+          "correctAnswer": "40",
+          "working": "Count by the exponent. The squares from 2² to 31² give 30 numbers (32² is already over 1000). The cubes from 2³ to 10³ give 9 numbers, but 64 and 729 are already counted as squares, so 7 new numbers. Fourth powers are already squares, and sixth powers are already both squares and cubes. Fifth powers give 32 and 243, two new numbers. Seventh powers give 128, one new number. Ninth powers give only 512, which is already counted as a cube, and 2¹⁰ is already over 1000, so nothing more appears. In total there are 30 + 7 + 2 + 1 = 40 perfect powers.",
           "diagram": ""
         },
         {
