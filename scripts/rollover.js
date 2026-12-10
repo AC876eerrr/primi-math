@@ -7,9 +7,10 @@
 // it changes nothing.
 //
 // What rollover wipes (Nov 30, 2026): ONLY the per-contest data —
-// problems, cheat_events, test_sessions and contest_entries (the roster).
+// problems, cheat_events, test_sessions, contest_entries (the roster),
+// and the per-problem contest scratch saved under those sessions.
 // It NEVER touches users (permanent accounts) or mock_purchases /
-// mock_sessions, so a student keeps their login and every mock test
+// mock_sessions / mock scratch, so a student keeps their login and every mock test
 // they paid for across contests. The organizer "Start the next contest"
 // button runs the same wipe via advanceContest().
 const db = require('../db');
@@ -26,6 +27,10 @@ async function advanceContest() {
     { sql: 'DELETE FROM problems', args: [] },
     { sql: 'DELETE FROM cheat_events', args: [] },
     { sql: 'DELETE FROM test_sessions', args: [] },
+    // Per-problem contest scratch lives under the contest session, so
+    // it goes with the session (Dec 9, 2026, family review item A).
+    // Mock scratch is kept: mock sessions survive rollover.
+    { sql: "DELETE FROM test_scratch WHERE kind = 'contest'", args: [] },
     { sql: 'DELETE FROM contest_entries', args: [] },
     { sql: "UPDATE settings SET value = '' WHERE key = 'announcement'", args: [] },
     { sql: "UPDATE settings SET value = '0' WHERE key = 'results_published'", args: [] },
