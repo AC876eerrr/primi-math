@@ -2608,7 +2608,7 @@ function loadOrganizerAll() {
 /* ----- Organizer XP rewards (Dec 9, 2026) -----
    Students redeem by emailing help@primimath.com. The organizer looks
    the student up here, checks the spendable balance, and grants a
-   theme color or a free mock test (100 XP each, deducted server-side)
+   theme color (20 XP) or a free mock test (100 XP, deducted server-side)
    or records a badge reward grant (0 XP). This panel is the only
    grant path; there is no student-facing redeem. */
 let xpRewardsStudent = null;
@@ -2681,7 +2681,7 @@ async function xpRewardsLookup() {
           : '<p class="muted small">No grants on record yet.</p>');
     }
     xpRewardsFillSelect('#xp-rewards-theme', (data.themes || []).filter((t) => t.id !== 'lime').map((t) => ({
-      value: t.id, label: t.name + (t.unlocked ? ' (already unlocked)' : ' (100 XP)'), disabled: t.unlocked,
+      value: t.id, label: t.name + (t.unlocked ? ' (already unlocked)' : ' (' + t.cost + ' XP)'), disabled: t.unlocked,
     })), 'Pick a theme color');
     xpRewardsFillSelect('#xp-rewards-mock', (data.mockTests || []).map((t) => ({
       value: t.id, label: t.title + ' (100 XP)',
@@ -2717,7 +2717,7 @@ async function xpRewardsGrant() {
       msg.textContent = kind === 'mock' && data.grantedMockTest
         ? 'Granted: ' + data.grantedMockTest.title + ' for 100 XP. Spendable XP is now ' + data.spendableXp + '.'
         : kind === 'theme'
-          ? 'Granted theme color for 100 XP. Spendable XP is now ' + data.spendableXp + '.'
+          ? 'Granted theme color for 20 XP. Spendable XP is now ' + data.spendableXp + '.'
           : 'Badge reward recorded. Spendable XP is unchanged at ' + data.spendableXp + '.';
     }
     const noteEl = $('#xp-rewards-note');
@@ -4090,8 +4090,8 @@ async function fillPortalPotw() {
 /* ----- XP profile, badges, themes and rewards (Dec 9, 2026) -----
    Lifetime XP is earned only by correct Problem of the Week answers
    (10 XP each). Badges are earned on lifetime XP, so spending XP
-   never loses one. Rewards cost 100 spendable XP each: one theme
-   color, or one free mock test. There is NO self-serve redeem button
+   never loses one. A theme color costs 20 spendable XP; a free mock
+   test costs 100 spendable XP. There is NO self-serve redeem button
    and no student redeem endpoint: to redeem, the student emails
    help@primimath.com, and the organizer grants the reward from the
    organizer panel. That instruction is in bold wherever a reward is
