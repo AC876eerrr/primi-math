@@ -1938,7 +1938,7 @@ function renderReportOffer(wrap, offer) {
   if (btn) btn.addEventListener('click', function () { handleReportBuy(btn.getAttribute('data-report-buy'), btn); });
 }
 
-/* ---------- shop (paid PDFs: drill packs, Chronos Vault, posters) ---------- */
+/* ---------- shop (paid PDFs: drill packs) ---------- */
 function shopPriceLabel(cents) {
   return '$' + (Number(cents || 0) / 100).toFixed(2);
 }
@@ -1985,7 +1985,6 @@ async function loadShop() {
     const groups = [
       ['AMC 8 drills · $4.99 each', (p) => p.category === 'drill' && p.level === 'AMC 8'],
       ['AMC 10 drills · $4.99 each', (p) => p.category === 'drill' && p.level === 'AMC 10'],
-      ['The Chronos Vault · $4.99', (p) => p.category === 'logic'],
       ['Posters · $2.99 each', (p) => p.category === 'poster'],
     ];
     groups.forEach(([heading, match]) => {
