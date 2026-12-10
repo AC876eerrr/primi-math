@@ -11,7 +11,9 @@
 //      "division-1": {"grades": [3,4,5], "problems": [15 entries]},
 //      "division-2": {"grades": [6,7,8], "problems": [15 entries]}}}
 // Each problem: {problemNumber 1-15, prompt, options[4], correctAnswer,
-// working}. Notation is real Unicode superscripts/subscripts, never
+// working}. Geometry workings may also carry a workingDiagram (an SVG
+// string) rendered under the working in reviews and score reports.
+// Notation is real Unicode superscripts/subscripts, never
 // caret form (2⁵ not 2^5). Problem text is never changed here.
 const fs = require('fs');
 const path = require('path');
@@ -96,7 +98,7 @@ async function loadProblemData(data) {
   if (!check.ok) throw new Error(check.error);
   await db.run('DELETE FROM problems', []);
   for (const p of flattenProblemFile(data)) {
-    await db.upsertProblem(p.division, p.problemNumber, p.prompt, p.options, p.correctAnswer, p.diagram || '');
+    await db.upsertProblem(p.division, p.problemNumber, p.prompt, p.options, p.correctAnswer, p.diagram || '', p.workingDiagram || '');
   }
   return { loaded: 30, contestDate: data.contestDate };
 }

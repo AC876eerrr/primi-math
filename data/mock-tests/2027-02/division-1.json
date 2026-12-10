@@ -20,7 +20,7 @@
       "130"
      ],
      "correctAnswer": "127",
-     "working": "5 trays of 24 cookies are 120 cookies, plus 7 left over gives 127.",
+     "working": "Step 1: Count the cookies in the full trays. Each tray holds 24 cookies, and 5 trays are full, so that is 5 × 24 = 120 cookies. Step 2: Add the cookies left over. There are 7 more, so 120 + 7 = 127 cookies in all.",
      "diagram": "",
      "topic": "Arithmetic: Multiplication and addition with a remainder",
      "hint": "Work out how many cookies fill the five trays."
@@ -35,7 +35,7 @@
       "5:25 PM"
      ],
      "correctAnswer": "5:35 PM",
-     "working": "1 hour after 3:40 PM is 4:40 PM, and 55 more minutes makes 5:35 PM.",
+     "working": "Step 1: Add the hour first. One hour after 3:40 PM is 4:40 PM. Step 2: Add the 55 minutes. 55 minutes after 4:40 PM is 5:35 PM.",
      "diagram": "",
      "topic": "Arithmetic: Elapsed time",
      "hint": "Add the whole hours to the starting time first."
@@ -50,7 +50,8 @@
       "100"
      ],
      "correctAnswer": "100",
-     "working": "The perimeter is 2 × (30 + 20) = 100 meters.",
+     "working": "Step 1: A fence around the playground follows all four sides, so we need the perimeter. The two long sides are 30 meters each and the two short sides are 20 meters each. Step 2: Add them: 30 + 20 + 30 + 20 = 100 meters. That is the same as 2 × (30 + 20) = 100 meters.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 190\" width=\"100%\" style=\"max-width:260px\" role=\"img\"><rect x=\"40\" y=\"25\" width=\"180\" height=\"120\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"130\" y=\"165\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">30 m</text><text x=\"28\" y=\"85\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\" transform=\"rotate(-90 28 85)\">20 m</text><text x=\"130\" y=\"184\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">fence goes all the way around</text></svg>",
      "diagram": "/diagrams/d1-set2-q3-playground.svg",
      "topic": "Geometry: Perimeter of a rectangle",
      "hint": "Look at the diagram and add up all four sides of the rectangle."
@@ -65,7 +66,7 @@
       "305"
      ],
      "correctAnswer": "315",
-     "working": "3 weeks are 21 days, and 21 × 15 = 315 pages.",
+     "working": "Step 1: Change weeks into days. One week is 7 days, so 3 weeks are 3 × 7 = 21 days. Step 2: Multiply by the pages per day: 21 × 15 = 315 pages.",
      "diagram": "",
      "topic": "Arithmetic: Unit conversion and multiplication",
      "hint": "Convert the three weeks into days."
@@ -80,7 +81,7 @@
       "20"
      ],
      "correctAnswer": "13",
-     "working": "Work backwards: before 7 was added, the result was 33 - 7 = 26, and before doubling, the number was 26 / 2 = 13.",
+     "working": "Step 1: Undo the last step first. Before 7 was added, the result was 33 - 7 = 26. Step 2: Undo the doubling. Before the number was doubled, it was 26 / 2 = 13.",
      "diagram": "",
      "topic": "Algebra: Working backwards to find an unknown",
      "hint": "Undo the steps in reverse order, starting with the last thing that was done."
@@ -95,7 +96,7 @@
       "26"
      ],
      "correctAnswer": "24",
-     "working": "The pencils cost 2 × $6 = $12 and the erasers cost 3 × $4 = $12, for $24 in all.",
+     "working": "Step 1: Work out the cost of the pencils: 2 packs × $6 = $12. Step 2: Work out the cost of the erasers: 3 packs × $4 = $12. Step 3: Add them: $12 + $12 = $24 in all.",
      "diagram": "",
      "topic": "Arithmetic: Multiplication and addition for total cost",
      "hint": "Work out the cost of the pencils first."
@@ -110,7 +111,7 @@
       "14"
      ],
      "correctAnswer": "14",
-     "working": "If all 24 animals were chickens, there would be 48 legs. There are 20 extra legs, and each rabbit adds 2 legs, so there are 10 rabbits and 24 - 10 = 14 chickens.",
+     "working": "Step 1: Imagine all 24 animals were chickens. Each chicken has 2 legs, so there would be 24 × 2 = 48 legs. Step 2: There are really 68 legs, which is 68 - 48 = 20 extra legs. Step 3: Each rabbit has 2 more legs than a chicken, so the extra legs belong to 20 / 2 = 10 rabbits. Step 4: The rest are chickens: 24 - 10 = 14 chickens.",
      "diagram": "",
      "topic": "Algebra: Heads-and-legs problems",
      "hint": "Imagine every animal were a chicken with two legs."
@@ -125,7 +126,8 @@
       "64"
      ],
      "correctAnswer": "128",
-     "working": "Let the width be w, so the length is 2w. The perimeter is 2(w + 2w) = 6w = 48, so w = 8 and the length is 16. The area is 8 × 16 = 128.",
+     "working": "Step 1: Use the square's perimeter to find the rectangle's sides. The rectangle has the same perimeter, 48 cm. Its length is twice its width, so call the width w and the length 2w. Step 2: The perimeter is 2 × (w + 2w) = 6w, so 6w = 48 and w = 8 cm. The length is 2 × 8 = 16 cm. Step 3: The area is length × width = 16 × 8 = 128 square centimeters.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 190\" width=\"100%\" style=\"max-width:260px\" role=\"img\"><rect x=\"40\" y=\"25\" width=\"180\" height=\"90\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"130\" y=\"135\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">16 cm</text><text x=\"28\" y=\"70\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\" transform=\"rotate(-90 28 70)\">8 cm</text><text x=\"130\" y=\"184\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">length is twice the width</text></svg>",
      "diagram": "",
      "topic": "Geometry: Area of a rectangle from its perimeter and ratio",
      "hint": "Use the perimeter to find the rectangle's width."
@@ -140,7 +142,7 @@
       "12"
      ],
      "correctAnswer": "18",
-     "working": "Each group of 5 marbles has 3 red ones. There are 30 / 5 = 6 groups, so there are 6 × 3 = 18 red marbles.",
+     "working": "Step 1: Look at one small group. The ratio 3 red for every 2 blue means each group of 5 marbles has 3 red ones. Step 2: Count the groups. There are 30 marbles in all, so there are 30 / 5 = 6 groups. Step 3: Count the red marbles: 6 groups × 3 red = 18 red marbles.",
      "diagram": "",
      "topic": "Arithmetic: Finding a part from a ratio and a total",
      "hint": "Split the marbles into equal groups of five."
@@ -155,7 +157,7 @@
       "60"
      ],
      "correctAnswer": "100",
-     "working": "There are 5 choices for the first letter, 4 choices left for the second letter, and 5 choices for the digit, giving 5 × 4 × 5 = 100 codes.",
+     "working": "Step 1: Pick the first letter. There are 5 letters to choose from. Step 2: Pick the second letter. It must be different from the first, so 4 choices are left. Step 3: Pick the digit. There are 5 digits to choose from. Step 4: Multiply the choices: 5 × 4 × 5 = 100 codes.",
      "diagram": "",
      "topic": "Counting: Multiplication principle for codes without repetition",
      "hint": "Count the choices for each spot in the code, remembering the two letters must be different."
@@ -170,7 +172,8 @@
       "1/3"
      ],
      "correctAnswer": "1/3",
-     "working": "The garden has area 8 × 6 = 48 square meters. The four beds cover 4 × 4 = 16 square meters, and 16/48 = 1/3.",
+     "working": "Step 1: Find the area of the whole garden: 8 × 6 = 48 square meters. Step 2: Find the area of one flower bed: 2 × 2 = 4 square meters. There are 4 beds, one in each corner, so they cover 4 × 4 = 16 square meters. Step 3: Work out the fraction: 16/48 = 1/3 of the garden is covered.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 200\" width=\"100%\" style=\"max-width:280px\" role=\"img\"><rect x=\"40\" y=\"20\" width=\"200\" height=\"150\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"40\" y=\"20\" width=\"50\" height=\"50\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"190\" y=\"20\" width=\"50\" height=\"50\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"40\" y=\"120\" width=\"50\" height=\"50\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"190\" y=\"120\" width=\"50\" height=\"50\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><text x=\"140\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">garden 8 m by 6 m, four 2 m by 2 m beds</text></svg>",
      "diagram": "/diagrams/d1-set2-q11-garden-beds.svg",
      "topic": "Fractions: Fraction of an area covered",
      "hint": "Find the area of the whole garden first."
@@ -185,7 +188,7 @@
       "2450"
      ],
      "correctAnswer": "2500",
-     "working": "The odd numbers from 1 to 99 are 1, 3, 5, ..., 99, which is 50 numbers. They pair up as (1 + 99), (3 + 97), and so on, giving 25 pairs of 100, so the sum is 2500.",
+     "working": "Step 1: Count the odd numbers from 1 to 99. They are 1, 3, 5, up to 99, which is 50 numbers. Step 2: Pair them up from the ends: 1 + 99 = 100, 3 + 97 = 100, and so on. Each pair adds to 100. Step 3: There are 50 / 2 = 25 pairs, so the sum is 25 × 100 = 2500.",
      "diagram": "",
      "topic": "Arithmetic: Sum of consecutive odd numbers",
      "hint": "Pair the smallest odd number with the largest one."
@@ -200,7 +203,7 @@
       "48"
      ],
      "correctAnswer": "44",
-     "working": "There are 66 multiples of 3 up to 200, and 22 multiples of 9. Every multiple of 9 is a multiple of 3, so 66 - 22 = 44 numbers are divisible by 3 but not by 9.",
+     "working": "Step 1: Count the multiples of 3 up to 200. Since 200 / 3 = 66 with a remainder, there are 66 of them. Step 2: Count the multiples of 9 up to 200. Since 200 / 9 = 22 with a remainder, there are 22 of them. Step 3: Every multiple of 9 is also a multiple of 3, so the numbers that are multiples of 3 but not of 9 are 66 - 22 = 44.",
      "diagram": "",
      "topic": "Number Theory: Counting numbers with divisibility restrictions",
      "hint": "Count how many multiples of three there are up to 200."
@@ -215,7 +218,7 @@
       "6"
      ],
      "correctAnswer": "5",
-     "working": "The students who play at least one sport number 18 + 12 - 5 = 25, since the 5 who play both were counted twice. So 30 - 25 = 5 students play neither sport.",
+     "working": "Step 1: Count the students who play at least one sport. Adding 18 soccer players and 12 basketball players counts the 5 who play both sports twice, so the real count is 18 + 12 - 5 = 25. Step 2: Take them away from the class: 30 - 25 = 5 students play neither sport.",
      "diagram": "",
      "topic": "Counting: Counting with inclusion-exclusion",
      "hint": "Draw a Venn diagram and be careful not to count the students who play both sports twice."
@@ -230,7 +233,7 @@
       "52"
      ],
      "correctAnswer": "52",
-     "working": "Check numbers above 50: 51 has divisors 1, 3, 17, 51, which is 4 divisors, but 52 has divisors 1, 2, 4, 13, 26, 52, which is exactly 6 divisors. So 52 is the smallest.",
+     "working": "Step 1: Check the numbers above 50 one by one. The number 51 has divisors 1, 3, 17, and 51, which is only 4 divisors. Step 2: Check 52. Its divisors are 1, 2, 4, 13, 26, and 52, which is exactly 6 divisors. Step 3: Since 51 fails and 52 works, 52 is the smallest number greater than 50 with exactly 6 divisors.",
      "diagram": "",
      "topic": "Number Theory: Smallest number with a given divisor count",
      "hint": "Test numbers just above fifty by listing their divisors."
@@ -251,7 +254,7 @@
       "51"
      ],
      "correctAnswer": "45",
-     "working": "The bus picks up 6 × 8 = 48 students, and 3 get off, leaving 48 - 3 = 45 students.",
+     "working": "Step 1: Count the students picked up: 6 stops × 8 students = 48 students. Step 2: Take away the 3 who get off: 48 - 3 = 45 students are on the bus now.",
      "diagram": "",
      "topic": "Arithmetic: Multiplication and subtraction for a remaining total",
      "hint": "Multiply to find how many students boarded the bus."
@@ -266,7 +269,7 @@
       "12"
      ],
      "correctAnswer": "9",
-     "working": "6 cups of sugar is 3 times the 2 cups in the recipe, so the flour is 3 × 3 = 9 cups.",
+     "working": "Step 1: Compare the sugar. 6 cups of sugar is 3 times the 2 cups in the recipe, since 6 / 2 = 3. Step 2: Scale the flour by the same amount: 3 × 3 = 9 cups of flour.",
      "diagram": "",
      "topic": "Arithmetic: Scaling a ratio",
      "hint": "Ask how many times bigger the new amount of sugar is."
@@ -281,7 +284,8 @@
       "7"
      ],
      "correctAnswer": "8",
-     "working": "Half the perimeter is 15 cm, which is the length plus the width. The length is 15 - 7 = 8 cm.",
+     "working": "Step 1: Half the perimeter is the length plus the width. Half of 30 cm is 15 cm. Step 2: The width is 7 cm, so the length is 15 - 7 = 8 cm.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 190\" width=\"100%\" style=\"max-width:260px\" role=\"img\"><rect x=\"61\" y=\"25\" width=\"137\" height=\"120\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"129\" y=\"165\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">8 cm</text><text x=\"49\" y=\"85\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\" transform=\"rotate(-90 49 85)\">7 cm</text><text x=\"130\" y=\"184\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">length + width = half the perimeter</text></svg>",
      "diagram": "",
      "topic": "Geometry: Length of a rectangle from its perimeter",
      "hint": "Half the perimeter gives the length plus the width, so subtract the width you already know."
@@ -296,7 +300,7 @@
       "23"
      ],
      "correctAnswer": "23",
-     "working": "Each week adds $2, so week 10 is 9 steps past week 1: $5 + 9 × $2 = $23.",
+     "working": "Step 1: Count the steps from week 1 to week 10. That is 9 steps, since 10 - 1 = 9. Step 2: Each step adds $2, so the savings grow by 9 × $2 = $18. Step 3: Add that to the week 1 amount: $5 + $18 = $23 in week 10.",
      "diagram": "",
      "topic": "Algebra: Later term of an arithmetic sequence",
      "hint": "Work out how many times the amount has grown since the first week."
@@ -311,7 +315,7 @@
       "80"
      ],
      "correctAnswer": "100",
-     "working": "From 7:20 to 8:20 is 60 minutes, and from 8:20 to 9:00 is 40 more minutes, for 100 minutes in all.",
+     "working": "Step 1: From 7:20 to 8:20 is 60 minutes. Step 2: From 8:20 to 9:00 is 40 more minutes. Step 3: Add them: 60 + 40 = 100 minutes.",
      "diagram": "",
      "topic": "Arithmetic: Elapsed time",
      "hint": "Count forward to the next whole hour first."
@@ -326,7 +330,7 @@
       "3"
      ],
      "correctAnswer": "1",
-     "working": "She starts with 5 × 12 = 60 apples and sells 17, leaving 43. Since 43 = 6 × 7 + 1, she fills 6 bags with 1 apple left over.",
+     "working": "Step 1: Count the apples at the start: 5 boxes × 12 apples = 60 apples. Step 2: Take away the 17 she sells: 60 - 17 = 43 apples left. Step 3: Pack them into bags of 7. Since 43 = 6 × 7 + 1, she fills 6 bags with 1 apple left over.",
      "diagram": "",
      "topic": "Arithmetic: Division with a remainder",
      "hint": "Find how many apples are left after the sale."
@@ -341,7 +345,8 @@
       "90"
      ],
      "correctAnswer": "90",
-     "working": "Let the angles be x, 2x, and 3x degrees. They add to 180, so 6x = 180 and x = 30. The largest angle is 3 × 30 = 90 degrees.",
+     "working": "Step 1: Call the smallest angle x degrees. Then the angles are x, 2x, and 3x. Step 2: The angles of a triangle add to 180 degrees, so x + 2x + 3x = 6x = 180, and x = 30. Step 3: The largest angle is 3 × 30 = 90 degrees.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 210\" width=\"100%\" style=\"max-width:280px\" role=\"img\"><polygon points=\"140,30 50,170 230,170\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"140\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">30°</text><text x=\"82\" y=\"160\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">60°</text><text x=\"198\" y=\"160\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">90°</text><text x=\"140\" y=\"204\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">angles in the ratio 1 : 2 : 3</text></svg>",
      "diagram": "/diagrams/d1-set3-q7-angle-triangle.svg",
      "topic": "Geometry: Largest angle of a triangle from a ratio",
      "hint": "The three angles share 180 degrees in the ratio given, so find what one part is worth."
@@ -356,7 +361,7 @@
       "18"
      ],
      "correctAnswer": "19",
-     "working": "There are 12 balls in all, and 4 + 3 = 7 of them are not blue. The probability is 7/12, so m + n = 7 + 12 = 19.",
+     "working": "Step 1: Count all the balls: 4 + 5 + 3 = 12 balls. Step 2: Count the balls that are not blue: 4 red + 3 green = 7 balls. Step 3: The probability is 7/12, so m = 7 and n = 12, and m + n = 7 + 12 = 19.",
      "diagram": "",
      "topic": "Counting: Probability from favourable and total outcomes",
      "hint": "Count the balls that are not blue."
@@ -371,7 +376,8 @@
       "2"
      ],
      "correctAnswer": "4",
-     "working": "The square has side 8 cm, since 8 × 8 = 64. The rectangle is 64 / 16 = 4 cm wide. The difference is 8 - 4 = 4 cm.",
+     "working": "Step 1: Find the side of the square. Its area is 64, and 8 × 8 = 64, so the side is 8 cm. Step 2: Find the width of the rectangle. Its area is also 64 and its length is 16, so its width is 64 / 16 = 4 cm. Step 3: The difference is 8 - 4 = 4 cm.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"100%\" style=\"max-width:300px\" role=\"img\"><rect x=\"30\" y=\"50\" width=\"90\" height=\"90\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"75\" y=\"160\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">square, side 8 cm</text><rect x=\"170\" y=\"80\" width=\"110\" height=\"30\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"225\" y=\"130\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">rectangle 16 cm by 4 cm</text></svg>",
      "diagram": "",
      "topic": "Geometry: Side lengths from equal areas",
      "hint": "Find the square's side from its area."
@@ -386,7 +392,7 @@
       "30"
      ],
      "correctAnswer": "34",
-     "working": "Count by the last digit C. For C = 0, A + B = 12 with A from 3 to 9, giving 7 numbers. For C = 2, A + B = 10, giving 9 numbers. For C = 4, A + B = 8, giving 8 numbers. For C = 6, A + B = 6, giving 6 numbers. For C = 8, A + B = 4, giving 4 numbers. The total is 7 + 9 + 8 + 6 + 4 = 34.",
+     "working": "Step 1: Sort by the last digit. The number is even, so the last digit C is 0, 2, 4, 6, or 8, and the first two digits must add to 12 - C. Step 2: Count each case. For C = 0, A + B = 12 with A from 3 to 9, giving 7 numbers. For C = 2, A + B = 10, giving 9 numbers. For C = 4, A + B = 8, giving 8 numbers. For C = 6, A + B = 6, giving 6 numbers. For C = 8, A + B = 4, giving 4 numbers. Step 3: Add them: 7 + 9 + 8 + 6 + 4 = 34 numbers.",
      "diagram": "",
      "topic": "Counting: Counting numbers with a given digit sum and an even last digit",
      "hint": "Fix the last digit first, since it must be even."
@@ -401,7 +407,8 @@
       "√13 km"
      ],
      "correctAnswer": "√13 km",
-     "working": "The trail is the diagonal of the rectangle, with length √(6² + 4²) = √52 = 2√13 km. The bench is at the midpoint, so it is half the diagonal from each corner: √13 km.",
+     "working": "Step 1: The trail is the diagonal of the 6 km by 4 km rectangle. By Pythagoras, its length is √(6² + 4²) = √52 = 2√13 km. Step 2: The bench sits at the midpoint of the trail, so it is half the diagonal from each corner: 2√13 / 2 = √13 km. Step 3: The midpoint is the same distance from all four corners, so the bench is √13 km from the nearest corner.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 200\" width=\"100%\" style=\"max-width:280px\" role=\"img\"><rect x=\"42\" y=\"25\" width=\"195\" height=\"130\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"42\" y1=\"155\" x2=\"237\" y2=\"25\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><circle cx=\"139\" cy=\"90\" r=\"5\" fill=\"#dc2626\"/><text x=\"139\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">bench</text><text x=\"139\" y=\"175\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">6 km</text><text x=\"30\" y=\"90\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\" transform=\"rotate(-90 30 90)\">4 km</text><text x=\"140\" y=\"194\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">trail is the diagonal; bench at its midpoint</text></svg>",
      "diagram": "/diagrams/d1-set3-q11-park-map.svg",
      "topic": "Geometry: Distance to the midpoint of a diagonal",
      "hint": "The bench is halfway along the diagonal, so look at the right triangle the diagonal makes with the sides."
@@ -416,7 +423,7 @@
       "3"
      ],
      "correctAnswer": "1",
-     "working": "The two-digit multiples of 7 are 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84, 91, and 98. Their digit sums are 5, 3, 10, 8, 6, 13, 11, 9, 7, 14, 12, 10, and 17, and only 63 has digit sum 9, so there is 1 such number.",
+     "working": "Step 1: List the two-digit multiples of 7: 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84, 91, and 98. Step 2: Add the digits of each one. Their digit sums are 5, 3, 10, 8, 6, 13, 11, 9, 7, 14, 12, 10, and 17. Step 3: Only 63 has a digit sum of 9, so there is 1 such number.",
      "diagram": "",
      "topic": "Number Theory: Multiples with a given digit sum",
      "hint": "List the two-digit multiples of seven."
@@ -431,7 +438,7 @@
       "168"
      ],
      "correctAnswer": "336",
-     "working": "There are 8 choices for gold, then 7 choices left for silver, then 6 choices left for bronze, giving 8 × 7 × 6 = 336 ways.",
+     "working": "Step 1: Pick the gold medal winner. Any of the 8 runners can win gold. Step 2: Pick the silver medal winner. 7 runners are left. Step 3: Pick the bronze medal winner. 6 runners are left. Step 4: Multiply the choices: 8 × 7 × 6 = 336 ways.",
      "diagram": "",
      "topic": "Counting: Counting ordered arrangements with the multiplication principle",
      "hint": "Count the choices for the gold medal first."
@@ -446,7 +453,7 @@
       "2"
      ],
      "correctAnswer": "1",
-     "working": "The remainders of powers of 3 divided by 5 repeat 3, 4, 2, 1, 3, 4, 2, 1, and so on, with period 4. Since 20 is a multiple of 4, 3²⁰ leaves the same remainder as 3⁴, which is 1.",
+     "working": "Step 1: Work out the pattern. The remainders of 3, 3², 3³, 3⁴ divided by 5 are 3, 4, 2, 1, and then the pattern repeats every 4 powers. Step 2: Find where 20 sits in the pattern. Since 20 is a multiple of 4, 3²⁰ leaves the same remainder as 3⁴. Step 3: 3⁴ = 81, and 81 divided by 5 leaves remainder 1.",
      "diagram": "",
      "topic": "Number Theory: Remainder of a power from a repeating cycle",
      "hint": "Write out the remainders of the first few powers of three."
@@ -461,7 +468,8 @@
       "72"
      ],
      "correctAnswer": "72",
-     "working": "A diagonal of the square is a diameter of the circle, so it is 12 cm long. A square with diagonal d has area d² / 2, so the area is 144 / 2 = 72.",
+     "working": "Step 1: A diagonal of the square is a diameter of the circle, so the diagonal is 2 × 6 = 12 cm long. Step 2: A square with diagonal d has area d² / 2. Here that is 12² / 2 = 144 / 2 = 72 square centimeters.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 230\" width=\"100%\" style=\"max-width:240px\" role=\"img\"><circle cx=\"120\" cy=\"105\" r=\"80\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><polygon points=\"120,25 200,105 120,185 40,105\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"120\" y1=\"105\" x2=\"200\" y2=\"105\" stroke=\"#1e3a5f\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"160\" y=\"96\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">radius 6 cm</text><text x=\"120\" y=\"222\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">square inside a circle of radius 6 cm</text></svg>",
      "diagram": "/diagrams/d1-set3-q15-circle-square.svg",
      "topic": "Geometry: Area of a square inscribed in a circle",
      "hint": "Look at the diagram: the square's diagonal stretches right across the circle."
@@ -482,7 +490,7 @@
       "108"
      ],
      "correctAnswer": "99",
-     "working": "There are 9 × 11 = 99 corn plants.",
+     "working": "Step 1: Each row has 11 plants and there are 9 rows. Step 2: Multiply: 9 × 11 = 99 corn plants in all.",
      "diagram": "",
      "topic": "Arithmetic: Multiplication for equal groups",
      "hint": "Multiply the number of rows by the plants in each row."
@@ -497,7 +505,7 @@
       "196"
      ],
      "correctAnswer": "196",
-     "working": "The first shelves hold 4 × 35 = 140 books and the other shelves hold 2 × 28 = 56 books, for 140 + 56 = 196 books in all.",
+     "working": "Step 1: The first shelves hold 4 × 35 = 140 books. Step 2: The other shelves hold 2 × 28 = 56 books. Step 3: Add them: 140 + 56 = 196 books in all.",
      "diagram": "",
      "topic": "Arithmetic: Multiplication and addition across groups",
      "hint": "Work out how many books sit on the four bigger shelves."
@@ -512,7 +520,7 @@
       "180"
      ],
      "correctAnswer": "60",
-     "working": "The tank now holds 3/4 of 240 = 180 liters, so 240 - 180 = 60 more liters are needed.",
+     "working": "Step 1: Work out how much water is in the tank now. It is 3/4 full, and 3/4 of 240 is 180 liters. Step 2: Work out how much more is needed: 240 - 180 = 60 liters.",
      "diagram": "",
      "topic": "Fractions: Finding a missing fraction of a whole",
      "hint": "Find how much water is already in the tank."
@@ -527,7 +535,7 @@
       "50"
      ],
      "correctAnswer": "20",
-     "working": "5 meters is 500 cm, and 500 / 25 = 20 pieces.",
+     "working": "Step 1: Change meters to centimeters. 5 meters is 500 cm. Step 2: Divide by the piece length: 500 / 25 = 20 pieces.",
      "diagram": "",
      "topic": "Arithmetic: Unit conversion and division",
      "hint": "Change the meters into centimeters first so both lengths use the same unit."
@@ -542,7 +550,7 @@
       "23"
      ],
      "correctAnswer": "27",
-     "working": "The middle age is 75 / 3 = 25, since the three ages are evenly spread around the middle one. The oldest is 2 years older than the middle, so she is 27.",
+     "working": "Step 1: The three ages are evenly spread around the middle one, so the middle age is 75 / 3 = 25. Step 2: The ages are consecutive odd numbers, so they go up by 2 each time. The oldest is 2 years older than the middle, so she is 25 + 2 = 27.",
      "diagram": "",
      "topic": "Algebra: Oldest of consecutive odd numbers",
      "hint": "Three consecutive odd ages are evenly spread around the middle one, so start there."
@@ -557,7 +565,7 @@
       "163"
      ],
      "correctAnswer": "163",
-     "working": "The small pizzas bring in 9 × $8 = $72 and the large pizzas bring in 7 × $13 = $91, for $72 + $91 = $163.",
+     "working": "Step 1: The small pizzas bring in 9 × $8 = $72. Step 2: The large pizzas bring in 7 × $13 = $91. Step 3: Add them: $72 + $91 = $163.",
      "diagram": "",
      "topic": "Arithmetic: Multiplication and addition for total earnings",
      "hint": "Work out the money from the small pizzas first."
@@ -572,7 +580,8 @@
       "121"
      ],
      "correctAnswer": "100",
-     "working": "The rectangle has perimeter 2 × (14 + 6) = 40 cm, so the square has side 40 / 4 = 10 cm and area 10 × 10 = 100.",
+     "working": "Step 1: Find the perimeter of the rectangle: 2 × (14 + 6) = 40 cm. Step 2: The square has the same perimeter, so each of its 4 sides is 40 / 4 = 10 cm. Step 3: The area is 10 × 10 = 100 square centimeters.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 190\" width=\"100%\" style=\"max-width:260px\" role=\"img\"><rect x=\"70\" y=\"25\" width=\"120\" height=\"120\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"130\" y=\"165\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">10 cm</text><text x=\"58\" y=\"85\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\" transform=\"rotate(-90 58 85)\">10 cm</text><text x=\"130\" y=\"184\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">square with perimeter 40 cm</text></svg>",
      "diagram": "",
      "topic": "Geometry: Area of a square with the same perimeter as a rectangle",
      "hint": "Find the rectangle's perimeter first."
@@ -587,7 +596,7 @@
       "6"
      ],
      "correctAnswer": "8",
-     "working": "The pairs that add to 9 are (1, 8), (2, 7), (3, 6), (4, 5), (5, 4), (6, 3), (7, 2), and (8, 1), which is 8 outcomes.",
+     "working": "Step 1: List the pairs that add to 9. The first spin can be 1 to 8, and the second spin must make the total 9. Step 2: The pairs are (1, 8), (2, 7), (3, 6), (4, 5), (5, 4), (6, 3), (7, 2), and (8, 1). Step 3: Count them: there are 8 outcomes.",
      "diagram": "",
      "topic": "Counting: Counting ordered pairs with a given sum",
      "hint": "List the pairs of spins that add to nine, remembering that order matters."
@@ -602,7 +611,7 @@
       "21"
      ],
      "correctAnswer": "25",
-     "working": "Row n has 3 + 2(n - 1) tiles. For row 12, that is 3 + 2 × 11 = 25 tiles.",
+     "working": "Step 1: Find the pattern. Row n has 3 + 2(n - 1) tiles, since each row adds 2 tiles. Step 2: For row 12, that is 3 + 2 × 11 = 3 + 22 = 25 tiles.",
      "diagram": "/diagrams/d1-set4-q9-tile-rows.svg",
      "topic": "Algebra: Later term of an arithmetic sequence",
      "hint": "Look for the rule that links the row number to the number of tiles in that row."
@@ -617,7 +626,7 @@
       "120"
      ],
      "correctAnswer": "120",
-     "working": "Let the distance be d km. The trip out takes d/60 hours and the trip back takes d/40 hours, so d/60 + d/40 = 5. That gives 5d/120 = 5, so d = 120.",
+     "working": "Step 1: Call the distance d km. The trip out takes d/60 hours and the trip back takes d/40 hours. Step 2: The two trips add to 5 hours, so d/60 + d/40 = 5. Step 3: Put both fractions over 120: 2d/120 + 3d/120 = 5d/120 = 5, so 5d = 600 and d = 120 km.",
      "diagram": "",
      "topic": "Algebra: Round-trip distance from times and speeds",
      "hint": "Write the out-and-back times in terms of the unknown distance."
@@ -632,7 +641,7 @@
       "15"
      ],
      "correctAnswer": "21",
-     "working": "The digit triples with product 24 are (1, 3, 8), (1, 4, 6), (2, 2, 6), and (2, 3, 4). The first, second, and fourth triples can be arranged in 6 ways each, and (2, 2, 6) can be arranged in 3 ways, giving 6 + 6 + 3 + 6 = 21 numbers.",
+     "working": "Step 1: Find the sets of three digits from 1 to 9 whose product is 24. They are (1, 3, 8), (1, 4, 6), (2, 2, 6), and (2, 3, 4). Step 2: Count the arrangements of each set. The sets with three different digits can be arranged in 6 ways each, and (2, 2, 6) has a repeated digit, so it can be arranged in 3 ways. Step 3: Add them: 6 + 6 + 3 + 6 = 21 numbers.",
      "diagram": "",
      "topic": "Counting: Counting numbers with a given digit product",
      "hint": "Find all the groups of three digits that multiply to twenty-four."
@@ -647,7 +656,8 @@
       "108"
      ],
      "correctAnswer": "84",
-     "working": "The bottom is 6 × 4 = 24. The two long sides are 6 × 3 = 18 each, and the two short sides are 4 × 3 = 12 each. The total is 24 + 18 + 18 + 12 + 12 = 84.",
+     "working": "Step 1: The bottom of the box is 6 × 4 = 24 square centimeters. Step 2: The two long sides are each 6 × 3 = 18, giving 36. Step 3: The two short sides are each 4 × 3 = 12, giving 24. Step 4: Add them, with no lid: 24 + 36 + 24 = 84 square centimeters.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 260\" width=\"100%\" style=\"max-width:280px\" role=\"img\"><rect x=\"80\" y=\"100\" width=\"120\" height=\"80\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"80\" y=\"40\" width=\"120\" height=\"60\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"80\" y=\"180\" width=\"120\" height=\"60\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"20\" y=\"100\" width=\"60\" height=\"80\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"200\" y=\"100\" width=\"60\" height=\"80\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><text x=\"140\" y=\"144\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">bottom 6 by 4</text><text x=\"140\" y=\"252\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">open box net: bottom plus 4 sides, no lid</text></svg>",
      "diagram": "/diagrams/d1-set4-q12-open-box.svg",
      "topic": "Geometry: Surface area of an open box",
      "hint": "Look at the diagram and add up the bottom plus all four sides, remembering there is no lid."
@@ -662,7 +672,7 @@
       "9"
      ],
      "correctAnswer": "9",
-     "working": "Work backwards: before dividing by 4, the result was 8 × 4 = 32. Before adding 5, it was 32 - 5 = 27. Before multiplying by 3, the number was 27 / 3 = 9.",
+     "working": "Step 1: Undo the last step. Before dividing by 4, the result was 8 × 4 = 32. Step 2: Undo the addition. Before adding 5, it was 32 - 5 = 27. Step 3: Undo the multiplication. Before multiplying by 3, the number was 27 / 3 = 9.",
      "diagram": "",
      "topic": "Algebra: Working backwards to find an unknown",
      "hint": "Undo the steps one at a time, starting from the final result and reversing the last operation first."
@@ -677,7 +687,8 @@
       "8"
      ],
      "correctAnswer": "5",
-     "working": "There are 4 small triangles and the 1 large triangle that contains them all, so there are 5 triangles in all.",
+     "working": "Step 1: Count the small triangles. Joining the midpoints splits the big triangle into 4 small triangles. Step 2: Count the big triangle itself, which contains all four small ones. Step 3: Add them: 4 + 1 = 5 triangles in all.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 210\" width=\"100%\" style=\"max-width:280px\" role=\"img\"><polygon points=\"140,20 40,180 240,180\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"90\" y1=\"100\" x2=\"190\" y2=\"100\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"100\" x2=\"140\" y2=\"180\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"190\" y1=\"100\" x2=\"140\" y2=\"180\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><text x=\"140\" y=\"202\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">4 small triangles inside 1 big triangle</text></svg>",
      "diagram": "/diagrams/d1-set4-q14-four-triangles.svg",
      "topic": "Geometry: Counting triangles in a figure",
      "hint": "Count the small triangles in the diagram first."
@@ -692,7 +703,7 @@
       "11"
      ],
      "correctAnswer": "20",
-     "working": "The digit 3 appears 10 times in the units place, in 3, 13, 23, 33, 43, 53, 63, 73, 83, and 93, and 10 times in the tens place, in 30 through 39, for 20 times in all.",
+     "working": "Step 1: Count the 3s in the units place. They appear in 3, 13, 23, 33, 43, 53, 63, 73, 83, and 93, which is 10 times. Step 2: Count the 3s in the tens place. They appear in 30 through 39, which is 10 times. Step 3: Add them: 10 + 10 = 20 times.",
      "diagram": "",
      "topic": "Counting: Counting occurrences of a digit",
      "hint": "Count the threes in the units place first."
@@ -713,7 +724,7 @@
       "32"
      ],
      "correctAnswer": "36",
-     "working": "The 3 boxes hold 3 × 8 = 24 crayons and the 2 boxes hold 2 × 6 = 12 crayons, for 24 + 12 = 36 in all.",
+     "working": "Step 1: The 3 boxes hold 3 × 8 = 24 crayons. Step 2: The 2 boxes hold 2 × 6 = 12 crayons. Step 3: Add them: 24 + 12 = 36 crayons in all.",
      "diagram": "",
      "topic": "Arithmetic: Multiplication and addition across groups",
      "hint": "Work out the crayons in the three boxes of eight first."
@@ -728,7 +739,7 @@
       "3:10"
      ],
      "correctAnswer": "3:20",
-     "working": "45 minutes after 2:15 is 3:00, and 20 more minutes makes 3:20.",
+     "working": "Step 1: The cake finishes baking 45 minutes after 2:15, which is 3:00. Step 2: It cools for 20 more minutes, so it is ready at 3:20.",
      "diagram": "",
      "topic": "Arithmetic: Elapsed time",
      "hint": "Add the baking time and the cooling time together."
@@ -743,7 +754,7 @@
       "30"
      ],
      "correctAnswer": "24",
-     "working": "There are 12 dogs, 9 cats, and 3 rabbits, for 12 + 9 + 3 = 24 in all.",
+     "working": "Step 1: Read the graph. There are 12 dogs, 9 cats, and 3 rabbits. Step 2: Add them: 12 + 9 + 3 = 24 animals in all.",
      "diagram": "/diagrams/d1-set5-q3-pet-bar-graph.svg",
      "topic": "Arithmetic: Adding values from a bar graph",
      "hint": "Read the height of each bar in the graph to find how many of each pet there are."
@@ -758,7 +769,7 @@
       "11:20"
      ],
      "correctAnswer": "11:20",
-     "working": "The train leaves at 9:55 and the trip takes 1 hour 25 minutes, so it arrives at 11:20.",
+     "working": "Step 1: The train leaves 15 minutes late, so it leaves at 9:40 + 15 minutes = 9:55. Step 2: The trip takes 1 hour 25 minutes. One hour after 9:55 is 10:55, and 25 more minutes makes 11:20.",
      "diagram": "",
      "topic": "Arithmetic: Elapsed time with a delayed start",
      "hint": "Find the actual departure time first."
@@ -773,7 +784,7 @@
       "11"
      ],
      "correctAnswer": "12",
-     "working": "Undo the steps: 31 - 7 = 24, and 24 / 2 = 12.",
+     "working": "Step 1: Undo the addition. Before 7 was added, the result was 31 - 7 = 24. Step 2: Undo the doubling: 24 / 2 = 12.",
      "diagram": "",
      "topic": "Algebra: Working backwards to find an unknown",
      "hint": "Undo the steps in reverse, starting by taking away the number that was added last."
@@ -788,7 +799,7 @@
       "30"
      ],
      "correctAnswer": "36",
-     "working": "14 notebooks are 3 packs of 4 plus 2 singles. The packs cost 3 × 10 = 30 dollars and the singles cost 2 × 3 = 6 dollars, for 36 dollars in all.",
+     "working": "Step 1: Work out how many packs fit in 14 notebooks. 14 = 3 × 4 + 2, so Mia buys 3 packs of 4 and 2 singles. Step 2: The packs cost 3 × $10 = $30 and the singles cost 2 × $3 = $6. Step 3: Add them: $30 + $6 = $36.",
      "diagram": "",
      "topic": "Arithmetic: Cost with packs and singles",
      "hint": "Use as many packs of four as fit into fourteen."
@@ -803,7 +814,8 @@
       "150"
      ],
      "correctAnswer": "300",
-     "working": "The perimeter is 2 × (18 + 12) = 60 meters, and 60 × 5 = 300 dollars.",
+     "working": "Step 1: Find the perimeter of the playground: 2 × (18 + 12) = 2 × 30 = 60 meters. Step 2: The fence costs $5 per meter, so it costs 60 × $5 = $300.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 190\" width=\"100%\" style=\"max-width:260px\" role=\"img\"><rect x=\"40\" y=\"25\" width=\"180\" height=\"120\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"130\" y=\"165\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">18 m</text><text x=\"28\" y=\"85\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\" transform=\"rotate(-90 28 85)\">12 m</text><text x=\"130\" y=\"184\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">fence all the way around, $5 per meter</text></svg>",
      "diagram": "",
      "topic": "Geometry: Fencing cost from a rectangle's perimeter",
      "hint": "Find the distance all the way around the playground first."
@@ -818,7 +830,7 @@
       "19"
      ],
      "correctAnswer": "19",
-     "working": "The tickets cost 2 × 8 + 3 × 5 = 16 + 15 = 31 dollars, so the change is 50 - 31 = 19 dollars.",
+     "working": "Step 1: Work out the cost of the tickets. Two adult tickets cost 2 × $8 = $16 and three child tickets cost 3 × $5 = $15, for $16 + $15 = $31 in all. Step 2: Work out the change from $50: $50 - $31 = $19.",
      "diagram": "",
      "topic": "Arithmetic: Finding change after a purchase",
      "hint": "Work out the total cost of all the tickets first."
@@ -833,7 +845,7 @@
       "483"
      ],
      "correctAnswer": "384",
-     "working": "Let the third digit be x. Then the second digit is 2x, and 3 + 2x + x = 15, so 3x = 12 and x = 4. The digits are 3, 8, and 4, so the code is 384.",
+     "working": "Step 1: Call the third digit x. Then the second digit is 2x, and the first digit is 3. Step 2: The digits add to 15, so 3 + 2x + x = 15, which gives 3x = 12 and x = 4. Step 3: The digits are 3, 8, and 4, so the code is 384.",
      "diagram": "",
      "topic": "Algebra: Finding a number from digit clues",
      "hint": "Let the third digit be the unknown."
@@ -848,7 +860,8 @@
       "9"
      ],
      "correctAnswer": "20",
-     "working": "The robot must make 3 moves right and 3 moves up in some order, which is 6 moves in all. The number of orders is 6! / (3! × 3!) = 20.",
+     "working": "Step 1: Count the moves. The robot must make 3 moves right and 3 moves up, which is 6 moves in all. Step 2: A route is decided by choosing which 3 of the 6 moves are right moves. The number of ways is 6! / (3! × 3!) = 720 / 36 = 20 routes.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 168 178\" width=\"100%\" style=\"max-width:168px\" role=\"img\"><rect x=\"30\" y=\"25\" width=\"108\" height=\"108\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"66\" y1=\"25\" x2=\"66\" y2=\"133\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"102\" y1=\"25\" x2=\"102\" y2=\"133\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"61\" x2=\"138\" y2=\"61\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"97\" x2=\"138\" y2=\"97\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><text x=\"84\" y=\"172\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">3 moves right and 3 moves up</text></svg>",
      "diagram": "/diagrams/d1-set5-q10-street-grid.svg",
      "topic": "Counting: Lattice paths with right and up moves",
      "hint": "Count how many moves right and up the robot must make."
@@ -863,7 +876,7 @@
       "15"
      ],
      "correctAnswer": "10",
-     "working": "There are 15 multiples of 4 up to 60. A number is both a multiple of 4 and of 6 exactly when it is a multiple of 12, and there are 5 of those. So 15 - 5 = 10 circled numbers are not crossed out.",
+     "working": "Step 1: Count the multiples of 4 up to 60. Since 60 / 4 = 15, there are 15 of them. Step 2: A number is a multiple of both 4 and 6 exactly when it is a multiple of their least common multiple, 12. There are 60 / 12 = 5 of those. Step 3: Take the crossed-out ones away: 15 - 5 = 10 circled numbers are not crossed out.",
      "diagram": "",
      "topic": "Number Theory: Counting multiples using the LCM",
      "hint": "A number is circled and crossed out exactly when it is a multiple of both four and six."
@@ -878,7 +891,8 @@
       "84"
      ],
      "correctAnswer": "84",
-     "working": "The big rectangle has area 12 × 8 = 96 and the pond has area 4 × 3 = 12, so the garden has area 96 - 12 = 84 square meters.",
+     "working": "Step 1: Find the area of the big rectangle: 12 × 8 = 96 square meters. Step 2: Find the area of the pond: 4 × 3 = 12 square meters. Step 3: Take the pond away: 96 - 12 = 84 square meters.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 200\" width=\"100%\" style=\"max-width:280px\" role=\"img\"><rect x=\"44\" y=\"26\" width=\"192\" height=\"128\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"44\" y=\"26\" width=\"64\" height=\"48\" fill=\"#d3d3d3\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><text x=\"76\" y=\"54\" text-anchor=\"middle\" font-size=\"11\" font-family=\"sans-serif\" fill=\"#1e3a5f\">pond</text><text x=\"140\" y=\"176\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">12 m</text><text x=\"28\" y=\"90\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\" transform=\"rotate(-90 28 90)\">8 m</text></svg>",
      "diagram": "/diagrams/d1-set5-q12-notched-rectangle.svg",
      "topic": "Geometry: Area of a rectangle with a piece cut out",
      "hint": "Find the area of the big rectangle first."
@@ -893,7 +907,7 @@
       "13"
      ],
      "correctAnswer": "41",
-     "working": "There are 36 equally likely pairs. The pairs adding to 8 are (2, 6), (3, 5), (4, 4), (5, 3), and (6, 2), which is 5 pairs. The probability is 5/36, so m + n = 5 + 36 = 41.",
+     "working": "Step 1: Count all the outcomes. Each die has 6 faces, so there are 6 × 6 = 36 equally likely pairs. Step 2: List the pairs that add to 8: (2, 6), (3, 5), (4, 4), (5, 3), and (6, 2). That is 5 pairs. Step 3: The probability is 5/36, so m = 5 and n = 36, and m + n = 5 + 36 = 41.",
      "diagram": "",
      "topic": "Counting: Probability of a dice sum",
      "hint": "List all the pairs of dice that add to eight."
@@ -908,7 +922,7 @@
       "15"
      ],
      "correctAnswer": "21",
-     "working": "The sets of three digits from 1 to 9 with product 36 are {1, 4, 9}, {1, 6, 6}, {2, 2, 9}, {2, 3, 6}, and {3, 3, 4}. Their arrangements give 6 + 3 + 3 + 6 + 3 = 21 numbers.",
+     "working": "Step 1: Find the sets of three digits from 1 to 9 whose product is 36. They are {1, 4, 9}, {1, 6, 6}, {2, 2, 9}, {2, 3, 6}, and {3, 3, 4}. Step 2: Count the arrangements of each set. The sets with three different digits give 6 arrangements each, and the sets with a repeated digit give 3 each. Step 3: Add them: 6 + 3 + 3 + 6 + 3 = 21 numbers.",
      "diagram": "",
      "topic": "Counting: Counting numbers with a given digit product",
      "hint": "Find every set of three digits that multiply to thirty-six."
@@ -923,7 +937,7 @@
       "953"
      ],
      "correctAnswer": "968",
-     "working": "Numbers leaving remainder 2 when divided by 7 are 2, 9, 16, 23, 30, and so on. The first one that also leaves remainder 3 when divided by 5 is 23, and numbers with both properties repeat every 35. The largest one below 1000 is 23 + 35 × 27 = 968.",
+     "working": "Step 1: List the numbers that leave remainder 2 when divided by 7: 2, 9, 16, 23, 30, and so on. Step 2: Find the first one that also leaves remainder 3 when divided by 5. Checking them, 23 is the first: 23 divided by 5 is 4 remainder 3. Step 3: Numbers with both properties repeat every 35, which is the least common multiple of 7 and 5. Step 4: The largest one below 1000 is 23 + 35 × 27 = 23 + 945 = 968.",
      "diagram": "",
      "topic": "Number Theory: Finding a number from given remainders",
      "hint": "Find the smallest number that works."
@@ -944,7 +958,7 @@
       "43"
      ],
      "correctAnswer": "47",
-     "working": "The 5 tanks hold 5 × 7 = 35 fish and the 3 tanks hold 3 × 4 = 12 fish, for 35 + 12 = 47 in all.",
+     "working": "Step 1: The 5 tanks hold 5 × 7 = 35 fish. Step 2: The 3 tanks hold 3 × 4 = 12 fish. Step 3: Add them: 35 + 12 = 47 fish in all.",
      "diagram": "",
      "topic": "Arithmetic: Multiplication and addition across groups",
      "hint": "Work out the fish in the five tanks of seven first."
@@ -959,7 +973,7 @@
       "28"
      ],
      "correctAnswer": "21",
-     "working": "The full rows hold 5 × 4 = 20 people, plus 7 more, so 27 seats are taken. That leaves 48 - 27 = 21 empty seats.",
+     "working": "Step 1: Count the taken seats. Five full rows hold 5 × 4 = 20 seats, plus 7 other seats, so 20 + 7 = 27 seats are taken. Step 2: Take them away from the total: 48 - 27 = 21 empty seats.",
      "diagram": "",
      "topic": "Arithmetic: Finding what is left by subtraction",
      "hint": "Find how many seats are taken first."
@@ -974,7 +988,8 @@
       "48"
      ],
      "correctAnswer": "48",
-     "working": "The perimeter is 2 × (15 + 9) = 48 cm.",
+     "working": "Step 1: The perimeter is the distance all the way around: two lengths and two widths. Step 2: Add them: 15 + 9 + 15 + 9 = 48 cm. That is the same as 2 × (15 + 9) = 48 cm.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 190\" width=\"100%\" style=\"max-width:260px\" role=\"img\"><rect x=\"40\" y=\"25\" width=\"180\" height=\"108\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"130\" y=\"153\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">15 cm</text><text x=\"28\" y=\"79\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\" transform=\"rotate(-90 28 79)\">9 cm</text><text x=\"130\" y=\"184\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">perimeter: two lengths and two widths</text></svg>",
      "diagram": "/diagrams/d1-set6-q3-rectangle.svg",
      "topic": "Geometry: Perimeter of a rectangle",
      "hint": "Add the length and the width of the rectangle."
@@ -989,7 +1004,7 @@
       "66"
      ],
      "correctAnswer": "78",
-     "working": "Tuesday she reads 2 × 18 = 36 pages and Wednesday she reads 36 - 12 = 24 pages, for 18 + 36 + 24 = 78 pages in all.",
+     "working": "Step 1: Monday she reads 18 pages. Step 2: Tuesday she reads twice as many: 2 × 18 = 36 pages. Step 3: Wednesday she reads 12 fewer than Tuesday: 36 - 12 = 24 pages. Step 4: Add all three days: 18 + 36 + 24 = 78 pages.",
      "diagram": "",
      "topic": "Arithmetic: Multiplication and addition with dependent amounts",
      "hint": "Work out how many pages Sara reads on Tuesday."
@@ -1004,7 +1019,7 @@
       "7"
      ],
      "correctAnswer": "9",
-     "working": "Undo the steps: 40 + 14 = 54, and 54 / 6 = 9.",
+     "working": "Step 1: Undo the subtraction. Before 14 was taken away, the result was 40 + 14 = 54. Step 2: Undo the multiplication: 54 / 6 = 9.",
      "diagram": "",
      "topic": "Algebra: Working backwards to find an unknown",
      "hint": "Undo the last step first by adding back what was taken away."
@@ -1019,7 +1034,8 @@
       "20"
      ],
      "correctAnswer": "20",
-     "working": "The triangle has a base of 10 units and a height of 4 units, so its area is 10 × 4 / 2 = 20.",
+     "working": "Step 1: Read the base and height from the grid. The base is 10 units and the height is 4 units. Step 2: The area of a triangle is base × height / 2, so the area is 10 × 4 / 2 = 20.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 135\" width=\"100%\" style=\"max-width:260px\" role=\"img\"><line x1=\"30\" y1=\"25\" x2=\"30\" y2=\"105\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"50\" y1=\"25\" x2=\"50\" y2=\"105\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"70\" y1=\"25\" x2=\"70\" y2=\"105\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"90\" y1=\"25\" x2=\"90\" y2=\"105\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"110\" y1=\"25\" x2=\"110\" y2=\"105\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"130\" y1=\"25\" x2=\"130\" y2=\"105\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"150\" y1=\"25\" x2=\"150\" y2=\"105\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"170\" y1=\"25\" x2=\"170\" y2=\"105\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"190\" y1=\"25\" x2=\"190\" y2=\"105\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"210\" y1=\"25\" x2=\"210\" y2=\"105\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"230\" y1=\"25\" x2=\"230\" y2=\"105\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"30\" y1=\"25\" x2=\"230\" y2=\"25\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"30\" y1=\"45\" x2=\"230\" y2=\"45\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"30\" y1=\"65\" x2=\"230\" y2=\"65\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"30\" y1=\"85\" x2=\"230\" y2=\"85\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"30\" y1=\"105\" x2=\"230\" y2=\"105\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><polygon points=\"30,105 230,105 130,25\" fill=\"rgba(163,230,53,0.45)\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"130\" y=\"129\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">base 10 units, height 4 units</text></svg>",
      "diagram": "/diagrams/d1-set6-q6-triangle-grid.svg",
      "topic": "Geometry: Area of a triangle on a grid",
      "hint": "Look at the diagram to spot the triangle's base and its height on the grid."
@@ -1034,7 +1050,7 @@
       "60"
      ],
      "correctAnswer": "70",
-     "working": "Grade 3 has 3/8 × 240 = 90 students and grade 4 has 1/3 × 240 = 80 students, so grade 5 has 240 - 90 - 80 = 70 students.",
+     "working": "Step 1: Grade 3 has 3/8 of 240 students, which is 3 × 240 / 8 = 90 students. Step 2: Grade 4 has 1/3 of 240, which is 240 / 3 = 80 students. Step 3: The rest are in grade 5: 240 - 90 - 80 = 70 students.",
      "diagram": "",
      "topic": "Fractions: Finding the remaining part of a whole",
      "hint": "Work out how many students are in grade three."
@@ -1049,7 +1065,7 @@
       "6"
      ],
      "correctAnswer": "5",
-     "working": "If all 8 packs were packs of 6, she would have 48 pencils. She has 20 more, and each pack of 10 adds 4 pencils, so she has 20 / 4 = 5 packs of 10.",
+     "working": "Step 1: Imagine all 8 packs were packs of 6. That would be 8 × 6 = 48 pencils. Step 2: Mia really has 68 pencils, which is 68 - 48 = 20 more. Step 3: Each pack of 10 has 4 more pencils than a pack of 6, so the number of packs of 10 is 20 / 4 = 5.",
      "diagram": "",
      "topic": "Algebra: Solving a pack mixture problem",
      "hint": "Imagine all eight packs were the smaller kind."
@@ -1064,7 +1080,8 @@
       "144"
      ],
      "correctAnswer": "144",
-     "working": "The side of the square is 9 meters, since 9 × 9 = 81. The perimeter is 4 × 9 = 36 meters, and 36 × 4 = 144 dollars.",
+     "working": "Step 1: Find the side of the square. Its area is 81, and 9 × 9 = 81, so each side is 9 meters. Step 2: Find the perimeter: 4 × 9 = 36 meters. Step 3: The fence costs $4 per meter, so it costs 36 × $4 = $144.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 190\" width=\"100%\" style=\"max-width:260px\" role=\"img\"><rect x=\"70\" y=\"25\" width=\"120\" height=\"120\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"130\" y=\"165\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">9 m</text><text x=\"58\" y=\"85\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\" transform=\"rotate(-90 58 85)\">9 m</text><text x=\"130\" y=\"184\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">area 81 square meters, $4 per meter</text></svg>",
      "diagram": "",
      "topic": "Geometry: Fencing cost from a square's area",
      "hint": "Find the side of the square from its area first."
@@ -1079,7 +1096,7 @@
       "90"
      ],
      "correctAnswer": "95",
-     "working": "From 3:25 to 4:00 is 35 minutes and from 4:00 to 5:00 is 60 minutes, for 35 + 60 = 95 minutes.",
+     "working": "Step 1: From 3:25 to 4:00 is 35 minutes. Step 2: From 4:00 to 5:00 is 60 minutes. Step 3: Add them: 35 + 60 = 95 minutes.",
      "diagram": "",
      "topic": "Arithmetic: Elapsed time",
      "hint": "Count forward to the next whole hour first."
@@ -1094,7 +1111,7 @@
       "7"
      ],
      "correctAnswer": "4",
-     "working": "The worst luck is taking one marble of each color, which is 3 marbles. The next marble must match one of those colors, so 4 marbles are enough to be sure.",
+     "working": "Step 1: Think about the worst luck. Mia could take one red, one blue, and one green marble, which is 3 marbles with no match. Step 2: The next marble she takes must be red, blue, or green, so it must match one she already has. Step 3: So 4 marbles are enough to be sure of 2 of the same color.",
      "diagram": "",
      "topic": "Counting: Pigeonhole principle",
      "hint": "Think about the unluckiest draws and how many marbles you could take without ever getting a matching pair."
@@ -1109,7 +1126,7 @@
       "14"
      ],
      "correctAnswer": "20",
-     "working": "The sum of 1 through n is n(n + 1) / 2. For n = 20 this is 20 × 21 / 2 = 210.",
+     "working": "Step 1: The sum of 1 through n is n(n + 1) / 2, so n(n + 1) = 420. Step 2: Find two whole numbers next to each other that multiply to 420. Since 20 × 21 = 420, n = 20.",
      "diagram": "",
      "topic": "Number Theory: Finding n from a triangular number sum",
      "hint": "The numbers add up in a neat pattern, so look for the triangular number that matches the total."
@@ -1124,7 +1141,8 @@
       "36"
      ],
      "correctAnswer": "36",
-     "working": "A rectangle is chosen by picking 2 of the 4 horizontal lines and 2 of the 4 vertical lines. There are 6 ways to pick each pair, so there are 6 × 6 = 36 rectangles.",
+     "working": "Step 1: A rectangle is picked by choosing its top and bottom edges and its left and right edges. Step 2: The grid has 4 horizontal lines, so there are 4 × 3 / 2 = 6 ways to pick the top and bottom. Step 3: It also has 4 vertical lines, so there are 6 ways to pick the left and right. Step 4: Multiply: 6 × 6 = 36 rectangles.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 168 178\" width=\"100%\" style=\"max-width:168px\" role=\"img\"><rect x=\"30\" y=\"25\" width=\"108\" height=\"108\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"66\" y1=\"25\" x2=\"66\" y2=\"133\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"102\" y1=\"25\" x2=\"102\" y2=\"133\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"61\" x2=\"138\" y2=\"61\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"97\" x2=\"138\" y2=\"97\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><text x=\"84\" y=\"172\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">3 by 3 grid: 4 lines each way</text></svg>",
      "diagram": "/diagrams/d1-set6-q13-grid-3x3.svg",
      "topic": "Counting: Counting rectangles in a grid",
      "hint": "A rectangle is picked by choosing two horizontal lines and two vertical lines, so count the choices for each."
@@ -1139,7 +1157,7 @@
       "73"
      ],
      "correctAnswer": "63",
-     "working": "Let the tens digit be a. Then 10a + 3 = 7(a + 3), so 3a = 18 and a = 6. The number is 63, and indeed 6 + 3 = 9 and 7 × 9 = 63.",
+     "working": "Step 1: Call the tens digit a. The number is 10a + 3, and the sum of its digits is a + 3. Step 2: The number is 7 times the digit sum, so 10a + 3 = 7(a + 3). Step 3: Solve it: 10a + 3 = 7a + 21, so 3a = 18 and a = 6. The number is 63. Step 4: Check: 6 + 3 = 9, and 7 × 9 = 63.",
      "diagram": "",
      "topic": "Algebra: Finding a number from digit-sum clues",
      "hint": "Write the number in terms of its tens digit."
@@ -1154,7 +1172,7 @@
       "4530"
      ],
      "correctAnswer": "4536",
-     "working": "The first digit has 9 choices (1 to 9), the second has 9 choices (any digit except the first), the third has 8, and the fourth has 7, for 9 × 9 × 8 × 7 = 4536 codes.",
+     "working": "Step 1: Pick the first digit. It cannot be zero, so there are 9 choices, 1 to 9. Step 2: Pick the second digit. It can be any digit except the first, so there are 9 choices. Step 3: Pick the third digit: 8 choices are left. Step 4: Pick the fourth digit: 7 choices are left. Step 5: Multiply: 9 × 9 × 8 × 7 = 4536 codes.",
      "diagram": "",
      "topic": "Counting: Counting codes with no repeated digits",
      "hint": "Count the choices for each digit in turn, remembering the first digit cannot be zero and no digit repeats."
@@ -1175,7 +1193,7 @@
       "12"
      ],
      "correctAnswer": "10",
-     "working": "The cookies fill 24 / 6 = 4 boxes and the muffins fill 30 / 5 = 6 boxes, for 4 + 6 = 10 boxes in all.",
+     "working": "Step 1: The cookies fill 24 / 6 = 4 boxes. Step 2: The muffins fill 30 / 5 = 6 boxes. Step 3: Add them: 4 + 6 = 10 boxes in all.",
      "diagram": "",
      "topic": "Arithmetic: Division into equal groups and addition",
      "hint": "Work out how many boxes the cookies fill."
@@ -1190,7 +1208,7 @@
       "400"
      ],
      "correctAnswer": "450",
-     "working": "The speed is 180 / 2 = 90 km per hour, so in 5 hours it travels 5 × 90 = 450 km.",
+     "working": "Step 1: Find the speed. The train travels 180 km in 2 hours, so its speed is 180 / 2 = 90 km per hour. Step 2: At that speed, in 5 hours it travels 5 × 90 = 450 km.",
      "diagram": "",
      "topic": "Arithmetic: Unit rate and scaling",
      "hint": "Find how far the train goes in a single hour."
@@ -1205,7 +1223,8 @@
       "264"
      ],
      "correctAnswer": "264",
-     "working": "The lawn has area 20 × 14 = 280 and the flower bed has area 4 × 4 = 16, so the lawn left has area 280 - 16 = 264 square meters.",
+     "working": "Step 1: Find the area of the lawn: 20 × 14 = 280 square meters. Step 2: Find the area of the flower bed: 4 × 4 = 16 square meters. Step 3: Take the bed away: 280 - 16 = 264 square meters.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 200\" width=\"100%\" style=\"max-width:280px\" role=\"img\"><rect x=\"40\" y=\"20\" width=\"200\" height=\"140\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"40\" y=\"20\" width=\"40\" height=\"40\" fill=\"#d3d3d3\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><text x=\"140\" y=\"182\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">20 m</text><text x=\"24\" y=\"90\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\" transform=\"rotate(-90 24 90)\">14 m</text><text x=\"140\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">flower bed 4 m by 4 m</text></svg>",
      "diagram": "/diagrams/d1-set7-q3-lawn.svg",
      "topic": "Geometry: Area of a rectangle minus a square",
      "hint": "Find the area of the whole lawn."
@@ -1220,7 +1239,7 @@
       "117"
      ],
      "correctAnswer": "109",
-     "working": "The number is 8 × 13 + 5 = 104 + 5 = 109.",
+     "working": "Step 1: The number is 8 times the quotient, plus the remainder. Step 2: 8 × 13 = 104, and 104 + 5 = 109.",
      "diagram": "",
      "topic": "Arithmetic: Reconstructing a dividend from quotient and remainder",
      "hint": "Think about what division with a remainder really means."
@@ -1235,7 +1254,7 @@
       "21"
      ],
      "correctAnswer": "26",
-     "working": "The players scored 6, 4, 8, 3, and 5 goals, for 6 + 4 + 8 + 3 + 5 = 26 goals in all.",
+     "working": "Step 1: Read the five numbers from the graph: 6, 4, 8, 3, and 5 goals. Step 2: Add them: 6 + 4 + 8 + 3 + 5 = 26 goals in all.",
      "diagram": "/diagrams/d1-set7-q5-goals-bar-graph.svg",
      "topic": "Arithmetic: Adding values from a bar graph",
      "hint": "Read each player's bar height carefully from the graph."
@@ -1250,7 +1269,7 @@
       "21"
      ],
      "correctAnswer": "15",
-     "working": "Soccer has 36 / 4 = 9 students and basketball has 36 / 3 = 12 students, so 36 - 9 - 12 = 15 students play neither sport.",
+     "working": "Step 1: Soccer has 36 / 4 = 9 students. Step 2: Basketball has 36 / 3 = 12 students. Step 3: Take them away from the class: 36 - 9 - 12 = 15 students play neither sport.",
      "diagram": "",
      "topic": "Fractions: Finding the remaining fraction of a whole",
      "hint": "Work out how many students play soccer."
@@ -1265,7 +1284,7 @@
       "27"
      ],
      "correctAnswer": "27",
-     "working": "The box holds 3 × 12 = 36 chocolates. Ana eats 36 / 4 = 9 of them, leaving 36 - 9 = 27.",
+     "working": "Step 1: Count all the chocolates: 3 layers × 12 = 36 chocolates. Step 2: Ana eats 1/4 of them, which is 36 / 4 = 9 chocolates. Step 3: Take them away: 36 - 9 = 27 chocolates are left.",
      "diagram": "",
      "topic": "Fractions: Finding the fraction of a quantity remaining",
      "hint": "Count every chocolate in the box."
@@ -1280,7 +1299,7 @@
       "30"
      ],
      "correctAnswer": "32",
-     "working": "Her savings grow by $3 each week, so in week 10 she saves 5 + 9 × 3 = 5 + 27 = 32 dollars.",
+     "working": "Step 1: Count the steps from week 1 to week 10. That is 9 steps. Step 2: Each step adds $3, so her savings grow by 9 × $3 = $27. Step 3: Add that to the week 1 amount: $5 + $27 = $32 in week 10.",
      "diagram": "",
      "topic": "Algebra: Later term of an arithmetic sequence",
      "hint": "Look for how much the weekly amount grows each time."
@@ -1295,7 +1314,8 @@
       "10"
      ],
      "correctAnswer": "6",
-     "working": "The square has perimeter 4 × 10 = 40, so the rectangle also has perimeter 40. Then 2 × (14 + width) = 40, so the width is 6.",
+     "working": "Step 1: Find the square's perimeter: 4 × 10 = 40. The rectangle has the same perimeter, 40. Step 2: Half the rectangle's perimeter is its length plus its width, so 14 + width = 20. Step 3: The width is 20 - 14 = 6.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"100%\" style=\"max-width:300px\" role=\"img\"><rect x=\"30\" y=\"50\" width=\"90\" height=\"90\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"75\" y=\"160\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">square, side 10</text><rect x=\"170\" y=\"70\" width=\"110\" height=\"50\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"225\" y=\"140\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">rectangle 14 by 6</text></svg>",
      "diagram": "",
      "topic": "Geometry: Rectangle side length from a shared perimeter",
      "hint": "Use the square to find the shared perimeter."
@@ -1310,7 +1330,7 @@
       "3"
      ],
      "correctAnswer": "3",
-     "working": "The prime numbers from 1 to 8 are 2, 3, 5, and 7, which is 4 of the 8 sections. The probability is 4/8 = 1/2, so m + n = 1 + 2 = 3.",
+     "working": "Step 1: List the prime numbers from 1 to 8: 2, 3, 5, and 7. That is 4 of the 8 sections. Step 2: The probability is 4/8 = 1/2, so m = 1 and n = 2, and m + n = 1 + 2 = 3.",
      "diagram": "",
      "topic": "Counting: Probability of landing on a prime number",
      "hint": "List which numbers on the spinner are prime."
@@ -1325,7 +1345,7 @@
       "33"
      ],
      "correctAnswer": "25",
-     "working": "There are 33 multiples of 6 up to 200. A number is a multiple of both 6 and 8 exactly when it is a multiple of 24, and there are 8 of those. So 33 - 8 = 25 numbers are divisible by 6 but not by 8.",
+     "working": "Step 1: Count the multiples of 6 up to 200. Since 200 / 6 = 33 with a remainder, there are 33 of them. Step 2: A number is a multiple of both 6 and 8 exactly when it is a multiple of 24, their least common multiple. There are 200 / 24 = 8 of those. Step 3: Take them away: 33 - 8 = 25 numbers.",
      "diagram": "",
      "topic": "Number Theory: Counting multiples with an exclusion",
      "hint": "Count the multiples of 6 up to 200."
@@ -1340,7 +1360,8 @@
       "36"
      ],
      "correctAnswer": "66",
-     "working": "The rectangle has area 12 × 8 = 96 and the triangle has area 12 × 5 / 2 = 30, so the part outside the triangle has area 96 - 30 = 66.",
+     "working": "Step 1: Find the area of the rectangle: 12 × 8 = 96. Step 2: Find the area of the triangle: base × height / 2 = 12 × 5 / 2 = 30. Step 3: Take the triangle away: 96 - 30 = 66.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 200\" width=\"100%\" style=\"max-width:280px\" role=\"img\"><rect x=\"44\" y=\"26\" width=\"192\" height=\"128\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><polygon points=\"44,154 236,154 140,74\" fill=\"rgba(163,230,53,0.5)\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"140\" y=\"176\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">12</text><text x=\"28\" y=\"90\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\" transform=\"rotate(-90 28 90)\">8</text><text x=\"150\" y=\"120\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">height 5</text></svg>",
      "diagram": "/diagrams/d1-set7-q12-triangle-rectangle.svg",
      "topic": "Geometry: Area of a rectangle outside a triangle",
      "hint": "Find the area of the whole rectangle."
@@ -1355,7 +1376,7 @@
       "121"
      ],
      "correctAnswer": "161",
-     "working": "Three-digit palindromes in order are 101, 111, 121, 131, 141, 151, 161, and so on. None of 101, 111, 121, 131, 141, or 151 is divisible by 7, but 161 = 7 × 23, so 161 is the smallest.",
+     "working": "Step 1: List the three-digit palindromes in order: 101, 111, 121, 131, 141, 151, 161, and so on. Step 2: Check each one for divisibility by 7. None of 101, 111, 121, 131, 141, or 151 is divisible by 7. Step 3: The next one, 161, is 7 × 23, so 161 is the smallest.",
      "diagram": "",
      "topic": "Number Theory: Smallest palindrome with a divisibility condition",
      "hint": "Try the three-digit palindromes in increasing order and test each one for divisibility by seven."
@@ -1370,7 +1391,8 @@
       "24"
      ],
      "correctAnswer": "24",
-     "working": "A small cube has paint on exactly one face when it sits in the middle of a face of the big cube, not on an edge. Each face has a 2 by 2 block of 4 such cubes, and there are 6 faces, for 6 × 4 = 24 cubes.",
+     "working": "Step 1: A small cube has paint on exactly one face when it sits in the middle of a face of the big cube, not on an edge or a corner. Step 2: On each face, those cubes form a 2 by 2 block, which is 4 cubes. Step 3: The big cube has 6 faces, so there are 6 × 4 = 24 cubes.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 204 214\" width=\"100%\" style=\"max-width:204px\" role=\"img\"><rect x=\"30\" y=\"25\" width=\"144\" height=\"144\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"66\" y1=\"25\" x2=\"66\" y2=\"169\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"102\" y1=\"25\" x2=\"102\" y2=\"169\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"138\" y1=\"25\" x2=\"138\" y2=\"169\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"61\" x2=\"174\" y2=\"61\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"97\" x2=\"174\" y2=\"97\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"133\" x2=\"174\" y2=\"133\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"66\" y=\"97\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"102\" y=\"61\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"102\" y=\"97\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"66\" y=\"61\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><text x=\"102\" y=\"208\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">one face: middle 2 by 2 block has paint on one face</text></svg>",
      "diagram": "",
      "topic": "Geometry: Painted cubes with a single painted face",
      "hint": "Picture where a small cube must sit to show paint on just one side."
@@ -1385,7 +1407,7 @@
       "41"
      ],
      "correctAnswer": "51",
-     "working": "The perfect squares up to 40 are 1, 4, 9, 16, 25, and 36, which is 6 numbers. The multiples of 7 are 7, 14, 21, 28, and 35, which is 5 numbers. No number is both, so 11 of the 40 cards work. The probability is 11/40, so m + n = 11 + 40 = 51.",
+     "working": "Step 1: List the perfect squares up to 40: 1, 4, 9, 16, 25, and 36. That is 6 numbers. Step 2: List the multiples of 7 up to 40: 7, 14, 21, 28, and 35. That is 5 numbers. Step 3: No number is in both lists, so 6 + 5 = 11 of the 40 cards work. The probability is 11/40, so m + n = 11 + 40 = 51.",
      "diagram": "",
      "topic": "Counting: Probability of a perfect square or a multiple",
      "hint": "List the perfect squares from 1 to 40."
@@ -1406,7 +1428,7 @@
       "30"
      ],
      "correctAnswer": "38",
-     "working": "The kites cost 3 × 6 = 18 dollars and the balls cost 5 × 4 = 20 dollars, for 18 + 20 = 38 dollars in all.",
+     "working": "Step 1: The kites cost 3 × $6 = $18. Step 2: The balls cost 5 × $4 = $20. Step 3: Add them: $18 + $20 = $38.",
      "diagram": "",
      "topic": "Arithmetic: Multiplication and addition for total cost",
      "hint": "Work out what the 3 kites cost."
@@ -1421,7 +1443,7 @@
       "12"
      ],
      "correctAnswer": "17",
-     "working": "At first each shelf holds 96 / 8 = 12 books, and adding 5 more makes 12 + 5 = 17 books per shelf.",
+     "working": "Step 1: At first each shelf holds 96 / 8 = 12 books. Step 2: Adding 5 more makes 12 + 5 = 17 books per shelf.",
      "diagram": "",
      "topic": "Arithmetic: Division into equal shares and addition",
      "hint": "Share the 96 books equally among the 8 shelves."
@@ -1436,7 +1458,7 @@
       "250"
      ],
      "correctAnswer": "250",
-     "working": "Maya swims 6 + 4 = 10 lengths, and 10 × 25 = 250 meters.",
+     "working": "Step 1: Count the lengths: 6 + 4 = 10 lengths. Step 2: Each length is 25 meters, so she swims 10 × 25 = 250 meters.",
      "diagram": "",
      "topic": "Arithmetic: Total distance from repeated lengths",
      "hint": "Count how many pool lengths Maya swims in all."
@@ -1451,7 +1473,7 @@
       "30"
      ],
      "correctAnswer": "33",
-     "working": "Undo the steps: 12 × 4 = 48, and 48 - 15 = 33.",
+     "working": "Step 1: Undo the division. Before dividing by 4, the result was 12 × 4 = 48. Step 2: Undo the addition: 48 - 15 = 33.",
      "diagram": "",
      "topic": "Algebra: Working backwards to find an unknown number",
      "hint": "Undo the last step first."
@@ -1466,7 +1488,7 @@
       "20"
      ],
      "correctAnswer": "22",
-     "working": "The temperatures are 20, 24, 18, 26, and 22 degrees, which add to 110. The average is 110 / 5 = 22 degrees.",
+     "working": "Step 1: Read the five temperatures from the graph: 20, 24, 18, 26, and 22 degrees. Step 2: Add them: 20 + 24 + 18 + 26 + 22 = 110. Step 3: The average is 110 / 5 = 22 degrees.",
      "diagram": "/diagrams/d1-set8-q5-temperature-graph.svg",
      "topic": "Arithmetic: Average from a line graph",
      "hint": "Read the five daily temperatures from the line graph."
@@ -1481,7 +1503,7 @@
       "7"
      ],
      "correctAnswer": "5",
-     "working": "Each muffin needs 3 / 12 = 1/4 cup of flour, so 20 muffins need 20 × 1/4 = 5 cups.",
+     "working": "Step 1: Find how much flour one muffin needs. 3 cups make 12 muffins, so one muffin needs 3 / 12 = 1/4 cup. Step 2: For 20 muffins, multiply: 20 × 1/4 = 5 cups.",
      "diagram": "",
      "topic": "Arithmetic: Unit rate and scaling",
      "hint": "Work out how much flour one muffin needs."
@@ -1496,7 +1518,8 @@
       "1320"
      ],
      "correctAnswer": "1320",
-     "working": "One lap is the perimeter, 4 × 110 = 440 meters, so 3 laps are 3 × 440 = 1320 meters.",
+     "working": "Step 1: One lap is the perimeter of the square: 4 × 110 = 440 meters. Step 2: Three laps are 3 × 440 = 1320 meters.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 190\" width=\"100%\" style=\"max-width:260px\" role=\"img\"><rect x=\"70\" y=\"25\" width=\"120\" height=\"120\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"130\" y=\"165\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">110 m</text><text x=\"58\" y=\"85\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\" transform=\"rotate(-90 58 85)\">110 m</text><text x=\"130\" y=\"184\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">one lap is the perimeter</text></svg>",
      "diagram": "",
      "topic": "Geometry: Perimeter of a square over multiple laps",
      "hint": "Think about what one lap around a square track means."
@@ -1511,7 +1534,7 @@
       "10"
      ],
      "correctAnswer": "14",
-     "working": "Pizza gets 2/5 × 40 = 16 votes and burgers get 1/4 × 40 = 10 votes, so tacos get 40 - 16 - 10 = 14 votes.",
+     "working": "Step 1: Pizza gets 2/5 of 40 students, which is 2 × 40 / 5 = 16 votes. Step 2: Burgers get 1/4 of 40, which is 40 / 4 = 10 votes. Step 3: The rest choose tacos: 40 - 16 - 10 = 14 students.",
      "diagram": "",
      "topic": "Fractions: Finding the remaining fraction of a whole",
      "hint": "Find how many students choose pizza."
@@ -1526,7 +1549,8 @@
       "15"
      ],
      "correctAnswer": "12",
-     "working": "The sheet has 3 × 5 = 15 stamps. The stamps not on the border form a 1 by 3 rectangle in the middle, which is 3 stamps, so the border has 15 - 3 = 12 stamps.",
+     "working": "Step 1: Count all the stamps: 3 × 5 = 15 stamps. Step 2: The stamps not on the border form a 1 by 3 rectangle in the middle, which is 3 stamps. Step 3: Take them away: 15 - 3 = 12 stamps are on the border.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 178\" width=\"100%\" style=\"max-width:240px\" role=\"img\"><rect x=\"30\" y=\"25\" width=\"180\" height=\"108\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"66\" y1=\"25\" x2=\"66\" y2=\"133\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"102\" y1=\"25\" x2=\"102\" y2=\"133\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"138\" y1=\"25\" x2=\"138\" y2=\"133\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"174\" y1=\"25\" x2=\"174\" y2=\"133\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"61\" x2=\"210\" y2=\"61\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"97\" x2=\"210\" y2=\"97\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"30\" y=\"61\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"66\" y=\"25\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"138\" y=\"97\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"102\" y=\"25\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"138\" y=\"25\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"30\" y=\"25\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"174\" y=\"25\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"66\" y=\"97\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"102\" y=\"97\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"174\" y=\"97\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"30\" y=\"97\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"174\" y=\"61\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><text x=\"120\" y=\"172\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">border stamps are shaded</text></svg>",
      "diagram": "/diagrams/d1-set8-q9-stamp-grid.svg",
      "topic": "Geometry: Border cells of a rectangular grid",
      "hint": "Count all the stamps on the sheet."
@@ -1541,7 +1565,7 @@
       "38"
      ],
      "correctAnswer": "40",
-     "working": "Buying 35 toys earns 35 / 7 = 5 free toys, so Ana takes home 35 + 5 = 40 toys.",
+     "working": "Step 1: Buying 35 toys earns 35 / 7 = 5 free toys. Step 2: Add them to the ones she bought: 35 + 5 = 40 toys in all.",
      "diagram": "",
      "topic": "Arithmetic: Counting free items earned by division",
      "hint": "Think about how many groups of bought toys Ana has, since each group earns one free toy."
@@ -1556,7 +1580,7 @@
       "8"
      ],
      "correctAnswer": "8",
-     "working": "The digit pairs adding to 11 are (2, 9), (3, 8), (4, 7), (5, 6), (6, 5), (7, 4), (8, 3), and (9, 2), which is 8 numbers.",
+     "working": "Step 1: The tens digit can be 2 to 9, and the units digit must make the sum 11. Step 2: The pairs are (2, 9), (3, 8), (4, 7), (5, 6), (6, 5), (7, 4), (8, 3), and (9, 2). Step 3: Count them: there are 8 numbers.",
      "diagram": "",
      "topic": "Counting: Numbers with a given digit sum",
      "hint": "Try the possible tens digits one at a time and see which units digit pairs with each to reach the target sum."
@@ -1571,7 +1595,7 @@
       "10:36"
      ],
      "correctAnswer": "10:48",
-     "working": "By 9:00 the first train has traveled 60 km, leaving 270 km between the trains. They close the gap at 60 + 90 = 150 km per hour, so they meet after 270 / 150 = 1.8 hours, which is 1 hour 48 minutes after 9:00, at 10:48.",
+     "working": "Step 1: By 9:00 the first train has traveled for 1 hour at 60 km per hour, so it has gone 60 km. That leaves 330 - 60 = 270 km between the trains. Step 2: The trains close the gap at 60 + 90 = 150 km per hour. Step 3: They meet after 270 / 150 = 1.8 hours, which is 1 hour 48 minutes. Step 4: 1 hour 48 minutes after 9:00 is 10:48.",
      "diagram": "",
      "topic": "Algebra: Meeting time of trains travelling toward each other",
      "hint": "Work out how far apart the trains are when the second one starts."
@@ -1586,7 +1610,8 @@
       "25"
      ],
      "correctAnswer": "12.5",
-     "working": "The diamond has diagonals 5 and 5, so its area is 5 × 5 / 2 = 12.5.",
+     "working": "Step 1: The diamond joins the midpoints of the sides of a 5 by 5 grid, so its diagonals are the full width and height of the grid: 5 and 5. Step 2: The area of a rhombus is diagonal × diagonal / 2, so the area is 5 × 5 / 2 = 12.5.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" width=\"100%\" style=\"max-width:240px\" role=\"img\"><rect x=\"30\" y=\"30\" width=\"180\" height=\"180\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><polygon points=\"120,30 210,120 120,210 30,120\" fill=\"rgba(163,230,53,0.45)\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"30\" y1=\"120\" x2=\"210\" y2=\"120\" stroke=\"#1e3a5f\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"120\" y1=\"30\" x2=\"120\" y2=\"210\" stroke=\"#1e3a5f\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"120\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">5</text><text x=\"128\" y=\"130\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">5</text><text x=\"120\" y=\"232\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">diamond on a 5 by 5 grid, diagonals 5 and 5</text></svg>",
      "diagram": "/diagrams/d1-set8-q13-diamond.svg",
      "topic": "Geometry: Area of a rhombus from its diagonals",
      "hint": "Look at the diamond's diagonals in the diagram and remember how a rhombus area uses its diagonals."
@@ -1601,7 +1626,7 @@
       "72"
      ],
      "correctAnswer": "84",
-     "working": "Any three different nonzero digits can be arranged in increasing order in exactly one way, so the count is the number of ways to choose 3 digits from 1 to 9, which is 84.",
+     "working": "Step 1: Any three different nonzero digits can be put in increasing order in exactly one way, so each code matches exactly one set of 3 digits. Step 2: Count the sets of 3 digits chosen from 1 to 9: 9 × 8 × 7 / (3 × 2 × 1) = 504 / 6 = 84 codes.",
      "diagram": "",
      "topic": "Counting: Choosing digits in increasing order",
      "hint": "Think about choosing the three digits first, since putting chosen digits in increasing order can only be done one way."
@@ -1616,7 +1641,7 @@
       "4"
      ],
      "correctAnswer": "4",
-     "working": "The probability is 6/10 × 5/9 = 30/90 = 1/3, so m + n = 1 + 3 = 4.",
+     "working": "Step 1: The chance the first ball is red is 6/10. Step 2: After taking one red ball out, 5 red balls are left out of 9 balls, so the chance the second is red is 5/9. Step 3: Multiply: 6/10 × 5/9 = 30/90 = 1/3, so m = 1 and n = 3, and m + n = 1 + 3 = 4.",
      "diagram": "",
      "topic": "Counting: Probability of drawing without replacement",
      "hint": "Remember that the first draw changes how many red balls and total balls are left for the second draw."
@@ -1637,7 +1662,7 @@
       "54"
      ],
      "correctAnswer": "55",
-     "working": "The lemonade brings 14 × 2 = 28 dollars and the cookies bring 9 × 3 = 27 dollars, so the total is 28 + 27 = 55 dollars.",
+     "working": "Step 1: The lemonade brings 14 × $2 = $28. Step 2: The cookies bring 9 × $3 = $27. Step 3: Add them: $28 + $27 = $55.",
      "diagram": "",
      "topic": "Arithmetic: Multiplication and addition for total takings",
      "hint": "Work out the money from the lemonade."
@@ -1652,7 +1677,7 @@
       "12"
      ],
      "correctAnswer": "14",
-     "working": "She has 7 × 12 + 5 = 89 muffins. Since 89 = 6 × 14 + 5, she fills 14 full boxes with 5 muffins left over.",
+     "working": "Step 1: Count all the muffins: 7 trays × 12 = 84, plus one tray of 5, gives 84 + 5 = 89 muffins. Step 2: Divide into boxes of 6. Since 89 = 6 × 14 + 5, she fills 14 full boxes with 5 muffins left over.",
      "diagram": "",
      "topic": "Arithmetic: Counting full groups by division",
      "hint": "Count every muffin the baker makes."
@@ -1667,7 +1692,7 @@
       "3:20 PM"
      ],
      "correctAnswer": "4:20 PM",
-     "working": "55 minutes after 3:25 PM is 35 minutes to 4:00 PM and then 20 more minutes, which is 4:20 PM.",
+     "working": "Step 1: 35 minutes after 3:25 PM is 4:00 PM. Step 2: The trip is 55 minutes, so there are 55 - 35 = 20 more minutes. Step 3: 20 minutes after 4:00 PM is 4:20 PM.",
      "diagram": "",
      "topic": "Arithmetic: Elapsed time",
      "hint": "Count forward from 3:25 PM to the next whole hour."
@@ -1682,7 +1707,7 @@
       "40"
      ],
      "correctAnswer": "40",
-     "working": "The shop starts with 3 × 8 + 2 × 11 = 24 + 22 = 46 fish. Selling 6 leaves 46 - 6 = 40 fish.",
+     "working": "Step 1: Count the fish at the start: 3 tanks × 8 = 24, and 2 tanks × 11 = 22, for 24 + 22 = 46 fish. Step 2: Selling 6 leaves 46 - 6 = 40 fish.",
      "diagram": "",
      "topic": "Arithmetic: Multiplication and subtraction across groups",
      "hint": "Add up the fish in both kinds of tanks."
@@ -1697,7 +1722,7 @@
       "170"
      ],
      "correctAnswer": "180",
-     "working": "Weekdays give 5 × 18 = 90 pages and the weekend gives 2 × 45 = 90 pages, for 90 + 90 = 180 pages in all.",
+     "working": "Step 1: Weekdays give 5 × 18 = 90 pages. Step 2: The weekend gives 2 × 45 = 90 pages. Step 3: Add them: 90 + 90 = 180 pages.",
      "diagram": "",
      "topic": "Arithmetic: Multiplication and addition over a week",
      "hint": "Work out how many pages Amir reads on weekdays."
@@ -1712,7 +1737,7 @@
       "60"
      ],
      "correctAnswer": "58",
-     "working": "The team wins 24 × 3/4 = 18 games and ties 4, so it earns 18 × 3 + 4 × 1 = 54 + 4 = 58 points.",
+     "working": "Step 1: The team wins 3/4 of 24 games, which is 24 × 3/4 = 18 wins. Step 2: Each win is worth 3 points, so the wins give 18 × 3 = 54 points. Step 3: The 4 ties are worth 4 × 1 = 4 points. Step 4: Add them: 54 + 4 = 58 points.",
      "diagram": "",
      "topic": "Fractions: Fraction of a total with scoring",
      "hint": "Find how many games the team won."
@@ -1727,7 +1752,7 @@
       "36"
      ],
      "correctAnswer": "36",
-     "working": "To reach the star the robot makes 2 moves right and 2 moves up in any order, which is 6 ways. From the star to the corner it again makes 2 moves right and 2 moves up, which is 6 ways. The total is 6 × 6 = 36 routes.",
+     "working": "Step 1: Split the trip at the star. To reach the star the robot makes 2 moves right and 2 moves up in any order. Step 2: The number of orders for 4 moves with 2 right is 4! / (2! × 2!) = 6 ways. Step 3: From the star to the corner it again makes 2 moves right and 2 moves up, which is 6 ways. Step 4: Multiply: 6 × 6 = 36 routes.",
      "diagram": "/diagrams/d1-set9-q7-robot-grid.svg",
      "topic": "Counting: Lattice paths through a midpoint",
      "hint": "Split the journey at the star in the diagram."
@@ -1742,7 +1767,7 @@
       "8"
      ],
      "correctAnswer": "6",
-     "working": "Each batch uses 3/4 cup, and 5 divided by 3/4 is 20/3, which is 6 and 2/3. So she can make 6 full batches.",
+     "working": "Step 1: Divide the sugar by the amount per batch: 5 divided by 3/4 is 5 × 4/3 = 20/3, which is 6 and 2/3. Step 2: Only full batches count, so she can make 6 full batches.",
      "diagram": "",
      "topic": "Fractions: Division by a fraction",
      "hint": "Think about how many batches fit into the sugar she has by seeing how the batch size divides it."
@@ -1757,7 +1782,7 @@
       "5"
      ],
      "correctAnswer": "3",
-     "working": "The real distance is 9 × 4 = 36 km. At 12 km per hour that takes 36 / 12 = 3 hours.",
+     "working": "Step 1: Find the real distance. The map distance is 9 cm and each centimeter stands for 4 km, so the real distance is 9 × 4 = 36 km. Step 2: At 12 km per hour, the ride takes 36 / 12 = 3 hours.",
      "diagram": "/diagrams/d1-set9-q9-map-scale.svg",
      "topic": "Arithmetic: Map scale and travel time",
      "hint": "Use the map scale to turn the map distance into a real distance."
@@ -1772,7 +1797,7 @@
       "20"
      ],
      "correctAnswer": "24",
-     "working": "The first digit can be 2 or 4, which is 2 choices. Then the second digit has 4 choices left and the third has 3, so the total is 2 × 4 × 3 = 24 codes.",
+     "working": "Step 1: Pick the first digit. It must be even, so it is 2 or 4: 2 choices. Step 2: Pick the second digit. Any of the 4 remaining digits works. Step 3: Pick the third digit: 3 choices are left. Step 4: Multiply: 2 × 4 × 3 = 24 codes.",
      "diagram": "",
      "topic": "Counting: Codes with an even first digit and distinct digits",
      "hint": "Count the choices for the first digit."
@@ -1787,7 +1812,8 @@
       "57"
      ],
      "correctAnswer": "51",
-     "working": "The garden has area 10 × 6 = 60 square meters and the pond takes 3 × 3 = 9 square meters, so the grass covers 60 - 9 = 51 square meters.",
+     "working": "Step 1: Find the area of the garden: 10 × 6 = 60 square meters. Step 2: Find the area of the pond: 3 × 3 = 9 square meters. Step 3: Take the pond away: 60 - 9 = 51 square meters.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 200\" width=\"100%\" style=\"max-width:280px\" role=\"img\"><rect x=\"50\" y=\"26\" width=\"180\" height=\"108\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"50\" y=\"26\" width=\"54\" height=\"54\" fill=\"#d3d3d3\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><text x=\"140\" y=\"156\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">10 m</text><text x=\"34\" y=\"80\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\" transform=\"rotate(-90 34 80)\">6 m</text><text x=\"140\" y=\"96\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">pond 3 m by 3 m</text></svg>",
      "diagram": "/diagrams/d1-set9-q11-garden-pond.svg",
      "topic": "Geometry: Area of a rectangle minus a square",
      "hint": "Find the area of the whole garden."
@@ -1802,7 +1828,7 @@
       "58"
      ],
      "correctAnswer": "58",
-     "working": "At first her tokens are worth 4 × 5 + 3 × 8 + 5 × 3 = 20 + 24 + 15 = 59 points. Trading away 2 blue tokens loses 16 points and gaining 5 green tokens adds 15 points, so she now has 59 - 16 + 15 = 58 points.",
+     "working": "Step 1: Work out the starting value. Red tokens are worth 4 × 5 = 20 points, blue tokens 3 × 8 = 24 points, and green tokens 5 × 3 = 15 points, for 20 + 24 + 15 = 59 points. Step 2: Trading away 2 blue tokens loses 2 × 8 = 16 points. Step 3: Gaining 5 green tokens adds 5 × 3 = 15 points. Step 4: The new total is 59 - 16 + 15 = 58 points.",
      "diagram": "",
      "topic": "Arithmetic: Total value after a trade",
      "hint": "Work out the value of the collection before the trade."
@@ -1817,7 +1843,7 @@
       "92"
      ],
      "correctAnswer": "74",
-     "working": "If the units digit is u, the tens digit is u + 3, and their sum is 2u + 3 = 11, so u = 4 and the tens digit is 7. The number is 74.",
+     "working": "Step 1: Call the units digit u. Then the tens digit is u + 3. Step 2: The digits add to 11, so (u + 3) + u = 11, which gives 2u = 8 and u = 4. Step 3: The tens digit is 4 + 3 = 7, so the number is 74.",
      "diagram": "",
      "topic": "Algebra: Finding a number from digit clues",
      "hint": "Let the units digit be unknown and use the two clues about the digits to pin it down."
@@ -1832,7 +1858,7 @@
       "10"
      ],
      "correctAnswer": "8",
-     "working": "There are 4 + 5 = 9 red or green marbles out of 15 in all, so the probability is 9/15 = 3/5, and m + n = 3 + 5 = 8.",
+     "working": "Step 1: Count all the marbles: 4 + 6 + 5 = 15 marbles. Step 2: Count the red or green ones: 4 + 5 = 9 marbles. Step 3: The probability is 9/15 = 3/5, so m = 3 and n = 5, and m + n = 3 + 5 = 8.",
      "diagram": "",
      "topic": "Counting: Probability with combined favourable outcomes",
      "hint": "Count the marbles that count as a win."
@@ -1847,7 +1873,7 @@
       "36"
      ],
      "correctAnswer": "48",
-     "working": "The triangle has 1 + 2 + ... + 12 = 78 cupcakes. The removed rows are 3, 6, 9, and 12, which hold 3 + 6 + 9 + 12 = 30 cupcakes. That leaves 78 - 30 = 48 cupcakes.",
+     "working": "Step 1: Count all the cupcakes. Rows 1 to 12 hold 1 + 2 + ... + 12 = 12 × 13 / 2 = 78 cupcakes. Step 2: The removed rows are the multiples of 3: rows 3, 6, 9, and 12, which hold 3 + 6 + 9 + 12 = 30 cupcakes. Step 3: Take them away: 78 - 30 = 48 cupcakes remain.",
      "diagram": "",
      "topic": "Number Theory: Triangular number with multiples removed",
      "hint": "Add up the cupcakes row by row to find the whole triangle."
@@ -1868,7 +1894,7 @@
       "32"
      ],
      "correctAnswer": "33",
-     "working": "The adults cost 2 × 9 = 18 dollars and the children cost 3 × 5 = 15 dollars, for 18 + 15 = 33 dollars in all.",
+     "working": "Step 1: The adult tickets cost 2 × $9 = $18. Step 2: The child tickets cost 3 × $5 = $15. Step 3: Add them: $18 + $15 = $33.",
      "diagram": "",
      "topic": "Arithmetic: Multiplication and addition for total cost",
      "hint": "Price the adult tickets."
@@ -1883,7 +1909,7 @@
       "135"
      ],
      "correctAnswer": "132",
-     "working": "The digits 2, 5, 0 can make 5:02 and 5:20 as later times. The soonest is 5:02, which is 2 hours 12 minutes, or 132 minutes, after 2:50.",
+     "working": "Step 1: List the later times the digits 2, 5, 0 can make. The hour must be 5, since 2 is already past, so the times are 5:02 and 5:20. Step 2: The soonest is 5:02. From 2:50 to 5:02 is 2 hours 12 minutes. Step 3: Change to minutes: 2 × 60 + 12 = 132 minutes.",
      "diagram": "",
      "topic": "Counting: Rearranging digits into later clock times",
      "hint": "List the later times those digits can make."
@@ -1898,7 +1924,7 @@
       "8"
      ],
      "correctAnswer": "8",
-     "working": "Twelve lengths take 12 × 40 = 480 seconds. Since 60 seconds make a minute, that is 480 / 60 = 8 minutes.",
+     "working": "Step 1: Find the total time in seconds: 12 lengths × 40 seconds = 480 seconds. Step 2: Change seconds to minutes: 480 / 60 = 8 minutes.",
      "diagram": "",
      "topic": "Arithmetic: Unit conversion and multiplication",
      "hint": "Find the total swimming time in seconds."
@@ -1913,7 +1939,7 @@
       "5"
      ],
      "correctAnswer": "3",
-     "working": "Tom eats 3 slices and Sara eats 8 × 1/4 = 2 slices, so 3 + 2 = 5 slices are eaten and 8 - 5 = 3 slices are left.",
+     "working": "Step 1: Tom eats 3/8 of the pizza, which is 3 slices. Step 2: Sara eats 1/4 of the whole pizza, which is 8 × 1/4 = 2 slices. Step 3: Together they eat 3 + 2 = 5 slices, so 8 - 5 = 3 slices are left.",
      "diagram": "",
      "topic": "Fractions: Remaining part after fractions are eaten",
      "hint": "Work out how many slices each person eats, using the whole pizza as your starting point."
@@ -1928,7 +1954,7 @@
       "26"
      ],
      "correctAnswer": "24",
-     "working": "A full shelf holds 84 / 3 = 28 books. Taking 4 away leaves 28 - 4 = 24 books.",
+     "working": "Step 1: A full shelf holds 84 / 3 = 28 books. Step 2: Taking 4 away leaves 28 - 4 = 24 books.",
      "diagram": "",
      "topic": "Arithmetic: Division into equal groups and subtraction",
      "hint": "Find how many books fit on a full shelf."
@@ -1943,7 +1969,8 @@
       "8"
      ],
      "correctAnswer": "10",
-     "working": "The east and north trips form the legs of a right triangle, so the straight distance is √(6² + 8²) = √100 = 10 blocks.",
+     "working": "Step 1: The east and north trips form the two legs of a right triangle, 6 blocks and 8 blocks long. Step 2: By Pythagoras, the straight distance is √(6² + 8²) = √(36 + 64) = √100 = 10 blocks.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 200\" width=\"100%\" style=\"max-width:260px\" role=\"img\"><polygon points=\"40,170 220,170 40,30\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"40\" y=\"156\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><text x=\"130\" y=\"190\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">6 blocks</text><text x=\"28\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\" transform=\"rotate(-90 28 100)\">8 blocks</text><text x=\"152\" y=\"92\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">10 blocks</text><text x=\"130\" y=\"194\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">straight line is the hypotenuse</text></svg>",
      "diagram": "/diagrams/d1-set10-q6-robot-path.svg",
      "topic": "Geometry: Finding a hypotenuse with the Pythagorean theorem",
      "hint": "Sketch the east and north trips as two sides of a right triangle and look at the diagram for the third side."
@@ -1958,7 +1985,7 @@
       "12"
      ],
      "correctAnswer": "12",
-     "working": "The top two teams scored 18 + 15 = 33 goals and the bottom two scored 12 + 9 = 21 goals, so the difference is 33 - 21 = 12 goals.",
+     "working": "Step 1: The two highest scoring teams are B with 18 goals and D with 15 goals, for 18 + 15 = 33 goals together. Step 2: The two lowest are A with 12 and C with 9, for 12 + 9 = 21 goals together. Step 3: The difference is 33 - 21 = 12 goals.",
      "diagram": "/diagrams/d1-set10-q7-goals-bar-graph.svg",
      "topic": "Arithmetic: Comparing combined totals from a bar graph",
      "hint": "Read the four teams' totals from the bar graph."
@@ -1973,7 +2000,7 @@
       "Friday"
      ],
      "correctAnswer": "Sunday",
-     "working": "June 1, 8, 15, 22, and 29 are all Tuesdays, so June 27 is two days before a Tuesday, which is a Sunday.",
+     "working": "Step 1: June 1, 8, 15, 22, and 29 are all Tuesdays, since they are 7 days apart. Step 2: June 27 is two days before June 29, so it is two days before a Tuesday, which is a Sunday.",
      "diagram": "",
      "topic": "Arithmetic: Weekday from a weekly cycle",
      "hint": "Count forward in weeks from the known Tuesday."
@@ -1988,7 +2015,7 @@
       "14"
      ],
      "correctAnswer": "12",
-     "working": "Let d be the number of dimes. Then 10d + 5(20 - d) = 160 cents, so 5d + 100 = 160, giving d = 12 dimes.",
+     "working": "Step 1: Call the number of dimes d. Then there are 20 - d nickels. Step 2: Write the total value in cents: 10d + 5(20 - d) = 160. Step 3: Simplify: 10d + 100 - 5d = 160, so 5d = 60 and d = 12 dimes.",
      "diagram": "",
      "topic": "Algebra: Solving a coin system",
      "hint": "Try thinking about what happens if you swap one nickel for one dime and watch how the total value changes."
@@ -2003,7 +2030,8 @@
       "80"
      ],
      "correctAnswer": "80",
-     "working": "The three parts add to 2 + 3 + 4 = 9 parts, and the angles add to 180 degrees, so each part is 20 degrees. The largest angle is 4 × 20 = 80 degrees.",
+     "working": "Step 1: The three parts add to 2 + 3 + 4 = 9 parts, and the angles add to 180 degrees. Step 2: Each part is 180 / 9 = 20 degrees. Step 3: The largest angle is 4 parts, which is 4 × 20 = 80 degrees.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 210\" width=\"100%\" style=\"max-width:280px\" role=\"img\"><polygon points=\"140,30 50,170 230,170\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"140\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">40°</text><text x=\"82\" y=\"160\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">60°</text><text x=\"198\" y=\"160\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">80°</text><text x=\"140\" y=\"204\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">angles in the ratio 2 : 3 : 4</text></svg>",
      "diagram": "",
      "topic": "Geometry: Largest angle of a triangle from a ratio",
      "hint": "Add up the parts of the ratio."
@@ -2018,7 +2046,7 @@
       "125"
      ],
      "correctAnswer": "225",
-     "working": "All odd digits give 5 × 5 × 5 = 125 numbers. All even digits give 4 choices for the first digit (2, 4, 6, 8) and 5 choices for each of the other two digits (0, 2, 4, 6, 8), which is 4 × 5 × 5 = 100 numbers. The total is 125 + 100 = 225.",
+     "working": "Step 1: Count the all-odd numbers. Each digit has 5 odd choices, so there are 5 × 5 × 5 = 125 of them. Step 2: Count the all-even numbers. The first digit cannot be zero, so it has 4 choices (2, 4, 6, 8), and each of the other two digits has 5 choices (0, 2, 4, 6, 8), giving 4 × 5 × 5 = 100. Step 3: Add them: 125 + 100 = 225 numbers.",
      "diagram": "",
      "topic": "Counting: Numbers with digits of the same parity",
      "hint": "Split the count into all-odd numbers and all-even numbers, remembering the first digit cannot be zero."
@@ -2033,7 +2061,7 @@
       "15"
      ],
      "correctAnswer": "12",
-     "working": "The dot is 1 step right and 1 step up from the start, reached in 2 ways, and from the dot the ladybug needs 2 more steps right and 2 more steps up, which is 6 ways. The total is 2 × 6 = 12 routes.",
+     "working": "Step 1: Count the routes to the dot. The dot is 1 step right and 1 step up from the start, so there are 2 orders for those 2 moves. Step 2: Count the routes from the dot to the corner. The ladybug needs 2 more steps right and 2 more steps up, which is 4! / (2! × 2!) = 6 ways. Step 3: Multiply: 2 × 6 = 12 routes.",
      "diagram": "/diagrams/d1-set10-q12-ladybug-grid.svg",
      "topic": "Counting: Lattice paths through a marked point",
      "hint": "Split each route at the marked dot in the diagram."
@@ -2048,7 +2076,7 @@
       "83"
      ],
      "correctAnswer": "85",
-     "working": "There are 12 balls, so 66 pairs in all. Same color pairs are 10 red pairs, 6 white pairs, and 3 blue pairs, for 19 pairs. The probability is 19/66, so m + n = 19 + 66 = 85.",
+     "working": "Step 1: Count all the pairs. There are 12 balls, so there are 12 × 11 / 2 = 66 pairs. Step 2: Count the same-color pairs. Red gives 5 × 4 / 2 = 10 pairs, white gives 4 × 3 / 2 = 6 pairs, and blue gives 3 × 2 / 2 = 3 pairs, for 10 + 6 + 3 = 19 pairs. Step 3: The probability is 19/66, so m + n = 19 + 66 = 85.",
      "diagram": "",
      "topic": "Counting: Probability of matching draws without replacement",
      "hint": "Count the pairs of each color separately."
@@ -2063,7 +2091,7 @@
       "216"
      ],
      "correctAnswer": "216",
-     "working": "The least common multiple of 6, 8, and 9 is 72. Its multiples are 72, 144, 216, and so on, with remainders 2, 4, and 1 when divided by 5, so 216 is the first that leaves remainder 1.",
+     "working": "Step 1: Find the least common multiple of 6, 8, and 9, which is 72. Any number divisible by all three is a multiple of 72. Step 2: Check the multiples in order: 72 leaves remainder 2 when divided by 5, 144 leaves remainder 4, and 216 leaves remainder 1. Step 3: So 216 is the first one that works.",
      "diagram": "",
      "topic": "Number Theory: Common multiples with a remainder condition",
      "hint": "Find the smallest number all three divisors share."
@@ -2078,7 +2106,7 @@
       "9:48"
      ],
      "correctAnswer": "10:18",
-     "working": "By 8:30 the first train has gone 30 km, so the trains are 270 km apart. They close the gap at 60 + 90 = 150 km per hour, so they meet 270 / 150 = 1.8 hours, or 1 hour 48 minutes, after 8:30, which is 10:18.",
+     "working": "Step 1: By 8:30 the first train has gone for half an hour at 60 km per hour, so it has traveled 30 km. The trains are 300 - 30 = 270 km apart. Step 2: They close the gap at 60 + 90 = 150 km per hour. Step 3: They meet 270 / 150 = 1.8 hours after 8:30. 1.8 hours is 1 hour 48 minutes, so they meet at 10:18.",
      "diagram": "",
      "topic": "Algebra: Meeting time of trains travelling toward each other",
      "hint": "Work out how far apart the trains are when the second one leaves."
@@ -2099,7 +2127,7 @@
       "6"
      ],
      "correctAnswer": "8",
-     "working": "The cards cost 4 × 3 = 12 dollars, so his change is 20 - 12 = 8 dollars.",
+     "working": "Step 1: The cards cost 4 × $3 = $12. Step 2: His change is $20 - $12 = $8.",
      "diagram": "",
      "topic": "Arithmetic: Multiplication and subtraction for change",
      "hint": "Work out the total cost of the card packs."
@@ -2114,7 +2142,7 @@
       "10"
      ],
      "correctAnswer": "8",
-     "working": "Two meters is 200 cm, and 200 / 25 = 8, so there are 8 pieces.",
+     "working": "Step 1: Change meters to centimeters. 2 meters is 200 cm. Step 2: Divide by the piece length: 200 / 25 = 8 pieces.",
      "diagram": "",
      "topic": "Arithmetic: Unit conversion and division",
      "hint": "Change the ribbon's length into centimeters first so both lengths use the same unit."
@@ -2129,7 +2157,7 @@
       "204"
      ],
      "correctAnswer": "204",
-     "working": "The first group has 5 × 24 = 120 students and the second has 3 × 28 = 84 students, for 120 + 84 = 204 students in all.",
+     "working": "Step 1: The first group has 5 × 24 = 120 students. Step 2: The second group has 3 × 28 = 84 students. Step 3: Add them: 120 + 84 = 204 students.",
      "diagram": "",
      "topic": "Arithmetic: Multiplication and addition with multiple groups",
      "hint": "Work out the students in the 5 classes of 24."
@@ -2144,7 +2172,8 @@
       "144"
      ],
      "correctAnswer": "108",
-     "working": "If the width is w, the length is 3w, and the perimeter is 2(w + 3w) = 8w = 48, so w = 6 cm and the length is 18 cm. The area is 6 × 18 = 108 square centimeters.",
+     "working": "Step 1: Call the width w. Then the length is 3w. Step 2: The perimeter is 2 × (w + 3w) = 8w, so 8w = 48 and w = 6 cm. The length is 3 × 6 = 18 cm. Step 3: The area is 6 × 18 = 108 square centimeters.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 190\" width=\"100%\" style=\"max-width:260px\" role=\"img\"><rect x=\"40\" y=\"25\" width=\"180\" height=\"60\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"130\" y=\"105\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">18 cm</text><text x=\"28\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\" transform=\"rotate(-90 28 55)\">6 cm</text><text x=\"130\" y=\"184\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">length is 3 times the width</text></svg>",
      "diagram": "/diagrams/d1-set11-q4-rectangle-3x.svg",
      "topic": "Geometry: Area of a rectangle from perimeter and ratio",
      "hint": "Use the perimeter and the length-to-width relationship to find the sides."
@@ -2159,7 +2188,7 @@
       "8"
      ],
      "correctAnswer": "12",
-     "working": "If there are c cars, there are 20 - c motorcycles, and 4c + 2(20 - c) = 64 gives 2c + 40 = 64, so c = 12 cars.",
+     "working": "Step 1: Call the number of cars c. Then there are 20 - c motorcycles. Step 2: Count the wheels: 4c + 2(20 - c) = 64. Step 3: Simplify: 4c + 40 - 2c = 64, so 2c = 24 and c = 12 cars.",
      "diagram": "",
      "topic": "Algebra: Solving a system with a total count and a total value",
      "hint": "Imagine every vehicle had the fewest wheels first."
@@ -2174,7 +2203,7 @@
       "120"
      ],
      "correctAnswer": "80",
-     "working": "With both taps open the tank gains 8 - 5 = 3 liters per minute, so filling 240 liters takes 240 / 3 = 80 minutes.",
+     "working": "Step 1: With both taps open, the tank gains 8 - 5 = 3 liters per minute. Step 2: Filling 240 liters takes 240 / 3 = 80 minutes.",
      "diagram": "",
      "topic": "Arithmetic: Net rate of filling",
      "hint": "Work out the net gain per minute with both taps open."
@@ -2189,7 +2218,8 @@
       "49π"
      ],
      "correctAnswer": "49π",
-     "working": "The area of a circle is πr², and with r = 7 that is π × 7² = 49π square meters.",
+     "working": "Step 1: The area of a circle is πr². Step 2: With r = 7, the area is π × 7² = 49π square meters.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 230\" width=\"100%\" style=\"max-width:240px\" role=\"img\"><circle cx=\"120\" cy=\"105\" r=\"80\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"105\" r=\"4\" fill=\"#1e3a5f\"/><line x1=\"120\" y1=\"105\" x2=\"200\" y2=\"105\" stroke=\"#1e3a5f\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"160\" y=\"97\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">r = 7 m</text><text x=\"120\" y=\"224\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">area = π × 7²</text></svg>",
      "diagram": "/diagrams/d1-set11-q7-circle-garden.svg",
      "topic": "Geometry: Area of a circle",
      "hint": "Remember the formula for a circle's area and look at the radius shown in the diagram."
@@ -2204,7 +2234,7 @@
       "2000"
      ],
      "correctAnswer": "2296",
-     "working": "If the last digit is 0, the first digit has 9 choices and the middle two have 8 × 7, giving 504 codes. If the last digit is 2, 4, 6, or 8, the first digit has 8 choices and the middle two have 8 × 7, giving 4 × 8 × 8 × 7 = 1792 codes. The total is 504 + 1792 = 2296.",
+     "working": "Step 1: Split by the last digit. If the last digit is 0, the first digit has 9 choices and the middle two have 8 × 7, giving 9 × 8 × 7 = 504 codes. Step 2: If the last digit is 2, 4, 6, or 8, the first digit has 8 choices, since it cannot be zero or the last digit, and the middle two have 8 × 7. That gives 4 × 8 × 8 × 7 = 1792 codes. Step 3: Add them: 504 + 1792 = 2296 codes.",
      "diagram": "",
      "topic": "Counting: Codes with distinct digits and an even last digit",
      "hint": "Split the count by the last digit, since a zero there changes how many choices the first digit has."
@@ -2219,7 +2249,7 @@
       "40"
      ],
      "correctAnswer": "41",
-     "working": "The pairs that add to 8 are (2, 6), (3, 5), (4, 4), (5, 3), and (6, 2), which is 5 out of 36 outcomes. That is 5/36, so m + n = 5 + 36 = 41.",
+     "working": "Step 1: Count all the outcomes. Each spin has 6 results, so there are 6 × 6 = 36 pairs. Step 2: List the pairs that add to 8: (2, 6), (3, 5), (4, 4), (5, 3), and (6, 2). That is 5 pairs. Step 3: The probability is 5/36, so m + n = 5 + 36 = 41.",
      "diagram": "",
      "topic": "Counting: Probability of a spinner sum",
      "hint": "List the pairs of spins that add to 8."
@@ -2234,7 +2264,7 @@
       "14"
      ],
      "correctAnswer": "14",
-     "working": "Multiples of 7 ending in 3 are 63, 133, 203, 273, 343, 413, 483, 553, 623, 693, 763, 833, 903, and 973, which is 14 numbers. They are 7 times 9, 19, 29, up to 139.",
+     "working": "Step 1: A multiple of 7 ending in 3 must be 7 times a number ending in 9, since 7 × 9 = 63. Step 2: Those numbers are 9, 19, 29, up to 139, which is 14 numbers. Step 3: The multiples are 63, 133, 203, and so on up to 973, so there are 14 of them.",
      "diagram": "",
      "topic": "Number Theory: Multiples with a given units digit",
      "hint": "Look for a pattern in the multiples of 7 that end in 3."
@@ -2249,7 +2279,8 @@
       "40"
      ],
      "correctAnswer": "48",
-     "working": "Cutting a square out of a corner replaces two pieces of the outer edge with two new inner edges of the same total length, so the perimeter is unchanged: 4 × 12 = 48 cm.",
+     "working": "Step 1: Cutting a square out of a corner replaces two pieces of the outer edge with two new inner edges. Step 2: The new edges have the same total length as the pieces they replace, so the perimeter does not change. Step 3: The perimeter is 4 × 12 = 48 cm.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 220\" width=\"100%\" style=\"max-width:260px\" role=\"img\"><polygon points=\"40,20 150,20 150,70 200,70 200,180 40,180\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"120\" y=\"200\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">12 cm</text><text x=\"175\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">5 cm cut</text><text x=\"120\" y=\"110\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">perimeter stays 48 cm</text></svg>",
      "diagram": "/diagrams/d1-set11-q11-square-corner-cut.svg",
      "topic": "Geometry: Perimeter of a shape with a corner cut out",
      "hint": "Trace the outline of the remaining shape in the diagram and notice which edge lengths stay the same."
@@ -2264,7 +2295,7 @@
       "9"
      ],
      "correctAnswer": "7",
-     "working": "Working backwards, before dividing by 6 the result was 8 × 6 = 48, before adding 13 it was 48 - 13 = 35, and before multiplying by 5 it was 35 / 5 = 7.",
+     "working": "Step 1: Undo the last step. Before dividing by 6, the result was 8 × 6 = 48. Step 2: Undo the addition. Before adding 13, it was 48 - 13 = 35. Step 3: Undo the multiplication. Before multiplying by 5, it was 35 / 5 = 7.",
      "diagram": "",
      "topic": "Algebra: Working backwards to find an unknown number",
      "hint": "Undo the last step first."
@@ -2279,7 +2310,7 @@
       "3"
      ],
      "correctAnswer": "6",
-     "working": "The only digit set with product 48 and sum 13 is {2, 3, 8}, and its digits can be arranged in 6 ways, so there are 6 numbers.",
+     "working": "Step 1: Find the digit sets with product 48 and sum 13. Trying the sets, {2, 3, 8} works: 2 × 3 × 8 = 48 and 2 + 3 + 8 = 13, and no other set of three digits from 1 to 9 works. Step 2: The digits of {2, 3, 8} can be arranged in 3 × 2 × 1 = 6 ways, so there are 6 numbers.",
      "diagram": "",
      "topic": "Counting: Numbers with a given digit product and sum",
      "hint": "Find which set of three digits can give both the product and the sum."
@@ -2294,7 +2325,7 @@
       "134"
      ],
      "correctAnswer": "134",
-     "working": "Count the numbers divisible by 2, 3, or 5: 250 + 166 + 100 - 83 - 50 - 33 + 16 = 366. So the numbers not divisible by any of them are 500 - 366 = 134.",
+     "working": "Step 1: Count the numbers divisible by 2, 3, or 5 using inclusion-exclusion. There are 250 multiples of 2, 166 of 3, and 100 of 5. Step 2: Take away the overlaps counted twice: 83 multiples of 6, 50 of 10, and 33 of 15. Step 3: Add back the multiples of 30, counted three times: 16 of them. Step 4: The count is 250 + 166 + 100 - 83 - 50 - 33 + 16 = 366. Step 5: The numbers not divisible by any of them are 500 - 366 = 134.",
      "diagram": "",
      "topic": "Counting: Inclusion-exclusion with divisibility",
      "hint": "Count the numbers divisible by at least one of the three divisors."
@@ -2309,7 +2340,8 @@
       "64"
      ],
      "correctAnswer": "100",
-     "working": "If the orchard was n by n, adding a row and a column adds 2n + 1 trees. Since 2n + 1 = 21, n = 10, so at first there were 10 × 10 = 100 trees.",
+     "working": "Step 1: Call the side of the square orchard n. Adding one row and one column adds n trees in the new row, n trees in the new column, and 1 tree in the new corner, which is 2n + 1 trees. Step 2: Since 2n + 1 = 21, n = 10. Step 3: At first there were 10 × 10 = 100 trees.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 290\" width=\"100%\" style=\"max-width:280px\" role=\"img\"><rect x=\"30\" y=\"25\" width=\"220\" height=\"220\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"25\" x2=\"50\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"70\" y1=\"25\" x2=\"70\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"90\" y1=\"25\" x2=\"90\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"110\" y1=\"25\" x2=\"110\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"130\" y1=\"25\" x2=\"130\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"150\" y1=\"25\" x2=\"150\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"170\" y1=\"25\" x2=\"170\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"190\" y1=\"25\" x2=\"190\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"210\" y1=\"25\" x2=\"210\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"230\" y1=\"25\" x2=\"230\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"45\" x2=\"250\" y2=\"45\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"65\" x2=\"250\" y2=\"65\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"85\" x2=\"250\" y2=\"85\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"105\" x2=\"250\" y2=\"105\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"125\" x2=\"250\" y2=\"125\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"145\" x2=\"250\" y2=\"145\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"165\" x2=\"250\" y2=\"165\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"185\" x2=\"250\" y2=\"185\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"205\" x2=\"250\" y2=\"205\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"225\" x2=\"250\" y2=\"225\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"230\" y=\"25\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"230\" y=\"145\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"210\" y=\"225\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"230\" y=\"205\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"30\" y=\"225\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"230\" y=\"45\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"230\" y=\"105\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"190\" y=\"225\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"230\" y=\"165\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"50\" y=\"225\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"230\" y=\"225\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"70\" y=\"225\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"110\" y=\"225\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"130\" y=\"225\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"230\" y=\"65\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"230\" y=\"185\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"230\" y=\"125\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"90\" y=\"225\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"150\" y=\"225\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"230\" y=\"85\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"170\" y=\"225\" width=\"20\" height=\"20\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><text x=\"140\" y=\"284\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">10 by 10 orchard plus one row and one column</text></svg>",
      "diagram": "",
      "topic": "Algebra: Square size from an added row and column",
      "hint": "Think about which new trees appear when the extra row and column are added, including the corner where they meet."

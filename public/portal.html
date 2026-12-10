@@ -5,17 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Primi Math Testing Portal</title>
-<meta name="description" content="Primi Math is a free quarterly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a quarter.">
+<meta name="description" content="Sign in to the Primi Math testing portal to take the contest test, practice with mock tests you own, and download your shop files.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Primi Math">
 <meta property="og:title" content="Primi Math Testing Portal">
-<meta property="og:description" content="Primi Math is a free quarterly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a quarter. Free for every student.">
+<meta property="og:description" content="Sign in to the Primi Math testing portal to take the contest test, practice with mock tests you own, and download your shop files.">
 <meta property="og:url" content="https://primimath.com/portal.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Primi Math Testing Portal">
-<meta name="twitter:description" content="Primi Math is a free quarterly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a quarter. Free for every student.">
+<meta name="twitter:description" content="Sign in to the Primi Math testing portal to take the contest test, practice with mock tests you own, and download your shop files.">
+<meta property="og:image" content="https://primimath.com/flyer.png">
+<meta name="twitter:image" content="https://primimath.com/flyer.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Primi Math","url":"https://primimath.com/portal.html","description":"A free quarterly math competition for students in grades 3 to 8. Fifteen questions, thirty minutes, one Saturday a quarter."}
+{"@context":"https://schema.org","@type":"WebSite","name":"Primi Math","url":"https://primimath.com/portal.html","description":"Sign in to the Primi Math testing portal to take the contest test, practice with mock tests you own, and download your shop files."}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,7 +47,6 @@
       <a class="nav-link" href="/results.html">Results</a>
       <a class="nav-link" href="/faq.html">FAQ</a>
       <a class="nav-link" href="/problem-of-the-week.html">Problem of the Week</a>
-      <a class="nav-link" href="/hall-of-fame.html">Hall of Fame</a>
       <a class="nav-link" href="/journal.html">Journal</a>
       <div class="nav-actions">
         <a class="btn small" href="/register.html">Register</a>
@@ -101,9 +102,21 @@
                 <h3 id="portal-welcome">Welcome</h3>
                 <p class="muted small" id="portal-student-line"></p>
                 <span id="portal-xp"></span>
-                <div id="potw-badge-slot"></div>
               </div>
               <button type="button" class="link-btn" id="portal-logout">Sign out</button>
+            </div>
+
+            <!-- XP and rewards -->
+            <div id="xp-profile" class="hidden">
+              <h3 class="mt">XP and rewards</h3>
+              <p class="muted small" id="xp-summary">Loading your XP…</p>
+              <div id="xp-badges"></div>
+              <h4 class="mt">Theme colors</h4>
+              <p class="muted small">One theme color costs 100 XP. Pick a color below to see it, then redeem the one you want. <strong>To redeem a theme color, email help@primimath.com.</strong> Tell us your username and the theme color you want. The organizer unlocks it for you and 100 XP comes off your spendable balance.</p>
+              <div id="xp-themes"></div>
+              <h4 class="mt">Free mock test</h4>
+              <p class="muted small">One free mock test costs 100 XP and lasts 1 month from the day it is granted, same as a bought single test. <strong>To redeem a free mock test for 100 XP, email help@primimath.com.</strong> Tell us your username and which mock test you want. The organizer grants it and 100 XP comes off your spendable balance.</p>
+              <p class="muted small" id="xp-mock-note"></p>
             </div>
             <!-- Rules -->
             <div id="portal-rules">
@@ -124,6 +137,7 @@
                   <li>15 multiple-choice questions, 30 minutes.</li>
                   <li>Move freely between questions, use Previous, Next, or the question navigator.</li>
                   <li>Your answers autosave every time you pick an option.</li>
+                  <li>Each question has its own scratchpad, and your scratch work saves with the test, so you can look back at it when you review your answers after submitting.</li>
                   <li>The test submits automatically when the timer reaches zero.</li>
                 </ul>
                 <h4>Scoring and ties</h4>
@@ -139,7 +153,7 @@
                   <li><strong>No losing focus</strong>, keep this window in front for the whole test.</li>
                   <li><strong>No copying or pasting.</strong></li>
                   <li><strong>No DevTools.</strong></li>
-                  <li>A tab switch or focus loss means <strong>NO PRIZES</strong>, and the organizer is notified.</li>
+                  <li>A tab switch or focus loss is flagged and reviewed by hand before it affects prizes, and the organizer is notified. You can appeal a flag.</li>
                 </ul>
                 <div class="notice lime"><strong>Before you start:</strong> close all other tabs, silence notifications, and use full-screen. Keep this window in front for the whole test, do not click outside it.</div>
                 <div class="notice"><strong>If your page refreshes or your Wi-Fi drops:</strong> refreshing does NOT count as cheating. Sign back in and you will pick up where you left off, your saved answers stay, and the 30-minute clock keeps running from when you started. If your Wi-Fi drops, the clock keeps running, and any answer you clicked while offline may not have saved, reconnect and re-click it before submitting.</div>
@@ -163,7 +177,7 @@
 
             <!-- Test -->
             <div id="portal-test" class="hidden">
-              <div class="notice red hidden" id="cheat-banner"><strong>NO PRIZES: a tab switch or focus loss was recorded.</strong> Your score still counts, but you are not eligible for prizes in this contest. The organizer has been notified.</div>
+              <div class="notice red hidden" id="cheat-banner"><strong>Flagged for review: a tab switch or focus loss was recorded.</strong> Your score still counts. The organizer reviews every flag by hand before it affects prizes, and you can appeal a flag.</div>
               <div class="test-topbar">
                 <div>
                   <div class="test-timer-label">Time remaining</div>
@@ -178,13 +192,15 @@
               <div class="nav-legend"><span class="legend-chip answered"></span> Answered, <span class="legend-chip unanswered"></span> Unanswered, <span class="legend-chip flagged"></span> Flagged for review</div>
               <div class="scratchpad" id="scratchpad">
                 <button type="button" class="btn dark small scratchpad-toggle" id="scratchpad-toggle" aria-expanded="false">Scratchpad</button>
+                <p class="muted small" id="scratchpad-q"></p>
                 <div class="scratchpad-body hidden" id="scratchpad-body">
                   <canvas id="scratchpad-canvas" class="scratchpad-canvas" width="700" height="220"></canvas>
                   <div class="scratchpad-tools">
                     <button type="button" class="btn small active" id="scratchpad-pen">Pen</button>
                     <button type="button" class="btn small" id="scratchpad-eraser">Eraser</button>
-                    <button type="button" class="btn dark small" id="scratchpad-clear">Clear all</button>
+                    <button type="button" class="btn dark small" id="scratchpad-clear">Clear this question</button>
                   </div>
+                  <p class="muted small">Each question has its own scratchpad. Your scratch work saves automatically, and you can look back at it when you review your answers after submitting.</p>
                 </div>
               </div>
               <div class="q-card" id="question-card">
@@ -216,9 +232,10 @@
               <h3>Your result</h3>
               <div class="result-score mt"><span id="result-score">0</span><small> / 15</small></div>
               <p class="result-meta">Submission time: <strong id="result-time">0</strong></p>
-              <div class="notice red hidden" id="result-noprizes"><strong>NO PRIZES: a tab switch or focus loss was recorded during your test.</strong> Your score stands, but you are not eligible for prizes in this contest.</div>
+              <div class="notice red hidden" id="result-noprizes"><strong>Flagged for review: a tab switch or focus loss was recorded during your test, and the flag was reviewed by hand.</strong> Your score stands. If the flag was upheld, you are not eligible for prizes in this contest. You can appeal a flag from Flags on your test below.</div>
               <div class="notice lime hidden" id="result-ok"><strong>Results stand, standings are posted after the contest.</strong></div>
               <div id="result-report"></div>
+              <div id="result-review"></div>
               <div class="cert-box" id="result-cert">
                 <h4>Your certificate</h4>
                 <p>Every participant gets a certificate with their full name on it. Print it or save it as a PDF.</p>
@@ -260,13 +277,15 @@
               <div class="nav-legend"><span class="legend-chip answered"></span> Answered, <span class="legend-chip unanswered"></span> Unanswered, <span class="legend-chip flagged"></span> Flagged for review</div>
               <div class="scratchpad" id="mock-scratchpad">
                 <button type="button" class="btn dark small scratchpad-toggle" id="mock-scratchpad-toggle" aria-expanded="false">Scratchpad</button>
+                <p class="muted small" id="mock-scratchpad-q"></p>
                 <div class="scratchpad-body hidden" id="mock-scratchpad-body">
                   <canvas id="mock-scratchpad-canvas" class="scratchpad-canvas" width="700" height="220"></canvas>
                   <div class="scratchpad-tools">
                     <button type="button" class="btn small active" id="mock-scratchpad-pen">Pen</button>
                     <button type="button" class="btn small" id="mock-scratchpad-eraser">Eraser</button>
-                    <button type="button" class="btn dark small" id="mock-scratchpad-clear">Clear all</button>
+                    <button type="button" class="btn dark small" id="mock-scratchpad-clear">Clear this question</button>
                   </div>
+                  <p class="muted small">Each question has its own scratchpad. Your scratch work saves automatically, and you can look back at it when you review your answers after submitting.</p>
                 </div>
               </div>
               <div class="q-card" id="mock-question-card">
@@ -317,6 +336,7 @@
       <div class="foot-wordmark"><a href="/">PRIMI <span class="accent">MATH</span>™</a></div>
       <p class="foot-contact">Questions? Contact us at <a href="mailto:help@primimath.com">help@primimath.com</a></p>
 <p class="foot-contact"><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/faq.html">FAQ</a> &middot; <a href="/about-founder.html">About the Founder</a> &middot; <a href="/journal.html">Journal</a></p>
+      <p class="foot-contact">Primi Math is not affiliated with or endorsed by the MAA, which runs the AMC and AIME.</p>
       <p class="foot-contact">© 2026 Primi Math™. All rights reserved.</p>
     </div>
   </footer>

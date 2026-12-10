@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="light dark"/>
 <script>try{var _t=window.localStorage.getItem('primi-theme');if(_t==='light'||_t==='dark')document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
 <title>Detailed Score Report | Primi Math</title>
+<meta property="og:image" content="https://primimath.com/flyer.png">
+<meta name="twitter:image" content="https://primimath.com/flyer.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
@@ -165,6 +167,23 @@ h1 i{color:var(--teal)}
     s = Math.max(0, Math.round(s || 0));
     return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
   }
+  /* Working diagrams (Dec 9, 2026, family review item G): a geometry
+     working can carry an SVG diagram in q.workingDiagram. Rendered as
+     HTML next to the working text, only after the same strict check as
+     the review renderer in app.js: one SVG element, no script tag,
+     no javascript: URL, no event-handler attribute. */
+  function diagramHtml(value) {
+    if (typeof value !== 'string') return '';
+    var svg = value.trim();
+    if (svg.indexOf('<svg') !== 0 || svg.slice(-6) !== '</svg>') return '';
+    var lower = svg.toLowerCase();
+    if (lower.indexOf('<script') !== -1 || lower.indexOf('javascript:') !== -1 || / on\w+\s*=/.test(lower)) return '';
+    // The real diagrams use only shapes and text (rect, line, polyline,
+    // circle, text, polygon, path, ellipse). Anything that can load
+    // outside content or run code stays out.
+    if (/<(iframe|foreignobject|object|embed|link|meta|form|input|audio|video|image|animate|set|use|a|style)[\s/>]/.test(lower)) return '';
+    return '<div class="review-working-diagram">' + svg + '</div>';
+  }
   function ordinal(n) {
     var s = ['th', 'st', 'nd', 'rd'], v = n % 100;
     return n + (s[(v - 20) % 10] || s[v] || s[0]);
@@ -304,7 +323,7 @@ h1 i{color:var(--teal)}
         ? 'Correct. ' + (q.working ? 'Working: ' + q.working : '')
         : 'Your answer: ' + (q.yourAnswer == null ? 'no answer' : q.yourAnswer) + '. Correct answer: ' + q.correctAnswer + '. ' + (q.working ? 'Working: ' + q.working : 'Review the topic above for the fix.');
       html += '<div class="q" data-correct="' + (q.correct ? '1' : '0') + '"><div class="qnum ' + (q.correct ? 'ok' : 'no') + '">' + q.number + '</div>'
-        + '<div><h4>Q' + q.number + ': ' + esc(q.prompt) + '</h4><p>' + esc(line) + '</p><div class="tags">' + tags + '</div></div>'
+        + '<div><h4>Q' + q.number + ': ' + esc(q.prompt) + '</h4><p>' + esc(line) + '</p>' + diagramHtml(q.workingDiagram) + '<div class="tags">' + tags + '</div></div>'
         + '<div class="time">' + (q.seconds != null ? '<b>' + fmtMMSS(q.seconds) + '</b>on this question' : 'time not recorded') + '</div></div>';
     });
     html += '</div></section>';

@@ -42,12 +42,13 @@ async function main() {
   const incoming = [];
   for (const division of ['division-1', 'division-2']) {
     for (const p of data.divisions[division].problems) {
-      incoming.push({ division, problemNumber: p.problemNumber, prompt: p.prompt, options: p.options, correctAnswer: p.correctAnswer, diagram: p.diagram || '' });
+      incoming.push({ division, problemNumber: p.problemNumber, prompt: p.prompt, options: p.options, correctAnswer: p.correctAnswer, diagram: p.diagram || '', workingDiagram: p.workingDiagram || '' });
     }
   }
   console.log(`Current problems table: ${current.length} problems.`);
   console.log(`Incoming February 2027 set: ${incoming.length} problems (15 per division), contest ${data.contestDate}.`);
   console.log(`Diagrams in incoming set: ${incoming.filter((p) => p.diagram).length} (Division 1: ${incoming.filter((p) => p.division === 'division-1' && p.diagram).length}, Division 2: ${incoming.filter((p) => p.division === 'division-2' && p.diagram).length}).`);
+  console.log(`Working diagrams in incoming set: ${incoming.filter((p) => p.workingDiagram).length} (Division 1: ${incoming.filter((p) => p.division === 'division-1' && p.workingDiagram).length}, Division 2: ${incoming.filter((p) => p.division === 'division-2' && p.workingDiagram).length}).`);
   if (!APPLY) {
     console.log('DRY RUN — nothing was changed. Re-run with --apply to back up and load.');
     return;

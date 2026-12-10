@@ -52,7 +52,7 @@ const saveState = {
 };
 
 function mockBackupKey(id) { return 'ptm-mock-backup-' + id; }
-function scratchKey(kind, sessionId) { return 'ptm-scratch-' + kind + '-' + sessionId; }
+function scratchKey(kind, sessionId, problemNumber) { return 'ptm-scratch-' + kind + '-' + sessionId + '-' + problemNumber; }
 
 /* Flags are keyed by problem id (1-15). The save body carries an explicit
    boolean for every problem so unflagging overwrites a stored true. */
@@ -326,13 +326,71 @@ function updateFlagButton(kind) {
   btn.setAttribute('aria-pressed', flagged ? 'true' : 'false');
 }
 
-/* ---------- Feature 3: scratchpad (one shared canvas per test session) ----------
-   Local only, never sent to the server. Drawing, collapsing and clearing
-   trigger no cheat events. */
+/* ---------- Feature 3: scratchpad, one pad per problem (Dec 9, 2026) ----------
+   The test shows ONE visible canvas, but each problem has its OWN
+   scratch pad: moving to another question swaps the canvas content to
+   that question's pad, and moving back restores it. The drawing is
+   saved server-side per problem (POST /api/test/scratch or
+   POST /api/mock-tests/:id/scratch), so it survives a refresh and is
+   still there after submitting: the attempt review shows the saved
+   scratch work under each problem. localStorage holds an offline copy
+   per problem (the server wins when both exist). Submitting never
+   deletes the server copy; it only clears the local canvas and cache.
+   Drawing, collapsing and clearing trigger no cheat events. */
 const scratchpads = {
-  contest: { canvas: null, ctx: null, ready: false, drawing: false, erasing: false, last: null, saveTimer: null, imageUrl: null },
-  mock: { canvas: null, ctx: null, ready: false, drawing: false, erasing: false, last: null, saveTimer: null, imageUrl: null },
+  contest: { canvas: null, ctx: null, ready: false, drawing: false, erasing: false, last: null, saveTimer: null, imageUrl: null, problemNumber: null, cache: {}, touched: false, sessionId: null },
+  mock: { canvas: null, ctx: null, ready: false, drawing: false, erasing: false, last: null, saveTimer: null, imageUrl: null, problemNumber: null, cache: {}, touched: false, sessionId: null },
 };
+
+function scratchTest(kind) {
+  return kind === 'mock' ? state.mockTest : state.test;
+}
+function scratchIndex(kind) {
+  return kind === 'mock' ? state.mockTestIndex : state.testIndex;
+}
+function scratchCurrentNumber(kind) {
+  const t = scratchTest(kind);
+  if (!t || !t.problems) return null;
+  const p = t.problems[scratchIndex(kind)];
+  return p ? p.number : null;
+}
+function scratchSavePath(kind) {
+  if (kind === 'mock') {
+    const t = state.mockTest;
+    return t ? '/api/mock-tests/' + encodeURIComponent(t.mockTestId) + '/scratch' : null;
+  }
+  return '/api/test/scratch';
+}
+function scratchLabel(kind) {
+  const el = $(kind === 'mock' ? '#mock-scratchpad-q' : '#scratchpad-q');
+  if (!el) return;
+  const n = scratchCurrentNumber(kind);
+  el.textContent = n != null ? 'Your scratch work for Question ' + n + '. It saves automatically.' : '';
+}
+
+// Seed the per-problem cache when a test starts or resumes: the server
+// map wins; a local offline copy fills any problem the server has no
+// drawing for yet.
+function seedScratchCache(kind, serverScratch, sessionId) {
+  const s = scratchpads[kind];
+  s.sessionId = sessionId || null;
+  s.cache = {};
+  s.problemNumber = null;
+  s.touched = false;
+  const server = (serverScratch && typeof serverScratch === 'object') ? serverScratch : {};
+  Object.keys(server).forEach((k) => { if (server[k]) s.cache[String(k)] = server[k]; });
+  const t = scratchTest(kind);
+  if (t && sessionId) {
+    (t.problems || []).forEach((p) => {
+      const key = String(p.number);
+      if (s.cache[key]) return;
+      try {
+        const local = window.localStorage.getItem(scratchKey(kind, sessionId, p.number));
+        if (local) s.cache[key] = local;
+      } catch (e) { /* private mode: server copy only */ }
+    });
+  }
+}
 
 function setupScratchpad(kind) {
   const s = scratchpads[kind];
@@ -365,6 +423,7 @@ function scratchStrokeStart(kind, e) {
   e.preventDefault();
   try { s.canvas.setPointerCapture(e.pointerId); } catch (err) { /* older browser */ }
   s.drawing = true;
+  s.touched = true;
   s.last = scratchPos(e, s.canvas);
   const ctx = s.ctx;
   ctx.beginPath();
@@ -397,6 +456,10 @@ function scratchStrokeEnd(kind) {
   if (!s.drawing) return;
   s.drawing = false;
   s.last = null;
+  // Capture to the per-problem cache and the offline copy right away,
+  // so a refresh never loses more than the stroke in progress; the
+  // server save follows on a short debounce.
+  captureScratchpad(kind);
   scheduleScratchSave(kind);
 }
 function sizeScratchpadCanvas(kind) {
@@ -422,34 +485,110 @@ function sizeScratchpadCanvas(kind) {
     img.src = prev;
   }
 }
-function scheduleScratchSave(kind) {
+// Capture the visible canvas into the current problem's cache entry
+// and its offline copy. Never touches the server and never throws.
+// Uses s.problemNumber (the problem the canvas is showing), NOT the
+// current question index: renderQuestion runs after the index has
+// already moved to the new question, so the index would capture the
+// old drawing under the new problem's number.
+function captureScratchpad(kind) {
   const s = scratchpads[kind];
-  if (s.saveTimer) clearTimeout(s.saveTimer);
-  s.saveTimer = setTimeout(() => saveScratchpad(kind), 300);
-}
-function saveScratchpad(kind) {
-  const s = scratchpads[kind];
-  const t = kind === 'mock' ? state.mockTest : state.test;
-  if (!s.canvas || !t) return;
+  const n = s.problemNumber;
+  if (!s.canvas || n == null) return;
   try {
     const url = s.canvas.toDataURL('image/png');
     s.imageUrl = url;
-    window.localStorage.setItem(scratchKey(kind, t.sessionId), url);
-  } catch (e) { /* quota or unavailable, never break the test */ }
+    s.cache[String(n)] = url;
+    const t = scratchTest(kind);
+    if (t && t.sessionId) {
+      try { window.localStorage.setItem(scratchKey(kind, t.sessionId, n), url); } catch (e) { /* quota or unavailable */ }
+    }
+  } catch (e) { /* canvas unavailable: the server save still runs from cache */ }
 }
-function restoreScratchpad(kind) {
+function scheduleScratchSave(kind) {
   const s = scratchpads[kind];
-  const t = kind === 'mock' ? state.mockTest : state.test;
-  if (!s.canvas || !t) return;
-  let url = null;
-  try { url = window.localStorage.getItem(scratchKey(kind, t.sessionId)); } catch (e) { url = null; }
+  if (s.saveTimer) clearTimeout(s.saveTimer);
+  s.saveTimer = setTimeout(() => postScratchpad(kind), 400);
+}
+// Send the current problem's cached drawing to the server. Fire and
+// forget during the test; the offline copy keeps it if the save fails.
+async function postScratchpad(kind) {
+  const s = scratchpads[kind];
+  const n = s.problemNumber;
+  const path = scratchSavePath(kind);
+  if (!path || n == null) return false;
+  const image = s.cache[String(n)];
+  if (!image) return false;
+  try {
+    const { ok } = await api(path, {
+      method: 'POST',
+      body: JSON.stringify({ problemNumber: n, image }),
+    });
+    return !!ok;
+  } catch (e) { return false; }
+}
+// Flush the problem being left: capture the canvas now and save it to
+// the server right away (used when switching questions and before
+// submitting). Never blocks the test on a failed save.
+async function flushScratchpad(kind) {
+  const s = scratchpads[kind];
+  if (s.saveTimer) { clearTimeout(s.saveTimer); s.saveTimer = null; }
+  if (!s.touched) return;
+  captureScratchpad(kind);
+  let saved = false;
+  try {
+    saved = await Promise.race([
+      postScratchpad(kind),
+      new Promise((resolve) => setTimeout(() => resolve(false), 1500)),
+    ]);
+  } catch (e) { saved = false; }
+  // Only clear the dirty flag on a confirmed save. On failure it stays
+  // set, so the next question switch or the submit retries the save;
+  // the drawing is safe in the cache and the offline copy meanwhile.
+  if (saved) s.touched = false;
+}
+// Draw one problem's saved drawing onto the visible canvas (blank
+// when that problem has no drawing yet). Used when the pad opens and
+// when the student moves between problems.
+function loadScratchIntoCanvas(kind) {
+  const s = scratchpads[kind];
+  if (!s.canvas || !s.ctx) return;
+  const n = scratchCurrentNumber(kind);
+  const url = n != null ? s.cache[String(n)] : null;
   const ctx = s.ctx;
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, s.canvas.width, s.canvas.height);
-  if (!url) { s.imageUrl = null; return; }
+  // Set imageUrl now, not only in onload: a resize between the load
+  // and the image arriving would otherwise redraw the previous
+  // problem's drawing from the stale URL.
+  s.imageUrl = url || null;
+  if (!url) return;
   const img = new Image();
-  img.onload = () => { ctx.drawImage(img, 0, 0, s.canvas.width, s.canvas.height); s.imageUrl = url; };
+  img.onload = () => { ctx.drawImage(img, 0, 0, s.canvas.width, s.canvas.height); };
   img.src = url;
+}
+// Switch the visible pad to a problem: save the problem being left,
+// then show the new problem's drawing. A no-op when the problem did
+// not change (renderQuestion also runs on every answer click).
+function scratchSwitchTo(kind) {
+  const s = scratchpads[kind];
+  const n = scratchCurrentNumber(kind);
+  if (n == null) return;
+  if (s.problemNumber === n) { scratchLabel(kind); return; }
+  if (s.problemNumber != null && s.canvas) flushScratchpad(kind);
+  s.problemNumber = n;
+  s.touched = false;
+  loadScratchIntoCanvas(kind);
+  scratchLabel(kind);
+}
+// Called when a test starts or resumes, and when the pad opens: show
+// the current problem's saved drawing.
+function restoreScratchpad(kind) {
+  const s = scratchpads[kind];
+  if (!s.canvas) return;
+  if (s.problemNumber == null) s.problemNumber = scratchCurrentNumber(kind);
+  loadScratchIntoCanvas(kind);
+  scratchLabel(kind);
 }
 function toggleScratchpad(kind) {
   const body = $(kind === 'mock' ? '#mock-scratchpad-body' : '#scratchpad-body');
@@ -470,17 +609,51 @@ function setScratchTool(kind, erasing) {
   if (penBtn) penBtn.classList.toggle('active', !erasing);
   if (erBtn) erBtn.classList.toggle('active', erasing);
 }
-function clearScratchpad(kind, skipConfirm) {
+// Clear only the CURRENT problem's pad. The server row is deleted too,
+// so the review shows nothing for this question.
+async function clearScratchpad(kind, skipConfirm) {
   const s = scratchpads[kind];
-  if (!skipConfirm && !window.confirm('Clear the scratchpad?')) return;
-  const t = kind === 'mock' ? state.mockTest : state.test;
+  const n = scratchCurrentNumber(kind);
+  if (!skipConfirm && !window.confirm('Clear the scratchpad for this question?')) return;
+  if (s.saveTimer) { clearTimeout(s.saveTimer); s.saveTimer = null; }
   if (s.canvas && s.ctx) {
     s.ctx.fillStyle = '#ffffff';
     s.ctx.fillRect(0, 0, s.canvas.width, s.canvas.height);
   }
   s.imageUrl = null;
-  if (t) {
-    try { window.localStorage.removeItem(scratchKey(kind, t.sessionId)); } catch (e) { /* ignore */ }
+  s.touched = false;
+  if (n != null) {
+    delete s.cache[String(n)];
+    const t = scratchTest(kind);
+    if (t && t.sessionId) {
+      try { window.localStorage.removeItem(scratchKey(kind, t.sessionId, n)); } catch (e) { /* ignore */ }
+    }
+    const path = scratchSavePath(kind);
+    if (path) {
+      try { await api(path, { method: 'POST', body: JSON.stringify({ problemNumber: n, image: '' }) }); } catch (e) { /* already cleared locally */ }
+    }
+  }
+}
+// Wipe the visible canvas and every local copy after submitting. The
+// SERVER copy is deliberately kept: that is what the attempt review
+// shows later.
+function clearLocalScratch(kind) {
+  const s = scratchpads[kind];
+  if (s.saveTimer) { clearTimeout(s.saveTimer); s.saveTimer = null; }
+  const t = scratchTest(kind);
+  const sessionId = (t && t.sessionId) || s.sessionId;
+  if (sessionId) {
+    Object.keys(s.cache).forEach((n) => {
+      try { window.localStorage.removeItem(scratchKey(kind, sessionId, n)); } catch (e) { /* ignore */ }
+    });
+  }
+  s.cache = {};
+  s.problemNumber = null;
+  s.touched = false;
+  s.imageUrl = null;
+  if (s.canvas && s.ctx) {
+    s.ctx.fillStyle = '#ffffff';
+    s.ctx.fillRect(0, 0, s.canvas.width, s.canvas.height);
   }
 }
 
@@ -752,6 +925,8 @@ async function handleRegisterSubmit(event) {
   const state = $('#reg-state').value.trim();
   const username = $('#reg-username').value.trim();
   const password = $('#reg-password').value;
+  const consentBox = $('#reg-parent-consent');
+  const parentConsent = consentBox ? consentBox.checked : false;
 
   let firstBad = null;
   if (!name || name.split(/\s+/).filter(Boolean).length < 2) { setFieldError('reg-name', 'err-name', 'Please enter your full name (first and last name), this is the name printed on your certificate.'); firstBad = firstBad || 'reg-name'; }
@@ -784,9 +959,15 @@ async function handleRegisterSubmit(event) {
     setFieldError('reg-username', 'err-username', 'Username must be 3 to 20 characters: lowercase letters, numbers and underscores only.');
     firstBad = firstBad || 'reg-username';
   }
-  if (!password || password.length < 6) {
-    setFieldError('reg-password', 'err-password', 'Password must be at least 6 characters.');
+  if (!password || password.length < 8) {
+    setFieldError('reg-password', 'err-password', 'Password must be at least 8 characters.');
     firstBad = firstBad || 'reg-password';
+  }
+  if (consentBox && !parentConsent) {
+    const fe = $('#register-form-error');
+    fe.textContent = 'A parent or guardian must tick the parent consent box before the account can be created.';
+    fe.classList.add('show');
+    firstBad = firstBad || 'reg-parent-consent';
   }
   if (firstBad) { focusField(firstBad); return; }
 
@@ -796,7 +977,7 @@ async function handleRegisterSubmit(event) {
   try {
     const { status, data } = await api('/api/register', {
       method: 'POST',
-      body: JSON.stringify({ studentName: name, grade, parentEmail, birthdate, school, country, state, username, password }),
+      body: JSON.stringify({ studentName: name, grade, parentEmail, birthdate, school, country, state, username, password, parentConsent }),
     });
     if (status === 201 || data.ok) {
       try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ }
@@ -884,6 +1065,30 @@ function updateLandingAuthState() {
   if (reg) reg.classList.toggle('hidden', loggedIn);
   const cta = $('#hero-register-cta');
   if (cta) cta.classList.toggle('hidden', loggedIn);
+  /* Header on every page: the nav Register button hides once signed
+     in, and the Testing portal button shows who is signed in. The nav
+     is duplicated per page, so this runs off the shared selectors
+     instead of page-specific ids. */
+  $$('.nav-actions a[href="/register.html"]').forEach((a) => { a.classList.toggle('hidden', loggedIn); });
+  $$('.nav-actions a[href="/portal.html"]').forEach((a) => {
+    a.textContent = (loggedIn && state.portalStudent) ? 'Portal · @' + state.portalStudent.username : 'Testing portal';
+  });
+}
+
+/* The sign-in form lives on the portal page only. From any other page
+   the sign-in button goes there; on the portal page it scrolls to the
+   form. The old code scrolled to #portal unconditionally, which does
+   not exist on the mock tests or shop pages, so the click threw and
+   nothing happened. */
+function goToSignIn() {
+  const portal = document.getElementById('portal');
+  const username = $('#portal-username');
+  if (portal && username) {
+    portal.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => username.focus(), 600);
+    return;
+  }
+  window.location.href = '/portal.html';
 }
 
 function portalShowLogin() {
@@ -909,6 +1114,7 @@ function portalShowRules() {
   updatePortalOpensNotice();
   updatePortalNotices();
   updateResumeButtons();
+  loadMyFlags();
 }
 
 function updatePortalNotices() {
@@ -1016,6 +1222,98 @@ function showResult(result) {
   $('#result-ok').classList.toggle('hidden', dq);
   renderReportOffer($('#result-report'), result.report);
   $('#portal-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  loadMyFlags();
+  loadContestReview();
+}
+
+/* ----- Contest result review (Dec 9, 2026, family review item A) -----
+   After submitting, the student can look back at every question with
+   their own answer, the correct answer, and the scratch work they
+   drew for that question. Reuses the mock review renderer. */
+async function loadContestReview() {
+  const box = $('#result-review');
+  if (!box) return;
+  box.innerHTML = '<p class="muted small">Loading your review…</p>';
+  try {
+    const { data } = await api('/api/test/review');
+    if (!data || !data.ok || !Array.isArray(data.problems)) {
+      box.innerHTML = '';
+      return;
+    }
+    box.innerHTML = '<h4 class="mt">Review your answers</h4>'
+      + '<p class="muted small">Your scratch work shows under each question, so you can see what you were thinking.</p>'
+      + renderAttemptReview(data);
+  } catch (e) {
+    box.innerHTML = '';
+  }
+}
+
+/* ----- My flags + appeals (student side, Dec 9, 2026) -----
+   A flag never takes away prizes by itself; the organizer reviews
+   every flag by hand. The student sees their own flags here and can
+   appeal one with a short message. The section lives in whichever
+   portal panel is showing (result after submitting, rules before). */
+let myFlagsSection = null;
+
+async function loadMyFlags() {
+  const resultPanel = $('#portal-result');
+  const rulesPanel = $('#portal-rules');
+  if (!resultPanel && !rulesPanel) return;
+  try {
+    const { data } = await api('/api/test/flags');
+    const flags = (data && data.flags) || [];
+    if (!myFlagsSection) {
+      myFlagsSection = document.createElement('div');
+      myFlagsSection.id = 'my-flags';
+    }
+    if (!flags.length) {
+      myFlagsSection.innerHTML = '';
+      return;
+    }
+    myFlagsSection.innerHTML = '<h4 class="mt">Flags on your test</h4>'
+      + '<p class="muted small">A flag means the test noticed a tab switch, focus loss, copy, paste, or DevTools attempt. A flag does not take away prizes by itself. The organizer reviews every flag by hand, and you can appeal one here.</p>'
+      + flags.map((f) => myFlagCard(f)).join('');
+    const host = resultPanel && !resultPanel.classList.contains('hidden') ? resultPanel : rulesPanel;
+    if (host && myFlagsSection.parentElement !== host) host.appendChild(myFlagsSection);
+    $$('[data-appeal-send]', myFlagsSection).forEach((btn) => {
+      btn.addEventListener('click', () => submitAppeal(btn));
+    });
+  } catch (e) { /* flags are optional; the portal still works */ }
+}
+
+function myFlagCard(f) {
+  const when = f.createdAt ? new Date(f.createdAt).toLocaleString('en-US') : '';
+  let html = '<div class="flag-card" data-flag-id="' + esc(f.id) + '" style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0">'
+    + '<p><strong>' + esc(f.eventType || 'flag') + '</strong> · ' + esc(when) + '</p>'
+    + (f.detail ? '<p class="muted small">' + esc(f.detail) + '</p>' : '')
+    + '<p class="muted small">Status: ' + esc(flagStatusLabel(f.reviewStatus)) + '</p>'
+    + (f.reviewNote ? '<p class="muted small">Organizer note: ' + esc(f.reviewNote) + '</p>' : '');
+  if (f.appealMessage) {
+    html += '<p><strong>Your appeal:</strong> ' + esc(f.appealMessage) + '</p>';
+  } else if (f.reviewStatus === 'pending') {
+    html += '<div class="field"><label>Appeal this flag (what happened?)</label>'
+      + '<textarea class="appeal-text" maxlength="1000" placeholder="e.g. A notification popped up and I clicked it away"></textarea></div>'
+      + '<button type="button" class="btn dark small" data-appeal-send="1">Send appeal</button> <span class="muted small appeal-msg"></span>';
+  }
+  return html + '</div>';
+}
+
+async function submitAppeal(btn) {
+  const card = btn.closest('.flag-card');
+  const id = Number(card.dataset.flagId);
+  const textEl = $('.appeal-text', card);
+  const msgEl = $('.appeal-msg', card);
+  const message = textEl ? textEl.value.trim() : '';
+  if (!message) { if (msgEl) msgEl.textContent = 'Write a short message first.'; return; }
+  btn.disabled = true;
+  try {
+    const { data } = await api('/api/test/appeal', { method: 'POST', body: JSON.stringify({ eventId: id, message }) });
+    if (!data || !data.ok) throw new Error((data && data.error) || 'Appeal failed');
+    loadMyFlags();
+  } catch (e) {
+    if (msgEl) msgEl.textContent = (e && e.message) || 'Could not send the appeal. Please try again.';
+    btn.disabled = false;
+  }
 }
 
 async function handlePortalLogin(event) {
@@ -1043,19 +1341,32 @@ async function handlePortalLogin(event) {
   enterPortal(data.student, data.test);
 }
 
-function enterPortal(student, test) {
+/* Shared login-state switch, used on every page: record the student,
+   update the header, and re-render every shop that shows buy buttons.
+   It touches no portal-only markup, so it is safe to call on pages
+   with no portal on them at all. The portal-only panels are handled
+   by enterPortal below, never here. */
+function setLoggedInStudent(student, test) {
   state.portalStudent = student || null;
   state.portalTest = test || null;
   updateLandingAuthState();
-  if (student) {
-    $('#portal-welcome').textContent = 'Welcome, ' + student.studentName;
-    const divLabel = student.divisionLabel || (student.division === 'division-1' ? 'Division 1' : student.division === 'division-2' ? 'Division 2' : '');
-    $('#portal-student-line').textContent = 'Grade ' + student.grade + (divLabel ? ' · ' + divLabel : '') + ' · @' + student.username;
-  }
   loadMyMocks();
   loadMyShop();
   loadMockShop();
   loadShop();
+  loadXpProfile();
+}
+
+function enterPortal(student, test) {
+  setLoggedInStudent(student, test);
+  if (!student) return;
+  const welcome = $('#portal-welcome');
+  if (welcome) welcome.textContent = 'Welcome, ' + student.studentName;
+  const line = $('#portal-student-line');
+  if (line) {
+    const divLabel = student.divisionLabel || (student.division === 'division-1' ? 'Division 1' : student.division === 'division-2' ? 'Division 2' : '');
+    line.textContent = 'Grade ' + student.grade + (divLabel ? ' · ' + divLabel : '') + ' · @' + student.username;
+  }
   if (test && (test.status === 'submitted' || test.status === 'complete' || test.score != null)) {
     showResult({ score: test.score, total: 15, elapsedSeconds: test.elapsedSeconds, prizeDisqualified: test.prizeDisqualified, report: test.report });
     return;
@@ -1065,11 +1376,16 @@ function enterPortal(student, test) {
 }
 
 async function restorePortalSession() {
-  if (!$('#portal-main')) return;
   try {
     const { data } = await api('/api/portal/me');
     if (data && (data.student || data.ok)) {
-      enterPortal(data.student, data.test || null);
+      /* Portal page: full portal entry. Every other page: just record
+         the login, so the mock test and shop buttons switch to the
+         signed-in state. The old code returned early on pages with no
+         portal markup, so a signed-in student on the Mock Tests page
+         always saw "Sign in to buy" and no buy button ever appeared. */
+      if ($('#portal-main')) enterPortal(data.student, data.test || null);
+      else setLoggedInStudent(data.student, data.test || null);
     }
   } catch (e) { /* not signed in */ }
 }
@@ -1091,7 +1407,9 @@ async function handlePortalLogout() {
   detachAntiCheat();
   $('#portal-password').value = '';
   updateLandingAuthState();
+  applyXpTheme('lime');
   portalShowLogin();
+  loadXpProfile();
   loadMockShop();
   loadMyShop();
   loadShop();
@@ -1191,6 +1509,7 @@ function beginTest(data) {
   state.testActive = true;
   startTestTimer();
   startTestHeartbeat();
+  seedScratchCache('contest', data.scratch, data.sessionId);
   setupScratchpad('contest');
   restoreScratchpad('contest');
   mergeBackupAfterStart('contest');
@@ -1246,6 +1565,8 @@ function updateAnsweredCount() {
 function renderQuestion() {
   const p = state.test.problems[state.testIndex];
   if (!p) return;
+  // Swap the visible scratch pad to this question's own pad.
+  scratchSwitchTo('contest');
   $('#q-num').textContent = 'Question ' + p.number + ' of ' + state.test.problems.length;
   $('#q-prompt').textContent = p.prompt;
   // Figure for this question, when the problem has one (an image path
@@ -1281,6 +1602,10 @@ async function submitTest(auto) {
   if (!state.test || state.testSubmitted) return;
   state.testSubmitted = true;
   stopTestTimer();
+  // Save the current question's scratch work first, so the last pad
+  // drawn on is in the review too. The server copy is kept after
+  // submitting; only the local canvas and cache are cleared.
+  await flushScratchpad('contest');
   try {
     const { data } = await api('/api/test/submit', {
       method: 'POST',
@@ -1288,7 +1613,7 @@ async function submitTest(auto) {
     });
     stopTestHeartbeat();
     cancelSave('contest');
-    clearScratchpad('contest', true);
+    clearLocalScratch('contest');
     clearTestBackup('contest');
     showResult({
       score: data.score,
@@ -1319,6 +1644,8 @@ async function logCheat(type, detail) {
       method: 'POST',
       body: JSON.stringify({ type, detail: detail || '' }),
     });
+    // A flag alone never disqualifies: the banner only shows when the
+    // organizer has upheld a flag on review (prizeDisqualified).
     if (data && data.prizeDisqualified) {
       state.disqualified = true;
       $('#cheat-banner').classList.remove('hidden');
@@ -1327,11 +1654,11 @@ async function logCheat(type, detail) {
 }
 
 // A refresh (or closing the tab) fires visibilitychange/blur right before
-// the page unloads, which used to log a tab-switch/focus-loss cheat event
-// and disqualify the student from prizes. So visibility/blur events are
-// held for a short grace window (CHEAT_GRACE_MS) and cancelled if the page
-// unloads (pagehide/beforeunload) inside that window. A real tab switch or
-// focus loss has no unload after it, so it still logs — just 1s later.
+// the page unloads, which used to log a tab-switch/focus-loss flag.
+// So visibility/blur events are held for a short grace window
+// (CHEAT_GRACE_MS) and cancelled if the page unloads (pagehide/
+// beforeunload) inside that window. A real tab switch or focus loss has
+// no unload after it, so it still logs — just 1s later.
 const CHEAT_GRACE_MS = 1000;
 let cheatTimers = {};
 let pageUnloading = false;
@@ -1524,10 +1851,7 @@ async function loadMockShop() {
     });
     $$('[data-mock-buy]', grid).forEach((btn) => btn.addEventListener('click', () => handleMockBuy(btn.getAttribute('data-mock-buy'), btn)));
     $$('[data-mock-start]', grid).forEach((btn) => btn.addEventListener('click', () => startMockTest(btn.getAttribute('data-mock-start'))));
-    $$('[data-mock-signin]', grid).forEach((btn) => btn.addEventListener('click', () => {
-      document.getElementById('portal').scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => $('#portal-username').focus(), 600);
-    }));
+    $$('[data-mock-signin]', grid).forEach((btn) => btn.addEventListener('click', goToSignIn));
   } catch (e) {
     grid.innerHTML = '<p class="muted">Could not load the mock tests. Please refresh the page.</p>';
   }
@@ -1673,10 +1997,7 @@ async function loadShop() {
       grid.appendChild(group);
     });
     $$('[data-shop-buy]', grid).forEach((btn) => btn.addEventListener('click', () => handleShopBuy(btn.getAttribute('data-shop-buy'), btn)));
-    $$('[data-shop-signin]', grid).forEach((btn) => btn.addEventListener('click', () => {
-      document.getElementById('portal').scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => $('#portal-username').focus(), 600);
-    }));
+    $$('[data-shop-signin]', grid).forEach((btn) => btn.addEventListener('click', goToSignIn));
   } catch (e) {
     grid.innerHTML = '<p class="muted">Could not load the shop. Please refresh the page.</p>';
   }
@@ -1797,6 +2118,27 @@ async function loadMyMocks() {
 /* ----- mock attempt review (one question: prompt, options with your
    answer and the correct answer marked, and the working). Shared by the
    result page and by past-attempt review. ----- */
+
+/* Working diagrams (Dec 9, 2026, family review item G): a geometry
+   working can carry an SVG diagram in r.workingDiagram. It is rendered
+   as HTML next to the working text, but only after a strict check that
+   the value is really one SVG element: it must start with <svg and end
+   with </svg>, and must not contain a script tag, a javascript: URL,
+   or an event-handler attribute. Anything else renders nothing, so a
+   bad value can never inject code. */
+function workingDiagramHtml(value) {
+  if (typeof value !== 'string') return '';
+  const svg = value.trim();
+  if (!svg.startsWith('<svg') || !svg.endsWith('</svg>')) return '';
+  const lower = svg.toLowerCase();
+  if (lower.includes('<script') || lower.includes('javascript:') || / on\w+\s*=/.test(lower)) return '';
+  // The real diagrams use only shapes and text (rect, line, polyline,
+  // circle, text, polygon, path, ellipse). Anything that can load
+  // outside content or run code stays out.
+  if (/<(iframe|foreignobject|object|embed|link|meta|form|input|audio|video|image|animate|set|use|a|style)[\s/>]/.test(lower)) return '';
+  return '<div class="review-working-diagram">' + svg + '</div>';
+}
+
 function reviewItemHtml(r) {
   // The result page sends a correct flag; the past-attempt endpoint sends
   // only yourAnswer and correctAnswer, so derive it when the flag is absent.
@@ -1817,12 +2159,19 @@ function reviewItemHtml(r) {
     return '<div class="' + optCls + '"><span class="opt-key">' + 'ABCD'[i] + '</span>' + esc(o) + tag + '</div>';
   }).join('');
   const topicTag = r.topic ? ' <span class="review-tag q-topic-tag">' + esc(r.topic) + '</span>' : '';
+  // The student's own scratch work for this question, saved during
+  // the test. Only shown when the student drew something.
+  const scratchHtml = r.scratch
+    ? '<div class="review-scratch"><strong>Your scratch work:</strong><img src="' + esc(r.scratch) + '" alt="Your scratch work for Question ' + esc(r.number) + '"></div>'
+    : '';
   return '<div class="' + cls + '"><div class="review-head"><strong>Question ' + esc(r.number) + '</strong>' + topicTag + ' <span class="review-verdict">' + verdict + missedTag + '</span></div>'
     + '<div class="review-prompt">' + esc(r.prompt) + '</div>'
     + (r.diagram ? '<div class="q-diagram"><img src="' + esc(r.diagram) + '" alt="Figure for this question"></div>' : '')
     + optsHtml
     + (r.working ? '<div class="review-working"><strong>How it works:</strong> ' + esc(r.working) + '</div>' : '')
+    + workingDiagramHtml(r.workingDiagram)
     + (r.hint ? '<div class="review-hint"><strong>Hint:</strong> ' + esc(r.hint) + '</div>' : '')
+    + scratchHtml
     + '</div>';
 }
 
@@ -1924,6 +2273,7 @@ function beginMockTest(data, opts) {
   const sameSession = !!(backup && backup.sessionId === data.sessionId);
   state.mockTest = {
     mockTestId: data.mockTestId,
+    sessionId: data.sessionId,
     title: data.title,
     problems: data.problems.slice().sort((a, b) => a.number - b.number),
     endsAt: data.endsAt ? new Date(data.endsAt).getTime() : Date.now() + (data.remainingSeconds || 1800) * 1000,
@@ -1961,6 +2311,7 @@ function beginMockTest(data, opts) {
   updateMockAnsweredCount();
   startMockTimer();
   startMockHeartbeat();
+  seedScratchCache('mock', data.scratch, data.sessionId);
   setupScratchpad('mock');
   restoreScratchpad('mock');
   mergeBackupAfterStart('mock');
@@ -2082,6 +2433,8 @@ function syncMockHintEls() {
 function renderMockQuestion() {
   const p = state.mockTest.problems[state.mockTestIndex];
   if (!p) return;
+  // Swap the visible scratch pad to this question's own pad.
+  scratchSwitchTo('mock');
   $('#mock-q-num').textContent = 'Question ' + p.number + ' of ' + state.mockTest.problems.length;
   $('#mock-q-prompt').textContent = p.prompt;
   // Figure for this question, when the problem has one (an image path
@@ -2118,6 +2471,10 @@ async function submitMockTest(auto) {
   if (!state.mockTest || state.mockSubmitted) return;
   state.mockSubmitted = true;
   stopMockTimer();
+  // Save the current question's scratch work first, so the last pad
+  // drawn on is in the review too. The server copy is kept after
+  // submitting; only the local canvas and cache are cleared.
+  await flushScratchpad('mock');
   try {
     const { data } = await api('/api/mock-tests/' + encodeURIComponent(state.mockTest.mockTestId) + '/submit', {
       method: 'POST',
@@ -2125,7 +2482,7 @@ async function submitMockTest(auto) {
     });
     stopMockHeartbeat();
     cancelSave('mock');
-    clearScratchpad('mock', true);
+    clearLocalScratch('mock');
     clearTestBackup('mock', state.mockTest.mockTestId);
     showMockResult(data);
   } catch (e) {
@@ -2182,10 +2539,9 @@ async function loadPublicStandings() {
       wrap.appendChild(h);
       const scroll = document.createElement('div');
       scroll.className = 'table-scroll';
-      scroll.innerHTML = '<table><thead><tr><th>Place</th><th>Name</th><th>School</th><th>Grade</th><th>Score</th></tr></thead><tbody>'
+      scroll.innerHTML = '<table><thead><tr><th>Place</th><th>Username</th><th>Grade</th><th>Score</th></tr></thead><tbody>'
         + div.entries.map((r) => '<tr><td>' + esc(r.place) + '</td>'
-          + '<td>' + esc(r.studentName || '') + '</td>'
-          + '<td>' + esc(r.school || 'Not listed') + '</td>'
+          + '<td>@' + esc(r.username || '') + '</td>'
           + '<td>' + esc(r.grade) + '</td>'
           + '<td>' + esc(r.score != null ? r.score : 'Not scored') + ' / 15</td></tr>').join('')
         + '</tbody></table>';
@@ -2213,13 +2569,22 @@ async function openOrganizer() {
     loadOrganizerAll();
   } else {
     showView('org-login');
-    setTimeout(() => $('#org-password').focus(), 50);
+    // If two-factor is on, show the authenticator code field up front
+    // so the organizer is not surprised by it after the password.
+    try {
+      const { data } = await api('/api/organizer/totp-required');
+      if (data && data.totpRequired) {
+        const codeRow = $('#org-code-row');
+        if (codeRow) codeRow.classList.remove('hidden');
+      }
+    } catch (e) { /* code field stays hidden until login says otherwise */ }
+    setTimeout(() => { const pw = $('#org-password'); if (pw) pw.focus(); }, 50);
   }
 }
 
 function switchOrgTab(name) {
   $$('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
-  ['roster', 'problems', 'integrity', 'standings', 'results', 'settings'].forEach((t) => {
+  ['roster', 'problems', 'integrity', 'standings', 'results', 'settings', 'rewards'].forEach((t) => {
     $('#tab-' + t).classList.toggle('hidden', t !== name);
   });
   if (name === 'roster') loadRoster();
@@ -2228,6 +2593,7 @@ function switchOrgTab(name) {
   if (name === 'standings') loadStandings();
   if (name === 'results') loadResults();
   if (name === 'settings') loadOrgSettings();
+  if (name === 'rewards') xpRewardsShowGrant(false);
 }
 
 function loadOrganizerAll() {
@@ -2237,6 +2603,131 @@ function loadOrganizerAll() {
   loadStandings();
   loadResults();
   loadOrgSettings();
+}
+
+/* ----- Organizer XP rewards (Dec 9, 2026) -----
+   Students redeem by emailing help@primimath.com. The organizer looks
+   the student up here, checks the spendable balance, and grants a
+   theme color or a free mock test (100 XP each, deducted server-side)
+   or records a badge reward grant (0 XP). This panel is the only
+   grant path; there is no student-facing redeem. */
+let xpRewardsStudent = null;
+
+function xpRewardsShowGrant(show) {
+  const box = $('#xp-rewards-grant');
+  if (!box) return;
+  box.classList.toggle('hidden', !show);
+  const kind = $('#xp-rewards-kind');
+  if (kind) xpRewardsKindChanged();
+}
+
+function xpRewardsKindChanged() {
+  const kind = $('#xp-rewards-kind');
+  const k = kind ? kind.value : 'theme';
+  const themeRow = $('#xp-rewards-theme-row');
+  const mockRow = $('#xp-rewards-mock-row');
+  const badgeRow = $('#xp-rewards-badge-row');
+  if (themeRow) themeRow.classList.toggle('hidden', k !== 'theme');
+  if (mockRow) mockRow.classList.toggle('hidden', k !== 'mock');
+  if (badgeRow) badgeRow.classList.toggle('hidden', k !== 'badge');
+}
+
+function xpRewardsFillSelect(id, items, placeholder) {
+  const sel = $(id);
+  if (!sel) return;
+  sel.innerHTML = '';
+  const ph = document.createElement('option');
+  ph.value = '';
+  ph.textContent = placeholder;
+  sel.appendChild(ph);
+  (items || []).forEach((it) => {
+    const o = document.createElement('option');
+    o.value = it.value;
+    o.textContent = it.label;
+    if (it.disabled) o.disabled = true;
+    sel.appendChild(o);
+  });
+}
+
+async function xpRewardsLookup() {
+  const input = $('#xp-rewards-username');
+  const result = $('#xp-rewards-result');
+  const msg = $('#xp-rewards-msg');
+  if (msg) msg.textContent = '';
+  const username = input ? input.value.trim() : '';
+  if (!username) {
+    if (result) result.innerHTML = '<p class="muted">Enter a student username first.</p>';
+    xpRewardsShowGrant(false);
+    return;
+  }
+  if (result) result.innerHTML = '<p class="muted">Loading…</p>';
+  try {
+    const { status, data } = await api('/api/organizer/xp-student?username=' + encodeURIComponent(username));
+    if (status === 401 || !data || !data.ok) {
+      if (result) result.innerHTML = '<p class="muted">' + esc((data && data.error) || 'Could not find that student.') + '</p>';
+      xpRewardsShowGrant(false);
+      return;
+    }
+    xpRewardsStudent = data;
+    const earned = (data.badges || []).filter((b) => b.earned);
+    const unlocked = (data.themes || []).filter((t) => t.unlocked && t.id !== 'lime');
+    if (result) {
+      result.innerHTML = '<p><strong>' + esc(data.studentName || data.username) + '</strong> (@' + esc(data.username) + ') · Grade ' + esc(data.grade) + '</p>'
+        + '<p class="muted small">Lifetime XP: <strong>' + data.lifetimeXp + '</strong> · Spent: ' + data.xpSpent + ' · Spendable XP: <strong>' + data.spendableXp + '</strong> · Correct weeks: ' + data.problemsCorrect + '</p>'
+        + '<p class="muted small">Badges earned: ' + (earned.length ? earned.map((b) => esc(b.name) + ' (' + b.threshold + ' XP)').join(', ') : 'none yet') + '</p>'
+        + '<p class="muted small">Themes unlocked: ' + (unlocked.length ? unlocked.map((t) => esc(t.name)).join(', ') : 'none yet (lime is the default)') + '</p>'
+        + ((data.grants || []).length
+          ? '<p class="muted small">Past grants: ' + data.grants.map((g) => esc(g.kind) + ' ' + esc(g.detail) + ' (' + g.xpSpent + ' XP, ' + esc(g.grantedAt || '') + (g.note ? ', ' + esc(g.note) : '') + ')').join('<br>') + '</p>'
+          : '<p class="muted small">No grants on record yet.</p>');
+    }
+    xpRewardsFillSelect('#xp-rewards-theme', (data.themes || []).filter((t) => t.id !== 'lime').map((t) => ({
+      value: t.id, label: t.name + (t.unlocked ? ' (already unlocked)' : ' (100 XP)'), disabled: t.unlocked,
+    })), 'Pick a theme color');
+    xpRewardsFillSelect('#xp-rewards-mock', (data.mockTests || []).map((t) => ({
+      value: t.id, label: t.title + ' (100 XP)',
+    })), 'Pick a mock test');
+    xpRewardsFillSelect('#xp-rewards-badge', (data.badges || []).map((b) => ({
+      value: b.id, label: b.name + ' (' + b.threshold + ' XP)' + (b.earned ? '' : ' (not earned yet)'), disabled: !b.earned,
+    })), 'Pick a badge');
+    xpRewardsShowGrant(true);
+  } catch (e) {
+    if (result) result.innerHTML = '<p class="muted">Could not load that student. Please try again.</p>';
+    xpRewardsShowGrant(false);
+  }
+}
+
+async function xpRewardsGrant() {
+  const msg = $('#xp-rewards-msg');
+  const btn = $('#xp-rewards-grant-btn');
+  if (!xpRewardsStudent) return;
+  const kind = $('#xp-rewards-kind') ? $('#xp-rewards-kind').value : '';
+  const body = { username: xpRewardsStudent.username, kind, note: $('#xp-rewards-note') ? $('#xp-rewards-note').value.trim() : '' };
+  if (kind === 'theme') body.themeId = $('#xp-rewards-theme') ? $('#xp-rewards-theme').value : '';
+  if (kind === 'mock') body.mockTestId = $('#xp-rewards-mock') ? $('#xp-rewards-mock').value : '';
+  if (kind === 'badge') body.badgeId = $('#xp-rewards-badge') ? $('#xp-rewards-badge').value : '';
+  if (msg) msg.textContent = '';
+  if (btn) btn.disabled = true;
+  try {
+    const { status, data } = await api('/api/organizer/xp-grant', { method: 'POST', body: JSON.stringify(body) });
+    if (status === 401 || !data || !data.ok) {
+      if (msg) msg.textContent = (data && data.error) || 'Could not grant that reward.';
+      return;
+    }
+    if (msg) {
+      msg.textContent = kind === 'mock' && data.grantedMockTest
+        ? 'Granted: ' + data.grantedMockTest.title + ' for 100 XP. Spendable XP is now ' + data.spendableXp + '.'
+        : kind === 'theme'
+          ? 'Granted theme color for 100 XP. Spendable XP is now ' + data.spendableXp + '.'
+          : 'Badge reward recorded. Spendable XP is unchanged at ' + data.spendableXp + '.';
+    }
+    const noteEl = $('#xp-rewards-note');
+    if (noteEl) noteEl.value = '';
+    xpRewardsLookup();
+  } catch (e) {
+    if (msg) msg.textContent = 'Could not grant that reward. Please try again.';
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 
 function asArray(data, keys) {
@@ -2283,12 +2774,14 @@ async function loadRoster() {
       const tb = b.createdAt ? new Date(b.createdAt).getTime() : 0;
       return tb - ta;
     });
+    const accommodationById = {};
+    rows.forEach((r) => { accommodationById[r.id] = r.accommodation || ''; });
     body.innerHTML = '';
     sorted.forEach((r) => {
       const tr = document.createElement('tr');
       const status = r.testStatus || r.status || (r.test && r.test.status) || 'Not started';
       const violations = (r.violations != null ? r.violations : (r.violationCount != null ? r.violationCount : (r.test && r.test.violations) || 0));
-      tr.innerHTML = '<td>' + esc(r.studentName || r.name || '') + '</td>'
+      tr.innerHTML = '<td>' + esc(r.studentName || r.name || '') + (r.accommodation ? '<br><span class="muted small">Accommodation: ' + esc(r.accommodation) + '</span>' : '') + '</td>'
         + '<td>' + esc(r.grade) + '</td>'
         + '<td>' + esc(r.division === 'division-1' ? 'Division 1' : r.division === 'division-2' ? 'Division 2' : 'Unknown') + '</td>'
         + '<td>' + esc(r.school || '') + '</td>'
@@ -2299,6 +2792,7 @@ async function loadRoster() {
         + '<td>' + esc(status) + '</td>'
         + '<td>' + esc(violations) + '</td>'
         + '<td><button type="button" class="btn dark small" data-cert-id="' + esc(r.id) + '">Certificate</button> '
+        + '<button type="button" class="btn dark small" data-accommodation-id="' + esc(r.id) + '" data-accommodation-name="' + esc(r.studentName || r.name || r.username || '') + '">Accommodation</button> '
         + '<button type="button" class="btn danger small" data-remove-id="' + esc(r.id) + '" data-remove-name="' + esc(r.studentName || r.name || r.username || '') + '">Remove from contest</button> '
         + '<button type="button" class="btn danger small" data-delete-id="' + esc(r.id) + '" data-delete-name="' + esc(r.studentName || r.name || r.username || '') + '" data-delete-username="' + esc(r.username || '') + '">Delete account</button></td>';
       body.appendChild(tr);
@@ -2328,6 +2822,24 @@ async function loadRoster() {
         const res = await api('/api/organizer/signups/' + encodeURIComponent(btn.getAttribute('data-delete-id')) + '/delete-account', { method: 'POST' });
         if (!res.ok) {
           window.alert((res.data && res.data.error) || 'Could not delete the account. Please try again.');
+          return;
+        }
+        loadRoster();
+      });
+    });
+    $$('[data-accommodation-id]', body).forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-accommodation-id');
+        const name = btn.getAttribute('data-accommodation-name') || 'this student';
+        const current = accommodationById[id] || '';
+        const note = window.prompt('Accommodation for ' + name + ' (a disability or access need the flag review should respect). Leave blank to clear it.', current);
+        if (note === null) return; // cancelled
+        const res = await api('/api/organizer/accommodations', {
+          method: 'POST',
+          body: JSON.stringify({ userId: Number(id), note: note.trim() }),
+        });
+        if (!res.ok) {
+          window.alert((res.data && res.data.error) || 'Could not save the accommodation. Please try again.');
           return;
         }
         loadRoster();
@@ -2443,8 +2955,98 @@ async function saveProblems() {
 }
 
 /* Integrity */
+let reopenedFlags = new Set();
+
+function flagStatusLabel(status) {
+  if (status === 'upheld') return 'Upheld, no prizes';
+  if (status === 'dismissed') return 'Dismissed, no effect on prizes';
+  return 'Awaiting review';
+}
+
+function flagReviewCard(f) {
+  const reopened = reopenedFlags.has(Number(f.id));
+  const reviewed = f.reviewStatus !== 'pending' && !reopened;
+  const when = f.createdAt ? new Date(f.createdAt).toLocaleString('en-US') : 'Unknown time';
+  const who = esc(f.studentName || f.username || 'Unknown student') + (f.username ? ' (@' + esc(f.username) + ')' : '');
+  const grade = f.grade != null ? 'Grade ' + esc(f.grade) : '';
+  let html = '<div class="flag-card" data-flag-id="' + esc(f.id) + '" style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0">'
+    + '<p><strong>' + who + '</strong> ' + grade + ' · ' + esc(f.eventType || 'flag') + ' · ' + esc(when) + '</p>'
+    + (f.detail ? '<p class="muted small">' + esc(f.detail) + '</p>' : '')
+    + (f.accommodation ? '<p><strong>Accommodation on this account:</strong> ' + esc(f.accommodation) + '</p>' : '')
+    + (f.appealMessage ? '<p><strong>Student appeal:</strong> ' + esc(f.appealMessage) + '</p>' : '')
+    + '<p class="muted small">Status: ' + esc(flagStatusLabel(f.reviewStatus)) + (f.prizeDisqualified ? ' · session marked NO PRIZES' : '') + '</p>';
+  if (reviewed) {
+    html += (f.reviewNote ? '<p class="muted small">Review note: ' + esc(f.reviewNote) + '</p>' : '')
+      + '<p><button type="button" class="btn dark small" data-flag-reopen="' + esc(f.id) + '">Change decision</button></p>';
+  } else {
+    html += '<div class="field"><label>Review note (shown to the student after the decision)</label>'
+      + '<input type="text" class="flag-note" maxlength="500" value="' + esc(f.reviewNote || '') + '" placeholder="e.g. A notification popped up, the student explained it right away">'
+      + '</div><div style="display:flex;gap:10px;flex-wrap:wrap">'
+      + '<button type="button" class="btn danger" data-flag-decision="upheld">Uphold, no prizes</button>'
+      + '<button type="button" class="btn" data-flag-decision="dismissed">Dismiss, no effect</button></div>';
+  }
+  return html + '</div>';
+}
+
+async function loadFlagReview() {
+  const wrap = $('#flag-review-list');
+  if (!wrap) return;
+  try {
+    const { data } = await api('/api/organizer/flags');
+    const flags = (data && data.flags) || [];
+    if (!flags.length) {
+      wrap.innerHTML = '<p class="muted">No flags recorded.</p>';
+      return;
+    }
+    const pending = flags.filter((f) => f.reviewStatus === 'pending' || reopenedFlags.has(Number(f.id)));
+    const reviewed = flags.filter((f) => f.reviewStatus !== 'pending' && !reopenedFlags.has(Number(f.id)));
+    let html = '<h3 style="margin:18px 0 10px">Flags awaiting review (' + pending.length + ')</h3>';
+    html += pending.length
+      ? pending.map((f) => flagReviewCard(f)).join('')
+      : '<p class="muted">Nothing waiting. Every flag has a decision.</p>';
+    if (reviewed.length) {
+      html += '<h3 style="margin:18px 0 10px">Reviewed flags (' + reviewed.length + ')</h3>'
+        + reviewed.map((f) => flagReviewCard(f)).join('');
+    }
+    wrap.innerHTML = html;
+    $$('[data-flag-decision]', wrap).forEach((btn) => {
+      btn.addEventListener('click', () => submitFlagReview(btn.closest('.flag-card'), btn.getAttribute('data-flag-decision')));
+    });
+    $$('[data-flag-reopen]', wrap).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        reopenedFlags.add(Number(btn.getAttribute('data-flag-reopen')));
+        loadFlagReview();
+      });
+    });
+  } catch (e) {
+    wrap.innerHTML = '<p class="muted">Could not load the flags.</p>';
+  }
+}
+
+async function submitFlagReview(card, decision) {
+  const id = Number(card.dataset.flagId);
+  const note = ($('.flag-note', card) || { value: '' }).value.trim();
+  const buttons = $$('[data-flag-decision]', card);
+  buttons.forEach((b) => { b.disabled = true; });
+  try {
+    const { data } = await api('/api/organizer/flags/' + encodeURIComponent(id) + '/review', {
+      method: 'POST',
+      body: JSON.stringify({ decision, note }),
+    });
+    if (!data || !data.ok) throw new Error((data && data.error) || 'Review failed');
+    reopenedFlags.delete(id);
+    loadCheatLog();
+    loadStandings();
+    loadResults();
+  } catch (e) {
+    window.alert((e && e.message) || 'Could not save the review. Please try again.');
+    buttons.forEach((b) => { b.disabled = false; });
+  }
+}
+
 async function loadCheatLog() {
   const body = $('#cheat-log-body');
+  loadFlagReview();
   const summary = $('#integrity-summary');
   try {
     const { data } = await api('/api/organizer/cheat-log');
@@ -2603,7 +3205,7 @@ async function loadResults() {
           + '<td>' + (r.gradeVerified ? '<span class="flag-ok">Grade verified</span>' + (r.proofNote ? ': ' + esc(r.proofNote) : '') : '<button type="button" class="btn dark small" data-verify-id="' + esc(r.signupId) + '">Mark grade-verified</button>') + (r.auditFlagged ? ' <span class="flag-noprizes">Audit flagged</span>' : '') + '</td></tr>').join('')
         + '</tbody></table></div>';
     });
-    html += '<p class="muted small">Students marked NO PRIZES in the Standings tab (tab switch / focus loss) can never receive a gold, silver or bronze certificate, they are not listed above.</p>';
+    html += '<p class="muted small">Students whose flag was upheld, marked NO PRIZES in the Standings tab, can never receive a gold, silver or bronze certificate; they are not listed above.</p>';
     if (!published) {
       html += '<button type="button" class="btn" id="publish-results-btn">Publish results</button> <span class="muted small" id="publish-results-note"></span>';
     }
@@ -2809,11 +3411,97 @@ function initRemindOrganizer() {
 /* Organizer settings */
 function loadOrgSettings() {
   loadReminders();
+  loadTotpStatus();
   if (state.settings) {
     $('#settings-current-date').textContent = fmtLong(state.settings.contestDate);
     $('#settings-next-date').textContent = state.settings.followingContestDate ? fmtLong(state.settings.followingContestDate) : 'Not set';
     $('#announcement-input').value = state.settings.announcement || '';
   }
+}
+
+/* ----- Organizer two-factor sign-in (authenticator app) ----- */
+async function loadTotpStatus() {
+  const statusEl = $('#totp-status');
+  if (!statusEl) return;
+  try {
+    const { data } = await api('/api/organizer/totp/status');
+    if (!data || !data.ok) { statusEl.textContent = 'Could not check two-factor status.'; return; }
+    statusEl.textContent = data.enabled
+      ? (data.managedByEnv
+        ? 'Two-factor sign-in is ON, managed by the server setting. Organizer sign-in needs the password plus the 6-digit code from your authenticator app.'
+        : 'Two-factor sign-in is ON. Organizer sign-in needs the password plus the 6-digit code from your authenticator app.')
+      : 'Two-factor sign-in is OFF. Organizer sign-in needs only the password.';
+    const setupBtn = $('#totp-setup-btn');
+    if (setupBtn) setupBtn.classList.toggle('hidden', data.enabled || data.managedByEnv);
+    const disableRow = $('#totp-disable-row');
+    if (disableRow) disableRow.classList.toggle('hidden', !data.enabled || data.managedByEnv);
+  } catch (e) {
+    statusEl.textContent = 'Could not check two-factor status.';
+  }
+}
+
+async function setupTotp() {
+  const box = $('#totp-setup-box');
+  const errBox = $('#totp-error');
+  if (errBox) { errBox.textContent = ''; errBox.classList.remove('show'); }
+  try {
+    const { data } = await api('/api/organizer/totp/setup', { method: 'POST', body: JSON.stringify({}) });
+    if (!data || !data.ok) throw new Error((data && data.error) || 'Setup failed');
+    const secretEl = $('#totp-secret');
+    if (secretEl) secretEl.textContent = data.secret;
+    const urlEl = $('#totp-url');
+    if (urlEl) urlEl.textContent = data.otpauthUrl;
+    if (box) box.classList.remove('hidden');
+    const codeInput = $('#totp-code');
+    if (codeInput) codeInput.focus();
+  } catch (e) {
+    if (errBox) { errBox.textContent = (e && e.message) || 'Could not start setup. Please try again.'; errBox.classList.add('show'); }
+  }
+}
+
+async function enrollTotp() {
+  const errBox = $('#totp-error');
+  const msgEl = $('#totp-msg');
+  if (errBox) { errBox.textContent = ''; errBox.classList.remove('show'); }
+  if (msgEl) msgEl.textContent = '';
+  const code = ($('#totp-code') || { value: '' }).value.trim();
+  if (!/^\d{6}$/.test(code)) {
+    if (errBox) { errBox.textContent = 'Enter the 6-digit code from your authenticator app.'; errBox.classList.add('show'); }
+    return;
+  }
+  try {
+    const { data } = await api('/api/organizer/totp/enroll', { method: 'POST', body: JSON.stringify({ code }) });
+    if (!data || !data.ok) throw new Error((data && data.error) || 'That code did not work.');
+    const box = $('#totp-setup-box');
+    if (box) box.classList.add('hidden');
+    if (msgEl) msgEl.textContent = 'Two-factor sign-in is ON. From now on, organizer sign-in needs the password plus the 6-digit code from your authenticator app.';
+    loadTotpStatus();
+  } catch (e) {
+    if (errBox) { errBox.textContent = (e && e.message) || 'That code did not work. Check the app and try the current code.'; errBox.classList.add('show'); }
+  }
+}
+
+async function disableTotp() {
+  const errBox = $('#totp-error');
+  const msgEl = $('#totp-msg');
+  if (errBox) { errBox.textContent = ''; errBox.classList.remove('show'); }
+  if (msgEl) msgEl.textContent = '';
+  const password = window.prompt('Turn off two-factor sign-in? Enter the organizer password to confirm.', '');
+  if (password === null) return;
+  try {
+    const { data } = await api('/api/organizer/totp/disable', { method: 'POST', body: JSON.stringify({ password }) });
+    if (!data || !data.ok) throw new Error((data && data.error) || 'Wrong organizer password.');
+    if (msgEl) msgEl.textContent = 'Two-factor sign-in is OFF. Organizer sign-in needs only the password again.';
+    loadTotpStatus();
+  } catch (e) {
+    if (errBox) { errBox.textContent = (e && e.message) || 'Could not turn off two-factor sign-in.'; errBox.classList.add('show'); }
+  }
+}
+
+function initTotpSettings() {
+  on('totp-setup-btn', 'click', setupTotp);
+  on('totp-enroll-btn', 'click', enrollTotp);
+  on('totp-disable-btn', 'click', disableTotp);
 }
 
 async function saveAnnouncement() {
@@ -2916,7 +3604,7 @@ function initSiteNav() {
 }
 
 /* ---------- wire up ---------- */
-function init() {
+async function init() {
   initSiteNav();
   // Registration draft
   restoreDraft();
@@ -2986,24 +3674,36 @@ function init() {
     if (state.mockTest) startMockTest(state.mockTest.mockTestId);
   });
 
-  // Organizer trigger (footer wordmark)
-  on('primi-trigger', 'click', openOrganizer);
-  on('org-login-cancel', 'click', () => showView('landing'));
+  // Organizer trigger (footer wordmark): the panel lives on its own
+  // page now, so this goes there instead of opening a view here.
+  on('primi-trigger', 'click', () => { window.location.href = '/organizer.html'; });
+  on('org-login-cancel', 'click', () => { window.location.href = '/'; });
   on('org-login-form', 'submit', async (event) => {
     event.preventDefault();
     const errBox = $('#org-login-error');
     errBox.textContent = '';
     errBox.classList.remove('show');
     const password = $('#org-password').value;
+    const codeInput = $('#org-code');
+    const code = codeInput ? codeInput.value.trim() : '';
     const { data } = await api('/api/organizer/login', {
       method: 'POST',
-      body: JSON.stringify({ password }),
+      body: JSON.stringify({ password, code }),
     });
     if (data && data.ok) {
       orgAuthed = true;
       $('#org-password').value = '';
+      if (codeInput) codeInput.value = '';
       showView('organizer');
       loadOrganizerAll();
+    } else if (data && data.totpRequired) {
+      // Two-factor is on: show the code field and ask for the
+      // authenticator code, keeping the password already typed.
+      const codeRow = $('#org-code-row');
+      if (codeRow) codeRow.classList.remove('hidden');
+      errBox.textContent = (data && data.error) || 'Enter the 6-digit code from your authenticator app.';
+      errBox.classList.add('show');
+      if (codeInput) codeInput.focus();
     } else {
       errBox.textContent = 'Incorrect organizer password.';
       errBox.classList.add('show');
@@ -3013,7 +3713,9 @@ function init() {
   on('org-logout-btn', 'click', async () => {
     try { await api('/api/organizer/logout', { method: 'POST' }); } catch (e) { /* ignore */ }
     orgAuthed = false;
-    showView('landing');
+    // On the organizer page there is no landing view to go back to.
+    if ($('#view-landing')) showView('landing');
+    else window.location.href = '/';
   });
   $$('.tab-btn').forEach((b) => b.addEventListener('click', () => switchOrgTab(b.dataset.tab)));
   on('problems-grade', 'change', (e) => {
@@ -3023,6 +3725,9 @@ function init() {
   on('problems-save-btn', 'click', saveProblems);
   on('announcement-save-btn', 'click', saveAnnouncement);
   on('reset-btn', 'click', handleReset);
+  on('xp-rewards-lookup-btn', 'click', xpRewardsLookup);
+  on('xp-rewards-kind', 'change', xpRewardsKindChanged);
+  on('xp-rewards-grant-btn', 'click', xpRewardsGrant);
 
   // Remind me forms (homepage + contest page) and organizer reminders
   initRemindForms();
@@ -3031,20 +3736,27 @@ function init() {
   // Initial data
   loadSettings();
   loadPublicStandings();
+  /* Login state first: the mock test and shop cards render buy buttons
+     only when the student is signed in, so the session check has to
+     finish before they render. Before this fix the cards rendered
+     first and the session check never ran on pages without portal
+     markup, so a signed-in student always saw "Sign in to buy". */
+  await restorePortalSession();
   loadMockShop();
   loadShop();
   setupScratchpad('contest');
   setupScratchpad('mock');
-  restorePortalSession();
+  // The organizer page signs in (or opens the panel) on load. Anyone
+  // not signed in sees only the sign-in form, never the panel.
+  if (document.body.dataset.page === 'organizer') openOrganizer();
+  initTotpSettings();
 }
 
 document.addEventListener('DOMContentLoaded', init);
 
 /* ================= Problem of the Week (Feature 5) =================
    Client for GET /api/potw, POST /api/potw/submit,
-   GET /api/potw/leaderboard, GET /api/potw/champions,
-   GET /api/potw/champion-preview, POST /api/potw/crown,
-   GET /api/potw/my-badge, and the totalXp field on /api/portal/me.
+   and the totalXp field on /api/portal/me.
    The server never returns correct_answer before or after a submit,
    so the client marks only the student's own choice correct or wrong;
    the solution text names the correct answer. KaTeX renders the
@@ -3053,7 +3765,7 @@ document.addEventListener('DOMContentLoaded', init);
    to load, the LaTeX source stays visible and the page still works. */
 
 const POTW_LETTERS = ['A', 'B', 'C', 'D', 'E'];
-const potwState = { data: null, selected: null, answered: false, myAnswer: null, correct: false };
+const potwState = { data: null, byId: {} };
 
 /* Run KaTeX auto-render over $...$ and $$...$$ in one container.
    Guarded: when the CDN scripts did not load, this is a no-op and the
@@ -3090,9 +3802,28 @@ function potwDeadlineText(iso) {
   return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 }
 
-/* ----- Problem of the Week page ----- */
-function potwShowSolution(solution) {
-  const box = $('#potw-solution');
+/* ----- Problem of the Week page (by division, Dec 9, 2026) -----
+   One card per problem. A signed-in student gets one card: their own
+   division's problem. A signed-out visitor gets two cards, one per
+   division, and must sign in to answer either one. Each card keeps
+   its own selection and result state, keyed by problem id. */
+function potwDivisionLabel(division) {
+  if (division === 'division-1') return 'Division 1, Grades 3 to 5';
+  if (division === 'division-2') return 'Division 2, Grades 6 to 8';
+  return 'All divisions';
+}
+function potwCardTitle(problem) {
+  const label = potwDivisionLabel(problem.division);
+  const title = String(problem.title || '').trim();
+  return title ? label + ' · ' + title : label;
+}
+function potwCheer(problem) {
+  if (problem.division === 'division-1') return 'A gentler start to the week. Warm up, take your time, and give it a go. Every try makes you sharper.';
+  if (problem.division === 'division-2') return 'A stretchier puzzle for this week. Stuck? Take a breath, sketch it out, and try one small step.';
+  return 'Give it a go. Every try makes you sharper.';
+}
+function potwShowSolution(card, solution) {
+  const box = card.querySelector('.potw-solution');
   if (!box) return;
   box.innerHTML = '';
   String(solution || '').split(/\n\s*\n/).forEach((para) => {
@@ -3103,61 +3834,63 @@ function potwShowSolution(solution) {
   potwRenderMath(box);
 }
 
-function potwShowResult(correct, xpEarned, totalXp) {
-  const wrap = $('#potw-result');
+function potwShowResult(card, correct, xpEarned, totalXp) {
+  const wrap = card.querySelector('.potw-result');
   if (!wrap) return;
   wrap.classList.remove('hidden');
-  const okBox = $('#potw-result-correct');
-  const badBox = $('#potw-result-wrong');
+  const okBox = card.querySelector('.potw-result-correct');
+  const badBox = card.querySelector('.potw-result-wrong');
   if (okBox) okBox.classList.toggle('hidden', !correct);
   if (badBox) badBox.classList.toggle('hidden', !!correct);
-  const xpLine = $('#potw-result-xp');
+  const xpLine = card.querySelector('.potw-result-xp');
   if (xpLine) {
     xpLine.textContent = 'You earned ' + (xpEarned == null ? (correct ? 10 : 0) : xpEarned) + ' XP this week.'
       + (totalXp != null ? ' Your total XP is now ' + totalXp + '.' : '');
   }
 }
 
-function potwMarkOptions() {
-  const box = $('#potw-options');
+function potwMarkOptions(card, st) {
+  const box = card.querySelector('.potw-options');
   if (!box) return;
   Array.from(box.querySelectorAll('.opt')).forEach((btn) => {
     const letter = btn.getAttribute('data-potw-letter');
     btn.disabled = true;
-    if (letter && letter === potwState.myAnswer) {
-      btn.classList.add(potwState.correct ? 'correct' : 'wrong');
+    if (letter && letter === st.myAnswer) {
+      btn.classList.add(st.correct ? 'correct' : 'wrong');
     }
   });
 }
 
-function potwRenderProblem(data) {
-  potwState.data = data;
-  const weekLine = $('#potw-week-line');
-  if (weekLine) {
-    weekLine.textContent = data.weekStart
-      ? 'Week of ' + fmtLong(data.weekStart) + '. Answers close ' + potwDeadlineText(data.deadline) + '.'
-      : '';
+function potwBuildCard(problem, loggedIn) {
+  const st = { selected: null, answered: false, myAnswer: null, correct: false };
+  potwState.byId[problem.id] = st;
+  const card = document.createElement('div');
+  card.className = 'q-card potw-card';
+  card.setAttribute('data-potw-id', String(problem.id));
+  const num = document.createElement('div');
+  num.className = 'q-num';
+  num.textContent = potwCardTitle(problem);
+  card.appendChild(num);
+  const cheer = document.createElement('p');
+  cheer.className = 'muted small';
+  cheer.textContent = potwCheer(problem);
+  card.appendChild(cheer);
+  if (problem.image) {
+    const img = document.createElement('img');
+    img.className = 'potw-image';
+    img.src = problem.image;
+    img.alt = (problem.title ? problem.title : 'Problem of the Week') + ' diagram';
+    img.loading = 'lazy';
+    card.appendChild(img);
   }
-  const xpLine = $('#potw-xp-line');
-  if (xpLine) {
-    xpLine.textContent = ('totalXp' in data) ? 'Your total XP: ' + (data.totalXp || 0) : '';
-  }
-  const promptEl = $('#potw-prompt');
-  const optionsBox = $('#potw-options');
-  const submitBtn = $('#potw-submit-btn');
-  const signin = $('#potw-signin');
-  if (!promptEl || !optionsBox) return;
-  if (!data.prompt || !(data.options || []).length) {
-    promptEl.textContent = 'The next problem arrives Monday.';
-    optionsBox.innerHTML = '';
-    if (submitBtn) submitBtn.hidden = true;
-    return;
-  }
-  promptEl.textContent = data.prompt;
+  const promptEl = document.createElement('div');
+  promptEl.className = 'q-prompt';
+  promptEl.textContent = problem.prompt;
+  card.appendChild(promptEl);
   potwRenderMath(promptEl);
-  optionsBox.innerHTML = '';
-  potwState.selected = null;
-  (data.options || []).forEach((opt, i) => {
+  const optionsBox = document.createElement('div');
+  optionsBox.className = 'potw-options';
+  (problem.options || []).forEach((opt, i) => {
     const letter = POTW_LETTERS[i] || String(i + 1);
     const b = document.createElement('button');
     b.type = 'button';
@@ -3171,41 +3904,112 @@ function potwRenderProblem(data) {
     b.appendChild(key);
     b.appendChild(val);
     b.addEventListener('click', () => {
-      if (potwState.answered) return;
-      potwState.selected = letter;
+      if (st.answered) return;
+      st.selected = letter;
       Array.from(optionsBox.querySelectorAll('.opt')).forEach((x) => x.classList.remove('selected'));
       b.classList.add('selected');
-      const err = $('#potw-error');
+      const err = card.querySelector('.form-error');
       if (err) err.textContent = '';
     });
     optionsBox.appendChild(b);
   });
+  card.appendChild(optionsBox);
   potwRenderMath(optionsBox);
-  const loggedIn = ('totalXp' in data);
-  if (submitBtn) submitBtn.hidden = !loggedIn || !!data.alreadyAnswered;
-  if (signin) signin.hidden = loggedIn;
-  if (data.alreadyAnswered) {
-    potwState.answered = true;
-    potwState.myAnswer = data.myAnswer || null;
-    potwState.correct = !!data.correct;
-    potwMarkOptions();
-    potwShowResult(!!data.correct, data.correct ? 10 : 0, data.totalXp);
-    if (data.solution) potwShowSolution(data.solution);
+  const submitRow = document.createElement('div');
+  submitRow.className = 'submit-row';
+  const err = document.createElement('p');
+  err.className = 'form-error';
+  err.setAttribute('role', 'alert');
+  submitRow.appendChild(err);
+  const submitBtn = document.createElement('button');
+  submitBtn.type = 'button';
+  submitBtn.className = 'btn block potw-submit-btn';
+  submitBtn.textContent = 'Submit my answer';
+  submitBtn.addEventListener('click', () => potwSubmit(problem.id));
+  submitRow.appendChild(submitBtn);
+  const signin = document.createElement('p');
+  signin.className = 'muted small potw-signin';
+  signin.hidden = loggedIn;
+  signin.innerHTML = 'Sign in to answer. <a href="/portal.html">Go to the testing portal to sign in</a>, then come back here.';
+  submitRow.appendChild(signin);
+  card.appendChild(submitRow);
+  const result = document.createElement('div');
+  result.className = 'potw-result hidden';
+  const okBox = document.createElement('div');
+  okBox.className = 'notice lime potw-result-correct hidden';
+  okBox.innerHTML = '<strong>Correct, you earned 10 XP. Nice work.</strong>';
+  result.appendChild(okBox);
+  const badBox = document.createElement('div');
+  badBox.className = 'notice red potw-result-wrong hidden';
+  badBox.innerHTML = '<strong>Not quite, you earned 0 XP this week.</strong> The solution below shows how it works. Have another look, you will get the next one.';
+  result.appendChild(badBox);
+  const xpLine = document.createElement('p');
+  xpLine.className = 'result-meta potw-result-xp';
+  result.appendChild(xpLine);
+  const solHead = document.createElement('h3');
+  solHead.textContent = 'Solution';
+  result.appendChild(solHead);
+  const solBox = document.createElement('div');
+  solBox.className = 'potw-solution';
+  result.appendChild(solBox);
+  card.appendChild(result);
+  submitBtn.hidden = !loggedIn || !!problem.alreadyAnswered;
+  if (problem.alreadyAnswered) {
+    st.answered = true;
+    st.myAnswer = problem.myAnswer || null;
+    st.correct = !!problem.correct;
+    potwMarkOptions(card, st);
+    potwShowResult(card, !!problem.correct, problem.correct ? 10 : 0, potwState.data ? potwState.data.totalXp : null);
+    if (problem.solution) potwShowSolution(card, problem.solution);
   }
+  return card;
 }
 
-async function potwSubmit() {
-  const err = $('#potw-error');
-  if (!potwState.selected) {
+function potwRenderProblem(data) {
+  potwState.data = data;
+  potwState.byId = {};
+  const weekLine = $('#potw-week-line');
+  if (weekLine) {
+    weekLine.textContent = data.weekStart
+      ? 'Week of ' + fmtLong(data.weekStart) + '. Answers close ' + potwDeadlineText(data.deadline) + '.'
+      : '';
+  }
+  const xpLine = $('#potw-xp-line');
+  if (xpLine) {
+    xpLine.textContent = ('totalXp' in data) ? 'Your total XP: ' + (data.totalXp || 0) : '';
+  }
+  const holder = $('#potw-problems');
+  if (!holder) return;
+  holder.innerHTML = '';
+  const loggedIn = ('totalXp' in data);
+  const problems = (data.problems && data.problems.length ? data.problems : []).filter((p) => p.prompt && (p.options || []).length);
+  if (!problems.length) {
+    holder.innerHTML = loggedIn
+      ? '<p class="muted">The next problem arrives Monday.</p>'
+      : '<p class="muted">Sign in to see this week&rsquo;s problem. <a href="/portal.html">Go to the testing portal to sign in</a>, then come back here.</p>';
+    return;
+  }
+  problems.forEach((problem) => {
+    holder.appendChild(potwBuildCard(problem, loggedIn));
+  });
+}
+
+async function potwSubmit(problemId) {
+  const card = document.querySelector('[data-potw-id="' + problemId + '"]');
+  if (!card) return;
+  const st = potwState.byId[problemId];
+  if (!st || st.answered) return;
+  const err = card.querySelector('.form-error');
+  if (!st.selected) {
     if (err) err.textContent = 'Pick an answer first.';
     return;
   }
-  const btn = $('#potw-submit-btn');
+  const btn = card.querySelector('.potw-submit-btn');
   if (btn) btn.disabled = true;
   try {
     const { status, data } = await api('/api/potw/submit', {
       method: 'POST',
-      body: JSON.stringify({ answer: potwState.selected }),
+      body: JSON.stringify({ answer: st.selected, problemId }),
     });
     if (status === 401) {
       if (err) err.textContent = 'Sign in to answer. Go to the testing portal to sign in, then come back here.';
@@ -3213,12 +4017,12 @@ async function potwSubmit() {
       return;
     }
     if (status === 409) {
-      potwState.answered = true;
-      potwState.myAnswer = potwState.selected;
-      potwState.correct = !!data.correct;
-      potwMarkOptions();
-      potwShowResult(!!data.correct, data.xpEarned, null);
-      if (data.solution) potwShowSolution(data.solution);
+      st.answered = true;
+      st.myAnswer = st.selected;
+      st.correct = !!data.correct;
+      potwMarkOptions(card, st);
+      potwShowResult(card, !!data.correct, data.xpEarned, null);
+      if (data.solution) potwShowSolution(card, data.solution);
       if (err) err.textContent = 'You already answered this week, so this answer was not counted again.';
       return;
     }
@@ -3227,74 +4031,30 @@ async function potwSubmit() {
       if (btn) btn.disabled = false;
       return;
     }
-    potwState.answered = true;
-    potwState.myAnswer = potwState.selected;
-    potwState.correct = !!data.correct;
-    potwMarkOptions();
-    potwShowResult(!!data.correct, data.xpEarned, data.totalXp);
-    if (data.solution) potwShowSolution(data.solution);
+    st.answered = true;
+    st.myAnswer = st.selected;
+    st.correct = !!data.correct;
+    potwMarkOptions(card, st);
+    potwShowResult(card, !!data.correct, data.xpEarned, data.totalXp);
+    if (data.solution) potwShowSolution(card, data.solution);
     if (btn) btn.hidden = true;
     const xpLine = $('#potw-xp-line');
     if (xpLine && data.totalXp != null) xpLine.textContent = 'Your total XP: ' + data.totalXp;
-    loadPotwLeaderboard();
   } catch (e) {
     if (err) err.textContent = 'Could not submit your answer. Please try again.';
     if (btn) btn.disabled = false;
   }
 }
 
-async function loadPotwLeaderboard() {
-  const allBody = $('#potw-board-alltime');
-  const weekBody = $('#potw-board-week');
-  if (!allBody && !weekBody) return;
-  try {
-    const { data } = await api('/api/potw/leaderboard');
-    const myRank = data.myRank != null ? data.myRank : null;
-    if (allBody) {
-      const rows = data.allTime || [];
-      allBody.innerHTML = rows.length ? '' : '<tr><td colspan="4" class="muted">No answers yet. Be the first to earn XP.</td></tr>';
-      rows.forEach((r) => {
-        const tr = document.createElement('tr');
-        if (myRank != null && r.rank === myRank) tr.className = 'potw-leader-me';
-        tr.innerHTML = '<td>' + r.rank + '</td><td>@' + esc(r.username) + '</td><td>' + r.totalXp + '</td><td>' + r.problemsCorrect + '</td>';
-        allBody.appendChild(tr);
-      });
-    }
-    if (weekBody) {
-      const rows = data.thisWeek || [];
-      weekBody.innerHTML = rows.length ? '' : '<tr><td colspan="4" class="muted">Nobody has answered this week yet.</td></tr>';
-      rows.forEach((r) => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = '<td>' + r.rank + '</td><td>@' + esc(r.username) + '</td><td>' + r.xpEarned + '</td><td>' + (r.correct ? 'Correct' : 'Answered') + '</td>';
-        weekBody.appendChild(tr);
-      });
-    }
-    const mine = $('#potw-my-rank');
-    if (mine) {
-      if (myRank != null) {
-        mine.textContent = 'Your rank: ' + myRank + ' of all time, with ' + (data.myTotalXp || 0) + ' total XP and ' + (data.myProblemsCorrect || 0) + ' correct.';
-      } else if ('myRank' in data) {
-        mine.textContent = 'You have not answered a Problem of the Week yet. Your first correct answer puts you on the board.';
-      } else {
-        mine.textContent = '';
-      }
-    }
-  } catch (e) {
-    if (allBody) allBody.innerHTML = '<tr><td colspan="4" class="muted">Could not load the leaderboard.</td></tr>';
-    if (weekBody) weekBody.innerHTML = '<tr><td colspan="4" class="muted">Could not load the leaderboard.</td></tr>';
-  }
-}
-
 async function loadPotwPage() {
-  if (!$('#potw-prompt')) return;
+  if (!$('#potw-problems')) return;
   try {
     const { data } = await api('/api/potw');
     potwRenderProblem(data || {});
   } catch (e) {
-    const promptEl = $('#potw-prompt');
-    if (promptEl) promptEl.textContent = 'Could not load this week\u2019s problem. Please refresh the page.';
+    const holder = $('#potw-problems');
+    if (holder) holder.innerHTML = '<p class="muted">Could not load this week\u2019s problem. Please refresh the page.</p>';
   }
-  loadPotwLeaderboard();
 }
 
 /* ----- Homepage teaser ----- */
@@ -3308,215 +4068,136 @@ async function loadPotwTeaser() {
       const weekEl = $('#potw-teaser-week');
       if (weekEl && data.weekStart) weekEl.textContent = 'Week of ' + fmtLong(data.weekStart) + '. A correct answer earns 10 XP.';
     } else {
-      textEl.textContent = 'One new problem every Monday, around mid AMC 10 to hard AMC 10 level. A correct answer earns 10 XP. The next problem arrives Monday.';
+      textEl.textContent = 'Two new problems every Monday, one for each division. Division 1 is gentler, Division 2 is stretchier. A correct answer earns 10 XP. The next problems arrive Monday.';
     }
   } catch (e) { /* teaser keeps its fallback text */ }
 }
 
-/* ----- Hall of Fame ----- */
-async function loadHallOfFame() {
-  const champBody = $('#hof-champions');
-  if (!champBody) return;
-  try {
-    const { data } = await api('/api/potw/champions');
-    const champions = data.champions || [];
-    const emptyNote = $('#hof-empty-note');
-    if (emptyNote) emptyNote.hidden = champions.length > 0;
-    champBody.innerHTML = champions.length ? '' : '<tr><td colspan="4" class="muted">No champion has been crowned yet.</td></tr>';
-    champions.forEach((c) => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = '<td>' + esc(c.year) + '</td><td>' + esc(c.name) + '</td><td>@' + esc(c.username) + '</td><td>' + c.totalXp + '</td>';
-      champBody.appendChild(tr);
-    });
-    const leaderBody = $('#hof-leaders');
-    if (leaderBody) {
-      const leaders = data.currentYearLeaders || [];
-      leaderBody.innerHTML = leaders.length ? '' : '<tr><td colspan="4" class="muted">No answers this year yet.</td></tr>';
-      leaders.forEach((l, i) => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = '<td>' + (i + 1) + '</td><td>@' + esc(l.username) + '</td><td>' + esc(l.name) + '</td><td>' + l.totalXp + '</td>';
-        leaderBody.appendChild(tr);
-      });
-    }
-  } catch (e) {
-    champBody.innerHTML = '<tr><td colspan="4" class="muted">Could not load the champions.</td></tr>';
-  }
-}
-
-/* ----- Champion badge page ----- */
-function potwBadgeSpiral() {
-  const svg = $('#potw-badge-spiral');
-  if (!svg) return;
-  const NS = 'http://www.w3.org/2000/svg';
-  const primes = new Set([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59]);
-  for (let i = 1; i <= 60; i++) {
-    const angle = i * 2.39996;
-    const r = 5 + Math.sqrt(i) * 6.4;
-    const cx = 60 + r * Math.cos(angle);
-    const cy = 60 + r * Math.sin(angle);
-    const dot = document.createElementNS(NS, 'circle');
-    dot.setAttribute('cx', cx.toFixed(1));
-    dot.setAttribute('cy', cy.toFixed(1));
-    dot.setAttribute('r', primes.has(i) ? '3.4' : '2.2');
-    dot.setAttribute('fill', primes.has(i) ? '#C6F24E' : '#3A4A63');
-    svg.appendChild(dot);
-  }
-}
-
-async function loadPotwBadge() {
-  const badge = $('#potw-badge');
-  if (!badge) return;
-  const status = $('#potw-badge-status');
-  try {
-    const { status: httpStatus, data } = await api('/api/potw/my-badge');
-    if (httpStatus === 401 || !data || !data.ok) {
-      if (status) status.textContent = 'Sign in to see your badge. Go to the testing portal to sign in, then come back here.';
-      return;
-    }
-    if (!data.isChampion || !data.champion) {
-      if (status) status.textContent = 'You are not a published Problem of the Week champion yet. Champions are crowned by the organizer after each full year of weekly problems, and the badge appears here only after crowning.';
-      return;
-    }
-    const c = data.champion;
-    if (status) status.textContent = '';
-    $('#potw-badge-name').textContent = c.name;
-    $('#potw-badge-year').textContent = c.year;
-    $('#potw-badge-xp').textContent = c.totalXp + ' total XP in ' + c.year;
-    badge.classList.remove('hidden');
-    const actions = $('#potw-badge-actions');
-    if (actions) actions.hidden = false;
-    potwBadgeSpiral();
-  } catch (e) {
-    if (status) status.textContent = 'Could not load your badge. Please refresh the page.';
-  }
-}
-
-/* ----- Portal: XP line and badge link ----- */
+/* ----- Portal: XP line ----- */
 async function fillPortalPotw() {
   const xpEl = $('#portal-xp');
-  const slot = $('#potw-badge-slot');
-  if (!xpEl && !slot) return;
+  if (!xpEl) return;
   const main = $('#portal-main');
   if (main && main.classList.contains('hidden')) return;
   try {
     const { data } = await api('/api/portal/me');
-    if (xpEl && data && typeof data.totalXp === 'number') {
+    if (data && typeof data.totalXp === 'number') {
       xpEl.textContent = 'Your XP: ' + data.totalXp;
     }
   } catch (e) { /* not signed in; leave the XP line blank */ }
-  if (slot) {
-    try {
-      const { data } = await api('/api/potw/my-badge');
-      if (data && data.isChampion && data.champion) {
-        slot.innerHTML = '';
-        const a = document.createElement('a');
-        a.href = '/potw-badge.html';
-        a.textContent = 'View your ' + data.champion.year + ' Problem of the Week Champion badge';
-        slot.appendChild(a);
-      } else {
-        slot.innerHTML = '';
-      }
-    } catch (e) { /* not signed in or no badge; leave the slot blank */ }
+}
+
+/* ----- XP profile, badges, themes and rewards (Dec 9, 2026) -----
+   Lifetime XP is earned only by correct Problem of the Week answers
+   (10 XP each). Badges are earned on lifetime XP, so spending XP
+   never loses one. Rewards cost 100 spendable XP each: one theme
+   color, or one free mock test. There is NO self-serve redeem button
+   and no student redeem endpoint: to redeem, the student emails
+   help@primimath.com, and the organizer grants the reward from the
+   organizer panel. That instruction is in bold wherever a reward is
+   shown. The student can only pick the active theme among themes
+   already unlocked for them. */
+let activeXpTheme = 'lime';
+
+function applyXpTheme(themeId) {
+  const id = (themeId && themeId !== 'lime') ? String(themeId) : 'lime';
+  activeXpTheme = id;
+  const root = document.documentElement;
+  if (id === 'lime') root.removeAttribute('data-xp-theme');
+  else root.setAttribute('data-xp-theme', id);
+}
+
+function xpBadgeCardHtml(b) {
+  const state = b.earned ? 'earned' : 'locked';
+  const line = b.earned
+    ? 'Earned at ' + b.threshold + ' lifetime XP.'
+    : 'Locked. Earn ' + b.threshold + ' lifetime XP to earn this badge.';
+  return '<div class="xp-badge-card ' + state + '"><div class="xp-badge-art">' + b.svg + '</div>'
+    + '<div><strong>' + esc(b.name) + '</strong><div class="muted small">' + esc(b.tagline) + '</div>'
+    + '<div class="muted small">' + esc(line) + '</div></div></div>';
+}
+
+function xpThemeCardHtml(t) {
+  const label = t.active ? 'Active theme'
+    : t.unlocked ? 'Unlocked'
+    : (t.cost ? 'Costs ' + t.cost + ' XP' : 'Always yours');
+  const btn = (!t.active && t.unlocked)
+    ? ' <button type="button" class="btn dark small" data-xp-theme-use="' + esc(t.id) + '">Use this theme</button>' : '';
+  return '<div class="xp-theme-card' + (t.active ? ' active' : '') + '"><span class="xp-theme-swatch" style="background:' + esc(t.swatch) + '" aria-hidden="true"></span>'
+    + '<div><strong>' + esc(t.name) + '</strong><div class="muted small">' + esc(t.description) + '</div>'
+    + '<div class="muted small">' + esc(label) + '</div>' + btn + '</div></div>';
+}
+
+function renderXpProfile(data) {
+  const summary = $('#xp-summary');
+  if (summary) {
+    summary.textContent = 'Lifetime XP: ' + data.lifetimeXp + '. Spendable XP: ' + data.spendableXp
+      + ' (' + data.xpSpent + ' XP spent on rewards). ' + data.problemsCorrect + ' correct Problem of the Week answers so far. Spending XP never takes away a badge.';
+  }
+  const badges = $('#xp-badges');
+  if (badges) {
+    badges.innerHTML = '<h4 class="mt">Badges</h4>'
+      + '<p class="muted small"><strong>To claim a badge reward, email help@primimath.com.</strong> Tell us your username and which badge you earned.</p>'
+      + '<div class="xp-badge-grid">' + (data.badges || []).map(xpBadgeCardHtml).join('') + '</div>';
+  }
+  const themes = $('#xp-themes');
+  if (themes) {
+    themes.innerHTML = '<div class="xp-theme-grid">' + (data.themes || []).map(xpThemeCardHtml).join('') + '</div>';
+    $$('[data-xp-theme-use]', themes).forEach((btn) => btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      try {
+        const { data: out } = await api('/api/xp/active-theme', { method: 'POST', body: JSON.stringify({ themeId: btn.getAttribute('data-xp-theme-use') }) });
+        if (out && out.ok) { applyXpTheme(out.activeTheme); renderXpProfile(out); }
+      } catch (e) { /* keep the current theme on failure */ }
+      btn.disabled = false;
+    }));
+  }
+  const mockNote = $('#xp-mock-note');
+  if (mockNote) {
+    const granted = (data.grants || []).filter((g) => g.kind === 'mock');
+    mockNote.textContent = granted.length
+      ? 'You have redeemed ' + granted.length + ' free mock test' + (granted.length === 1 ? '' : 's') + ' with XP. Each one lasts 1 month from the day it was granted.'
+      : 'No free mock test redeemed yet. One costs 100 XP and lasts 1 month from the day it is granted.';
   }
 }
 
-/* ----- Organizer crowning (index.html organizer view, Settings tab) -----
-   Auth reuses the existing organizer pattern exactly: the organizer signs
-   in with the organizer password (POST /api/organizer/login), which sets
-   req.session.organizer on the session cookie. Preview and crown calls
-   go through the same api() helper, so the same cookie is sent, and the
-   server's requireOrganizer check (401 without it) is the only gate.
-   No new auth scheme, no token in the page. Crowning never happens
-   automatically; only the Publish button below calls POST /api/potw/crown. */
-function potwCrownYear() {
-  const input = $('#potw-crown-year');
-  const year = String(input ? input.value : '').trim();
-  return /^\d{4}$/.test(year) ? year : '';
-}
-
-function potwCrownError(msg) {
-  const err = $('#potw-crown-error');
-  if (err) {
-    err.textContent = msg || '';
-    err.classList.toggle('show', !!msg);
+async function loadXpProfile() {
+  const host = $('#xp-profile');
+  /* No profile section on this page: still apply the signed-in
+     student's theme, so the portal and profile pages are not the only
+     places their theme shows. */
+  if (!host) {
+    if (state.portalStudent) {
+      try {
+        const { data } = await api('/api/xp/profile');
+        if (data && data.ok) applyXpTheme(data.activeTheme);
+      } catch (e) { /* theme stays default */ }
+    }
+    return;
   }
-}
-
-async function potwCrownPreview() {
-  const year = potwCrownYear();
-  const preview = $('#potw-crown-preview');
-  const msg = $('#potw-crown-msg');
-  if (msg) msg.textContent = '';
-  if (!year) { potwCrownError('Enter a four digit year, like 2027.'); return; }
-  potwCrownError('');
-  if (preview) preview.textContent = 'Loading preview…';
+  if (!state.portalStudent) {
+    host.classList.add('hidden');
+    applyXpTheme('lime');
+    return;
+  }
+  host.classList.remove('hidden');
   try {
-    const { status, data } = await api('/api/potw/champion-preview?year=' + encodeURIComponent(year));
-    if (status === 401) {
-      if (preview) preview.textContent = '';
-      potwCrownError('Sign in as the organizer first.');
-      return;
-    }
-    if (!data || !data.ok) {
-      if (preview) preview.textContent = '';
-      potwCrownError((data && data.error) || 'Could not preview a champion for that year.');
-      return;
-    }
-    if (preview) {
-      preview.textContent = 'Computed champion for ' + data.year + ': ' + data.name + ' (@' + data.username + '), '
-        + data.totalXp + ' total XP across ' + data.weeks + ' correct weeks. Nothing is published yet.';
-    }
+    const { data } = await api('/api/xp/profile');
+    if (!data || !data.ok) throw new Error('no profile');
+    applyXpTheme(data.activeTheme);
+    renderXpProfile(data);
   } catch (e) {
-    if (preview) preview.textContent = '';
-    potwCrownError('Could not preview a champion for that year.');
+    const summary = $('#xp-summary');
+    if (summary) summary.textContent = 'Could not load your XP. Please refresh the page.';
   }
-}
-
-async function potwCrownPublish() {
-  const year = potwCrownYear();
-  const msg = $('#potw-crown-msg');
-  const preview = $('#potw-crown-preview');
-  if (msg) msg.textContent = '';
-  if (!year) { potwCrownError('Enter a four digit year, like 2027.'); return; }
-  potwCrownError('');
-  try {
-    const { status, data } = await api('/api/potw/crown', {
-      method: 'POST',
-      body: JSON.stringify({ year }),
-    });
-    if (status === 401) { potwCrownError('Sign in as the organizer first.'); return; }
-    if (!data || !data.ok) {
-      potwCrownError((data && data.error) || 'Could not crown a champion for that year.');
-      return;
-    }
-    const c = data.champion;
-    if (preview) preview.textContent = '';
-    if (msg) {
-      msg.textContent = 'Published. The ' + c.year + ' Problem of the Week Champion is ' + c.name + ' (@' + c.username + '), '
-        + c.totalXp + ' total XP. The champion now appears in the Hall of Fame and can print the badge from the portal.';
-    }
-  } catch (e) {
-    potwCrownError('Could not crown a champion for that year.');
-  }
-}
-
-function initPotwCrown() {
-  const yearInput = $('#potw-crown-year');
-  if (!yearInput) return;
-  yearInput.value = String(new Date().getFullYear() - 1);
-  on('potw-crown-preview-btn', 'click', potwCrownPreview);
-  on('potw-crown-publish-btn', 'click', potwCrownPublish);
 }
 
 /* ----- POTW wiring (own DOMContentLoaded listener, after init) ----- */
 function initPotw() {
-  on('potw-submit-btn', 'click', potwSubmit);
-  on('potw-badge-print-btn', 'click', () => window.print());
+  // The submit buttons live inside the per-division cards built by
+  // potwRenderProblem, so each wires its own click handler there.
   loadPotwPage();
   loadPotwTeaser();
-  loadHallOfFame();
-  loadPotwBadge();
-  initPotwCrown();
   fillPortalPotw();
   const main = $('#portal-main');
   if (main && window.MutationObserver) {

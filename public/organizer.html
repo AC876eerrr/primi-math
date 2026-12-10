@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Primi Math Organizer</title>
+<meta name="description" content="Primi Math organizer panel. Organizer sign-in only.">
+<meta property="og:image" content="https://primimath.com/flyer.png">
+<meta name="twitter:image" content="https://primimath.com/flyer.png">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="organizer">
+
+<div class="sticky-head">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="wordmark" href="/" style="color:var(--text);text-decoration:none">PRIMI <span class="accent">MATH</span>™</a>
+    <div class="topbar-right">
+      <a class="btn ghost small" href="/">Back to site</a>
+    </div>
+  </div>
+</header>
+</div>
+
+<!-- ============ ORGANIZER LOGIN VIEW ============ -->
+<div id="view-org-login" class="hidden">
+  <div class="org-login">
+    <div class="form-card">
+      <h2 class="sec-title" style="margin-top:0">Organizer sign in</h2>
+      <p class="sec-sub">Organizer access only.</p>
+      <form id="org-login-form" novalidate>
+        <div class="form-error" id="org-login-error" role="alert"></div>
+        <div class="field">
+          <label for="org-password">Organizer password</label>
+          <input type="password" id="org-password" autocomplete="current-password" placeholder="Organizer password">
+        </div>
+        <div class="field hidden" id="org-code-row">
+          <label for="org-code">Authenticator code</label>
+          <input type="text" id="org-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code">
+          <p class="hint">The 6-digit code from your authenticator app.</p>
+        </div>
+        <button type="submit" class="btn block">Sign in</button>
+        <button type="button" class="btn ghost block mt" id="org-login-cancel">Back to site</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ORGANIZER PANEL VIEW ============ -->
+<div id="view-organizer" class="hidden">
+  <div class="org-wrap">
+    <div class="org-head">
+      <h1>Organizer panel</h1>
+      <button type="button" class="btn dark small" id="org-logout-btn">Log out</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="roster" role="tab">Roster</button>
+      <button type="button" class="tab-btn" data-tab="problems" role="tab">Problems</button>
+      <button type="button" class="tab-btn" data-tab="integrity" role="tab">Integrity</button>
+      <button type="button" class="tab-btn" data-tab="standings" role="tab">Standings</button>
+      <button type="button" class="tab-btn" data-tab="results" role="tab">Results</button>
+      <button type="button" class="tab-btn" data-tab="settings" role="tab">Settings</button>
+      <button type="button" class="tab-btn" data-tab="rewards" role="tab">Rewards</button>
+    </div>
+
+    <div class="tab-panel" id="tab-roster">
+      <h2>Roster</h2>
+      <p class="muted small" id="roster-contest-line"></p>
+      <div class="stat-row" id="roster-stats"></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Name</th><th>Grade</th><th>Division</th><th>School</th><th>Username</th><th>Parent email</th><th>Country</th><th>State</th><th>Test status</th><th>Violations</th><th></th></tr></thead>
+          <tbody id="roster-body"><tr><td colspan="11" class="muted">Loading roster…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tab-panel hidden" id="tab-problems">
+      <h2>Problems</h2>
+      <div class="grade-select">
+        <label for="problems-grade">Division</label>
+        <select id="problems-grade">
+          <option value="division-1">Division 1, Grades 3 to 5</option>
+          <option value="division-2">Division 2, Grades 6 to 8</option>
+        </select>
+        <span class="muted small" id="problems-filled">0 of 15 slots filled</span>
+      </div>
+      <div id="problems-slots"></div>
+      <div class="form-error" id="problems-error" role="alert"></div>
+      <p class="muted small" id="problems-save-note"></p>
+      <button type="button" class="btn" id="problems-save-btn">Save problems for this division</button>
+    </div>
+
+    <div class="tab-panel hidden" id="tab-integrity">
+      <h2>Integrity</h2>
+      <p class="muted">A flag never takes away prizes by itself. Every flag waits here for your decision: uphold it and the student loses prize eligibility for this contest, or dismiss it and it has no effect. The student can appeal a flag from the portal, and any accommodation on their account is shown with the flag.</p>
+      <div id="flag-review-list"><p class="muted">Loading flags…</p></div>
+      <h3 style="margin:18px 0 10px">Full log</h3>
+      <div id="integrity-summary" class="stat-row"></div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>When</th><th>Student</th><th>Grade</th><th>Type</th><th>Detail</th></tr></thead>
+          <tbody id="cheat-log-body"><tr><td colspan="5" class="muted">Loading integrity log…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tab-panel hidden" id="tab-standings">
+      <h2>Standings</h2>
+      <div id="standings-body"><p class="muted">Loading standings…</p></div>
+    </div>
+
+    <div class="tab-panel hidden" id="tab-results">
+      <h2>Review &amp; publish results</h2>
+      <div id="results-body"><p class="muted">Loading results…</p></div>
+    </div>
+
+    <div class="tab-panel hidden" id="tab-settings">
+      <h2>Settings</h2>
+      <div class="settings-row">
+        <p class="muted">Current contest: <strong id="settings-current-date" style="color:var(--text)">Loading…</strong></p>
+        <p class="muted">Following contest: <strong id="settings-next-date" style="color:var(--text)">Loading…</strong></p>
+      </div>
+      <div class="settings-row">
+        <h3>Two-factor sign-in</h3>
+        <p class="muted">Two-factor sign-in uses an authenticator app (Google Authenticator, Authy, or Microsoft Authenticator). Once it is on, organizer sign-in needs the password plus the 6-digit code from the app.</p>
+        <p class="muted" id="totp-status">Checking two-factor status…</p>
+        <button type="button" class="btn dark" id="totp-setup-btn">Set up authenticator app</button>
+        <div id="totp-setup-box" class="hidden">
+          <p><strong>Step 1:</strong> open your authenticator app, add an account, and type in this secret. You can also paste the address below into the app.</p>
+          <p>Secret: <code id="totp-secret"></code></p>
+          <p class="muted small">Address: <span id="totp-url"></span></p>
+          <p><strong>Step 2:</strong> type the current 6-digit code from the app.</p>
+          <div class="field">
+            <label for="totp-code">Authenticator code</label>
+            <input type="text" id="totp-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code">
+          </div>
+          <button type="button" class="btn" id="totp-enroll-btn">Turn on two-factor sign-in</button>
+        </div>
+        <p class="form-error" id="totp-error" role="alert"></p>
+        <p class="muted small" id="totp-msg"></p>
+        <div id="totp-disable-row" class="hidden">
+          <button type="button" class="btn danger" id="totp-disable-btn">Turn off two-factor sign-in</button>
+        </div>
+      </div>
+      <div class="settings-row">
+        <label for="announcement-input">Announcement</label>
+        <textarea id="announcement-input" placeholder="Shown under the hero on the landing page. Leave blank to hide it."></textarea>
+        <p class="hint">Shown on the landing page under the countdown until you clear it.</p>
+        <p class="form-error" id="announcement-error" role="alert"></p>
+        <button type="button" class="btn mt" id="announcement-save-btn">Save announcement</button>
+        <p class="muted small mt" id="announcement-saved"></p>
+      </div>
+      <div class="settings-row">
+        <h3>Contest reminders</h3>
+        <p class="muted">Parent emails signed up with the Remind me form. No account needed. Each reminder below can be sent only once per contest, and only you can send it. There is no automatic sending.</p>
+        <p class="muted" id="remind-stats">Loading reminder subscribers…</p>
+        <div class="settings-row" id="remind-registration-box">
+          <p><strong>Registration open reminder</strong> <span class="muted small" id="remind-registration-contest"></span><br><span class="muted small" id="remind-registration-status"></span></p>
+          <p class="muted small" id="remind-registration-preview"></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn dark" id="remind-registration-preview-btn">Preview send</button>
+            <button type="button" class="btn hidden" id="remind-registration-send-btn">Send now</button>
+          </div>
+          <p class="form-error" id="remind-registration-error" role="alert"></p>
+          <p class="muted small" id="remind-registration-msg"></p>
+        </div>
+        <div class="settings-row" id="remind-week-box">
+          <p><strong>Contest week reminder</strong> <span class="muted small" id="remind-week-contest"></span><br><span class="muted small" id="remind-week-status"></span></p>
+          <p class="muted small" id="remind-week-preview"></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn dark" id="remind-week-preview-btn">Preview send</button>
+            <button type="button" class="btn hidden" id="remind-week-send-btn">Send now</button>
+          </div>
+          <p class="form-error" id="remind-week-error" role="alert"></p>
+          <p class="muted small" id="remind-week-msg"></p>
+        </div>
+      </div>
+      <div class="danger-zone">
+        <h3>Start the next contest now</h3>
+        <p>This wipes the problems, roster, sessions and integrity log, and rolls the site over to the next contest date. Student accounts and mock test purchases are kept, only this contest&rsquo;s entries are cleared. This cannot be undone.</p>
+        <button type="button" class="btn danger" id="reset-btn">Start the next contest now</button>
+      </div>
+    </div>
+
+    <div class="tab-panel hidden" id="tab-rewards">
+      <h2>XP rewards</h2>
+      <p class="muted">Students redeem XP rewards by emailing help@primimath.com. Look the student up here, check their spendable XP, then grant the reward. A theme color costs 100 XP. A free mock test costs 100 XP and lasts 1 month from the grant, same as a bought single test. A badge reward grant costs 0 XP, because badges are earned on lifetime XP and spending never takes one away. Every grant is recorded and shown below.</p>
+      <div class="field">
+        <label for="xp-rewards-username">Student username</label>
+        <input type="text" id="xp-rewards-username" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Student username">
+      </div>
+      <button type="button" class="btn dark" id="xp-rewards-lookup-btn">Look up student</button>
+      <div id="xp-rewards-result" class="mt"></div>
+      <div id="xp-rewards-grant" class="mt hidden">
+        <div class="field">
+          <label for="xp-rewards-kind">Reward</label>
+          <select id="xp-rewards-kind">
+            <option value="theme">Theme color (100 XP)</option>
+            <option value="mock">Free mock test (100 XP)</option>
+            <option value="badge">Badge reward (0 XP)</option>
+          </select>
+        </div>
+        <div class="field" id="xp-rewards-theme-row">
+          <label for="xp-rewards-theme">Theme color</label>
+          <select id="xp-rewards-theme"></select>
+        </div>
+        <div class="field hidden" id="xp-rewards-mock-row">
+          <label for="xp-rewards-mock">Mock test</label>
+          <select id="xp-rewards-mock"></select>
+        </div>
+        <div class="field hidden" id="xp-rewards-badge-row">
+          <label for="xp-rewards-badge">Badge</label>
+          <select id="xp-rewards-badge"></select>
+        </div>
+        <div class="field">
+          <label for="xp-rewards-note">Note (what was given, and why for a badge reward)</label>
+          <input type="text" id="xp-rewards-note" maxlength="200" placeholder="e.g. Student emailed Dec 10 asking for Ocean Blue">
+        </div>
+        <button type="button" class="btn" id="xp-rewards-grant-btn">Grant this reward</button>
+        <p class="muted small" id="xp-rewards-msg"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

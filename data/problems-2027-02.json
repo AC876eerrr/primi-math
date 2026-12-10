@@ -18,7 +18,7 @@
       "44"
      ],
      "correctAnswer": "46",
-     "working": "7 trays of 6 muffins are 42 muffins, plus 4 left over gives 46.",
+     "working": "Step 1: Count the muffins in the full trays. Each tray holds 6 muffins, and 7 trays are full, so that is 7 × 6 = 42 muffins. Step 2: Add the muffins left over. There are 4 more, so 42 + 4 = 46 muffins in all.",
      "diagram": ""
     },
     {
@@ -31,7 +31,7 @@
       "77"
      ],
      "correctAnswer": "67",
-     "working": "9 rows of 8 carrots are 72 carrots. After picking 5, there are 72 - 5 = 67 left.",
+     "working": "Step 1: Count all the carrots Leo plants. Each row has 8 carrots and there are 9 rows, so that is 9 × 8 = 72 carrots. Step 2: Take away the carrots he picks. He picks 5, so 72 - 5 = 67 carrots are left in the garden.",
      "diagram": ""
     },
     {
@@ -44,7 +44,7 @@
       "90"
      ],
      "correctAnswer": "110",
-     "working": "From 2:15 PM to 4:15 PM is 2 hours, which is 120 minutes. The train arrives 10 minutes early, so the ride is 120 - 10 = 110 minutes.",
+     "working": "Step 1: Count from 2:15 PM to 4:15 PM. That is 2 hours, and 2 hours is 2 × 60 = 120 minutes. Step 2: The train arrives 10 minutes before 4:15 PM, so the ride is 10 minutes shorter: 120 - 10 = 110 minutes.",
      "diagram": ""
     },
     {
@@ -57,7 +57,7 @@
       "32"
      ],
      "correctAnswer": "32",
-     "working": "The hamsters number 4 × 5 = 20 and the gerbils number 3 × 4 = 12, so there are 20 + 12 = 32 animals in all.",
+     "working": "Step 1: Count the hamsters. There are 4 cages with 5 hamsters each, so 4 × 5 = 20 hamsters. Step 2: Count the gerbils. There are 3 cages with 4 gerbils each, so 3 × 4 = 12 gerbils. Step 3: Add them together: 20 + 12 = 32 animals in all.",
      "diagram": ""
     },
     {
@@ -70,7 +70,7 @@
       "10"
      ],
      "correctAnswer": "15",
-     "working": "Each of the 6 teams plays 5 other teams, which is 6 × 5 = 30 team appearances, but every game is counted twice, so there are 30 / 2 = 15 games.",
+     "working": "Step 1: Count the games from one team's side. Each of the 6 teams plays the other 5 teams, which looks like 6 × 5 = 30 games. Step 2: Fix the double count. Every game was counted twice, once for each team in it, so the real number of games is 30 / 2 = 15.",
      "diagram": ""
     },
     {
@@ -83,7 +83,7 @@
       "12"
      ],
      "correctAnswer": "8",
-     "working": "The notebooks cost 5 × $4 = $20 and the pens cost 4 × $3 = $12, for $32 in all. Her change is $40 - $32 = $8.",
+     "working": "Step 1: Work out what Zoe spends. The notebooks cost 5 × $4 = $20 and the pens cost 4 × $3 = $12. Step 2: Add the two costs: $20 + $12 = $32. Step 3: Work out the change from $40: $40 - $32 = $8.",
      "diagram": ""
     },
     {
@@ -96,7 +96,7 @@
       "18"
      ],
      "correctAnswer": "6",
-     "working": "There are 3 choices for the first digit, then 2 choices left for the second digit, then 1 choice for the last digit, giving 3 × 2 × 1 = 6 codes.",
+     "working": "Step 1: Pick the first digit. Any of 1, 2, or 3 can go first, so there are 3 choices. Step 2: Pick the second digit. One digit is used up, so 2 choices are left. Step 3: Pick the last digit. Only 1 digit is left. Step 4: Multiply the choices: 3 × 2 × 1 = 6 codes.",
      "diagram": ""
     },
     {
@@ -109,7 +109,7 @@
       "5 minutes 15 seconds"
      ],
      "correctAnswer": "5 minutes 15 seconds",
-     "working": "The times add to 80 + 70 + 90 + 75 = 315 seconds. Since 315 = 5 × 60 + 15, the total time is 5 minutes 15 seconds.",
+     "working": "Step 1: Add the four times in seconds: 80 + 70 + 90 + 75 = 315 seconds. Step 2: Change seconds into minutes. Each minute is 60 seconds, and 315 = 5 × 60 + 15, so 315 seconds is 5 minutes 15 seconds.",
      "diagram": ""
     },
     {
@@ -122,7 +122,7 @@
       "68"
      ],
      "correctAnswer": "66",
-     "working": "Two full albums hold 2 × 24 = 48 stickers, and 3/4 of 24 is 18 stickers, so Sam has 48 + 18 = 66 stickers.",
+     "working": "Step 1: Count the stickers in the two full albums: 2 × 24 = 48 stickers. Step 2: Count the stickers in the third album. It is 3/4 full, and 3/4 of 24 is 18 stickers. Step 3: Add them: 48 + 18 = 66 stickers in all.",
      "diagram": ""
     },
     {
@@ -135,7 +135,8 @@
       "60"
      ],
      "correctAnswer": "126",
-     "working": "Any path needs 4 moves right and 5 moves up, a total of 9 moves. Choose which 4 of the 9 moves are right moves: there are 9 × 8 × 7 × 6 / (4 × 3 × 2 × 1) = 126 ways.",
+     "working": "Step 1: Count the moves. To get from the bottom-left corner to the top-right corner, the path must move right 4 times and up 5 times, which is 4 + 5 = 9 moves in all. Step 2: A path is decided by choosing which 4 of the 9 moves are the right moves. The number of ways to choose 4 spots out of 9 is 9 × 8 × 7 × 6 / (4 × 3 × 2 × 1) = 126, so there are 126 different paths.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 262\" width=\"100%\" style=\"max-width:200px\" role=\"img\"><rect x=\"20\" y=\"20\" width=\"160\" height=\"200\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"20\" x2=\"60\" y2=\"220\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"100\" y1=\"20\" x2=\"100\" y2=\"220\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"140\" y1=\"20\" x2=\"140\" y2=\"220\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"20\" y1=\"60\" x2=\"180\" y2=\"60\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"20\" y1=\"100\" x2=\"180\" y2=\"100\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"20\" y1=\"140\" x2=\"180\" y2=\"140\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"20\" y1=\"180\" x2=\"180\" y2=\"180\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><polyline points=\"20,220 60,220 100,220 100,180 140,180 140,140 140,100 180,100 180,60 180,20\" fill=\"none\" stroke=\"#65a30d\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"220\" r=\"5\" fill=\"#1e3a5f\"/><circle cx=\"180\" cy=\"20\" r=\"5\" fill=\"#1e3a5f\"/><text x=\"20\" y=\"242\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">Start</text><text x=\"180\" y=\"14\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">End</text><text x=\"100\" y=\"258\" text-anchor=\"middle\" font-size=\"11\" font-family=\"sans-serif\" fill=\"#1e3a5f\">one path: R R U R U U R U U</text></svg>",
      "diagram": "/diagrams/d1-set1-q10-treasure-grid.svg"
     },
     {
@@ -148,7 +149,7 @@
       "36"
      ],
      "correctAnswer": "37",
-     "working": "There are 16 multiples of 3 and 12 multiples of 4 from 1 to 50, but the 4 multiples of 12 are counted twice, so 16 + 12 - 4 = 24 cards work. The probability is 24/50 = 12/25, so m + n = 12 + 25 = 37.",
+     "working": "Step 1: Count the multiples of 3 from 1 to 50. There are 16 of them. Step 2: Count the multiples of 4. There are 12 of them. Step 3: Fix the double count. The numbers that are multiples of both 3 and 4 are the multiples of 12, and there are 4 of those, so the numbers that work are 16 + 12 - 4 = 24. Step 4: The probability is 24/50, which is 12/25 in lowest terms, so m = 12 and n = 25, and m + n = 12 + 25 = 37.",
      "diagram": ""
     },
     {
@@ -161,7 +162,8 @@
       "22"
      ],
      "correctAnswer": "22",
-     "working": "On each 5 by 4 face, the cubes with exactly one painted face form a 3 by 2 rectangle, giving 6 per face and 12 in all. On each 5 by 3 face they form a 3 by 1 strip, giving 3 per face and 6 in all. On each 4 by 3 face they form a 2 by 1 strip, giving 2 per face and 4 in all. The total is 12 + 6 + 4 = 22.",
+     "working": "Step 1: Look at one of the 5 by 4 faces. The cubes with paint on exactly one face are the ones in the middle of the face, not on any edge. They form a 3 by 2 rectangle, so there are 6 of them. There are two such faces, giving 12 cubes. Step 2: Look at one of the 5 by 3 faces. The middle cubes form a 3 by 1 strip, so there are 3 of them, and with two faces that is 6 cubes. Step 3: Look at one of the 4 by 3 faces. The middle cubes form a 2 by 1 strip, so there are 2 of them, and with two faces that is 4 cubes. Step 4: Add them up: 12 + 6 + 4 = 22 cubes.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 244\" width=\"100%\" style=\"max-width:300px\" role=\"img\"><polygon points=\"245,120 232,167 197,202 150,215 103,202 68,167 55,120 68,73 103,38 150,25 197,38 232,73\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><polygon points=\"245,120 103,38 103,202\" fill=\"#d9f99d\" stroke=\"#65a30d\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"120\" r=\"4\" fill=\"#1e3a5f\"/><text x=\"160\" y=\"124\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">O</text><text x=\"150\" y=\"236\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">a triangle that holds the center O inside</text></svg>",
      "diagram": "/diagrams/d1-set1-q12-painted-box.svg"
     },
     {
@@ -174,7 +176,7 @@
       "10"
      ],
      "correctAnswer": "15",
-     "working": "Write the number as ABC with A at least 1. Put A' = A - 1, so A' + B + C = 4. The number of ways to split 4 into three nonnegative parts is the number of ways to place 2 dividers among 6 spots, which is 15.",
+     "working": "Step 1: Call the number ABC, with A at least 1 because it is the first digit. Step 2: Set A' = A - 1. Then A' + B + C = 4, and A', B, and C can each be 0 or more. Step 3: Count the ways to split 4 into three parts that can be zero. Picture 4 stars in a row with 2 dividers splitting them into three groups. There are 6 spots in a row, and choosing 2 of them for the dividers gives 6 × 5 / 2 = 15 ways. So there are 15 such numbers.",
      "diagram": ""
     },
     {
@@ -187,7 +189,8 @@
       "12"
      ],
      "correctAnswer": "9",
-     "working": "There are 15 pairs of children in all. Exactly 6 of those pairs are neighbors in the circle, one for each gap between neighbors, so 15 - 6 = 9 pairs are not neighbors.",
+     "working": "Step 1: Count all the pairs. Choosing any 2 of the 6 children gives 6 × 5 / 2 = 15 pairs. Step 2: Count the pairs that are neighbors. Each child has one neighbor clockwise, and there are 6 children, so there are 6 neighbor pairs. Step 3: Take the neighbor pairs away: 15 - 6 = 9 pairs are not neighbors.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 262\" width=\"100%\" style=\"max-width:260px\" role=\"img\"><circle cx=\"120\" cy=\"115\" r=\"80\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"120\" y1=\"35\" x2=\"189\" y2=\"75\" stroke=\"#1e3a5f\" stroke-width=\"2.5\"/><line x1=\"120\" y1=\"35\" x2=\"189\" y2=\"155\" stroke=\"#65a30d\" stroke-width=\"2.5\"/><circle cx=\"120\" cy=\"35\" r=\"5\" fill=\"#1e3a5f\"/><circle cx=\"189\" cy=\"75\" r=\"5\" fill=\"#1e3a5f\"/><circle cx=\"189\" cy=\"155\" r=\"5\" fill=\"#1e3a5f\"/><circle cx=\"120\" cy=\"195\" r=\"5\" fill=\"#1e3a5f\"/><circle cx=\"51\" cy=\"155\" r=\"5\" fill=\"#1e3a5f\"/><circle cx=\"51\" cy=\"75\" r=\"5\" fill=\"#1e3a5f\"/><text x=\"120\" y=\"24\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">1</text><text x=\"202\" y=\"72\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">2</text><text x=\"202\" y=\"158\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">3</text><text x=\"120\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">4</text><text x=\"38\" y=\"158\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">5</text><text x=\"38\" y=\"72\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">6</text><text x=\"130\" y=\"238\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">dark line: neighbors; green line: not neighbors</text><text x=\"130\" y=\"256\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">6 children in a circle</text></svg>",
      "diagram": "/diagrams/d1-set1-q14-circle-children.svg"
     },
     {
@@ -200,7 +203,7 @@
       "216"
      ],
      "correctAnswer": "72",
-     "working": "The least common multiple of 6, 8, and 9 is 72, so any number divisible by all three is a multiple of 72. The smallest multiple is 72 itself, and its digits add to 7 + 2 = 9, so 72 is the answer.",
+     "working": "Step 1: Find the smallest number divisible by 6, 8, and 9. That is their least common multiple, which is 72. Any number divisible by all three must be a multiple of 72. Step 2: Check the smallest multiple, 72 itself. Its digits add to 7 + 2 = 9, which is what we need, so 72 is the answer.",
      "diagram": ""
     }
    ]
@@ -222,7 +225,7 @@
       "11"
      ],
      "correctAnswer": "9",
-     "working": "Five ups and four downs give a net rise of 5 times 7 minus 4 times 4, which is 19 floors, and the order 1, 8, 15, 11, 7, 14, 10, 17, 13, 20 stays inside the building. With n presses, u ups and n minus u downs, the net rise is 11u minus 4n, so 11u minus 4n equals 19; this has no solution with u a whole number when n is less than 9, since 19 plus 4n must be a multiple of 11. So 9 presses are needed and they are enough.",
+     "working": "Step 1: Try 5 ups and 4 downs. The net rise is 5 × 7 - 4 × 4 = 35 - 16 = 19 floors, from floor 1 to floor 20. The order 1, 8, 15, 11, 7, 14, 10, 17, 13, 20 never leaves floors 1 to 20, so 9 presses are enough. Step 2: Show fewer presses cannot work. With n presses, u of them up and the rest down, the net rise is 7u - 4(n - u) = 11u - 4n. For a rise of 19, the number 19 + 4n must be a multiple of 11. For n = 1 to 8, the values 23, 27, 31, 35, 39, 43, 47, 51 are none of them multiples of 11, so no shorter trip works. So 9 presses are needed.",
      "diagram": ""
     },
     {
@@ -235,7 +238,8 @@
       "4"
      ],
      "correctAnswer": "4",
-     "working": "The four corner 2×2 blocks are disjoint, so each needs its own colored cell, giving at least 4 colored cells. Coloring the cells in rows 2 and 4 and columns 2 and 4 (using 1-based positions) hits every 2×2 block, since each block contains one of those four cells. So 4 cells are enough and 4 is the smallest possible number.",
+     "working": "Step 1: Find a lower bound. The four 2 by 2 blocks in the corners of the grid do not share any cells, so each one needs its own colored cell. That means at least 4 cells must be colored. Step 2: Show 4 cells are enough. Color the cells in rows 2 and 4 and columns 2 and 4. Every 2 by 2 block in the grid contains one of these four cells, so every block has a colored cell. So 4 is the smallest possible number.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 266\" width=\"100%\" style=\"max-width:240px\" role=\"img\"><text x=\"48\" y=\"14\" text-anchor=\"middle\" font-size=\"11\" font-family=\"sans-serif\" fill=\"#1e3a5f\">1</text><text x=\"84\" y=\"14\" text-anchor=\"middle\" font-size=\"11\" font-family=\"sans-serif\" fill=\"#1e3a5f\">2</text><text x=\"120\" y=\"14\" text-anchor=\"middle\" font-size=\"11\" font-family=\"sans-serif\" fill=\"#1e3a5f\">3</text><text x=\"156\" y=\"14\" text-anchor=\"middle\" font-size=\"11\" font-family=\"sans-serif\" fill=\"#1e3a5f\">4</text><text x=\"192\" y=\"14\" text-anchor=\"middle\" font-size=\"11\" font-family=\"sans-serif\" fill=\"#1e3a5f\">5</text><text x=\"20\" y=\"42\" text-anchor=\"end\" font-size=\"11\" font-family=\"sans-serif\" fill=\"#1e3a5f\">1</text><text x=\"20\" y=\"78\" text-anchor=\"end\" font-size=\"11\" font-family=\"sans-serif\" fill=\"#1e3a5f\">2</text><text x=\"20\" y=\"114\" text-anchor=\"end\" font-size=\"11\" font-family=\"sans-serif\" fill=\"#1e3a5f\">3</text><text x=\"20\" y=\"150\" text-anchor=\"end\" font-size=\"11\" font-family=\"sans-serif\" fill=\"#1e3a5f\">4</text><text x=\"20\" y=\"186\" text-anchor=\"end\" font-size=\"11\" font-family=\"sans-serif\" fill=\"#1e3a5f\">5</text><rect x=\"30\" y=\"20\" width=\"180\" height=\"180\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"66\" y1=\"20\" x2=\"66\" y2=\"200\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"102\" y1=\"20\" x2=\"102\" y2=\"200\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"138\" y1=\"20\" x2=\"138\" y2=\"200\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"174\" y1=\"20\" x2=\"174\" y2=\"200\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"56\" x2=\"210\" y2=\"56\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"92\" x2=\"210\" y2=\"92\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"128\" x2=\"210\" y2=\"128\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"30\" y1=\"164\" x2=\"210\" y2=\"164\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><rect x=\"66\" y=\"56\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"138\" y=\"56\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"66\" y=\"128\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"138\" y=\"128\" width=\"36\" height=\"36\" fill=\"#a3e635\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"30\" y=\"20\" width=\"72\" height=\"72\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"120\" y=\"224\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">shaded cells: rows 2 and 4, columns 2 and 4</text><text x=\"120\" y=\"242\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">red outline: one 2 by 2 block, holding a shaded cell</text><text x=\"120\" y=\"260\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">every 2 by 2 block holds one shaded cell</text></svg>",
      "diagram": "/diagrams/set1-q2-grid-5x5.png"
     },
     {
@@ -248,7 +252,7 @@
       "6"
      ],
      "correctAnswer": "4",
-     "working": "A palindrome MMDDYY must have MM equal to the reverse of YY, and DD must read the same backwards, so the month is 02 or 12, the day is 11 or 22, and the year is 20 or 21 to match the month. Checking the four combinations, 02/11/20, 02/22/20, 12/11/21 and 12/22/21 are all real dates in the range, and no other combination works. So there are 4 such days.",
+     "working": "Step 1: Work out what a palindrome date must look like. Reading MMDDYY backwards gives YYDDMM, so the month MM must be the reverse of the year YY, and the day DD must read the same backwards, so it is 11 or 22. Step 2: List the months that can appear. The year is 20 or 21 in this range, so the month must be 02 or 12. Step 3: Check the four combinations: 02/11/20, 02/22/20, 12/11/21, and 12/22/21. All four are real dates, and no other combination works, so there are 4 such days.",
      "diagram": ""
     },
     {
@@ -261,7 +265,8 @@
       "60"
      ],
      "correctAnswer": "42",
-     "working": "The grids are exactly the standard Young tableaux of shape 3 by 3, and the hook length formula gives 9! divided by the product of the hook lengths 5, 4, 3, 4, 3, 2, 3, 2, 1, which is 362880 divided by 8640. That quotient is 42, so there are 42 such grids.",
+     "working": "Step 1: The grids are exactly the standard Young tableaux of shape 3 by 3, and the hook length formula counts them. Step 2: Write the hook length in each cell: the top row has 5, 4, 3, the middle row has 4, 3, 2, and the bottom row has 3, 2, 1. Step 3: Multiply the hook lengths: 5 × 4 × 3 × 4 × 3 × 2 × 3 × 2 × 1 = 8640. Step 4: Divide 9! by that product: 362880 / 8640 = 42, so there are 42 such grids.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 202\" width=\"100%\" style=\"max-width:220px\" role=\"img\"><rect x=\"35\" y=\"20\" width=\"150\" height=\"150\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"85\" y1=\"20\" x2=\"85\" y2=\"170\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"135\" y1=\"20\" x2=\"135\" y2=\"170\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"35\" y1=\"70\" x2=\"185\" y2=\"70\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><line x1=\"35\" y1=\"120\" x2=\"185\" y2=\"120\" stroke=\"#1e3a5f\" stroke-width=\"1\"/><text x=\"60\" y=\"54\" text-anchor=\"middle\" font-size=\"22\" font-family=\"sans-serif\" fill=\"#1e3a5f\">5</text><text x=\"110\" y=\"54\" text-anchor=\"middle\" font-size=\"22\" font-family=\"sans-serif\" fill=\"#1e3a5f\">4</text><text x=\"160\" y=\"54\" text-anchor=\"middle\" font-size=\"22\" font-family=\"sans-serif\" fill=\"#1e3a5f\">3</text><text x=\"60\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-family=\"sans-serif\" fill=\"#1e3a5f\">4</text><text x=\"110\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-family=\"sans-serif\" fill=\"#1e3a5f\">3</text><text x=\"160\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" font-family=\"sans-serif\" fill=\"#1e3a5f\">2</text><text x=\"60\" y=\"154\" text-anchor=\"middle\" font-size=\"22\" font-family=\"sans-serif\" fill=\"#1e3a5f\">3</text><text x=\"110\" y=\"154\" text-anchor=\"middle\" font-size=\"22\" font-family=\"sans-serif\" fill=\"#1e3a5f\">2</text><text x=\"160\" y=\"154\" text-anchor=\"middle\" font-size=\"22\" font-family=\"sans-serif\" fill=\"#1e3a5f\">1</text><text x=\"110\" y=\"194\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">hook length in each cell</text></svg>",
      "diagram": ""
     },
     {
@@ -274,7 +279,8 @@
       "100"
      ],
      "correctAnswer": "100",
-     "working": "The grid is 5 streets wide and 4 tall, with bridges joining the two sides at heights 1 and 3 above the bottom. A shortest route has 10 steps and crosses the river exactly once, on one bridge. Through the upper bridge (height 3) there are C(6,3) = 20 ways to reach its west end and C(3,1) = 3 ways to finish from its east end, giving 60 routes. Through the lower bridge (height 1) there are C(4,1) = 4 ways to reach its west end and C(5,2) = 10 ways to finish, giving 40 routes. The total is 60 + 40 = 100. (Verified by brute-force shortest-path count on the grid graph: 100 shortest paths.)",
+     "working": "Step 1: A shortest route has 10 steps and crosses the river exactly once, on one of the two bridges. Step 2: Count the routes through the upper bridge, at height 3. There are C(6,3) = 20 ways to reach its west end and C(3,1) = 3 ways to finish from its east end, giving 20 × 3 = 60 routes. Step 3: Count the routes through the lower bridge, at height 1. There are C(4,1) = 4 ways to reach its west end and C(5,2) = 10 ways to finish, giving 4 × 10 = 40 routes. Step 4: Add them: 60 + 40 = 100 routes.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 252\" width=\"100%\" style=\"max-width:300px\" role=\"img\"><rect x=\"150\" y=\"30\" width=\"40\" height=\"200\" fill=\"#d3d3d3\"/><text x=\"170\" y=\"46\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">river</text><line x1=\"30\" y1=\"50\" x2=\"30\" y2=\"210\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"70\" y1=\"50\" x2=\"70\" y2=\"210\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"110\" y1=\"50\" x2=\"110\" y2=\"210\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"50\" x2=\"150\" y2=\"210\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"190\" y1=\"50\" x2=\"190\" y2=\"210\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"230\" y1=\"50\" x2=\"230\" y2=\"210\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"270\" y1=\"50\" x2=\"270\" y2=\"210\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"50\" x2=\"270\" y2=\"50\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"90\" x2=\"270\" y2=\"90\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"130\" x2=\"270\" y2=\"130\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"170\" x2=\"270\" y2=\"170\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"210\" x2=\"270\" y2=\"210\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><line x1=\"150\" y1=\"90\" x2=\"190\" y2=\"90\" stroke=\"#1e3a5f\" stroke-width=\"6\"/><line x1=\"150\" y1=\"170\" x2=\"190\" y2=\"170\" stroke=\"#1e3a5f\" stroke-width=\"6\"/><circle cx=\"30\" cy=\"210\" r=\"6\" fill=\"#1e3a5f\"/><circle cx=\"270\" cy=\"50\" r=\"6\" fill=\"#1e3a5f\"/><text x=\"16\" y=\"230\" text-anchor=\"middle\" font-size=\"16\" font-family=\"sans-serif\" fill=\"#1e3a5f\">A</text><text x=\"284\" y=\"46\" text-anchor=\"middle\" font-size=\"16\" font-family=\"sans-serif\" fill=\"#1e3a5f\">B</text><text x=\"196\" y=\"86\" font-size=\"11\" font-family=\"sans-serif\" fill=\"#1e3a5f\">height 3</text><text x=\"196\" y=\"166\" font-size=\"11\" font-family=\"sans-serif\" fill=\"#1e3a5f\">height 1</text><text x=\"150\" y=\"244\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">river between the 3rd and 4th streets; bridges at heights 1 and 3</text></svg>",
      "diagram": "/diagrams/set1-q5-streets-river.png"
     },
     {
@@ -287,7 +293,7 @@
       "23"
      ],
      "correctAnswer": "17",
-     "working": "The number is divisible by 4 exactly when its last two digits form a number divisible by 4. The largest arrangement puts the two smallest drawn digits last in decreasing order, and counting the triples whose two smallest digits form a multiple of 4 gives 35 favourable triples out of C(9,3) equals 84. So the probability is 35/84 equals 5/12, and m plus n equals 5 plus 12 equals 17.",
+     "working": "Step 1: The largest arrangement puts the three digits in decreasing order, so the last two digits are the two smallest digits drawn, larger one first. A number is divisible by 4 exactly when its last two digits form a number divisible by 4. Step 2: For a pair to be the two smallest digits, the third digit must be bigger than the larger one of the pair. The pairs that work and leave room for a third digit are (3,2), (5,2), (6,4), (7,2), (7,6), and (8,4), forming 32, 52, 64, 72, 76, and 84. Step 3: Count the triples for each pair. The third digit must be larger than the first digit of the pair, giving 6, 4, 3, 2, 2, and 1 triples. That is 6 + 4 + 3 + 2 + 2 + 1 = 18 favorable triples. Step 4: There are C(9,3) = 84 triples in all, so the probability is 18/84 = 3/14 in lowest terms. Then m = 3 and n = 14, so m + n = 3 + 14 = 17.",
      "diagram": ""
     },
     {
@@ -300,7 +306,7 @@
       "11"
      ],
      "correctAnswer": "10",
-     "working": "Colour the positions by their remainder mod 3. Each move flips exactly one coin of each colour, so it toggles the parity of the number of tails in each colour class. All tails needs the final parity in each class to equal the size of that class mod 2, so all three class sizes must have the same parity, which happens exactly when n is a multiple of 3. Conversely, when n is a multiple of 3, flipping each consecutive block of three once turns every coin to tails. The multiples of 3 from 3 to 30 number 10.",
+     "working": "Step 1: Color the positions by their remainder when divided by 3: positions 1, 4, 7, and so on get one color, positions 2, 5, 8, and so on get a second, and positions 3, 6, 9, and so on get a third. Step 2: Each move flips three adjacent coins, which is exactly one coin of each color. So each move changes whether the number of tails in each color group is even or odd, and it changes all three groups at once. Step 3: At the start, every group has 0 tails, which is even. At the end, the number of tails in a group equals the size of that group. Since all three groups change their even-or-odd state together, all three group sizes must be even together or odd together. Step 4: The group sizes are the same parity exactly when n is a multiple of 3. When n is a multiple of 3, flipping each block of three once turns every coin to tails, so it is possible. The multiples of 3 from 3 to 30 are 3, 6, up to 30, which is 10 values.",
      "diagram": ""
     },
     {
@@ -313,7 +319,8 @@
       "13"
      ],
      "correctAnswer": "13",
-     "working": "The segment joins (0,0) to (10,5), so it is the line y equals x/2. The area above it in the first square is the integral from 0 to 2 of 2 minus x/2, which is 3; in the second square it is 15/4; in the third it is 25/4. The total is 3 plus 15/4 plus 25/4 equals 13.",
+     "working": "Step 1: Set up coordinates. Put the bottom-left corner of the smallest square at (0,0). The squares have widths 2, 3, and 5, so the segment joins (0,0) to (10,5), and it is the line y = x/2. Step 2: In the first square, the line rises from height 0 to height 1, so the region under the line is a triangle of area (0 + 1)/2 × 2 = 1. The square has area 4, so the shaded part above the line is 4 - 1 = 3. Step 3: In the second square, the line rises from height 1 to height 5/2, so the region under it is a trapezoid of area (1 + 5/2)/2 × 3 = 21/4. The square has area 9, so the shaded part is 9 - 21/4 = 15/4. Step 4: In the third square, the line rises from height 5/2 to height 5, so the region under it is a trapezoid of area (5/2 + 5)/2 × 5 = 75/4. The square has area 25, so the shaded part is 25 - 75/4 = 25/4. Step 5: Add them: 3 + 15/4 + 25/4 = 3 + 10 = 13.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 182\" width=\"100%\" style=\"max-width:300px\" role=\"img\"><polygon points=\"10,102 58,102 58,126 10,150\" fill=\"#d3d3d3\"/><polygon points=\"58,78 130,78 130,90 58,126\" fill=\"#d3d3d3\"/><polygon points=\"130,30 250,30 130,90\" fill=\"#d3d3d3\"/><rect x=\"10\" y=\"102\" width=\"48\" height=\"48\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"58\" y=\"78\" width=\"72\" height=\"72\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"130\" y=\"30\" width=\"120\" height=\"120\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"10\" y1=\"150\" x2=\"250\" y2=\"30\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"34\" y=\"170\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">2</text><text x=\"94\" y=\"170\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">3</text><text x=\"190\" y=\"170\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">5</text></svg>",
      "diagram": "/diagrams/set1-q8-squares-2-3-5.png"
     },
     {
@@ -326,7 +333,8 @@
       "27"
      ],
      "correctAnswer": "21",
-     "working": "Count walks by distance from the start. After 1 minute there are 3 walks at distance 1; after 2 minutes, 3 back at the start and 6 at distance 2; after 3 minutes, 21 at distance 1 and 6 at distance 3. Each of the 21 walks at distance 1 has exactly one neighbour at the start, so after 4 minutes there are 21 walks back at the start.",
+     "working": "Step 1: Track how many walks are at each distance from the start. After 1 minute, all 3 walks are at distance 1. Step 2: After 2 minutes, each walk at distance 1 can step back to the start or on to distance 2. That gives 3 walks back at the start and 6 walks at distance 2. Step 3: After 3 minutes, the 3 walks at the start each have 3 ways to step out, giving 9 walks at distance 1, and the 6 walks at distance 2 split into 12 going to distance 1 and 6 going to distance 3. That gives 9 + 12 = 21 walks at distance 1. Step 4: After 4 minutes, each of those 21 walks has exactly one edge back to the start, so there are 21 walks back at the start.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 204\" width=\"100%\" style=\"max-width:260px\" role=\"img\"><rect x=\"40\" y=\"60\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"80\" y=\"30\" width=\"100\" height=\"100\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"40\" y1=\"60\" x2=\"80\" y2=\"30\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"140\" y1=\"60\" x2=\"180\" y2=\"30\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"40\" y1=\"160\" x2=\"80\" y2=\"130\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"140\" y1=\"160\" x2=\"180\" y2=\"130\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"160\" r=\"6\" fill=\"#dc2626\"/><text x=\"28\" y=\"176\" text-anchor=\"middle\" font-size=\"15\" font-family=\"sans-serif\" fill=\"#1e3a5f\">S</text><circle cx=\"180\" cy=\"30\" r=\"5\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"192\" y=\"26\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">opposite corner</text><text x=\"130\" y=\"196\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">a cube: 3 edges meet at each vertex</text></svg>",
      "diagram": ""
     },
     {
@@ -339,7 +347,7 @@
       "25"
      ],
      "correctAnswer": "24",
-     "working": "Adding 1 to both sides gives (a+1)(b+1) minus 1 for the new number, so the product of all the numbers plus 1 never changes. The final number plus 1 is therefore 2 times 3 times ... times 101, which is 101!. Now 101! ends in 24 zeros, since floor(101/5) plus floor(101/25) equals 24, so 101! minus 1 ends in exactly 24 nines.",
+     "working": "Step 1: Look at what happens to the number plus 1. Erasing a and b and writing a + b + ab changes a + 1 and b + 1 into (a + 1)(b + 1), so the product of all the numbers on the board, each increased by 1, never changes. Step 2: At the start that product is 2 × 3 × ... × 101, which is 101!. So the final number plus 1 is 101!. Step 3: Count the trailing zeros of 101!. They come from factors of 5: floor(101/5) + floor(101/25) = 20 + 4 = 24 zeros. Step 4: The final number is 101! - 1, which is a string of 9s where 101! had zeros, so it ends in exactly 24 nines.",
      "diagram": ""
     },
     {
@@ -352,7 +360,8 @@
       "40"
      ],
      "correctAnswer": "30",
-     "working": "Put A at (0,0) and C at (10,10). The centre is (r,r) for radius r, and its distance to C must equal r, so the square root of 2 times (10 minus r) equals r. Solving gives r equals 20 minus 10 times the square root of 2, so a equals 20 and b equals 10, and a plus b equals 30.",
+     "working": "Step 1: Set up coordinates. Put A at (0,0) and C at (10,10). The circle touches AB and AD, so its center is at (r,r), where r is the radius. Step 2: The circle passes through C, so the distance from (r,r) to (10,10) equals r. That distance is √2 × (10 - r), so √2 × (10 - r) = r. Step 3: Solve for r. The equation gives r = 20 - 10√2, so a = 20 and b = 10, and a + b = 20 + 10 = 30.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 262\" width=\"100%\" style=\"max-width:260px\" role=\"img\"><rect x=\"30\" y=\"30\" width=\"200\" height=\"200\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><circle cx=\"147\" cy=\"113\" r=\"117\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"147\" y1=\"113\" x2=\"230\" y2=\"30\" stroke=\"#1e3a5f\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><circle cx=\"147\" cy=\"113\" r=\"4\" fill=\"#1e3a5f\"/><text x=\"196\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">r</text><text x=\"18\" y=\"244\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">A</text><text x=\"240\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">C</text><text x=\"130\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">10</text><text x=\"130\" y=\"252\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">10</text><text x=\"120\" y=\"118\" text-anchor=\"end\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">center (r, r)</text></svg>",
      "diagram": "/diagrams/set1-q11-circle-square.png"
     },
     {
@@ -365,7 +374,8 @@
       "60"
      ],
      "correctAnswer": "40",
-     "working": "There are C(12,3) equals 220 triples in total. A triangle fails to contain the centre exactly when its vertices lie in some closed half of the dodecagon, and counting those triples gives 180. So the number that do contain the centre is 220 minus 180 equals 40.",
+     "working": "Step 1: Count all the triples. Choosing any 3 of the 12 vertices gives C(12,3) = 220 triples. Step 2: A triangle fails to contain the center exactly when all three of its vertices fit inside one half of the dodecagon. Count those triples vertex by vertex: for each of the 12 vertices, the other two must lie among the 6 vertices that follow it clockwise, giving C(6,2) = 15 triples, and every failing triple is counted exactly once this way, at the first vertex of its shortest arc. That gives 12 × 15 = 180 failing triples. Step 3: Take them away: 220 - 180 = 40 triangles contain the center.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 244\" width=\"100%\" style=\"max-width:300px\" role=\"img\"><polygon points=\"245,120 232,167 197,202 150,215 103,202 68,167 55,120 68,73 103,38 150,25 197,38 232,73\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><polygon points=\"245,120 103,38 103,202\" fill=\"#d9f99d\" stroke=\"#65a30d\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"120\" r=\"4\" fill=\"#1e3a5f\"/><text x=\"160\" y=\"124\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">O</text><text x=\"150\" y=\"236\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">a triangle that holds the center O inside</text></svg>",
      "diagram": ""
     },
     {
@@ -378,7 +388,7 @@
       "576"
      ],
      "correctAnswer": "576",
-     "working": "For a permutation to be divisible by 11, its alternating digit sum must be a multiple of 11. If S is the sum of the digits in the odd positions, the alternating sum is 2S minus 28, so S must be 3, 14 or 25. Counting the permutations for each of these three cases and adding gives 576.",
+     "working": "Step 1: Use the rule for divisibility by 11. A number is divisible by 11 when its alternating digit sum, the sum of the digits in the odd positions minus the sum in the even positions, is a multiple of 11. Step 2: Call S the sum of the four digits in the odd positions. The digits add to 1 + 2 + 3 + 4 + 5 + 6 + 7 = 28, so the alternating sum is S - (28 - S) = 2S - 28. For this to be a multiple of 11, S must leave remainder 3 when divided by 11. Since S is between 10 and 22, the only possibility is S = 14. Step 3: Count the permutations whose odd-position digits add to 14. Counting them case by case gives 576 such numbers.",
      "diagram": ""
     },
     {
@@ -391,7 +401,7 @@
       "315"
      ],
      "correctAnswer": "305",
-     "working": "Let E_k be the expected further rolls after a roll of k. Then E_6 equals 1 and E_k equals 1 plus (E_{k+1} plus ... plus E_6)/6 for smaller k. Solving from k equals 6 downwards and averaging over the first roll gives an expected total of 117649/46656. Then m plus n equals 164305, whose remainder on division by 1000 is 305.",
+     "working": "Step 1: Let E_k be the expected number of further rolls after a roll of k. After a 6, the next roll always stops the game, so E_6 = 1. Step 2: After a smaller roll k, the next roll is equally likely to be any of 1 to 6. If it is k or less, the game stops; if it is higher, the game continues from that new roll. So E_k = 1 + (E_{k+1} + ... + E_6)/6. Step 3: Work downwards: E_5 = 7/6, E_4 = 49/36, E_3 = 343/216, E_2 = 2401/1296, and E_1 = 16807/7776. Step 4: The first roll is equally likely to be 1 to 6, so the expected total is 1 + (E_1 + ... + E_6)/6 = 117649/46656. Then m + n = 117649 + 46656 = 164305, and the remainder when 164305 is divided by 1000 is 305.",
      "diagram": ""
     },
     {
@@ -404,7 +414,8 @@
       "196"
      ],
      "correctAnswer": "169",
-     "working": "The altitude of the triangle is 15, so its area is 120 and its inradius is 2 times 120 divided by 50, which is 24/5. The tangent line is at distance 2 times 24/5 from BC, so it cuts the altitude 15 minus 48/5 equals 27/5 from A. By similarity PQ equals 16 times (27/5)/15 equals 144/25, so m plus n equals 144 plus 25 equals 169.",
+     "working": "Step 1: Find the height of the triangle. The altitude from A splits BC into two 8s, so the altitude is √(17² - 8²) = √225 = 15. Step 2: Find the area and the inradius. The area is 1/2 × 16 × 15 = 120, and the inradius is 2 × 120 / (17 + 17 + 16) = 240/50 = 24/5. Step 3: Find where the tangent line cuts the altitude. The line is parallel to BC and tangent to the circle on the side towards A, so it sits 2 × 24/5 = 48/5 above BC. That leaves 15 - 48/5 = 27/5 of the altitude above the line. Step 4: Use similar triangles. The small triangle APQ is similar to ABC with height ratio (27/5)/15 = 9/25, so PQ = 16 × 9/25 = 144/25. Then m = 144 and n = 25, so m + n = 144 + 25 = 169.",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 216\" width=\"100%\" style=\"max-width:300px\" role=\"img\"><polygon points=\"150,20 70,170 230,170\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"150\" y1=\"20\" x2=\"150\" y2=\"170\" stroke=\"#1e3a5f\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><circle cx=\"150\" cy=\"122\" r=\"48\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"121\" y1=\"74\" x2=\"179\" y2=\"74\" stroke=\"#dc2626\" stroke-width=\"3\"/><line x1=\"150\" y1=\"122\" x2=\"150\" y2=\"170\" stroke=\"#1e3a5f\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><text x=\"150\" y=\"14\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">A</text><text x=\"60\" y=\"180\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">B</text><text x=\"240\" y=\"180\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">C</text><text x=\"112\" y=\"70\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">P</text><text x=\"188\" y=\"70\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">Q</text><text x=\"158\" y=\"96\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">15</text><text x=\"158\" y=\"150\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">24/5</text><text x=\"150\" y=\"192\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">BC = 16, AB = AC = 17, red line is PQ</text><text x=\"150\" y=\"210\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">altitude 15, inradius 24/5</text></svg>",
      "diagram": "/diagrams/set1-q15-triangle-incircle.png"
     }
    ]

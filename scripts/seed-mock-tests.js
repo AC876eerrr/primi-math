@@ -14,9 +14,10 @@
 //    "tests": [{"testNumber": 1, "title": "Division 1 Mock Test 1",
 //               "problems": [15 entries with working]}]}
 // The 2027-02 files also carry a "hint" (one-line nudge, never the
-// answer) and a "topic" ("Bucket: Specific skill") per problem; the
-// seed requires both non-empty for 2027-02 and passes them through
-// to mock_problems. Older versions (2026-12) have neither.
+// answer) and a "topic" ("Bucket: Specific skill") per problem, plus a
+// "workingDiagram" (an SVG string) on geometry workings; the seed
+// requires hint and topic non-empty for 2027-02 and passes all three
+// through to mock_problems. Older versions (2026-12) have neither.
 // Test ids: d1-m1 … d1-m10, d2-m1 … d2-m10. Notation is real Unicode
 // superscripts/subscripts, never caret form. Problem text is never
 // changed here.
@@ -141,7 +142,7 @@ async function loadMockData(data, version) {
     const id = mockTestId(division, Number(t.testNumber));
     await db.upsertMockTest(id, division, Number(t.testNumber), String(t.title).trim(), MOCK_PRICE_CENTS, v);
     for (const p of t.problems) {
-      await db.upsertMockProblem(id, Number(p.problemNumber), p.prompt, p.options, p.correctAnswer, p.working, v, p.diagram || '', p.hint || '', p.topic || '');
+      await db.upsertMockProblem(id, Number(p.problemNumber), p.prompt, p.options, p.correctAnswer, p.working, v, p.diagram || '', p.hint || '', p.topic || '', p.workingDiagram || '');
       loaded++;
     }
   }
