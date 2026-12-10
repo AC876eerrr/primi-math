@@ -27,6 +27,7 @@ const stripe = require('stripe')(
 const db = require('./db');
 const schedule = require('./schedule');
 const scoreReport = require('./lib/score-report');
+const totp = require('./lib/totp');
 const { createSessionStore } = require('./session-store');
 const { runRollover, advanceContest } = require('./scripts/rollover');
 const email = require('./lib/email');
@@ -194,6 +195,12 @@ const BASE_URL = (process.env.BASE_URL || `http://localhost:${PORT}`).replace(/\
 const SESSION_SECRET = process.env.SESSION_SECRET || 'dev-only-secret-change-me-in-production';
 const ORGANIZER_PASSWORD = process.env.ORGANIZER_PASSWORD || '';
 const CRON_SECRET = process.env.CRON_SECRET || '';
+// Optional authenticator-app secret for the organizer account, set in
+// Render when the database secret is lost or must be rotated without
+// a database edit. When set, it is the secret and two-factor sign-in
+// is on; otherwise the secret enrolled in the organizer panel (stored
+// in the settings table) is used. Leave unset in normal use.
+const ORGANIZER_TOTP_SECRET = (process.env.ORGANIZER_TOTP_SECRET || '').trim();
 // Signing secret for the Stripe webhook (POST /api/stripe/webhook).
 // Comes from the Stripe dashboard webhook endpoint — NOT the API key.
 // Required for mock-test purchases to be recorded; if unset, the
@@ -411,7 +418,15 @@ async function main() {
     }
   }
 
+  // Organizer two-factor flag, cached so requireOrganizer stays
+  // synchronous. The helpers live with the auth section below; this
+  // declaration sits before boot so the boot refresh can use it.
+  let organizerTotpEnabled = false;
   await bootDb();
+  // Two-factor state for the organizer account (cached; refreshed
+  // whenever enrollment changes). If the database is still waking up
+  // this stays off until the next refresh; enrollment re-checks it.
+  try { await refreshOrganizerTotp(); } catch (_) { /* best effort */ }
   const retryTimer = setInterval(() => {
     if (!db.isReady()) bootDb();
     else seedIfNeeded();
@@ -439,9 +454,11 @@ async function main() {
 
   // ---------- Stripe webhook (mock-test purchases) ----------
   // POST /api/stripe/webhook — Stripe calls this when a Payment Link
-  // checkout completes. This is the ONLY place mock-test ownership is
-  // ever granted. The success page (mock-success.html) only CHECKS
-  // ownership; it never records a purchase.
+  // checkout completes. This is the normal place mock-test ownership
+  // is granted. The one exception is the organizer XP grant
+  // (POST /api/organizer/xp-grant), which grants one free mock test
+  // after a student redeems 100 XP by email. The success page
+  // (mock-success.html) only CHECKS ownership; it never records a purchase.
   // Mounted BEFORE express.json(): Stripe's signature check needs the
   // raw request body, and a parsed JSON object would fail verification.
   app.post(
@@ -625,8 +642,33 @@ async function main() {
   });
   const requireOrganizer = (req, res, next) => {
     if (!req.session || !req.session.organizer) return fail(res, 401, 'Organizer login required.');
+    // A session signed in before two-factor was turned on never passed
+    // a code check, so it stops working once two-factor is on: sign in
+    // again with the password + authenticator code.
+    if (organizerTotpEnabled && !req.session.organizer2fa) {
+      return fail(res, 401, 'Two-factor sign-in required. Sign in again with your authenticator code.');
+    }
     next();
   };
+
+  // ---------- organizer two-factor sign-in (authenticator app, Dec 9, 2026) ----------
+  // Two-factor is on when a secret exists: the ORGANIZER_TOTP_SECRET
+  // env var wins, else the secret enrolled in the organizer panel
+  // (settings table: 'organizer_totp_secret' + flag
+  // 'organizer_totp_enabled'). The enabled flag is cached in memory so
+  // requireOrganizer above stays synchronous; it is refreshed at boot
+  // and whenever enrollment changes.
+  async function refreshOrganizerTotp() {
+    if (ORGANIZER_TOTP_SECRET) { organizerTotpEnabled = true; return true; }
+    const enabled = (await db.getSetting('organizer_totp_enabled')) === '1';
+    const secret = await db.getSetting('organizer_totp_secret');
+    organizerTotpEnabled = enabled && !!secret;
+    return organizerTotpEnabled;
+  }
+  async function organizerTotpSecret() {
+    if (ORGANIZER_TOTP_SECRET) return ORGANIZER_TOTP_SECRET;
+    return (await db.getSetting('organizer_totp_secret')) || '';
+  }
   async function testStatusFor(user) {
     const sess = await db.findSessionBySignup(user.id);
     if (!sess) return null;
@@ -739,6 +781,10 @@ async function main() {
       const state = String(body.state || '').trim();
       const username = String(body.username || '').trim();
       const password = String(body.password || '');
+      const parentConsent = body.parentConsent === true || body.parentConsent === 'true';
+      if (!parentConsent) {
+        return fail(res, 400, 'A parent or guardian must tick the parent consent box before the account can be created.');
+      }
       const nameParts = studentName.split(/\s+/).filter(Boolean);
       if (studentName.length < 1 || studentName.length > 80 || nameParts.length < 2) {
         return fail(res, 400, 'Please enter your full name (first and last name), this is the name printed on your certificate.');
@@ -768,8 +814,8 @@ async function main() {
       if (!USERNAME_RE.test(username)) {
         return fail(res, 400, 'Username must be 3-20 characters: lowercase letters, numbers, and underscores only.');
       }
-      if (password.length < 6 || password.length > 72) {
-        return fail(res, 400, 'Password must be 6-72 characters.');
+      if (password.length < 8 || password.length > 72) {
+        return fail(res, 400, 'Password must be 8-72 characters.');
       }
       if (await db.findUserByUsername(username)) {
         return fail(res, 400, 'That username is already taken.');
@@ -887,8 +933,8 @@ async function main() {
     ah(async (req, res) => {
       const token = String((req.body && req.body.token) || '');
       const password = String((req.body && req.body.password) || '');
-      if (password.length < 6 || password.length > 72) {
-        return fail(res, 400, 'Password must be 6-72 characters.');
+      if (password.length < 8 || password.length > 72) {
+        return fail(res, 400, 'Password must be 8-72 characters.');
       }
       const userId = token ? await db.consumeEmailToken(token, 'password-reset') : null;
       if (!userId) {
@@ -1084,10 +1130,13 @@ async function main() {
         serverNow: now.toISOString(),
         answers: parseAnswersJson(sess.answers_json),
         flags: parseAnswersJson(sess.flags_json),
+        // Saved per-problem scratch work for this session, keyed by
+        // problem number, so a resumed test restores every pad.
+        scratch: await db.getScratchForSession('contest', sess.id),
         // Resume must carry the flag: without it, beginTest() resets
-        // state.disqualified to false and the NO PRIZES banner vanishes
-        // on refresh even though the server still has the student
-        // disqualified.
+        // state.disqualified to false and the flagged-for-review banner
+        // vanishes on refresh even though the server still has the
+        // student disqualified (flag upheld).
         prizeDisqualified: sess.prize_disqualified ? 1 : 0,
       });
     })
@@ -1126,6 +1175,29 @@ async function main() {
     })
   );
 
+  // ---------- per-problem scratch pads (Dec 9, 2026, family review item A) ----------
+  // Each problem has its own scratch pad. The client keeps one visible
+  // canvas and swaps its content when the student moves between
+  // problems; the drawing is saved here per problem (PNG data URL) so
+  // it survives a refresh and is still there in the attempt review
+  // after submitting. An empty image clears that problem's pad.
+  // Saving scratch never logs a cheat event and never touches answers.
+  app.post(
+    '/api/test/scratch',
+    requireLogin,
+    ah(async (req, res) => {
+      const sess = await db.findSessionBySignup(req.user.id);
+      if (!sess || sess.submitted_at) {
+        return fail(res, 400, 'No test in progress.');
+      }
+      const problemNumber = Number((req.body && req.body.problemNumber) || 0);
+      const image = (req.body && req.body.image) == null ? '' : String(req.body.image);
+      const saved = await db.saveScratch('contest', sess.id, req.user.username, problemNumber, image);
+      if (!saved.ok) return fail(res, 400, 'That scratch work could not be saved.');
+      res.json({ ok: true, saved: true });
+    })
+  );
+
   app.post(
     '/api/test/submit',
     requireLogin,
@@ -1158,6 +1230,13 @@ async function main() {
     })
   );
 
+  // A flag is only recorded here, never judged. A tab switch or focus
+  // loss used to disqualify from prizes at once; since Dec 9, 2026
+  // every flag waits for a manual organizer review (see
+  // POST /api/organizer/flags/:id/review) before it can affect prizes.
+  // The student can appeal the flag from the portal, and an
+  // accommodation recorded on the account is shown to the reviewer.
+  // Timing analysis and the other anti-cheat checks are unchanged.
   app.post(
     '/api/test/cheat',
     requireLogin,
@@ -1170,13 +1249,59 @@ async function main() {
       if (!type) return fail(res, 400, 'Cheat event type is required.');
       if (type === 'window-blur') type = 'focus-loss';
       await db.logCheatEvent(sess.id, req.user.id, type, detail);
-      let prizeDisqualified = sess.prize_disqualified ? 1 : 0;
-      if (type === 'tab-switch' || type === 'focus-loss') {
-        await db.disqualifySession(sess.id);
-        prizeDisqualified = 1;
-      }
+      // prizeDisqualified only changes when the organizer upholds a
+      // flag on review; recording a flag here changes nothing.
+      const prizeDisqualified = sess.prize_disqualified ? 1 : 0;
       const violations = await db.countCheatEvents(sess.id);
       res.json({ ok: true, violations, prizeDisqualified });
+    })
+  );
+
+  // ---------- student flags + appeals (Dec 9, 2026) ----------
+  // A student sees their own flags for this contest and can appeal one
+  // flag with a short message. One appeal per flag; the organizer sees
+  // it in the review list and answers it with the review decision.
+  app.get(
+    '/api/test/flags',
+    requireLogin,
+    ah(async (req, res) => {
+      const flags = await db.getStudentFlags(req.user.id);
+      res.json({
+        ok: true,
+        flags: flags.map((f) => ({
+          id: f.id,
+          eventType: f.eventType,
+          detail: f.detail || '',
+          createdAt: f.createdAt,
+          reviewStatus: f.reviewStatus || 'pending',
+          reviewNote: f.reviewNote || '',
+          appealMessage: f.appealMessage || '',
+          prizeDisqualified: f.prizeDisqualified ? 1 : 0,
+        })),
+      });
+    })
+  );
+
+  app.post(
+    '/api/test/appeal',
+    requireLogin,
+    ah(async (req, res) => {
+      const eventId = Number((req.body && req.body.eventId) || 0);
+      const message = String((req.body && req.body.message) || '').trim().slice(0, 1000);
+      if (!Number.isInteger(eventId) || eventId <= 0) {
+        return fail(res, 400, 'A flag to appeal is required.');
+      }
+      if (message.length < 1) {
+        return fail(res, 400, 'Write a short message explaining what happened.');
+      }
+      const result = await db.submitCheatAppeal(eventId, req.user.id, message);
+      if (!result.ok) {
+        if (result.error === 'not-found') return fail(res, 404, 'That flag was not found.');
+        if (result.error === 'not-yours') return fail(res, 403, 'That flag is not on your account.');
+        if (result.error === 'already-appealed') return fail(res, 400, 'You already appealed this flag. The organizer will see your message.');
+        return fail(res, 400, 'Could not send the appeal.');
+      }
+      res.json({ ok: true });
     })
   );
 
@@ -1189,6 +1314,46 @@ async function main() {
         return fail(res, 404, 'not-submitted');
       }
       res.json(submittedResult(sess, await reportOfferForContest(req.user, sess)));
+    })
+  );
+
+  // Review the submitted contest test, question by question, with the
+  // student's own scratch work under each problem (Dec 9, 2026,
+  // family review item A). Only the student's own submitted session;
+  // there is no review before submitting. Contest problems carry no
+  // worked solution, so the review shows the prompt, the options, the
+  // student's answer, the correct answer, and the saved scratch.
+  app.get(
+    '/api/test/review',
+    requireLogin,
+    ah(async (req, res) => {
+      const sess = await db.findSessionBySignup(req.user.id);
+      if (!sess || !sess.submitted_at) {
+        return fail(res, 404, 'not-submitted');
+      }
+      const divisionProblems = await db.getProblemsByDivision(
+        req.user.division || db.divisionForGrade(req.user.grade)
+      );
+      const answers = parseAnswersJson(sess.answers_json);
+      const scratch = await db.getScratchForSession('contest', sess.id);
+      res.json({
+        ok: true,
+        attempt: {
+          id: sess.id,
+          submittedAt: sess.submitted_at,
+          score: sess.score,
+          elapsedSeconds: sess.elapsed_seconds,
+        },
+        problems: divisionProblems.map((p) => ({
+          number: p.problemNumber,
+          prompt: p.prompt,
+          options: JSON.parse(p.optionsJson),
+          correctAnswer: p.correctAnswer,
+          diagram: p.diagram || '',
+          yourAnswer: answers[String(p.problemNumber)] || null,
+          scratch: scratch[String(p.problemNumber)] || null,
+        })),
+      });
     })
   );
 
@@ -1214,7 +1379,8 @@ async function main() {
     }));
   }
 
-  function buildMockReview(mockProblems, answers) {
+  function buildMockReview(mockProblems, answers, scratch) {
+    const scratchByProblem = scratch || {};
     return mockProblems.map((p) => {
       const yourAnswer = answers[String(p.problemNumber)] || null;
       return {
@@ -1224,10 +1390,14 @@ async function main() {
         yourAnswer,
         correctAnswer: p.correctAnswer,
         working: p.working || '',
+        workingDiagram: p.workingDiagram || '',
         diagram: p.diagram || '',
         topic: p.topic || '',
         hint: p.hint || '',
         correct: yourAnswer === p.correctAnswer,
+        // The student's own scratch work for this question, saved
+        // during the test (Dec 9, 2026, family review item A).
+        scratch: scratchByProblem[String(p.problemNumber)] || null,
       };
     });
   }
@@ -1244,7 +1414,7 @@ async function main() {
     return db.submitMockSession(sess.id, JSON.stringify(answers), score, elapsed);
   }
 
-  function mockResultPayload(sess, mockProblems, report) {
+  function mockResultPayload(sess, mockProblems, report, scratch) {
     const answers = parseAnswersJson(sess.answers_json);
     const version = sess.version || db.getCurrentMockVersion();
     return {
@@ -1255,7 +1425,7 @@ async function main() {
       score: sess.score,
       total: 15,
       elapsedSeconds: sess.elapsed_seconds,
-      review: buildMockReview(mockProblems, answers),
+      review: buildMockReview(mockProblems, answers, scratch),
       // The detailed score report offer for this mock attempt, included
       // free with the mock test (null until submitted; see
       // reportOfferForMock).
@@ -1513,8 +1683,10 @@ async function main() {
 
   // CHECK-ONLY: after the buyer returns from Stripe, this reports
   // whether the logged-in user owns this test/bundle. It NEVER records
-  // a purchase — ownership is granted ONLY by the Stripe webhook
-  // (POST /api/stripe/webhook) after Stripe confirms the payment.
+  // a purchase — ownership is granted by the Stripe webhook
+  // (POST /api/stripe/webhook) after Stripe confirms the payment, or
+  // by the organizer XP grant (POST /api/organizer/xp-grant) after a
+  // student redeems 100 XP by email.
   // (Before Dec 1, 2026 this endpoint recorded the purchase on the
   // return from Stripe, which let anyone claim every mock test free
   // without paying just by visiting the success page.)
@@ -1578,7 +1750,7 @@ async function main() {
       if (sess && Date.parse(sess.ends_at) <= Date.now()) {
         sess = await autoSubmitMock(sess, id);
         const problems = await db.getMockProblems(id, sess.version);
-        return res.json(mockResultPayload(sess, problems, await reportOfferForMock(req.user, sess)));
+        return res.json(mockResultPayload(sess, problems, await reportOfferForMock(req.user, sess), await db.getScratchForSession('mock', sess.id)));
       }
       if (!sess) {
         const now = new Date();
@@ -1609,6 +1781,9 @@ async function main() {
         serverNow: new Date().toISOString(),
         answers: parseAnswersJson(sess.answers_json),
         flags: parseAnswersJson(sess.flags_json),
+        // Saved per-problem scratch work for this session, keyed by
+        // problem number, so a resumed test restores every pad.
+        scratch: await db.getScratchForSession('mock', sess.id),
       });
     })
   );
@@ -1633,12 +1808,27 @@ async function main() {
         await db.updateMockSessionAnswerTimes(sess.id, JSON.stringify(times));
         const done = await autoSubmitMock({ ...sess, answers_json: JSON.stringify(saved) }, id);
         const problems = await db.getMockProblems(id, sess.version);
-        return res.json(mockResultPayload(done, problems, await reportOfferForMock(req.user, done)));
+        return res.json(mockResultPayload(done, problems, await reportOfferForMock(req.user, done), await db.getScratchForSession('mock', done.id)));
       }
       await db.updateMockSessionAnswersAndFlags(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags));
       const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
       await db.updateMockSessionAnswerTimes(sess.id, JSON.stringify(times));
       res.json({ ok: true, saved: true, serverNow: new Date().toISOString() });
+    })
+  );
+
+  app.post(
+    '/api/mock-tests/:id/scratch',
+    requireLogin,
+    ah(async (req, res) => {
+      const id = String(req.params.id);
+      const sess = await db.findMockSession(req.user.username, id, true);
+      if (!sess) return fail(res, 400, 'No mock test in progress.');
+      const problemNumber = Number((req.body && req.body.problemNumber) || 0);
+      const image = (req.body && req.body.image) == null ? '' : String(req.body.image);
+      const saved = await db.saveScratch('mock', sess.id, req.user.username, problemNumber, image);
+      if (!saved.ok) return fail(res, 400, 'That scratch work could not be saved.');
+      res.json({ ok: true, saved: true });
     })
   );
 
@@ -1656,7 +1846,7 @@ async function main() {
       await db.updateMockSessionAnswerTimes(sess.id, JSON.stringify(times));
       const done = await autoSubmitMock({ ...sess, answers_json: JSON.stringify(saved) }, id);
       const problems = await db.getMockProblems(id, sess.version);
-      res.json(mockResultPayload(done, problems, await reportOfferForMock(req.user, done)));
+      res.json(mockResultPayload(done, problems, await reportOfferForMock(req.user, done), await db.getScratchForSession('mock', done.id)));
     })
   );
 
@@ -1668,7 +1858,7 @@ async function main() {
       const sess = await db.findMockSession(req.user.username, id, false);
       if (!sess || !sess.submitted_at) return fail(res, 404, 'not-submitted');
       const problems = await db.getMockProblems(id, sess.version);
-      const payload = mockResultPayload(sess, problems, await reportOfferForMock(req.user, sess));
+      const payload = mockResultPayload(sess, problems, await reportOfferForMock(req.user, sess), await db.getScratchForSession('mock', sess.id));
       const attempts = await db.getMockAttempts(req.user.username, id, sess.version);
       payload.attempts = attempts.length;
       res.json(payload);
@@ -1692,6 +1882,7 @@ async function main() {
       }
       const answers = parseAnswersJson(sess.answers_json);
       const problems = await db.getMockProblems(id, sess.version);
+      const scratch = await db.getScratchForSession('mock', sess.id);
       res.json({
         ok: true,
         version: sess.version,
@@ -1708,22 +1899,31 @@ async function main() {
           options: JSON.parse(p.optionsJson),
           correctAnswer: p.correctAnswer,
           working: p.working || '',
+          workingDiagram: p.workingDiagram || '',
           diagram: p.diagram || '',
           topic: p.topic || '',
           hint: p.hint || '',
           // answers_json stores the option text the student chose.
           yourAnswer: answers[String(p.problemNumber)] || null,
+          // The student's own scratch work for this question, saved
+          // during the test (Dec 9, 2026, family review item A).
+          scratch: scratch[String(p.problemNumber)] || null,
         })),
       });
     })
   );
 
-  // ---------- Problem of the Week (Dec 7, 2026) ----------
-  // One multiple-choice problem per week (Monday 00:00 Chicago start),
-  // 10 XP per correct answer, username leaderboard. The problem page is
-  // public to read; submitting requires login. One submission per
-  // student per week, first submission locks. The correct answer and
-  // solution are never returned before the student submits.
+  // ---------- Problem of the Week (Dec 7, 2026; by division Dec 9, 2026) ----------
+  // One multiple-choice problem per division per week (Monday 00:00
+  // Chicago start), 10 XP per correct answer. A signed-in student
+  // sees and answers only their own division's problem: Division 1
+  // is gentler, Division 2 is stretchier. A signed-out visitor sees
+  // both problems, labeled by division, and must sign in to answer.
+  // There is no public leaderboard: XP is shown only to the student
+  // who earned it, on the portal. Submitting requires login. One
+  // submission per student per week, first submission locks. The
+  // correct answer and solution are never returned before the student
+  // submits. XP earning is unchanged: 10 XP per correct answer.
   // A YYYY-MM-DD date plus n days, as a YYYY-MM-DD string.
   function addDaysStr(dateStr, n) {
     const [y, m, d] = String(dateStr).split('-').map(Number);
@@ -1739,31 +1939,56 @@ async function main() {
     return new Date(schedule.contestWindowEnd(dateStr).getTime() - 86399999).toISOString();
   }
 
+  // One problem row, as the client renders it. solution is included
+  // only when the student has already answered that problem.
+  async function potwProblemView(problem, user) {
+    const view = {
+      id: problem.id,
+      division: problem.division || '',
+      title: problem.title || '',
+      prompt: problem.prompt,
+      options: JSON.parse(problem.options_json),
+    };
+    if (user) {
+      const sub = await db.getPotwSubmission(user.username, problem.id);
+      view.alreadyAnswered = Boolean(sub);
+      if (sub) {
+        view.myAnswer = sub.answer;
+        view.correct = sub.correct === 1;
+        // Solution only after submitting, so a returning student can
+        // re-read it after a refresh.
+        view.solution = problem.solution;
+      }
+    }
+    return view;
+  }
+
   app.get(
     '/api/potw',
     ah(async (req, res) => {
       const weekStart = schedule.weekStart(schedule.today());
       const deadline = chicagoMidnightIso(addDaysStr(weekStart, 7));
-      const problem = await db.getPotwProblemForWeek(weekStart);
       const user = await currentUser(req);
-      const out = { ok: true, weekStart, deadline, prompt: null, options: [] };
+      const out = { ok: true, weekStart, deadline, prompt: null, options: [], problems: [] };
       if (user) {
         const potw = await db.getUserPotwXp(user.username);
         out.totalXp = potw.totalXp;
+        // A signed-in student gets their own division's problem only.
+        const division = user.division || db.divisionForGrade(user.grade);
+        out.division = division;
+        const problem = await db.getPotwProblemForWeek(weekStart, division);
+        if (!problem) return res.json(out);
+        out.problems = [await potwProblemView(problem, user)];
+      } else {
+        // A signed-out visitor sees both divisions' problems, labeled
+        // by division, and must sign in to answer either one.
+        const problems = await db.getPotwProblemsForWeek(weekStart);
+        out.problems = await Promise.all(problems.map((p) => potwProblemView(p, null)));
       }
-      if (!problem) return res.json(out);
-      out.prompt = problem.prompt;
-      out.options = JSON.parse(problem.options_json);
-      if (user) {
-        const sub = await db.getPotwSubmission(user.username, problem.id);
-        out.alreadyAnswered = Boolean(sub);
-        if (sub) {
-          out.myAnswer = sub.answer;
-          out.correct = sub.correct === 1;
-          // Solution only after submitting, so a returning student can
-          // re-read it after a refresh.
-          out.solution = problem.solution;
-        }
+      if (out.problems.length) {
+        // Legacy shape for the homepage teaser: the first problem.
+        out.prompt = out.problems[0].prompt;
+        out.options = out.problems[0].options;
       }
       return res.json(out);
     })
@@ -1774,7 +1999,23 @@ async function main() {
     requireLogin,
     ah(async (req, res) => {
       const weekStart = schedule.weekStart(schedule.today());
-      const problem = await db.getPotwProblemForWeek(weekStart);
+      const division = req.user.division || db.divisionForGrade(req.user.grade);
+      // The client sends the problem id it rendered; it must be this
+      // week's problem for the student's own division, so a student
+      // cannot answer the other division's problem.
+      const problemId = Number((req.body && req.body.problemId) || 0);
+      let problem = null;
+      if (Number.isInteger(problemId) && problemId > 0) {
+        problem = await db.getPotwProblemById(problemId);
+        if (!problem || problem.week_start !== weekStart) {
+          return fail(res, 404, 'No problem this week yet. The next problem arrives Monday.');
+        }
+        if (problem.division && problem.division !== division) {
+          return fail(res, 403, 'That problem is for the other division.');
+        }
+      } else {
+        problem = await db.getPotwProblemForWeek(weekStart, division);
+      }
       if (!problem) return fail(res, 404, 'No problem this week yet. The next problem arrives Monday.');
       const answer = String((req.body && req.body.answer) || '').trim().toUpperCase();
       if (!['A', 'B', 'C', 'D', 'E'].includes(answer)) {
@@ -1815,151 +2056,182 @@ async function main() {
     })
   );
 
+  // ---------- XP badges, themes and rewards (Dec 9, 2026) ----------
+  // Earning: 10 XP per correct Problem of the Week answer, the only XP
+  // source. Badges are earned on LIFETIME XP (50/100/250/500), so
+  // spending XP never loses a badge. Rewards cost 100 spendable XP
+  // each: one theme color, or one free mock test. There is NO
+  // self-serve redeem: a student redeems by emailing
+  // help@primimath.com, and only the organizer grants the reward
+  // (POST /api/organizer/xp-grant below). There is no XP shop.
+  const XP_REDEEM_COST = 100;
+  const XP_BADGES = [
+    {
+      id: 'rising-star', name: 'Rising Star', threshold: 50,
+      tagline: 'Five correct weeks. You are off the ground.',
+      svg: '<svg viewBox="0 0 64 64" role="img" aria-label="Rising Star badge"><circle cx="32" cy="32" r="30" fill="#0D1524" stroke="#E8C468" stroke-width="2"/><polygon points="32,12 38,26 53,27 41,36 45,51 32,43 19,51 23,36 11,27 26,26" fill="#E8C468"/><circle cx="13" cy="14" r="2" fill="#C6F24E"/><circle cx="51" cy="14" r="2" fill="#C6F24E"/><circle cx="55" cy="45" r="2" fill="#C6F24E"/></svg>',
+    },
+    {
+      id: 'century-club', name: 'Century Club', threshold: 100,
+      tagline: 'Ten correct weeks. A hundred XP on the board.',
+      svg: '<svg viewBox="0 0 64 64" role="img" aria-label="Century Club badge"><circle cx="32" cy="32" r="30" fill="#0D1524" stroke="#C6F24E" stroke-width="2"/><path d="M16 46 Q10 32 20 20" fill="none" stroke="#C6F24E" stroke-width="2.5" stroke-linecap="round"/><path d="M48 46 Q54 32 44 20" fill="none" stroke="#C6F24E" stroke-width="2.5" stroke-linecap="round"/><text x="32" y="38" text-anchor="middle" font-size="15" font-weight="bold" fill="#F3F4F6" font-family="Archivo,sans-serif">100</text></svg>',
+    },
+    {
+      id: 'prime-master', name: 'Prime Master', threshold: 250,
+      tagline: 'Twenty five correct weeks. You think in primes now.',
+      svg: '<svg viewBox="0 0 64 64" role="img" aria-label="Prime Master badge"><circle cx="32" cy="32" r="30" fill="#0D1524" stroke="#9B7BFF" stroke-width="2"/><circle cx="32" cy="32" r="3" fill="#C6F24E"/><circle cx="39" cy="32" r="2.6" fill="#C6F24E"/><circle cx="37" cy="39" r="2.6" fill="#3A4A63"/><circle cx="29" cy="40" r="2.6" fill="#C6F24E"/><circle cx="23" cy="34" r="2.6" fill="#3A4A63"/><circle cx="23" cy="26" r="2.6" fill="#C6F24E"/><circle cx="29" cy="20" r="2.6" fill="#3A4A63"/><circle cx="38" cy="21" r="2.6" fill="#C6F24E"/><circle cx="44" cy="28" r="2.6" fill="#3A4A63"/><circle cx="44" cy="38" r="2.6" fill="#C6F24E"/><circle cx="36" cy="46" r="2.6" fill="#3A4A63"/><circle cx="26" cy="46" r="2.6" fill="#C6F24E"/><circle cx="18" cy="40" r="2.6" fill="#3A4A63"/></svg>',
+    },
+    {
+      id: 'grand-champion', name: 'Grand Champion', threshold: 500,
+      tagline: 'Fifty correct weeks. The highest XP honor on Primi Math.',
+      svg: '<svg viewBox="0 0 64 64" role="img" aria-label="Grand Champion badge"><circle cx="32" cy="32" r="30" fill="#0D1524" stroke="#E8C468" stroke-width="2"/><path d="M20 12 h24 v8 a12 12 0 0 1 -24 0 z" fill="#E8C468"/><path d="M20 16 h-5 a6 6 0 0 0 6 8 M44 16 h5 a6 6 0 0 1 -6 8" fill="none" stroke="#E8C468" stroke-width="2.5"/><rect x="30" y="32" width="4" height="9" fill="#E8C468"/><rect x="22" y="41" width="20" height="5" rx="2" fill="#E8C468"/><polygon points="32,4 33.5,7 32,6 30.5,7" fill="#C6F24E"/></svg>',
+    },
+  ];
+  // Theme colors a student can unlock, one per 100 XP redemption.
+  // 'lime' is the default brand theme: always unlocked, costs nothing.
+  // dark/light are the accent values the CSS overrides use per theme.
+  const XP_THEMES = [
+    { id: 'lime', name: 'Lime (default)', description: 'The Primi Math brand theme. Always yours.', swatch: '#C6F24E', cost: 0 },
+    { id: 'ocean', name: 'Ocean Blue', description: 'A calm sky blue accent.', swatch: '#38BDF8', cost: 100 },
+    { id: 'sunset', name: 'Sunset Orange', description: 'A warm sunset orange accent.', swatch: '#FB923C', cost: 100 },
+    { id: 'violet', name: 'Violet', description: 'A deep violet accent.', swatch: '#A78BFA', cost: 100 },
+    { id: 'rose', name: 'Rose', description: 'A bright rose accent.', swatch: '#FB7185', cost: 100 },
+    { id: 'gold', name: 'Gold', description: 'A rich gold accent.', swatch: '#EAB308', cost: 100 },
+    { id: 'mint', name: 'Mint', description: 'A cool mint accent.', swatch: '#2DD4BF', cost: 100 },
+  ];
+  function xpProfileResponse(profile) {
+    return {
+      ok: true,
+      username: profile.username,
+      lifetimeXp: profile.lifetimeXp,
+      xpSpent: profile.xpSpent,
+      spendableXp: profile.spendableXp,
+      problemsCorrect: profile.problemsCorrect,
+      redeemCost: XP_REDEEM_COST,
+      activeTheme: profile.activeTheme,
+      badges: XP_BADGES.map((b) => ({
+        id: b.id, name: b.name, threshold: b.threshold, tagline: b.tagline, svg: b.svg,
+        earned: profile.lifetimeXp >= b.threshold,
+      })),
+      themes: XP_THEMES.map((t) => ({
+        id: t.id, name: t.name, description: t.description, swatch: t.swatch, cost: t.cost,
+        unlocked: t.id === 'lime' || profile.unlockedThemes.includes(t.id),
+        active: profile.activeTheme === t.id,
+      })),
+    };
+  }
+  async function xpProfileFor(username) {
+    const profile = await db.getXpProfile(username);
+    const out = xpProfileResponse(profile);
+    out.grants = await db.getXpGrants(username);
+    return out;
+  }
+
+  // The signed-in student's own XP profile: balances, badges, themes.
   app.get(
-    '/api/potw/leaderboard',
+    '/api/xp/profile',
+    requireLogin,
     ah(async (req, res) => {
-      const weekStart = schedule.weekStart(schedule.today());
-      const problem = await db.getPotwProblemForWeek(weekStart);
-      const allTimeRows = await db.getPotwLeaderboard(20);
-      const weekRows = problem ? await db.getPotwWeekLeaderboard(problem.id, 20) : [];
-      const out = {
-        ok: true,
-        weekStart,
-        allTime: allTimeRows.map((r, i) => ({
-          rank: i + 1,
-          username: r.username,
-          totalXp: Number(r.totalXp),
-          problemsCorrect: Number(r.problemsCorrect),
-        })),
-        thisWeek: weekRows.map((r, i) => ({
-          rank: i + 1,
-          username: r.username,
-          xpEarned: Number(r.xpEarned),
-          correct: r.correct === 1,
-        })),
-      };
-      const user = await currentUser(req);
-      if (user) {
-        const mine = await db.getPotwUserRank(user.username);
-        out.myRank = mine ? mine.rank : null;
-        out.myTotalXp = mine ? mine.totalXp : 0;
-        out.myProblemsCorrect = mine ? mine.problemsCorrect : 0;
+      res.json(await xpProfileFor(req.user.username));
+    })
+  );
+
+  // Pick the active theme among themes the student already unlocked
+  // (or the default lime). This spends nothing and redeems nothing:
+  // unlocking a theme happens only through the organizer grant.
+  app.post(
+    '/api/xp/active-theme',
+    requireLogin,
+    ah(async (req, res) => {
+      const themeId = String((req.body && req.body.themeId) || '').trim();
+      const theme = XP_THEMES.find((t) => t.id === themeId);
+      if (!theme) return fail(res, 400, 'That theme does not exist.');
+      const profile = await db.getXpProfile(req.user.username);
+      if (themeId !== 'lime' && !profile.unlockedThemes.includes(themeId)) {
+        return fail(res, 400, 'That theme is not unlocked yet. Email help@primimath.com to redeem it for 100 XP.');
       }
+      res.json(xpProfileResponse(await db.setActiveThemeForUser(req.user.username, themeId)));
+    })
+  );
+
+  // Organizer lookup: one student's XP balances, badges, unlocked
+  // themes and grant history, plus the current mock catalog for the
+  // free mock test grant picker.
+  app.get(
+    '/api/organizer/xp-student',
+    requireOrganizer,
+    ah(async (req, res) => {
+      const username = String(req.query.username || '').trim();
+      if (!username) return fail(res, 400, 'Enter a username.');
+      const user = await db.findUserByUsername(username);
+      if (!user) return fail(res, 404, 'No student has that username.');
+      const version = db.getCurrentMockVersion();
+      const tests = await db.getAllMockTests(version);
+      const out = await xpProfileFor(username);
+      out.studentName = user.student_name;
+      out.grade = user.grade;
+      out.mockTests = tests.map((t) => ({ id: t.id, title: t.title, division: t.division }));
       res.json(out);
     })
   );
 
-  // ---------- Problem of the Week champions (Dec 7, 2026) ----------
-  // One champion per calendar year, crowned by the organizer only and
-  // never automatic. The Hall of Fame and the badge are free; no
-  // payment is involved anywhere here.
-  // The last Monday of a calendar year, as a YYYY-MM-DD string.
-  function lastMondayOfYear(year) {
-    const dt = new Date(Number(year), 11, 31);
-    dt.setDate(dt.getDate() - ((dt.getDay() + 6) % 7));
-    const mm = String(dt.getMonth() + 1).padStart(2, '0');
-    const dd = String(dt.getDate()).padStart(2, '0');
-    return `${dt.getFullYear()}-${mm}-${dd}`;
-  }
-
-  app.get(
-    '/api/potw/champions',
-    ah(async (req, res) => {
-      const champions = await db.getPotwPublishedChampions();
-      const leaders = await db.getPotwCurrentYearLeaders(10);
-      // Names come from the users table (student_name).
-      const nameByUsername = new Map();
-      for (const u of [...new Set([...champions.map((c) => c.username), ...leaders.map((l) => l.username)])]) {
-        const found = await db.findUserByUsername(u);
-        if (found) nameByUsername.set(u, found.student_name);
-      }
-      res.json({
-        ok: true,
-        champions: champions.map((c) => ({
-          year: c.year,
-          name: nameByUsername.get(c.username) || c.username,
-          username: c.username,
-          totalXp: Number(c.totalXp),
-          publishedAt: c.publishedAt,
-        })),
-        currentYearLeaders: leaders.map((l) => ({
-          username: l.username,
-          name: nameByUsername.get(l.username) || l.username,
-          totalXp: Number(l.totalXp),
-        })),
-      });
-    })
-  );
-
-  app.get(
-    '/api/potw/champion-preview',
-    requireOrganizer,
-    ah(async (req, res) => {
-      const year = String(req.query.year || '').trim();
-      if (!/^\d{4}$/.test(year)) return fail(res, 400, 'Year must be a four digit year, like 2027.');
-      const top = await db.getPotwYearTop(year);
-      if (!top) return fail(res, 404, 'No Problem of the Week submissions in that year yet.');
-      const user = await db.findUserByUsername(top.username);
-      res.json({
-        ok: true,
-        year,
-        username: top.username,
-        name: user ? user.student_name : top.username,
-        totalXp: Number(top.totalXp),
-        weeks: Number(top.weeks),
-      });
-    })
-  );
-
+  // Organizer-only XP grant. This is the ONLY way a theme color or a
+  // free mock test is unlocked: the student emails help@primimath.com
+  // to redeem, and the organizer grants it here. kind 'theme' or
+  // 'mock' costs 100 spendable XP each; kind 'badge' records a badge
+  // reward grant and costs 0 XP (badges are never lost by spending).
   app.post(
-    '/api/potw/crown',
+    '/api/organizer/xp-grant',
     requireOrganizer,
     ah(async (req, res) => {
-      const year = String((req.body && req.body.year) || '').trim();
-      if (!/^\d{4}$/.test(year)) return fail(res, 400, 'Year must be a four digit year, like 2027.');
-      // The year must be complete: its last Monday has passed.
-      if (schedule.today() <= lastMondayOfYear(year)) {
-        return fail(res, 400, 'That year is not complete yet. A champion can only be crowned after the last Monday of the year has passed.');
+      const body = req.body || {};
+      const username = String(body.username || '').trim();
+      const kind = String(body.kind || '').trim();
+      const note = String(body.note || '').trim();
+      if (!username) return fail(res, 400, 'Enter a username.');
+      const user = await db.findUserByUsername(username);
+      if (!user) return fail(res, 404, 'No student has that username.');
+      const profile = await db.getXpProfile(username);
+      if (kind === 'theme') {
+        const themeId = String(body.themeId || '').trim();
+        const theme = XP_THEMES.find((t) => t.id === themeId);
+        if (!theme) return fail(res, 400, 'That theme does not exist.');
+        if (themeId === 'lime') return fail(res, 400, 'Lime is the default theme. Every student already has it.');
+        if (profile.unlockedThemes.includes(themeId)) return fail(res, 400, 'That theme is already unlocked for this student.');
+        if (profile.spendableXp < XP_REDEEM_COST) return fail(res, 400, 'This student has only ' + profile.spendableXp + ' spendable XP. A theme color costs 100 XP.');
+        if (!(await db.spendXp(username, XP_REDEEM_COST))) return fail(res, 400, 'This student does not have enough spendable XP for a theme color.');
+        await db.unlockThemeForUser(username, themeId);
+        await db.recordXpGrant(username, 'theme', themeId, XP_REDEEM_COST, note);
+        return res.json(await xpProfileFor(username));
       }
-      // The year must have at least 20 weekly problems. This excludes
-      // 2026, the partial launch year of 4 weeks; the first crowned
-      // year is 2027, the first full year.
-      const weeks = (await db.getPotwProblemWeeks()).filter((w) => w.startsWith(year));
-      if (weeks.length < 20) {
-        return fail(res, 400, 'That year has fewer than 20 weekly problems, so no champion can be crowned for it.');
+      if (kind === 'mock') {
+        const mockTestId = String(body.mockTestId || '').trim();
+        const version = db.getCurrentMockVersion();
+        const tests = await db.getAllMockTests(version);
+        const test = tests.find((t) => t.id === mockTestId);
+        if (!test) return fail(res, 400, 'That mock test does not exist in the current set.');
+        if (await db.ownsMockTestVersion(username, mockTestId, version)) return fail(res, 400, 'This student already owns that mock test.');
+        if (profile.spendableXp < XP_REDEEM_COST) return fail(res, 400, 'This student has only ' + profile.spendableXp + ' spendable XP. A free mock test costs 100 XP.');
+        if (!(await db.spendXp(username, XP_REDEEM_COST))) return fail(res, 400, 'This student does not have enough spendable XP for a free mock test.');
+        // Same grant path as a paid purchase: a mock_purchases row, so
+        // the test opens through the normal ownership and access path
+        // and lasts 1 month from the grant, like a bought single test.
+        await db.recordMockPurchase(user.id, username, mockTestId, 'xp-reward', version);
+        await db.recordXpGrant(username, 'mock', mockTestId, XP_REDEEM_COST, note);
+        const out = await xpProfileFor(username);
+        out.grantedMockTest = { id: test.id, title: test.title };
+        return res.json(out);
       }
-      const top = await db.getPotwYearTop(year);
-      if (!top) return fail(res, 400, 'No Problem of the Week submissions in that year yet.');
-      const champion = await db.upsertPotwChampion(year, top.username, Number(top.totalXp));
-      const user = await db.findUserByUsername(top.username);
-      res.json({
-        ok: true,
-        champion: {
-          year: champion.year,
-          username: champion.username,
-          name: user ? user.student_name : champion.username,
-          totalXp: Number(champion.total_xp),
-          publishedAt: champion.published_at,
-        },
-      });
-    })
-  );
-
-  app.get(
-    '/api/potw/my-badge',
-    requireLogin,
-    ah(async (req, res) => {
-      const champion = await db.getPotwChampionForUser(req.user.username);
-      if (!champion) return res.json({ ok: true, isChampion: false });
-      res.json({
-        ok: true,
-        isChampion: true,
-        champion: {
-          year: champion.year,
-          name: req.user.student_name,
-          totalXp: Number(champion.totalXp),
-        },
-      });
+      if (kind === 'badge') {
+        const badgeId = String(body.badgeId || '').trim();
+        const badge = XP_BADGES.find((b) => b.id === badgeId);
+        if (!badge) return fail(res, 400, 'That badge does not exist.');
+        if (profile.lifetimeXp < badge.threshold) return fail(res, 400, 'This student has not earned that badge yet.');
+        if (!note) return fail(res, 400, 'Write what badge reward was given, so the grant is on record.');
+        await db.recordXpGrant(username, 'badge', badgeId, 0, note);
+        return res.json(await xpProfileFor(username));
+      }
+      return fail(res, 400, 'Grant kind must be theme, mock, or badge.');
     })
   );
 
@@ -2166,6 +2438,7 @@ async function main() {
       options: JSON.parse(p.optionsJson),
       correctAnswer: p.correctAnswer,
       working: '',
+      workingDiagram: p.workingDiagram || '',
       topic: p.topic || null,
       skill: p.skill || '',
     }));
@@ -2196,6 +2469,7 @@ async function main() {
       options: JSON.parse(p.optionsJson),
       correctAnswer: p.correctAnswer,
       working: p.working || '',
+      workingDiagram: p.workingDiagram || '',
       topic: p.topic || null,
       skill: p.skill || '',
     }));
@@ -2333,7 +2607,7 @@ async function main() {
   //   everyone else -> "participant" (yellow).
   // Top-3 certificates are more elaborate (medal, tier-coloured border
   // and badge) than the participation certificate. Students disqualified
-  // from prizes (tab switch / focus loss) still get a participant
+  // from prizes (after an upheld flag review) still get a participant
   // certificate — their score stands — but never a top-3 certificate.
   // Top-3 tiers are NOT live: they stay hidden until the organizer
   // reviews the standings and publishes the results for the contest
@@ -2443,8 +2717,10 @@ async function main() {
   // ---------- public standings ----------
   // Standings for the current contest, visible to everyone — but ONLY
   // after the organizer publishes the results, so nobody sees the top 3
-  // early. Each entry shows name, school, grade, score and place, per
-  // division. Before publishing, the response says so and lists nothing.
+  // early. Username and rank only: no student names, no schools, no
+  // other personal info ever leaves this endpoint. The organizer
+  // standings (GET /api/organizer/standings, organizer-only) is the
+  // separate route that still shows names for review.
   app.get(
     '/api/standings',
     ah(async (req, res) => {
@@ -2452,7 +2728,7 @@ async function main() {
       const contestDate = await db.getContestKey();
       if (!published) return res.json({ ok: true, published: false, contestDate });
       const rows = await db.getAll(
-        `SELECT u.student_name AS studentName, u.school, u.grade, u.division,
+        `SELECT u.username, u.grade, u.division,
                 t.score, t.elapsed_seconds AS elapsedSeconds,
                 t.prize_disqualified AS prizeDisqualified
          FROM test_sessions t
@@ -2464,8 +2740,7 @@ async function main() {
         const entries = rows
           .filter((r) => (r.division || db.divisionForGrade(r.grade)) === d.id)
           .map((r) => ({
-            studentName: r.studentName,
-            school: r.school || '',
+            username: r.username,
             grade: r.grade,
             score: r.score,
             total: 15,
@@ -2490,7 +2765,10 @@ async function main() {
   );
 
   // ---------- organizer ----------
-  app.post('/api/organizer/login', (req, res) => {
+  // Sign-in is the organizer password always, plus the 6-digit
+  // authenticator code when two-factor is on. The password alone never
+  // signs in once two-factor is on.
+  app.post('/api/organizer/login', ah(async (req, res) => {
     if (!ORGANIZER_PASSWORD) {
       return res
         .status(503)
@@ -2500,14 +2778,111 @@ async function main() {
     if (!password || !safeEqual(password, ORGANIZER_PASSWORD)) {
       return fail(res, 401, 'Wrong organizer password.');
     }
+    await refreshOrganizerTotp();
+    if (organizerTotpEnabled) {
+      const code = String((req.body && req.body.code) || '').trim();
+      const secret = await organizerTotpSecret();
+      if (!code) {
+        return res.status(401).json({ ok: false, totpRequired: true, error: 'Enter the 6-digit code from your authenticator app.' });
+      }
+      if (!secret || !totp.verifyCode(secret, code)) {
+        return res.status(401).json({ ok: false, totpRequired: true, error: 'That authenticator code is wrong or has expired. Check the app and try the current code.' });
+      }
+      req.session.organizer = true;
+      req.session.organizer2fa = true;
+      return res.json({ ok: true });
+    }
     req.session.organizer = true;
+    res.json({ ok: true });
+  }));
+
+  app.post('/api/organizer/logout', (req, res) => {
+    if (req.session) { delete req.session.organizer; delete req.session.organizer2fa; }
     res.json({ ok: true });
   });
 
-  app.post('/api/organizer/logout', (req, res) => {
-    if (req.session) delete req.session.organizer;
-    res.json({ ok: true });
-  });
+  // ---------- organizer two-factor enrollment (Dec 9, 2026) ----------
+  // Public: does two-factor sign-in apply right now? The login form
+  // shows the code field when this says yes. It reveals nothing else.
+  app.get(
+    '/api/organizer/totp-required',
+    ah(async (req, res) => {
+      await refreshOrganizerTotp();
+      res.json({ ok: true, totpRequired: organizerTotpEnabled });
+    })
+  );
+
+  // Enrollment status for the panel (organizer only).
+  app.get(
+    '/api/organizer/totp/status',
+    requireOrganizer,
+    ah(async (req, res) => {
+      await refreshOrganizerTotp();
+      res.json({ ok: true, enabled: organizerTotpEnabled, managedByEnv: !!ORGANIZER_TOTP_SECRET });
+    })
+  );
+
+  // Step 1: make a fresh secret and show it (with the otpauth URL) so
+  // the organizer can add it to the authenticator app. The secret is
+  // only a draft until step 2 proves a code from the app.
+  app.post(
+    '/api/organizer/totp/setup',
+    requireOrganizer,
+    ah(async (req, res) => {
+      if (ORGANIZER_TOTP_SECRET) {
+        return fail(res, 400, 'Two-factor is managed by the server setting ORGANIZER_TOTP_SECRET. Change that setting to rotate the secret.');
+      }
+      const secret = totp.generateSecret();
+      await db.setSetting('organizer_totp_pending_secret', secret);
+      res.json({ ok: true, secret, otpauthUrl: totp.otpauthUrl(secret, 'organizer', 'Primi Math') });
+    })
+  );
+
+  // Step 2: the organizer types the current 6-digit code from the app.
+  // A correct code turns two-factor on for this account.
+  app.post(
+    '/api/organizer/totp/enroll',
+    requireOrganizer,
+    ah(async (req, res) => {
+      if (ORGANIZER_TOTP_SECRET) {
+        return fail(res, 400, 'Two-factor is managed by the server setting ORGANIZER_TOTP_SECRET.');
+      }
+      const pending = await db.getSetting('organizer_totp_pending_secret');
+      const code = String((req.body && req.body.code) || '').trim();
+      if (!pending) {
+        return fail(res, 400, 'Set up the authenticator first: ask for a secret, then enter the code from the app.');
+      }
+      if (!totp.verifyCode(pending, code)) {
+        return fail(res, 401, 'That code does not match the secret. Check the app and try the current code.');
+      }
+      await db.setSetting('organizer_totp_secret', pending);
+      await db.setSetting('organizer_totp_enabled', '1');
+      await db.setSetting('organizer_totp_pending_secret', '');
+      await refreshOrganizerTotp();
+      // This session just proved the authenticator, so it stays signed in.
+      req.session.organizer2fa = true;
+      res.json({ ok: true, enabled: true });
+    })
+  );
+
+  // Turn two-factor off again. Needs the organizer password, so a
+  // stolen session alone cannot drop the second factor.
+  app.post(
+    '/api/organizer/totp/disable',
+    requireOrganizer,
+    ah(async (req, res) => {
+      const password = String((req.body && req.body.password) || '');
+      if (!ORGANIZER_PASSWORD || !password || !safeEqual(password, ORGANIZER_PASSWORD)) {
+        return fail(res, 401, 'Wrong organizer password.');
+      }
+      await db.setSetting('organizer_totp_secret', '');
+      await db.setSetting('organizer_totp_enabled', '0');
+      await db.setSetting('organizer_totp_pending_secret', '');
+      await refreshOrganizerTotp();
+      if (req.session) delete req.session.organizer2fa;
+      res.json({ ok: true, enabled: false });
+    })
+  );
 
   app.get('/api/organizer/me', (req, res) => {
     res.json({ ok: true, organizer: Boolean(req.session && req.session.organizer) });
@@ -2568,6 +2943,7 @@ async function main() {
             school: s.school || '',
             country: s.country || '',
             state: s.state || '',
+            accommodation: s.accommodation || '',
             parentEmail: s.parent_email,
             studentEmail: s.student_email,
             email: s.parent_email,
@@ -2634,6 +3010,7 @@ async function main() {
           options: JSON.parse(p.optionsJson),
           correctAnswer: p.correctAnswer,
           diagram: p.diagram || '',
+          workingDiagram: p.workingDiagram || '',
         });
       }
       res.json({
@@ -2677,7 +3054,7 @@ async function main() {
           await db.deleteProblem(p.division, p.problemNumber);
           deleted++;
         } else {
-          await db.upsertProblem(p.division, p.problemNumber, prompt, p.options, p.correctAnswer, p.diagram || '');
+          await db.upsertProblem(p.division, p.problemNumber, prompt, p.options, p.correctAnswer, p.diagram || '', p.workingDiagram);
           upserted++;
         }
       }
@@ -2726,6 +3103,75 @@ async function main() {
           prizeDisqualified: t.prizeDisqualified ? 1 : 0,
         })),
       });
+    })
+  );
+
+  // ---------- organizer: flag review (Dec 9, 2026) ----------
+  // Every integrity flag waits here for a decision. Upholding a flag
+  // removes prize eligibility for that test session; dismissing it
+  // leaves (or restores) eligibility. Eligibility is recomputed from
+  // the upheld flags alone after each decision, so the outcome never
+  // depends on history.
+  app.get(
+    '/api/organizer/flags',
+    requireOrganizer,
+    ah(async (req, res) => {
+      const flags = await db.getCheatFlags();
+      res.json({
+        ok: true,
+        flags: flags.map((f) => ({
+          id: f.id,
+          sessionId: f.sessionId,
+          signupId: f.signupId,
+          studentName: f.studentName || null,
+          username: f.username || null,
+          grade: f.grade ?? null,
+          division: f.division || (f.grade != null ? db.divisionForGrade(f.grade) : null),
+          accommodation: f.accommodation || '',
+          eventType: f.eventType,
+          detail: f.detail || '',
+          createdAt: f.createdAt,
+          reviewStatus: f.reviewStatus || 'pending',
+          reviewNote: f.reviewNote || '',
+          reviewedAt: f.reviewedAt || null,
+          appealMessage: f.appealMessage || '',
+          appealCreatedAt: f.appealCreatedAt || null,
+          prizeDisqualified: f.prizeDisqualified ? 1 : 0,
+        })),
+      });
+    })
+  );
+
+  app.post(
+    '/api/organizer/flags/:id/review',
+    requireOrganizer,
+    ah(async (req, res) => {
+      const id = Number(req.params.id);
+      if (!Number.isInteger(id) || id <= 0) return fail(res, 400, 'Invalid flag id.');
+      const decision = String((req.body && req.body.decision) || '');
+      if (decision !== 'upheld' && decision !== 'dismissed') {
+        return fail(res, 400, 'Decision must be upheld or dismissed.');
+      }
+      const note = String((req.body && req.body.note) || '').slice(0, 500);
+      const reviewed = await db.reviewCheatEvent(id, decision, note);
+      if (!reviewed) return fail(res, 404, 'That flag was not found.');
+      res.json({ ok: true, id, reviewStatus: reviewed.reviewStatus });
+    })
+  );
+
+  // Record (or clear, with an empty note) a disability accommodation
+  // on a student account. The review list shows it next to every flag
+  // for that student, so the reviewer can weigh it before deciding.
+  app.post(
+    '/api/organizer/accommodations',
+    requireOrganizer,
+    ah(async (req, res) => {
+      const userId = Number((req.body && (req.body.userId ?? req.body.signupId)) || 0);
+      const note = String((req.body && req.body.note) || '').slice(0, 500);
+      const user = await db.findUserById(userId);
+      if (!user) return fail(res, 404, 'Student not found.');
+      const accommodation = await db.setAccommodation(userId, note);
+      res.json({ ok: true, accommodation });
     })
   );
 

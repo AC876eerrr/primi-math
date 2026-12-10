@@ -3,7 +3,7 @@
 // set; otherwise falls back to a local SQLite file (local dev).
 // Tables: settings, users, contest_entries, problems, test_sessions,
 // cheat_events, mock_tests, mock_problems, mock_purchases, mock_sessions,
-// potw_problems, potw_submissions, potw_champions, sessions.
+// test_scratch, potw_problems, potw_submissions, sessions.
 // Accounts live in `users` FOREVER — the monthly rollover never touches
 // them. The per-month contest roster is `contest_entries` (one row per
 // user per contest); rollover wipes contest_entries, problems,
@@ -53,7 +53,28 @@ const SCHEMA = [
     country TEXT NOT NULL DEFAULT '',
     state TEXT NOT NULL DEFAULT '',
     parent_email_confirmed INTEGER NOT NULL DEFAULT 0,
+    xp_spent INTEGER NOT NULL DEFAULT 0,
+    unlocked_themes TEXT NOT NULL DEFAULT '[]',
+    active_theme TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
+  // ---- XP reward grants (Dec 9, 2026) ----
+  // One row per organizer grant: a theme color or a free mock test
+  // (each costs 100 spendable XP, deducted from users.xp_spent) or a
+  // badge reward (costs 0 XP; the note says what was given). Students
+  // never grant themselves: redemption is by email to
+  // help@primimath.com and only the organizer grants here. The table
+  // is the audit trail, so a grant can always be checked later.
+  // kind is 'theme', 'mock' or 'badge'; detail holds the theme id,
+  // mock test id or badge id.
+  `CREATE TABLE IF NOT EXISTS xp_grants (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    detail TEXT NOT NULL DEFAULT '',
+    xp_spent INTEGER NOT NULL DEFAULT 0,
+    note TEXT NOT NULL DEFAULT '',
+    granted_at TEXT NOT NULL DEFAULT (datetime('now'))
   )`,
   // ---- Per-month contest roster (Nov 30, 2026) ----
   // One row per user per contest (contest_key is the contest date,
@@ -122,6 +143,7 @@ const SCHEMA = [
     options_json TEXT NOT NULL,
     correct_answer TEXT NOT NULL,
     diagram TEXT NOT NULL DEFAULT '',
+    working_diagram TEXT NOT NULL DEFAULT '',
     PRIMARY KEY (division, problem_number)
   )`,
   // signup_id references users(id) — the permanent account. A test
@@ -172,6 +194,7 @@ const SCHEMA = [
     correct_answer TEXT NOT NULL,
     working TEXT NOT NULL DEFAULT '',
     diagram TEXT NOT NULL DEFAULT '',
+    working_diagram TEXT NOT NULL DEFAULT '',
     hint TEXT NOT NULL DEFAULT '',
     topic TEXT NOT NULL DEFAULT '',
     PRIMARY KEY (version, mock_test_id, problem_number)
@@ -237,19 +260,50 @@ const SCHEMA = [
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   )`,
   `CREATE INDEX IF NOT EXISTS idx_mock_sessions_user_test ON mock_sessions(username, mock_test_id)`,
+  // ---- Per-problem scratch pads (Dec 9, 2026, family review item A) ----
+  // One scratch pad per problem, saved server-side so a student can go
+  // back after submitting and see their scratch work for each question
+  // in the attempt review. kind is 'contest' (test_sessions.id) or
+  // 'mock' (mock_sessions.id); the two session id spaces can overlap,
+  // so kind is part of the key. image_data is a PNG data URL drawn on
+  // the test canvas. Contest rows live as long as the contest session
+  // does: the quarterly rollover wipes them with test_sessions. Mock
+  // rows live as long as the mock attempt does (mock sessions survive
+  // rollover), so mock scratch is kept across contests.
+  `CREATE TABLE IF NOT EXISTS test_scratch (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    kind TEXT NOT NULL,
+    session_id INTEGER NOT NULL,
+    username TEXT NOT NULL,
+    problem_number INTEGER NOT NULL,
+    image_data TEXT NOT NULL DEFAULT '',
+    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE (kind, session_id, problem_number)
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_scratch_session ON test_scratch(kind, session_id)`,
+  `CREATE INDEX IF NOT EXISTS idx_scratch_user ON test_scratch(username)`,
   // ---- Problem of the Week (Dec 7, 2026) ----
   // One multiple-choice problem per week (Monday 00:00 Chicago start),
   // 10 XP per correct answer. XP is computed as SUM(xp_earned) over
   // potw_submissions, never a denormalized counter. Rollover NEVER
   // touches these tables: weekly history and XP survive quarters.
+  // Dec 9, 2026: one problem PER DIVISION per week, so the UNIQUE key
+  // is (week_start, division). division '' means the old single
+  // problem for both divisions (week 1 only); 'division-1' and
+  // 'division-2' are the per-division problems. title is the playful
+  // per-problem title shown on the page ('' falls back to
+  // "This week's problem").
   `CREATE TABLE IF NOT EXISTS potw_problems (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    week_start TEXT NOT NULL UNIQUE,
+    week_start TEXT NOT NULL,
+    division TEXT NOT NULL DEFAULT '',
+    title TEXT NOT NULL DEFAULT '',
     prompt TEXT NOT NULL,
     options_json TEXT NOT NULL,
     correct_answer TEXT NOT NULL,
     solution TEXT NOT NULL,
-    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE (week_start, division)
   )`,
   `CREATE TABLE IF NOT EXISTS potw_submissions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -261,24 +315,22 @@ const SCHEMA = [
     submitted_at TEXT NOT NULL DEFAULT (datetime('now')),
     UNIQUE(username, problem_id)
   )`,
-  // ---- Problem of the Week champions (Dec 7, 2026) ----
-  // One published champion per calendar year, crowned by the organizer
-  // only (never automatic). Rollover NEVER touches this table.
-  `CREATE TABLE IF NOT EXISTS potw_champions (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    year TEXT NOT NULL UNIQUE,
-    username TEXT NOT NULL,
-    total_xp INTEGER NOT NULL,
-    published INTEGER NOT NULL DEFAULT 1,
-    published_at TEXT NOT NULL DEFAULT (datetime('now')),
-    created_at TEXT NOT NULL DEFAULT (datetime('now'))
-  )`,
+  // ---- integrity flags (Dec 9, 2026: manual review, no auto-disqualify) ----
+  // A tab switch or focus loss no longer disqualifies automatically.
+  // Each event stays pending until the organizer upholds or dismisses
+  // it (review_status), with a note; the student can appeal it
+  // (appeal_message). Only an upheld flag disqualifies from prizes.
   `CREATE TABLE IF NOT EXISTS cheat_events (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     session_id INTEGER,
     signup_id INTEGER,
     event_type TEXT NOT NULL,
     detail TEXT NOT NULL DEFAULT '',
+    review_status TEXT NOT NULL DEFAULT 'pending',
+    review_note TEXT NOT NULL DEFAULT '',
+    reviewed_at TEXT,
+    appeal_message TEXT NOT NULL DEFAULT '',
+    appeal_created_at TEXT,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   )`,
   `CREATE INDEX IF NOT EXISTS idx_cheat_session ON cheat_events(session_id)`,
@@ -540,6 +592,47 @@ async function ensureReady() {
     if (userCols.length && !userCols.includes('state')) {
       await client.execute("ALTER TABLE users ADD COLUMN state TEXT NOT NULL DEFAULT ''");
     }
+    // --- Dec 9, 2026 migration: flag review + accommodations ---
+    // cheat_events gains review columns (a flag no longer
+    // disqualifies automatically; the organizer upholds or dismisses
+    // each one, and the student can appeal) and users gains an
+    // accommodation note the review flow shows. Idempotent: after the
+    // first run the columns exist, so this is a no-op. Existing events
+    // stay 'pending', so flags recorded before this change also wait
+    // for a review decision instead of keeping an automatic penalty.
+    const cheatCols = await tableColumns('cheat_events');
+    if (cheatCols.length) {
+      const addCheatCol = async (name, ddl) => {
+        if (!cheatCols.includes(name)) await client.execute(`ALTER TABLE cheat_events ADD COLUMN ${ddl}`);
+      };
+      await addCheatCol('review_status', "review_status TEXT NOT NULL DEFAULT 'pending'");
+      await addCheatCol('review_note', "review_note TEXT NOT NULL DEFAULT ''");
+      await addCheatCol('reviewed_at', 'reviewed_at TEXT');
+      await addCheatCol('appeal_message', "appeal_message TEXT NOT NULL DEFAULT ''");
+      await addCheatCol('appeal_created_at', 'appeal_created_at TEXT');
+    }
+    if (userCols.length && !userCols.includes('accommodation')) {
+      await client.execute("ALTER TABLE users ADD COLUMN accommodation TEXT NOT NULL DEFAULT ''");
+    }
+    // --- Dec 9, 2026 migration: XP spending and themes ---
+    // users gains xp_spent (total XP spent on rewards, so spendable XP
+    // is lifetime earned minus xp_spent), unlocked_themes (JSON array
+    // of theme ids the organizer has granted) and active_theme (the
+    // theme id the student picked, '' means the default lime). The
+    // xp_grants audit table is in SCHEMA, so it is created above for
+    // new databases and for existing ones. Idempotent: after the first
+    // run the columns exist, so this is a no-op. Existing students
+    // start with 0 spent, no unlocked themes and the default theme.
+    const xpUserCols = await tableColumns('users');
+    if (xpUserCols.length && !xpUserCols.includes('xp_spent')) {
+      await client.execute('ALTER TABLE users ADD COLUMN xp_spent INTEGER NOT NULL DEFAULT 0');
+    }
+    if (xpUserCols.length && !xpUserCols.includes('unlocked_themes')) {
+      await client.execute("ALTER TABLE users ADD COLUMN unlocked_themes TEXT NOT NULL DEFAULT '[]'");
+    }
+    if (xpUserCols.length && !xpUserCols.includes('active_theme')) {
+      await client.execute("ALTER TABLE users ADD COLUMN active_theme TEXT NOT NULL DEFAULT ''");
+    }
     // --- Nov 30, 2026 migration: signups -> users + contest_entries ---
     // The old `signups` table held accounts AND the roster in one table
     // and was wiped at every rollover, so students lost their logins.
@@ -650,6 +743,52 @@ async function ensureReady() {
     if (mockSessionCols.length && !mockSessionCols.includes('version')) {
       await client.execute("ALTER TABLE mock_sessions ADD COLUMN version TEXT NOT NULL DEFAULT '2026-12'");
     }
+    // --- Dec 9, 2026 migration: Problem of the Week by division ---
+    // potw_problems gains division + title and its UNIQUE key moves
+    // from (week_start) to (week_start, division), so a week can hold
+    // one problem per division. Old rows keep division '' (the single
+    // problem for both divisions). The table is rebuilt because a
+    // UNIQUE constraint cannot be altered in place; potw_submissions
+    // references potw_problems(id), so foreign keys are off only for
+    // the swap and back on right after. Idempotent: after the first
+    // run the new UNIQUE is present and this is a no-op. Fresh
+    // databases already get the new shape from SCHEMA above.
+    try {
+      const potwSqlRow = await client.execute(
+        "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'potw_problems'"
+      );
+      const potwSql = String((potwSqlRow.rows[0] && potwSqlRow.rows[0].sql) || '');
+      if (potwSql && !potwSql.includes('UNIQUE (week_start, division)')) {
+        // Local SQLite enforces foreign keys, so they are off only for
+        // the swap. Remote Turso does not enforce them, so no toggle.
+        const isRemotePotw = resolveConfig().remote;
+        if (!isRemotePotw) await client.execute('PRAGMA foreign_keys = OFF');
+        try {
+          await client.execute(`CREATE TABLE potw_problems_new (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            week_start TEXT NOT NULL,
+            division TEXT NOT NULL DEFAULT '',
+            title TEXT NOT NULL DEFAULT '',
+            prompt TEXT NOT NULL,
+            options_json TEXT NOT NULL,
+            correct_answer TEXT NOT NULL,
+            solution TEXT NOT NULL,
+            created_at TEXT NOT NULL DEFAULT (datetime('now')),
+            UNIQUE (week_start, division)
+          )`);
+          await client.execute(`INSERT INTO potw_problems_new (id, week_start, division, title, prompt, options_json, correct_answer, solution, created_at)
+            SELECT id, week_start, '', '', prompt, options_json, correct_answer, solution, created_at FROM potw_problems`);
+          await client.execute('DROP TABLE potw_problems');
+          await client.execute('ALTER TABLE potw_problems_new RENAME TO potw_problems');
+          console.log('Migrated potw_problems to per-division weeks (UNIQUE week_start, division).');
+        } finally {
+          if (!isRemotePotw) await client.execute('PRAGMA foreign_keys = ON');
+        }
+      }
+    } catch (e) {
+      console.error('POTW division migration skipped (site still boots):', e.message);
+      try { if (!resolveConfig().remote) await client.execute('PRAGMA foreign_keys = ON'); } catch (_) { /* best effort */ }
+    }
     // --- Dec 3, 2026 migration: legacy 2026-11 mock catalog for pre-publish attempts ---
     // The Dec 2 live publish (Dec 2, 10:21 PM CST) replaced the December
     // mock catalog with a much harder rewrite, but the versioning
@@ -727,6 +866,22 @@ async function ensureReady() {
     }
     if (mockProblemCols3.length && !mockProblemCols3.includes('topic')) {
       await client.execute("ALTER TABLE mock_problems ADD COLUMN topic TEXT NOT NULL DEFAULT ''");
+    }
+    // --- Dec 9, 2026 migration: geometry diagrams in workings ---
+    // A geometry working can carry an SVG diagram (workingDiagram in
+    // the JSON files) rendered under the working in attempt reviews
+    // and score reports. problems and mock_problems gain a
+    // working_diagram column, same pattern as the diagram migration
+    // above: add only if missing. Idempotent: after the first run
+    // both columns exist. Problems without a geometry diagram keep
+    // working_diagram empty.
+    const problemCols3 = await tableColumns('problems');
+    if (problemCols3.length && !problemCols3.includes('working_diagram')) {
+      await client.execute("ALTER TABLE problems ADD COLUMN working_diagram TEXT NOT NULL DEFAULT ''");
+    }
+    const mockProblemCols4 = await tableColumns('mock_problems');
+    if (mockProblemCols4.length && !mockProblemCols4.includes('working_diagram')) {
+      await client.execute("ALTER TABLE mock_problems ADD COLUMN working_diagram TEXT NOT NULL DEFAULT ''");
     }
     // --- Dec 7, 2026 migration: question flags on test and mock sessions ---
     // test_sessions and mock_sessions gain flags_json (same pattern as
@@ -968,8 +1123,13 @@ async function countEntriesByDivision(contestKey) {
 // their entry row. The ACCOUNT and mock purchases are untouched — the
 // student can still log in and can re-register for a later contest.
 async function removeFromContest(userId, contestKey) {
+  // The student's contest scratch lives under their session id, so
+  // remove it with the session (otherwise orphan rows would linger
+  // after the session is gone).
+  const sess = await findSessionBySignup(userId);
   await run('DELETE FROM cheat_events WHERE signup_id = ?', [userId]);
   await run('DELETE FROM test_sessions WHERE signup_id = ?', [userId]);
+  if (sess) await run("DELETE FROM test_scratch WHERE kind = 'contest' AND session_id = ?", [sess.id]);
   await run('DELETE FROM contest_entries WHERE user_id = ? AND contest_key = ?', [userId, contestKey]);
 }
 
@@ -990,6 +1150,7 @@ async function deleteUserAccount(userId) {
     { sql: 'DELETE FROM cheat_events WHERE signup_id = ?', args: [userId] },
     { sql: 'DELETE FROM test_sessions WHERE signup_id = ?', args: [userId] },
     { sql: 'DELETE FROM mock_sessions WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
+    { sql: 'DELETE FROM test_scratch WHERE username = ?', args: [user.username] },
     { sql: 'DELETE FROM mock_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
     { sql: 'DELETE FROM report_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
     { sql: 'DELETE FROM shop_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
@@ -1150,25 +1311,35 @@ async function countProblems() {
 }
 async function getProblemsByDivision(division) {
   return getAll(
-    'SELECT division, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer, diagram FROM problems WHERE division = ? ORDER BY problem_number ASC',
+    'SELECT division, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer, diagram, working_diagram AS workingDiagram FROM problems WHERE division = ? ORDER BY problem_number ASC',
     [division]
   );
 }
 async function getAllProblems() {
   return getAll(
-    'SELECT division, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer, diagram FROM problems ORDER BY division ASC, problem_number ASC'
+    'SELECT division, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer, diagram, working_diagram AS workingDiagram FROM problems ORDER BY division ASC, problem_number ASC'
   );
 }
-async function upsertProblem(division, problemNumber, prompt, options, correctAnswer, diagram) {
+async function upsertProblem(division, problemNumber, prompt, options, correctAnswer, diagram, workingDiagram) {
+  // workingDiagram is optional: when it is undefined the stored
+  // diagram is left alone, so an organizer edit that does not carry
+  // the field (the panel edits prompt/options/diagram only) never
+  // wipes a loaded geometry diagram. An explicit value, including
+  // '', always overwrites.
+  const cols = ['division', 'problem_number', 'prompt', 'options_json', 'correct_answer', 'diagram'];
+  const vals = [division, problemNumber, prompt, JSON.stringify(options), correctAnswer, diagram || ''];
+  const sets = ['prompt = excluded.prompt', 'options_json = excluded.options_json', 'correct_answer = excluded.correct_answer', 'diagram = excluded.diagram'];
+  if (workingDiagram !== undefined) {
+    cols.push('working_diagram');
+    vals.push(workingDiagram || '');
+    sets.push('working_diagram = excluded.working_diagram');
+  }
   await run(
-    `INSERT INTO problems (division, problem_number, prompt, options_json, correct_answer, diagram)
-     VALUES (?, ?, ?, ?, ?, ?)
+    `INSERT INTO problems (${cols.join(', ')})
+     VALUES (${cols.map(() => '?').join(', ')})
      ON CONFLICT(division, problem_number) DO UPDATE SET
-       prompt = excluded.prompt,
-       options_json = excluded.options_json,
-       correct_answer = excluded.correct_answer,
-       diagram = excluded.diagram`,
-    [division, problemNumber, prompt, JSON.stringify(options), correctAnswer, diagram || '']
+       ${sets.join(',\n       ')}`,
+    vals
   );
 }
 async function deleteProblem(division, problemNumber) {
@@ -1202,9 +1373,6 @@ async function submitSession(sessionId, answersJson, score, elapsedSeconds) {
   );
   return getOne('SELECT * FROM test_sessions WHERE id = ?', [sessionId]);
 }
-async function disqualifySession(sessionId) {
-  await run('UPDATE test_sessions SET prize_disqualified = 1 WHERE id = ?', [sessionId]);
-}
 async function countCheatEvents(sessionId) {
   const row = await getOne('SELECT COUNT(*) AS n FROM cheat_events WHERE session_id = ?', [sessionId]);
   return Number((row && row.n) || 0);
@@ -1214,6 +1382,88 @@ async function logCheatEvent(sessionId, signupId, eventType, detail) {
     'INSERT INTO cheat_events (session_id, signup_id, event_type, detail) VALUES (?, ?, ?, ?)',
     [sessionId, signupId, eventType, detail || '']
   );
+}
+
+// ---- flag review (Dec 9, 2026: manual review, no auto-disqualify) ----
+// A flag never disqualifies on its own. The organizer upholds or
+// dismisses each flag; only an upheld flag takes away prize
+// eligibility. After every decision the session's prize flag is
+// recomputed from the upheld flags alone, so dismissing the last
+// upheld flag restores eligibility and upholding any flag removes it.
+async function getCheatFlags() {
+  return getAll(
+    `SELECT c.id, c.session_id AS sessionId, c.signup_id AS signupId,
+            c.event_type AS eventType, c.detail, c.created_at AS createdAt,
+            c.review_status AS reviewStatus, c.review_note AS reviewNote,
+            c.reviewed_at AS reviewedAt, c.appeal_message AS appealMessage,
+            c.appeal_created_at AS appealCreatedAt,
+            s.student_name AS studentName, s.username, s.grade, s.division,
+            s.accommodation AS accommodation,
+            t.prize_disqualified AS prizeDisqualified
+     FROM cheat_events c
+     LEFT JOIN users s ON s.id = c.signup_id
+     LEFT JOIN test_sessions t ON t.id = c.session_id
+     ORDER BY c.created_at DESC, c.id DESC
+     LIMIT 200`
+  );
+}
+async function getStudentFlags(signupId) {
+  return getAll(
+    `SELECT c.id, c.session_id AS sessionId, c.event_type AS eventType,
+            c.detail, c.created_at AS createdAt,
+            c.review_status AS reviewStatus, c.review_note AS reviewNote,
+            c.appeal_message AS appealMessage,
+            t.prize_disqualified AS prizeDisqualified
+     FROM cheat_events c
+     LEFT JOIN test_sessions t ON t.id = c.session_id
+     WHERE c.signup_id = ?
+     ORDER BY c.created_at DESC, c.id DESC`,
+    [signupId]
+  );
+}
+async function reviewCheatEvent(eventId, decision, note) {
+  const status = decision === 'upheld' ? 'upheld' : 'dismissed';
+  const info = await run(
+    "UPDATE cheat_events SET review_status = ?, review_note = ?, reviewed_at = datetime('now') WHERE id = ?",
+    [status, note || '', eventId]
+  );
+  if (!info || Number(info.rowsAffected || 0) === 0) return null;
+  const row = await getOne('SELECT session_id AS sessionId FROM cheat_events WHERE id = ?', [eventId]);
+  if (row && row.sessionId) await recomputeSessionDisqualification(row.sessionId);
+  return { id: eventId, reviewStatus: status };
+}
+async function recomputeSessionDisqualification(sessionId) {
+  const row = await getOne(
+    "SELECT COUNT(*) AS n FROM cheat_events WHERE session_id = ? AND review_status = 'upheld'",
+    [sessionId]
+  );
+  const disqualified = Number((row && row.n) || 0) > 0 ? 1 : 0;
+  await run('UPDATE test_sessions SET prize_disqualified = ? WHERE id = ?', [disqualified, sessionId]);
+  return disqualified;
+}
+// A student appeals one of their own flags. One appeal per flag:
+// a second appeal is rejected so the organizer sees a single message.
+async function submitCheatAppeal(eventId, signupId, message) {
+  const row = await getOne(
+    'SELECT id, signup_id AS signupId, appeal_message AS appealMessage FROM cheat_events WHERE id = ?',
+    [eventId]
+  );
+  if (!row) return { ok: false, error: 'not-found' };
+  if (Number(row.signupId) !== Number(signupId)) return { ok: false, error: 'not-yours' };
+  if (String(row.appealMessage || '').trim()) return { ok: false, error: 'already-appealed' };
+  await run(
+    "UPDATE cheat_events SET appeal_message = ?, appeal_created_at = datetime('now') WHERE id = ?",
+    [message, eventId]
+  );
+  return { ok: true };
+}
+// Disability accommodation recorded on the account (organizer only).
+// The review flow shows it next to every flag for that student; an
+// empty note clears it.
+async function setAccommodation(userId, note) {
+  await run('UPDATE users SET accommodation = ? WHERE id = ?', [note || '', userId]);
+  const row = await getOne('SELECT accommodation FROM users WHERE id = ?', [userId]);
+  return row ? String(row.accommodation || '') : null;
 }
 
 // ---- mock tests ----
@@ -1238,20 +1488,24 @@ async function upsertMockTest(id, division, testNumber, title, priceCents, versi
     [v, id, division, testNumber, title, priceCents]
   );
 }
-async function upsertMockProblem(mockTestId, problemNumber, prompt, options, correctAnswer, working, version, diagram, hint, topic) {
+async function upsertMockProblem(mockTestId, problemNumber, prompt, options, correctAnswer, working, version, diagram, hint, topic, workingDiagram) {
   const v = version || getCurrentMockVersion();
+  // workingDiagram is optional, same as in upsertProblem: undefined
+  // leaves the stored diagram alone, an explicit value overwrites.
+  const cols = ['version', 'mock_test_id', 'problem_number', 'prompt', 'options_json', 'correct_answer', 'working', 'diagram', 'hint', 'topic'];
+  const vals = [v, mockTestId, problemNumber, prompt, JSON.stringify(options), correctAnswer, working || '', diagram || '', hint || '', topic || ''];
+  const sets = ['prompt = excluded.prompt', 'options_json = excluded.options_json', 'correct_answer = excluded.correct_answer', 'working = excluded.working', 'diagram = excluded.diagram', 'hint = excluded.hint', 'topic = excluded.topic'];
+  if (workingDiagram !== undefined) {
+    cols.push('working_diagram');
+    vals.push(workingDiagram || '');
+    sets.push('working_diagram = excluded.working_diagram');
+  }
   await run(
-    `INSERT INTO mock_problems (version, mock_test_id, problem_number, prompt, options_json, correct_answer, working, diagram, hint, topic)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `INSERT INTO mock_problems (${cols.join(', ')})
+     VALUES (${cols.map(() => '?').join(', ')})
      ON CONFLICT(version, mock_test_id, problem_number) DO UPDATE SET
-       prompt = excluded.prompt,
-       options_json = excluded.options_json,
-       correct_answer = excluded.correct_answer,
-       working = excluded.working,
-       diagram = excluded.diagram,
-       hint = excluded.hint,
-       topic = excluded.topic`,
-    [v, mockTestId, problemNumber, prompt, JSON.stringify(options), correctAnswer, working || '', diagram || '', hint || '', topic || '']
+       ${sets.join(',\n       ')}`,
+    vals
   );
 }
 async function getAllMockTests(version) {
@@ -1265,7 +1519,7 @@ async function findMockTest(id, version) {
 async function getMockProblems(mockTestId, version) {
   const v = version || getCurrentMockVersion();
   return getAll(
-    'SELECT version, mock_test_id AS mockTestId, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer, working, diagram, hint, topic FROM mock_problems WHERE mock_test_id = ? AND version = ? ORDER BY problem_number ASC',
+    'SELECT version, mock_test_id AS mockTestId, problem_number AS problemNumber, prompt, options_json AS optionsJson, correct_answer AS correctAnswer, working, diagram, working_diagram AS workingDiagram, hint, topic FROM mock_problems WHERE mock_test_id = ? AND version = ? ORDER BY problem_number ASC',
     [mockTestId, v]
   );
 }
@@ -1584,19 +1838,94 @@ async function getMockAttempts(username, mockTestId, version) {
   );
 }
 
+// ---- Per-problem scratch pads (Dec 9, 2026, family review item A) ----
+// One saved drawing per problem per test session. The client keeps one
+// visible canvas and swaps its content when the student moves between
+// problems; these helpers are the server side of that. image_data is a
+// PNG data URL; an empty image deletes the row (the student cleared
+// that problem's pad). Rows are keyed by (kind, session_id,
+// problem_number) so contest and mock sessions never collide even
+// though both id spaces start at 1.
+const SCRATCH_KINDS = new Set(['contest', 'mock']);
+const SCRATCH_IMAGE_RE = /^data:image\/png;base64,[A-Za-z0-9+/=]+$/;
+const SCRATCH_IMAGE_MAX = 500000;
+function validScratchImage(image) {
+  return typeof image === 'string' && image.length <= SCRATCH_IMAGE_MAX && SCRATCH_IMAGE_RE.test(image);
+}
+async function saveScratch(kind, sessionId, username, problemNumber, image) {
+  if (!SCRATCH_KINDS.has(kind)) return { ok: false, error: 'bad-kind' };
+  const n = Number(problemNumber);
+  if (!Number.isInteger(n) || n < 1 || n > 15) return { ok: false, error: 'bad-problem' };
+  const sid = Number(sessionId);
+  if (!Number.isInteger(sid) || sid <= 0) return { ok: false, error: 'bad-session' };
+  if (image === '' || image == null) {
+    await run('DELETE FROM test_scratch WHERE kind = ? AND session_id = ? AND problem_number = ?', [kind, sid, n]);
+    return { ok: true, cleared: true };
+  }
+  if (!validScratchImage(image)) return { ok: false, error: 'bad-image' };
+  await run(
+    `INSERT INTO test_scratch (kind, session_id, username, problem_number, image_data, updated_at)
+     VALUES (?, ?, ?, ?, ?, datetime('now'))
+     ON CONFLICT(kind, session_id, problem_number) DO UPDATE SET image_data = excluded.image_data, updated_at = datetime('now')`,
+    [kind, sid, username, n, image]
+  );
+  return { ok: true };
+}
+// All saved scratch for one session, as { problemNumber: imageData }.
+async function getScratchForSession(kind, sessionId) {
+  const rows = await getAll(
+    'SELECT problem_number AS problemNumber, image_data AS imageData FROM test_scratch WHERE kind = ? AND session_id = ?',
+    [kind, Number(sessionId)]
+  );
+  const out = {};
+  for (const r of rows) out[String(r.problemNumber)] = r.imageData;
+  return out;
+}
+async function deleteScratchForSession(kind, sessionId) {
+  await run('DELETE FROM test_scratch WHERE kind = ? AND session_id = ?', [kind, Number(sessionId)]);
+}
+
 // ---- Problem of the Week (Dec 7, 2026) ----
 // XP is only for Problem of the Week: 10 XP per correct weekly
 // problem, computed as SUM(xp_earned) over potw_submissions. No
 // denormalized counter on users, so nothing can drift.
-async function getPotwProblemForWeek(weekStart) {
-  return (await getOne('SELECT * FROM potw_problems WHERE week_start = ?', [weekStart])) || null;
+// Dec 9, 2026: problems are per division. getPotwProblemForWeek
+// prefers the row for the student's division and falls back to the
+// old undivided row (division '', week 1 only) when a week has no
+// division row yet.
+async function getPotwProblemForWeek(weekStart, division) {
+  const div = division === 'division-1' || division === 'division-2' ? division : '';
+  return (
+    (await getOne(
+      "SELECT * FROM potw_problems WHERE week_start = ? AND (division = ? OR division = '') ORDER BY division DESC LIMIT 1",
+      [weekStart, div]
+    )) || null
+  );
+}
+// Every problem row for a week (one per division; one row for legacy
+// weeks). Signed-out visitors see all of them, labeled by division.
+async function getPotwProblemsForWeek(weekStart) {
+  return getAll(
+    "SELECT * FROM potw_problems WHERE week_start = ? ORDER BY division ASC",
+    [weekStart]
+  );
+}
+// Insert one division problem for a week (staging seed script use).
+// INSERT OR IGNORE on UNIQUE (week_start, division): re-running the
+// seed changes nothing.
+async function insertPotwProblem(weekStart, division, title, prompt, options, correctAnswer, solution) {
+  const info = await run(
+    'INSERT OR IGNORE INTO potw_problems (week_start, division, title, prompt, options_json, correct_answer, solution) VALUES (?, ?, ?, ?, ?, ?, ?)',
+    [weekStart, division, title || '', prompt, JSON.stringify(options), correctAnswer, solution]
+  );
+  const row = await getOne(
+    'SELECT * FROM potw_problems WHERE week_start = ? AND division = ?',
+    [weekStart, division]
+  );
+  return { inserted: Number((info && (info.rowsAffected ?? info.changes)) || 0) > 0, problem: row || null };
 }
 async function getPotwProblemById(id) {
   return (await getOne('SELECT * FROM potw_problems WHERE id = ?', [id])) || null;
-}
-async function getPotwProblemWeeks() {
-  const rows = await getAll('SELECT week_start AS weekStart FROM potw_problems ORDER BY week_start ASC');
-  return rows.map((r) => r.weekStart);
 }
 async function insertPotwSubmission(username, problemId, answer, correct, xpEarned) {
   const info = await run(
@@ -1608,34 +1937,6 @@ async function insertPotwSubmission(username, problemId, answer, correct, xpEarn
 async function getPotwSubmission(username, problemId) {
   return (await getOne('SELECT * FROM potw_submissions WHERE username = ? AND problem_id = ?', [username, problemId])) || null;
 }
-// All-time board: total XP DESC, ties broken by earliest first
-// correct submission (early solvers outrank late ones on equal XP).
-async function getPotwLeaderboard(limit) {
-  const n = Math.max(1, Math.min(100, Math.floor(Number(limit) || 20)));
-  return getAll(
-    `SELECT username,
-            SUM(xp_earned) AS totalXp,
-            SUM(correct) AS problemsCorrect,
-            MIN(CASE WHEN correct = 1 THEN submitted_at END) AS firstCorrectAt
-     FROM potw_submissions
-     GROUP BY username
-     ORDER BY totalXp DESC, firstCorrectAt ASC NULLS LAST
-     LIMIT ?`,
-    [n]
-  );
-}
-// This week's board: correct first (10 XP), then earliest submission.
-async function getPotwWeekLeaderboard(problemId, limit) {
-  const n = Math.max(1, Math.min(100, Math.floor(Number(limit) || 20)));
-  return getAll(
-    `SELECT username, xp_earned AS xpEarned, correct, submitted_at AS submittedAt
-     FROM potw_submissions
-     WHERE problem_id = ?
-     ORDER BY xpEarned DESC, submittedAt ASC
-     LIMIT ?`,
-    [problemId, n]
-  );
-}
 async function getUserPotwXp(username) {
   const row = await getOne(
     'SELECT COALESCE(SUM(xp_earned), 0) AS totalXp, COALESCE(SUM(correct), 0) AS problemsCorrect FROM potw_submissions WHERE username = ?',
@@ -1646,130 +1947,78 @@ async function getUserPotwXp(username) {
     problemsCorrect: Number((row && row.problemsCorrect) || 0),
   };
 }
-// The student's all-time rank (1-based), even outside the top 20:
-// 1 + the number of students strictly ahead on total XP, or tied on
-// XP with an earlier first correct submission. Null when the student
-// has never submitted a weekly problem.
-async function getPotwUserRank(username) {
-  const mine = await getOne(
-    `SELECT COUNT(*) AS submissions,
-            COALESCE(SUM(xp_earned), 0) AS totalXp,
-            COALESCE(SUM(correct), 0) AS problemsCorrect,
-            MIN(CASE WHEN correct = 1 THEN submitted_at END) AS firstCorrectAt
-     FROM potw_submissions WHERE username = ?`,
-    [username]
-  );
-  if (!mine || Number(mine.submissions) === 0) return null;
-  const totalXp = Number(mine.totalXp);
-  const firstCorrectAt = mine.firstCorrectAt || null;
-  const ahead = await getOne(
-    `SELECT COUNT(*) AS n FROM (
-       SELECT username FROM potw_submissions GROUP BY username
-       HAVING SUM(xp_earned) > ?
-          OR (SUM(xp_earned) = ? AND ? IS NOT NULL
-              AND MIN(CASE WHEN correct = 1 THEN submitted_at END) IS NOT NULL
-              AND MIN(CASE WHEN correct = 1 THEN submitted_at END) < ?)
-     )`,
-    [totalXp, totalXp, firstCorrectAt, firstCorrectAt]
-  );
-  return {
-    rank: Number((ahead && ahead.n) || 0) + 1,
-    totalXp,
-    problemsCorrect: Number(mine.problemsCorrect),
-  };
-}
 
-// ---- Problem of the Week champions (Dec 7, 2026) ----
-// One champion per calendar year, crowned by the organizer only, never
-// automatic. A year counts by the week_start year of its problems.
-// Top student for a year: total XP DESC, ties broken by earliest first
-// correct submission. weeks is the number of weekly problems the
-// student answered correctly that year.
-async function getPotwYearTop(year) {
-  const row = await getOne(
-    `SELECT s.username,
-            SUM(s.xp_earned) AS totalXp,
-            SUM(s.correct) AS weeks,
-            MIN(CASE WHEN s.correct = 1 THEN s.submitted_at END) AS firstCorrectAt
-     FROM potw_submissions s
-     JOIN potw_problems p ON p.id = s.problem_id
-     WHERE substr(p.week_start, 1, 4) = ?
-     GROUP BY s.username
-     ORDER BY totalXp DESC, firstCorrectAt ASC NULLS LAST
-     LIMIT 1`,
-    [String(year)]
-  );
-  if (!row) return null;
+// ---- XP accounting (Dec 9, 2026) ----
+// Lifetime XP is always SUM(xp_earned) over potw_submissions: the only
+// XP source is 10 XP per correct Problem of the Week answer. Spendable
+// XP is lifetime minus users.xp_spent. Badges are computed from
+// LIFETIME XP, never from the spendable balance, so spending XP on a
+// theme color or a free mock test never loses a badge. Themes live on
+// the user row: unlocked_themes is a JSON array of granted theme ids,
+// active_theme is the picked theme ('' means the default lime).
+function parseUnlockedThemes(raw) {
+  try {
+    const arr = JSON.parse(String(raw || '[]'));
+    return Array.isArray(arr) ? arr.map(String).filter(Boolean) : [];
+  } catch (e) {
+    return [];
+  }
+}
+async function getXpProfile(username) {
+  const user = await findUserByUsername(username);
+  const potw = await getUserPotwXp(username);
+  const lifetime = Number(potw.totalXp || 0);
+  const spent = user ? Number(user.xp_spent || 0) : 0;
+  const unlocked = user ? parseUnlockedThemes(user.unlocked_themes) : [];
+  const active = user && user.active_theme ? String(user.active_theme) : 'lime';
   return {
-    username: row.username,
-    totalXp: Number(row.totalXp),
-    weeks: Number(row.weeks),
+    username,
+    lifetimeXp: lifetime,
+    xpSpent: spent,
+    spendableXp: Math.max(0, lifetime - spent),
+    unlockedThemes: unlocked,
+    activeTheme: active,
+    problemsCorrect: Number(potw.problemsCorrect || 0),
   };
 }
-// Top students for a calendar year, same ordering as getPotwYearTop.
-async function getPotwYearLeaders(year, limit) {
-  const n = Math.max(1, Math.min(100, Math.floor(Number(limit) || 10)));
-  const rows = await getAll(
-    `SELECT s.username,
-            SUM(s.xp_earned) AS totalXp,
-            SUM(s.correct) AS weeks,
-            MIN(CASE WHEN s.correct = 1 THEN s.submitted_at END) AS firstCorrectAt
-     FROM potw_submissions s
-     JOIN potw_problems p ON p.id = s.problem_id
-     WHERE substr(p.week_start, 1, 4) = ?
-     GROUP BY s.username
-     ORDER BY totalXp DESC, firstCorrectAt ASC NULLS LAST
-     LIMIT ?`,
-    [String(year), n]
+// Deduct XP from the spendable balance, atomically: the UPDATE only
+// applies when the balance covers the cost, so two simultaneous grants
+// can never overspend. Returns true when the deduction happened.
+async function spendXp(username, amount) {
+  const cost = Math.max(0, Math.floor(Number(amount) || 0));
+  if (cost <= 0) return true;
+  const r = await run(
+    `UPDATE users SET xp_spent = xp_spent + ?
+     WHERE username = ? AND xp_spent + ? <= (
+       SELECT COALESCE(SUM(xp_earned), 0) FROM potw_submissions WHERE username = users.username
+     )`,
+    [cost, username, cost]
   );
-  return rows.map((r) => ({
-    username: r.username,
-    totalXp: Number(r.totalXp),
-    weeks: Number(r.weeks),
-  }));
+  return Number(r.rowsAffected || 0) > 0;
 }
-// Top students for the current calendar year (Chicago "today", so the
-// year flips on the same clock the weekly rotation uses).
-async function getPotwCurrentYearLeaders(limit) {
-  const year = schedule.today().slice(0, 4);
-  return getPotwYearLeaders(year, limit);
+async function unlockThemeForUser(username, themeId) {
+  const profile = await getXpProfile(username);
+  if (profile.unlockedThemes.includes(themeId)) return profile;
+  const next = [...profile.unlockedThemes, themeId];
+  await run('UPDATE users SET unlocked_themes = ? WHERE username = ?', [JSON.stringify(next), username]);
+  return getXpProfile(username);
 }
-async function getPotwPublishedChampions() {
-  const rows = await getAll(
-    `SELECT year, username, total_xp AS totalXp, published_at AS publishedAt
-     FROM potw_champions WHERE published = 1 ORDER BY year DESC`
-  );
-  return rows.map((r) => ({
-    year: r.year,
-    username: r.username,
-    totalXp: Number(r.totalXp),
-    publishedAt: r.publishedAt,
-  }));
+async function setActiveThemeForUser(username, themeId) {
+  await run('UPDATE users SET active_theme = ? WHERE username = ?', [String(themeId || ''), username]);
+  return getXpProfile(username);
 }
-// Publish (or replace) the champion row for a year. Crowning is an
-// organizer action only; this helper only writes the row.
-async function upsertPotwChampion(year, username, totalXp) {
+async function recordXpGrant(username, kind, detail, xpSpent, note) {
   await run(
-    `INSERT INTO potw_champions (year, username, total_xp, published) VALUES (?, ?, ?, 1)
-     ON CONFLICT(year) DO UPDATE SET username = excluded.username, total_xp = excluded.total_xp, published = 1, published_at = datetime('now')`,
-    [String(year), username, totalXp]
+    'INSERT INTO xp_grants (username, kind, detail, xp_spent, note) VALUES (?, ?, ?, ?, ?)',
+    [username, kind, String(detail || ''), Math.max(0, Math.floor(Number(xpSpent) || 0)), String(note || '')]
   );
-  return getOne('SELECT * FROM potw_champions WHERE year = ?', [String(year)]);
+  return getXpGrants(username);
 }
-// The latest published championship for a user, if any.
-async function getPotwChampionForUser(username) {
-  const row = await getOne(
-    `SELECT year, username, total_xp AS totalXp, published_at AS publishedAt
-     FROM potw_champions WHERE username = ? AND published = 1 ORDER BY year DESC LIMIT 1`,
+async function getXpGrants(username) {
+  return getAll(
+    'SELECT id, username, kind, detail, xp_spent AS xpSpent, note, granted_at AS grantedAt FROM xp_grants WHERE username = ? ORDER BY granted_at ASC, id ASC',
     [username]
   );
-  if (!row) return null;
-  return {
-    year: row.year,
-    username: row.username,
-    totalXp: Number(row.totalXp),
-    publishedAt: row.publishedAt,
-  };
 }
 
 // ---- Detailed Score Report purchases (contest $4.99 per report; Dec 2026) ----
@@ -1938,6 +2187,9 @@ module.exports = {
   updateMockSessionAnswersAndFlags,
   submitMockSession,
   getMockAttempts,
+  saveScratch,
+  getScratchForSession,
+  deleteScratchForSession,
   recordReportPurchase,
   findReportPurchase,
   hasReportPurchase,
@@ -1950,24 +2202,27 @@ module.exports = {
   updateSessionAnswers,
   updateSessionAnswersAndFlags,
   submitSession,
-  disqualifySession,
+  recomputeSessionDisqualification,
+  getCheatFlags,
+  getStudentFlags,
+  reviewCheatEvent,
+  submitCheatAppeal,
+  setAccommodation,
   countCheatEvents,
   logCheatEvent,
   getPotwProblemForWeek,
+  getPotwProblemsForWeek,
+  insertPotwProblem,
   getPotwProblemById,
-  getPotwProblemWeeks,
   insertPotwSubmission,
   getPotwSubmission,
-  getPotwLeaderboard,
-  getPotwWeekLeaderboard,
   getUserPotwXp,
-  getPotwUserRank,
-  getPotwYearTop,
-  getPotwYearLeaders,
-  getPotwCurrentYearLeaders,
-  getPotwPublishedChampions,
-  upsertPotwChampion,
-  getPotwChampionForUser,
+  getXpProfile,
+  spendXp,
+  unlockThemeForUser,
+  setActiveThemeForUser,
+  recordXpGrant,
+  getXpGrants,
   getSession,
   setSession,
   touchSession,
