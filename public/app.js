@@ -984,7 +984,7 @@ async function handleRegisterSubmit(event) {
       $('#register-form').classList.add('hidden');
       $('#register-success-title').textContent = "You're in, " + name + '!';
       $('#register-success-text').innerHTML = 'Your portal username is <strong>@' + esc(username) + '</strong>. '
-        + 'You are in <strong>' + esc(data.division === 'division-1' ? 'Division 1 (Grades 3 to 5)' : 'Division 2 (Grades 6 to 8)') + '</strong>. '
+        + 'You are in <strong>' + esc(data.division === 'division-1' ? 'Division 1 (Grades 4 to 6)' : 'Division 2 (Grades 7 to 8)') + '</strong>. '
         + 'We emailed your parent a confirmation link, the contest test stays locked until they click it.';
       $('#register-success').classList.remove('hidden');
       $('#register-success').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1774,7 +1774,7 @@ function mockCardHtml(t, loggedIn, bundleExpiries, topVersionMonth) {
   } else {
     action = '<button type="button" class="btn small" data-mock-buy="' + esc(t.id) + '">' + esc(buyLabel) + '</button>';
   }
-  const divLabel = t.division === 'division-1' ? 'Division 1 · Grades 3 to 5' : t.division === 'division-2' ? 'Division 2 · Grades 6 to 8' : '';
+  const divLabel = t.division === 'division-1' ? 'Division 1 · Grades 4 to 6' : t.division === 'division-2' ? 'Division 2 · Grades 7 to 8' : '';
   const expiry = ownedCurrent ? mockExpiryText(t, bundleExpiries) : '';
   return '<div class="div-tile mock-card"><span class="grade-tag">Mock test</span><h3>' + esc(t.title) + '</h3>'
     + '<div class="mock-meta">15 problems · 30 minutes · Hints + topics included' + (divLabel ? ' · ' + esc(divLabel) : '') + (expiry ? ' · <span class="mock-expiry">' + esc(expiry) + '</span>' : '') + '</div>'
@@ -1839,7 +1839,7 @@ async function loadMockShop() {
       bundleWrap.innerHTML = '<h3>Bundles: $25 per division</h3><div class="div-grid">' + bundles.map((b) => bundleCardHtml(b, loggedIn, data.versionMonth)).join('') + '</div>';
       grid.appendChild(bundleWrap);
     }
-    [['division-1', 'Division 1, Grades 3 to 5'], ['division-2', 'Division 2, Grades 6 to 8']].forEach(([div, heading]) => {
+    [['division-1', 'Division 1, Grades 4 to 6'], ['division-2', 'Division 2, Grades 7 to 8']].forEach(([div, heading]) => {
       const list = (byDivision[div] || []).slice().sort((a, b) => a.testNumber - b.testNumber);
       if (!list.length) return;
       const group = document.createElement('div');
@@ -2995,11 +2995,11 @@ async function loadRoster() {
     }
     const byDivision = {};
     rows.forEach((r) => {
-      const d = r.division || (r.grade <= 5 ? 'division-1' : 'division-2');
+      const d = r.division || (r.grade <= 6 ? 'division-1' : 'division-2');
       byDivision[d] = (byDivision[d] || 0) + 1;
     });
     const dupCount = rows.filter((r) => (r.duplicateFlags || []).length).length;
-    $('#roster-stats').innerHTML = [['division-1', 'Division 1 (3 to 5)'], ['division-2', 'Division 2 (6 to 8)']].map(([d, label]) =>
+    $('#roster-stats').innerHTML = [['division-1', 'Division 1 (4 to 6)'], ['division-2', 'Division 2 (7 to 8)']].map(([d, label]) =>
       '<div class="stat"><div class="stat-num">' + (byDivision[d] || 0) + '</div><div class="stat-lbl">' + esc(label) + '</div></div>').join('')
       + '<div class="stat"><div class="stat-num">' + rows.length + '</div><div class="stat-lbl">Total registered</div></div>'
       + '<div class="stat"><div class="stat-num">' + dupCount + '</div><div class="stat-lbl">Possible duplicates</div></div>';
@@ -3346,18 +3346,18 @@ async function loadStandings() {
         map.forEach((r) => { (byGrade[r.grade] = byGrade[r.grade] || []).push(r); });
       }
       divisions = Object.keys(byGrade).map(Number).sort((a, b) => a - b).map((g) => ({
-        division: g <= 5 ? 'division-1' : 'division-2',
-        grades: g <= 5 ? [3, 4, 5] : [6, 7, 8],
-        label: g <= 5 ? 'Division 1' : 'Division 2',
+        division: g <= 6 ? 'division-1' : 'division-2',
+        grades: g <= 6 ? [4, 5, 6] : [7, 8],
+        label: g <= 6 ? 'Division 1' : 'Division 2',
         entries: byGrade[g],
       }));
     } else if (Array.isArray(data)) {
       const byGrade = {};
       data.forEach((r) => { (byGrade[r.grade] = byGrade[r.grade] || []).push(r); });
       divisions = Object.keys(byGrade).map(Number).sort((a, b) => a - b).map((g) => ({
-        division: g <= 5 ? 'division-1' : 'division-2',
-        grades: g <= 5 ? [3, 4, 5] : [6, 7, 8],
-        label: g <= 5 ? 'Division 1' : 'Division 2',
+        division: g <= 6 ? 'division-1' : 'division-2',
+        grades: g <= 6 ? [4, 5, 6] : [7, 8],
+        label: g <= 6 ? 'Division 1' : 'Division 2',
         entries: byGrade[g],
       }));
     }
@@ -4047,8 +4047,8 @@ function potwDeadlineText(iso) {
    division, and must sign in to answer either one. Each card keeps
    its own selection and result state, keyed by problem id. */
 function potwDivisionLabel(division) {
-  if (division === 'division-1') return 'Division 1, Grades 3 to 5';
-  if (division === 'division-2') return 'Division 2, Grades 6 to 8';
+  if (division === 'division-1') return 'Division 1, Grades 4 to 6';
+  if (division === 'division-2') return 'Division 2, Grades 7 to 8';
   return 'All divisions';
 }
 function potwCardTitle(problem) {
