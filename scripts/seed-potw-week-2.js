@@ -28,7 +28,7 @@ const db = require('../db');
 // Week of Monday Dec 14, 2026.
 const WEEK_START = '2026-12-14';
 
-// Division 1: The Laser Maze. Anderson's problem (grades 3-5).
+// Division 1: The Laser Maze. Anderson's problem (grades 4-6).
 // The maze picture is part of the problem: it must show on the page.
 const POTW_WEEK_2_D1 = {
   weekStart: WEEK_START,
@@ -52,7 +52,7 @@ const POTW_WEEK_2_D1 = {
   ].join('\n\n'),
 };
 
-// Division 2: The Vault of Eleven. Anderson's problem (grades 6-8).
+// Division 2: The Vault of Eleven. Anderson's problem (grades 7-8).
 // The grid picture is part of the problem: it must show on the page.
 const POTW_WEEK_2_D2 = {
   weekStart: WEEK_START,
