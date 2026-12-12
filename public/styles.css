@@ -232,7 +232,8 @@ section.block{padding:64px 0;border-bottom:1px solid var(--border)}
 
 /* Home stats row: 4 stats in a row, collapsing to 2 on mobile */
 .stats-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media(min-width:720px){.stats-row{grid-template-columns:repeat(4,1fr)}}
+.stats-row .stat-card:last-child{grid-column:span 2}
+@media(min-width:720px){.stats-row{grid-template-columns:repeat(5,1fr)}.stats-row .stat-card:last-child{grid-column:auto}}
 .stat-card{background:var(--panel);border:1px solid var(--border);padding:22px 20px;text-align:center}
 .stat-card .stat-num{font-family:"Bricolage Grotesque",sans-serif;font-size:2.1rem;font-weight:800;line-height:1.1;color:var(--page-accent-text)}
 .stat-card .stat-lbl{color:var(--muted);font-size:.9rem;margin-top:4px}
