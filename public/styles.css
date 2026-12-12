@@ -94,6 +94,7 @@ body[data-page="results"],html[data-page="results"]{
 }
 body[data-page="prizes"],html[data-page="prizes"],
 body[data-page="sponsor-problem"],html[data-page="sponsor-problem"],
+body[data-page="sponsor-potw"],html[data-page="sponsor-potw"],
 body[data-page="support-thanks"],html[data-page="support-thanks"]{
   --page-accent:var(--gold);
   --page-accent-text:var(--gold-text);
@@ -234,7 +235,7 @@ section.block{padding:64px 0;border-bottom:1px solid var(--border)}
 .stats-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .stats-row .stat-card:last-child{grid-column:span 2}
 @media(min-width:720px){.stats-row{grid-template-columns:repeat(5,1fr)}.stats-row .stat-card:last-child{grid-column:auto}}
-.stat-card{background:var(--panel);border:1px solid var(--border);padding:22px 20px;text-align:center}
+.stat-card{background:var(--panel);border:1px solid var(--border);padding:14px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .stat-card .stat-num{font-family:"Bricolage Grotesque",sans-serif;font-size:2.1rem;font-weight:800;line-height:1.1;color:var(--page-accent-text)}
 .stat-card .stat-lbl{color:var(--muted);font-size:.9rem;margin-top:4px}
 
