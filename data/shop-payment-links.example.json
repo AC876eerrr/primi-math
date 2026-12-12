@@ -4,8 +4,18 @@
 // Products > Payment Links > Create payment link).
 //   cp data/shop-payment-links.example.json data/shop-payment-links.json
 //
-// The shop sells 16 products: 8 drill packs at $4.99 and 8 posters
-// at $2.99 — 16 Payment Links in total.
+// The shop sells 8 drill packs at $4.99 — 8 Payment Links in total.
+// Three packs were reissued as v2 editions in Dec 2026 (one duplicated
+// problem replaced in each): their product ids end in -v2 and they need
+// NEW Payment Links. The retired v1 ids (drill-amc8-number-theory,
+// drill-amc8-geometry, drill-amc10-geometry) are hidden from the shop
+// and cannot be bought, so their old links should be deactivated in
+// Stripe and removed from SHOP_PAYMENT_LINKS_JSON.
+//
+// On Render the links come from the SHOP_PAYMENT_LINKS_JSON environment
+// variable instead of this file (the file is git-ignored). The env var
+// must carry an entry for every product id below, including the three
+// -v2 ids, or those packs show "Payment setup coming soon".
 //
 // Rules:
 // - Only https://buy.stripe.com/... or https://checkout.stripe.com/...
@@ -13,7 +23,7 @@
 //   "Payment setup coming soon").
 // - Each Payment Link's "After payment" confirmation page MUST point at:
 //     https://primimath.com/shop-success.html?product=<product id>
-//   e.g. https://primimath.com/shop-success.html?product=drill-amc8-number-theory
+//   e.g. https://primimath.com/shop-success.html?product=drill-amc8-geometry-v2
 //   That page checks the purchase and shows the download.
 // - A product with no entry here cannot be bought: its Buy button shows
 //   "Payment setup coming soon" and no charge can happen.
@@ -22,20 +32,12 @@
 // - Do NOT commit shop-payment-links.json (it is git-ignored). Only this
 //   example file is committed.
 {
-  "drill-amc8-number-theory": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "drill-amc8-number-theory-v2": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "drill-amc8-counting-probability": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "drill-amc8-algebra": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "drill-amc8-geometry": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "drill-amc8-geometry-v2": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "drill-amc10-number-theory": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "drill-amc10-counting-probability": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "drill-amc10-algebra": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "drill-amc10-geometry": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "poster-multiplication-tables": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "poster-competition-formulas": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "poster-euclid": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "poster-gauss": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "poster-euler": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "poster-ada-lovelace": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "poster-ramanujan": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "poster-maryam-mirzakhani": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK"
+  "drill-amc10-geometry-v2": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK"
 }

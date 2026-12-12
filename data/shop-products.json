@@ -13,6 +13,22 @@
       "id": "drill-amc8-number-theory",
       "level": "AMC 8",
       "priceCents": 499,
+      "retired": true,
+      "title": "AMC 8 Number Theory Drill"
+    },
+    {
+      "category": "drill",
+      "description": "Divisors, primes, remainders, digits, and bases. 50 problems that climb from upper-middle AMC 8 difficulty to the hardest problems on the test. Worked solutions and answer key included.",
+      "files": [
+        {
+          "file": "amc8-hard-drill-number-theory-v2.pdf",
+          "key": "pack",
+          "label": "Drill pack (PDF)"
+        }
+      ],
+      "id": "drill-amc8-number-theory-v2",
+      "level": "AMC 8",
+      "priceCents": 499,
       "title": "AMC 8 Number Theory Drill"
     },
     {
@@ -56,6 +72,22 @@
         }
       ],
       "id": "drill-amc8-geometry",
+      "level": "AMC 8",
+      "priceCents": 499,
+      "retired": true,
+      "title": "AMC 8 Geometry Drill"
+    },
+    {
+      "category": "drill",
+      "description": "Angles, area, the Pythagorean theorem, circles, similar triangles, coordinates, and 3D solids. 50 problems that climb from upper-middle AMC 8 difficulty to the hardest problems on the test. Worked solutions and answer key included.",
+      "files": [
+        {
+          "file": "amc8-hard-drill-geometry-v2.pdf",
+          "key": "pack",
+          "label": "Drill pack (PDF)"
+        }
+      ],
+      "id": "drill-amc8-geometry-v2",
       "level": "AMC 8",
       "priceCents": 499,
       "title": "AMC 8 Geometry Drill"
@@ -116,6 +148,22 @@
         }
       ],
       "id": "drill-amc10-geometry",
+      "level": "AMC 10",
+      "priceCents": 499,
+      "retired": true,
+      "title": "AMC 10 Geometry Drill"
+    },
+    {
+      "category": "drill",
+      "description": "Similar triangles, power of a point, Heron and Stewart, cyclic quadrilaterals, coordinates, 3D solids, and area chasing. 50 problems from the middle of the AMC 10 up to early AIME. Worked solutions and answer key included.",
+      "files": [
+        {
+          "file": "amc10-hard-drill-geometry-v2.pdf",
+          "key": "pack",
+          "label": "Drill pack (PDF)"
+        }
+      ],
+      "id": "drill-amc10-geometry-v2",
       "level": "AMC 10",
       "priceCents": 499,
       "title": "AMC 10 Geometry Drill"
