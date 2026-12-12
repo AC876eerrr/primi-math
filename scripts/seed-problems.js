@@ -8,8 +8,8 @@
 // File format (Nov 29, 2026 — two divisions, NOT per grade):
 //   {"contestDate": "2027-01-16",
 //    "divisions": {
-//      "division-1": {"grades": [3,4,5], "problems": [15 entries]},
-//      "division-2": {"grades": [6,7,8], "problems": [15 entries]}}}
+//      "division-1": {"grades": [4,5,6], "problems": [15 entries]},
+//      "division-2": {"grades": [7,8], "problems": [15 entries]}}}
 // Each problem: {problemNumber 1-15, prompt, options[4], correctAnswer,
 // working}. Geometry workings may also carry a workingDiagram (an SVG
 // string) rendered under the working in reviews and score reports.
@@ -21,7 +21,7 @@ const db = require('../db');
 
 const DEFAULT_FILE = path.join(__dirname, '..', 'data', 'problems-2027-01.json');
 const DIVISION_IDS = ['division-1', 'division-2'];
-const DIVISION_GRADES = { 'division-1': [3, 4, 5], 'division-2': [6, 7, 8] };
+const DIVISION_GRADES = { 'division-1': [4, 5, 6], 'division-2': [7, 8] };
 
 // Validate a parsed problem file. Returns { ok, error } — error is a human
 // message when invalid. Rules: 30 problems, exactly 15 per division,

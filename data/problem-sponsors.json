@@ -1,0 +1,10 @@
+{
+  "_format": [
+    "Manual problem sponsors confirmed outside Stripe go in the sponsors array.",
+    "Each entry needs division (division-1 or division-2), problemNumber (1 to 15), and displayName.",
+    "Add contestKey with the contest date, such as 2027-02-20, so the sponsor only appears for that contest. Without contestKey, the entry applies to the current contest.",
+    "Example entry shape: {\"contestKey\":\"2027-02-20\",\"division\":\"division-1\",\"problemNumber\":15,\"displayName\":\"Example Sponsor\"}",
+    "Do not put the example in sponsors unless that sponsor is real and confirmed."
+  ],
+  "sponsors": []
+}

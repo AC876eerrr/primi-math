@@ -195,6 +195,168 @@ function findShopProduct(id) {
   return readShopProducts().find((p) => p.id === id) || null;
 }
 
+// ---------- prize funding support links ----------
+// Contest entry is free. Two optional Stripe Payment Links can fund
+// student prizes: SUPPORT_CHIPIN_URL for a family chip-in of any
+// amount the link allows, and SPONSOR_PROBLEM_URL for the fixed $25
+// sponsor-a-problem payment. Both links should return the payer to
+// /support-thanks.html. Only genuine Stripe checkout hosts are
+// accepted. When a variable is unset or invalid, the matching button
+// is hidden or disabled instead of sending anyone to a broken page.
+function supportPaymentUrl(envName) {
+  const value = String(process.env[envName] || '').trim();
+  return /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(value) ? value : '';
+}
+
+const PROBLEM_SPONSORS_FILE = path.join(__dirname, 'data', 'problem-sponsors.json');
+function readManualProblemSponsors() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(PROBLEM_SPONSORS_FILE, 'utf8'));
+    const list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.sponsors) ? raw.sponsors : []);
+    const out = [];
+    const seen = new Set();
+    for (const item of list) {
+      if (!item || typeof item !== 'object') continue;
+      const division = String(item.division || '').trim();
+      const problemNumber = Number(item.problemNumber != null ? item.problemNumber : item.problem);
+      const displayName = String(item.displayName || item.name || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+      const contestKey = String(item.contestKey || item.contest || '').trim();
+      const key = contestKey + ':' + division + ':' + problemNumber;
+      if (!['division-1', 'division-2'].includes(division)) continue;
+      if (!Number.isInteger(problemNumber) || problemNumber < 1 || problemNumber > 15) continue;
+      if (!displayName || seen.has(key)) continue;
+      seen.add(key);
+      out.push({ contestKey, division, problemNumber, displayName, source: 'manual' });
+    }
+    return out;
+  } catch (_) {
+    return [];
+  }
+}
+
+function manualProblemSponsor(contestKey, division, problemNumber) {
+  return readManualProblemSponsors().find(
+    (item) => (!item.contestKey || item.contestKey === contestKey)
+      && item.division === division && item.problemNumber === problemNumber
+  ) || null;
+}
+
+async function problemSponsorGrid() {
+  const contestKey = await db.getContestKey();
+  const claims = await db.getProblemSponsorClaims(contestKey);
+  const manual = readManualProblemSponsors()
+    .filter((item) => !item.contestKey || item.contestKey === contestKey);
+  const divisions = [
+    { id: 'division-1', label: 'Division 1', grades: 'Grades 4 to 6' },
+    { id: 'division-2', label: 'Division 2', grades: 'Grades 7 to 8' },
+  ];
+  return { contestKey, divisions: divisions.map((division) => ({
+    ...division,
+    problems: Array.from({ length: 15 }, (_, index) => {
+      const problemNumber = index + 1;
+      const manualSponsor = manual.find(
+        (item) => item.division === division.id && item.problemNumber === problemNumber
+      );
+      if (manualSponsor) {
+        return {
+          division: division.id,
+          problemNumber,
+          status: 'sponsored',
+          sponsorName: manualSponsor.displayName,
+        };
+      }
+      const paid = claims
+        .filter((claim) => claim.division === division.id
+          && claim.problem_number === problemNumber && claim.status === 'paid')
+        .sort((a, b) => ((a.paid_order || Number.MAX_SAFE_INTEGER) - (b.paid_order || Number.MAX_SAFE_INTEGER)) || String(a.paid_at || '').localeCompare(String(b.paid_at || '')) || a.id - b.id)[0];
+      if (paid) {
+        return {
+          division: division.id,
+          problemNumber,
+          status: 'sponsored',
+          sponsorName: paid.display_name,
+        };
+      }
+      const pending = claims.some((claim) => claim.division === division.id
+        && claim.problem_number === problemNumber && claim.status === 'pending');
+      return {
+        division: division.id,
+        problemNumber,
+        status: pending ? 'pending' : 'available',
+        sponsorName: '',
+      };
+    }),
+  })) };
+}
+
+function stripePayerEmail(session) {
+  return String(
+    (session.customer_details && session.customer_details.email)
+      || session.customer_email
+      || ''
+  ).trim();
+}
+
+// Handle a prize funding checkout before every purchase branch. A
+// chip-in or sponsor payment can never grant a mock, shop product, or
+// score report. Recording problems are logged and acknowledged so a
+// support payment cannot crash the webhook or make Stripe retry a
+// checkout that has already been paid.
+async function handleSupportCheckout(session) {
+  const successUrl = String(session.success_url || '');
+  const reference = String(session.client_reference_id || '').trim();
+  const sponsorMatch = /^sponsor-problem-(\d+)$/.exec(reference);
+  const isSupportThanks = /\/support-thanks\.html(\?|$)/.test(successUrl);
+  if (!sponsorMatch && reference !== 'chip-in' && !isSupportThanks) return null;
+  try {
+    const paymentStatus = String(session.payment_status || '').trim();
+    if (paymentStatus && !['paid', 'no_payment_required'].includes(paymentStatus)) {
+      console.log(`STRIPE WEBHOOK: support checkout not paid yet (${paymentStatus}, session ${session.id || 'unknown'}).`);
+      return { ok: true, received: true, ignored: 'support-not-paid' };
+    }
+    const amountCents = Number.isInteger(session.amount_total) ? session.amount_total : 0;
+    const currency = String(session.currency || 'usd').toLowerCase();
+    const payerEmail = stripePayerEmail(session);
+    if (sponsorMatch) {
+      const claimId = Number(sponsorMatch[1]);
+      const claim = await db.findProblemSponsorClaim(claimId);
+      let outcome = 'missing-claim';
+      if (claim) {
+        const result = await db.markProblemSponsorPaid(claimId, session.id || null, {
+          manualTaken: !!manualProblemSponsor(claim.contest_key, claim.division, claim.problem_number),
+          amountMismatch: amountCents !== 2500 || currency !== 'usd',
+        });
+        outcome = result.outcome;
+      } else {
+        console.error('STRIPE WEBHOOK: sponsor checkout for missing claim', claimId, 'session', session.id || null);
+      }
+      await db.recordDonation({
+        stripeSessionId: session.id || null,
+        kind: 'sponsor-problem',
+        amountCents,
+        currency,
+        payerEmail,
+        reference,
+      });
+      console.log(`STRIPE WEBHOOK: sponsor problem payment recorded (${outcome}, session ${session.id || 'unknown'}).`);
+      return { ok: true, received: true, support: 'sponsor-problem', outcome };
+    }
+    await db.recordDonation({
+      stripeSessionId: session.id || null,
+      kind: 'chip-in',
+      amountCents,
+      currency,
+      payerEmail,
+      reference: reference || 'chip-in',
+    });
+    console.log(`STRIPE WEBHOOK: chip-in recorded (session ${session.id || 'unknown'}).`);
+    return { ok: true, received: true, support: 'chip-in' };
+  } catch (err) {
+    console.error('STRIPE WEBHOOK: support checkout recording failed:', err && err.message ? err.message : err);
+    return { ok: true, received: true, ignored: 'support-recording-error' };
+  }
+}
+
 // ---------- config ----------
 const PORT = Number(process.env.PORT) || 3000;
 const BASE_URL = (process.env.BASE_URL || `http://localhost:${PORT}`).replace(/\/+$/, '');
@@ -489,6 +651,11 @@ async function main() {
         return res.json({ ok: true, received: true, ignored: event.type });
       }
       const session = (event.data && event.data.object) || {};
+      // ---- Prize funding (chip-in or sponsor a problem) ----
+      // Checked first so a support payment can never fall through to
+      // a mock, shop, or score report grant.
+      const supportResult = await handleSupportCheckout(session);
+      if (supportResult) return res.json(supportResult);
       // ---- Shop purchase (drill packs) ----
       // Shop checkouts land on shop-success.html?product=<id> and carry
       // the buyer's portal username in client_reference_id. Only a
@@ -633,6 +800,14 @@ async function main() {
   app.use('/api/portal/forgot-password', authLimiter);
   app.use('/api/portal/reset-password', authLimiter);
   app.use('/api/organizer/login', authLimiter);
+  const sponsorClaimLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000,
+    max: 20,
+    standardHeaders: true,
+    legacyHeaders: false,
+    handler: (req, res) => fail(res, 429, 'Too many sponsor claims. Please wait and try again.'),
+  });
+  app.use('/api/problem-sponsors/claim', sponsorClaimLimiter);
 
   // ---------- auth helpers ----------
   async function currentUser(req) {
@@ -757,10 +932,10 @@ async function main() {
     if (mo < bm || (mo === bm && d < bd)) age--;
     return age;
   }
-  // Grade g is normally age g+5 on contest day (grade 3 is about 8,
+  // Grade g is normally age g+5 on contest day (grade 4 is about 9,
   // grade 8 is about 13); allow one year either side so a young or old
   // student for their grade still passes. This is a sanity check against
-  // a high-schooler registering as a 3rd grader — grade proof at prize
+  // a high-schooler registering as a 4th grader — grade proof at prize
   // time (see grade verification) is the real enforcement.
   function gradeMatchesAge(grade, birthdate, contestDate) {
     const age = ageOnDate(birthdate, contestDate);
@@ -795,8 +970,8 @@ async function main() {
       if (studentName.length < 1 || studentName.length > 80 || nameParts.length < 2) {
         return fail(res, 400, 'Please enter your full name (first and last name), this is the name printed on your certificate.');
       }
-      if (!Number.isInteger(grade) || grade < 3 || grade > 8) {
-        return fail(res, 400, 'Grade must be a whole number from 3 to 8.');
+      if (!Number.isInteger(grade) || grade < 4 || grade > 8) {
+        return fail(res, 400, 'Primi Math is for grades 4 to 8. Grade must be a whole number from 4 to 8.');
       }
       if (!EMAIL_RE.test(parentEmail)) {
         return fail(res, 400, 'Parent email: please enter a valid email address.');
@@ -806,7 +981,7 @@ async function main() {
       }
       const contestDate = await db.getContestKey();
       if (!gradeMatchesAge(grade, birthdate, contestDate)) {
-        return fail(res, 400, 'That grade does not match the birthdate, please check both. (Grade 3 is about age 8, grade 8 is about age 13 on contest day.)');
+        return fail(res, 400, 'That grade does not match the birthdate, please check both. (Grade 4 is about age 9, grade 8 is about age 13 on contest day.)');
       }
       if (school.length < 1 || school.length > 120) {
         return fail(res, 400, 'School: please enter your school name (homeschoolers can type "Homeschool").');
@@ -828,14 +1003,14 @@ async function main() {
       }
       try {
         const hash = await bcrypt.hash(password, 10);
-        // Grade maps to a division: grades 3-5 -> Division 1, 6-8 -> Division 2.
+        // Grade maps to a division: grades 4-6 -> Division 1, 7-8 -> Division 2.
         const division = db.divisionForGrade(grade);
         const user = await db.createUser(studentName, grade, division, parentEmail, birthdate, school, country, state, username, hash);
         await db.registerForContest(user.id, contestDate);
         // Emails are best-effort: registration succeeds even if mail is
         // down or not configured yet — the parent can ask for a new
         // confirmation link from the portal (resend-confirmation).
-        const divisionLabel = division === 'division-1' ? 'Division 1 (Grades 3 to 5)' : 'Division 2 (Grades 6 to 8)';
+        const divisionLabel = division === 'division-1' ? 'Division 1 (Grades 4 to 6)' : 'Division 2 (Grades 7 to 8)';
         const confirmToken = await db.createEmailToken(user.id, 'parent-confirm', 24);
         const confirmUrl = email.baseUrl() + '/confirm-email.html?token=' + confirmToken;
         email.sendMail({
@@ -2254,6 +2429,87 @@ async function main() {
     })
   );
 
+  // ---------- prize funding (optional chip-in and sponsor a problem) ----------
+  // Contest entry is free. These endpoints only expose optional ways
+  // to fund student prizes. The sponsor grid never includes problem
+  // text, sponsor email addresses, or claim details.
+  app.get('/api/support/config', (req, res) => {
+    const chipInBase = supportPaymentUrl('SUPPORT_CHIPIN_URL');
+    const chipInUrl = chipInBase
+      ? chipInBase + (chipInBase.includes('?') ? '&' : '?') + 'client_reference_id=chip-in'
+      : null;
+    res.json({
+      ok: true,
+      chipInUrl,
+      sponsorProblemReady: Boolean(supportPaymentUrl('SPONSOR_PROBLEM_URL')),
+      sponsorProblemPriceCents: 2500,
+    });
+  });
+
+  app.get(
+    '/api/problem-sponsors',
+    ah(async (req, res) => {
+      res.json({
+        ok: true,
+        priceCents: 2500,
+        paymentReady: Boolean(supportPaymentUrl('SPONSOR_PROBLEM_URL')),
+        ...(await problemSponsorGrid()),
+      });
+    })
+  );
+
+  app.post(
+    '/api/problem-sponsors/claim',
+    ah(async (req, res) => {
+      const sponsorUrl = supportPaymentUrl('SPONSOR_PROBLEM_URL');
+      if (!sponsorUrl) {
+        return fail(res, 503, 'Sponsor a problem is coming soon. Please check back shortly.');
+      }
+      const body = req.body || {};
+      const division = String(body.division || '').trim();
+      const problemNumber = Number(body.problemNumber);
+      const displayName = String(body.displayName || '').replace(/\s+/g, ' ').trim();
+      const email = String(body.email || '').trim().toLowerCase();
+      if (!['division-1', 'division-2'].includes(division)
+        || !Number.isInteger(problemNumber) || problemNumber < 1 || problemNumber > 15) {
+        return fail(res, 400, 'Choose a Division 1 or Division 2 problem from 1 to 15.');
+      }
+      if (displayName.length < 2 || displayName.length > 60) {
+        return fail(res, 400, 'Enter the sponsor name exactly as it should appear, up to 60 characters.');
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+        return fail(res, 400, 'Enter a valid email address.');
+      }
+      const contestKey = await db.getContestKey();
+      if (manualProblemSponsor(contestKey, division, problemNumber)
+        || await db.findPaidProblemSponsorClaim(contestKey, division, problemNumber)) {
+        return fail(res, 409, 'That problem already has a sponsor. Please choose another problem.');
+      }
+      let claim = await db.findPendingProblemSponsorClaim(contestKey, division, problemNumber);
+      if (claim && claim.email !== email) {
+        return fail(res, 409, 'Someone has a pending claim on that problem. Please choose another problem or check back after 24 hours.');
+      }
+      if (!claim) {
+        try {
+          claim = await db.createProblemSponsorClaim(contestKey, division, problemNumber, displayName, email);
+        } catch (err) {
+          const raced = await db.findPendingProblemSponsorClaim(contestKey, division, problemNumber);
+          if (raced && raced.email === email) claim = raced;
+          else if (raced) return fail(res, 409, 'Someone has a pending claim on that problem. Please choose another problem or check back after 24 hours.');
+          else throw err;
+        }
+      }
+      const sep = sponsorUrl.includes('?') ? '&' : '?';
+      res.json({
+        ok: true,
+        claimId: claim.id,
+        division,
+        problemNumber,
+        redirectUrl: sponsorUrl + sep + 'client_reference_id=' + encodeURIComponent('sponsor-problem-' + claim.id),
+      });
+    })
+  );
+
   // ---------- shop (paid PDFs: drill packs) ----------
   // The shop sells files, not tests: buying a product grants permanent
   // download access to its files. Same pattern as the mock tests: the
@@ -2659,7 +2915,7 @@ async function main() {
        WHERE t.submitted_at IS NOT NULL
          AND t.prize_disqualified = 0
          AND (s.division = ? OR (s.division IS NULL AND
-              CASE WHEN s.grade <= 5 THEN 'division-1' ELSE 'division-2' END = ?))
+              CASE WHEN s.grade <= 6 THEN 'division-1' ELSE 'division-2' END = ?))
        ORDER BY t.score DESC, t.elapsed_seconds ASC`,
       [division, division]
     );
@@ -2914,6 +3170,53 @@ async function main() {
   });
 
   app.get(
+    '/api/organizer/prize-funding',
+    requireOrganizer,
+    ah(async (req, res) => {
+      const [claims, donations] = await Promise.all([
+        db.getProblemSponsorClaims(),
+        db.getDonations(),
+      ]);
+      const totals = {};
+      for (const donation of donations) {
+        const key = donation.kind + ':' + donation.currency;
+        if (!totals[key]) totals[key] = { kind: donation.kind, currency: donation.currency, amountCents: 0, count: 0 };
+        totals[key].amountCents += Number(donation.amount_cents) || 0;
+        totals[key].count += 1;
+      }
+      res.json({
+        ok: true,
+        chipInReady: Boolean(supportPaymentUrl('SUPPORT_CHIPIN_URL')),
+        sponsorProblemReady: Boolean(supportPaymentUrl('SPONSOR_PROBLEM_URL')),
+        manualSponsors: readManualProblemSponsors(),
+        totals: Object.values(totals),
+        claims: claims.map((claim) => ({
+          id: claim.id,
+          contestKey: claim.contest_key,
+          division: claim.division,
+          problemNumber: claim.problem_number,
+          displayName: claim.display_name,
+          email: claim.email,
+          status: claim.status,
+          needsAttention: Boolean(claim.needs_attention),
+          attentionNote: claim.attention_note || '',
+          createdAt: claim.created_at,
+          paidAt: claim.paid_at,
+        })),
+        donations: donations.map((donation) => ({
+          id: donation.id,
+          kind: donation.kind,
+          amountCents: donation.amount_cents,
+          currency: donation.currency,
+          payerEmail: donation.payer_email,
+          reference: donation.reference,
+          createdAt: donation.created_at,
+        })),
+      });
+    })
+  );
+
+  app.get(
     '/api/organizer/signups',
     requireOrganizer,
     ah(async (req, res) => {
@@ -2956,7 +3259,7 @@ async function main() {
         countsByDivision: db.DIVISIONS.map((d) => ({
           division: d.id, grades: d.grades, label: d.label, count: counts[d.id] || 0,
         })),
-        countsByGrade: [3, 4, 5, 6, 7, 8].map((g) => ({ grade: g, count: countsByGrade[g] || 0 })),
+        countsByGrade: [4, 5, 6, 7, 8].map((g) => ({ grade: g, count: countsByGrade[g] || 0 })),
         signups: entries.map((s) => {
           const sess = sessionBySignup.get(s.id);
           const division = s.division || db.divisionForGrade(s.grade);
@@ -3487,8 +3790,8 @@ async function main() {
       for (const r of recipients) {
         const token = await db.createReminderUnsubscribeToken(r.email);
         const unsubscribeUrl = email.baseUrl() + '/api/reminders/unsubscribe?token=' + token;
-        const divisionLabel = r.division === 'division-1' ? 'Division 1 (grades 3 to 5)'
-          : r.division === 'division-2' ? 'Division 2 (grades 6 to 8)' : '';
+        const divisionLabel = r.division === 'division-1' ? 'Division 1 (grades 4 to 6)'
+          : r.division === 'division-2' ? 'Division 2 (grades 7 to 8)' : '';
         const built = email.reminderEmail({
           type,
           divisionLabel,

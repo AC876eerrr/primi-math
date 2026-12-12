@@ -6,8 +6,8 @@
 //
 // The shop sells 20 division mock tests at $2.99 each (10 per division)
 // plus TWO $25 bundles, one per division — 22 Payment Links in total:
-//   - 20 x $2.99, one per test: d1-m1 … d1-m10 (Division 1, grades 3-5),
-//     d2-m1 … d2-m10 (Division 2, grades 6-8)
+//   - 20 x $2.99, one per test: d1-m1 … d1-m10 (Division 1, grades 4-6),
+//     d2-m1 … d2-m10 (Division 2, grades 7-8)
 //   - 2 x $25.00, the bundles: "bundle-d1" (all 10 Division 1 tests),
 //     "bundle-d2" (all 10 Division 2 tests)
 //

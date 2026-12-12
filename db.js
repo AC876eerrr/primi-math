@@ -133,7 +133,7 @@ const SCHEMA = [
     unsubscribed_at TEXT
   )`,
   // Contest problems are PER DIVISION (2 divisions x 15 problems):
-  // division-1 = grades 3-5, division-2 = grades 6-8. Uniqueness is on
+  // division-1 = grades 4-6, division-2 = grades 7-8. Uniqueness is on
   // (division, problem_number). The old per-grade table (grade 3-8) was
   // superseded Nov 29, 2026; ensureReady() drops and recreates it.
   `CREATE TABLE IF NOT EXISTS problems (
@@ -172,8 +172,8 @@ const SCHEMA = [
   // buyer can still log in to use it. Purchases and sessions are keyed
   // by username (unique, stable) with signup_id (a users.id) kept for
   // reference.
-  // 20 mock tests: 10 per division (division-1 = grades 3-5,
-  // division-2 = grades 6-8), ids d1-m1..d1-m10, d2-m1..d2-m10.
+  // 20 mock tests: 10 per division (division-1 = grades 4-6,
+  // division-2 = grades 7-8), ids d1-m1..d1-m10, d2-m1..d2-m10.
   // The $25 division bundles ("bundle-d1" = all 10 Division 1 tests,
   // "bundle-d2" = all 10 Division 2 tests) are NOT rows here — they are
   // recorded in mock_purchases only (see recordBundlePurchase).
@@ -244,6 +244,46 @@ const SCHEMA = [
     purchased_at TEXT NOT NULL DEFAULT (datetime('now')),
     UNIQUE (username, product_id)
   )`,
+  // ---- Prize funding: chip-ins and sponsor-a-problem (Dec 11, 2026) ----
+  // Contest entry stays free. Families may optionally chip in toward
+  // student prizes, and a sponsor may claim one contest problem for
+  // $25. Stripe payments for either kind are recorded in donations by
+  // the webhook only. A sponsor claim starts pending, becomes paid
+  // only when the webhook confirms checkout, and expires after 24
+  // hours if unpaid. If two people somehow pay for one problem, the
+  // first paid claim is the public sponsor and the later paid claim
+  // is kept with needs_attention set for the organizer to resolve.
+  // Rollover never touches either table.
+  `CREATE TABLE IF NOT EXISTS donations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    stripe_session_id TEXT UNIQUE,
+    kind TEXT NOT NULL,
+    amount_cents INTEGER NOT NULL DEFAULT 0,
+    currency TEXT NOT NULL DEFAULT 'usd',
+    payer_email TEXT NOT NULL DEFAULT '',
+    reference TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_donations_kind_created ON donations(kind, created_at)`,
+  `CREATE TABLE IF NOT EXISTS problem_sponsors (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    contest_key TEXT NOT NULL DEFAULT '',
+    division TEXT NOT NULL,
+    problem_number INTEGER NOT NULL,
+    display_name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'pending',
+    stripe_session_id TEXT,
+    needs_attention INTEGER NOT NULL DEFAULT 0,
+    attention_note TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    paid_at TEXT,
+    paid_order INTEGER
+  )`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS idx_problem_sponsors_one_pending
+     ON problem_sponsors(contest_key, division, problem_number) WHERE status = 'pending'`,
+  `CREATE INDEX IF NOT EXISTS idx_problem_sponsors_problem
+     ON problem_sponsors(contest_key, division, problem_number, status, paid_order, paid_at, id)`,
   `CREATE TABLE IF NOT EXISTS mock_sessions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     signup_id INTEGER,
@@ -653,7 +693,7 @@ async function ensureReady() {
       if (signupCols.length) {
         const divisionExpr = signupCols.includes('division')
           ? 'division'
-          : "CASE WHEN grade <= 5 THEN 'division-1' ELSE 'division-2' END";
+          : "CASE WHEN grade <= 6 THEN 'division-1' ELSE 'division-2' END";
         await client.execute(
           `INSERT OR IGNORE INTO users (username, password_hash, student_name, grade, division, parent_email, student_email, created_at)
            SELECT username, password_hash, student_name, grade, ${divisionExpr}, email, '', created_at FROM signups`
@@ -1074,10 +1114,11 @@ async function getContestKey() {
 }
 
 // ---- divisions ----
-// Division 1 = grades 3-5, Division 2 = grades 6-8 (Nov 29, 2026).
+// Division 1 = grades 4-6, Division 2 = grades 7-8 (changed Dec 11, 2026;
+// was grades 3-5 and 6-8). Grade 3 is not eligible.
 const DIVISIONS = [
-  { id: 'division-1', grades: [3, 4, 5], label: 'Division 1' },
-  { id: 'division-2', grades: [6, 7, 8], label: 'Division 2' },
+  { id: 'division-1', grades: [4, 5, 6], label: 'Division 1' },
+  { id: 'division-2', grades: [7, 8], label: 'Division 2' },
 ];
 // Two $25 bundles, one per division: each grants all 10 mock tests in
 // that division only (Nov 29, 2026 — Anderson: $25 for 10 tests).
@@ -1097,7 +1138,7 @@ function bundleIdForDivision(division) {
   return b ? b.id : null;
 }
 function divisionForGrade(grade) {
-  return Number(grade) <= 5 ? 'division-1' : 'division-2';
+  return Number(grade) <= 6 ? 'division-1' : 'division-2';
 }
 function divisionGrades(division) {
   const d = DIVISIONS.find((x) => x.id === division);
@@ -2181,7 +2222,7 @@ async function getSubmittedContestSessions(division) {
      JOIN users s ON s.id = t.signup_id
      WHERE t.submitted_at IS NOT NULL
        AND (s.division = ? OR (s.division IS NULL AND
-            CASE WHEN s.grade <= 5 THEN 'division-1' ELSE 'division-2' END = ?))`,
+            CASE WHEN s.grade <= 6 THEN 'division-1' ELSE 'division-2' END = ?))`,
     [division, division]
   );
 }
@@ -2192,6 +2233,145 @@ async function getSubmittedMockSessions(mockTestId, version) {
      FROM mock_sessions WHERE mock_test_id = ? AND version = ? AND submitted_at IS NOT NULL`,
     [mockTestId, version]
   );
+}
+
+// ---- Prize funding donations and problem sponsors (Dec 11, 2026) ----
+// Donations are written only by the verified Stripe webhook. The
+// Stripe session id is unique, so a webhook retry records one row.
+async function recordDonation({ stripeSessionId, kind, amountCents, currency, payerEmail, reference }) {
+  await run(
+    `INSERT INTO donations
+       (stripe_session_id, kind, amount_cents, currency, payer_email, reference)
+     VALUES (?, ?, ?, ?, ?, ?)
+     ON CONFLICT(stripe_session_id) DO NOTHING`,
+    [
+      stripeSessionId || null,
+      String(kind || 'chip-in'),
+      Number.isInteger(amountCents) ? amountCents : 0,
+      String(currency || 'usd').toLowerCase(),
+      String(payerEmail || ''),
+      String(reference || ''),
+    ]
+  );
+  if (!stripeSessionId) return null;
+  return (await getOne('SELECT * FROM donations WHERE stripe_session_id = ?', [stripeSessionId])) || null;
+}
+
+async function getDonations() {
+  return getAll('SELECT * FROM donations ORDER BY created_at DESC, id DESC');
+}
+
+// Pending sponsor claims hold a problem for 24 hours. Expiry is lazy:
+// every public read, claim attempt, organizer read, and webhook mark
+// first flips stale pending rows to expired.
+async function expireProblemSponsorClaims() {
+  await run(
+    `UPDATE problem_sponsors
+        SET status = 'expired'
+      WHERE status = 'pending'
+        AND datetime(created_at) <= datetime('now', '-24 hours')`
+  );
+}
+
+async function getProblemSponsorClaims(contestKey) {
+  await expireProblemSponsorClaims();
+  if (contestKey) {
+    return getAll(
+      `SELECT * FROM problem_sponsors
+        WHERE contest_key = ?
+        ORDER BY division ASC, problem_number ASC, created_at ASC, id ASC`,
+      [contestKey]
+    );
+  }
+  return getAll(
+    `SELECT * FROM problem_sponsors
+      ORDER BY contest_key ASC, division ASC, problem_number ASC, created_at ASC, id ASC`
+  );
+}
+
+async function findProblemSponsorClaim(id) {
+  return (await getOne('SELECT * FROM problem_sponsors WHERE id = ?', [id])) || null;
+}
+
+async function findPendingProblemSponsorClaim(contestKey, division, problemNumber) {
+  await expireProblemSponsorClaims();
+  return (await getOne(
+    `SELECT * FROM problem_sponsors
+      WHERE contest_key = ? AND division = ? AND problem_number = ? AND status = 'pending'
+      ORDER BY created_at ASC, id ASC LIMIT 1`,
+    [contestKey, division, problemNumber]
+  )) || null;
+}
+
+async function findPaidProblemSponsorClaim(contestKey, division, problemNumber) {
+  return (await getOne(
+    `SELECT * FROM problem_sponsors
+      WHERE contest_key = ? AND division = ? AND problem_number = ? AND status = 'paid'
+      ORDER BY paid_order ASC, paid_at ASC, id ASC LIMIT 1`,
+    [contestKey, division, problemNumber]
+  )) || null;
+}
+
+async function createProblemSponsorClaim(contestKey, division, problemNumber, displayName, email) {
+  await expireProblemSponsorClaims();
+  const result = await run(
+    `INSERT INTO problem_sponsors (contest_key, division, problem_number, display_name, email)
+     VALUES (?, ?, ?, ?, ?)`,
+    [contestKey, division, problemNumber, displayName, email]
+  );
+  const id = Number(result && result.lastInsertRowid);
+  return findProblemSponsorClaim(id);
+}
+
+// Mark one claim paid from a verified Stripe checkout. The first paid
+// claim for a problem is the public sponsor. A later paid claim for
+// the same problem, or a paid claim for a manually sponsored problem,
+// stays paid but is flagged for the organizer. Nothing is refunded
+// automatically. Replaying the same Stripe session is a no-op.
+async function markProblemSponsorPaid(claimId, stripeSessionId, options) {
+  const opts = options || {};
+  await expireProblemSponsorClaims();
+  const claim = await findProblemSponsorClaim(claimId);
+  if (!claim) return { claim: null, outcome: 'missing' };
+  if (claim.status === 'paid' && claim.stripe_session_id === stripeSessionId) {
+    return { claim, outcome: 'already-paid' };
+  }
+  if (claim.status === 'paid') {
+    await run(
+      `UPDATE problem_sponsors
+          SET needs_attention = 1,
+              attention_note = 'Another Stripe checkout paid this already paid claim. Check Stripe before resolving.'
+        WHERE id = ?`,
+      [claim.id]
+    );
+    return { claim: await findProblemSponsorClaim(claim.id), outcome: 'duplicate-checkout' };
+  }
+  const firstPaid = await findPaidProblemSponsorClaim(claim.contest_key, claim.division, claim.problem_number);
+  const notes = [];
+  if (firstPaid && firstPaid.id !== claim.id) {
+    notes.push('Another sponsor already paid for this problem. The first paid sponsor stays public. Contact this payer to move the sponsorship or refund it in Stripe.');
+  }
+  if (opts.manualTaken) {
+    notes.push('This problem already has a manually recorded sponsor. The manual sponsor stays public. Contact this payer to move the sponsorship or refund it in Stripe.');
+  }
+  if (opts.amountMismatch) {
+    notes.push('Stripe amount was not the expected $25. Check the payment in Stripe.');
+  }
+  await run(
+    `UPDATE problem_sponsors
+        SET status = 'paid',
+            stripe_session_id = ?,
+            paid_at = strftime('%Y-%m-%d %H:%M:%f', 'now'),
+            paid_order = (SELECT COALESCE(MAX(paid_order), 0) + 1 FROM problem_sponsors),
+            needs_attention = ?,
+            attention_note = ?
+      WHERE id = ?`,
+    [stripeSessionId || null, notes.length ? 1 : 0, notes.join(' '), claim.id]
+  );
+  return {
+    claim: await findProblemSponsorClaim(claim.id),
+    outcome: notes.length ? 'paid-needs-attention' : 'paid',
+  };
 }
 
 // ---- sessions (used by the express-session store) ----
@@ -2340,6 +2520,15 @@ module.exports = {
   setActiveThemeForUser,
   recordXpGrant,
   getXpGrants,
+  recordDonation,
+  getDonations,
+  expireProblemSponsorClaims,
+  getProblemSponsorClaims,
+  findProblemSponsorClaim,
+  findPendingProblemSponsorClaim,
+  findPaidProblemSponsorClaim,
+  createProblemSponsorClaim,
+  markProblemSponsorPaid,
   getSession,
   setSession,
   touchSession,

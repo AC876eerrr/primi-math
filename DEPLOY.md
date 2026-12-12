@@ -23,7 +23,7 @@ You will create free accounts along the way: **GitHub** (holds the code),
 card anywhere.
 
 > The January contest is already ready: all 30 problems for Jan 16, 2027
-> (15 per division — Division 1 for grades 3–5, Division 2 for grades 6–8)
+> (15 per division — Division 1 for grades 4–6, Division 2 for grades 7–8)
 > are in `data/problems-2027-01.json` and load automatically on the first
 > boot. Nothing to do for January.
 

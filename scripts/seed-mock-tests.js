@@ -10,7 +10,7 @@
 // (see scripts/rollover.js).
 //
 // File format (Nov 29, 2026 — per division, NOT per grade):
-//   {"division": "division-1", "grades": [3,4,5],
+//   {"division": "division-1", "grades": [4,5,6],
 //    "tests": [{"testNumber": 1, "title": "Division 1 Mock Test 1",
 //               "problems": [15 entries with working]}]}
 // The 2027-02 files also carry a "hint" (one-line nudge, never the
@@ -28,7 +28,7 @@ const db = require('../db');
 const MOCK_DIR = path.join(__dirname, '..', 'data', 'mock-tests');
 const MOCK_PRICE_CENTS = 299;
 const DIVISION_FILES = ['division-1.json', 'division-2.json'];
-const DIVISION_GRADES = { 'division-1': [3, 4, 5], 'division-2': [6, 7, 8] };
+const DIVISION_GRADES = { 'division-1': [4, 5, 6], 'division-2': [7, 8] };
 const CURRENT_VERSION_FILE = path.join(MOCK_DIR, 'current-version.json');
 const DEFAULT_VERSION = '2026-12';
 
