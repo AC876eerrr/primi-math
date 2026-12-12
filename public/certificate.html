@@ -21,10 +21,11 @@
     certificateType + place fields; to change top-3 wording or styling,
     edit the TIERS block in the script below and the .cert--* CSS rules.
 
-  SPONSOR CREDIT: the certificate carries "Sponsored by AoPS" with the
-  official AoPS logo (self-hosted at /aops-logo.svg, downloaded from
-  artofproblemsolving.com). The site launch waits on sponsor agreement;
-  nothing about that changes this page.
+  SPONSOR CREDIT: the certificate carries "Sponsored by AoPS and
+  Brilliant" with both sponsor logos (self-hosted at /aops-logo.svg and
+  /brilliant-logo.png). Brilliant agreed Dec 12, 2026 to sponsor
+  first-place division champions with free 6-month Brilliant Premium
+  subscriptions and to be listed with its logo linking to brilliant.org.
 
   SIGNATURE: the page looks for /signature.png first. To use Anderson's
   real scanned signature, drop the image at public/signature.png and it
@@ -149,7 +150,8 @@
   .sig-caption{font-size:.85rem;color:#5A6B84;line-height:1.5}
   .sig-caption strong{color:var(--navy-ink)}
   .cert-sponsor{margin-top:40px;font-size:.82rem;letter-spacing:.24em;text-transform:uppercase;color:#5A6B84}
-  .cert-sponsor-logo{display:block;margin:14px auto 0;height:44px;width:auto}
+  .cert-sponsor-logos{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap;margin-top:14px}
+  .cert-sponsor-logo{display:block;height:44px;width:auto}
   .cert-note{
     max-width:640px;margin:22px auto 0;text-align:center;color:var(--muted);font-size:.9rem;
   }
@@ -202,8 +204,8 @@
         <div class="sig-caption">Date of contest</div>
       </div>
     </div>
-    <p class="cert-sponsor">Sponsored by AoPS</p>
-    <img class="cert-sponsor-logo" src="/aops-logo.svg" alt="Art of Problem Solving logo">
+    <p class="cert-sponsor">Sponsored by AoPS and Brilliant</p>
+    <div class="cert-sponsor-logos"><img class="cert-sponsor-logo" src="/aops-logo.svg" alt="Art of Problem Solving logo"><img class="cert-sponsor-logo" src="/brilliant-logo.png" alt="Brilliant logo"></div>
   </div>
 
   <p class="cert-note" id="cert-note"></p>
