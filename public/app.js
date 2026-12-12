@@ -1,5 +1,5 @@
 'use strict';
-/* Primi Math — landing page, testing portal, organizer panel.
+/* Primi Math, landing page, testing portal, organizer panel.
    All contest data comes from /api. Dates are formatted from the API
    response or computed with the 3rd-Saturday Feb/Aug/Nov quarterly rule. */
 
@@ -1658,7 +1658,7 @@ async function logCheat(type, detail) {
 // So visibility/blur events are held for a short grace window
 // (CHEAT_GRACE_MS) and cancelled if the page unloads (pagehide/
 // beforeunload) inside that window. A real tab switch or focus loss has
-// no unload after it, so it still logs — just 1s later.
+// no unload after it, so it still logs, just 1s later.
 const CHEAT_GRACE_MS = 1000;
 let cheatTimers = {};
 let pageUnloading = false;
@@ -1762,7 +1762,7 @@ function mockCardHtml(t, loggedIn, bundleExpiries, topVersionMonth) {
      the field yet, the old owned flag means the same thing. */
   const ownedCurrent = t.ownedCurrent != null ? !!t.ownedCurrent : !!t.owned;
   const vm = versionMonthOf(t, topVersionMonth);
-  const buyLabel = vm ? 'Buy ' + vm + ' set - ' + price : 'Buy: ' + price;
+  const buyLabel = vm ? 'Buy ' + vm + ' set: ' + price : 'Buy: ' + price;
   const olderNote = (!ownedCurrent && t.olderVersion) ? olderVersionNote(t.olderVersion) : '';
   let action = '';
   if (ownedCurrent) {
@@ -1790,13 +1790,13 @@ function bundleCardHtml(bundle, loggedIn, topVersionMonth) {
      flag when the server has not added the new field yet. */
   const ownedCurrent = bundle.ownedCurrent != null ? !!bundle.ownedCurrent : !!bundle.owned;
   const vm = versionMonthOf(bundle, topVersionMonth);
-  const buyLabel = vm ? 'Buy ' + vm + ' bundle - ' + price : 'Buy bundle: ' + price;
+  const buyLabel = vm ? 'Buy ' + vm + ' bundle: ' + price : 'Buy bundle: ' + price;
   const olderNote = (!ownedCurrent && bundle.olderVersion)
     ? olderVersionNote(bundle.olderVersion, bundle.bundleExpiresAt || bundle.expiresAt, true) : '';
   let action = '';
   if (ownedCurrent) {
     const exp = bundle.bundleExpiresAt || bundle.expiresAt;
-    action = '<span class="mock-meta">You own all 10 mock tests in this division.' + (exp ? ' <span class="mock-expiry">Bundle access until ' + esc(fmtAccessDate(exp)) + '</span>' : '') + '</span>';
+    action = '<span class="mock-meta">You own all ' + (bundle.testCount || 10) + ' mock tests in this bundle.' + (exp ? ' <span class="mock-expiry">Bundle access until ' + esc(fmtAccessDate(exp)) + '</span>' : '') + '</span>';
   } else if (!loggedIn) {
     action = '<button type="button" class="btn ghost small" data-mock-signin="1">Sign in to buy</button>';
   } else if (!bundle.paymentReady) {
@@ -1805,7 +1805,7 @@ function bundleCardHtml(bundle, loggedIn, topVersionMonth) {
     action = '<button type="button" class="btn small" data-mock-buy="' + esc(bundle.id) + '">' + esc(buyLabel) + '</button>';
   }
   return '<div class="div-tile mock-card"><span class="grade-tag">Best value</span><h3>' + esc(bundle.title) + '</h3>'
-    + '<div class="mock-meta">All 10 mock tests in this division · 15 problems · 30 minutes each</div>'
+    + '<div class="mock-meta">All ' + (bundle.testCount || 10) + ' mock tests' + (bundle.id === 'bundle-all' ? ' in both divisions' : ' in this division') + ' · 15 problems · 30 minutes each</div>'
     + (olderNote ? '<div class="mock-meta">' + olderNote + '</div>' : '')
     + '<div class="mock-price">' + price + ' <span class="muted small">($2.99 each separately)</span></div>'
     + '<div class="mock-action">' + action + '</div></div>';
@@ -1826,7 +1826,7 @@ async function loadMockShop() {
     const byDivision = {};
     tests.forEach((t) => { (byDivision[t.division] = byDivision[t.division] || []).push(t); });
     grid.innerHTML = '';
-    // Bundle cards first — one $25 bundle per division (all 10 tests).
+    // Bundle cards first, one $25 bundle per division (all 10 tests).
     const bundles = (data && data.bundles) || [];
     const bundleExpiries = {};
     bundles.forEach((b) => {
@@ -1836,7 +1836,7 @@ async function loadMockShop() {
     if (bundles.length) {
       const bundleWrap = document.createElement('div');
       bundleWrap.className = 'shop-grade';
-      bundleWrap.innerHTML = '<h3>Bundles: $25 per division</h3><div class="div-grid">' + bundles.map((b) => bundleCardHtml(b, loggedIn, data.versionMonth)).join('') + '</div>';
+      bundleWrap.innerHTML = '<h3>Bundles: $25 per division, or $39.99 for both divisions</h3><div class="div-grid">' + bundles.map((b) => bundleCardHtml(b, loggedIn, data.versionMonth)).join('') + '</div>';
       grid.appendChild(bundleWrap);
     }
     [['division-1', 'Division 1, Grades 4 to 6'], ['division-2', 'Division 2, Grades 7 to 8']].forEach(([div, heading]) => {
@@ -2720,12 +2720,117 @@ async function handleSponsorClaimSubmit(event) {
 function initPrizeFunding() {
   loadSupportConfig();
   loadSponsorGrid();
+  loadPotwSponsorGrid();
   on('sponsor-claim-form', 'submit', handleSponsorClaimSubmit);
   on('sponsor-claim-cancel', 'click', () => {
     selectedSponsorProblem = null;
     const form = $('#sponsor-claim-form');
     if (form) form.classList.add('hidden');
   });
+  on('potw-sponsor-claim-form', 'submit', handlePotwSponsorClaimSubmit);
+  on('potw-sponsor-claim-cancel', 'click', () => {
+    selectedPotwSponsorWeek = null;
+    const form = $('#potw-sponsor-claim-form');
+    if (form) form.classList.add('hidden');
+  });
+}
+
+/* ---------- sponsor the Problem of the Week ($50 per week) ---------- */
+let selectedPotwSponsorWeek = null;
+
+async function loadPotwSponsorGrid() {
+  const holder = $('#potw-sponsor-grid');
+  if (!holder) return;
+  try {
+    const { data } = await api('/api/potw-sponsors');
+    if (!data || !data.ok) throw new Error('potw sponsor grid failed');
+    const comingSoon = $('#potw-sponsor-coming-soon');
+    if (comingSoon) comingSoon.classList.toggle('hidden', !!data.paymentReady);
+    holder.innerHTML = '';
+    const grid = document.createElement('div');
+    grid.className = 'sponsor-grid';
+    (data.weeks || []).forEach((week, index) => {
+      const card = document.createElement('div');
+      card.className = 'sponsor-card ' + week.status;
+      const num = document.createElement('div');
+      num.className = 'sponsor-problem-num';
+      num.textContent = (index === 0 ? 'This week, week of ' : 'Week of ') + fmtLong(week.weekStart);
+      card.appendChild(num);
+      const status = document.createElement('div');
+      status.className = week.status === 'sponsored' ? 'sponsor-name' : 'sponsor-status';
+      status.textContent = sponsorStatusText(week);
+      card.appendChild(status);
+      const note = document.createElement('p');
+      note.className = 'muted small';
+      note.textContent = 'Both divisions, Division 1 grades 4 to 6 and Division 2 grades 7 to 8.';
+      card.appendChild(note);
+      if (week.status === 'available') {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn small';
+        btn.textContent = data.paymentReady ? 'Sponsor for $50' : 'Coming soon';
+        btn.disabled = !data.paymentReady;
+        btn.addEventListener('click', () => selectPotwSponsorWeek(week));
+        card.appendChild(btn);
+      } else if (week.status === 'pending') {
+        const note2 = document.createElement('p');
+        note2.className = 'muted small';
+        note2.textContent = 'This claim expires after 24 hours if payment is not completed.';
+        card.appendChild(note2);
+      }
+      grid.appendChild(card);
+    });
+    holder.appendChild(grid);
+  } catch (e) {
+    holder.innerHTML = '<p class="muted">Could not load the weeks. Please refresh the page.</p>';
+  }
+}
+
+function selectPotwSponsorWeek(week) {
+  selectedPotwSponsorWeek = week.weekStart;
+  const form = $('#potw-sponsor-claim-form');
+  const title = $('#potw-sponsor-claim-title');
+  const error = $('#potw-sponsor-claim-error');
+  if (title) title.textContent = 'Sponsor the week of ' + fmtLong(week.weekStart) + ' for $50';
+  if (error) { error.textContent = ''; error.classList.remove('show'); }
+  if (form) {
+    form.classList.remove('hidden');
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  const name = $('#potw-sponsor-display-name');
+  if (name) name.focus();
+}
+
+async function handlePotwSponsorClaimSubmit(event) {
+  event.preventDefault();
+  const error = $('#potw-sponsor-claim-error');
+  const submit = $('#potw-sponsor-claim-submit');
+  const displayName = $('#potw-sponsor-display-name') ? $('#potw-sponsor-display-name').value.trim() : '';
+  const email = $('#potw-sponsor-email') ? $('#potw-sponsor-email').value.trim() : '';
+  const showError = (message) => {
+    if (error) { error.textContent = message; error.classList.add('show'); }
+  };
+  if (!selectedPotwSponsorWeek) { showError('Choose an available week first.'); return; }
+  if (displayName.length < 2) { showError('Enter the sponsor name exactly as it should appear.'); return; }
+  if (!EMAIL_RE.test(email)) { showError('Enter a valid email address.'); return; }
+  if (error) { error.textContent = ''; error.classList.remove('show'); }
+  if (submit) submit.disabled = true;
+  try {
+    const { data } = await api('/api/potw-sponsors/claim', {
+      method: 'POST',
+      body: JSON.stringify({ weekStart: selectedPotwSponsorWeek, displayName, email }),
+    });
+    if (!data || !data.ok || !data.redirectUrl) {
+      showError((data && data.error) || 'Could not start that sponsorship. Please try again.');
+      loadPotwSponsorGrid();
+      return;
+    }
+    window.location.href = data.redirectUrl;
+  } catch (e) {
+    showError('Could not start that sponsorship. Please try again.');
+  } finally {
+    if (submit) submit.disabled = false;
+  }
 }
 
 /* ---------- organizer ---------- */
@@ -2941,7 +3046,8 @@ async function loadPrizeFunding() {
     const { data } = await api('/api/organizer/prize-funding');
     if (!data || !data.ok) throw new Error('prize funding failed');
     const attention = (data.claims || []).filter((claim) => claim.needsAttention);
-    let html = '<p class="muted small">Chip-in link: <strong>' + (data.chipInReady ? 'ready' : 'not set') + '</strong> · Sponsor a problem link: <strong>' + (data.sponsorProblemReady ? 'ready' : 'not set') + '</strong></p>';
+    const potwAttention = (data.potwClaims || []).filter((claim) => claim.needsAttention);
+    let html = '<p class="muted small">Chip-in link: <strong>' + (data.chipInReady ? 'ready' : 'not set') + '</strong> · Sponsor a problem link: <strong>' + (data.sponsorProblemReady ? 'ready' : 'not set') + '</strong> · Sponsor the Problem of the Week link: <strong>' + (data.potwSponsorReady ? 'ready' : 'not set') + '</strong></p>';
     html += '<div class="stat-row">'
       + ((data.totals || []).length
         ? data.totals.map((total) => '<div class="stat"><div class="stat-num">' + esc(moneyText(total.amountCents, total.currency)) + '</div><div class="stat-lbl">' + esc(total.kind) + ' · ' + esc(total.count) + ' payments</div></div>').join('')
@@ -2963,6 +3069,23 @@ async function loadPrizeFunding() {
     } else {
       html += '<div class="table-scroll"><table><thead><tr><th>Problem</th><th>Sponsor</th><th>Email</th><th>Status</th><th>Created</th><th>Paid</th><th>Note</th></tr></thead><tbody>'
         + data.claims.map((claim) => '<tr><td>' + esc(claim.contestKey || '') + '<br>' + esc(claim.division) + ' Problem ' + esc(claim.problemNumber) + '</td>'
+          + '<td>' + esc(claim.displayName) + '</td><td>' + esc(claim.email) + '</td>'
+          + '<td>' + esc(claim.status) + (claim.needsAttention ? '<br><span class="flag-noprizes">Needs attention</span>' : '') + '</td>'
+          + '<td>' + esc(claim.createdAt || '') + '</td><td>' + esc(claim.paidAt || '') + '</td>'
+          + '<td>' + esc(claim.attentionNote || '') + '</td></tr>').join('')
+        + '</tbody></table></div>';
+    }
+    if (potwAttention.length) {
+      html += '<div class="prize-funding-attention"><strong>Needs attention:</strong> '
+        + potwAttention.map((claim) => 'Problem of the Week, week of ' + esc(claim.weekStart) + ' (' + esc(claim.displayName) + ', ' + esc(claim.email) + '): ' + esc(claim.attentionNote)).join('<br>')
+        + '</div>';
+    }
+    html += '<h3 class="mt">Problem of the Week sponsor claims</h3>';
+    if (!(data.potwClaims || []).length) {
+      html += '<p class="muted">No Problem of the Week sponsor claims yet.</p>';
+    } else {
+      html += '<div class="table-scroll"><table><thead><tr><th>Week</th><th>Sponsor</th><th>Email</th><th>Status</th><th>Created</th><th>Paid</th><th>Note</th></tr></thead><tbody>'
+        + data.potwClaims.map((claim) => '<tr><td>Week of ' + esc(claim.weekStart) + '</td>'
           + '<td>' + esc(claim.displayName) + '</td><td>' + esc(claim.email) + '</td>'
           + '<td>' + esc(claim.status) + (claim.needsAttention ? '<br><span class="flag-noprizes">Needs attention</span>' : '') + '</td>'
           + '<td>' + esc(claim.createdAt || '') + '</td><td>' + esc(claim.paidAt || '') + '</td>'
@@ -4022,6 +4145,14 @@ function potwRenderMath(root) {
   } catch (e) { /* leave the LaTeX source visible */ }
 }
 
+/* Practice page sample problems use the same KaTeX setup. The KaTeX
+   scripts are deferred, so wait for load before rendering. */
+if (document.body && document.body.dataset.page === 'practice') {
+  window.addEventListener('load', function () {
+    potwRenderMath(document.getElementById('sample-problems'));
+  });
+}
+
 function potwPlain(text) {
   return String(text || '').replace(/\$/g, '');
 }
@@ -4217,6 +4348,16 @@ function potwRenderProblem(data) {
   if (xpLine) {
     xpLine.textContent = ('totalXp' in data) ? 'Your total XP: ' + (data.totalXp || 0) : '';
   }
+  const sponsorLine = $('#potw-sponsor-line');
+  if (sponsorLine) {
+    if (data.sponsorName) {
+      sponsorLine.textContent = 'This week\u2019s problems are sponsored by ' + data.sponsorName + '.';
+      sponsorLine.classList.remove('hidden');
+    } else {
+      sponsorLine.textContent = '';
+      sponsorLine.classList.add('hidden');
+    }
+  }
   const holder = $('#potw-problems');
   if (!holder) return;
   holder.innerHTML = '';
@@ -4302,6 +4443,11 @@ async function loadPotwTeaser() {
   if (!textEl) return;
   try {
     const { data } = await api('/api/potw');
+    const sponsorEl = $('#potw-teaser-sponsor');
+    if (sponsorEl && data && data.sponsorName) {
+      sponsorEl.textContent = 'This week\u2019s problems are sponsored by ' + data.sponsorName + '.';
+      sponsorEl.classList.remove('hidden');
+    }
     if (data && data.prompt) {
       textEl.textContent = potwTeaserText(data.prompt);
       const weekEl = $('#potw-teaser-week');

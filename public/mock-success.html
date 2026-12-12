@@ -47,15 +47,16 @@
     return;
   }
 
-  var isBundle = testId === 'bundle-d1' || testId === 'bundle-d2';
-  var bundleDivision = testId === 'bundle-d1' ? 'Division 1 (grades 4 to 6)' : testId === 'bundle-d2' ? 'Division 2 (grades 7 to 8)' : '';
+  var isBundle = testId === 'bundle-d1' || testId === 'bundle-d2' || testId === 'bundle-all';
+  var bundleDivision = testId === 'bundle-d1' ? 'Division 1 (grades 4 to 6)' : testId === 'bundle-d2' ? 'Division 2 (grades 7 to 8)' : testId === 'bundle-all' ? 'Division 1 and Division 2' : '';
+  var bundleCount = testId === 'bundle-all' ? 20 : 10;
   if (isBundle) {
     document.getElementById('success-start').textContent = 'Go to my mock tests';
   }
 
   // Ownership is granted ONLY by the Stripe webhook, which can take a
   // few seconds to arrive after the buyer lands here. So this page does
-  // NOT record anything itself — it polls the check-only confirm
+  // NOT record anything itself, it polls the check-only confirm
   // endpoint (up to ~60 seconds) until the purchase shows up, and only
   // then says the test is ready.
   var MAX_TRIES = 20;
@@ -64,7 +65,7 @@
 
   function showReady() {
     text.textContent = isBundle
-      ? 'All 10 ' + bundleDivision + ' mock tests are ready. Mock test access lasts 6 months for a bundle, counted from purchase. You can take any of them any time while your access lasts, as many times as you like, your answers and the correct solutions are shown after each attempt.'
+      ? 'All ' + bundleCount + ' ' + bundleDivision + ' mock tests are ready. Mock test access lasts 6 months for a bundle, counted from purchase. You can take any of them any time while your access lasts, as many times as you like, your answers and the correct solutions are shown after each attempt.'
       : 'Your mock test is ready. Mock test access lasts 1 month for a single test, counted from purchase. You can take it any time while your access lasts, as many times as you like, your answers and the correct solutions are shown after each attempt.';
     document.getElementById('success-actions').classList.remove('hidden');
   }
@@ -103,7 +104,7 @@
         setTimeout(checkOnce, POLL_MS);
       })
       .catch(function () {
-        // A blip in the network should not end the wait — keep polling
+        // A blip in the network should not end the wait, keep polling
         // until the time is up, then say so plainly.
         if (tries >= MAX_TRIES) {
           title.textContent = 'Something went wrong';

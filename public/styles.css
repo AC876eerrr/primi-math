@@ -94,6 +94,7 @@ body[data-page="results"],html[data-page="results"]{
 }
 body[data-page="prizes"],html[data-page="prizes"],
 body[data-page="sponsor-problem"],html[data-page="sponsor-problem"],
+body[data-page="sponsor-potw"],html[data-page="sponsor-potw"],
 body[data-page="support-thanks"],html[data-page="support-thanks"]{
   --page-accent:var(--gold);
   --page-accent-text:var(--gold-text);
@@ -234,7 +235,7 @@ section.block{padding:64px 0;border-bottom:1px solid var(--border)}
 .stats-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .stats-row .stat-card:last-child{grid-column:span 2}
 @media(min-width:720px){.stats-row{grid-template-columns:repeat(5,1fr)}.stats-row .stat-card:last-child{grid-column:auto}}
-.stat-card{background:var(--panel);border:1px solid var(--border);padding:22px 20px;text-align:center}
+.stat-card{background:var(--panel);border:1px solid var(--border);padding:14px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .stat-card .stat-num{font-family:"Bricolage Grotesque",sans-serif;font-size:2.1rem;font-weight:800;line-height:1.1;color:var(--page-accent-text)}
 .stat-card .stat-lbl{color:var(--muted);font-size:.9rem;margin-top:4px}
 
@@ -497,6 +498,9 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 .sample-answer{margin-top:10px}
 .sample-answer summary{cursor:pointer;color:var(--lime-text);font-weight:600}
 .sample-answer p{margin-top:8px}
+.sample-divider{grid-column:1/-1;display:flex;align-items:center;gap:16px;margin:18px 0 6px}
+.sample-divider::before,.sample-divider::after{content:"";flex:1;border-top:3px solid var(--lime-text)}
+.sample-divider span{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.15rem;color:var(--lime-text);white-space:nowrap}
 .faq-item{margin-bottom:14px}
 .faq-item summary{font-size:1.05rem}
 .faq-item p{color:var(--muted);font-size:.96rem}
