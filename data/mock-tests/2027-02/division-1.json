@@ -1,9 +1,9 @@
 {
  "division": "division-1",
  "grades": [
-  3,
   4,
-  5
+  5,
+  6
  ],
  "tests": [
   {
@@ -1042,7 +1042,7 @@
     },
     {
      "problemNumber": 7,
-     "prompt": "A school has 240 students. 3/8 of them are in grade 3, 1/3 of them are in grade 4, and the rest are in grade 5. How many students are in grade 5?",
+     "prompt": "A school has 240 students. 3/8 of them are in grade 4, 1/3 of them are in grade 5, and the rest are in grade 6. How many students are in grade 6?",
      "options": [
       "70",
       "80",
@@ -1050,10 +1050,10 @@
       "60"
      ],
      "correctAnswer": "70",
-     "working": "Step 1: Grade 3 has 3/8 of 240 students, which is 3 × 240 / 8 = 90 students. Step 2: Grade 4 has 1/3 of 240, which is 240 / 3 = 80 students. Step 3: The rest are in grade 5: 240 - 90 - 80 = 70 students.",
+     "working": "Step 1: Grade 4 has 3/8 of 240 students, which is 3 × 240 / 8 = 90 students. Step 2: Grade 5 has 1/3 of 240, which is 240 / 3 = 80 students. Step 3: The rest are in grade 6: 240 - 90 - 80 = 70 students.",
      "diagram": "",
      "topic": "Fractions: Finding the remaining part of a whole",
-     "hint": "Work out how many students are in grade three."
+     "hint": "Work out how many students are in grade four."
     },
     {
      "problemNumber": 8,
