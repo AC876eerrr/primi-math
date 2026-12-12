@@ -127,8 +127,8 @@ function reportLinkForUser(link, username, reportKey) {
 }
 
 // ---------- shop payment links (Stripe Payment Links) ----------
-// Same pattern as the mock-test links, for the shop (drill packs,
-// Chronos Vault, posters — data/shop-products.json). Anderson adds one
+// Same pattern as the mock-test links, for the shop drill packs
+// (data/shop-products.json). Anderson adds one
 // Stripe Payment Link URL per product in data/shop-payment-links.json —
 // {"drill-amc8-number-theory": "https://buy.stripe.com/...", ...}.
 // No entry (or no file) means that product's Buy button shows
@@ -165,13 +165,18 @@ function readShopLinks() {
 }
 
 // ---------- shop product catalog ----------
-// data/shop-products.json is the shop catalog: 17 products, each with
-// an id, title, description, price in cents, category, and the files
-// a buyer gets (usually one PDF; the Chronos Vault has two: the pack
-// and its answer key). Read fresh on every request so a catalog edit
-// takes effect without restarting the server. A product id here is
-// the only thing the webhook and the download endpoint will ever
-// trust: unknown ids are rejected everywhere.
+// data/shop-products.json is the shop catalog: 8 drill packs for sale
+// plus retired earlier editions, each with an id, title, description,
+// price in cents, category, and the files a buyer gets (one PDF per
+// pack). Read fresh on every request so a catalog edit takes effect
+// without restarting the server. A product id here is the only thing
+// the webhook and the download endpoint will ever trust: unknown ids
+// are rejected everywhere.
+// A product with "retired": true is an earlier edition kept in the
+// catalog ONLY so existing buyers keep their downloads and purchase
+// history (Dec 2026 drill v2 publish): it is hidden from the public
+// shop listing and cannot be bought, but /api/shop/mine, the confirm
+// check, and the download endpoint keep working for its owners.
 const SHOP_PRODUCTS_FILE = path.join(__dirname, 'data', 'shop-products.json');
 function readShopProducts() {
   try {
@@ -484,7 +489,7 @@ async function main() {
         return res.json({ ok: true, received: true, ignored: event.type });
       }
       const session = (event.data && event.data.object) || {};
-      // ---- Shop purchase (drill packs, Chronos Vault, posters) ----
+      // ---- Shop purchase (drill packs) ----
       // Shop checkouts land on shop-success.html?product=<id> and carry
       // the buyer's portal username in client_reference_id. Only a
       // completed checkout grants, and only for a product in the
@@ -2249,14 +2254,15 @@ async function main() {
     })
   );
 
-  // ---------- shop (paid PDFs: drill packs, Chronos Vault, posters) ----------
+  // ---------- shop (paid PDFs: drill packs) ----------
   // The shop sells files, not tests: buying a product grants permanent
-  // download access to its files (the Chronos Vault has two: the pack
-  // and its answer key). Same pattern as the mock tests: the catalog
-  // and the Buy buttons come from data/shop-products.json and
+  // download access to its files. Same pattern as the mock tests: the
+  // catalog and the Buy buttons come from data/shop-products.json and
   // data/shop-payment-links.json, the buy endpoint redirects to the
   // product's Stripe Payment Link, and ownership is granted ONLY by
   // the Stripe webhook. The confirm endpoint is check-only.
+  // Retired products (earlier editions) never appear in the public
+  // listing and cannot be bought, but their owners keep mine/download.
   // Files live in public/shop-files/, but they are NOT freely
   // downloadable: the guard below (before express.static) blocks
   // direct /shop-files/* requests from anyone who does not own the
@@ -2264,7 +2270,9 @@ async function main() {
   app.get(
     '/api/shop',
     ah(async (req, res) => {
-      const products = readShopProducts();
+      // Public listing: retired earlier editions are hidden. Their
+      // owners still see them under /api/shop/mine.
+      const products = readShopProducts().filter((p) => !p.retired);
       const links = readShopLinks();
       const user = await currentUser(req);
       const owned = new Set();
@@ -2328,6 +2336,9 @@ async function main() {
       if (await db.hasShopPurchase(req.user.username, id)) {
         return res.json({ ok: true, owned: true, productId: id });
       }
+      // Retired earlier editions are not for sale to new buyers; the
+      // current edition is a separate catalog entry.
+      if (product.retired) return fail(res, 404, 'Shop product not found.');
       const link = readShopLinks()[id];
       if (!link) {
         return fail(res, 503, 'Payment setup is coming soon, shop purchases are not open yet. Check back shortly.');
@@ -2352,10 +2363,10 @@ async function main() {
   );
 
   // Download one file of an owned shop product. The file key names
-  // which file (?file=pack or ?file=key for the Chronos Vault); it
-  // defaults to the product's first file. The filename comes from
-  // the catalog, never from the request, so no path can escape the
-  // shop files directory.
+  // which file (?file=pack); it defaults to the product's first file.
+  // Retired earlier editions stay downloadable for their owners.
+  // The filename comes from the catalog, never from the request, so
+  // no path can escape the shop files directory.
   app.get(
     '/api/shop/:id/download',
     requireLogin,
