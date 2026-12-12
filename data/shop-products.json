@@ -21,7 +21,7 @@
    "description": "Divisors, primes, remainders, digits, and bases. 50 problems ranging from easy to hard. Worked solutions and answer key included.",
    "files": [
     {
-     "file": "amc8-hard-drill-number-theory-v3.pdf",
+     "file": "amc-8-number-theory-drill.pdf",
      "key": "pack",
      "label": "Drill pack (PDF)"
     }
@@ -36,7 +36,7 @@
    "description": "Arrangements, paths, casework, complementary counting, and probability. 50 problems ranging from easy to hard. Worked solutions and answer key included.",
    "files": [
     {
-     "file": "amc8-hard-drill-counting-and-probability-v3.pdf",
+     "file": "amc-8-counting-and-probability-drill.pdf",
      "key": "pack",
      "label": "Drill pack (PDF)"
     }
@@ -51,7 +51,7 @@
    "description": "Equations, averages, rates, percents, exponents, sequences, and clever manipulation. 50 problems ranging from easy to hard. Worked solutions and answer key included.",
    "files": [
     {
-     "file": "amc8-hard-drill-algebra-v3.pdf",
+     "file": "amc-8-algebra-drill.pdf",
      "key": "pack",
      "label": "Drill pack (PDF)"
     }
@@ -82,7 +82,7 @@
    "description": "Angles, area, the Pythagorean theorem, circles, similar triangles, coordinates, and 3D solids. 50 problems ranging from easy to hard. Worked solutions and answer key included.",
    "files": [
     {
-     "file": "amc8-hard-drill-geometry-v3.pdf",
+     "file": "amc-8-geometry-drill.pdf",
      "key": "pack",
      "label": "Drill pack (PDF)"
     }
@@ -97,7 +97,7 @@
    "description": "Divisor counting, modular arithmetic, orders, Diophantine equations, bases, and digit tricks. 50 problems ranging from easy to hard. Worked solutions and answer key included.",
    "files": [
     {
-     "file": "amc10-hard-drill-number-theory-v3.pdf",
+     "file": "amc-10-number-theory-drill.pdf",
      "key": "pack",
      "label": "Drill pack (PDF)"
     }
@@ -112,7 +112,7 @@
    "description": "Multinomials, stars and bars, recursion, inclusion-exclusion, symmetry, expected value, and geometric probability. 50 problems ranging from easy to hard. Worked solutions and answer key included.",
    "files": [
     {
-     "file": "amc10-hard-drill-counting-and-probability-v3.pdf",
+     "file": "amc-10-counting-and-probability-drill.pdf",
      "key": "pack",
      "label": "Drill pack (PDF)"
     }
@@ -127,7 +127,7 @@
    "description": "Vieta's formulas, polynomials, functional equations, logs and exponents, sequences and series, floors, and clever symmetric manipulation. 50 problems ranging from easy to hard. Worked solutions and answer key included.",
    "files": [
     {
-     "file": "amc10-hard-drill-algebra-v3.pdf",
+     "file": "amc-10-algebra-drill.pdf",
      "key": "pack",
      "label": "Drill pack (PDF)"
     }
@@ -158,7 +158,7 @@
    "description": "Similar triangles, power of a point, Heron and Stewart, cyclic quadrilaterals, coordinates, 3D solids, and area chasing. 50 problems ranging from easy to hard. Worked solutions and answer key included.",
    "files": [
     {
-     "file": "amc10-hard-drill-geometry-v3.pdf",
+     "file": "amc-10-geometry-drill.pdf",
      "key": "pack",
      "label": "Drill pack (PDF)"
     }
