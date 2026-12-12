@@ -1,9 +1,9 @@
 {
   "division": "division-1",
   "grades": [
-    3,
     4,
-    5
+    5,
+    6
   ],
   "tests": [
     {
