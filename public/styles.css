@@ -92,7 +92,9 @@ body[data-page="results"],html[data-page="results"]{
   --page-accent:var(--coral);
   --page-accent-text:var(--coral-text);
 }
-body[data-page="prizes"],html[data-page="prizes"]{
+body[data-page="prizes"],html[data-page="prizes"],
+body[data-page="sponsor-problem"],html[data-page="sponsor-problem"],
+body[data-page="support-thanks"],html[data-page="support-thanks"]{
   --page-accent:var(--gold);
   --page-accent-text:var(--gold-text);
 }
@@ -632,3 +634,47 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 #journal-article p:last-of-type{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--journal-accent,var(--page-accent));border-radius:12px;padding:16px 18px}
 .journal-hero{margin:24px 0 28px;border-radius:16px;overflow:hidden;border:1px solid var(--border)}
 .journal-hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+
+
+/* ---------- Prize funding: chip-in and sponsor a problem ---------- */
+.chipin-block{
+  border:1px solid var(--lime);background:var(--lime-tint-2);
+  padding:22px;margin:24px 0;max-width:720px;
+}
+.chipin-block h3{font-size:1.2rem;margin-bottom:8px}
+.chipin-block p{color:var(--muted);margin-bottom:14px}
+.chipin-block p:last-child{margin-bottom:0}
+.sponsor-explain{max-width:760px;margin-bottom:28px}
+.sponsor-division{margin:30px 0}
+.sponsor-division h3{font-size:1.3rem;margin-bottom:4px}
+.sponsor-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:12px;margin-top:16px;
+}
+.sponsor-card{
+  border:1px solid var(--border);background:var(--panel);
+  padding:18px;min-height:150px;display:flex;flex-direction:column;gap:8px;
+}
+.sponsor-card.available{border-color:var(--lime)}
+.sponsor-card.sponsored{background:var(--lime-tint-2);border-color:var(--lime)}
+.sponsor-card.pending{border-color:var(--gold)}
+.sponsor-problem-num{
+  font-family:"Bricolage Grotesque","Archivo",sans-serif;
+  font-size:1.45rem;font-weight:800;line-height:1.1;
+}
+.sponsor-status{font-weight:700;color:var(--lime-text)}
+.sponsor-card.pending .sponsor-status{color:var(--gold-text)}
+.sponsor-name{color:var(--text);font-weight:700;overflow-wrap:anywhere}
+.sponsor-card .btn{margin-top:auto;text-align:center}
+.sponsor-claim-form{margin-top:30px}
+.sponsor-claim-form h3{font-size:1.3rem;margin-bottom:8px}
+.results-sponsor-list{display:grid;gap:18px}
+.results-sponsor-list h3{font-size:1.15rem;margin-bottom:8px}
+.results-sponsor-list ul{list-style:none;display:grid;gap:8px}
+.results-sponsor-list li{
+  border:1px solid var(--border);background:var(--panel);padding:12px 14px;
+}
+.prize-funding-attention{
+  border:1px solid var(--gold);background:var(--gold-bg);color:var(--gold-text);
+  padding:14px 16px;margin:14px 0;
+}

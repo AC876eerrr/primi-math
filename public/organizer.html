@@ -66,6 +66,7 @@
       <button type="button" class="tab-btn" data-tab="results" role="tab">Results</button>
       <button type="button" class="tab-btn" data-tab="settings" role="tab">Settings</button>
       <button type="button" class="tab-btn" data-tab="rewards" role="tab">Rewards</button>
+      <button type="button" class="tab-btn" data-tab="prize-funding" role="tab">Prize funding</button>
     </div>
 
     <div class="tab-panel" id="tab-roster">
@@ -225,6 +226,11 @@
         <button type="button" class="btn" id="xp-rewards-grant-btn">Grant this reward</button>
         <p class="muted small" id="xp-rewards-msg"></p>
       </div>
+    </div>
+    <div class="tab-panel hidden" id="tab-prize-funding">
+      <h2>Prize funding</h2>
+      <p class="muted">Optional chip-ins and sponsor-a-problem payments recorded by the Stripe webhook. A paid claim marked Needs attention means another sponsor already paid for that problem, a manual sponsor already had it, or the amount was not $25. The first paid sponsor stays public. Contact the later payer to move the sponsorship or refund it in Stripe.</p>
+      <div id="prize-funding-body"><p class="muted">Loading prize funding&hellip;</p></div>
     </div>
   </div>
 </div>

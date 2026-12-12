@@ -2551,6 +2551,183 @@ async function loadPublicStandings() {
   }
 }
 
+/* ---------- prize funding: chip-in and sponsor a problem ---------- */
+async function loadSupportConfig() {
+  const blocks = $$('[data-chipin-block]');
+  if (!blocks.length) return;
+  try {
+    const { data } = await api('/api/support/config');
+    const url = data && data.ok ? data.chipInUrl : null;
+    blocks.forEach((block) => {
+      const link = block.querySelector('[data-chipin-link]');
+      if (url && link) {
+        link.href = url;
+        block.classList.remove('hidden');
+      } else {
+        block.classList.add('hidden');
+      }
+    });
+  } catch (e) {
+    blocks.forEach((block) => block.classList.add('hidden'));
+  }
+}
+
+let selectedSponsorProblem = null;
+
+function sponsorStatusText(problem) {
+  if (problem.status === 'sponsored') return 'Sponsored by ' + (problem.sponsorName || 'a supporter');
+  if (problem.status === 'pending') return 'Claim pending';
+  return 'Available';
+}
+
+async function loadSponsorGrid() {
+  const holder = $('#sponsor-grid');
+  const resultsHolder = $('#results-sponsors');
+  if (!holder && !resultsHolder) return;
+  try {
+    const { data } = await api('/api/problem-sponsors');
+    if (!data || !data.ok) throw new Error('sponsor grid failed');
+    const comingSoon = $('#sponsor-coming-soon');
+    if (comingSoon) comingSoon.classList.toggle('hidden', !!data.paymentReady);
+    if (holder) {
+      holder.innerHTML = '';
+      (data.divisions || []).forEach((division) => {
+        const section = document.createElement('div');
+        section.className = 'sponsor-division';
+        const heading = document.createElement('h3');
+        heading.textContent = division.label + ', ' + division.grades;
+        section.appendChild(heading);
+        const note = document.createElement('p');
+        note.className = 'muted small';
+        note.textContent = 'Problem numbers only. Contest problems stay secret until contest day.';
+        section.appendChild(note);
+        const grid = document.createElement('div');
+        grid.className = 'sponsor-grid';
+        (division.problems || []).forEach((problem) => {
+          const card = document.createElement('div');
+          card.className = 'sponsor-card ' + problem.status;
+          const num = document.createElement('div');
+          num.className = 'sponsor-problem-num';
+          num.textContent = 'Problem ' + problem.problemNumber;
+          card.appendChild(num);
+          const status = document.createElement('div');
+          status.className = problem.status === 'sponsored' ? 'sponsor-name' : 'sponsor-status';
+          status.textContent = sponsorStatusText(problem);
+          card.appendChild(status);
+          if (problem.status === 'available') {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn small';
+            btn.textContent = data.paymentReady ? 'Sponsor for $25' : 'Coming soon';
+            btn.disabled = !data.paymentReady;
+            btn.addEventListener('click', () => selectSponsorProblem(division, problem));
+            card.appendChild(btn);
+          } else if (problem.status === 'pending') {
+            const note2 = document.createElement('p');
+            note2.className = 'muted small';
+            note2.textContent = 'This claim expires after 24 hours if payment is not completed.';
+            card.appendChild(note2);
+          }
+          grid.appendChild(card);
+        });
+        section.appendChild(grid);
+        holder.appendChild(section);
+      });
+    }
+    if (resultsHolder) {
+      const sponsored = [];
+      (data.divisions || []).forEach((division) => {
+        (division.problems || []).forEach((problem) => {
+          if (problem.status === 'sponsored') sponsored.push({ division, problem });
+        });
+      });
+      if (!sponsored.length) {
+        resultsHolder.innerHTML = '<p class="muted">No problem sponsors yet. Your name could be the first one here.</p>';
+      } else {
+        resultsHolder.innerHTML = '<div class="results-sponsor-list">'
+          + (data.divisions || []).map((division) => {
+            const rows = (division.problems || []).filter((problem) => problem.status === 'sponsored');
+            if (!rows.length) return '';
+            return '<div><h3>' + esc(division.label) + '</h3><ul>'
+              + rows.map((problem) => '<li><strong>Problem ' + esc(problem.problemNumber) + '</strong> sponsored by ' + esc(problem.sponsorName) + '</li>').join('')
+              + '</ul></div>';
+          }).join('')
+          + '</div>';
+      }
+    }
+  } catch (e) {
+    if (holder) holder.innerHTML = '<p class="muted">Could not load the sponsor grid. Please refresh the page.</p>';
+    if (resultsHolder) resultsHolder.innerHTML = '<p class="muted">Could not load problem sponsors. Please refresh the page.</p>';
+  }
+}
+
+function selectSponsorProblem(division, problem) {
+  selectedSponsorProblem = {
+    division: division.id,
+    divisionLabel: division.label,
+    problemNumber: problem.problemNumber,
+  };
+  const form = $('#sponsor-claim-form');
+  const title = $('#sponsor-claim-title');
+  const error = $('#sponsor-claim-error');
+  if (title) title.textContent = 'Sponsor ' + division.label + ' Problem ' + problem.problemNumber + ' for $25';
+  if (error) { error.textContent = ''; error.classList.remove('show'); }
+  if (form) {
+    form.classList.remove('hidden');
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  const name = $('#sponsor-display-name');
+  if (name) name.focus();
+}
+
+async function handleSponsorClaimSubmit(event) {
+  event.preventDefault();
+  const error = $('#sponsor-claim-error');
+  const submit = $('#sponsor-claim-submit');
+  const displayName = $('#sponsor-display-name') ? $('#sponsor-display-name').value.trim() : '';
+  const email = $('#sponsor-email') ? $('#sponsor-email').value.trim() : '';
+  const showError = (message) => {
+    if (error) { error.textContent = message; error.classList.add('show'); }
+  };
+  if (!selectedSponsorProblem) { showError('Choose an available problem first.'); return; }
+  if (displayName.length < 2) { showError('Enter the sponsor name exactly as it should appear.'); return; }
+  if (!EMAIL_RE.test(email)) { showError('Enter a valid email address.'); return; }
+  if (error) { error.textContent = ''; error.classList.remove('show'); }
+  if (submit) submit.disabled = true;
+  try {
+    const { data } = await api('/api/problem-sponsors/claim', {
+      method: 'POST',
+      body: JSON.stringify({
+        division: selectedSponsorProblem.division,
+        problemNumber: selectedSponsorProblem.problemNumber,
+        displayName,
+        email,
+      }),
+    });
+    if (!data || !data.ok || !data.redirectUrl) {
+      showError((data && data.error) || 'Could not start that sponsorship. Please try again.');
+      loadSponsorGrid();
+      return;
+    }
+    window.location.href = data.redirectUrl;
+  } catch (e) {
+    showError('Could not start that sponsorship. Please try again.');
+  } finally {
+    if (submit) submit.disabled = false;
+  }
+}
+
+function initPrizeFunding() {
+  loadSupportConfig();
+  loadSponsorGrid();
+  on('sponsor-claim-form', 'submit', handleSponsorClaimSubmit);
+  on('sponsor-claim-cancel', 'click', () => {
+    selectedSponsorProblem = null;
+    const form = $('#sponsor-claim-form');
+    if (form) form.classList.add('hidden');
+  });
+}
+
 /* ---------- organizer ---------- */
 let orgAuthed = false;
 
@@ -2583,7 +2760,7 @@ async function openOrganizer() {
 
 function switchOrgTab(name) {
   $$('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
-  ['roster', 'problems', 'integrity', 'standings', 'results', 'settings', 'rewards'].forEach((t) => {
+  ['roster', 'problems', 'integrity', 'standings', 'results', 'settings', 'rewards', 'prize-funding'].forEach((t) => {
     $('#tab-' + t).classList.toggle('hidden', t !== name);
   });
   if (name === 'roster') loadRoster();
@@ -2593,6 +2770,7 @@ function switchOrgTab(name) {
   if (name === 'results') loadResults();
   if (name === 'settings') loadOrgSettings();
   if (name === 'rewards') xpRewardsShowGrant(false);
+  if (name === 'prize-funding') loadPrizeFunding();
 }
 
 function loadOrganizerAll() {
@@ -2602,6 +2780,7 @@ function loadOrganizerAll() {
   loadStandings();
   loadResults();
   loadOrgSettings();
+  loadPrizeFunding();
 }
 
 /* ----- Organizer XP rewards (Dec 9, 2026) -----
@@ -2744,6 +2923,66 @@ function dupLabel(f) {
   if (f.type === 'name-birthdate') return 'Possible duplicate: same name + birthdate as ' + others;
   if (f.type === 'parent-email') return 'Same parent email as ' + others + ' (could be siblings)';
   return 'Possible duplicate: ' + others;
+}
+
+function moneyText(cents, currency) {
+  const amount = (Number(cents) || 0) / 100;
+  try {
+    return amount.toLocaleString('en-US', { style: 'currency', currency: String(currency || 'usd').toUpperCase() });
+  } catch (e) {
+    return '$' + amount.toFixed(2);
+  }
+}
+
+async function loadPrizeFunding() {
+  const holder = $('#prize-funding-body');
+  if (!holder) return;
+  try {
+    const { data } = await api('/api/organizer/prize-funding');
+    if (!data || !data.ok) throw new Error('prize funding failed');
+    const attention = (data.claims || []).filter((claim) => claim.needsAttention);
+    let html = '<p class="muted small">Chip-in link: <strong>' + (data.chipInReady ? 'ready' : 'not set') + '</strong> · Sponsor a problem link: <strong>' + (data.sponsorProblemReady ? 'ready' : 'not set') + '</strong></p>';
+    html += '<div class="stat-row">'
+      + ((data.totals || []).length
+        ? data.totals.map((total) => '<div class="stat"><div class="stat-num">' + esc(moneyText(total.amountCents, total.currency)) + '</div><div class="stat-lbl">' + esc(total.kind) + ' · ' + esc(total.count) + ' payments</div></div>').join('')
+        : '<div class="stat"><div class="stat-num">$0</div><div class="stat-lbl">No support payments recorded yet</div></div>')
+      + '</div>';
+    if (attention.length) {
+      html += '<div class="prize-funding-attention"><strong>Needs attention:</strong> '
+        + attention.map((claim) => esc(claim.division) + ' Problem ' + esc(claim.problemNumber) + ' (' + esc(claim.displayName) + ', ' + esc(claim.email) + '): ' + esc(claim.attentionNote)).join('<br>')
+        + '</div>';
+    }
+    if ((data.manualSponsors || []).length) {
+      html += '<h3>Manual sponsors</h3><p class="muted small">'
+        + data.manualSponsors.map((item) => esc(item.division) + ' Problem ' + esc(item.problemNumber) + ': ' + esc(item.displayName)).join('<br>')
+        + '</p>';
+    }
+    html += '<h3>Sponsor claims</h3>';
+    if (!(data.claims || []).length) {
+      html += '<p class="muted">No sponsor claims yet.</p>';
+    } else {
+      html += '<div class="table-scroll"><table><thead><tr><th>Problem</th><th>Sponsor</th><th>Email</th><th>Status</th><th>Created</th><th>Paid</th><th>Note</th></tr></thead><tbody>'
+        + data.claims.map((claim) => '<tr><td>' + esc(claim.contestKey || '') + '<br>' + esc(claim.division) + ' Problem ' + esc(claim.problemNumber) + '</td>'
+          + '<td>' + esc(claim.displayName) + '</td><td>' + esc(claim.email) + '</td>'
+          + '<td>' + esc(claim.status) + (claim.needsAttention ? '<br><span class="flag-noprizes">Needs attention</span>' : '') + '</td>'
+          + '<td>' + esc(claim.createdAt || '') + '</td><td>' + esc(claim.paidAt || '') + '</td>'
+          + '<td>' + esc(claim.attentionNote || '') + '</td></tr>').join('')
+        + '</tbody></table></div>';
+    }
+    html += '<h3 class="mt">Support payments</h3>';
+    if (!(data.donations || []).length) {
+      html += '<p class="muted">No chip-ins or sponsor payments recorded yet.</p>';
+    } else {
+      html += '<div class="table-scroll"><table><thead><tr><th>When</th><th>Kind</th><th>Amount</th><th>Payer email</th><th>Reference</th></tr></thead><tbody>'
+        + data.donations.map((donation) => '<tr><td>' + esc(donation.createdAt || '') + '</td>'
+          + '<td>' + esc(donation.kind) + '</td><td>' + esc(moneyText(donation.amountCents, donation.currency)) + '</td>'
+          + '<td>' + esc(donation.payerEmail || '') + '</td><td>' + esc(donation.reference || '') + '</td></tr>').join('')
+        + '</tbody></table></div>';
+    }
+    holder.innerHTML = html;
+  } catch (e) {
+    holder.innerHTML = '<p class="muted">Could not load prize funding.</p>';
+  }
 }
 
 async function loadRoster() {
@@ -3730,6 +3969,7 @@ async function init() {
 
   // Remind me forms (homepage + contest page) and organizer reminders
   initRemindForms();
+  initPrizeFunding();
   initRemindOrganizer();
 
   // Initial data

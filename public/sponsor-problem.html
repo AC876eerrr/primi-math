@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Primi Math Sponsor a Problem</title>
+<meta name="description" content="Sponsor one Primi Math contest problem for $25 and help fund student prizes. Primi Math is a free triannual contest for grades 3 to 8.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Primi Math">
+<meta property="og:title" content="Primi Math Sponsor a Problem">
+<meta property="og:description" content="Sponsor one Primi Math contest problem for $25 and help fund student prizes.">
+<meta property="og:url" content="https://primimath.com/sponsor-problem.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Primi Math Sponsor a Problem">
+<meta name="twitter:description" content="Sponsor one Primi Math contest problem for $25 and help fund student prizes.">
+<meta property="og:image" content="https://primimath.com/flyer.png">
+<meta name="twitter:image" content="https://primimath.com/flyer.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="sponsor-problem">
+
+<div class="sticky-head">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="wordmark" href="/">PRIMI <span class="accent">MATH</span>&trade;</a>
+    <div class="topbar-right">
+      <div class="chip" id="top-chip">Loading next contest&hellip;</div>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark mode">&#9728; Light</button>
+    </div>
+  </div>
+</header>
+<nav class="site-nav" aria-label="Site sections">
+  <div class="nav-inner">
+    <a class="nav-link" href="/">Home</a>
+    <a class="nav-link" href="/contest.html">Contest</a>
+    <a class="nav-link" href="/practice.html">Practice</a>
+    <a class="nav-link" href="/mock-tests.html">Mock Tests</a>
+    <a class="nav-link" href="/shop.html">Shop</a>
+    <a class="nav-link" href="/prizes.html">Prizes</a>
+    <a class="nav-link" href="/results.html">Results</a>
+    <a class="nav-link" href="/faq.html">FAQ</a>
+    <a class="nav-link" href="/problem-of-the-week.html">Problem of the Week</a>
+    <a class="nav-link" href="/journal.html">Journal</a>
+    <div class="nav-actions">
+      <a class="btn small" href="/register.html">Register</a>
+      <a class="btn ghost small" href="/portal.html">Testing portal</a>
+    </div>
+  </div>
+</nav>
+</div>
+
+<main>
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">Sponsor a Problem</h2>
+      </div>
+      <div class="sec-body">
+        <p class="sec-sub">Primi Math is a free triannual contest for grades 3 to 8. Sponsor one contest problem for <strong>$25</strong> and your name will appear with that problem on this page and on the results page. Your sponsorship helps fund student prizes.</p>
+        <div class="prize-box sponsor-explain">
+          <p><strong>How it works:</strong> choose an available problem, enter the name you want shown, and complete the $25 payment. A pending claim holds the problem for 24 hours. The sponsor name appears after payment is confirmed.</p>
+          <p>Contest problems stay secret until contest day, so this page shows problem numbers only. Sponsoring a problem does not change the problem, the scoring, or any student result.</p>
+        </div>
+        <p class="notice lime hidden" id="sponsor-coming-soon" role="status">Sponsor a problem is coming soon. The grid below shows the 30 problems that will be available.</p>
+        <div id="sponsor-grid"><p class="muted">Loading sponsor grid&hellip;</p></div>
+
+        <form class="form-card sponsor-claim-form hidden" id="sponsor-claim-form" novalidate>
+          <h3 id="sponsor-claim-title">Sponsor this problem</h3>
+          <p class="muted">Your claim holds this problem for 24 hours while you complete the $25 payment.</p>
+          <div class="field">
+            <label for="sponsor-display-name">Sponsor name to display</label>
+            <input type="text" id="sponsor-display-name" name="displayName" autocomplete="organization" maxlength="60" placeholder="Family name, business, or group">
+            <p class="hint">This exact name appears with the problem after payment is confirmed.</p>
+          </div>
+          <div class="field">
+            <label for="sponsor-email">Email</label>
+            <input type="email" id="sponsor-email" name="email" autocomplete="email" placeholder="you@example.com">
+            <p class="hint">Used only if we need to contact you about this sponsorship.</p>
+          </div>
+          <p class="form-error" id="sponsor-claim-error" role="alert"></p>
+          <button type="submit" class="btn block" id="sponsor-claim-submit">Continue to $25 payment</button>
+          <button type="button" class="btn ghost block mt" id="sponsor-claim-cancel">Choose a different problem</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-wordmark"><a href="/">PRIMI <span class="accent">MATH</span>&trade;</a></div>
+    <p class="foot-contact">Questions? Contact us at <a href="mailto:help@primimath.com">help@primimath.com</a></p>
+    <p class="foot-contact"><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/faq.html">FAQ</a> &middot; <a href="/about-founder.html">About the Founder</a> &middot; <a href="/journal.html">Journal</a> &middot; <a href="/sponsor-problem.html">Sponsor a Problem</a></p>
+    <p class="foot-contact">Primi Math is not affiliated with or endorsed by the MAA, which runs the AMC and AIME.</p>
+    <p class="foot-contact">&copy; 2026 Primi Math&trade;. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
