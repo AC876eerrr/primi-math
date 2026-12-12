@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
 <!--
-  Primi Math certificate — four tiers:
+  Primi Math certificate, four tiers:
     participation (yellow), 3rd place (bronze), 2nd place (silver),
     1st place (gold). Top-3 certificates are more elaborate than the
     participation certificate: a medal, a tier-coloured border and badge,
@@ -213,7 +213,7 @@
 
 <script>
 'use strict';
-/* Certificate page — fetches its data, then renders.
+/* Certificate page, fetches its data, then renders.
    Own certificate: /api/certificate (student login).
    Organizer view: /api/organizer/certificate/:signupId (?signup=<id>).
    Top-3 certificates depend on the standings, so the place shown is the
@@ -221,7 +221,7 @@
 
 /* Four tiers: participation (yellow), 3rd bronze, 2nd silver, 1st gold.
    Top-3 tiers get a medal, a tier-coloured badge and border, and a
-   top-three line — the participation certificate stays simpler. */
+   top-three line, the participation certificate stays simpler. */
 const TIERS = {
   participant: { kicker: 'Certificate of Participation', badge: null, medal: null },
   bronze: { kicker: 'Third Place', badge: 'Third Place', medal: '3' },

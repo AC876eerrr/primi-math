@@ -5,24 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Primi Math Practice</title>
-<meta name="description" content="Try two free sample problems from Primi Math, one from each division, free for everyone, no sign-up needed.">
+<meta name="description" content="Try eight free sample problems from Primi Math, four from each division, free for everyone, no signup needed.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Primi Math">
 <meta property="og:title" content="Primi Math Practice">
-<meta property="og:description" content="Try two free sample problems from Primi Math, one from each division, free for everyone, no sign-up needed.">
+<meta property="og:description" content="Try eight free sample problems from Primi Math, four from each division, free for everyone, no signup needed.">
 <meta property="og:url" content="https://primimath.com/practice.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Primi Math Practice">
-<meta name="twitter:description" content="Try two free sample problems from Primi Math, one from each division, free for everyone, no sign-up needed.">
+<meta name="twitter:description" content="Try eight free sample problems from Primi Math, four from each division, free for everyone, no signup needed.">
 <meta property="og:image" content="https://primimath.com/flyer.png">
 <meta name="twitter:image" content="https://primimath.com/flyer.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Primi Math","url":"https://primimath.com/","description":"Try two free sample problems from Primi Math, one from each division, free for everyone, no sign-up needed."}
+{"@context":"https://schema.org","@type":"WebSite","name":"Primi Math","url":"https://primimath.com/","description":"Try eight free sample problems from Primi Math, four from each division, free for everyone, no signup needed."}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<!-- KaTeX 0.16.11, jsDelivr only, only on this page, same setup as
+     Problem of the Week. The LaTeX source stays visible if KaTeX
+     fails to load, so the page never breaks. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
 </head>
 <body data-page="practice">
 
@@ -66,25 +72,67 @@
     <section class="block" id="samples">
       <div class="wrap">
         <div class="sec-head">
-          <h2 class="sec-title">Try two free sample problems</h2>
-          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Try two free sample problems section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
+          <h2 class="sec-title">Try eight free sample problems</h2>
+          <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Try eight free sample problems section"><span class="sec-chevron" aria-hidden="true">&#9662;</span></button>
         </div>
         <div class="sec-body">
-        <p class="sec-sub">One from each division, free for everyone, no sign-up needed. These are samples only and will never appear in a real contest.</p>
-        <div class="steps">
+        <p class="sec-sub">Four from each division, one each for Number Theory, Counting and Probability, Algebra, and Geometry. Free for everyone, no signup needed. These are samples only and will never appear in a real contest.</p>
+        <div class="steps" id="sample-problems">
 <div class="step">
-  <div class="div-label">Division 1 · Grades 4 to 6</div>
+  <div class="div-label">Division 1 &middot; Grades 4 to 6 &middot; Number Theory</div>
   <h3>Sample problem 1</h3>
-  <p>Maya wants to pay exactly 75 cents using only quarters, dimes, and nickels. In how many different ways can she do it? Two ways are different if they use a different number of quarters, dimes, or nickels.</p>
-  <p class="sample-options">A. 16 &nbsp; B. 17 &nbsp; C. 18 &nbsp; D. 20</p>
-  <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: C, 18.</strong> Count the ways by how many quarters Maya uses. She cannot use 4 quarters, since that is already $1.00, so she uses 0, 1, 2, or 3 quarters. With 0 quarters, she has 75 cents left for dimes and nickels, so she can use 0, 1, 2, 3, 4, 5, 6, or 7 dimes, and the nickels make up the rest, giving 8 ways. With 1 quarter, 50 cents are left, so she can use 0 to 5 dimes, giving 6 ways. With 2 quarters, 25 cents are left, so she can use 0, 1, or 2 dimes, giving 3 ways. With 3 quarters, she has exactly 75 cents, giving 1 way. In each case the number of dimes fixes the number of nickels, so every way is counted exactly once, and the total is 8 + 6 + 3 + 1 = 18.</p></details>
+  <p>What is the smallest positive integer that leaves a remainder of $1$ when divided by $3$, a remainder of $2$ when divided by $4$, and a remainder of $3$ when divided by $5$?</p>
+  <p class="sample-options">A. $48$ &nbsp; B. $58$ &nbsp; C. $38$ &nbsp; D. $68$</p>
+  <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: B, $58$.</strong> Each remainder is $2$ less than the divisor, so adding $2$ to the number makes it divisible by $3$, by $4$, and by $5$. The smallest positive number divisible by all three is $\operatorname{lcm}(3, 4, 5) = 60$, so the number is $60 - 2 = 58$. Check: $58 = 3 \cdot 19 + 1 = 4 \cdot 14 + 2 = 5 \cdot 11 + 3$.</p></details>
 </div>
 <div class="step">
-  <div class="div-label">Division 2 · Grades 7 to 8</div>
+  <div class="div-label">Division 1 &middot; Grades 4 to 6 &middot; Counting and Probability</div>
   <h3>Sample problem 2</h3>
-  <p>ABCD is a square with side length 6, and its corners are labelled in order. Point P lies inside the square. The distances from P to three of the corners are PA = &radic;5, PB = &radic;17, and PC = &radic;41. What is the distance from P to the fourth corner, PD?</p>
-  <p class="sample-options">A. 6 &nbsp; B. &radic;29 &nbsp; C. &radic;53 &nbsp; D. 2&radic;7</p>
-  <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: B, &radic;29.</strong> Let a be the distance from P to the side AD, and let b be the distance from P to the side AB. By Pythagoras, PA&sup2; = a&sup2; + b&sup2;, PB&sup2; = (6 &minus; a)&sup2; + b&sup2;, PC&sup2; = (6 &minus; a)&sup2; + (6 &minus; b)&sup2;, and PD&sup2; = a&sup2; + (6 &minus; b)&sup2;. Adding the first and third equations gives PA&sup2; + PC&sup2; = a&sup2; + b&sup2; + (6 &minus; a)&sup2; + (6 &minus; b)&sup2;, and adding the second and fourth gives exactly the same sum, so PA&sup2; + PC&sup2; = PB&sup2; + PD&sup2; for any point P. Therefore PD&sup2; = PA&sup2; + PC&sup2; &minus; PB&sup2; = 5 + 41 &minus; 17 = 29, so PD = &radic;29. This pins down PD completely, so no other option is possible.</p></details>
+  <p>Maya wants to pay exactly $75$ cents using only quarters, dimes, and nickels. In how many different ways can she do it? Two ways are different if they use a different number of quarters, dimes, or nickels.</p>
+  <p class="sample-options">A. $16$ &nbsp; B. $17$ &nbsp; C. $18$ &nbsp; D. $20$</p>
+  <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: C, $18$.</strong> Count the ways by how many quarters Maya uses. She cannot use $4$ quarters, since that is already $100$ cents, so she uses $0$, $1$, $2$, or $3$ quarters. With $0$ quarters, $75$ cents are left for dimes and nickels, so she can use $0$ to $7$ dimes, giving $8$ ways. With $1$ quarter, $50$ cents are left, so she can use $0$ to $5$ dimes, giving $6$ ways. With $2$ quarters, $25$ cents are left, so she can use $0$, $1$, or $2$ dimes, giving $3$ ways. With $3$ quarters, she has exactly $75$ cents, giving $1$ way. In each case the number of dimes fixes the number of nickels, so the total is $8 + 6 + 3 + 1 = 18$.</p></details>
+</div>
+<div class="step">
+  <div class="div-label">Division 1 &middot; Grades 4 to 6 &middot; Algebra</div>
+  <h3>Sample problem 3</h3>
+  <p>Lena is $3$ times as old as her brother. In $8$ years, Lena will be twice as old as her brother. How old is Lena now?</p>
+  <p class="sample-options">A. $16$ &nbsp; B. $20$ &nbsp; C. $28$ &nbsp; D. $24$</p>
+  <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: D, $24$.</strong> Let her brother be $x$ years old now, so Lena is $3x$. In $8$ years they will be $x + 8$ and $3x + 8$, and Lena will be twice as old, so $3x + 8 = 2(x + 8)$. Solving gives $3x + 8 = 2x + 16$, so $x = 8$ and Lena is $3 \cdot 8 = 24$ years old now. Check: in $8$ years they are $16$ and $32$, and $32$ is twice $16$.</p></details>
+</div>
+<div class="step">
+  <div class="div-label">Division 1 &middot; Grades 4 to 6 &middot; Geometry</div>
+  <h3>Sample problem 4</h3>
+  <p>A rectangle has perimeter $36$. Its length is $3$ more than twice its width. What is the area of the rectangle?</p>
+  <p class="sample-options">A. $65$ &nbsp; B. $55$ &nbsp; C. $72$ &nbsp; D. $60$</p>
+  <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: A, $65$.</strong> Let the width be $w$, so the length is $2w + 3$. The perimeter is $2(w + 2w + 3) = 36$, so $3w + 3 = 18$ and $w = 5$. The length is $2 \cdot 5 + 3 = 13$, and the area is $5 \cdot 13 = 65$.</p></details>
+</div>
+<div class="step">
+  <div class="div-label">Division 2 &middot; Grades 7 to 8 &middot; Number Theory</div>
+  <h3>Sample problem 5</h3>
+  <p>What is the units digit of $7^{2027}$?</p>
+  <p class="sample-options">A. $1$ &nbsp; B. $3$ &nbsp; C. $7$ &nbsp; D. $9$</p>
+  <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: B, $3$.</strong> The units digits of powers of $7$ cycle with period $4$: $7^1$ ends in $7$, $7^2$ ends in $9$, $7^3$ ends in $3$, $7^4$ ends in $1$, and then it repeats. Since $2027 = 4 \cdot 506 + 3$, the units digit of $7^{2027}$ matches the units digit of $7^3$, which is $3$.</p></details>
+</div>
+<div class="step">
+  <div class="div-label">Division 2 &middot; Grades 7 to 8 &middot; Counting and Probability</div>
+  <h3>Sample problem 6</h3>
+  <p>A committee of $4$ students is chosen from a group of $6$ boys and $5$ girls. In how many ways can the committee have exactly $2$ girls?</p>
+  <p class="sample-options">A. $180$ &nbsp; B. $120$ &nbsp; C. $210$ &nbsp; D. $150$</p>
+  <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: D, $150$.</strong> Exactly $2$ girls means exactly $2$ boys as well. The girls can be chosen in $\binom{5}{2} = 10$ ways and the boys in $\binom{6}{2} = 15$ ways. The choices are independent, so the total is $10 \cdot 15 = 150$.</p></details>
+</div>
+<div class="step">
+  <div class="div-label">Division 2 &middot; Grades 7 to 8 &middot; Algebra</div>
+  <h3>Sample problem 7</h3>
+  <p>If $x + \dfrac{1}{x} = 5$, what is the value of $x^2 + \dfrac{1}{x^2}$?</p>
+  <p class="sample-options">A. $23$ &nbsp; B. $25$ &nbsp; C. $21$ &nbsp; D. $27$</p>
+  <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: A, $23$.</strong> Square both sides: $\left(x + \dfrac{1}{x}\right)^2 = x^2 + 2 \cdot x \cdot \dfrac{1}{x} + \dfrac{1}{x^2} = x^2 + \dfrac{1}{x^2} + 2$. The left side is $5^2 = 25$, so $x^2 + \dfrac{1}{x^2} = 25 - 2 = 23$.</p></details>
+</div>
+<div class="step">
+  <div class="div-label">Division 2 &middot; Grades 7 to 8 &middot; Geometry</div>
+  <h3>Sample problem 8</h3>
+  <p>$ABCD$ is a square with side length $6$, and its corners are labelled in order. Point $P$ lies inside the square. The distances from $P$ to three of the corners are $PA = \sqrt{5}$, $PB = \sqrt{17}$, and $PC = \sqrt{41}$. What is the distance from $P$ to the fourth corner, $PD$?</p>
+  <p class="sample-options">A. $6$ &nbsp; B. $\sqrt{29}$ &nbsp; C. $\sqrt{53}$ &nbsp; D. $2\sqrt{7}$</p>
+  <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: B, $\sqrt{29}$.</strong> Let $a$ be the distance from $P$ to the side $AD$, and let $b$ be the distance from $P$ to the side $AB$. By Pythagoras, $PA^2 = a^2 + b^2$, $PB^2 = (6 - a)^2 + b^2$, $PC^2 = (6 - a)^2 + (6 - b)^2$, and $PD^2 = a^2 + (6 - b)^2$. Adding the first and third equations gives the same sum as adding the second and fourth, so $PA^2 + PC^2 = PB^2 + PD^2$ for any point $P$. Therefore $PD^2 = PA^2 + PC^2 - PB^2 = 5 + 41 - 17 = 29$, so $PD = \sqrt{29}$.</p></details>
 </div>
         </div>
         </div>
