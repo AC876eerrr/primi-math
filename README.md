@@ -1,7 +1,7 @@
 # Primi Math — Backend
 
-A monthly math competition for grades 3–8. Fifteen problems, thirty minutes,
-two divisions: Division 1 (grades 3–5) and Division 2 (grades 6–8), each
+A monthly math competition for grades 4–8. Fifteen problems, thirty minutes,
+two divisions: Division 1 (grades 4–6) and Division 2 (grades 7–8), each
 with its own 15 problems, standings, and top 3. Contests run on the **third Saturday of every month,
 August through May** (no contests in June or July). The first contest is
 **Saturday, January 16, 2027**. Entry is free.
@@ -46,7 +46,7 @@ Then open http://localhost:3000. The server uses a local SQLite file at
    server enforces this; the test opens only when today equals the contest
    date.
 2. **Contest day:** students take the 15-question, 30-minute test in their
-   own division's test (Division 1 for grades 3–5, Division 2 for grades 6–8). Answers autosave; tab switches and focus losses are
+   own division's test (Division 1 for grades 4–6, Division 2 for grades 7–8). Answers autosave; tab switches and focus losses are
    logged and disqualify the student from prizes (the score still counts).
 3. **After the contest:** the site **rolls over automatically**. The first
    `GET /api/settings` after the contest date (and the daily cron backstop,
@@ -90,7 +90,7 @@ standings, so a top-3 certificate is final once contest day ends.
 
 The certificate shows the participant's full name (asked for at
 sign-up, first + last required), the contest date, division (Division 1
-for grades 3–5, Division 2 for grades 6–8), and score, plus Anderson's
+for grades 4–6, Division 2 for grades 7–8), and score, plus Anderson's
 signature in cursive. To use his real scanned
 signature instead, drop the image at `public/signature.png` — the page
 uses it automatically and falls back to the cursive name otherwise.
@@ -106,7 +106,7 @@ before the next contest.
 ## Mock tests (paid practice)
 
 20 mock tests for sale at **$2.99 each** — 10 per division (Division 1,
-grades 3–5; Division 2, grades 6–8) — plus a **$25 bundle per division**
+grades 4–6; Division 2, grades 7–8) — plus a **$25 bundle per division**
 (`bundle-d1` for Division 1, `bundle-d2` for Division 2 — each grants all
 10 tests in that division). Each mock test is 15 multiple-choice problems in 30 minutes,
 the same format as the contest, but practice: no test-day lock, no anti-cheat,

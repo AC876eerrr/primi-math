@@ -247,8 +247,8 @@ async function problemSponsorGrid() {
   const manual = readManualProblemSponsors()
     .filter((item) => !item.contestKey || item.contestKey === contestKey);
   const divisions = [
-    { id: 'division-1', label: 'Division 1', grades: 'Grades 3 to 5' },
-    { id: 'division-2', label: 'Division 2', grades: 'Grades 6 to 8' },
+    { id: 'division-1', label: 'Division 1', grades: 'Grades 4 to 6' },
+    { id: 'division-2', label: 'Division 2', grades: 'Grades 7 to 8' },
   ];
   return { contestKey, divisions: divisions.map((division) => ({
     ...division,
@@ -932,10 +932,10 @@ async function main() {
     if (mo < bm || (mo === bm && d < bd)) age--;
     return age;
   }
-  // Grade g is normally age g+5 on contest day (grade 3 is about 8,
+  // Grade g is normally age g+5 on contest day (grade 4 is about 9,
   // grade 8 is about 13); allow one year either side so a young or old
   // student for their grade still passes. This is a sanity check against
-  // a high-schooler registering as a 3rd grader — grade proof at prize
+  // a high-schooler registering as a 4th grader — grade proof at prize
   // time (see grade verification) is the real enforcement.
   function gradeMatchesAge(grade, birthdate, contestDate) {
     const age = ageOnDate(birthdate, contestDate);
@@ -970,8 +970,8 @@ async function main() {
       if (studentName.length < 1 || studentName.length > 80 || nameParts.length < 2) {
         return fail(res, 400, 'Please enter your full name (first and last name), this is the name printed on your certificate.');
       }
-      if (!Number.isInteger(grade) || grade < 3 || grade > 8) {
-        return fail(res, 400, 'Grade must be a whole number from 3 to 8.');
+      if (!Number.isInteger(grade) || grade < 4 || grade > 8) {
+        return fail(res, 400, 'Primi Math is for grades 4 to 8. Grade must be a whole number from 4 to 8.');
       }
       if (!EMAIL_RE.test(parentEmail)) {
         return fail(res, 400, 'Parent email: please enter a valid email address.');
@@ -981,7 +981,7 @@ async function main() {
       }
       const contestDate = await db.getContestKey();
       if (!gradeMatchesAge(grade, birthdate, contestDate)) {
-        return fail(res, 400, 'That grade does not match the birthdate, please check both. (Grade 3 is about age 8, grade 8 is about age 13 on contest day.)');
+        return fail(res, 400, 'That grade does not match the birthdate, please check both. (Grade 4 is about age 9, grade 8 is about age 13 on contest day.)');
       }
       if (school.length < 1 || school.length > 120) {
         return fail(res, 400, 'School: please enter your school name (homeschoolers can type "Homeschool").');
@@ -1003,14 +1003,14 @@ async function main() {
       }
       try {
         const hash = await bcrypt.hash(password, 10);
-        // Grade maps to a division: grades 3-5 -> Division 1, 6-8 -> Division 2.
+        // Grade maps to a division: grades 4-6 -> Division 1, 7-8 -> Division 2.
         const division = db.divisionForGrade(grade);
         const user = await db.createUser(studentName, grade, division, parentEmail, birthdate, school, country, state, username, hash);
         await db.registerForContest(user.id, contestDate);
         // Emails are best-effort: registration succeeds even if mail is
         // down or not configured yet — the parent can ask for a new
         // confirmation link from the portal (resend-confirmation).
-        const divisionLabel = division === 'division-1' ? 'Division 1 (Grades 3 to 5)' : 'Division 2 (Grades 6 to 8)';
+        const divisionLabel = division === 'division-1' ? 'Division 1 (Grades 4 to 6)' : 'Division 2 (Grades 7 to 8)';
         const confirmToken = await db.createEmailToken(user.id, 'parent-confirm', 24);
         const confirmUrl = email.baseUrl() + '/confirm-email.html?token=' + confirmToken;
         email.sendMail({
@@ -2915,7 +2915,7 @@ async function main() {
        WHERE t.submitted_at IS NOT NULL
          AND t.prize_disqualified = 0
          AND (s.division = ? OR (s.division IS NULL AND
-              CASE WHEN s.grade <= 5 THEN 'division-1' ELSE 'division-2' END = ?))
+              CASE WHEN s.grade <= 6 THEN 'division-1' ELSE 'division-2' END = ?))
        ORDER BY t.score DESC, t.elapsed_seconds ASC`,
       [division, division]
     );
@@ -3259,7 +3259,7 @@ async function main() {
         countsByDivision: db.DIVISIONS.map((d) => ({
           division: d.id, grades: d.grades, label: d.label, count: counts[d.id] || 0,
         })),
-        countsByGrade: [3, 4, 5, 6, 7, 8].map((g) => ({ grade: g, count: countsByGrade[g] || 0 })),
+        countsByGrade: [4, 5, 6, 7, 8].map((g) => ({ grade: g, count: countsByGrade[g] || 0 })),
         signups: entries.map((s) => {
           const sess = sessionBySignup.get(s.id);
           const division = s.division || db.divisionForGrade(s.grade);
@@ -3790,8 +3790,8 @@ async function main() {
       for (const r of recipients) {
         const token = await db.createReminderUnsubscribeToken(r.email);
         const unsubscribeUrl = email.baseUrl() + '/api/reminders/unsubscribe?token=' + token;
-        const divisionLabel = r.division === 'division-1' ? 'Division 1 (grades 3 to 5)'
-          : r.division === 'division-2' ? 'Division 2 (grades 6 to 8)' : '';
+        const divisionLabel = r.division === 'division-1' ? 'Division 1 (grades 4 to 6)'
+          : r.division === 'division-2' ? 'Division 2 (grades 7 to 8)' : '';
         const built = email.reminderEmail({
           type,
           divisionLabel,

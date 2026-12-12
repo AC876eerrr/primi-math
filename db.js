@@ -133,7 +133,7 @@ const SCHEMA = [
     unsubscribed_at TEXT
   )`,
   // Contest problems are PER DIVISION (2 divisions x 15 problems):
-  // division-1 = grades 3-5, division-2 = grades 6-8. Uniqueness is on
+  // division-1 = grades 4-6, division-2 = grades 7-8. Uniqueness is on
   // (division, problem_number). The old per-grade table (grade 3-8) was
   // superseded Nov 29, 2026; ensureReady() drops and recreates it.
   `CREATE TABLE IF NOT EXISTS problems (
@@ -172,8 +172,8 @@ const SCHEMA = [
   // buyer can still log in to use it. Purchases and sessions are keyed
   // by username (unique, stable) with signup_id (a users.id) kept for
   // reference.
-  // 20 mock tests: 10 per division (division-1 = grades 3-5,
-  // division-2 = grades 6-8), ids d1-m1..d1-m10, d2-m1..d2-m10.
+  // 20 mock tests: 10 per division (division-1 = grades 4-6,
+  // division-2 = grades 7-8), ids d1-m1..d1-m10, d2-m1..d2-m10.
   // The $25 division bundles ("bundle-d1" = all 10 Division 1 tests,
   // "bundle-d2" = all 10 Division 2 tests) are NOT rows here — they are
   // recorded in mock_purchases only (see recordBundlePurchase).
@@ -693,7 +693,7 @@ async function ensureReady() {
       if (signupCols.length) {
         const divisionExpr = signupCols.includes('division')
           ? 'division'
-          : "CASE WHEN grade <= 5 THEN 'division-1' ELSE 'division-2' END";
+          : "CASE WHEN grade <= 6 THEN 'division-1' ELSE 'division-2' END";
         await client.execute(
           `INSERT OR IGNORE INTO users (username, password_hash, student_name, grade, division, parent_email, student_email, created_at)
            SELECT username, password_hash, student_name, grade, ${divisionExpr}, email, '', created_at FROM signups`
@@ -1114,10 +1114,11 @@ async function getContestKey() {
 }
 
 // ---- divisions ----
-// Division 1 = grades 3-5, Division 2 = grades 6-8 (Nov 29, 2026).
+// Division 1 = grades 4-6, Division 2 = grades 7-8 (changed Dec 11, 2026;
+// was grades 3-5 and 6-8). Grade 3 is not eligible.
 const DIVISIONS = [
-  { id: 'division-1', grades: [3, 4, 5], label: 'Division 1' },
-  { id: 'division-2', grades: [6, 7, 8], label: 'Division 2' },
+  { id: 'division-1', grades: [4, 5, 6], label: 'Division 1' },
+  { id: 'division-2', grades: [7, 8], label: 'Division 2' },
 ];
 // Two $25 bundles, one per division: each grants all 10 mock tests in
 // that division only (Nov 29, 2026 — Anderson: $25 for 10 tests).
@@ -1137,7 +1138,7 @@ function bundleIdForDivision(division) {
   return b ? b.id : null;
 }
 function divisionForGrade(grade) {
-  return Number(grade) <= 5 ? 'division-1' : 'division-2';
+  return Number(grade) <= 6 ? 'division-1' : 'division-2';
 }
 function divisionGrades(division) {
   const d = DIVISIONS.find((x) => x.id === division);
@@ -2221,7 +2222,7 @@ async function getSubmittedContestSessions(division) {
      JOIN users s ON s.id = t.signup_id
      WHERE t.submitted_at IS NOT NULL
        AND (s.division = ? OR (s.division IS NULL AND
-            CASE WHEN s.grade <= 5 THEN 'division-1' ELSE 'division-2' END = ?))`,
+            CASE WHEN s.grade <= 6 THEN 'division-1' ELSE 'division-2' END = ?))`,
     [division, division]
   );
 }
