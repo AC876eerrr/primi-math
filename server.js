@@ -198,8 +198,10 @@ function findShopProduct(id) {
 // ---------- prize funding support links ----------
 // Contest entry is free. Two optional Stripe Payment Links can fund
 // student prizes: SUPPORT_CHIPIN_URL for a family chip-in of any
-// amount the link allows, and SPONSOR_PROBLEM_URL for the fixed $25
-// sponsor-a-problem payment. Both links should return the payer to
+// amount the link allows, SPONSOR_PROBLEM_URL for the fixed $25
+// sponsor-a-problem payment, and POTW_SPONSOR_URL for the fixed $50
+// sponsor the Problem of the Week payment. All links should return
+// the payer to
 // /support-thanks.html. Only genuine Stripe checkout hosts are
 // accepted. When a variable is unset or invalid, the matching button
 // is hidden or disabled instead of sending anyone to a broken page.
@@ -306,8 +308,9 @@ async function handleSupportCheckout(session) {
   const successUrl = String(session.success_url || '');
   const reference = String(session.client_reference_id || '').trim();
   const sponsorMatch = /^sponsor-problem-(\d+)$/.exec(reference);
+  const potwSponsorMatch = /^potw-sponsor-(\d+)$/.exec(reference);
   const isSupportThanks = /\/support-thanks\.html(\?|$)/.test(successUrl);
-  if (!sponsorMatch && reference !== 'chip-in' && !isSupportThanks) return null;
+  if (!sponsorMatch && !potwSponsorMatch && reference !== 'chip-in' && !isSupportThanks) return null;
   try {
     const paymentStatus = String(session.payment_status || '').trim();
     if (paymentStatus && !['paid', 'no_payment_required'].includes(paymentStatus)) {
@@ -340,6 +343,29 @@ async function handleSupportCheckout(session) {
       });
       console.log(`STRIPE WEBHOOK: sponsor problem payment recorded (${outcome}, session ${session.id || 'unknown'}).`);
       return { ok: true, received: true, support: 'sponsor-problem', outcome };
+    }
+    if (potwSponsorMatch) {
+      const claimId = Number(potwSponsorMatch[1]);
+      const claim = await db.findPotwSponsorClaim(claimId);
+      let outcome = 'missing-claim';
+      if (claim) {
+        const result = await db.markPotwSponsorPaid(claimId, session.id || null, {
+          amountMismatch: amountCents !== 5000 || currency !== 'usd',
+        });
+        outcome = result.outcome;
+      } else {
+        console.error('STRIPE WEBHOOK: Problem of the Week sponsor checkout for missing claim', claimId, 'session', session.id || null);
+      }
+      await db.recordDonation({
+        stripeSessionId: session.id || null,
+        kind: 'potw-sponsor',
+        amountCents,
+        currency,
+        payerEmail,
+        reference,
+      });
+      console.log(`STRIPE WEBHOOK: Problem of the Week sponsor payment recorded (${outcome}, session ${session.id || 'unknown'}).`);
+      return { ok: true, received: true, support: 'potw-sponsor', outcome };
     }
     await db.recordDonation({
       stripeSessionId: session.id || null,
@@ -1648,15 +1674,16 @@ async function main() {
         return { version: latest.version, versionLabel: db.versionLabel(latest.version), expiresAt: latest.expiresAt };
       }
       const bundles = await Promise.all(db.BUNDLES.map(async (b) => {
-        const bundleOwnedCurrent = user ? await db.hasBundlePurchaseVersion(user.username, b.division, version) : false;
-        const bundleOwned = user ? await db.hasBundlePurchase(user.username, b.division) : false;
+        const bundleOwnedCurrent = user ? await db.hasBundleIdPurchaseVersion(user.username, b.id, version) : false;
+        const bundleOwned = user ? await db.hasBundleIdPurchase(user.username, b.id) : false;
         const bundleExp = bundleOwnedCurrent ? await db.mockBundleExpiryForVersion(user.username, b.id, version) : null;
         return {
           id: b.id,
           division: b.division,
+          divisions: b.divisions || (b.division ? [b.division] : []),
           title: b.title,
           testCount: b.testCount,
-          priceCents: db.BUNDLE_PRICE_CENTS,
+          priceCents: b.priceCents || db.BUNDLE_PRICE_CENTS,
           version,
           versionLabel: db.versionLabel(version),
           ownedCurrent: bundleOwnedCurrent,
@@ -1805,7 +1832,7 @@ async function main() {
       const bundlesOwned = {};
       const bundleExpiresAt = {};
       for (const b of db.BUNDLES) {
-        bundlesOwned[b.id] = await db.hasBundlePurchaseVersion(req.user.username, b.division, version);
+        bundlesOwned[b.id] = await db.hasBundleIdPurchaseVersion(req.user.username, b.id, version);
         bundleExpiresAt[b.id] = bundlesOwned[b.id]
           ? await db.mockBundleExpiryForVersion(req.user.username, b.id, version)
           : null;
@@ -1849,7 +1876,7 @@ async function main() {
       if (bundle) {
         // Owning only an older version does NOT block buying the current
         // version: the shortcut checks current-version ownership only.
-        if (await db.hasBundlePurchaseVersion(req.user.username, bundle.division, version)) {
+        if (await db.hasBundleIdPurchaseVersion(req.user.username, bundle.id, version)) {
           return res.json({ ok: true, owned: true, mockTestId: id, bundle: true, version, versionLabel: db.versionLabel(version) });
         }
         const link = readPaymentLinks()[id];
@@ -1890,7 +1917,7 @@ async function main() {
         const bundle = db.bundleForId(id);
         // Owned means owning the CURRENT version, so the success page
         // only confirms the new purchase, not an older version.
-        const owned = await db.hasBundlePurchaseVersion(req.user.username, bundle.division, version);
+        const owned = await db.hasBundleIdPurchaseVersion(req.user.username, bundle.id, version);
         const ownedIds = await db.getOwnedMockTestIds(req.user.username);
         return res.json({
           ok: true,
@@ -2161,6 +2188,10 @@ async function main() {
       const deadline = chicagoMidnightIso(addDaysStr(weekStart, 7));
       const user = await currentUser(req);
       const out = { ok: true, weekStart, deadline, prompt: null, options: [], problems: [] };
+      // Public sponsor credit for this week, shown signed in or out.
+      // Only the display name is exposed, never the claim email.
+      const potwSponsor = await db.findPaidPotwSponsorClaim(weekStart);
+      out.sponsorName = potwSponsor ? potwSponsor.display_name : '';
       if (user) {
         const potw = await db.getUserPotwXp(user.username);
         out.totalXp = potw.totalXp;
@@ -2443,6 +2474,8 @@ async function main() {
       chipInUrl,
       sponsorProblemReady: Boolean(supportPaymentUrl('SPONSOR_PROBLEM_URL')),
       sponsorProblemPriceCents: 2500,
+      potwSponsorReady: Boolean(supportPaymentUrl('POTW_SPONSOR_URL')),
+      potwSponsorPriceCents: 5000,
     });
   });
 
@@ -2506,6 +2539,85 @@ async function main() {
         division,
         problemNumber,
         redirectUrl: sponsorUrl + sep + 'client_reference_id=' + encodeURIComponent('sponsor-problem-' + claim.id),
+      });
+    })
+  );
+
+  // ---------- sponsor the Problem of the Week ($50 per week) ----------
+  // One sponsorship covers both divisions for one Monday week. The
+  // public list shows the current week and the next seven Mondays
+  // with Available, Claim pending, or Sponsored by name. Problem
+  // text is never shown here, so sponsors cannot see a problem
+  // before its week. Claim flow mirrors sponsor a problem above.
+  function potwSponsorWeekStarts() {
+    const first = schedule.weekStart(schedule.today());
+    return Array.from({ length: 8 }, (_, i) => addDaysStr(first, i * 7));
+  }
+
+  app.get(
+    '/api/potw-sponsors',
+    ah(async (req, res) => {
+      const claims = await db.getPotwSponsorClaims();
+      const weeks = potwSponsorWeekStarts().map((weekStart) => {
+        const paid = claims
+          .filter((claim) => claim.week_start === weekStart && claim.status === 'paid')
+          .sort((a, b) => ((a.paid_order || Number.MAX_SAFE_INTEGER) - (b.paid_order || Number.MAX_SAFE_INTEGER)) || String(a.paid_at || '').localeCompare(String(b.paid_at || '')) || a.id - b.id)[0];
+        if (paid) return { weekStart, status: 'sponsored', sponsorName: paid.display_name };
+        const pending = claims.some((claim) => claim.week_start === weekStart && claim.status === 'pending');
+        return { weekStart, status: pending ? 'pending' : 'available', sponsorName: '' };
+      });
+      res.json({
+        ok: true,
+        priceCents: 5000,
+        paymentReady: Boolean(supportPaymentUrl('POTW_SPONSOR_URL')),
+        weeks,
+      });
+    })
+  );
+
+  app.post(
+    '/api/potw-sponsors/claim',
+    ah(async (req, res) => {
+      const sponsorUrl = supportPaymentUrl('POTW_SPONSOR_URL');
+      if (!sponsorUrl) {
+        return fail(res, 503, 'Sponsor the Problem of the Week is coming soon. Please check back shortly.');
+      }
+      const body = req.body || {};
+      const weekStart = String(body.weekStart || '').trim();
+      const displayName = String(body.displayName || '').replace(/\s+/g, ' ').trim();
+      const email = String(body.email || '').trim().toLowerCase();
+      if (!potwSponsorWeekStarts().includes(weekStart)) {
+        return fail(res, 400, 'Choose one of the listed weeks, starting with this Monday.');
+      }
+      if (displayName.length < 2 || displayName.length > 60) {
+        return fail(res, 400, 'Enter the sponsor name exactly as it should appear, up to 60 characters.');
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+        return fail(res, 400, 'Enter a valid email address.');
+      }
+      if (await db.findPaidPotwSponsorClaim(weekStart)) {
+        return fail(res, 409, 'That week already has a sponsor. Please choose another week.');
+      }
+      let claim = await db.findPendingPotwSponsorClaim(weekStart);
+      if (claim && claim.email !== email) {
+        return fail(res, 409, 'Someone has a pending claim on that week. Please choose another week or check back after 24 hours.');
+      }
+      if (!claim) {
+        try {
+          claim = await db.createPotwSponsorClaim(weekStart, displayName, email);
+        } catch (err) {
+          const raced = await db.findPendingPotwSponsorClaim(weekStart);
+          if (raced && raced.email === email) claim = raced;
+          else if (raced) return fail(res, 409, 'Someone has a pending claim on that week. Please choose another week or check back after 24 hours.');
+          else throw err;
+        }
+      }
+      const sep = sponsorUrl.includes('?') ? '&' : '?';
+      res.json({
+        ok: true,
+        claimId: claim.id,
+        weekStart,
+        redirectUrl: sponsorUrl + sep + 'client_reference_id=' + encodeURIComponent('potw-sponsor-' + claim.id),
       });
     })
   );
@@ -3173,9 +3285,10 @@ async function main() {
     '/api/organizer/prize-funding',
     requireOrganizer,
     ah(async (req, res) => {
-      const [claims, donations] = await Promise.all([
+      const [claims, donations, potwClaims] = await Promise.all([
         db.getProblemSponsorClaims(),
         db.getDonations(),
+        db.getPotwSponsorClaims(),
       ]);
       const totals = {};
       for (const donation of donations) {
@@ -3188,6 +3301,7 @@ async function main() {
         ok: true,
         chipInReady: Boolean(supportPaymentUrl('SUPPORT_CHIPIN_URL')),
         sponsorProblemReady: Boolean(supportPaymentUrl('SPONSOR_PROBLEM_URL')),
+        potwSponsorReady: Boolean(supportPaymentUrl('POTW_SPONSOR_URL')),
         manualSponsors: readManualProblemSponsors(),
         totals: Object.values(totals),
         claims: claims.map((claim) => ({
@@ -3195,6 +3309,17 @@ async function main() {
           contestKey: claim.contest_key,
           division: claim.division,
           problemNumber: claim.problem_number,
+          displayName: claim.display_name,
+          email: claim.email,
+          status: claim.status,
+          needsAttention: Boolean(claim.needs_attention),
+          attentionNote: claim.attention_note || '',
+          createdAt: claim.created_at,
+          paidAt: claim.paid_at,
+        })),
+        potwClaims: potwClaims.map((claim) => ({
+          id: claim.id,
+          weekStart: claim.week_start,
           displayName: claim.display_name,
           email: claim.email,
           status: claim.status,
@@ -3877,7 +4002,7 @@ async function main() {
       + '<link rel="stylesheet" href="/styles.css"></head>'
       + '<body data-page="journal"><main><div class="wrap" style="max-width:680px;padding-top:48px;padding-bottom:64px">'
       + '<h1>This article is taking a break</h1>'
-      + '<p class="sec-sub">The Journal shows one article at a time now. This one comes back in a later rotation.</p>'
+      + '<p class="sec-sub">The Journal shows one article at a time.</p>'
       + '<p><a class="btn" href="/journal/' + a.slug + '.html">Read this week\'s article</a></p>'
       + '<p class="muted small">This week: ' + journalEsc(a.title) + ' &middot; ' + a.minutes + ' minutes</p>'
       + '<p><a href="/journal.html">Back to the Journal</a></p>'

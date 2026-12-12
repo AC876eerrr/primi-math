@@ -284,6 +284,30 @@ const SCHEMA = [
      ON problem_sponsors(contest_key, division, problem_number) WHERE status = 'pending'`,
   `CREATE INDEX IF NOT EXISTS idx_problem_sponsors_problem
      ON problem_sponsors(contest_key, division, problem_number, status, paid_order, paid_at, id)`,
+  // ---- Sponsor the Problem of the Week (Dec 12, 2026) ----
+  // $50 sponsors one week of Problem of the Week, covering both
+  // divisions that week. Same claim pattern as problem_sponsors:
+  // pending claim holds the week for 24 hours, paid only when the
+  // Stripe webhook confirms checkout, first paid sponsor is public,
+  // a later paid claim for the same week is flagged for the
+  // organizer. Rollover never touches this table.
+  `CREATE TABLE IF NOT EXISTS potw_sponsors (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    week_start TEXT NOT NULL,
+    display_name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'pending',
+    stripe_session_id TEXT,
+    needs_attention INTEGER NOT NULL DEFAULT 0,
+    attention_note TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    paid_at TEXT,
+    paid_order INTEGER
+  )`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS idx_potw_sponsors_one_pending
+     ON potw_sponsors(week_start) WHERE status = 'pending'`,
+  `CREATE INDEX IF NOT EXISTS idx_potw_sponsors_week
+     ON potw_sponsors(week_start, status, paid_order, paid_at, id)`,
   `CREATE TABLE IF NOT EXISTS mock_sessions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     signup_id INTEGER,
@@ -1121,12 +1145,24 @@ const DIVISIONS = [
   { id: 'division-2', grades: [7, 8], label: 'Division 2' },
 ];
 // Two $25 bundles, one per division: each grants all 10 mock tests in
-// that division only (Nov 29, 2026 — Anderson: $25 for 10 tests).
+// that division only (Nov 29, 2026, Anderson: $25 for 10 tests). Plus
+// the Dec 12, 2026 both divisions bundle: $39.99 for all 20 mock tests
+// in Division 1 and Division 2, same 6 months of access. A bundle with
+// division null covers every division in its divisions list.
 const BUNDLES = [
-  { id: 'bundle-d1', division: 'division-1', title: 'Division 1 Bundle: all 10 mock tests', testCount: 10 },
-  { id: 'bundle-d2', division: 'division-2', title: 'Division 2 Bundle: all 10 mock tests', testCount: 10 },
+  { id: 'bundle-d1', division: 'division-1', divisions: ['division-1'], title: 'Division 1 Bundle: all 10 mock tests', testCount: 10, priceCents: 2500 },
+  { id: 'bundle-d2', division: 'division-2', divisions: ['division-2'], title: 'Division 2 Bundle: all 10 mock tests', testCount: 10, priceCents: 2500 },
+  { id: 'bundle-all', division: null, divisions: ['division-1', 'division-2'], title: 'Division 1 and Division 2 Bundle: all 20 mock tests', testCount: 20, priceCents: 3999 },
 ];
 const BUNDLE_PRICE_CENTS = 2500;
+function bundleDivisions(bundle) {
+  if (!bundle) return [];
+  if (Array.isArray(bundle.divisions) && bundle.divisions.length) return bundle.divisions;
+  return bundle.division ? [bundle.division] : [];
+}
+function bundleIdsForDivision(division) {
+  return BUNDLES.filter((b) => bundleDivisions(b).includes(division)).map((b) => b.id);
+}
 function isBundleId(id) {
   return BUNDLES.some((b) => b.id === id);
 }
@@ -1679,11 +1715,11 @@ async function recordBundlePurchase(signupId, username, bundleId, stripePaymentL
   const bundle = bundleForId(bundleId);
   if (!bundle) throw new Error('Unknown bundle: ' + bundleId);
   await recordMockPurchase(signupId, username, bundle.id, stripePaymentLink || '', v);
-  const tests = (await getAllMockTests(v)).filter((t) => t.division === bundle.division);
+  const tests = (await getAllMockTests(v)).filter((t) => bundleDivisions(bundle).includes(t.division));
   // If this version's catalog is not loaded yet (e.g. a bundle bought
   // before the new version's files land), expand from the current
   // catalog instead: test ids are the same in every version.
-  const expandFrom = tests.length ? tests : (await getAllMockTests()).filter((t) => t.division === bundle.division);
+  const expandFrom = tests.length ? tests : (await getAllMockTests()).filter((t) => bundleDivisions(bundle).includes(t.division));
   for (const t of expandFrom) {
     await recordMockPurchase(signupId, username, t.id, stripePaymentLink || '', v);
   }
@@ -1701,8 +1737,10 @@ async function recordBundlePurchase(signupId, username, bundleId, stripePaymentL
 const GRANT_CURRENT_MOCK_VERSION_TO_ALL_OWNERS = true;
 async function hasBundlePurchase(username, division) {
   if (division) {
-    const id = bundleIdForDivision(division);
-    return id ? !!(await findMockPurchase(username, id)) : false;
+    for (const id of bundleIdsForDivision(division)) {
+      if (await findMockPurchase(username, id)) return true;
+    }
+    return false;
   }
   for (const b of BUNDLES) {
     if (await findMockPurchase(username, b.id)) return true;
@@ -1711,13 +1749,30 @@ async function hasBundlePurchase(username, division) {
 }
 async function hasBundlePurchaseVersion(username, division, version) {
   const v = version || getCurrentMockVersion();
-  const id = bundleIdForDivision(division);
-  if (!id) return false;
-  if (await findMockPurchase(username, id, v)) return true;
+  const ids = bundleIdsForDivision(division);
+  if (!ids.length) return false;
+  for (const id of ids) {
+    if (await findMockPurchase(username, id, v)) return true;
+  }
   // Temporary grant (see flag below): owning any version of the bundle
   // counts as owning the current version.
   if (GRANT_CURRENT_MOCK_VERSION_TO_ALL_OWNERS && v === getCurrentMockVersion()) {
-    return !!(await findMockPurchase(username, id));
+    for (const id of ids) {
+      if (await findMockPurchase(username, id)) return true;
+    }
+  }
+  return false;
+}
+// Ownership of one specific bundle id (the shop cards ask per bundle,
+// and bundle-all has no single division to ask by).
+async function hasBundleIdPurchase(username, bundleId) {
+  return !!(await findMockPurchase(username, bundleId));
+}
+async function hasBundleIdPurchaseVersion(username, bundleId, version) {
+  const v = version || getCurrentMockVersion();
+  if (await findMockPurchase(username, bundleId, v)) return true;
+  if (GRANT_CURRENT_MOCK_VERSION_TO_ALL_OWNERS && v === getCurrentMockVersion()) {
+    return !!(await findMockPurchase(username, bundleId));
   }
   return false;
 }
@@ -1784,12 +1839,13 @@ async function mockAccessExpiryForVersion(username, mockTestId, version) {
   const single = byId.get(mockTestId);
   const singleAt = single ? parsePurchaseAt(single.purchased_at) : null;
   if (singleAt) best = { expiresAtMs: addMonths(singleAt, 1).getTime(), accessType: 'single' };
-  const bundleId = bundleIdForDivision(division);
-  const bundle = bundleId ? byId.get(bundleId) : null;
-  const bundleAt = bundle ? parsePurchaseAt(bundle.purchased_at) : null;
-  if (bundleAt) {
-    const bundleMs = addMonths(bundleAt, 6).getTime();
-    if (!best || bundleMs >= best.expiresAtMs) best = { expiresAtMs: bundleMs, accessType: 'bundle' };
+  for (const bundleId of bundleIdsForDivision(division)) {
+    const bundle = byId.get(bundleId);
+    const bundleAt = bundle ? parsePurchaseAt(bundle.purchased_at) : null;
+    if (bundleAt) {
+      const bundleMs = addMonths(bundleAt, 6).getTime();
+      if (!best || bundleMs >= best.expiresAtMs) best = { expiresAtMs: bundleMs, accessType: 'bundle' };
+    }
   }
   if (!best) {
     // Temporary grant (see flag above): no current-version purchase row,
@@ -1841,10 +1897,12 @@ async function mockBundleExpiryForVersion(username, bundleId, version) {
 async function getOwnedMockVersions(username, mockTestId) {
   const division = await mockTestDivision(mockTestId);
   if (!division) return [];
-  const bundleId = bundleIdForDivision(division);
+  const bundleIds = bundleIdsForDivision(division);
+  const placeholders = bundleIds.map(() => '?').join(', ');
   const rows = await getAll(
-    'SELECT DISTINCT version FROM mock_purchases WHERE username = ? AND (mock_test_id = ? OR mock_test_id = ?)',
-    [username, mockTestId, bundleId || '']
+    'SELECT DISTINCT version FROM mock_purchases WHERE username = ? AND (mock_test_id = ?' +
+      (bundleIds.length ? ' OR mock_test_id IN (' + placeholders + ')' : '') + ')',
+    [username, mockTestId, ...bundleIds]
   );
   const out = [];
   for (const r of rows) {
@@ -1942,7 +2000,7 @@ async function getOwnedMockTestIds(username) {
   for (const b of BUNDLES) {
     if (owned.has(b.id)) {
       for (const t of allTests) {
-        if (t.division === b.division) owned.add(t.id);
+        if (bundleDivisions(b).includes(t.division)) owned.add(t.id);
       }
     }
   }
@@ -2374,6 +2432,109 @@ async function markProblemSponsorPaid(claimId, stripeSessionId, options) {
   };
 }
 
+// ---- Sponsor the Problem of the Week claims (Dec 12, 2026) ----
+// Mirrors the problem sponsor claim pattern above, keyed by the
+// Monday week_start date instead of a contest problem. One paid
+// sponsor per week covers both divisions.
+async function expirePotwSponsorClaims() {
+  await run(
+    `UPDATE potw_sponsors
+        SET status = 'expired'
+      WHERE status = 'pending'
+        AND datetime(created_at) <= datetime('now', '-24 hours')`
+  );
+}
+
+async function getPotwSponsorClaims() {
+  await expirePotwSponsorClaims();
+  return getAll(
+    `SELECT * FROM potw_sponsors
+      ORDER BY week_start ASC, created_at ASC, id ASC`
+  );
+}
+
+async function findPotwSponsorClaim(id) {
+  return (await getOne('SELECT * FROM potw_sponsors WHERE id = ?', [id])) || null;
+}
+
+async function findPendingPotwSponsorClaim(weekStart) {
+  await expirePotwSponsorClaims();
+  return (await getOne(
+    `SELECT * FROM potw_sponsors
+      WHERE week_start = ? AND status = 'pending'
+      ORDER BY created_at ASC, id ASC LIMIT 1`,
+    [weekStart]
+  )) || null;
+}
+
+async function findPaidPotwSponsorClaim(weekStart) {
+  return (await getOne(
+    `SELECT * FROM potw_sponsors
+      WHERE week_start = ? AND status = 'paid'
+      ORDER BY paid_order ASC, paid_at ASC, id ASC LIMIT 1`,
+    [weekStart]
+  )) || null;
+}
+
+async function createPotwSponsorClaim(weekStart, displayName, email) {
+  await expirePotwSponsorClaims();
+  const result = await run(
+    `INSERT INTO potw_sponsors (week_start, display_name, email)
+     VALUES (?, ?, ?)`,
+    [weekStart, displayName, email]
+  );
+  const id = Number(result && result.lastInsertRowid);
+  return findPotwSponsorClaim(id);
+}
+
+// Mark one Problem of the Week claim paid from a verified Stripe
+// checkout. The first paid claim for a week is the public sponsor.
+// A later paid claim for the same week stays paid but is flagged
+// for the organizer. Nothing is refunded automatically. Replaying
+// the same Stripe session is a no-op.
+async function markPotwSponsorPaid(claimId, stripeSessionId, options) {
+  const opts = options || {};
+  await expirePotwSponsorClaims();
+  const claim = await findPotwSponsorClaim(claimId);
+  if (!claim) return { claim: null, outcome: 'missing' };
+  if (claim.status === 'paid' && claim.stripe_session_id === stripeSessionId) {
+    return { claim, outcome: 'already-paid' };
+  }
+  if (claim.status === 'paid') {
+    await run(
+      `UPDATE potw_sponsors
+          SET needs_attention = 1,
+              attention_note = 'Another Stripe checkout paid this already paid claim. Check Stripe before resolving.'
+        WHERE id = ?`,
+      [claim.id]
+    );
+    return { claim: await findPotwSponsorClaim(claim.id), outcome: 'duplicate-checkout' };
+  }
+  const firstPaid = await findPaidPotwSponsorClaim(claim.week_start);
+  const notes = [];
+  if (firstPaid && firstPaid.id !== claim.id) {
+    notes.push('Another sponsor already paid for this week. The first paid sponsor stays public. Contact this payer to move the sponsorship or refund it in Stripe.');
+  }
+  if (opts.amountMismatch) {
+    notes.push('Stripe amount was not the expected $50. Check the payment in Stripe.');
+  }
+  await run(
+    `UPDATE potw_sponsors
+        SET status = 'paid',
+            stripe_session_id = ?,
+            paid_at = strftime('%Y-%m-%d %H:%M:%f', 'now'),
+            paid_order = (SELECT COALESCE(MAX(paid_order), 0) + 1 FROM potw_sponsors),
+            needs_attention = ?,
+            attention_note = ?
+      WHERE id = ?`,
+    [stripeSessionId || null, notes.length ? 1 : 0, notes.join(' '), claim.id]
+  );
+  return {
+    claim: await findPotwSponsorClaim(claim.id),
+    outcome: notes.length ? 'paid-needs-attention' : 'paid',
+  };
+}
+
 // ---- sessions (used by the express-session store) ----
 async function getSession(sid) {
   const row = await getOne('SELECT sess FROM sessions WHERE sid = ? AND expired > ?', [sid, Date.now()]);
@@ -2413,6 +2574,9 @@ module.exports = {
   isBundleId,
   bundleForId,
   bundleIdForDivision,
+  bundleIdsForDivision,
+  hasBundleIdPurchase,
+  hasBundleIdPurchaseVersion,
   BUNDLE_PRICE_CENTS,
   divisionForGrade,
   divisionGrades,
@@ -2529,6 +2693,13 @@ module.exports = {
   findPaidProblemSponsorClaim,
   createProblemSponsorClaim,
   markProblemSponsorPaid,
+  expirePotwSponsorClaims,
+  getPotwSponsorClaims,
+  findPotwSponsorClaim,
+  findPendingPotwSponsorClaim,
+  findPaidPotwSponsorClaim,
+  createPotwSponsorClaim,
+  markPotwSponsorPaid,
   getSession,
   setSession,
   touchSession,
