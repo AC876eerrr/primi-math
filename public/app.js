@@ -2237,8 +2237,14 @@ function stopMockTimer() {
 
 async function startMockTest(id, opts) {
   if (!state.portalStudent) {
-    document.getElementById('portal').scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => $('#portal-username').focus(), 600);
+    goToSignIn();
+    return;
+  }
+  /* Mock cards also render on the Shop and Mock Tests pages, which have
+     no test-taking markup. Send owned-test clicks to the portal, where
+     the test actually runs. */
+  if (!document.getElementById('portal-mock-test')) {
+    window.location.href = '/portal.html';
     return;
   }
   const expiredNote = $('#mock-expired-notice');

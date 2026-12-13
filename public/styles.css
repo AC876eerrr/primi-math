@@ -451,6 +451,8 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 .org-login{max-width:440px;margin:80px auto;padding:0 20px}
 .org-login .form-card{margin:0 auto}
 /* ---------- Mock tests (shop + review) ---------- */
+.shop-section-title{font-size:1.6rem;margin:36px 0 10px;padding-top:28px;border-top:1px solid var(--border)}
+.shop-section-title:first-of-type{margin-top:8px;padding-top:0;border-top:none}
 .shop-grade{margin-bottom:28px}
 .shop-grade h3{font-size:1.25rem;margin-bottom:12px}
 .shop-grade .your-grade{color:var(--lime-text);font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
