@@ -29,6 +29,7 @@ const schedule = require('./schedule');
 const articleOfWeek = require('./lib/article-of-week');
 const scoreReport = require('./lib/score-report');
 const totp = require('./lib/totp');
+const usernameModeration = require('./lib/username-moderation');
 const { createSessionStore } = require('./session-store');
 const { runRollover, advanceContest } = require('./scripts/rollover');
 const email = require('./lib/email');
@@ -1020,6 +1021,12 @@ async function main() {
       }
       if (!USERNAME_RE.test(username)) {
         return fail(res, 400, 'Username must be 3-20 characters: lowercase letters, numbers, and underscores only.');
+      }
+      // Public names are username only: no offensive, impersonating,
+      // or real-name usernames (see lib/username-moderation.js). The
+      // error never says which rule matched.
+      if (!usernameModeration.isUsernameAllowed(username, { studentName })) {
+        return fail(res, 400, 'Please choose a different username.');
       }
       if (password.length < 8 || password.length > 72) {
         return fail(res, 400, 'Password must be 8-72 characters.');
@@ -2510,6 +2517,9 @@ async function main() {
       if (displayName.length < 2 || displayName.length > 60) {
         return fail(res, 400, 'Enter the sponsor name exactly as it should appear, up to 60 characters.');
       }
+      if (!usernameModeration.isSponsorNameAllowed(displayName)) {
+        return fail(res, 400, 'Please choose a different sponsor name.');
+      }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
         return fail(res, 400, 'Enter a valid email address.');
       }
@@ -2591,6 +2601,9 @@ async function main() {
       }
       if (displayName.length < 2 || displayName.length > 60) {
         return fail(res, 400, 'Enter the sponsor name exactly as it should appear, up to 60 characters.');
+      }
+      if (!usernameModeration.isSponsorNameAllowed(displayName)) {
+        return fail(res, 400, 'Please choose a different sponsor name.');
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
         return fail(res, 400, 'Enter a valid email address.');
