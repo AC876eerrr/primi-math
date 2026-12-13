@@ -1145,14 +1145,11 @@ const DIVISIONS = [
   { id: 'division-2', grades: [7, 8], label: 'Division 2' },
 ];
 // Two $25 bundles, one per division: each grants all 10 mock tests in
-// that division only (Nov 29, 2026, Anderson: $25 for 10 tests). Plus
-// the Dec 12, 2026 both divisions bundle: $39.99 for all 20 mock tests
-// in Division 1 and Division 2, same 6 months of access. A bundle with
-// division null covers every division in its divisions list.
+// that division only (Nov 29, 2026, Anderson: $25 for 10 tests), with
+// 6 months of access.
 const BUNDLES = [
   { id: 'bundle-d1', division: 'division-1', divisions: ['division-1'], title: 'Division 1 Bundle: all 10 mock tests', testCount: 10, priceCents: 2500 },
   { id: 'bundle-d2', division: 'division-2', divisions: ['division-2'], title: 'Division 2 Bundle: all 10 mock tests', testCount: 10, priceCents: 2500 },
-  { id: 'bundle-all', division: null, divisions: ['division-1', 'division-2'], title: 'Division 1 and Division 2 Bundle: all 20 mock tests', testCount: 20, priceCents: 3999 },
 ];
 const BUNDLE_PRICE_CENTS = 2500;
 function bundleDivisions(bundle) {
@@ -1763,8 +1760,7 @@ async function hasBundlePurchaseVersion(username, division, version) {
   }
   return false;
 }
-// Ownership of one specific bundle id (the shop cards ask per bundle,
-// and bundle-all has no single division to ask by).
+// Ownership of one specific bundle id (the shop cards ask per bundle).
 async function hasBundleIdPurchase(username, bundleId) {
   return !!(await findMockPurchase(username, bundleId));
 }
