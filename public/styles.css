@@ -683,3 +683,36 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
   border:1px solid var(--gold);background:var(--gold-bg);color:var(--gold-text);
   padding:14px 16px;margin:14px 0;
 }
+
+/* Prizes table and paired sponsor cards (Dec 12, 2026): cash table per
+   division, each sponsor logo sits with its own paragraph. */
+.prize-tables{display:grid;gap:16px;margin:20px 0 14px}
+@media(min-width:900px){.prize-tables{grid-template-columns:1fr 1fr}}
+.prize-table-card{background:var(--panel);border:1px solid var(--border);padding:20px;min-width:0}
+.prize-table-card h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem;margin:0 0 14px}
+.prize-table-card h3 span{color:var(--lime-text);font-size:1rem;font-weight:700;margin-left:6px;white-space:nowrap}
+.prize-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.prize-table th,.prize-table td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+.prize-table thead th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.prize-table tbody th{white-space:nowrap;text-transform:none;letter-spacing:0;color:var(--text)}
+.prize-table tbody tr:last-child th,.prize-table tbody tr:last-child td{border-bottom:none}
+.prize-table td{color:var(--muted)}
+.prize-table .prize-cash{color:var(--lime-text);font-weight:800;font-size:1.1rem;white-space:nowrap}
+.prize-note{color:var(--muted);margin:12px 0}
+.sponsor-cards{display:grid;gap:16px;margin:20px 0}
+@media(min-width:720px){.sponsor-cards{grid-template-columns:1fr 1fr}}
+.sponsor-card{background:var(--panel);border:1px solid var(--border);padding:20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.sponsor-card p{color:var(--muted);margin:0}
+.sponsor-card strong{color:var(--text)}
+.hero-prizes{margin:18px 0 4px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hero-cash{font-size:1.05rem;margin:0}
+.hero-cash strong{color:var(--lime-text)}
+.hero-sponsor-line{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center}
+@media(max-width:640px){
+  .prize-table-card{padding:16px 10px}
+  .prize-table{font-size:.84rem}
+  .prize-table th,.prize-table td{padding:8px 4px}
+  .prize-table thead th{letter-spacing:.04em;font-size:.7rem}
+  .prize-table .prize-cash{font-size:1rem}
+  .hero-sponsor-line{flex-direction:column;gap:6px}
+}
