@@ -9,7 +9,8 @@
 <meta name="twitter:image" content="https://primimath.com/flyer.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/great-vibes.woff2" as="font" type="font/woff2" crossorigin>
 <!--
   Primi Math certificate, four tiers:
     participation (yellow), 3rd place (bronze), 2nd place (silver),
@@ -29,10 +30,20 @@
 
   SIGNATURE: the page looks for /signature.png first. To use Anderson's
   real scanned signature, drop the image at public/signature.png and it
-  is used automatically. Otherwise the cursive "Anderson" text
-  (Great Vibes script font) is shown as the signature.
+  is used automatically. Otherwise the cursive "Anderson" text is shown
+  as the signature, set in Great Vibes self-hosted at
+  /fonts/great-vibes.woff2 (SIL Open Font License 1.1, license at
+  /fonts/GreatVibes-OFL.txt) so it renders cursive offline and in
+  print/PDF without depending on Google Fonts.
 -->
 <style>
+  /* Great Vibes script for the signature, self-hosted (OFL 1.1) so the
+     name is always cursive, even offline or when printing to PDF. */
+  @font-face{
+    font-family:"Great Vibes";
+    src:url("/fonts/great-vibes.woff2") format("woff2");
+    font-style:normal;font-weight:400;font-display:block;
+  }
   :root{
     --bg:#070B14;
     --panel:#0D1524;
@@ -142,7 +153,7 @@
   .cert-date{text-align:right}
   .sig-mark{min-height:64px;display:flex;align-items:flex-end}
   .sig-script{
-    font-family:"Great Vibes",cursive;font-size:2.6rem;line-height:1;
+    font-family:"Great Vibes","Snell Roundhand","Apple Chancery","Brush Script MT",cursive;font-size:2.6rem;line-height:1;
     color:var(--navy-ink);transform:rotate(-2deg);display:inline-block;
   }
   .sig-img{max-height:64px;width:auto;display:block}
@@ -344,7 +355,10 @@ async function load() {
   render(data);
 }
 
-document.getElementById('print-btn').addEventListener('click', function () {
+document.getElementById('print-btn').addEventListener('click', async function () {
+  /* Wait for the self-hosted cursive signature font so the printed or
+     saved PDF never falls back to a non-cursive face. */
+  try { await document.fonts.load('2.6rem "Great Vibes"'); } catch (e) { /* print anyway */ }
   window.print();
 });
 document.addEventListener('DOMContentLoaded', load);
