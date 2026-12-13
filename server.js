@@ -3140,9 +3140,13 @@ async function main() {
             elapsedSeconds: r.elapsedSeconds,
             prizeDisqualified: r.prizeDisqualified ? 1 : 0,
           }));
+        // Public standings show only the top 3 places in each
+        // division (ties share a place, so a tie at 3rd shows every
+        // tied student). Prize-disqualified students never appear.
+        const eligible = entries.filter((e) => !e.prizeDisqualified);
         let place = 0;
         let prev = null;
-        entries.forEach((e, i) => {
+        eligible.forEach((e, i) => {
           if (prev && e.score === prev.score && e.elapsedSeconds === prev.elapsedSeconds) {
             e.place = place;
           } else {
@@ -3151,7 +3155,8 @@ async function main() {
           }
           prev = e;
         });
-        return { division: d.id, grades: d.grades, label: d.label, entries };
+        const top3 = eligible.filter((e) => e.place <= 3);
+        return { division: d.id, grades: d.grades, label: d.label, entries: top3 };
       });
       res.json({ ok: true, published: true, contestDate, divisions });
     })
@@ -3662,9 +3667,13 @@ async function main() {
       // the next place skips accordingly (1, 1, 3, ...).
       const divisions = db.DIVISIONS.map((d) => {
         const entries = byDivision[d.id];
+        // Public standings show only the top 3 places in each
+        // division (ties share a place, so a tie at 3rd shows every
+        // tied student). Prize-disqualified students never appear.
+        const eligible = entries.filter((e) => !e.prizeDisqualified);
         let place = 0;
         let prev = null;
-        entries.forEach((e, i) => {
+        eligible.forEach((e, i) => {
           if (prev && e.score === prev.score && e.elapsedSeconds === prev.elapsedSeconds) {
             e.place = place;
           } else {
@@ -3673,7 +3682,8 @@ async function main() {
           }
           prev = e;
         });
-        return { division: d.id, grades: d.grades, label: d.label, entries };
+        const top3 = eligible.filter((e) => e.place <= 3);
+        return { division: d.id, grades: d.grades, label: d.label, entries: top3 };
       });
       res.json({ ok: true, divisions });
     })
