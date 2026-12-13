@@ -5,13 +5,11 @@
 //   cp data/mock-payment-links.example.json data/mock-payment-links.json
 //
 // The shop sells 20 division mock tests at $2.99 each (10 per division)
-// plus TWO $25 bundles, one per division, and ONE $39.99 bundle for both
-// divisions, 23 Payment Links in total:
+// plus TWO $25 bundles, one per division, 22 Payment Links in total:
 //   - 20 x $2.99, one per test: d1-m1 … d1-m10 (Division 1, grades 4-6),
 //     d2-m1 … d2-m10 (Division 2, grades 7-8)
 //   - 2 x $25.00, the division bundles: "bundle-d1" (all 10 Division 1
 //     tests), "bundle-d2" (all 10 Division 2 tests)
-//   - 1 x $39.99, the both divisions bundle: "bundle-all" (all 20 tests)
 //
 // Rules:
 // - Only https://buy.stripe.com/... or https://checkout.stripe.com/...
@@ -23,7 +21,6 @@
 //   and for the bundles:
 //     https://primi-math.onrender.com/mock-success.html?test=bundle-d1
 //     https://primi-math.onrender.com/mock-success.html?test=bundle-d2
-//     https://primi-math.onrender.com/mock-success.html?test=bundle-all
 //   That page records the purchase when the buyer returns from Stripe.
 //   (A bundle return records the bundle AND all 10 tests in that
 //   division on the account.)
@@ -55,6 +52,5 @@
   "d2-m9": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "d2-m10": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "bundle-d1": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "bundle-d2": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "bundle-all": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK"
+  "bundle-d2": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK"
 }
