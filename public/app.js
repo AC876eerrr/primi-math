@@ -785,7 +785,7 @@ function startCountdown() {
       $('#cd-hours').textContent = '00';
       $('#cd-mins').textContent = '00';
       $('#cd-secs').textContent = '00';
-      note.textContent = 'Contest day: the test is open';
+      note.textContent = 'Contest day: the test is open until 11:59 PM CT';
       note.classList.add('open');
       chip.classList.add('live');
       return;
@@ -801,7 +801,7 @@ function startCountdown() {
     $('#cd-hours').textContent = String(hours).padStart(2, '0');
     $('#cd-mins').textContent = String(mins).padStart(2, '0');
     $('#cd-secs').textContent = String(secs).padStart(2, '0');
-    note.textContent = 'until the next contest · ' + fmtLong(state.settings.contestDate);
+    note.textContent = 'until the next contest · ' + fmtLong(state.settings.contestDate) + ' · open 12:00 AM to 11:59 PM CT';
   }
   tick();
   if (countdownTimerId) clearInterval(countdownTimerId);
@@ -1182,7 +1182,7 @@ function updatePortalOpensNotice() {
     return;
   }
   notice.innerHTML = '<strong>The test opens on ' + esc(fmtLong(state.settings.contestDate)) + '.</strong> '
-    + 'You can sign in and read the rules ahead of time, the Start test button will work on contest day.';
+    + 'The test is open 12:00 AM to 11:59 PM CT on contest day. You can sign in and read the rules ahead of time, the Start test button will work on contest day.';
   notice.classList.remove('hidden');
 }
 
@@ -1440,7 +1440,7 @@ async function handleStartTest() {
       } else if (data.error === 'email-not-confirmed') {
         errBox.textContent = 'Your parent has not confirmed their email yet. Ask them to click the confirmation link we emailed them (or resend it from above).';
       } else if (data.error === 'locked') {
-        errBox.textContent = 'The test is locked. It opens on ' + fmtLong(data.contestDate || (state.settings && state.settings.contestDate)) + '.';
+        errBox.textContent = 'The test is locked. It opens on ' + fmtLong(data.contestDate || (state.settings && state.settings.contestDate)) + ', open 12:00 AM to 11:59 PM CT.';
       } else {
         errBox.textContent = 'The test could not be started. Please try again.';
       }
