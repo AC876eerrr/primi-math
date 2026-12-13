@@ -1805,7 +1805,7 @@ function bundleCardHtml(bundle, loggedIn, topVersionMonth) {
     action = '<button type="button" class="btn small" data-mock-buy="' + esc(bundle.id) + '">' + esc(buyLabel) + '</button>';
   }
   return '<div class="div-tile mock-card"><span class="grade-tag">Best value</span><h3>' + esc(bundle.title) + '</h3>'
-    + '<div class="mock-meta">All ' + (bundle.testCount || 10) + ' mock tests' + (bundle.id === 'bundle-all' ? ' in both divisions' : ' in this division') + ' · 15 problems · 30 minutes each</div>'
+    + '<div class="mock-meta">All ' + (bundle.testCount || 10) + ' mock tests' + ' in this division' + ' · 15 problems · 30 minutes each</div>'
     + (olderNote ? '<div class="mock-meta">' + olderNote + '</div>' : '')
     + '<div class="mock-price">' + price + ' <span class="muted small">($2.99 each separately)</span></div>'
     + '<div class="mock-action">' + action + '</div></div>';
@@ -1836,7 +1836,7 @@ async function loadMockShop() {
     if (bundles.length) {
       const bundleWrap = document.createElement('div');
       bundleWrap.className = 'shop-grade';
-      bundleWrap.innerHTML = '<h3>Bundles: $25 per division, or $39.99 for both divisions</h3><div class="div-grid">' + bundles.map((b) => bundleCardHtml(b, loggedIn, data.versionMonth)).join('') + '</div>';
+      bundleWrap.innerHTML = '<h3>Bundles: $25 per division</h3><div class="div-grid">' + bundles.map((b) => bundleCardHtml(b, loggedIn, data.versionMonth)).join('') + '</div>';
       grid.appendChild(bundleWrap);
     }
     [['division-1', 'Division 1, Grades 4 to 6'], ['division-2', 'Division 2, Grades 7 to 8']].forEach(([div, heading]) => {
