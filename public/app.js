@@ -1836,6 +1836,7 @@ async function loadMockShop() {
     if (bundles.length) {
       const bundleWrap = document.createElement('div');
       bundleWrap.className = 'shop-grade';
+      bundleWrap.dataset.mockGroup = 'bundles';
       bundleWrap.innerHTML = '<h3>Bundles: $25 per division</h3><div class="div-grid">' + bundles.map((b) => bundleCardHtml(b, loggedIn, data.versionMonth)).join('') + '</div>';
       grid.appendChild(bundleWrap);
     }
@@ -1844,6 +1845,7 @@ async function loadMockShop() {
       if (!list.length) return;
       const group = document.createElement('div');
       group.className = 'shop-grade';
+      group.dataset.mockGroup = div;
       const mine = loggedIn && state.portalStudent.division === div;
       group.innerHTML = '<h3>' + esc(heading) + (mine ? ' <span class="your-grade">· Your division</span>' : '') + '</h3>'
         + '<div class="div-grid">' + list.map((t) => mockCardHtml(t, loggedIn, bundleExpiries, data.versionMonth)).join('') + '</div>';
@@ -1852,6 +1854,7 @@ async function loadMockShop() {
     $$('[data-mock-buy]', grid).forEach((btn) => btn.addEventListener('click', () => handleMockBuy(btn.getAttribute('data-mock-buy'), btn)));
     $$('[data-mock-start]', grid).forEach((btn) => btn.addEventListener('click', () => startMockTest(btn.getAttribute('data-mock-start'))));
     $$('[data-mock-signin]', grid).forEach((btn) => btn.addEventListener('click', goToSignIn));
+    applyMockDivisionFilter();
   } catch (e) {
     grid.innerHTML = '<p class="muted">Could not load the mock tests. Please refresh the page.</p>';
   }
@@ -2536,7 +2539,7 @@ async function loadPublicStandings() {
     }
     const divisions = (data.divisions || []).filter((d) => d.entries && d.entries.length);
     if (!divisions.length) { wrap.innerHTML = '<p class="muted">No results yet.</p>'; return; }
-    wrap.innerHTML = '';
+    wrap.innerHTML = '<p class="muted">Only the top 3 in each division are shown.</p>';
     divisions.forEach((div) => {
       const h = document.createElement('h3');
       h.textContent = (div.label || div.division) + (div.grades ? ': Grades ' + div.grades[0] + ' to ' + div.grades[div.grades.length - 1] : '');
@@ -2545,7 +2548,7 @@ async function loadPublicStandings() {
       const scroll = document.createElement('div');
       scroll.className = 'table-scroll';
       scroll.innerHTML = '<table><thead><tr><th>Place</th><th>Username</th><th>Grade</th><th>Score</th></tr></thead><tbody>'
-        + div.entries.map((r) => '<tr><td>' + esc(r.place) + '</td>'
+        + div.entries.filter((r) => !r.place || r.place <= 3).map((r) => '<tr><td>' + esc(r.place) + '</td>'
           + '<td>@' + esc(r.username || '') + '</td>'
           + '<td>' + esc(r.grade) + '</td>'
           + '<td>' + esc(r.score != null ? r.score : 'Not scored') + ' / 15</td></tr>').join('')
@@ -3495,7 +3498,7 @@ async function loadStandings() {
       wrap.innerHTML = '<p class="muted">No results yet, standings appear after the contest.</p>';
       return;
     }
-    wrap.innerHTML = '';
+    wrap.innerHTML = '<p class="muted">Only the top 3 in each division are shown.</p>';
     divisions.forEach((div) => {
       const rows = (div.entries || []).slice().sort((a, b) => {
         if ((b.score || 0) !== (a.score || 0)) return (b.score || 0) - (a.score || 0);
@@ -4098,6 +4101,8 @@ async function init() {
 
   // Remind me forms (homepage + contest page) and organizer reminders
   initRemindForms();
+  initShopTabs();
+  initSampleProblems();
   initPrizeFunding();
   initRemindOrganizer();
 
@@ -4121,6 +4126,104 @@ async function init() {
 }
 
 document.addEventListener('DOMContentLoaded', init);
+
+
+/* ---------- shop tabs + mock division toggle (Dec 12, 2026) ----------
+   Shop shows one section at a time: Mock Tests (default) or Drill
+   Packs. The hash picks the starting tab so links like
+   /shop.html#mock-tests and /shop.html#drill-packs land right.
+   Inside Mock Tests, bundles always show and the division toggle
+   shows one division's 10 tests at a time. */
+let mockDivisionFilter = 'division-1';
+function applyMockDivisionFilter() {
+  const grid = $('#mock-shop-grid');
+  if (!grid) return;
+  $$('[data-mock-group]', grid).forEach((group) => {
+    const g = group.dataset.mockGroup;
+    group.classList.toggle('hidden', g !== 'bundles' && g !== mockDivisionFilter);
+  });
+  $$('[data-mock-division]').forEach((btn) => {
+    const on = btn.dataset.mockDivision === mockDivisionFilter;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+function initShopTabs() {
+  const tabs = $$('[data-shop-tab]');
+  if (!tabs.length) return;
+  function show(name, focus) {
+    tabs.forEach((tab) => {
+      const on = tab.dataset.shopTab === name;
+      tab.classList.toggle('active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      if (panel) panel.classList.toggle('hidden', !on);
+      if (on && focus) tab.focus();
+    });
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => {
+      show(tab.dataset.shopTab);
+      history.replaceState(null, '', '#' + tab.dataset.shopTab);
+    });
+    tab.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      show(next.dataset.shopTab, true);
+      history.replaceState(null, '', '#' + next.dataset.shopTab);
+    });
+  });
+  $$('[data-mock-division]').forEach((btn) => btn.addEventListener('click', () => {
+    mockDivisionFilter = btn.dataset.mockDivision;
+    applyMockDivisionFilter();
+  }));
+  const start = window.location.hash === '#drill-packs' ? 'drill-packs' : 'mock-tests';
+  show(start);
+  applyMockDivisionFilter();
+}
+
+/* ---------- clickable sample problems (practice page) ----------
+   Tap A, B, C, or D for instant feedback: the right choice turns
+   lime, a wrong pick turns red and the right one is revealed, and
+   the worked solution opens. Try again resets the problem. */
+function initSampleProblems() {
+  $$('.sample-problem').forEach((card) => {
+    const answer = card.dataset.answer;
+    const choices = $$('.sample-choice', card);
+    const feedback = $('.sample-feedback', card);
+    const retry = $('.sample-retry', card);
+    const solution = $('.sample-answer', card);
+    if (!answer || !choices.length) return;
+    choices.forEach((btn) => btn.addEventListener('click', () => {
+      if (card.dataset.answered) return;
+      card.dataset.answered = '1';
+      const picked = btn.dataset.choice;
+      choices.forEach((b) => {
+        b.disabled = true;
+        if (b.dataset.choice === answer) b.classList.add('correct');
+        else if (b === btn) b.classList.add('wrong');
+        else b.classList.add('dimmed');
+      });
+      if (feedback) {
+        feedback.textContent = picked === answer
+          ? 'Correct. Nice work.'
+          : 'Not quite. The correct answer is ' + answer + '.';
+        feedback.className = 'sample-feedback ' + (picked === answer ? 'good' : 'bad');
+      }
+      if (solution) solution.open = true;
+      if (retry) retry.classList.remove('hidden');
+    }));
+    if (retry) retry.addEventListener('click', () => {
+      delete card.dataset.answered;
+      choices.forEach((b) => { b.disabled = false; b.classList.remove('correct', 'wrong', 'dimmed'); });
+      if (feedback) { feedback.textContent = ''; feedback.className = 'sample-feedback'; }
+      if (solution) solution.open = false;
+      retry.classList.add('hidden');
+    });
+  });
+}
 
 /* ================= Problem of the Week (Feature 5) =================
    Client for GET /api/potw, POST /api/potw/submit,

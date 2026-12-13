@@ -41,7 +41,6 @@
       <a class="nav-link" href="/">Home</a>
       <a class="nav-link" href="/contest.html">Contest</a>
       <a class="nav-link" href="/practice.html">Practice</a>
-      <a class="nav-link" href="/mock-tests.html">Mock Tests</a>
       <a class="nav-link active" href="/shop.html" aria-current="page">Shop</a>
       <a class="nav-link" href="/prizes.html">Prizes</a>
       <a class="nav-link" href="/results.html">Results</a>
@@ -66,15 +65,27 @@
         <div class="sec-body">
         <p class="sec-sub">Everything for contest practice in one place: timed mock tests that feel like contest day, and drill packs to print and practice with.</p>
 
-        <h3 class="shop-section-title">Mock Tests</h3>
+        <div class="shop-tabs" role="tablist" aria-label="Shop sections">
+          <button type="button" class="shop-tab active" role="tab" id="tab-mock-tests" aria-selected="true" aria-controls="panel-mock-tests" data-shop-tab="mock-tests">Mock Tests</button>
+          <button type="button" class="shop-tab" role="tab" id="tab-drill-packs" aria-selected="false" aria-controls="panel-drill-packs" data-shop-tab="drill-packs" tabindex="-1">Drill Packs</button>
+        </div>
+
+        <div class="shop-panel" role="tabpanel" id="panel-mock-tests" aria-labelledby="tab-mock-tests">
         <p class="sec-sub">Practice like it is contest day. Every mock test is 15 multiple-choice questions in 30 minutes, written for your division: Division 1 for grades 4 to 6, Division 2 for grades 7 to 8. <strong>$2.99 per test, or $25 for all 10 tests in one division.</strong> A single test gives you access for 1 month and a bundle gives you access for 6 months, both counted from purchase. Every question shows its exact topic label and has a Hint button with a short nudge when you are stuck. Your detailed score report is included with every mock test, free, with topic-by-topic strengths and weak spots and a 2-week practice plan.</p>
         <div class="notice hidden" id="mock-shop-note"></div>
+        <div class="shop-division-toggle" role="group" aria-label="Show mock tests by division">
+          <span class="shop-toggle-label">Show tests:</span>
+          <button type="button" class="shop-div-btn active" data-mock-division="division-1" aria-pressed="true">Division 1, Grades 4 to 6</button>
+          <button type="button" class="shop-div-btn" data-mock-division="division-2" aria-pressed="false">Division 2, Grades 7 to 8</button>
+        </div>
         <div id="mock-shop-grid"><p class="muted">Loading mock tests…</p></div>
+        </div>
 
-        <h3 class="shop-section-title">Drill Packs</h3>
-        <p class="sec-sub">Drill packs to print and practice with. Every file is yours to keep once you buy it: download it any time from My shop downloads in the testing portal. Drill packs are 50 problems ranging from easy to hard, with worked solutions and an answer key.</p>
+        <div class="shop-panel hidden" role="tabpanel" id="panel-drill-packs" aria-labelledby="tab-drill-packs">
+        <p class="sec-sub">Drill packs to print and practice with. Every file is yours to keep once you buy it: download it any time from My shop downloads in the testing portal. Drill packs are 50 problems ranging from easy to hard, with worked solutions and an answer key. <strong>$4.99 each.</strong></p>
         <div class="notice hidden" id="shop-note"></div>
         <div id="shop-grid"><p class="muted">Loading drill packs…</p></div>
+        </div>
         </div>
       </div>
     </section>

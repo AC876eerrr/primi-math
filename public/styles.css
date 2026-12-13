@@ -686,7 +686,7 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
   padding:14px 16px;margin:14px 0;
 }
 
-/* Prizes table and paired sponsor cards (Dec 12, 2026): cash table per
+/* Prizes table and paired sponsor cards (Dec 12, 2026): gift card table per
    division, each sponsor logo sits with its own paragraph. */
 .prize-tables{display:grid;gap:16px;margin:20px 0 14px}
 @media(min-width:900px){.prize-tables{grid-template-columns:1fr 1fr}}
@@ -699,7 +699,7 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 .prize-table tbody th{white-space:nowrap;text-transform:none;letter-spacing:0;color:var(--text)}
 .prize-table tbody tr:last-child th,.prize-table tbody tr:last-child td{border-bottom:none}
 .prize-table td{color:var(--muted)}
-.prize-table .prize-cash{color:var(--lime-text);font-weight:800;font-size:1.1rem;white-space:nowrap}
+.prize-table .prize-amount{color:var(--lime-text);font-weight:800;font-size:1.05rem}
 .prize-note{color:var(--muted);margin:12px 0}
 .sponsor-cards{display:grid;gap:16px;margin:20px 0}
 @media(min-width:720px){.sponsor-cards{grid-template-columns:1fr 1fr}}
@@ -707,14 +707,42 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 .sponsor-card p{color:var(--muted);margin:0}
 .sponsor-card strong{color:var(--text)}
 .hero-prizes{margin:18px 0 4px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.hero-cash{font-size:1.05rem;margin:0}
-.hero-cash strong{color:var(--lime-text)}
+.hero-gift-cards{font-size:1.05rem;margin:0}
+.hero-gift-cards strong{color:var(--lime-text)}
 .hero-sponsor-line{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center}
 @media(max-width:640px){
   .prize-table-card{padding:16px 10px}
   .prize-table{font-size:.84rem}
   .prize-table th,.prize-table td{padding:8px 4px}
   .prize-table thead th{letter-spacing:.04em;font-size:.7rem}
-  .prize-table .prize-cash{font-size:1rem}
+  .prize-table .prize-amount{font-size:.95rem}
   .hero-sponsor-line{flex-direction:column;gap:6px}
 }
+
+/* Shop tabs + division toggle (Dec 12, 2026): one shop section at a
+   time, phone first. */
+.shop-tabs{display:flex;gap:8px;margin:18px 0 6px;background:var(--panel-2);border:1px solid var(--border);border-radius:999px;padding:5px}
+.shop-tab{flex:1;border:none;background:transparent;color:var(--muted);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.05rem;padding:12px 10px;border-radius:999px;cursor:pointer}
+.shop-tab.active{background:var(--lime);color:var(--btn-ink)}
+.shop-tab:focus-visible,.shop-div-btn:focus-visible,.sample-choice:focus-visible{outline:3px solid var(--lime-text);outline-offset:2px}
+.shop-panel{padding-top:14px}
+.shop-division-toggle{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 4px}
+.shop-toggle-label{font-weight:700;color:var(--muted)}
+.shop-div-btn{border:1px solid var(--border);background:var(--panel);color:var(--text);font-weight:700;font-size:.92rem;padding:9px 14px;border-radius:999px;cursor:pointer}
+.shop-div-btn.active{background:var(--lime-tint);border-color:var(--lime-text);color:var(--lime-tint-text)}
+
+/* Clickable sample problem choices (practice page). */
+.sample-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
+.sample-choice{display:flex;align-items:center;gap:10px;text-align:left;background:var(--panel-2);border:2px solid var(--border);color:var(--text);font-size:1rem;font-weight:600;padding:12px 14px;border-radius:12px;cursor:pointer;min-height:52px}
+.sample-choice:hover:not(:disabled){border-color:var(--lime-text)}
+.sample-choice .choice-letter{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--lime-text)}
+.sample-choice.correct{background:var(--lime-tint);border-color:var(--lime-text);color:var(--lime-tint-text)}
+.sample-choice.correct .choice-letter{color:var(--lime-tint-text)}
+.sample-choice.wrong{background:var(--danger-bg);border-color:var(--danger);color:var(--danger-text)}
+.sample-choice.wrong .choice-letter{color:var(--danger-text)}
+.sample-choice.dimmed{opacity:.45}
+.sample-choice:disabled{cursor:default}
+.sample-feedback{font-weight:700;min-height:1.2em;margin:8px 0 4px}
+.sample-feedback.good{color:var(--lime-text)}
+.sample-feedback.bad{color:var(--danger-text)}
+.sample-retry{margin:4px 0 8px}
