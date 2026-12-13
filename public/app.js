@@ -4148,41 +4148,61 @@ function applyMockDivisionFilter() {
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
 }
+let shopTabsBound = false;
+function showShopTab(name, focus) {
+  $$('[data-shop-tab]').forEach((tab) => {
+    const on = tab.dataset.shopTab === name;
+    tab.classList.toggle('active', on);
+    tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    tab.tabIndex = on ? 0 : -1;
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    if (panel) panel.classList.toggle('hidden', !on);
+    if (on && focus) tab.focus();
+  });
+}
 function initShopTabs() {
-  const tabs = $$('[data-shop-tab]');
-  if (!tabs.length) return;
-  function show(name, focus) {
-    tabs.forEach((tab) => {
-      const on = tab.dataset.shopTab === name;
-      tab.classList.toggle('active', on);
-      tab.setAttribute('aria-selected', on ? 'true' : 'false');
-      tab.tabIndex = on ? 0 : -1;
-      const panel = document.getElementById(tab.getAttribute('aria-controls'));
-      if (panel) panel.classList.toggle('hidden', !on);
-      if (on && focus) tab.focus();
+  if (!$$('[data-shop-tab]').length) return;
+  if (!shopTabsBound) {
+    shopTabsBound = true;
+    /* Delegated clicks: binding lives on document, so the tabs keep
+       working even if init() fails earlier on the page or a render
+       replaces the buttons. Staging Dec 12, 2026 showed present but
+       dead tabs when binding depended on init() reaching this point. */
+    document.addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-shop-tab]');
+      if (tab) {
+        showShopTab(tab.dataset.shopTab);
+        history.replaceState(null, '', '#' + tab.dataset.shopTab);
+        return;
+      }
+      const divBtn = e.target.closest('[data-mock-division]');
+      if (divBtn) {
+        mockDivisionFilter = divBtn.dataset.mockDivision;
+        applyMockDivisionFilter();
+      }
     });
-  }
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => {
-      show(tab.dataset.shopTab);
-      history.replaceState(null, '', '#' + tab.dataset.shopTab);
-    });
-    tab.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    document.addEventListener('keydown', (e) => {
+      const tab = e.target.closest && e.target.closest('[data-shop-tab]');
+      if (!tab || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+      const tabs = $$('[data-shop-tab]');
+      const i = tabs.indexOf(tab);
       e.preventDefault();
       const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-      show(next.dataset.shopTab, true);
+      showShopTab(next.dataset.shopTab, true);
       history.replaceState(null, '', '#' + next.dataset.shopTab);
     });
-  });
-  $$('[data-mock-division]').forEach((btn) => btn.addEventListener('click', () => {
-    mockDivisionFilter = btn.dataset.mockDivision;
-    applyMockDivisionFilter();
-  }));
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#drill-packs') showShopTab('drill-packs');
+      else if (window.location.hash === '#mock-tests') showShopTab('mock-tests');
+    });
+  }
   const start = window.location.hash === '#drill-packs' ? 'drill-packs' : 'mock-tests';
-  show(start);
+  showShopTab(start);
   applyMockDivisionFilter();
 }
+/* Bind on our own DOMContentLoaded too, not only from init(): if any
+   earlier init step throws, the shop tabs still switch. */
+document.addEventListener('DOMContentLoaded', initShopTabs);
 
 /* ---------- clickable sample problems (practice page) ----------
    Tap A, B, C, or D for instant feedback: the right choice turns
