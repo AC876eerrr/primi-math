@@ -1,7 +1,7 @@
 'use strict';
 /* Primi Math, landing page, testing portal, organizer panel.
    All contest data comes from /api. Dates are formatted from the API
-   response or computed with the 3rd-Saturday Feb/Aug/Nov quarterly rule. */
+   response or taken from the explicit 2027 contest date list below. */
 
 const $ = (sel, root) => (root || document).querySelector(sel);
 const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
@@ -11,8 +11,9 @@ const DRAFT_KEY = 'ptm-register-draft';
 const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/* The earliest contest date the schedule may ever show. */
-const SCHEDULE_FLOOR = '2027-02-20';
+/* The 2027 contest dates, the only ones the schedule shows. Keep in sync
+   with CONTEST_DATES in schedule.js. */
+const CONTEST_DATES = ['2027-02-20', '2027-05-15', '2027-09-11'];
 
 const state = {
   settings: null,
@@ -808,37 +809,22 @@ function startCountdown() {
   countdownTimerId = setInterval(tick, 1000);
 }
 
-/* ---------- season schedule (3rd Saturday of Feb, Aug, Nov only) ---------- */
-function thirdSaturday(year, monthZeroBased) {
-  const first = new Date(year, monthZeroBased, 1);
-  const firstSat = 1 + ((6 - first.getDay()) % 7);
-  return new Date(year, monthZeroBased, firstSat + 14);
-}
-
-function upcomingContestDates(count) {
-  const floorParts = SCHEDULE_FLOOR.split('-').map(Number);
-  const floor = new Date(floorParts[0], floorParts[1] - 1, floorParts[2]);
+/* ---------- season schedule (explicit 2027 contest dates) ---------- */
+function upcomingContestDates() {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  const earliest = floor > today ? floor : today;
-  const out = [];
-  let y = earliest.getFullYear();
-  let m = earliest.getMonth();
-  while (out.length < count) {
-    if (m === 1 || m === 7 || m === 10) { // contests only in Feb, Aug, Nov
-      const d = thirdSaturday(y, m);
-      if (d >= earliest) out.push(d);
-    }
-    m += 1;
-    if (m > 11) { m = 0; y += 1; }
-  }
-  return out;
+  return CONTEST_DATES
+    .map((iso) => {
+      const parts = iso.split('-').map(Number);
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    })
+    .filter((d) => d >= today);
 }
 
 function renderSchedule() {
   const list = $('#schedule-list');
   if (!list) return;
-  const dates = upcomingContestDates(10);
+  const dates = upcomingContestDates();
   const nextDate = state.settings ? state.settings.contestDate : null;
   list.innerHTML = dates.map((d) => {
     const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
