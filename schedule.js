@@ -1,28 +1,15 @@
-// schedule.js — pure date functions for the Primi Math contest calendar.
+// schedule.js, pure date functions for the Primi Math contest calendar.
 // No side effects, no I/O. All dates are YYYY-MM-DD strings.
 //
-// Contest rule: one contest a quarter, on the 3rd Saturday of February,
-// August, and November only. Three contests a year.
+// Contest dates are set explicitly, three contests a year (triannual).
+// Only the upcoming year, 2027, is listed: Saturday, February 20, 2027,
+// Saturday, May 15, 2027, and Saturday, September 11, 2027. Add the next
+// year's dates here before the last listed contest passes, or rollover
+// after September 11, 2027 will have no next date to advance to.
 // Launch floor: no contest date may ever be before 2027-02-20 (first contest).
 
-const LAUNCH_FLOOR = '2027-02-20';
-
-// monthIndex is 0-based (0 = January, 11 = December).
-// The third Saturday is the first Saturday of the month + 14 days.
-function thirdSaturday(year, monthIndex) {
-  const first = new Date(year, monthIndex, 1);
-  // JS getDay(): 0 = Sunday ... 6 = Saturday.
-  const daysToSaturday = (6 - first.getDay() + 7) % 7;
-  const day = 1 + daysToSaturday + 14;
-  const d = new Date(year, monthIndex, day);
-  return toDateStr(d);
-}
-
-// Contest months: February (1), August (7), November (10) only.
-// Every other month has no contest.
-function isSeasonMonth(monthIndex) {
-  return monthIndex === 1 || monthIndex === 7 || monthIndex === 10;
-}
+const CONTEST_DATES = ['2027-02-20', '2027-05-15', '2027-09-11'];
+const LAUNCH_FLOOR = CONTEST_DATES[0];
 
 function toDateStr(d) {
   const y = d.getFullYear();
@@ -36,56 +23,24 @@ function parseDateStr(dateStr) {
   return { y, m: m - 1, d };
 }
 
-// The next n contest dates strictly after dateStr (YYYY-MM-DD).
-// NEVER returns a date before 2027-02-20 (the launch floor).
+// The next n contest dates strictly after dateStr (YYYY-MM-DD), from the
+// explicit list above. Returns fewer than n once the list runs out.
 function contestDatesAfter(dateStr, n) {
   const count = Math.max(0, Math.floor(Number(n) || 0));
   if (count === 0) return [];
-  // Floor: anything at or before the day before launch behaves as if the
-  // cursor were 2027-02-19, so the first date returned is 2027-02-20.
-  const cursor = String(dateStr) < LAUNCH_FLOOR ? '2027-02-19' : String(dateStr);
-  const { y, m } = parseDateStr(cursor);
-  const out = [];
-  let year = y;
-  let month = m;
-  // Safety bound: never scan more than 5 years of months.
-  for (let scanned = 0; scanned < 60 && out.length < count; scanned++) {
-    if (isSeasonMonth(month)) {
-      const cand = thirdSaturday(year, month);
-      if (cand > cursor) out.push(cand);
-    }
-    month++;
-    if (month > 11) {
-      month = 0;
-      year++;
-    }
-  }
-  return out;
+  return CONTEST_DATES.filter((d) => d > String(dateStr)).slice(0, count);
 }
 
-// The contest date for today: the next contest date >= todayStr.
-// If today is a contest day, that day is returned. Floor applies.
+// The contest date for today: the next listed contest date >= todayStr.
+// If today is a contest day, that day is returned. Once every listed date
+// has passed, the last listed date is returned so the site stays on it
+// until new dates are added above.
 function currentContest(todayStr) {
   const today = String(todayStr);
-  if (today <= LAUNCH_FLOOR) return LAUNCH_FLOOR;
-  const { y, m } = parseDateStr(today);
-  let year = y;
-  let month = m;
-  for (let scanned = 0; scanned < 60; scanned++) {
-    if (isSeasonMonth(month)) {
-      const cand = thirdSaturday(year, month);
-      if (cand >= today) return cand;
-    }
-    month++;
-    if (month > 11) {
-      month = 0;
-      year++;
-    }
-  }
-  throw new Error('No contest date found within 5 years of ' + today);
+  return CONTEST_DATES.find((d) => d >= today) || CONTEST_DATES[CONTEST_DATES.length - 1];
 }
 
-// The contest after the current one.
+// The contest after the current one, or undefined after the last listed date.
 function followingContest(todayStr) {
   return contestDatesAfter(currentContest(todayStr), 1)[0];
 }
@@ -179,9 +134,8 @@ function weekStart(date) {
 }
 
 module.exports = {
+  CONTEST_DATES,
   LAUNCH_FLOOR,
-  thirdSaturday,
-  isSeasonMonth,
   contestDatesAfter,
   currentContest,
   followingContest,
