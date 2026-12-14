@@ -512,6 +512,13 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 .sponsor-row{display:flex;align-items:center;gap:12px;margin:16px 0;flex-wrap:wrap}
 .sponsor-row span{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .sponsor-logo{height:34px;width:auto;background:#fff;padding:6px 10px;border-radius:8px}
+/* Brilliant lockup (Dec 14, 2026): official green icon plus wordmark on
+   the same white chip and at the same chip height as the AoPS logo, so
+   the two sponsors read at parity. Icon carries recognition at small
+   size; wordmark carries the name. */
+.sponsor-logo-lockup{display:inline-flex;align-items:center;gap:8px;height:34px;background:#fff;padding:6px 10px;border-radius:8px}
+.sponsor-logo-icon{height:34px;width:auto;display:block}
+.sponsor-logo-wordmark{height:24px;width:auto;display:block}
 
 /* Hero sponsor row (Dec 3, 2026): same AoPS chip as the Prizes section,
    plus the champion prize in normal case so it reads as a sentence.
@@ -535,7 +542,7 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
    to artofproblemsolving.com, as agreed for the sponsorship. */
 .sponsor-link{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
 .sponsor-link:hover span{text-decoration:underline}
-.sponsor-link:hover .sponsor-logo{box-shadow:0 0 0 2px var(--lime)}
+.sponsor-link:hover .sponsor-logo,.sponsor-link:hover .sponsor-logo-lockup{box-shadow:0 0 0 2px var(--lime)}
 
 /* ---------- Sticky header: topbar + site nav move together ---------- */
 .sticky-head{position:sticky;top:0;z-index:50}
