@@ -24,7 +24,7 @@
 
   SPONSOR CREDIT: the certificate carries "Sponsored by AoPS and
   Brilliant" with both sponsor logos (self-hosted at /aops-logo.svg and
-  /brilliant-logo.png). Brilliant agreed Dec 12, 2026 to sponsor
+  /brilliant-icon.png and /brilliant-logo.png). Brilliant agreed Dec 12, 2026 to sponsor
   first-place division champions with free 6-month Brilliant Premium
   subscriptions and to be listed with its logo linking to brilliant.org.
 
@@ -163,6 +163,9 @@
   .cert-sponsor{margin-top:40px;font-size:.82rem;letter-spacing:.24em;text-transform:uppercase;color:#5A6B84}
   .cert-sponsor-logos{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap;margin-top:14px}
   .cert-sponsor-logo{display:block;height:44px;width:auto}
+  .cert-brilliant-lockup{display:inline-flex;align-items:center;gap:10px}
+  .cert-brilliant-icon{display:block;height:44px;width:auto}
+  .cert-brilliant-wordmark{display:block;height:30px;width:auto}
   .cert-note{
     max-width:640px;margin:22px auto 0;text-align:center;color:var(--muted);font-size:.9rem;
   }
@@ -171,6 +174,8 @@
     .cert-date{text-align:left}
     .cert-spiral{width:52px}
     .cert-sponsor-logo{height:36px}
+    .cert-brilliant-icon{height:36px}
+    .cert-brilliant-wordmark{height:24px}
   }
   @media print{
     @page{size:landscape;margin:10mm}
@@ -216,7 +221,7 @@
       </div>
     </div>
     <p class="cert-sponsor">Sponsored by AoPS and Brilliant</p>
-    <div class="cert-sponsor-logos"><img class="cert-sponsor-logo" src="/aops-logo.svg" alt="Art of Problem Solving logo"><img class="cert-sponsor-logo" src="/brilliant-logo.png" alt="Brilliant logo"></div>
+    <div class="cert-sponsor-logos"><img class="cert-sponsor-logo" src="/aops-logo.svg" alt="Art of Problem Solving logo"><span class="cert-brilliant-lockup"><img class="cert-brilliant-icon" src="/brilliant-icon.png" alt="" aria-hidden="true"><img class="cert-brilliant-wordmark" src="/brilliant-logo.png" alt="Brilliant logo"></span></div>
   </div>
 
   <p class="cert-note" id="cert-note"></p>
