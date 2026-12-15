@@ -17,10 +17,10 @@
 //   "Payment setup coming soon").
 // - Each Payment Link's "After payment" confirmation page MUST point at:
 //     <BASE_URL>/mock-success.html?test=<test id>
-//   e.g. https://primi-math.onrender.com/mock-success.html?test=d1-m1
+//   e.g. https://primimath.com/mock-success.html?test=d1-m1
 //   and for the bundles:
-//     https://primi-math.onrender.com/mock-success.html?test=bundle-d1
-//     https://primi-math.onrender.com/mock-success.html?test=bundle-d2
+//     https://primimath.com/mock-success.html?test=bundle-d1
+//     https://primimath.com/mock-success.html?test=bundle-d2
 //   That page records the purchase when the buyer returns from Stripe.
 //   (A bundle return records the bundle AND all 10 tests in that
 //   division on the account.)
