@@ -30,6 +30,7 @@ const articleOfWeek = require('./lib/article-of-week');
 const scoreReport = require('./lib/score-report');
 const totp = require('./lib/totp');
 const usernameModeration = require('./lib/username-moderation');
+const scoring = require('./lib/scoring');
 const { createSessionStore } = require('./session-store');
 const { runRollover, advanceContest } = require('./scripts/rollover');
 const email = require('./lib/email');
@@ -473,9 +474,50 @@ function cleanAnswers(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return out;
   for (const [k, v] of Object.entries(input)) {
     const n = Number(k);
-    if (Number.isInteger(n) && n >= 1 && n <= 15 && typeof v === 'string') out[String(n)] = v;
+    if (Number.isInteger(n) && n >= 1 && n <= 15 && (typeof v === 'string' || v === null)) out[String(n)] = v;
   }
   return out;
+}
+
+function applyAnswers(saved, incoming) {
+  for (const [k, v] of Object.entries(incoming || {})) {
+    if (v === null || v === '') delete saved[k]; else saved[k] = v;
+  }
+  return saved;
+}
+function cleanProblemTimes(input, existingJson, startedAt) {
+  const out = parseAnswersJson(existingJson);
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return out;
+  const maxSeconds = Math.max(0, Math.min(TEST_SECONDS, Math.floor((Date.now() - Date.parse(startedAt || '')) / 1000) + 5));
+  for (const [k, v] of Object.entries(input)) {
+    const n = Number(k); const sec = Number(v);
+    if (!Number.isInteger(n) || n < 1 || n > 15 || !Number.isFinite(sec)) continue;
+    const capped = Math.max(0, Math.min(maxSeconds, Math.round(sec)));
+    out[String(n)] = Math.max(Number(out[String(n)] || 0), capped);
+  }
+  return out;
+}
+function ipHash(req) {
+  const raw = String((req && (req.ip || (req.socket && req.socket.remoteAddress))) || '').trim();
+  return raw ? crypto.createHash('sha256').update('primi-raffle:' + raw).digest('hex') : '';
+}
+function scoreDetail(sess) {
+  return {
+    correctCount: sess.correct_count || 0, wrongCount: sess.wrong_count || 0,
+    blankCount: sess.blank_count || 0, answeredCount: sess.answered_count || 0,
+  };
+}
+async function scratchUploadState(sess) {
+  if (!sess || !sess.submitted_at) return null;
+  const files = await db.getScratchUploadMeta(sess.id);
+  const deadline = sess.scratch_deadline_at || null;
+  const secondsLeft = deadline ? Math.max(0, Math.floor((Date.parse(deadline) - Date.now()) / 1000)) : 0;
+  return {
+    deadline, secondsLeft, open: secondsLeft > 0,
+    status: sess.scratch_review_status || 'pending',
+    uploadedCount: files.length, files,
+    prizeEligibleScratch: files.length > 0 && sess.scratch_review_status !== 'rejected',
+  };
 }
 
 // Per-question answer times for score reports: record the first time
@@ -486,7 +528,7 @@ function cleanAnswers(input) {
 function mergeAnswerTimes(existingTimesJson, answers, nowIso) {
   const times = parseAnswersJson(existingTimesJson);
   for (const k of Object.keys(answers || {})) {
-    if (times[k] == null) times[k] = nowIso;
+    if (answers[k] != null && times[k] == null) times[k] = nowIso;
   }
   return times;
 }
@@ -504,12 +546,47 @@ function cleanFlags(input) {
   return out;
 }
 
-function scoreAnswers(answers, gradeProblems) {
-  let score = 0;
-  for (const p of gradeProblems) {
-    if (answers[String(p.problemNumber)] === p.correctAnswer) score++;
+function scoreAnswers(answers, gradeProblems) { return scoring.scoreAnswers(answers, gradeProblems).score; }
+function scoreBreakdown(answers, problems) { return scoring.scoreAnswers(answers, problems); }
+
+
+const SCRATCH_FILE_MAX = 5 * 1024 * 1024;
+const SCRATCH_TOTAL_MAX = 12 * 1024 * 1024;
+function validateScratchFiles(input, requireData) {
+  const files = Array.isArray(input) ? input : [];
+  if (!files.length) return { ok: false, error: 'Choose at least one scratch work file.' };
+  if (files.length > 6) return { ok: false, error: 'Upload up to 6 images, or 1 PDF.' };
+  const out = [];
+  let total = 0;
+  for (const raw of files) {
+    const name = String((raw && raw.name) || '').replace(/[^A-Za-z0-9._ -]/g, '').slice(0, 120);
+    const ext = (name.split('.').pop() || '').toLowerCase();
+    const type = String((raw && raw.type) || '').toLowerCase();
+    const kind = ext === 'pdf' || type === 'application/pdf' ? 'pdf'
+      : ['jpg', 'jpeg'].includes(ext) || type === 'image/jpeg' ? 'jpg'
+      : ext === 'png' || type === 'image/png' ? 'png'
+      : ['heic', 'heif'].includes(ext) || ['image/heic', 'image/heif'].includes(type) ? 'heic' : '';
+    if (!name || !kind) return { ok: false, error: 'Scratch work must be JPG, PNG, HEIC, or PDF.' };
+    let dataBase64 = String((raw && raw.dataBase64) || '');
+    if (dataBase64.startsWith('data:')) dataBase64 = dataBase64.split(',').pop() || '';
+    let size = Number((raw && raw.size) || 0);
+    if (requireData) {
+      if (!/^[A-Za-z0-9+/=\s]+$/.test(dataBase64)) return { ok: false, error: 'One scratch file could not be read. Try again.' };
+      const buf = Buffer.from(dataBase64, 'base64');
+      size = buf.length;
+      const magicOk = kind === 'pdf' ? buf.subarray(0, 4).toString() === '%PDF'
+        : kind === 'jpg' ? buf[0] === 0xff && buf[1] === 0xd8
+        : kind === 'png' ? buf.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10]))
+        : buf.subarray(4, 8).toString() === 'ftyp' && /heic|heix|hevc|mif1|msf1|heim|heis/.test(buf.subarray(8, 12).toString());
+      if (!magicOk) return { ok: false, error: 'One file does not match its JPG, PNG, HEIC, or PDF type.' };
+    }
+    if (!Number.isFinite(size) || size <= 0 || size > SCRATCH_FILE_MAX) return { ok: false, error: 'Each scratch file must be 5 MB or smaller.' };
+    total += size;
+    out.push({ name, type: kind === 'pdf' ? 'application/pdf' : kind === 'jpg' ? 'image/jpeg' : kind === 'png' ? 'image/png' : 'image/heic', size, dataBase64, kind });
   }
-  return score;
+  if (total > SCRATCH_TOTAL_MAX) return { ok: false, error: 'Scratch work files must total 12 MB or less.' };
+  if (out.some((f) => f.kind === 'pdf') && out.length !== 1) return { ok: false, error: 'Upload either 1 PDF or up to 6 images, not both.' };
+  return { ok: true, files: out };
 }
 
 function submittedResult(sess, report) {
@@ -520,6 +597,10 @@ function submittedResult(sess, report) {
     total: 15,
     elapsedSeconds: sess.elapsed_seconds,
     prizeDisqualified: sess.prize_disqualified ? 1 : 0,
+    ...scoreDetail(sess),
+    scratchDeadlineAt: sess.scratch_deadline_at || null,
+    scratchReviewStatus: sess.scratch_review_status || 'pending',
+    resultsFriday: null,
     // The detailed score report offer for this contest attempt
     // (null until the student has submitted; see reportOfferForContest).
     report: report || null,
@@ -527,18 +608,20 @@ function submittedResult(sess, report) {
 }
 
 // Auto-submit an in-progress session whose time ran out (or a manual submit).
-async function autoSubmit(sess, user) {
+async function autoSubmit(sess, user, req) {
   const answers = parseAnswersJson(sess.answers_json);
   const divisionProblems = await db.getProblemsByDivision(
     user.division || db.divisionForGrade(user.grade)
   );
-  const score = scoreAnswers(answers, divisionProblems);
+  const detail = scoreBreakdown(answers, divisionProblems);
+  const score = detail.score;
   const startedMs = Date.parse(sess.started_at);
   const elapsed = Math.min(
     TEST_SECONDS,
     Math.max(0, Math.floor((Date.now() - startedMs) / 1000))
   );
-  const fresh = await db.submitSession(sess.id, JSON.stringify(answers), score, elapsed);
+  const deadline = sess.scratch_deadline_at || new Date(Date.now() + 15 * 60 * 1000).toISOString();
+  const fresh = await db.submitSession(sess.id, JSON.stringify(answers), score, elapsed, { ...detail, submitIpHash: req ? ipHash(req) : (sess.submit_ip_hash || ''), scratchDeadlineAt: deadline });
   return fresh;
 }
 
@@ -789,6 +872,8 @@ async function main() {
     })
   );
 
+  app.use('/api/test/scratch/upload', express.json({ limit: '18mb' }));
+  app.use('/api/test/scratch/test-upload', express.json({ limit: '18mb' }));
   app.use(express.json({ limit: '256kb' }));
 
   // ---------- sessions (DB store — never MemoryStore; survives restarts) ----------
@@ -886,6 +971,8 @@ async function main() {
         score: sess.score,
         elapsedSeconds: sess.elapsed_seconds,
         prizeDisqualified: sess.prize_disqualified ? 1 : 0,
+        ...scoreDetail(sess),
+        scratchUpload: await scratchUploadState(sess),
         report: await reportOfferForContest(user, sess),
       };
     }
@@ -931,11 +1018,17 @@ async function main() {
       const today = schedule.today();
       const contestDate = await db.getContestKey();
       const announcement = (await db.getSetting('announcement')) || '';
+      const pinnedAnnouncement = (await db.getSetting('pinned_announcement')) || '';
+      const solutionsUrl = (await db.getSetting('solutions_url')) || '';
+      const hardestProblemUrl = (await db.getSetting('hardest_problem_url')) || '';
+      const startState = schedule.contestStartState(contestDate, new Date());
       res.json({
         contestDate,
         followingContestDate: schedule.contestDatesAfter(contestDate, 1)[0],
-        announcement,
-        testOpen: today === contestDate,
+        announcement, pinnedAnnouncement, solutionsUrl, hardestProblemUrl,
+        testOpen: startState.state === 'open',
+        startWindow: { start: startState.start.toISOString(), end: startState.end.toISOString(), state: startState.state, label: '2:00 PM to 4:00 PM CT' },
+        resultsFriday: schedule.resultsFriday(contestDate),
         today,
       });
     })
@@ -1292,66 +1385,57 @@ async function main() {
     '/api/test/start',
     requireLogin,
     ah(async (req, res) => {
-      const today = schedule.today();
       const contestDate = await db.getContestKey();
-      if (today !== contestDate) {
-        return res.status(403).json({ ok: false, error: 'locked', contestDate });
-      }
-      // Contest entry: only students registered for THIS contest may start.
       if (!(await db.isRegisteredForContest(req.user.id, contestDate))) {
         return res.status(403).json({ ok: false, error: 'not-registered', contestDate });
       }
-      // Parent email confirmation: the account works unconfirmed (login,
-      // mock tests) but the contest test stays locked until the parent
-      // clicks the confirmation link.
       if (!req.user.parent_email_confirmed) {
         return res.status(403).json({ ok: false, error: 'email-not-confirmed', contestDate });
       }
       let sess = await db.findSessionBySignup(req.user.id);
-      if (sess && sess.submitted_at) return res.json(submittedResult(sess, await reportOfferForContest(req.user, sess)));
+      if (sess && sess.submitted_at) {
+        const out = submittedResult(sess, await reportOfferForContest(req.user, sess));
+        out.scratchUpload = await scratchUploadState(sess);
+        out.resultsFriday = schedule.resultsFriday(contestDate);
+        return res.json(out);
+      }
       const now = new Date();
-      // Contest window: 12:00 AM to 11:59 PM Central Time on the contest
-      // date. Past the window end the test is over, even if the 30
-      // minute clock has not run out.
-      const windowEnd = schedule.contestWindowEnd(contestDate);
-      if (sess && (Date.parse(sess.ends_at) <= now.getTime() || now.getTime() > windowEnd.getTime())) {
-        // Time ran out while away — auto-submit with saved answers.
-        sess = await autoSubmit(sess, req.user);
-        return res.json(submittedResult(sess, await reportOfferForContest(req.user, sess)));
+      const startState = schedule.contestStartState(contestDate, now);
+      if (sess && Date.parse(sess.ends_at) <= now.getTime()) {
+        sess = await autoSubmit(sess, req.user, req);
+        const out = submittedResult(sess, await reportOfferForContest(req.user, sess));
+        out.scratchUpload = await scratchUploadState(sess);
+        out.resultsFriday = schedule.resultsFriday(contestDate);
+        return res.json(out);
       }
       if (!sess) {
-        const startedAt = now.toISOString();
-        // Cap the session at the window end: a test started at 23:50 PM
-        // gets 9 minutes, not 30 past midnight.
-        const endsAt = new Date(Math.min(now.getTime() + TEST_SECONDS * 1000, windowEnd.getTime())).toISOString();
-        sess = await db.createTestSession(req.user.id, startedAt, endsAt);
+        if (startState.state !== 'open') {
+          return res.status(403).json({
+            ok: false, error: 'locked', contestDate,
+            startWindow: { start: startState.start.toISOString(), end: startState.end.toISOString(), state: startState.state, label: '2:00 PM to 4:00 PM CT' },
+            message: 'You may start the test from 2:00 PM to 4:00 PM CT on contest day. Once you begin, you have 30 minutes.',
+          });
+        }
+        const body = req.body || {};
+        if (body.paperReady !== true || body.aloneAgreement !== true) {
+          return res.status(400).json({ ok: false, error: 'pretest-checks-required', message: 'Check both boxes before starting: blank paper and pen or pencil ready, and working completely alone without devices, calculators, or help.' });
+        }
+        sess = await db.createTestSession(req.user.id, now.toISOString(), new Date(now.getTime() + TEST_SECONDS * 1000).toISOString(), ipHash(req));
       }
-      const divisionProblems = await db.getProblemsByDivision(
-        req.user.division || db.divisionForGrade(req.user.grade)
-      );
+      const divisionProblems = await db.getProblemsByDivision(req.user.division || db.divisionForGrade(req.user.grade));
       const remainingSeconds = Math.max(0, Math.floor((Date.parse(sess.ends_at) - Date.now()) / 1000));
       res.json({
-        ok: true,
-        sessionId: sess.id,
+        ok: true, sessionId: sess.id,
         division: req.user.division || db.divisionForGrade(req.user.grade),
         problems: publicProblems(divisionProblems),
-        startedAt: sess.started_at,
-        endsAt: sess.ends_at,
-        windowEnd: windowEnd.toISOString(),
-        remainingSeconds,
-        // Server clock at response time: the client derives its
-        // countdown from the server clock, not the browser clock.
-        serverNow: now.toISOString(),
-        answers: parseAnswersJson(sess.answers_json),
-        flags: parseAnswersJson(sess.flags_json),
-        // Saved per-problem scratch work for this session, keyed by
-        // problem number, so a resumed test restores every pad.
+        startedAt: sess.started_at, endsAt: sess.ends_at,
+        startWindow: { start: startState.start.toISOString(), end: startState.end.toISOString(), state: startState.state, label: '2:00 PM to 4:00 PM CT' },
+        remainingSeconds, serverNow: now.toISOString(),
+        answers: parseAnswersJson(sess.answers_json), flags: parseAnswersJson(sess.flags_json),
+        problemTimes: parseAnswersJson(sess.problem_timing_json),
         scratch: await db.getScratchForSession('contest', sess.id),
-        // Resume must carry the flag: without it, beginTest() resets
-        // state.disqualified to false and the flagged-for-review banner
-        // vanishes on refresh even though the server still has the
-        // student disqualified (flag upheld).
         prizeDisqualified: sess.prize_disqualified ? 1 : 0,
+        watermark: { username: req.user.username, userId: req.user.id },
       });
     })
   );
@@ -1369,22 +1453,22 @@ async function main() {
       // last answer clicked as time runs out is kept, not dropped.
       const saved = parseAnswersJson(sess.answers_json);
       const incoming = cleanAnswers(req.body && req.body.answers);
-      Object.assign(saved, incoming);
+      applyAnswers(saved, incoming);
       const savedFlags = parseAnswersJson(sess.flags_json);
       Object.assign(savedFlags, cleanFlags(req.body && req.body.flags));
-      // Past the contest window end (11:59 PM Central on the contest
-      // date) the test is over: auto-submit with the merged answers.
-      const contestDate = await db.getContestKey();
-      if (Date.parse(sess.ends_at) <= Date.now() || Date.now() > schedule.contestWindowEnd(contestDate).getTime()) {
+      // Past the personal 30 minute end, auto-submit merged answers.
+      if (Date.parse(sess.ends_at) <= Date.now()) {
         await db.updateSessionAnswersAndFlags(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags));
         const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
         await db.updateSessionAnswerTimes(sess.id, JSON.stringify(times));
-        const done = await autoSubmit({ ...sess, answers_json: JSON.stringify(saved) }, req.user);
+      await db.updateSessionProblemTiming(sess.id, JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at)));
+        const done = await autoSubmit({ ...sess, answers_json: JSON.stringify(saved) }, req.user, req);
         return res.json(submittedResult(done, await reportOfferForContest(req.user, done)));
       }
       await db.updateSessionAnswersAndFlags(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags));
       const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
       await db.updateSessionAnswerTimes(sess.id, JSON.stringify(times));
+      await db.updateSessionProblemTiming(sess.id, JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at)));
       res.json({ ok: true, saved: true, serverNow: new Date().toISOString() });
     })
   );
@@ -1412,6 +1496,32 @@ async function main() {
     })
   );
 
+
+  app.post('/api/test/scratch/test-upload', requireLogin, ah(async (req, res) => {
+    const checked = validateScratchFiles(req.body && req.body.files, false);
+    if (!checked.ok) return fail(res, 400, checked.error);
+    res.json({ ok: true, testUpload: true, fileCount: checked.files.length, message: 'Your scratch paper upload works. HEIC photos are accepted as uploaded.' });
+  }));
+
+  app.get('/api/test/scratch/upload', requireLogin, ah(async (req, res) => {
+    const sess = await db.findSessionBySignup(req.user.id);
+    if (!sess || !sess.submitted_at) return fail(res, 404, 'not-submitted');
+    res.json({ ok: true, scratchUpload: await scratchUploadState(sess) });
+  }));
+
+  app.post('/api/test/scratch/upload', requireLogin, ah(async (req, res) => {
+    const sess = await db.findSessionBySignup(req.user.id);
+    if (!sess || !sess.submitted_at) return fail(res, 400, 'Submit your test before uploading scratch work.');
+    if (!sess.scratch_deadline_at || Date.now() > Date.parse(sess.scratch_deadline_at)) {
+      return fail(res, 403, 'The 15 minute scratch work upload window has closed. Your score still counts, but top 3 prize eligibility needs scratch work uploaded in time.');
+    }
+    const checked = validateScratchFiles(req.body && req.body.files, true);
+    if (!checked.ok) return fail(res, 400, checked.error);
+    await db.replaceScratchUploads(sess.id, req.user.id, req.user.username, checked.files);
+    const fresh = await db.findSessionBySignup(req.user.id);
+    res.json({ ok: true, scratchUpload: await scratchUploadState(fresh), message: 'Scratch work uploaded. You can replace it with clearer photos until the timer ends.' });
+  }));
+
   app.post(
     '/api/test/submit',
     requireLogin,
@@ -1422,25 +1532,16 @@ async function main() {
       }
       const saved = parseAnswersJson(sess.answers_json);
       const incoming = cleanAnswers(req.body && req.body.answers);
-      Object.assign(saved, incoming);
+      applyAnswers(saved, incoming);
       const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
       await db.updateSessionAnswerTimes(sess.id, JSON.stringify(times));
-      const done = await autoSubmit({ ...sess, answers_json: JSON.stringify(saved) }, req.user);
-      // Past the contest window end (11:59 PM Central on the contest
-      // date) the test is over: the submit above already auto-submitted
-      // with the saved answers, so return the submitted result.
+      await db.updateSessionProblemTiming(sess.id, JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at)));
+      const done = await autoSubmit({ ...sess, answers_json: JSON.stringify(saved) }, req.user, req);
       const contestDate = await db.getContestKey();
-      if (Date.now() > schedule.contestWindowEnd(contestDate).getTime()) {
-        return res.json(submittedResult(done, await reportOfferForContest(req.user, done)));
-      }
-      res.json({
-        ok: true,
-        score: done.score,
-        total: 15,
-        elapsedSeconds: done.elapsed_seconds,
-        prizeDisqualified: done.prize_disqualified ? 1 : 0,
-        report: await reportOfferForContest(req.user, done),
-      });
+      const out = submittedResult(done, await reportOfferForContest(req.user, done));
+      out.scratchUpload = await scratchUploadState(done);
+      out.resultsFriday = schedule.resultsFriday(contestDate);
+      res.json(out);
     })
   );
 
@@ -1527,7 +1628,10 @@ async function main() {
       if (!sess || !sess.submitted_at) {
         return fail(res, 404, 'not-submitted');
       }
-      res.json(submittedResult(sess, await reportOfferForContest(req.user, sess)));
+      const out = submittedResult(sess, await reportOfferForContest(req.user, sess));
+      out.scratchUpload = await scratchUploadState(sess);
+      out.resultsFriday = schedule.resultsFriday(await db.getContestKey());
+      res.json(out);
     })
   );
 
@@ -1619,13 +1723,14 @@ async function main() {
   async function autoSubmitMock(sess, mockTestId) {
     const answers = parseAnswersJson(sess.answers_json);
     const problems = await db.getMockProblems(mockTestId, sess.version || db.getCurrentMockVersion());
-    const score = scoreAnswers(answers, problems);
+    const detail = scoreBreakdown(answers, problems);
+    const score = detail.score;
     const startedMs = Date.parse(sess.started_at);
     const elapsed = Math.min(
       TEST_SECONDS,
       Math.max(0, Math.floor((Date.now() - startedMs) / 1000))
     );
-    return db.submitMockSession(sess.id, JSON.stringify(answers), score, elapsed);
+    return db.submitMockSession(sess.id, JSON.stringify(answers), score, elapsed, detail);
   }
 
   function mockResultPayload(sess, mockProblems, report, scratch) {
@@ -1638,6 +1743,7 @@ async function main() {
       versionLabel: db.versionLabel(version),
       score: sess.score,
       total: 15,
+      ...scoreDetail(sess),
       elapsedSeconds: sess.elapsed_seconds,
       review: buildMockReview(mockProblems, answers, scratch),
       // The detailed score report offer for this mock attempt, included
@@ -2008,6 +2114,8 @@ async function main() {
         // Saved per-problem scratch work for this session, keyed by
         // problem number, so a resumed test restores every pad.
         scratch: await db.getScratchForSession('mock', sess.id),
+        problemTimes: parseAnswersJson(sess.problem_timing_json),
+        watermark: { username: req.user.username, userId: req.user.id },
       });
     })
   );
@@ -2023,13 +2131,14 @@ async function main() {
       // then auto-submit on expiry, exactly like /submit does.
       const saved = parseAnswersJson(sess.answers_json);
       const incoming = cleanAnswers(req.body && req.body.answers);
-      Object.assign(saved, incoming);
+      applyAnswers(saved, incoming);
       const savedFlags = parseAnswersJson(sess.flags_json);
       Object.assign(savedFlags, cleanFlags(req.body && req.body.flags));
       if (Date.parse(sess.ends_at) <= Date.now()) {
         await db.updateMockSessionAnswersAndFlags(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags));
         const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
         await db.updateMockSessionAnswerTimes(sess.id, JSON.stringify(times));
+        await db.updateMockSessionProblemTiming(sess.id, JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at)));
         const done = await autoSubmitMock({ ...sess, answers_json: JSON.stringify(saved) }, id);
         const problems = await db.getMockProblems(id, sess.version);
         return res.json(mockResultPayload(done, problems, await reportOfferForMock(req.user, done), await db.getScratchForSession('mock', done.id)));
@@ -2037,6 +2146,7 @@ async function main() {
       await db.updateMockSessionAnswersAndFlags(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags));
       const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
       await db.updateMockSessionAnswerTimes(sess.id, JSON.stringify(times));
+        await db.updateMockSessionProblemTiming(sess.id, JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at)));
       res.json({ ok: true, saved: true, serverNow: new Date().toISOString() });
     })
   );
@@ -2065,9 +2175,10 @@ async function main() {
       if (!sess) return fail(res, 400, 'No mock test in progress.');
       const saved = parseAnswersJson(sess.answers_json);
       const incoming = cleanAnswers(req.body && req.body.answers);
-      Object.assign(saved, incoming);
+      applyAnswers(saved, incoming);
       const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
       await db.updateMockSessionAnswerTimes(sess.id, JSON.stringify(times));
+        await db.updateMockSessionProblemTiming(sess.id, JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at)));
       const done = await autoSubmitMock({ ...sess, answers_json: JSON.stringify(saved) }, id);
       const problems = await db.getMockProblems(id, sess.version);
       res.json(mockResultPayload(done, problems, await reportOfferForMock(req.user, done), await db.getScratchForSession('mock', done.id)));
@@ -2157,10 +2268,9 @@ async function main() {
     return `${dt.getFullYear()}-${mm}-${dd}`;
   }
   // Midnight (00:00:00.000) Chicago time on the given YYYY-MM-DD date,
-  // as an ISO instant. The contest window end of that day is 23:59:59.999
-  // Chicago, so midnight is a full day minus 1 ms earlier.
+  // as an ISO instant. Computed directly as Chicago wall time.
   function chicagoMidnightIso(dateStr) {
-    return new Date(schedule.contestWindowEnd(dateStr).getTime() - 86399999).toISOString();
+    return schedule.chicagoWallToDate(dateStr, 0, 0).toISOString();
   }
 
   // One problem row, as the client renders it. solution is included
@@ -3039,6 +3149,8 @@ async function main() {
        JOIN users s ON s.id = t.signup_id
        WHERE t.submitted_at IS NOT NULL
          AND t.prize_disqualified = 0
+         AND t.scratch_review_status = 'approved'
+         AND EXISTS (SELECT 1 FROM scratch_uploads su WHERE su.session_id = t.id)
          AND (s.division = ? OR (s.division IS NULL AND
               CASE WHEN s.grade <= 6 THEN 'division-1' ELSE 'division-2' END = ?))
        ORDER BY t.score DESC, t.elapsed_seconds ASC`,
@@ -3135,8 +3247,12 @@ async function main() {
       if (!published) return res.json({ ok: true, published: false, contestDate });
       const rows = await db.getAll(
         `SELECT u.username, u.grade, u.division,
-                t.score, t.elapsed_seconds AS elapsedSeconds,
-                t.prize_disqualified AS prizeDisqualified
+                t.score, t.correct_count AS correctCount, t.wrong_count AS wrongCount,
+                t.blank_count AS blankCount, t.answered_count AS answeredCount,
+                t.elapsed_seconds AS elapsedSeconds,
+                t.prize_disqualified AS prizeDisqualified,
+                t.scratch_review_status AS scratchReviewStatus,
+                (SELECT COUNT(*) FROM scratch_uploads su WHERE su.session_id = t.id) AS scratchUploadCount
          FROM test_sessions t
          JOIN users u ON u.id = t.signup_id
          WHERE t.submitted_at IS NOT NULL
@@ -3152,11 +3268,16 @@ async function main() {
             total: 15,
             elapsedSeconds: r.elapsedSeconds,
             prizeDisqualified: r.prizeDisqualified ? 1 : 0,
+            correctCount: r.correctCount || 0, wrongCount: r.wrongCount || 0,
+            blankCount: r.blankCount || 0, answeredCount: r.answeredCount || 0,
+            scratchReviewStatus: r.scratchReviewStatus || 'none',
+            scratchUploadCount: r.scratchUploadCount || 0,
+            prizeEligible: !r.prizeDisqualified && r.scratchReviewStatus === 'approved' && r.scratchUploadCount > 0,
           }));
         // Public standings show only the top 3 places in each
         // division (ties share a place, so a tie at 3rd shows every
         // tied student). Prize-disqualified students never appear.
-        const eligible = entries.filter((e) => !e.prizeDisqualified);
+        const eligible = entries.filter((e) => e.prizeEligible);
         let place = 0;
         let prev = null;
         eligible.forEach((e, i) => {
@@ -3510,8 +3631,8 @@ async function main() {
         if (!Number.isInteger(num) || num < 1 || num > 15) return fail(res, 400, 'Each problemNumber must be 1-15.');
         const prompt = String(p.prompt || '').trim();
         if (prompt === '') continue; // empty prompt = delete/unpublish this slot
-        if (!Array.isArray(p.options) || p.options.length !== 4) {
-          return fail(res, 400, `${division} problem ${num} must have exactly 4 options.`);
+        if (!Array.isArray(p.options) || ![4,5].includes(p.options.length)) {
+          return fail(res, 400, `${division} problem ${num} must have 4 or 5 options during transition, target 5 real options.`);
         }
         if (!p.options.includes(p.correctAnswer)) {
           return fail(res, 400, `${division} problem ${num}: correctAnswer is not one of the options.`);
@@ -3652,8 +3773,12 @@ async function main() {
     ah(async (req, res) => {
       const rows = await db.getAll(
         `SELECT s.id AS signupId, s.grade, s.division, s.student_name AS studentName, s.username, s.school,
-                t.score, t.elapsed_seconds AS elapsedSeconds,
-                t.prize_disqualified AS prizeDisqualified
+                t.score, t.correct_count AS correctCount, t.wrong_count AS wrongCount,
+                t.blank_count AS blankCount, t.answered_count AS answeredCount,
+                t.elapsed_seconds AS elapsedSeconds, t.problem_timing_json AS problemTimingJson,
+                t.prize_disqualified AS prizeDisqualified,
+                t.scratch_review_status AS scratchReviewStatus,
+                (SELECT COUNT(*) FROM scratch_uploads su WHERE su.session_id = t.id) AS scratchUploadCount
          FROM test_sessions t
          JOIN users s ON s.id = t.signup_id
          WHERE t.submitted_at IS NOT NULL
@@ -3674,6 +3799,12 @@ async function main() {
           total: 15,
           elapsedSeconds: r.elapsedSeconds,
           prizeDisqualified: r.prizeDisqualified ? 1 : 0,
+          correctCount: r.correctCount || 0, wrongCount: r.wrongCount || 0,
+          blankCount: r.blankCount || 0, answeredCount: r.answeredCount || 0,
+          problemTimes: parseAnswersJson(r.problemTimingJson),
+          scratchReviewStatus: r.scratchReviewStatus || 'none',
+          scratchUploadCount: r.scratchUploadCount || 0,
+          prizeEligible: !r.prizeDisqualified && r.scratchReviewStatus === 'approved' && r.scratchUploadCount > 0,
         });
       }
       // Places: exact ties on BOTH score and elapsedSeconds share a place;
@@ -3683,7 +3814,7 @@ async function main() {
         // Public standings show only the top 3 places in each
         // division (ties share a place, so a tie at 3rd shows every
         // tied student). Prize-disqualified students never appear.
-        const eligible = entries.filter((e) => !e.prizeDisqualified);
+        const eligible = entries.filter((e) => e.prizeEligible);
         let place = 0;
         let prev = null;
         eligible.forEach((e, i) => {
@@ -3714,7 +3845,12 @@ async function main() {
     const rows = await db.getAll(
       `SELECT s.id AS signupId, s.student_name AS studentName, s.username,
               s.grade, s.division, s.school,
-              t.score, t.elapsed_seconds AS elapsedSeconds,
+              t.score, t.correct_count AS correctCount, t.wrong_count AS wrongCount,
+              t.blank_count AS blankCount, t.answered_count AS answeredCount,
+              t.elapsed_seconds AS elapsedSeconds, t.problem_timing_json AS problemTimingJson,
+              t.prize_disqualified AS prizeDisqualified,
+              t.scratch_review_status AS scratchReviewStatus, t.scratch_review_note AS scratchReviewNote,
+              (SELECT COUNT(*) FROM scratch_uploads su WHERE su.session_id = t.id) AS scratchUploadCount,
               COALESCE(e.grade_verified, 0) AS gradeVerified,
               COALESCE(e.audit_flagged, 0) AS auditFlagged,
               COALESCE(e.grade_proof_note, '') AS proofNote
@@ -3722,7 +3858,6 @@ async function main() {
        JOIN users s ON s.id = t.signup_id
        LEFT JOIN contest_entries e ON e.user_id = s.id AND e.contest_key = ?
        WHERE t.submitted_at IS NOT NULL
-         AND t.prize_disqualified = 0
        ORDER BY t.score DESC, t.elapsed_seconds ASC`,
       [contestDate]
     );
@@ -3739,6 +3874,14 @@ async function main() {
           score: r.score,
           total: 15,
           elapsedSeconds: r.elapsedSeconds,
+          correctCount: r.correctCount || 0, wrongCount: r.wrongCount || 0,
+          blankCount: r.blankCount || 0, answeredCount: r.answeredCount || 0,
+          problemTimes: parseAnswersJson(r.problemTimingJson),
+          prizeDisqualified: r.prizeDisqualified ? 1 : 0,
+          scratchReviewStatus: r.scratchReviewStatus || 'none',
+          scratchReviewNote: r.scratchReviewNote || '',
+          scratchUploadCount: r.scratchUploadCount || 0,
+          prizeEligible: !r.prizeDisqualified && r.scratchReviewStatus === 'approved' && r.scratchUploadCount > 0,
           gradeVerified: r.gradeVerified ? 1 : 0,
           auditFlagged: r.auditFlagged ? 1 : 0,
           proofNote: r.proofNote || '',
@@ -3747,13 +3890,16 @@ async function main() {
       // the next place skips accordingly (1, 1, 3, ...).
       let place = 0;
       let prev = null;
-      entries.forEach((e, i) => {
+      let eligibleIndex = 0;
+      entries.forEach((e) => {
+        if (!e.prizeEligible) { e.place = null; return; }
         if (prev && e.score === prev.score && e.elapsedSeconds === prev.elapsedSeconds) {
           e.place = place;
         } else {
-          place = i + 1;
+          place = eligibleIndex + 1;
           e.place = place;
         }
+        eligibleIndex++;
         prev = e;
       });
       return {
@@ -3762,14 +3908,15 @@ async function main() {
         label: d.label,
         // Medal review stays top-3-only (gold/silver/bronze still wait
         // for Anderson's review before publishing).
-        top3: entries.filter((e) => e.place <= 3),
+        top3: entries.filter((e) => e.place != null && e.place <= 3),
         // Full standings for the division: every prize-eligible
         // submitted student, in place order. The public standings
         // endpoint already returns the full list; the Results review
         // tab used to return top 3 only, so the organizer could not
         // see the full list they were about to publish.
         entries,
-        submittedEligible: entries.length,
+        submittedEligible: entries.filter((e) => e.prizeEligible).length,
+        submittedTotal: entries.length,
       };
     });
   }
@@ -3870,6 +4017,70 @@ async function main() {
       res.json({ ok: true, contestDate: result.contestDate });
     })
   );
+
+
+  app.get('/api/organizer/scratch', requireOrganizer, ah(async (req, res) => {
+    const rows = await db.getScratchReviewQueue();
+    const queue = [];
+    for (const r of rows) {
+      queue.push({ ...r, problemTimes: parseAnswersJson(r.problemTimingJson), files: await db.getScratchUploadMeta(r.sessionId) });
+    }
+    res.json({ ok: true, queue });
+  }));
+  app.get('/api/organizer/scratch/file/:id', requireOrganizer, ah(async (req, res) => {
+    const file = await db.getScratchUploadFile(Number(req.params.id));
+    if (!file) return fail(res, 404, 'Scratch file not found.');
+    const buf = Buffer.from(file.data_base64, 'base64');
+    res.setHeader('Content-Type', file.mime_type);
+    res.setHeader('Content-Disposition', 'attachment; filename="' + String(file.file_name).replace(/"/g, '') + '"');
+    res.send(buf);
+  }));
+  app.post('/api/organizer/scratch/review', requireOrganizer, ah(async (req, res) => {
+    const sessionId = Number(req.body && req.body.sessionId);
+    const status = String((req.body && req.body.status) || '');
+    const note = String((req.body && req.body.note) || '').slice(0, 1000);
+    if (!Number.isInteger(sessionId) || !['approved', 'rejected', 'pending'].includes(status)) return fail(res, 400, 'Choose approved, rejected, or pending.');
+    const files = await db.getScratchUploadMeta(sessionId);
+    if (status === 'approved' && !files.length) return fail(res, 400, 'No scratch work was uploaded for this student.');
+    const sess = await db.reviewScratch(sessionId, status, note);
+    res.json({ ok: true, sessionId, status: sess.scratch_review_status, note: sess.scratch_review_note });
+  }));
+  function raffleEligible(candidates) {
+    const seenEmail = new Set(); const seenIp = new Set(); const eligible = []; const excluded = [];
+    for (const c of candidates) {
+      const email = String(c.parentEmail || '').trim().toLowerCase();
+      const ips = [c.startIpHash, c.submitIpHash].filter(Boolean);
+      let reason = '';
+      if ((c.answeredCount || 0) < 3) reason = 'Fewer than 3 answered questions';
+      else if (email && seenEmail.has(email)) reason = 'Duplicate parent email';
+      else if (ips.some((ip) => seenIp.has(ip))) reason = 'Duplicate IP address';
+      if (reason) { excluded.push({ username: c.username, grade: c.grade, division: c.division, answeredCount: c.answeredCount, reason }); continue; }
+      if (email) seenEmail.add(email);
+      ips.forEach((ip) => seenIp.add(ip));
+      eligible.push({ sessionId: c.sessionId, userId: c.userId, username: c.username, grade: c.grade, division: c.division, answeredCount: c.answeredCount, score: c.score });
+    }
+    return { eligible, excluded };
+  }
+  app.get('/api/organizer/raffle', requireOrganizer, ah(async (req, res) => {
+    const result = raffleEligible(await db.getRaffleCandidates());
+    res.json({ ok: true, ...result, winner: (await db.getSetting('raffle_winner')) || '' });
+  }));
+  app.post('/api/organizer/raffle/draw', requireOrganizer, ah(async (req, res) => {
+    const { eligible, excluded } = raffleEligible(await db.getRaffleCandidates());
+    if (!eligible.length) return fail(res, 400, 'No raffle eligible students yet. A student needs at least 3 answered questions and must pass email and IP deduplication.');
+    const winner = eligible[crypto.randomInt(eligible.length)];
+    await db.setSetting('raffle_winner', winner.username);
+    res.json({ ok: true, winner, eligible, excluded });
+  }));
+  app.post('/api/organizer/solutions-announcement', requireOrganizer, ah(async (req, res) => {
+    const solutionsUrl = String((req.body && req.body.solutionsUrl) || '').trim().slice(0, 500);
+    const hardestProblemUrl = String((req.body && req.body.hardestProblemUrl) || '').trim().slice(0, 500);
+    const pinned = 'Official results and the complete PDF solution guide for the latest contest are now live! Read the Hardest Problem Breakdown in the Journal.';
+    await db.setSetting('solutions_url', solutionsUrl);
+    await db.setSetting('hardest_problem_url', hardestProblemUrl);
+    await db.setSetting('pinned_announcement', pinned);
+    res.json({ ok: true, pinnedAnnouncement: pinned, solutionsUrl, hardestProblemUrl, resultsFriday: schedule.resultsFriday(await db.getContestKey()) });
+  }));
 
   app.post(
     '/api/organizer/announcement',
