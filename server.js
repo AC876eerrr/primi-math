@@ -728,6 +728,67 @@ async function main() {
     }
     next();
   });
+  // Canonical page URLs use .html. Clean URLs that people and search
+  // engines guess (and old removed POTW pages) permanently redirect to
+  // the live canonical page instead of returning a soft 404.
+  const cleanPageRedirects = new Map([
+    ['about-founder', '/about-founder.html'],
+    ['certificate', '/certificate.html'],
+    ['confirm-email', '/confirm-email.html'],
+    ['contest', '/contest.html'],
+    ['faq', '/faq.html'],
+    ['journal', '/journal.html'],
+    ['mock-success', '/mock-success.html'],
+    ['mock-tests', '/shop.html#mock-tests'],
+    ['organizer', '/organizer.html'],
+    ['portal', '/portal.html'],
+    ['practice', '/practice.html'],
+    ['privacy', '/privacy.html'],
+    ['prizes', '/prizes.html'],
+    ['problem-of-the-week', '/problem-of-the-week.html'],
+    ['register', '/register.html'],
+    ['report-success', '/report-success.html'],
+    ['reset-password', '/reset-password.html'],
+    ['results', '/results.html'],
+    ['score-report', '/score-report.html'],
+    ['shop', '/shop.html'],
+    ['shop-success', '/shop-success.html'],
+    ['sponsor-potw', '/sponsor-potw.html'],
+    ['sponsor-problem', '/sponsor-problem.html'],
+    ['sponsorship', '/sponsorship.html'],
+    ['support-thanks', '/support-thanks.html'],
+    ['terms', '/terms.html'],
+    // Removed Dec 2026 POTW champion pages. The live POTW page is the
+    // closest real destination; do not recreate fake Hall/Badge pages.
+    ['hall-of-fame', '/problem-of-the-week.html'],
+    ['hall-of-fame.html', '/problem-of-the-week.html'],
+    ['potw-badge', '/problem-of-the-week.html'],
+    ['potw-badge.html', '/problem-of-the-week.html'],
+    ['index.html', '/'],
+  ]);
+  const journalSlugs = new Set([
+    'school-vs-competition-math',
+    'parents-support-competition-math',
+    'i-dont-get-it-curiosity',
+    'ready-first-competition',
+    'test-day-time-nerves',
+    'get-unstuck',
+  ]);
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    if (req.hostname === 'www.primimath.com') {
+      return res.redirect(301, 'https://primimath.com' + req.originalUrl);
+    }
+    const cleanPath = req.path.replace(/^\/+|\/+$/g, '');
+    let target = cleanPageRedirects.get(cleanPath);
+    if (!target && cleanPath.startsWith('journal/')) {
+      const slug = cleanPath.slice('journal/'.length);
+      if (journalSlugs.has(slug)) target = '/journal/' + slug + '.html';
+    }
+    if (!target) return next();
+    const query = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
+    return res.redirect(301, target + (target.includes('#') ? '' : query));
+  });
   app.use(helmet({ contentSecurityPolicy: false }));
 
   // ---------- Stripe webhook (mock-test purchases) ----------

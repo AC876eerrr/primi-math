@@ -1,7 +1,7 @@
 # Deploying Primi Math — click-by-click guide ($0 path)
 
 This guide takes the code in this folder to a live website at
-**https://primi-math.onrender.com**, with registration, the testing
+**https://primimath.com**, with registration, the testing
 portal, and the organizer panel all working. Budget ~45 minutes the first
 time.
 
@@ -88,7 +88,7 @@ card anywhere.
    - Do **NOT** add a disk. (Data lives in Turso, not on Render.)
 4. **Environment variables** — open the service's **Environment** tab and set:
    - `NODE_ENV` = `production`
-   - `BASE_URL` = `https://primi-math.onrender.com`
+   - `BASE_URL` = `https://primimath.com`
    - `SESSION_SECRET` = (click **Generate** — Render fills a random value)
    - `TURSO_DATABASE_URL` = (paste the libsql URL from Part 2)
    - `TURSO_AUTH_TOKEN` = (paste the token from Part 2)
@@ -101,7 +101,7 @@ card anywhere.
      never be set in production.
 5. Click **Create Web Service** / **Deploy**. Wait until the status says
    **Live**. Render gives you the URL
-   `https://primi-math.onrender.com`.
+   `https://primimath.com`.
 6. Open that URL and check:
    - The landing page loads, shows "Next contest · Saturday, January 16,
      2027" and a live countdown.
@@ -117,7 +117,7 @@ card anywhere.
      free-tier cold start — wait, then reload.
 
 > ✅ Checkpoint: the app is live at
-> https://primi-math.onrender.com with working registration, portal,
+> https://primimath.com with working registration, portal,
 > and organizer.
 
 ---
@@ -132,7 +132,7 @@ This backstop makes it happen at 00:05 even if nobody visits the site.
 1. Go to **cron-job.org** and create a free account.
 2. Create a cron job:
    - **Title:** Primi Math rollover
-   - **URL:** `https://primi-math.onrender.com/api/cron/rollover`
+   - **URL:** `https://primimath.com/api/cron/rollover`
    - **Request method:** POST
    - **Headers:** add one header — name `x-cron-secret`, value = the
      `CRON_SECRET` you generated in Render (Part 3, step 4).
@@ -192,7 +192,7 @@ problems are already in the app (`data/mock-tests/`, loaded automatically)
    `d2-m1` … `d2-m10`), and 2 × $25.00 for the bundles (`bundle-d1`, `bundle-d2`).
    Each link is a one-time payment.
 3. For **each** link, set the "After payment" confirmation page to:
-   `https://primi-math.onrender.com/mock-success.html?test=<test id>`
+   `https://primimath.com/mock-success.html?test=<test id>`
    (for example `.../mock-success.html?test=d1-m1`, and
    `.../mock-success.html?test=bundle-d1` for the Division 1 bundle or
    `.../mock-success.html?test=bundle-d2` for the Division 2 bundle). That page records
