@@ -9,7 +9,7 @@ August through May** (no contests in June or July). The first contest is
 This is the standalone backend (Express + SQLite). It serves the frontend
 from `public/` and exposes the JSON API the site runs on. The live site runs
 permanently on its free Render address,
-**https://primi-math.onrender.com** — there is no custom domain for this
+**https://primimath.com** — there is no custom domain for this
 site, and olympiadmath.xyz stays untouched for the Olympiad Math Trainer.
 
 ## Run locally
@@ -30,7 +30,7 @@ Then open http://localhost:3000. The server uses a local SQLite file at
 | Variable | Purpose |
 |---|---|
 | `PORT` | Port to listen on (Render sets this). Default `3000`. |
-| `BASE_URL` | Public URL of the site. Default `http://localhost:3000`; in production `https://primi-math.onrender.com`. |
+| `BASE_URL` | Public URL of the site. Default `http://localhost:3000`; in production `https://primimath.com`. |
 | `NODE_ENV` | `production` on Render. |
 | `SESSION_SECRET` | Secret for signing session cookies. Generate a random value in production. |
 | `ORGANIZER_PASSWORD` | Password for the organizer panel. **Required** — if unset, organizer login always fails with 503. |
@@ -140,7 +140,7 @@ can happen. To open sales, Anderson must:
    one per division bundle** (Products → Payment Links → Create payment link).
    That is **22 links**: 20 × $2.99, one per test, plus 2 × $25.00 for the
    bundles. For each link, set the "After payment" confirmation page to:
-   `https://primi-math.onrender.com/mock-success.html?test=<test id>`
+   `https://primimath.com/mock-success.html?test=<test id>`
    where `<test id>` is like `d1-m1` (Division 1, mock test 1) through
    `d2-m10`, and `bundle-d1` / `bundle-d2` for the bundles.
 3. Copy `data/mock-payment-links.example.json` to

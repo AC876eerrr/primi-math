@@ -3,9 +3,8 @@
 # redeploys, and the free tier's 15-minute sleep spin-downs.
 # Apply via the Render dashboard ("New +" → "Blueprint").
 #
-# The site intentionally stays on its free Render address
-# (https://primi-math.onrender.com). olympiadmath.xyz stays untouched
-# for the Olympiad Math Trainer — there is no custom domain for this site.
+# The canonical public address is primimath.com.
+# olympiadmath.xyz stays untouched for the Olympiad Math Trainer.
 services:
   - type: web
     name: primi-math
@@ -23,7 +22,7 @@ services:
       - key: NODE_VERSION
         value: 24.22.1
       - key: BASE_URL
-        value: https://primi-math.onrender.com
+        value: https://primimath.com
       - key: SESSION_SECRET
         generateValue: true
       # Turso — free hosted SQLite. Create at turso.tech, then paste:
