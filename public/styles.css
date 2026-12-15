@@ -554,6 +554,11 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
   text-align:center;padding:10px 16px;font-weight:600;font-size:.95rem;line-height:1.45;
 }
 .refresh-banner strong{font-weight:800}
+.mock-refresh-note{
+  background:var(--lime);color:var(--btn-ink);border-radius:14px;
+  padding:14px 18px;margin:0 0 18px;font-weight:600;font-size:1rem;line-height:1.5;
+}
+.mock-refresh-note strong{font-weight:800}
 
 /* ---------- Site nav (flat text links) ----------
    Horizontal text links with visible labels. The active page is
