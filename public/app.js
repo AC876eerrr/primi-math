@@ -42,6 +42,9 @@ const state = {
   mockSubmitted: false,
   orgProblems: [],
   orgProblemsDivision: 'division-1',
+  scratchUpload: null,
+  scratchUploadTimerId: null,
+  scratchUploadSignature: '',
 };
 
 /* ---------- Features 1, 2, 4: autosave, flags, server clock ---------- */
@@ -51,6 +54,536 @@ const saveState = {
   contest: { timer: null, attempt: 0, pending: false, seq: 0 },
   mock: { timer: null, attempt: 0, pending: false, seq: 0 },
 };
+
+
+/* ---------- Scoring, choices, watermark, timing, and uploads ---------- */
+function choiceLabel(index) {
+  return index < 26 ? String.fromCharCode(65 + index) : String(index + 1);
+}
+
+function formatPoints(score) {
+  const n = Number(score);
+  return (isFinite(n) ? n : 0).toFixed(2);
+}
+
+function resultCounts(result) {
+  if (!result || typeof result !== 'object') return null;
+  const counts = (result.counts && typeof result.counts === 'object') ? result.counts : {};
+  function pick(names) {
+    for (let i = 0; i < names.length; i++) {
+      if (counts[names[i]] != null) return counts[names[i]];
+      if (result[names[i]] != null) return result[names[i]];
+    }
+    return null;
+  }
+  const correct = pick(['correct', 'correctCount', 'numCorrect']);
+  const wrong = pick(['wrong', 'wrongCount', 'incorrect', 'incorrectCount', 'numWrong']);
+  const blank = pick(['blank', 'blankCount', 'unanswered', 'unansweredCount', 'numBlank']);
+  if (correct == null && wrong == null && blank == null) return null;
+  return { correct: correct, wrong: wrong, blank: blank };
+}
+
+function renderResultCounts(elementId, result) {
+  const el = document.getElementById(elementId);
+  if (!el) return;
+  const counts = resultCounts(result);
+  if (!counts) {
+    el.textContent = '';
+    el.classList.add('hidden');
+    return;
+  }
+  const parts = [];
+  if (counts.correct != null) parts.push('Correct: ' + counts.correct);
+  if (counts.wrong != null) parts.push('Wrong: ' + counts.wrong);
+  if (counts.blank != null) parts.push('Blank: ' + counts.blank);
+  el.textContent = parts.join(' · ');
+  el.classList.remove('hidden');
+}
+
+function scoreStrategyHtml() {
+  return '<p>Each question has five choices, A to E. Your score is in points out of 15.</p>'
+    + '<div class="score-strategy-points">'
+    + '<div class="score-strategy-point"><strong>+1</strong>Correct</div>'
+    + '<div class="score-strategy-point"><strong>-0.50</strong>Wrong</div>'
+    + '<div class="score-strategy-point"><strong>+0.25</strong>Blank</div>'
+    + '</div>'
+    + '<p>If your chance of being correct is <strong>p</strong>, answering has expected value '
+    + '<strong>p(+1) + (1 - p)(-0.50) = 1.5p - 0.50</strong>. Leaving it blank is worth exactly '
+    + '<strong>+0.25</strong>. So answering beats blank only when <strong>1.5p - 0.50 &gt; 0.25</strong>, '
+    + 'which means <strong>p &gt; 50%</strong>. At exactly <strong>50%</strong>, answering and blank both have '
+    + 'expected value <strong>+0.25</strong>, so they are equal. Below 50%, blank is better.</p>'
+    + '<p>A pure random guess among all 5 choices has expected value '
+    + '<strong>(1/5)(+1) + (4/5)(-0.50) = -0.20</strong>, which is much worse than the '
+    + '<strong>+0.25</strong> for blank. Eliminating choices helps, but not enough until you are better than 50% sure:</p>'
+    + '<div class="score-table-wrap"><table class="score-table"><thead><tr>'
+    + '<th>Choices left</th><th>Random chance</th><th>Guess expected value</th><th>Best choice</th>'
+    + '</tr></thead><tbody>'
+    + '<tr><td>5</td><td>1/5, 20%</td><td>-0.20</td><td>Leave blank (+0.25)</td></tr>'
+    + '<tr><td>4</td><td>1/4, 25%</td><td>-0.125</td><td>Leave blank (+0.25)</td></tr>'
+    + '<tr><td>3</td><td>1/3, about 33.3%</td><td>0</td><td>Leave blank (+0.25)</td></tr>'
+    + '<tr><td>2</td><td>1/2, 50%</td><td>+0.25</td><td>Equal to blank</td></tr>'
+    + '<tr><td>1</td><td>100%</td><td>+1</td><td>Answer it</td></tr>'
+    + '</tbody></table></div>'
+    + '<p>Getting down to two equally likely choices only ties blank. Answer when your best choice is more likely than not to be correct. '
+    + 'Use <strong>Clear Selection (Leave Blank)</strong> to remove an answer and take the +0.25 blank points instead.</p>';
+}
+
+function renderScoreStrategy() {
+  $$('.score-strategy-body').forEach((el) => { el.innerHTML = scoreStrategyHtml(); });
+}
+
+function renderPinnedAnnouncement(settings) {
+  let text = '';
+  const pinned = settings ? settings.pinnedAnnouncement : null;
+  if (typeof pinned === 'string') text = pinned;
+  else if (pinned === true) text = settings.announcement || '';
+  else if (pinned && typeof pinned === 'object') text = pinned.text || pinned.message || pinned.announcement || '';
+  let banner = document.getElementById('pinned-announcement');
+  if (!text || !String(text).trim()) {
+    if (banner) banner.remove();
+    return;
+  }
+  if (!banner) {
+    banner = document.createElement('div');
+    banner.id = 'pinned-announcement';
+    banner.className = 'pinned-announcement';
+    banner.setAttribute('role', 'status');
+    document.body.insertBefore(banner, document.body.firstChild);
+  }
+  /* Exact server supplied text, inserted as text so it cannot inject markup. */
+  banner.textContent = String(text);
+}
+
+function ensureWatermark(kind, data) {
+  const el = document.getElementById(kind === 'mock' ? 'mock-watermark' : 'test-watermark');
+  if (!el) return;
+  const student = (data && data.student) || state.student || state.portalStudent || {};
+  const username = student.username || student.userName || '';
+  const userId = student.id != null ? student.id
+    : (student.userId != null ? student.userId
+      : (student.studentId != null ? student.studentId : ''));
+  let label = 'Primi Math';
+  if (username && userId !== '') label = '@' + username + ' · ID ' + userId;
+  else if (username) label = '@' + username;
+  else if (userId !== '') label = 'ID ' + userId;
+  el.innerHTML = '';
+  for (let i = 0; i < 72; i++) {
+    const span = document.createElement('span');
+    span.textContent = label;
+    el.appendChild(span);
+  }
+}
+
+/* Per problem active time. The client only ever adds time for the
+   problem currently on screen while the page is visible, so each value
+   is monotonic. The server still validates the totals it receives. */
+const problemTiming = {
+  contest: { times: {}, activeId: null, lastMs: 0, timer: null, ticks: 0 },
+  mock: { times: {}, activeId: null, lastMs: 0, timer: null, ticks: 0 },
+};
+
+function timingTest(kind) {
+  return kind === 'mock' ? state.mockTest : state.test;
+}
+
+function timingIsActive(kind) {
+  if (kind === 'mock') {
+    const panel = document.getElementById('portal-mock-test');
+    return !!(state.mockTest && !state.mockSubmitted && (!panel || !panel.classList.contains('hidden')));
+  }
+  const panel = document.getElementById('portal-test');
+  return !!(state.test && state.testActive && !state.testSubmitted
+    && (!panel || !panel.classList.contains('hidden')));
+}
+
+function normalizeProblemTimes(raw) {
+  const out = {};
+  if (raw && typeof raw === 'object') {
+    Object.keys(raw).forEach((k) => {
+      const n = Number(raw[k]);
+      if (isFinite(n) && n > 0) out[k] = n;
+    });
+  }
+  return out;
+}
+
+function initProblemTimes(kind, serverTimes, backup) {
+  const timing = problemTiming[kind];
+  const merged = normalizeProblemTimes(serverTimes);
+  const backupTimes = normalizeProblemTimes(backup && backup.problemTimes);
+  Object.keys(backupTimes).forEach((k) => {
+    merged[k] = Math.max(Number(merged[k]) || 0, backupTimes[k]);
+  });
+  timing.times = merged;
+  timing.activeId = null;
+  timing.lastMs = Date.now();
+  timing.ticks = 0;
+}
+
+function tickProblemTime(kind, force) {
+  const timing = problemTiming[kind];
+  const now = Date.now();
+  if (timing.activeId == null || !timingIsActive(kind)
+    || (!force && document.visibilityState === 'hidden')) {
+    timing.lastMs = now;
+    return;
+  }
+  const delta = (now - (timing.lastMs || now)) / 1000;
+  if (delta > 0) {
+    const key = String(timing.activeId);
+    timing.times[key] = (Number(timing.times[key]) || 0) + Math.min(delta, 10);
+  }
+  timing.lastMs = now;
+}
+
+function noteProblemView(kind, problem) {
+  if (!problem) return;
+  const timing = problemTiming[kind];
+  const nextId = String(problem.id);
+  if (timing.activeId == null) {
+    timing.activeId = nextId;
+    timing.lastMs = Date.now();
+    return;
+  }
+  if (timing.activeId !== nextId) {
+    tickProblemTime(kind);
+    timing.activeId = nextId;
+    timing.lastMs = Date.now();
+    if (timingIsActive(kind)) saveAnswers(kind);
+  }
+}
+
+function problemTimesPayload(kind) {
+  tickProblemTime(kind);
+  const timing = problemTiming[kind];
+  const t = timingTest(kind);
+  const out = {};
+  if (t && Array.isArray(t.problems)) {
+    t.problems.forEach((p) => { out[p.id] = 0; });
+  }
+  Object.keys(timing.times).forEach((k) => {
+    const n = Number(timing.times[k]);
+    if (isFinite(n) && n >= 0) out[k] = Math.round(n * 10) / 10;
+  });
+  return out;
+}
+
+function startProblemTiming(kind) {
+  stopProblemTiming(kind, false);
+  const timing = problemTiming[kind];
+  timing.lastMs = Date.now();
+  timing.ticks = 0;
+  timing.timer = setInterval(() => {
+    tickProblemTime(kind);
+    timing.ticks += 1;
+    if (timing.ticks % 15 === 0 && timingIsActive(kind)) saveAnswers(kind);
+  }, 1000);
+}
+
+function stopProblemTiming(kind, finalTick) {
+  const timing = problemTiming[kind];
+  if (finalTick !== false) tickProblemTime(kind);
+  if (timing.timer) { clearInterval(timing.timer); timing.timer = null; }
+}
+
+document.addEventListener('visibilitychange', () => {
+  ['contest', 'mock'].forEach((kind) => {
+    /* On hide, force one last tick so time up to the hide moment counts.
+       Hidden time itself never counts: lastMs resets on both transitions. */
+    if (document.visibilityState === 'hidden') tickProblemTime(kind, true);
+    problemTiming[kind].lastMs = Date.now();
+  });
+});
+
+/* Scratch paper file checks shared by the pretest upload test and the
+   real post submit upload. Either up to 6 images or 1 PDF, never a mix. */
+const SCRATCH_IMAGE_EXTS = ['jpg', 'jpeg', 'png', 'heic', 'heif'];
+const SCRATCH_MAX_FILE_BYTES = 5 * 1024 * 1024;
+const SCRATCH_MAX_TOTAL_BYTES = 12 * 1024 * 1024;
+
+function scratchFileExt(file) {
+  const name = String((file && file.name) || '');
+  const dot = name.lastIndexOf('.');
+  return dot >= 0 ? name.slice(dot + 1).toLowerCase() : '';
+}
+
+function validateScratchFiles(fileList) {
+  const files = Array.from(fileList || []);
+  if (!files.length) return { files: files, error: 'Choose at least one file first.' };
+  let pdfCount = 0;
+  let imageCount = 0;
+  let total = 0;
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    const ext = scratchFileExt(file);
+    const isPdf = ext === 'pdf' || file.type === 'application/pdf';
+    const isImage = SCRATCH_IMAGE_EXTS.indexOf(ext) !== -1
+      || /^image\/(jpeg|png|heic|heif)$/i.test(file.type || '');
+    if (!isPdf && !isImage) {
+      return { files: files, error: file.name + ' is not accepted. Use JPG, JPEG, PNG, HEIC, HEIF, or PDF files.' };
+    }
+    if (isPdf) pdfCount += 1; else imageCount += 1;
+    if (file.size > SCRATCH_MAX_FILE_BYTES) {
+      return { files: files, error: file.name + ' is larger than 5 MB. Each file must be 5 MB or smaller.' };
+    }
+    total += file.size;
+  }
+  if (pdfCount && imageCount) {
+    return { files: files, error: 'Choose either 1 PDF or up to 6 images, not a mix of both.' };
+  }
+  if (pdfCount > 1) return { files: files, error: 'Choose only 1 PDF file.' };
+  if (imageCount > 6) return { files: files, error: 'Choose up to 6 images.' };
+  if (total > SCRATCH_MAX_TOTAL_BYTES) {
+    return { files: files, error: 'Those files total more than 12 MB. The total must be 12 MB or smaller.' };
+  }
+  return { files: files, error: '' };
+}
+
+function scratchFileType(file) {
+  if (file.type) return file.type;
+  const ext = scratchFileExt(file);
+  if (ext === 'jpg' || ext === 'jpeg') return 'image/jpeg';
+  if (ext === 'png') return 'image/png';
+  if (ext === 'heic') return 'image/heic';
+  if (ext === 'heif') return 'image/heif';
+  if (ext === 'pdf') return 'application/pdf';
+  return 'application/octet-stream';
+}
+
+function readFileBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = String(reader.result || '');
+      const comma = result.indexOf(',');
+      resolve(comma >= 0 ? result.slice(comma + 1) : result);
+    };
+    reader.onerror = () => reject(new Error('Could not read ' + file.name + '.'));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function scratchFilesPayload(files) {
+  const out = [];
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    out.push({
+      name: file.name,
+      type: scratchFileType(file),
+      size: file.size,
+      dataBase64: await readFileBase64(file),
+    });
+  }
+  return { files: out };
+}
+
+function setUploadStatus(el, message, kind) {
+  if (!el) return;
+  el.textContent = message || '';
+  el.classList.toggle('success', kind === 'success');
+  el.classList.toggle('error', kind === 'error');
+}
+
+function uploadServerMessage(data, fallback) {
+  if (data && typeof data === 'object') {
+    return data.message || data.error || fallback;
+  }
+  return fallback;
+}
+
+async function handleScratchTestUpload() {
+  const input = document.getElementById('scratch-test-files');
+  const btn = document.getElementById('scratch-test-upload-btn');
+  const status = document.getElementById('scratch-test-upload-status');
+  const checked = validateScratchFiles(input ? input.files : []);
+  if (checked.error) {
+    setUploadStatus(status, checked.error, 'error');
+    return;
+  }
+  if (btn) { btn.disabled = true; btn.textContent = 'Testing upload...'; }
+  setUploadStatus(status, 'Uploading your test files...', '');
+  try {
+    const payload = await scratchFilesPayload(checked.files);
+    const res = await api('/api/test/scratch/test-upload', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    if (res.ok && res.data && res.data.ok !== false) {
+      const count = res.data.uploadedCount != null ? res.data.uploadedCount : checked.files.length;
+      setUploadStatus(status, uploadServerMessage(res.data,
+        'Upload test worked. ' + count + ' file' + (count === 1 ? '' : 's') + ' passed the check. You are ready for contest day.'), 'success');
+    } else {
+      setUploadStatus(status, uploadServerMessage(res.data, 'The upload test did not work. Please check your files and try again.'), 'error');
+    }
+  } catch (e) {
+    setUploadStatus(status, (e && e.message) || 'Could not reach the server. Please try again.', 'error');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Test Your Scratch Paper Upload'; }
+  }
+}
+
+function normalizeScratchUpload(info) {
+  if (!info || typeof info !== 'object') return null;
+  const rawDeadline = info.deadline || info.deadlineAt || info.expiresAt || info.uploadDeadline || null;
+  let deadlineMs = rawDeadline != null ? Date.parse(rawDeadline) : NaN;
+  if (isNaN(deadlineMs) && typeof rawDeadline === 'number') deadlineMs = rawDeadline;
+  const secondsLeft = Number(info.secondsLeft);
+  if (isNaN(deadlineMs) && isFinite(secondsLeft)) deadlineMs = Date.now() + Math.max(0, secondsLeft) * 1000;
+  return {
+    deadline: rawDeadline,
+    deadlineMs: isNaN(deadlineMs) ? null : deadlineMs,
+    secondsLeft: isFinite(secondsLeft) ? secondsLeft : null,
+    status: String(info.status || 'pending'),
+    uploadedCount: info.uploadedCount != null ? info.uploadedCount
+      : (info.fileCount != null ? info.fileCount : null),
+  };
+}
+
+function scratchUploadSecondsLeft(info) {
+  if (!info) return null;
+  if (info.deadlineMs) return Math.max(0, Math.ceil((info.deadlineMs - Date.now()) / 1000));
+  if (info.secondsLeft != null) return Math.max(0, Math.ceil(info.secondsLeft));
+  return null;
+}
+
+function fmtCountdown(totalSeconds) {
+  const s = Math.max(0, Math.round(totalSeconds || 0));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  if (h > 0) return h + ':' + String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+}
+
+function scratchUploadStatusText(info, expired) {
+  const status = String((info && info.status) || '').toLowerCase();
+  if (expired && status !== 'uploaded' && status !== 'received' && status !== 'complete' && status !== 'completed') {
+    return 'The scratch paper upload window has closed.';
+  }
+  if (status === 'uploaded' || status === 'received' || status === 'complete' || status === 'completed') {
+    return 'Your scratch paper upload was received.';
+  }
+  if (status === 'expired' || status === 'closed' || status === 'missed') {
+    return 'The scratch paper upload window has closed.';
+  }
+  if (status === 'pending' || status === 'awaiting-upload' || status === 'awaiting_upload' || status === 'required') {
+    return 'Waiting for your scratch paper upload.';
+  }
+  return 'Status: ' + info.status;
+}
+
+function setScratchUpload(info) {
+  if (info === undefined) return;
+  state.scratchUpload = info ? normalizeScratchUpload(info) : null;
+  state.scratchUploadSignature = '';
+  renderScratchUploadBanner();
+}
+
+function updateScratchCountdown() {
+  const info = state.scratchUpload;
+  const el = document.getElementById('scratch-upload-countdown');
+  if (!info || !el) return;
+  const left = scratchUploadSecondsLeft(info);
+  el.textContent = left == null ? '' : fmtCountdown(left);
+  if (left === 0) renderScratchUploadBanner();
+}
+
+function renderScratchUploadBanner() {
+  const banner = document.getElementById('scratch-upload-banner');
+  if (!banner) return;
+  const info = state.scratchUpload;
+  const testPanel = document.getElementById('portal-test');
+  const mockPanel = document.getElementById('portal-mock-test');
+  const inTest = (testPanel && !testPanel.classList.contains('hidden'))
+    || (mockPanel && !mockPanel.classList.contains('hidden'));
+  if (!info || inTest) {
+    banner.classList.add('hidden');
+    return;
+  }
+  const left = scratchUploadSecondsLeft(info);
+  const expired = left != null && left <= 0;
+  const signature = [info.status, info.uploadedCount, info.deadlineMs, expired].join('|');
+  banner.classList.remove('hidden');
+  if (signature === state.scratchUploadSignature && banner.children.length) {
+    const countdownEl = document.getElementById('scratch-upload-countdown');
+    if (countdownEl && left != null) countdownEl.textContent = fmtCountdown(left);
+    return;
+  }
+  state.scratchUploadSignature = signature;
+  const closed = expired || ['expired', 'closed', 'missed'].indexOf(String(info.status).toLowerCase()) !== -1;
+  const countText = info.uploadedCount != null
+    ? '<p>Files received so far: <strong>' + esc(info.uploadedCount) + '</strong></p>' : '';
+  banner.innerHTML = '<h3>Upload your scratch paper</h3>'
+    + '<p>Prize contenders have 15 minutes after submitting to upload their scratch paper. '
+    + 'This banner stays in your portal if you close the tab and sign back in.</p>'
+    + (left == null ? '' : '<p>Time left to upload: <span class="scratch-countdown" id="scratch-upload-countdown">'
+      + esc(fmtCountdown(left)) + '</span></p>')
+    + '<p id="scratch-upload-status-line">' + esc(scratchUploadStatusText(info, expired)) + '</p>'
+    + countText
+    + '<p>Choose up to 6 images or 1 PDF. Each file must be 5 MB or smaller, and the total must be 12 MB or smaller. '
+    + 'JPG, JPEG, PNG, HEIC, HEIF, and PDF files are accepted. HEIC photos from iPhones and iPads are accepted.</p>'
+    + '<div class="upload-controls">'
+    + '<label class="upload-file-label" for="scratch-upload-files">Choose scratch paper files</label>'
+    + '<input type="file" id="scratch-upload-files" accept=".jpg,.jpeg,.png,.heic,.heif,.pdf" multiple'
+    + (closed ? ' disabled' : '') + '>'
+    + '<button type="button" class="btn" id="scratch-upload-btn"' + (closed ? ' disabled' : '')
+    + '>Upload scratch paper</button>'
+    + '</div>'
+    + '<p class="upload-status" id="scratch-upload-status" role="status" aria-live="polite"></p>';
+  const btn = document.getElementById('scratch-upload-btn');
+  if (btn) btn.addEventListener('click', handleScratchUpload);
+  if (state.scratchUploadTimerId) clearInterval(state.scratchUploadTimerId);
+  state.scratchUploadTimerId = expired ? null : setInterval(updateScratchCountdown, 1000);
+}
+
+async function handleScratchUpload() {
+  const input = document.getElementById('scratch-upload-files');
+  const btn = document.getElementById('scratch-upload-btn');
+  const status = document.getElementById('scratch-upload-status');
+  const checked = validateScratchFiles(input ? input.files : []);
+  if (checked.error) {
+    setUploadStatus(status, checked.error, 'error');
+    return;
+  }
+  if (btn) { btn.disabled = true; btn.textContent = 'Uploading...'; }
+  setUploadStatus(status, 'Uploading your scratch paper...', '');
+  try {
+    const payload = await scratchFilesPayload(checked.files);
+    const res = await api('/api/test/scratch/upload', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    if (res.ok && res.data && res.data.ok !== false) {
+      if (res.data.scratchUpload) setScratchUpload(res.data.scratchUpload);
+      else if (state.scratchUpload) {
+        setScratchUpload({
+          deadline: state.scratchUpload.deadline,
+          secondsLeft: scratchUploadSecondsLeft(state.scratchUpload),
+          status: res.data.status || 'uploaded',
+          uploadedCount: res.data.uploadedCount != null ? res.data.uploadedCount : checked.files.length,
+        });
+      }
+      const nextStatus = document.getElementById('scratch-upload-status');
+      setUploadStatus(nextStatus, uploadServerMessage(res.data,
+        'Scratch paper uploaded. Thank you.'), 'success');
+      const nextInput = document.getElementById('scratch-upload-files');
+      if (nextInput) nextInput.value = '';
+    } else {
+      if (res.data && res.data.scratchUpload) setScratchUpload(res.data.scratchUpload);
+      const nextStatus = document.getElementById('scratch-upload-status') || status;
+      setUploadStatus(nextStatus, uploadServerMessage(res.data,
+        'The upload did not work. Please check your files and try again before the countdown ends.'), 'error');
+    }
+  } catch (e) {
+    setUploadStatus(status, (e && e.message) || 'Could not reach the server. Please try again before the countdown ends.', 'error');
+  } finally {
+    const nextBtn = document.getElementById('scratch-upload-btn');
+    if (nextBtn && scratchUploadSecondsLeft(state.scratchUpload) !== 0) {
+      nextBtn.disabled = false;
+      nextBtn.textContent = 'Upload scratch paper';
+    }
+  }
+}
 
 function mockBackupKey(id) { return 'ptm-mock-backup-' + id; }
 function scratchKey(kind, sessionId, problemNumber) { return 'ptm-scratch-' + kind + '-' + sessionId + '-' + problemNumber; }
@@ -89,12 +622,14 @@ function writeTestBackup(kind) {
       if (!state.mockTest) return;
       window.localStorage.setItem(mockBackupKey(state.mockTest.mockTestId), JSON.stringify({
         sessionId: state.mockTest.sessionId, answers: state.mockTest.answers,
+        problemTimes: problemTimesPayload('mock'),
         questionIndex: state.mockTestIndex, flags: state.mockFlags, savedAt: new Date().toISOString(),
       }));
     } else {
       if (!state.test) return;
       window.localStorage.setItem(TEST_BACKUP_KEY, JSON.stringify({
         sessionId: state.test.sessionId, answers: state.test.answers,
+        problemTimes: problemTimesPayload('contest'),
         questionIndex: state.testIndex, flags: state.testFlags, savedAt: new Date().toISOString(),
       }));
     }
@@ -125,6 +660,15 @@ async function mergeBackupAfterStart(kind) {
   let hasMissing = false;
   Object.keys(backup.answers || {}).forEach((k) => {
     if (t.answers[k] == null && backup.answers[k] != null) { missing[k] = backup.answers[k]; hasMissing = true; }
+    else if (t.answers[k] != null && backup.answers[k] === null) { missing[k] = null; hasMissing = true; }
+  });
+  const backupTimes = normalizeProblemTimes(backup.problemTimes);
+  let timesMerged = false;
+  Object.keys(backupTimes).forEach((k) => {
+    if (backupTimes[k] > (Number(problemTiming[kind].times[k]) || 0)) {
+      problemTiming[kind].times[k] = backupTimes[k];
+      timesMerged = true;
+    }
   });
   const flags = isMock ? state.mockFlags : state.testFlags;
   let flagsMerged = false;
@@ -132,7 +676,7 @@ async function mergeBackupAfterStart(kind) {
     if (backup.flags[k] === true && !flags[k]) { flags[k] = true; flagsMerged = true; }
   });
   if (hasMissing) Object.assign(t.answers, missing);
-  if (hasMissing || flagsMerged) {
+  if (hasMissing || flagsMerged || timesMerged) {
     saveAnswers(kind);
     if (isMock) { renderMockQuestion(); updateMockAnsweredCount(); }
     else { renderQuestion(); updateAnsweredCount(); }
@@ -178,6 +722,7 @@ async function attemptSave(kind, seq) {
       body: JSON.stringify({
         answers: t.answers,
         flags: flagsBody(t.problems, isMock ? state.mockFlags : state.testFlags),
+        problemTimes: problemTimesPayload(kind),
       }),
     });
   } catch (e) { res = null; }
@@ -186,7 +731,7 @@ async function attemptSave(kind, seq) {
     // The server auto-submitted at expiry; show the result, do not retry.
     s.pending = false;
     if (isMock) showMockResult(res.data);
-    else showResult({ score: res.data.score, total: 15, elapsedSeconds: res.data.elapsedSeconds, prizeDisqualified: res.data.prizeDisqualified, report: res.data.report });
+    else showResult({ score: res.data.score, total: res.data.total || 15, elapsedSeconds: res.data.elapsedSeconds, prizeDisqualified: res.data.prizeDisqualified, report: res.data.report, counts: res.data.counts, correctCount: res.data.correctCount, wrongCount: res.data.wrongCount, blankCount: res.data.blankCount, scratchUpload: res.data.scratchUpload });
     return;
   }
   if (res && res.ok && res.data && res.data.ok) {
@@ -278,13 +823,15 @@ function updateResumeButtons() {
     }
   }
 }
+/* Resume is separate from starting a new test, so it does not require
+   the pretest checklist again. */
 async function handleResumeTest() {
   const btn = $('#resume-test-btn');
   if (btn) { btn.disabled = true; btn.textContent = 'Resuming…'; }
   try {
     const { data } = await api('/api/test/start', { method: 'POST', body: JSON.stringify({}) });
     if (data && data.submitted) {
-      showResult({ score: data.score, total: 15, elapsedSeconds: data.elapsedSeconds, prizeDisqualified: data.prizeDisqualified, report: data.report });
+      showResult({ score: data.score, total: data.total || 15, elapsedSeconds: data.elapsedSeconds, prizeDisqualified: data.prizeDisqualified, report: data.report, counts: data.counts, correctCount: data.correctCount, wrongCount: data.wrongCount, blankCount: data.blankCount, scratchUpload: data.scratchUpload });
       return;
     }
     if (data && data.problems && data.problems.length) { beginTest(data); return; }
@@ -748,8 +1295,10 @@ async function loadSettings() {
     const res = await api('/api/settings');
     data = res.data;
   } catch (e) { return; } // backend unreachable; loading placeholders stay
-  if (!data || !data.contestDate) return;
+  if (!data) return;
   state.settings = data;
+  renderPinnedAnnouncement(data);
+  if (!data.contestDate) return;
 
   const topChip = $('#top-chip');
   if (topChip) topChip.textContent = 'Next contest · ' + fmtLong(data.contestDate);
@@ -786,7 +1335,7 @@ function startCountdown() {
       $('#cd-hours').textContent = '00';
       $('#cd-mins').textContent = '00';
       $('#cd-secs').textContent = '00';
-      note.textContent = 'Contest day: the test is open until 11:59 PM CT';
+      note.textContent = 'Contest day: you may start between 2:00 PM and 4:00 PM CT';
       note.classList.add('open');
       chip.classList.add('live');
       return;
@@ -802,7 +1351,7 @@ function startCountdown() {
     $('#cd-hours').textContent = String(hours).padStart(2, '0');
     $('#cd-mins').textContent = String(mins).padStart(2, '0');
     $('#cd-secs').textContent = String(secs).padStart(2, '0');
-    note.textContent = 'until the next contest · ' + fmtLong(state.settings.contestDate) + ' · open 12:00 AM to 11:59 PM CT';
+    note.textContent = 'until the next contest · ' + fmtLong(state.settings.contestDate) + ' · start between 2:00 PM and 4:00 PM CT';
   }
   tick();
   if (countdownTimerId) clearInterval(countdownTimerId);
@@ -1078,6 +1627,8 @@ function goToSignIn() {
 }
 
 function portalShowLogin() {
+  const banner = $('#scratch-upload-banner');
+  if (banner) banner.classList.add('hidden');
   $('#portal-login').classList.remove('hidden');
   $('#portal-main').classList.add('hidden');
   $('#portal-rules').classList.add('hidden');
@@ -1097,6 +1648,7 @@ function portalShowRules() {
   $('#portal-mock-test').classList.add('hidden');
   $('#portal-mock-result').classList.add('hidden');
   $('#portal-mocks').classList.remove('hidden');
+  renderScratchUploadBanner();
   updatePortalOpensNotice();
   updatePortalNotices();
   updateResumeButtons();
@@ -1167,30 +1719,41 @@ function updatePortalOpensNotice() {
     notice.classList.add('hidden');
     return;
   }
-  notice.innerHTML = '<strong>The test opens on ' + esc(fmtLong(state.settings.contestDate)) + '.</strong> '
-    + 'The test is open 12:00 AM to 11:59 PM CT on contest day. You can sign in and read the rules ahead of time, the Start test button will work on contest day.';
+  notice.innerHTML = '<strong>The contest is on ' + esc(fmtLong(state.settings.contestDate)) + '.</strong> '
+    + 'You may start between 2:00 PM and 4:00 PM CT on contest day. Sign in early, finish the pretest checklist, and test your scratch paper upload before the start window opens.';
   notice.classList.remove('hidden');
+}
+
+function pretestChecklistComplete() {
+  const paper = $('#paper-ready');
+  const alone = $('#alone-agree');
+  const rules = $('#rules-agree');
+  return !!((!paper || paper.checked) && (!alone || alone.checked) && rules && rules.checked);
 }
 
 function updateStartButton() {
   const btn = $('#start-test-btn');
   const agreeEl = $('#rules-agree');
   if (!btn || !agreeEl) return;
-  const agreed = agreeEl.checked;
+  const agreed = pretestChecklistComplete();
   const open = !!(state.settings && state.settings.testOpen);
   const registered = !!(state.portalStudent && state.portalStudent.registeredForContest);
   const confirmed = !!(state.portalStudent && state.portalStudent.parentEmailConfirmed);
   btn.disabled = !(agreed && open && registered && confirmed);
   btn.textContent = !registered ? 'Register for this contest first'
     : !confirmed ? 'Start test (waiting for parent email confirmation)'
-    : open ? 'Start test' : 'Start test (opens on contest day)';
+    : !agreed ? 'Complete the pretest checklist to start'
+    : open ? 'Start test' : 'Start test (start window is 2:00 PM to 4:00 PM CT)';
 }
 
 function showResult(result) {
+  result = result || {};
+  stopProblemTiming('contest');
   stopTestTimer();
   stopTestHeartbeat();
   detachAntiCheat();
   state.testActive = false;
+  if (result.scratchUpload !== undefined) setScratchUpload(result.scratchUpload);
   $('#portal-rules').classList.add('hidden');
   $('#portal-test').classList.add('hidden');
   $('#portal-mock-test').classList.add('hidden');
@@ -1200,13 +1763,17 @@ function showResult(result) {
   $('#portal-login').classList.add('hidden');
   const score = result.score != null ? result.score : 0;
   const total = result.total || 15;
-  $('#result-score').textContent = score;
-  $('#result-score').parentElement.innerHTML = '<span id="result-score">' + score + '</span><small> / ' + total + '</small>';
+  const heading = $('#result-heading');
+  if (heading) heading.textContent = 'Test Submitted!';
+  $('#result-score').parentElement.innerHTML = '<span id="result-score">' + esc(formatPoints(score))
+    + '</span><small> points / ' + esc(total) + '</small>';
+  renderResultCounts('result-counts', result);
   $('#result-time').textContent = fmtMMSS(result.elapsedSeconds || 0);
   const dq = !!(result.prizeDisqualified);
   $('#result-noprizes').classList.toggle('hidden', !dq);
   $('#result-ok').classList.toggle('hidden', dq);
   renderReportOffer($('#result-report'), result.report);
+  renderScratchUploadBanner();
   $('#portal-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
   loadMyFlags();
   loadContestReview();
@@ -1324,7 +1891,7 @@ async function handlePortalLogin(event) {
     $('#portal-password').focus();
     return;
   }
-  enterPortal(data.student, data.test);
+  enterPortal(data.student, data.test, data.scratchUpload);
 }
 
 /* Shared login-state switch, used on every page: record the student,
@@ -1332,9 +1899,13 @@ async function handlePortalLogin(event) {
    It touches no portal-only markup, so it is safe to call on pages
    with no portal on them at all. The portal-only panels are handled
    by enterPortal below, never here. */
-function setLoggedInStudent(student, test) {
+function setLoggedInStudent(student, test, scratchUpload) {
   state.portalStudent = student || null;
   state.portalTest = test || null;
+  const uploadInfo = scratchUpload !== undefined ? scratchUpload
+    : (test && test.scratchUpload !== undefined ? test.scratchUpload
+      : (student && student.scratchUpload !== undefined ? student.scratchUpload : undefined));
+  if (uploadInfo !== undefined) setScratchUpload(uploadInfo);
   updateLandingAuthState();
   loadMyMocks();
   loadMyShop();
@@ -1343,8 +1914,8 @@ function setLoggedInStudent(student, test) {
   loadXpProfile();
 }
 
-function enterPortal(student, test) {
-  setLoggedInStudent(student, test);
+function enterPortal(student, test, scratchUpload) {
+  setLoggedInStudent(student, test, scratchUpload);
   if (!student) return;
   const welcome = $('#portal-welcome');
   if (welcome) welcome.textContent = 'Welcome, ' + student.studentName;
@@ -1354,7 +1925,7 @@ function enterPortal(student, test) {
     line.textContent = 'Grade ' + student.grade + (divLabel ? ' · ' + divLabel : '') + ' · @' + student.username;
   }
   if (test && (test.status === 'submitted' || test.status === 'complete' || test.score != null)) {
-    showResult({ score: test.score, total: 15, elapsedSeconds: test.elapsedSeconds, prizeDisqualified: test.prizeDisqualified, report: test.report });
+    showResult({ score: test.score, total: test.total || 15, elapsedSeconds: test.elapsedSeconds, prizeDisqualified: test.prizeDisqualified, report: test.report, counts: test.counts, correctCount: test.correctCount, wrongCount: test.wrongCount, blankCount: test.blankCount, scratchUpload: scratchUpload !== undefined ? scratchUpload : test.scratchUpload });
     return;
   }
   if (test && test.prizeDisqualified) state.disqualified = true;
@@ -1370,8 +1941,8 @@ async function restorePortalSession() {
          signed-in state. The old code returned early on pages with no
          portal markup, so a signed-in student on the Mock Tests page
          always saw "Sign in to buy" and no buy button ever appeared. */
-      if ($('#portal-main')) enterPortal(data.student, data.test || null);
-      else setLoggedInStudent(data.student, data.test || null);
+      if ($('#portal-main')) enterPortal(data.student, data.test || null, data.scratchUpload);
+      else setLoggedInStudent(data.student, data.test || null, data.scratchUpload);
     }
   } catch (e) { /* not signed in */ }
 }
@@ -1384,6 +1955,11 @@ async function handlePortalLogout() {
   state.testActive = false;
   state.mockTest = null;
   state.mockSubmitted = false;
+  stopProblemTiming('contest', false);
+  stopProblemTiming('mock', false);
+  if (state.scratchUploadTimerId) { clearInterval(state.scratchUploadTimerId); state.scratchUploadTimerId = null; }
+  state.scratchUpload = null;
+  state.scratchUploadSignature = '';
   stopTestTimer();
   stopMockTimer();
   stopTestHeartbeat();
@@ -1410,6 +1986,16 @@ async function handleStartTest() {
   const errBox = $('#start-test-error');
   errBox.textContent = '';
   errBox.classList.remove('show');
+  if (!$('#paper-ready') || !$('#paper-ready').checked) {
+    errBox.textContent = 'Please check the box confirming you have blank paper and a pen/pencil ready.';
+    errBox.classList.add('show');
+    return;
+  }
+  if (!$('#alone-agree') || !$('#alone-agree').checked) {
+    errBox.textContent = 'Please check the box confirming you will work completely alone without devices, calculators, or help.';
+    errBox.classList.add('show');
+    return;
+  }
   if (!$('#rules-agree').checked) {
     errBox.textContent = 'Please read the rules and check the box to agree before starting.';
     errBox.classList.add('show');
@@ -1419,14 +2005,17 @@ async function handleStartTest() {
   btn.disabled = true;
   btn.textContent = 'Starting…';
   try {
-    const { status, data } = await api('/api/test/start', { method: 'POST', body: JSON.stringify({}) });
+    const { status, data } = await api('/api/test/start', {
+      method: 'POST',
+      body: JSON.stringify({ paperReady: true, aloneAgreement: true, rulesAgreement: true }),
+    });
     if (status === 403 || (data && data.error)) {
       if (data.error === 'not-registered') {
         errBox.textContent = 'You are not registered for this contest yet. Use the "Register for this contest" button above.';
       } else if (data.error === 'email-not-confirmed') {
         errBox.textContent = 'Your parent has not confirmed their email yet. Ask them to click the confirmation link we emailed them (or resend it from above).';
       } else if (data.error === 'locked') {
-        errBox.textContent = 'The test is locked. It opens on ' + fmtLong(data.contestDate || (state.settings && state.settings.contestDate)) + ', open 12:00 AM to 11:59 PM CT.';
+        errBox.textContent = 'The test is locked. On ' + fmtLong(data.contestDate || (state.settings && state.settings.contestDate)) + ', you may start between 2:00 PM and 4:00 PM CT.';
       } else {
         errBox.textContent = 'The test could not be started. Please try again.';
       }
@@ -1436,7 +2025,7 @@ async function handleStartTest() {
       return;
     }
     if (data.submitted) {
-      showResult({ score: data.score, total: 15, elapsedSeconds: data.elapsedSeconds, prizeDisqualified: data.prizeDisqualified, report: data.report });
+      showResult({ score: data.score, total: data.total || 15, elapsedSeconds: data.elapsedSeconds, prizeDisqualified: data.prizeDisqualified, report: data.report, counts: data.counts, correctCount: data.correctCount, wrongCount: data.wrongCount, blankCount: data.blankCount, scratchUpload: data.scratchUpload });
       return;
     }
     if (!data.problems || !data.problems.length) {
@@ -1475,10 +2064,12 @@ function beginTest(data) {
     });
   }
   syncClock(data.serverNow);
+  initProblemTimes('contest', data.problemTimes, sameSession ? backup : null);
   state.testIndex = sameSession
     ? Math.max(0, Math.min(Number(backup.questionIndex) || 0, state.test.problems.length - 1))
     : 0;
   state.testSubmitted = false;
+  ensureWatermark('contest', data);
   state.disqualified = !!data.prizeDisqualified;
   $('#cheat-banner').classList.toggle('hidden', !state.disqualified);
   $('#submit-confirm').classList.add('hidden');
@@ -1487,12 +2078,15 @@ function beginTest(data) {
   $('#portal-rules').classList.add('hidden');
   $('#portal-result').classList.add('hidden');
   $('#portal-test').classList.remove('hidden');
+  renderScratchUploadBanner();
 
   renderQuestionNav();
   renderQuestion();
   updateAnsweredCount();
   attachAntiCheat();
   state.testActive = true;
+  problemTiming.contest.lastMs = Date.now();
+  startProblemTiming('contest');
   startTestTimer();
   startTestHeartbeat();
   seedScratchCache('contest', data.scratch, data.sessionId);
@@ -1551,6 +2145,7 @@ function updateAnsweredCount() {
 function renderQuestion() {
   const p = state.test.problems[state.testIndex];
   if (!p) return;
+  noteProblemView('contest', p);
   // Swap the visible scratch pad to this question's own pad.
   scratchSwitchTo('contest');
   $('#q-num').textContent = 'Question ' + p.number + ' of ' + state.test.problems.length;
@@ -1562,15 +2157,26 @@ function renderQuestion() {
   if (p.diagram) { dgImg.src = p.diagram; dg.hidden = false; } else { dg.hidden = true; dgImg.removeAttribute('src'); }
   const box = $('#q-options');
   box.innerHTML = '';
-  const keys = ['A', 'B', 'C', 'D'];
   (p.options || []).forEach((opt, i) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'opt' + (state.test.answers[p.id] === opt ? ' selected' : '');
-    b.innerHTML = '<span class="opt-key">' + keys[i] + '</span>' + esc(opt);
+    b.innerHTML = '<span class="opt-key">' + choiceLabel(i) + '</span>' + esc(opt);
     b.addEventListener('click', () => selectOption(p, opt));
     box.appendChild(b);
   });
+  const clearBtn = document.createElement('button');
+  clearBtn.type = 'button';
+  clearBtn.className = 'btn ghost small clear-selection-btn';
+  clearBtn.textContent = 'Clear Selection (Leave Blank)';
+  clearBtn.addEventListener('click', () => clearOption(p));
+  box.appendChild(clearBtn);
+  const blankNote = document.createElement('p');
+  blankNote.className = 'blank-answer-note';
+  blankNote.textContent = state.test.answers[p.id] == null
+    ? 'This question is blank right now, worth +0.25 points.'
+    : 'Clearing this selection leaves the question blank for +0.25 points.';
+  box.appendChild(blankNote);
   $('#prev-q-btn').disabled = state.testIndex === 0;
   $('#next-q-btn').disabled = state.testIndex === state.test.problems.length - 1;
   updateNavState();
@@ -1584,9 +2190,18 @@ async function selectOption(problem, option) {
   saveAnswers('contest');
 }
 
+function clearOption(problem) {
+  state.test.answers[problem.id] = null;
+  renderQuestion();
+  updateAnsweredCount();
+  saveAnswers('contest');
+}
+
 async function submitTest(auto) {
   if (!state.test || state.testSubmitted) return;
+  tickProblemTime('contest');
   state.testSubmitted = true;
+  stopProblemTiming('contest', false);
   stopTestTimer();
   // Save the current question's scratch work first, so the last pad
   // drawn on is in the review too. The server copy is kept after
@@ -1595,7 +2210,11 @@ async function submitTest(auto) {
   try {
     const { data } = await api('/api/test/submit', {
       method: 'POST',
-      body: JSON.stringify({ answers: state.test.answers }),
+      body: JSON.stringify({
+        answers: state.test.answers,
+        flags: flagsBody(state.test.problems, state.testFlags),
+        problemTimes: problemTimesPayload('contest'),
+      }),
     });
     stopTestHeartbeat();
     cancelSave('contest');
@@ -1607,9 +2226,15 @@ async function submitTest(auto) {
       elapsedSeconds: data.elapsedSeconds,
       prizeDisqualified: data.prizeDisqualified,
       report: data.report,
+      counts: data.counts,
+      correctCount: data.correctCount,
+      wrongCount: data.wrongCount,
+      blankCount: data.blankCount,
+      scratchUpload: data.scratchUpload,
     });
   } catch (e) {
     state.testSubmitted = false;
+    startProblemTiming('contest');
     if (!auto) {
       const errBox = $('#start-test-error');
       errBox.textContent = '';
@@ -2068,7 +2693,7 @@ async function loadMyMocks() {
     tests.forEach((t) => {
       const row = document.createElement('div');
       row.className = 'mock-owned-row';
-      const last = t.lastScore != null ? ('Last score: <strong>' + t.lastScore + ' / 15</strong>') : 'Not taken yet';
+      const last = t.lastScore != null ? ('Last score: <strong>' + formatPoints(t.lastScore) + ' points / 15</strong>') : 'Not taken yet';
       const expiry = mockExpiryText(t, bundleExpiries);
       const vLabel = t.versionLabel ? esc(t.versionLabel) : '';
       const history = (t.history || []);
@@ -2086,7 +2711,7 @@ async function loadMyMocks() {
               const reportBtn = (a.reportKey && a.reportOwned)
                 ? ' <a class="btn small" href="/score-report.html?report=' + encodeURIComponent(a.reportKey) + '">Score report</a>'
                 : '';
-              return '<li class="attempt-row"><span>' + esc(when) + ' · <strong>' + a.score + ' / 15</strong> · ' + fmtMMSS(a.elapsedSeconds || 0) + '</span>' + reviewBtn + reportBtn + '<div class="attempt-review" hidden></div></li>';
+              return '<li class="attempt-row"><span>' + esc(when) + ' · <strong>' + formatPoints(a.score) + ' points / 15</strong> · ' + fmtMMSS(a.elapsedSeconds || 0) + '</span>' + reviewBtn + reportBtn + '<div class="attempt-review" hidden></div></li>';
             }).join('')
           + '</ul></details>'
         : '';
@@ -2131,7 +2756,7 @@ function reviewItemHtml(r) {
   // The result page sends a correct flag; the past-attempt endpoint sends
   // only yourAnswer and correctAnswer, so derive it when the flag is absent.
   const isCorrect = r.correct != null ? !!r.correct : (r.yourAnswer != null && r.yourAnswer === r.correctAnswer);
-  const verdict = isCorrect ? 'Correct' : (r.yourAnswer == null ? 'Unanswered' : 'Incorrect');
+  const verdict = isCorrect ? 'Correct' : (r.yourAnswer == null ? 'Blank (+0.25 points)' : 'Incorrect');
   const cls = 'review-item ' + (isCorrect ? 'correct' : (r.yourAnswer == null ? 'unanswered' : 'wrong'));
   const missedTag = isCorrect ? '' : ' <span class="review-tag missed">Missed</span>';
   const optsHtml = (r.options || []).map((o, i) => {
@@ -2144,7 +2769,7 @@ function reviewItemHtml(r) {
     if (isCorrect && isYours) tag = ' <span class="review-tag">Your answer · Correct</span>';
     else if (isCorrect) tag = ' <span class="review-tag">Correct answer</span>';
     else if (isYours) tag = ' <span class="review-tag yours">Your answer</span>';
-    return '<div class="' + optCls + '"><span class="opt-key">' + 'ABCD'[i] + '</span>' + esc(o) + tag + '</div>';
+    return '<div class="' + optCls + '"><span class="opt-key">' + choiceLabel(i) + '</span>' + esc(o) + tag + '</div>';
   }).join('');
   const topicTag = r.topic ? ' <span class="review-tag q-topic-tag">' + esc(r.topic) + '</span>' : '';
   // The student's own scratch work for this question, saved during
@@ -2175,7 +2800,7 @@ function renderAttemptReview(data) {
     const d = attempt.submittedAt ? new Date(String(attempt.submittedAt).replace(' ', 'T')) : null;
     const when = (d && !isNaN(d)) ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : esc(attempt.submittedAt || '');
     html += '<p class="muted small">Attempt on ' + esc(when)
-      + (attempt.score != null ? ' · Score <strong>' + attempt.score + ' / 15</strong>' : '')
+      + (attempt.score != null ? ' · Score <strong>' + formatPoints(attempt.score) + ' points / 15</strong>' : '')
       + (attempt.elapsedSeconds != null ? ' · ' + fmtMMSS(attempt.elapsedSeconds) : '') + '</p>';
   }
   if (!problems.length) return html + '<p class="muted small">No questions in this review.</p>';
@@ -2286,10 +2911,12 @@ function beginMockTest(data, opts) {
     });
   }
   syncClock(data.serverNow);
+  initProblemTimes('mock', data.problemTimes, sameSession ? backup : null);
   state.mockTestIndex = sameSession
     ? Math.max(0, Math.min(Number(backup.questionIndex) || 0, state.mockTest.problems.length - 1))
     : 0;
   state.mockSubmitted = false;
+  ensureWatermark('mock', data);
   $('#mock-submit-confirm').classList.add('hidden');
   $('#mock-submit-test-btn').classList.remove('hidden');
   $('#portal-rules').classList.add('hidden');
@@ -2300,9 +2927,12 @@ function beginMockTest(data, opts) {
   $('#portal-mock-test').classList.remove('hidden');
   $('#portal-main').classList.remove('hidden');
   $('#portal-login').classList.add('hidden');
+  renderScratchUploadBanner();
   renderMockNav();
   renderMockQuestion();
   updateMockAnsweredCount();
+  problemTiming.mock.lastMs = Date.now();
+  startProblemTiming('mock');
   startMockTimer();
   startMockHeartbeat();
   seedScratchCache('mock', data.scratch, data.sessionId);
@@ -2427,6 +3057,7 @@ function syncMockHintEls() {
 function renderMockQuestion() {
   const p = state.mockTest.problems[state.mockTestIndex];
   if (!p) return;
+  noteProblemView('mock', p);
   // Swap the visible scratch pad to this question's own pad.
   scratchSwitchTo('mock');
   $('#mock-q-num').textContent = 'Question ' + p.number + ' of ' + state.mockTest.problems.length;
@@ -2438,15 +3069,26 @@ function renderMockQuestion() {
   if (p.diagram) { dgImg.src = p.diagram; dg.hidden = false; } else { dg.hidden = true; dgImg.removeAttribute('src'); }
   const box = $('#mock-q-options');
   box.innerHTML = '';
-  const keys = ['A', 'B', 'C', 'D'];
   (p.options || []).forEach((opt, i) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'opt' + (state.mockTest.answers[p.id] === opt ? ' selected' : '');
-    b.innerHTML = '<span class="opt-key">' + keys[i] + '</span>' + esc(opt);
+    b.innerHTML = '<span class="opt-key">' + choiceLabel(i) + '</span>' + esc(opt);
     b.addEventListener('click', () => selectMockOption(p, opt));
     box.appendChild(b);
   });
+  const clearBtn = document.createElement('button');
+  clearBtn.type = 'button';
+  clearBtn.className = 'btn ghost small clear-selection-btn';
+  clearBtn.textContent = 'Clear Selection (Leave Blank)';
+  clearBtn.addEventListener('click', () => clearMockOption(p));
+  box.appendChild(clearBtn);
+  const blankNote = document.createElement('p');
+  blankNote.className = 'blank-answer-note';
+  blankNote.textContent = state.mockTest.answers[p.id] == null
+    ? 'This question is blank right now, worth +0.25 points.'
+    : 'Clearing this selection leaves the question blank for +0.25 points.';
+  box.appendChild(blankNote);
   $('#mock-prev-q-btn').disabled = state.mockTestIndex === 0;
   $('#mock-next-q-btn').disabled = state.mockTestIndex === state.mockTest.problems.length - 1;
   updateMockNavState();
@@ -2461,9 +3103,18 @@ async function selectMockOption(problem, option) {
   saveAnswers('mock');
 }
 
+function clearMockOption(problem) {
+  state.mockTest.answers[problem.id] = null;
+  renderMockQuestion();
+  updateMockAnsweredCount();
+  saveAnswers('mock');
+}
+
 async function submitMockTest(auto) {
   if (!state.mockTest || state.mockSubmitted) return;
+  tickProblemTime('mock');
   state.mockSubmitted = true;
+  stopProblemTiming('mock', false);
   stopMockTimer();
   // Save the current question's scratch work first, so the last pad
   // drawn on is in the review too. The server copy is kept after
@@ -2472,7 +3123,11 @@ async function submitMockTest(auto) {
   try {
     const { data } = await api('/api/mock-tests/' + encodeURIComponent(state.mockTest.mockTestId) + '/submit', {
       method: 'POST',
-      body: JSON.stringify({ answers: state.mockTest.answers }),
+      body: JSON.stringify({
+        answers: state.mockTest.answers,
+        flags: flagsBody(state.mockTest.problems, state.mockFlags),
+        problemTimes: problemTimesPayload('mock'),
+      }),
     });
     stopMockHeartbeat();
     cancelSave('mock');
@@ -2481,6 +3136,7 @@ async function submitMockTest(auto) {
     showMockResult(data);
   } catch (e) {
     state.mockSubmitted = false;
+    startProblemTiming('mock');
     if (auto) { /* timer hit zero; retry once after a short delay */
       setTimeout(() => { state.mockSubmitted = false; submitMockTest(true); }, 2000);
     }
@@ -2488,6 +3144,8 @@ async function submitMockTest(auto) {
 }
 
 function showMockResult(data) {
+  data = data || {};
+  stopProblemTiming('mock');
   stopMockTimer();
   stopMockHeartbeat();
   state.mockSubmitted = true;
@@ -2501,12 +3159,16 @@ function showMockResult(data) {
   $('#portal-login').classList.add('hidden');
   const title = (state.mockTest && state.mockTest.title) || (data && data.mockTestId) || '';
   $('#mock-result-title').textContent = 'Your mock test result' + (title ? ': ' + title : '');
-  $('#mock-result-score').textContent = data.score != null ? data.score : 0;
+  $('#mock-result-score').parentElement.innerHTML = '<span id="mock-result-score">'
+    + esc(formatPoints(data.score != null ? data.score : 0))
+    + '</span><small> points / ' + esc(data.total || 15) + '</small>';
+  renderResultCounts('mock-result-counts', data);
   $('#mock-result-time').textContent = fmtMMSS(data.elapsedSeconds || 0);
   $('#mock-result-attempts').textContent = data.attempts != null ? data.attempts : '0';
   renderReportOffer($('#mock-result-report'), data.report);
   const review = $('#mock-review');
   review.innerHTML = (data.review || []).map(reviewItemHtml).join('');
+  renderScratchUploadBanner();
   loadMyMocks();
   $('#portal-mock-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -2537,7 +3199,7 @@ async function loadPublicStandings() {
         + div.entries.filter((r) => !r.place || r.place <= 3).map((r) => '<tr><td>' + esc(r.place) + '</td>'
           + '<td>@' + esc(r.username || '') + '</td>'
           + '<td>' + esc(r.grade) + '</td>'
-          + '<td>' + esc(r.score != null ? r.score : 'Not scored') + ' / 15</td></tr>').join('')
+          + '<td>' + esc(r.score != null ? formatPoints(r.score) + ' points' : 'Not scored') + ' / 15</td></tr>').join('')
         + '</tbody></table>';
       wrap.appendChild(scroll);
     });
@@ -2860,7 +3522,7 @@ async function openOrganizer() {
 
 function switchOrgTab(name) {
   $$('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
-  ['roster', 'problems', 'integrity', 'standings', 'results', 'settings', 'rewards', 'prize-funding'].forEach((t) => {
+  ['roster', 'problems', 'integrity', 'standings', 'results', 'scratch-raffle', 'settings', 'rewards', 'prize-funding'].forEach((t) => {
     $('#tab-' + t).classList.toggle('hidden', t !== name);
   });
   if (name === 'roster') loadRoster();
@@ -2868,6 +3530,7 @@ function switchOrgTab(name) {
   if (name === 'integrity') loadCheatLog();
   if (name === 'standings') loadStandings();
   if (name === 'results') loadResults();
+  if (name === 'scratch-raffle') loadScratchRaffle();
   if (name === 'settings') loadOrgSettings();
   if (name === 'rewards') xpRewardsShowGrant(false);
   if (name === 'prize-funding') loadPrizeFunding();
@@ -3218,7 +3881,10 @@ function buildProblemSlots() {
     const slot = document.createElement('div');
     slot.className = 'problem-slot';
     slot.dataset.number = n;
-    const opts = (p.options && p.options.length === 4) ? p.options : ['', '', '', ''];
+    const savedOpts = Array.isArray(p.options) ? p.options.slice() : [];
+    while (savedOpts.length < 5) savedOpts.push('');
+    if (savedOpts.length > 5) savedOpts.length = 5;
+    const opts = savedOpts;
     const correct = p.correctAnswer || '';
     const correctIdx = opts.indexOf(correct);
     slot.innerHTML = '<div class="slot-head"><strong>Question ' + n + '</strong>'
@@ -3226,10 +3892,10 @@ function buildProblemSlots() {
       + '<div class="field" style="margin-bottom:0"><label>Prompt</label>'
       + '<textarea class="slot-prompt" placeholder="Question ' + n + ' prompt">' + esc(p.prompt || '') + '</textarea></div>'
       + '<div class="opt-grid">' + opts.map((o, i) =>
-        '<div><label class="small muted">Option ' + 'ABCD'[i] + '</label><input type="text" class="slot-opt" data-i="' + i + '" value="' + esc(o) + '" placeholder="Option ' + 'ABCD'[i] + '"></div>').join('') + '</div>'
+        '<div><label class="small muted">Option ' + 'ABCDE'[i] + '</label><input type="text" class="slot-opt" data-i="' + i + '" value="' + esc(o) + '" placeholder="Option ' + 'ABCDE'[i] + '"></div>').join('') + '</div>'
       + '<div class="correct-row"><label>Correct answer</label>'
       + '<select class="slot-correct"><option value="">Choose</option>'
-      + [0, 1, 2, 3].map((i) => '<option value="' + i + '"' + (correctIdx === i ? ' selected' : '') + '>Option ' + 'ABCD'[i] + '</option>').join('')
+      + [0, 1, 2, 3, 4].map((i) => '<option value="' + i + '"' + (correctIdx === i ? ' selected' : '') + '>Option ' + 'ABCDE'[i] + '</option>').join('')
       + '</select></div>'
       + '<div class="field" style="margin-bottom:0"><label>Figure (optional image path, e.g. /diagrams/set1-q2-grid-5x5.png)</label>'
       + '<input type="text" class="slot-diagram" value="' + esc(p.diagram || '') + '" placeholder="/diagrams/..."></div>';
@@ -3285,7 +3951,7 @@ async function saveProblems() {
     });
   });
   if (badSlot != null) {
-    errBox.textContent = 'Question ' + badSlot + ' is incomplete. Every saved question needs a prompt, all four options, and a correct answer.';
+    errBox.textContent = 'Question ' + badSlot + ' is incomplete. Every saved question needs a prompt, all five options, and a correct answer.';
     errBox.classList.add('show');
     return;
   }
@@ -3447,6 +4113,56 @@ async function loadCheatLog() {
 }
 
 /* Standings */
+
+async function loadScratchRaffle() {
+  const scratchWrap = $('#scratch-review-body');
+  const raffleWrap = $('#raffle-body');
+  if (!scratchWrap || !raffleWrap) return;
+  try {
+    const [{ data }, { data: raffle }] = await Promise.all([api('/api/organizer/scratch'), api('/api/organizer/raffle')]);
+    const queue = (data && data.queue) || [];
+    scratchWrap.innerHTML = queue.length ? queue.map((r) => {
+      const times = Object.entries(r.problemTimes || {}).map(([n, s]) => 'Q' + n + ' ' + s + 's').join(', ');
+      const files = (r.files || []).map((f) => '<a href="/api/organizer/scratch/file/' + f.id + '">' + esc(f.fileName) + '</a> (' + esc(f.mimeType) + ', ' + Math.ceil((f.byteSize || 0) / 1024) + ' KB)').join('<br>');
+      return '<div class="settings-row"><p><strong>' + esc(r.studentName || r.username) + '</strong> @' + esc(r.username) + ' · Grade ' + esc(r.grade) + ' · Score ' + esc(r.score) + ' / 15 · Correct ' + esc(r.correctCount) + ', wrong ' + esc(r.wrongCount) + ', blank ' + esc(r.blankCount) + '</p>'
+        + '<p class="muted small">Scratch status: <strong>' + esc(r.scratchReviewStatus) + '</strong> · Uploads: ' + esc(r.uploadCount) + (r.scratchReviewNote ? ' · Note: ' + esc(r.scratchReviewNote) : '') + '</p>'
+        + (times ? '<p class="muted small">Per-problem time: ' + esc(times) + '</p>' : '')
+        + (files ? '<p>' + files + '</p>' : '<p class="muted small">No scratch work uploaded.</p>')
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn small" data-scratch-review="approved" data-session="' + r.sessionId + '">Approve scratch</button>'
+        + '<button type="button" class="btn dark small" data-scratch-review="rejected" data-session="' + r.sessionId + '">Reject scratch</button>'
+        + '<button type="button" class="btn ghost small" data-scratch-review="pending" data-session="' + r.sessionId + '">Mark pending</button></div></div>';
+    }).join('') : '<p class="muted">No submitted tests yet.</p>';
+    scratchWrap.querySelectorAll('[data-scratch-review]').forEach((btn) => btn.addEventListener('click', async () => {
+      const note = window.prompt('Review note for this scratch work. Leave blank if none.', '') || '';
+      const { data: out } = await api('/api/organizer/scratch/review', { method: 'POST', body: JSON.stringify({ sessionId: Number(btn.dataset.session), status: btn.dataset.scratchReview, note }) });
+      if (!out || !out.ok) window.alert((out && out.error) || 'Could not save scratch review.');
+      loadScratchRaffle(); loadResults(); loadStandings();
+    }));
+    const eligible = (raffle && raffle.eligible) || [];
+    const excluded = (raffle && raffle.excluded) || [];
+    raffleWrap.innerHTML = '<p><strong>' + eligible.length + ' eligible</strong>' + (raffle && raffle.winner ? ' · Winner: <strong>@' + esc(raffle.winner) + '</strong>' : '') + '</p>'
+      + (eligible.length ? '<p class="muted small">Eligible: ' + eligible.map((e) => '@' + esc(e.username) + ' (' + esc(e.answeredCount) + ' answered)').join(', ') + '</p>' : '')
+      + (excluded.length ? '<p class="muted small">Excluded: ' + excluded.map((e) => '@' + esc(e.username) + ' (' + esc(e.reason) + ')').join(', ') + '</p>' : '');
+  } catch (e) {
+    scratchWrap.innerHTML = '<p class="muted">Could not load scratch work.</p>';
+    raffleWrap.innerHTML = '<p class="muted">Could not load raffle.</p>';
+  }
+}
+async function drawRaffle() {
+  const msg = $('#raffle-msg');
+  const { data } = await api('/api/organizer/raffle/draw', { method: 'POST', body: JSON.stringify({}) });
+  if (msg) msg.textContent = data && data.ok ? 'Raffle winner: @' + data.winner.username : ((data && data.error) || 'Could not draw raffle.');
+  loadScratchRaffle();
+}
+async function pinSolutionsAnnouncement() {
+  const msg = $('#solutions-announcement-msg');
+  const { data } = await api('/api/organizer/solutions-announcement', { method: 'POST', body: JSON.stringify({
+    solutionsUrl: $('#solutions-url') ? $('#solutions-url').value.trim() : '',
+    hardestProblemUrl: $('#hardest-problem-url') ? $('#hardest-problem-url').value.trim() : '',
+  }) });
+  if (msg) msg.textContent = data && data.ok ? 'Pinned announcement is live.' : ((data && data.error) || 'Could not pin announcement.');
+}
+
 async function loadStandings() {
   const wrap = $('#standings-body');
   try {
@@ -3961,6 +4677,7 @@ function initSiteNav() {
 
 /* ---------- wire up ---------- */
 async function init() {
+  renderScoreStrategy();
   initSiteNav();
   // Registration draft
   restoreDraft();
@@ -3979,7 +4696,10 @@ async function init() {
   on('register-contest-btn', 'click', handleRegisterContest);
   on('resend-confirm-btn', 'click', handleResendConfirm);
   on('portal-logout', 'click', handlePortalLogout);
+  on('paper-ready', 'change', updateStartButton);
+  on('alone-agree', 'change', updateStartButton);
   on('rules-agree', 'change', updateStartButton);
+  on('scratch-test-upload-btn', 'click', handleScratchTestUpload);
   on('start-test-btn', 'click', handleStartTest);
   on('prev-q-btn', 'click', () => {
     if (state.testIndex > 0) { state.testIndex -= 1; renderQuestion(); }
@@ -4080,6 +4800,8 @@ async function init() {
   });
   on('problems-save-btn', 'click', saveProblems);
   on('announcement-save-btn', 'click', saveAnnouncement);
+  on('raffle-draw-btn', 'click', drawRaffle);
+  on('solutions-announcement-btn', 'click', pinSolutionsAnnouncement);
   on('reset-btn', 'click', handleReset);
   on('xp-rewards-lookup-btn', 'click', xpRewardsLookup);
   on('xp-rewards-kind', 'change', xpRewardsKindChanged);
@@ -4191,7 +4913,7 @@ function initShopTabs() {
 document.addEventListener('DOMContentLoaded', initShopTabs);
 
 /* ---------- clickable sample problems (practice page) ----------
-   Tap A, B, C, or D for instant feedback: the right choice turns
+   Tap A, B, C, D, or E for instant feedback: the right choice turns
    lime, a wrong pick turns red and the right one is revealed, and
    the worked solution opens. Try again resets the problem. */
 function initSampleProblems() {

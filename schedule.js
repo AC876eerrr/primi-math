@@ -66,42 +66,52 @@ function todayOverride() {
   return null;
 }
 
-// ---- contest-day window (Item 9) ----
-// The contest test is open 12:00 AM to 11:59 PM Central Time on the
-// contest date. contestWindowEnd returns the last instant of that day
-// (23:59:59.999 Chicago wall time) as a Date, so a test started late
-// in the day is capped at the window end instead of running past
-// midnight. Pure date math, no I/O, unit-testable in plain node.
+// ---- contest start window (Dec 14, 2026) ----
+// Students may START only from 2:00 PM to 4:00 PM Central Time on the
+// contest date. Once started, the 30 minute clock runs in full, so a
+// 3:59 PM start ends at 4:29 PM. This simultaneous window replaces
+// the old all-day window and closes the scout-account leak.
 function chicagoWallParts(date) {
   const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/Chicago',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hourCycle: 'h23',
+    timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
   }).formatToParts(date);
   const o = {};
-  for (const p of parts) o[p.type] = p.value;
+  for (const part of parts) o[part.type] = part.value;
   return { y: Number(o.year), m: Number(o.month), d: Number(o.day), h: Number(o.hour), min: Number(o.minute), s: Number(o.second) };
 }
-
-function contestWindowEnd(contestDate) {
-  const { y, m, d } = parseDateStr(contestDate); // m is already 0-based
-  const targetMs = Date.UTC(y, m, d, 23, 59, 59, 999);
-  // Chicago is UTC-6 (standard) or UTC-5 (daylight), so start from the
-  // UTC-6 guess and nudge until the Chicago wall time matches exactly.
+function chicagoWallToDate(contestDate, hour, minute) {
+  const { y, m, d } = parseDateStr(contestDate);
+  const targetMs = Date.UTC(y, m, d, hour, minute || 0, 0, 0);
   let guess = targetMs + 6 * 60 * 60 * 1000;
   for (let i = 0; i < 3; i++) {
     const w = chicagoWallParts(new Date(guess));
-    const wallMs = Date.UTC(w.y, w.m - 1, w.d, w.h, w.min, w.s, 999);
+    const wallMs = Date.UTC(w.y, w.m - 1, w.d, w.h, w.min, w.s, 0);
     const diff = targetMs - wallMs;
     if (diff === 0) break;
     guess += diff;
   }
   return new Date(guess);
+}
+function contestStartWindow(contestDate) {
+  return { start: chicagoWallToDate(contestDate, 14, 0), end: chicagoWallToDate(contestDate, 16, 0) };
+}
+function contestStartState(contestDate, now) {
+  const at = now instanceof Date ? now : new Date(now || Date.now());
+  const w = contestStartWindow(contestDate);
+  if (at < w.start) return { state: 'before', ...w };
+  if (at <= w.end) return { state: 'open', ...w };
+  return { state: 'after', ...w };
+}
+// Backwards-compatible name for older callers: this is now the last
+// instant a test may START, not a cap on a running test.
+function contestWindowEnd(contestDate) { return contestStartWindow(contestDate).end; }
+function resultsFriday(contestDate) {
+  const { y, m, d } = parseDateStr(contestDate);
+  const date = new Date(Date.UTC(y, m, d));
+  // Contest is Saturday; the following Friday is 6 days later.
+  date.setUTCDate(date.getUTCDate() + 6);
+  return date.toISOString().slice(0, 10);
 }
 
 // Effective "today": the override when set, otherwise Chicago time.
@@ -144,5 +154,9 @@ module.exports = {
   today,
   chicagoWallParts,
   contestWindowEnd,
+  contestStartWindow,
+  contestStartState,
+  chicagoWallToDate,
+  resultsFriday,
   weekStart,
 };

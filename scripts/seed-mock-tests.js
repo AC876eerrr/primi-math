@@ -94,8 +94,8 @@ function validateMockFile(data, version) {
       if (!p.prompt || typeof p.prompt !== 'string' || !p.prompt.trim()) {
         return { ok: false, error: `${division} test ${num} problem ${pn} has an empty prompt.` };
       }
-      if (!Array.isArray(p.options) || p.options.length !== 4) {
-        return { ok: false, error: `${division} test ${num} problem ${pn} must have exactly 4 options.` };
+      if (!Array.isArray(p.options) || ![4,5].includes(p.options.length)) {
+        return { ok: false, error: `${division} test ${num} problem ${pn} must have 4 or 5 options during transition, target 5 real options.` };
       }
       const optSet = new Set();
       for (const o of p.options) {
@@ -104,7 +104,7 @@ function validateMockFile(data, version) {
         }
         optSet.add(o.trim());
       }
-      if (optSet.size !== 4) {
+      if (optSet.size !== p.options.length) {
         return { ok: false, error: `${division} test ${num} problem ${pn} has duplicate options.` };
       }
       if (!p.options.includes(p.correctAnswer)) {

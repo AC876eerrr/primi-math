@@ -64,6 +64,7 @@
       <button type="button" class="tab-btn" data-tab="integrity" role="tab">Integrity</button>
       <button type="button" class="tab-btn" data-tab="standings" role="tab">Standings</button>
       <button type="button" class="tab-btn" data-tab="results" role="tab">Results</button>
+      <button type="button" class="tab-btn" data-tab="scratch-raffle" role="tab">Scratch and raffle</button>
       <button type="button" class="tab-btn" data-tab="settings" role="tab">Settings</button>
       <button type="button" class="tab-btn" data-tab="rewards" role="tab">Rewards</button>
       <button type="button" class="tab-btn" data-tab="prize-funding" role="tab">Prize funding</button>
@@ -121,6 +122,17 @@
       <div id="results-body"><p class="muted">Loading results…</p></div>
     </div>
 
+    <div class="tab-panel hidden" id="tab-scratch-raffle">
+      <h2>Scratch work and raffle</h2>
+      <p class="muted">Top 3 prize places need handwritten scratch work uploaded within 15 minutes and approved here. Scores still stand without it. HEIC files download as uploaded, with no server conversion.</p>
+      <div id="scratch-review-body"><p class="muted">Loading scratch work...</p></div>
+      <h3>Raffle</h3>
+      <p class="muted">Eligible students answered at least 3 questions and pass parent email and IP deduplication. The first submitted entry wins a duplicate check.</p>
+      <div id="raffle-body"><p class="muted">Loading raffle...</p></div>
+      <button type="button" class="btn" id="raffle-draw-btn">Draw raffle winner</button>
+      <p class="muted small" id="raffle-msg"></p>
+    </div>
+
     <div class="tab-panel hidden" id="tab-settings">
       <h2>Settings</h2>
       <div class="settings-row">
@@ -156,6 +168,14 @@
         <p class="form-error" id="announcement-error" role="alert"></p>
         <button type="button" class="btn mt" id="announcement-save-btn">Save announcement</button>
         <p class="muted small mt" id="announcement-saved"></p>
+      </div>
+      <div class="settings-row">
+        <h3>Results and solutions announcement</h3>
+        <p class="muted">Use this on the Friday after contest day, after official results, the complete PDF solution guide, and the Hardest Problem Breakdown are ready. It pins this exact announcement at the top of the site: Official results and the complete PDF solution guide for the latest contest are now live! Read the Hardest Problem Breakdown in the Journal.</p>
+        <div class="field"><label for="solutions-url">Solution guide PDF link</label><input type="url" id="solutions-url" placeholder="/solutions-2027-02-20.pdf"></div>
+        <div class="field"><label for="hardest-problem-url">Hardest Problem Breakdown link</label><input type="url" id="hardest-problem-url" placeholder="/journal.html"></div>
+        <button type="button" class="btn" id="solutions-announcement-btn">Pin results and solutions announcement</button>
+        <p class="muted small" id="solutions-announcement-msg"></p>
       </div>
       <div class="settings-row">
         <h3>Contest reminders</h3>

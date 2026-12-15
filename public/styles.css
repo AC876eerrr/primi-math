@@ -780,3 +780,113 @@ a.level-card:hover{border-color:var(--lime-text)}
 .tier-table thead th{color:var(--lime-text);font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem}
 .tier-table tbody th{color:var(--text);min-width:200px}
 .tier-table td{color:var(--muted)}
+
+/* Portal organization, scoring, uploads, and test watermark. */
+.pinned-announcement{
+  background:var(--lime);color:var(--btn-ink);border-bottom:1px solid var(--lime-dim);
+  padding:12px 20px;text-align:center;font-weight:700;line-height:1.45;
+  overflow-wrap:anywhere;
+}
+.portal-section-card{
+  border:1px solid var(--border);background:var(--panel-2);
+  padding:20px;margin-top:18px;
+}
+.portal-section-card > h3:first-child{margin-top:0}
+.portal-rules-cards{display:grid;gap:16px;margin-top:18px}
+.portal-card{
+  border:1px solid var(--border);background:var(--panel-2);
+  padding:20px;min-width:0;
+}
+.portal-card h4{
+  font-family:"Bricolage Grotesque","Archivo",sans-serif;
+  font-size:1.12rem;margin:0 0 10px;color:var(--lime-text);
+}
+.portal-card p{color:var(--muted);margin-bottom:10px}
+.portal-card p strong{color:var(--text)}
+.portal-card .notice:last-child{margin-bottom:0}
+.pretest-checklist .check-row{
+  border:1px solid var(--border);background:var(--panel);
+  padding:13px 14px;margin:10px 0;
+}
+.pretest-checklist .check-row span{font-weight:600;line-height:1.45}
+.pretest-checklist #start-test-btn{margin-top:14px}
+.upload-controls{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;
+}
+.upload-file-label{font-weight:700;color:var(--text)}
+.upload-controls input[type="file"]{
+  max-width:100%;color:var(--muted);background:var(--panel);
+  border:1px solid var(--border);padding:10px;
+}
+.upload-status{margin-top:12px;font-weight:600;color:var(--muted)}
+.upload-status:empty{display:none}
+.upload-status.success{color:var(--lime-text)}
+.upload-status.error{color:var(--danger)}
+.scratch-upload-banner{
+  border:2px solid var(--gold);background:var(--gold-bg);color:var(--gold-text);
+  padding:18px;margin:0 0 18px;
+}
+.scratch-upload-banner h3{font-size:1.25rem;margin-bottom:8px}
+.scratch-upload-banner p{margin-bottom:8px}
+.scratch-upload-banner .scratch-countdown{
+  font-family:"Bricolage Grotesque","Archivo",sans-serif;
+  font-size:1.7rem;font-weight:800;line-height:1.1;
+}
+.scratch-upload-banner .upload-controls input[type="file"]{background:var(--panel)}
+.scratch-upload-banner .upload-status{color:inherit}
+.scratch-upload-banner .upload-status.success{color:var(--lime-text)}
+.scratch-upload-banner .upload-status.error{color:var(--danger)}
+.score-strategy-body{color:var(--muted)}
+.score-strategy-body p{margin-bottom:10px}
+.score-strategy-body strong{color:var(--text)}
+.score-strategy-points{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0;
+}
+.score-strategy-point{
+  border:1px solid var(--border);background:var(--panel);
+  padding:12px;text-align:center;
+}
+.score-strategy-point strong{
+  display:block;font-family:"Bricolage Grotesque","Archivo",sans-serif;
+  font-size:1.35rem;color:var(--lime-text);
+}
+.score-table-wrap{overflow-x:auto;margin:12px 0}
+.score-table{min-width:560px;background:var(--panel)}
+.score-table th,.score-table td{padding:9px 10px}
+.score-table td{color:var(--muted)}
+.score-strategy-details{
+  border:1px solid var(--border);background:var(--panel-2);
+  padding:14px 16px;margin-bottom:18px;
+}
+.score-strategy-details summary{
+  cursor:pointer;font-weight:800;color:var(--lime-text);
+}
+.score-strategy-details .score-strategy-body{margin-top:12px}
+.clear-selection-btn{margin:2px 0 8px}
+.blank-answer-note{color:var(--muted);font-size:.92rem;margin:0 0 6px}
+.result-counts{color:var(--muted);font-weight:700;margin-top:10px}
+.test-watermark{
+  position:fixed;inset:-12%;z-index:80;pointer-events:none;opacity:.04;
+  overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-around;
+  justify-content:space-around;gap:52px 68px;padding:48px;
+  color:var(--text);font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;user-select:none;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.test-watermark span{
+  display:block;white-space:nowrap;transform:rotate(-24deg);
+  font-size:1rem;line-height:1.2;
+}
+@media(max-width:639px){
+  .portal-card,.portal-section-card{padding:16px}
+  .score-strategy-points{grid-template-columns:1fr}
+  .upload-controls{align-items:stretch;flex-direction:column}
+  .upload-controls .btn{width:100%}
+  .test-watermark{gap:44px 48px;padding:32px}
+}
+@media print{
+  .test-watermark{
+    position:fixed;inset:0;opacity:.04;color:#000;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+}

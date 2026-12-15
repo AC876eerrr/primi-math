@@ -10,7 +10,7 @@
 //    "divisions": {
 //      "division-1": {"grades": [4,5,6], "problems": [15 entries]},
 //      "division-2": {"grades": [7,8], "problems": [15 entries]}}}
-// Each problem: {problemNumber 1-15, prompt, options[4], correctAnswer,
+// Each problem: {problemNumber 1-15, prompt, options[5], correctAnswer,
 // working}. Geometry workings may also carry a workingDiagram (an SVG
 // string) rendered under the working in reviews and score reports.
 // Notation is real Unicode superscripts/subscripts, never
@@ -25,7 +25,7 @@ const DIVISION_GRADES = { 'division-1': [4, 5, 6], 'division-2': [7, 8] };
 
 // Validate a parsed problem file. Returns { ok, error } — error is a human
 // message when invalid. Rules: 30 problems, exactly 15 per division,
-// problemNumber 1-15 unique per division, prompt non-empty, 4 options
+// problemNumber 1-15 unique per division, prompt non-empty, 5 options target, 4 or 5 accepted during transition
 // each, correctAnswer one of the options, grades match the division.
 function validateProblemFile(data) {
   if (!data || typeof data !== 'object') return { ok: false, error: 'Problem file is not a JSON object.' };
@@ -62,8 +62,8 @@ function validateProblemFile(data) {
       if (!p.prompt || typeof p.prompt !== 'string' || !p.prompt.trim()) {
         return { ok: false, error: `${division} problem ${num} has an empty prompt.` };
       }
-      if (!Array.isArray(p.options) || p.options.length !== 4) {
-        return { ok: false, error: `${division} problem ${num} must have exactly 4 options.` };
+      if (!Array.isArray(p.options) || ![4,5].includes(p.options.length)) {
+        return { ok: false, error: `${division} problem ${num} must have 4 or 5 options during transition, target 5 real options.` };
       }
       for (const o of p.options) {
         if (typeof o !== 'string' || !o.trim()) {

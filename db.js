@@ -158,7 +158,17 @@ const SCHEMA = [
     answers_json TEXT NOT NULL DEFAULT '{}',
     answer_times_json TEXT NOT NULL DEFAULT '{}',
     flags_json TEXT NOT NULL DEFAULT '{}',
-    score INTEGER,
+    score REAL,
+    correct_count INTEGER NOT NULL DEFAULT 0,
+    wrong_count INTEGER NOT NULL DEFAULT 0,
+    blank_count INTEGER NOT NULL DEFAULT 0,
+    answered_count INTEGER NOT NULL DEFAULT 0,
+    problem_timing_json TEXT NOT NULL DEFAULT '{}',
+    start_ip_hash TEXT NOT NULL DEFAULT '',
+    submit_ip_hash TEXT NOT NULL DEFAULT '',
+    scratch_deadline_at TEXT,
+    scratch_review_status TEXT NOT NULL DEFAULT 'none',
+    scratch_review_note TEXT NOT NULL DEFAULT '',
     elapsed_seconds INTEGER,
     prize_disqualified INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
@@ -320,7 +330,12 @@ const SCHEMA = [
     answers_json TEXT NOT NULL DEFAULT '{}',
     answer_times_json TEXT NOT NULL DEFAULT '{}',
     flags_json TEXT NOT NULL DEFAULT '{}',
-    score INTEGER,
+    score REAL,
+    correct_count INTEGER NOT NULL DEFAULT 0,
+    wrong_count INTEGER NOT NULL DEFAULT 0,
+    blank_count INTEGER NOT NULL DEFAULT 0,
+    answered_count INTEGER NOT NULL DEFAULT 0,
+    problem_timing_json TEXT NOT NULL DEFAULT '{}',
     elapsed_seconds INTEGER,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   )`,
@@ -402,6 +417,21 @@ const SCHEMA = [
   )`,
   `CREATE INDEX IF NOT EXISTS idx_cheat_session ON cheat_events(session_id)`,
   `CREATE INDEX IF NOT EXISTS idx_cheat_signup ON cheat_events(signup_id)`,
+  // Handwritten scratch-work uploads for prize eligibility. Files are
+  // stored as base64 text in the existing Turso database, zero extra
+  // services. HEIC is accepted as uploaded; no server conversion.
+  `CREATE TABLE IF NOT EXISTS scratch_uploads (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,
+    username TEXT NOT NULL,
+    file_name TEXT NOT NULL,
+    mime_type TEXT NOT NULL,
+    byte_size INTEGER NOT NULL,
+    data_base64 TEXT NOT NULL,
+    uploaded_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_scratch_uploads_session ON scratch_uploads(session_id)`,
   // express-session storage (survives restarts and deploys)
   `CREATE TABLE IF NOT EXISTS sessions (
     sid TEXT PRIMARY KEY,
@@ -534,7 +564,7 @@ async function ensureReady() {
     }
     // Seed default settings (INSERT OR IGNORE keeps existing values).
     await client.execute(
-      "INSERT OR IGNORE INTO settings (key, value) VALUES ('contest_key', '2027-02-20'), ('announcement', ''), ('results_published', '0')"
+      "INSERT OR IGNORE INTO settings (key, value) VALUES ('contest_key', '2027-02-20'), ('announcement', ''), ('results_published', '0'), ('pinned_announcement', ''), ('solutions_url', ''), ('hardest_problem_url', '')"
     );
     // --- Dec 3, 2026 migration: monthly contests -> quarterly, Jan 16 cancelled ---
     // Contests are now one per quarter (3rd Saturday of February, August,
@@ -1086,6 +1116,33 @@ async function ensureReady() {
     if (mockSessionCols3.length && !mockSessionCols3.includes('answer_times_json')) {
       await client.execute("ALTER TABLE mock_sessions ADD COLUMN answer_times_json TEXT NOT NULL DEFAULT '{}'");
     }
+    // Dec 14, 2026 anti-cheat batch: penalty scoring counts,
+    // per-problem timing, raffle dedupe hashes, scratch uploads.
+    for (const [table, cols] of [
+      ['test_sessions', [
+        ['correct_count', 'INTEGER NOT NULL DEFAULT 0'], ['wrong_count', 'INTEGER NOT NULL DEFAULT 0'],
+        ['blank_count', 'INTEGER NOT NULL DEFAULT 0'], ['answered_count', 'INTEGER NOT NULL DEFAULT 0'],
+        ['problem_timing_json', "TEXT NOT NULL DEFAULT '{}'"], ['start_ip_hash', "TEXT NOT NULL DEFAULT ''"],
+        ['submit_ip_hash', "TEXT NOT NULL DEFAULT ''"], ['scratch_deadline_at', 'TEXT'],
+        ['scratch_review_status', "TEXT NOT NULL DEFAULT 'none'"], ['scratch_review_note', "TEXT NOT NULL DEFAULT ''"],
+      ]],
+      ['mock_sessions', [
+        ['correct_count', 'INTEGER NOT NULL DEFAULT 0'], ['wrong_count', 'INTEGER NOT NULL DEFAULT 0'],
+        ['blank_count', 'INTEGER NOT NULL DEFAULT 0'], ['answered_count', 'INTEGER NOT NULL DEFAULT 0'],
+        ['problem_timing_json', "TEXT NOT NULL DEFAULT '{}'"],
+      ]],
+    ]) {
+      const existing = await tableColumns(table);
+      for (const [name, ddl] of cols) {
+        if (existing.length && !existing.includes(name)) await client.execute(`ALTER TABLE ${table} ADD COLUMN ${name} ${ddl}`);
+      }
+    }
+    await client.execute(`CREATE TABLE IF NOT EXISTS scratch_uploads (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, session_id INTEGER NOT NULL, user_id INTEGER NOT NULL,
+      username TEXT NOT NULL, file_name TEXT NOT NULL, mime_type TEXT NOT NULL,
+      byte_size INTEGER NOT NULL, data_base64 TEXT NOT NULL,
+      uploaded_at TEXT NOT NULL DEFAULT (datetime('now')))`);
+    await client.execute('CREATE INDEX IF NOT EXISTS idx_scratch_uploads_session ON scratch_uploads(session_id)');
     ready = true;
     console.log(`Database ready — ${backendLabel}`);
   } catch (e) {
@@ -1488,10 +1545,10 @@ async function deleteProblem(division, problemNumber) {
 async function findSessionBySignup(signupId) {
   return (await getOne('SELECT * FROM test_sessions WHERE signup_id = ?', [signupId])) || null;
 }
-async function createTestSession(signupId, startedAt, endsAt) {
+async function createTestSession(signupId, startedAt, endsAt, startIpHash) {
   const info = await run(
-    'INSERT INTO test_sessions (signup_id, started_at, ends_at) VALUES (?, ?, ?)',
-    [signupId, startedAt, endsAt]
+    'INSERT INTO test_sessions (signup_id, started_at, ends_at, start_ip_hash) VALUES (?, ?, ?, ?)',
+    [signupId, startedAt, endsAt, startIpHash || '']
   );
   return getOne('SELECT * FROM test_sessions WHERE id = ?', [Number(info.lastInsertRowid)]);
 }
@@ -1504,10 +1561,16 @@ async function updateSessionAnswers(sessionId, answersJson) {
 async function updateSessionAnswersAndFlags(sessionId, answersJson, flagsJson) {
   await run('UPDATE test_sessions SET answers_json = ?, flags_json = ? WHERE id = ?', [answersJson, flagsJson, sessionId]);
 }
-async function submitSession(sessionId, answersJson, score, elapsedSeconds) {
+async function submitSession(sessionId, answersJson, score, elapsedSeconds, detail) {
+  const d = detail || {};
   await run(
-    "UPDATE test_sessions SET answers_json = ?, score = ?, elapsed_seconds = ?, submitted_at = datetime('now') WHERE id = ?",
-    [answersJson, score, elapsedSeconds, sessionId]
+    `UPDATE test_sessions SET answers_json = ?, score = ?, elapsed_seconds = ?,
+       correct_count = ?, wrong_count = ?, blank_count = ?, answered_count = ?,
+       submit_ip_hash = ?, scratch_deadline_at = ?,
+       scratch_review_status = CASE WHEN scratch_review_status = 'none' THEN 'pending' ELSE scratch_review_status END,
+       submitted_at = COALESCE(submitted_at, datetime('now')) WHERE id = ?`,
+    [answersJson, score, elapsedSeconds, d.correct || 0, d.wrong || 0, d.blank || 0, d.answered || 0,
+     d.submitIpHash || '', d.scratchDeadlineAt || null, sessionId]
   );
   return getOne('SELECT * FROM test_sessions WHERE id = ?', [sessionId]);
 }
@@ -2027,10 +2090,13 @@ async function updateMockSessionAnswers(sessionId, answersJson) {
 async function updateMockSessionAnswersAndFlags(sessionId, answersJson, flagsJson) {
   await run('UPDATE mock_sessions SET answers_json = ?, flags_json = ? WHERE id = ?', [answersJson, flagsJson, sessionId]);
 }
-async function submitMockSession(sessionId, answersJson, score, elapsedSeconds) {
+async function submitMockSession(sessionId, answersJson, score, elapsedSeconds, detail) {
+  const d = detail || {};
   await run(
-    "UPDATE mock_sessions SET answers_json = ?, score = ?, elapsed_seconds = ?, submitted_at = datetime('now') WHERE id = ?",
-    [answersJson, score, elapsedSeconds, sessionId]
+    `UPDATE mock_sessions SET answers_json = ?, score = ?, elapsed_seconds = ?,
+       correct_count = ?, wrong_count = ?, blank_count = ?, answered_count = ?,
+       submitted_at = COALESCE(submitted_at, datetime('now')) WHERE id = ?`,
+    [answersJson, score, elapsedSeconds, d.correct || 0, d.wrong || 0, d.blank || 0, d.answered || 0, sessionId]
   );
   return findMockSessionById(sessionId);
 }
@@ -2531,6 +2597,56 @@ async function markPotwSponsorPaid(claimId, stripeSessionId, options) {
   };
 }
 
+
+async function updateSessionProblemTiming(sessionId, timingJson) {
+  await run('UPDATE test_sessions SET problem_timing_json = ? WHERE id = ?', [timingJson, sessionId]);
+}
+async function updateMockSessionProblemTiming(sessionId, timingJson) {
+  await run('UPDATE mock_sessions SET problem_timing_json = ? WHERE id = ?', [timingJson, sessionId]);
+}
+async function replaceScratchUploads(sessionId, userId, username, files) {
+  await run('DELETE FROM scratch_uploads WHERE session_id = ?', [sessionId]);
+  for (const f of files) {
+    await run(`INSERT INTO scratch_uploads (session_id, user_id, username, file_name, mime_type, byte_size, data_base64)
+      VALUES (?, ?, ?, ?, ?, ?, ?)`, [sessionId, userId, username, f.name, f.type, f.size, f.dataBase64]);
+  }
+  await run("UPDATE test_sessions SET scratch_review_status = 'pending' WHERE id = ?", [sessionId]);
+  return getScratchUploadMeta(sessionId);
+}
+async function getScratchUploadMeta(sessionId) {
+  return getAll(`SELECT id, file_name AS fileName, mime_type AS mimeType, byte_size AS byteSize, uploaded_at AS uploadedAt
+    FROM scratch_uploads WHERE session_id = ? ORDER BY id ASC`, [sessionId]);
+}
+async function getScratchUploadFile(id) {
+  return (await getOne('SELECT * FROM scratch_uploads WHERE id = ?', [id])) || null;
+}
+async function getScratchReviewQueue() {
+  return getAll(`SELECT t.id AS sessionId, t.score, t.correct_count AS correctCount, t.wrong_count AS wrongCount,
+      t.blank_count AS blankCount, t.answered_count AS answeredCount, t.elapsed_seconds AS elapsedSeconds,
+      t.submitted_at AS submittedAt, t.scratch_deadline_at AS scratchDeadlineAt,
+      t.scratch_review_status AS scratchReviewStatus, t.scratch_review_note AS scratchReviewNote,
+      t.problem_timing_json AS problemTimingJson, t.prize_disqualified AS prizeDisqualified,
+      u.id AS userId, u.username, u.student_name AS studentName, u.grade, u.division,
+      COUNT(su.id) AS uploadCount
+    FROM test_sessions t JOIN users u ON u.id = t.signup_id
+    LEFT JOIN scratch_uploads su ON su.session_id = t.id
+    WHERE t.submitted_at IS NOT NULL
+    GROUP BY t.id ORDER BY t.score DESC, t.elapsed_seconds ASC`);
+}
+async function reviewScratch(sessionId, status, note) {
+  await run('UPDATE test_sessions SET scratch_review_status = ?, scratch_review_note = ? WHERE id = ?',
+    [status, note || '', sessionId]);
+  return getOne('SELECT * FROM test_sessions WHERE id = ?', [sessionId]);
+}
+async function getRaffleCandidates() {
+  return getAll(`SELECT t.id AS sessionId, t.answered_count AS answeredCount, t.score,
+      t.start_ip_hash AS startIpHash, t.submit_ip_hash AS submitIpHash,
+      u.id AS userId, u.username, u.grade, u.division, u.parent_email AS parentEmail
+    FROM test_sessions t JOIN users u ON u.id = t.signup_id
+    WHERE t.submitted_at IS NOT NULL AND t.prize_disqualified = 0
+    ORDER BY t.submitted_at ASC, t.id ASC`);
+}
+
 // ---- sessions (used by the express-session store) ----
 async function getSession(sid) {
   const row = await getOne('SELECT sess FROM sessions WHERE sid = ? AND expired > ?', [sid, Date.now()]);
@@ -2652,6 +2768,14 @@ module.exports = {
   hasReportPurchase,
   updateSessionAnswerTimes,
   updateMockSessionAnswerTimes,
+  updateSessionProblemTiming,
+  updateMockSessionProblemTiming,
+  replaceScratchUploads,
+  getScratchUploadMeta,
+  getScratchUploadFile,
+  getScratchReviewQueue,
+  reviewScratch,
+  getRaffleCandidates,
   getSubmittedContestSessions,
   getSubmittedMockSessions,
   findSessionBySignup,
