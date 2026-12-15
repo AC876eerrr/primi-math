@@ -187,14 +187,14 @@ img,svg{max-width:100%}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border);text-align:center;padding:72px 20px 56px}
-.hero-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.5;pointer-events:none}
+.hero-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.28;pointer-events:none}
 .hero-bg img{width:min(720px,130vw);height:auto;opacity:.85}
 .hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,var(--bg) 78%)}
 .hero-inner{position:relative;z-index:1}
 .eyebrow{color:var(--page-accent-text);font-size:.8rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-bottom:18px}
 .hero h1{font-size:clamp(2.6rem,8vw,4.6rem);margin-bottom:18px}
 .hero h1 .accent{color:var(--lime-text)}
-.hero p.lede{max-width:640px;margin:0 auto 28px;color:var(--muted);font-size:1.12rem}
+.hero p.lede{max-width:660px;margin:0 auto 28px;color:var(--text);font-size:1.22rem;font-weight:500;line-height:1.65;background:color-mix(in srgb,var(--bg) 84%,transparent);padding:14px 20px;border-radius:14px}
 .hero p.slogan{max-width:640px;margin:0 auto 20px;color:#E8C468;font-size:1.3rem;font-style:italic;font-weight:600}
 .countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .count-box{background:var(--panel);border:1px solid var(--border);min-width:84px;padding:14px 10px 10px}
@@ -714,6 +714,25 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 .sponsor-card p{color:var(--muted);margin:0}
 .sponsor-card strong{color:var(--text)}
 .hero-prizes{margin:18px 0 4px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.hero-prize-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:620px;margin:22px auto 10px}
+.hero-prize{background:var(--panel);border:1px solid var(--border);padding:14px 10px;text-align:center}
+.hero-prize strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.8rem;line-height:1;color:var(--lime-text)}
+.hero-prize span{display:block;color:var(--text);font-size:.94rem;font-weight:500;line-height:1.35;margin-top:7px}
+.hero-prize-note{color:var(--text);font-size:1.06rem;font-weight:500;line-height:1.6;max-width:660px;margin:4px auto 18px;background:color-mix(in srgb,var(--bg) 84%,transparent);padding:12px 18px;border-radius:14px}
+.sponsor-strip{padding:30px 0;border-bottom:1px solid var(--border);background:var(--panel-2)}
+.sponsor-strip-label{text-align:center;color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:0 0 16px}
+.sponsor-strip-grid{display:grid;gap:14px;max-width:860px;margin:0 auto}
+@media(min-width:720px){.sponsor-strip-grid{grid-template-columns:1.15fr .85fr}}
+.sponsor-strip-card{background:var(--panel);border:1px solid var(--border);padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;min-height:150px}
+.sponsor-strip-card p{margin:0;color:var(--muted)}
+.sponsor-strip-card p strong,.sponsor-strip-card p span{display:block}
+.sponsor-strip-card p strong{color:var(--text);font-size:1.05rem}
+.sponsor-strip-card p span{font-size:.9rem;margin-top:3px}
+.sponsor-logo-large{height:52px;padding:8px 14px}
+.sponsor-logo-small{height:28px;padding:5px 8px;gap:6px}
+.sponsor-logo-small .sponsor-logo-icon{height:28px}
+.sponsor-logo-small .sponsor-logo-wordmark{height:19px}
+@media(max-width:520px){.hero-prize{padding:12px 6px}.hero-prize strong{font-size:1.45rem}.hero-prize span{font-size:.78rem}.sponsor-logo-large{height:44px;max-width:100%}}
 .hero-gift-cards{font-size:1.05rem;margin:0}
 .hero-gift-cards strong{color:var(--lime-text)}
 .hero-sponsor-line{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center}
