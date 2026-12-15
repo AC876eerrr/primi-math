@@ -26,13 +26,14 @@ async function advanceContest() {
   await db.batch([
     { sql: 'DELETE FROM problems', args: [] },
     { sql: 'DELETE FROM cheat_events', args: [] },
+    { sql: 'DELETE FROM scratch_uploads', args: [] },
     { sql: 'DELETE FROM test_sessions', args: [] },
     // Per-problem contest scratch lives under the contest session, so
     // it goes with the session (Dec 9, 2026, family review item A).
     // Mock scratch is kept: mock sessions survive rollover.
     { sql: "DELETE FROM test_scratch WHERE kind = 'contest'", args: [] },
     { sql: 'DELETE FROM contest_entries', args: [] },
-    { sql: "UPDATE settings SET value = '' WHERE key = 'announcement'", args: [] },
+    { sql: "UPDATE settings SET value = '' WHERE key IN ('announcement', 'pinned_announcement', 'solutions_url', 'hardest_problem_url')", args: [] },
     { sql: "UPDATE settings SET value = '0' WHERE key = 'results_published'", args: [] },
     // Contest reminders: subscribers stay subscribed, but the per-type
     // sent-at flags reset so each reminder type can be sent once for
@@ -47,8 +48,11 @@ async function advanceContest() {
 async function runRollover(todayStr) {
   const today = todayStr || schedule.today();
   const oldKey = await db.getContestKey();
-  if (today <= oldKey) {
-    return { rolledOver: false, contestDate: oldKey, today };
+  // Keep sessions, scratch uploads, and results through the Friday
+  // results and solutions release. Wiping the day after the contest
+  // would destroy prize review evidence before Anderson can use it.
+  if (today <= schedule.resultsFriday(oldKey)) {
+    return { rolledOver: false, contestDate: oldKey, today, resultsFriday: schedule.resultsFriday(oldKey) };
   }
   const result = await advanceContest();
   return { ...result, today };
