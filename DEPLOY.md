@@ -248,3 +248,26 @@ bought even after the monthly rollover wipes the contest roster.
 | Cron backstop answers 401 | The `x-cron-secret` header doesn't match `CRON_SECRET` in Render → copy the value from Render's Environment tab into cron-job.org again |
 | Mock test Buy button says "Payment setup coming soon" | No Stripe Payment Link is configured for that test yet — see Part 6. Add the link to `data/mock-payment-links.json` and push |
 | A buyer paid but the test is not in their account | They may have closed the Stripe page before returning. Check the sale in the Stripe dashboard, then ask Muse to record the purchase for their username |
+
+## Test site mode (primi-math-test only)
+
+Set these environment variables only on the test Render service:
+
+- `TEST_SITE_MODE=1`
+- `TEST_SITE_PASSWORD=<choose a password in Render; never commit it>`
+
+With both set, every page/API except `/api/health` requires the test-site
+password at `/__test-login` (signed, HttpOnly cookie, 12 hours; logout at
+`/__test-logout`). Everything is free/unlocked for testing: mocks, bundles,
+drill packs/downloads, score reports, sponsor claims simulated as paid,
+XP themes/badges shown unlocked, both Problem of the Week divisions, all
+Journal articles, published standings/certificates, scratch upload after
+submit without the 15-minute cutoff, and contest start anytime without
+parent-email confirmation or the contest-day window. Organizer auth is
+not bypassed. Real email is captured, not sent. Stripe webhooks are behind
+the gate, so no real payment can grant anything on the test service.
+
+If `TEST_SITE_MODE=1` but `TEST_SITE_PASSWORD` is unset, the service
+serves only setup instructions (plus `/api/health`). Never set either
+variable on the live service. Use a separate test database; test-mode
+actions still write test data (sessions, sponsor claims, submissions).

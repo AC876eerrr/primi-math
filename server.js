@@ -402,6 +402,8 @@ const ORGANIZER_TOTP_SECRET = (process.env.ORGANIZER_TOTP_SECRET || '').trim();
 // Required for mock-test purchases to be recorded; if unset, the
 // webhook answers 503 and no purchase is ever granted.
 const STRIPE_WEBHOOK_SECRET = (process.env.STRIPE_WEBHOOK_SECRET || '').trim();
+const TEST_SITE_MODE = process.env.TEST_SITE_MODE === '1';
+const TEST_SITE_PASSWORD = process.env.TEST_SITE_PASSWORD || '';
 const TEST_MINUTES = 30;
 const TEST_SECONDS = TEST_MINUTES * 60;
 
@@ -479,6 +481,14 @@ function cleanAnswers(input) {
   return out;
 }
 
+function validAnswersOnly(answers, problems) {
+  const allowed = new Map((problems || []).map((p) => [String(p.problemNumber), new Set(JSON.parse(p.optionsJson || '[]'))]));
+  const out = {};
+  for (const [k, v] of Object.entries(answers || {})) {
+    if (v === null || v === '' || (allowed.has(k) && allowed.get(k).has(v))) out[k] = v;
+  }
+  return out;
+}
 function applyAnswers(saved, incoming) {
   for (const [k, v] of Object.entries(incoming || {})) {
     if (v === null || v === '') delete saved[k]; else saved[k] = v;
@@ -513,7 +523,7 @@ async function scratchUploadState(sess) {
   const deadline = sess.scratch_deadline_at || null;
   const secondsLeft = deadline ? Math.max(0, Math.floor((Date.parse(deadline) - Date.now()) / 1000)) : 0;
   return {
-    deadline, secondsLeft, open: secondsLeft > 0,
+    deadline, secondsLeft: TEST_SITE_MODE ? Math.max(secondsLeft, 900) : secondsLeft, open: TEST_SITE_MODE || secondsLeft > 0,
     status: sess.scratch_review_status || 'pending',
     uploadedCount: files.length, files,
     prizeEligibleScratch: files.length > 0 && sess.scratch_review_status !== 'rejected',
@@ -631,6 +641,7 @@ async function autoSubmit(sess, user, req) {
 // nothing the second time, and it never runs before the first contest
 // (contest_key starts at 2027-02-20 and schedule.js enforces the floor).
 async function maybeRollover() {
+  if (TEST_SITE_MODE) return { rolledOver: false, contestDate: await db.getContestKey() };
   return runRollover(schedule.today());
 }
 
@@ -714,6 +725,91 @@ async function main() {
   // ---------- app ----------
   const app = express();
   app.set('trust proxy', 1);
+  // Security headers on every response. CSP allows only this origin,
+  // Google Fonts, and the pinned KaTeX CDN already used by pages.
+  // Inline script/style remain allowed because several static pages use
+  // them; object/base/frame/form targets are locked down.
+  app.use(helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net'],
+        styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://cdn.jsdelivr.net'],
+        fontSrc: ["'self'", 'data:', 'https://fonts.gstatic.com', 'https://cdn.jsdelivr.net'],
+        imgSrc: ["'self'", 'data:', 'blob:'],
+        connectSrc: ["'self'"],
+        objectSrc: ["'none'"],
+        baseUri: ["'self'"],
+        frameAncestors: ["'none'"],
+        formAction: ["'self'", 'https://buy.stripe.com', 'https://checkout.stripe.com'],
+      },
+    },
+    crossOriginEmbedderPolicy: false,
+  }));
+  // Reject cross-site state-changing requests when a browser sends an
+  // Origin that does not match this host. Stripe webhooks send no Origin
+  // and are signature-verified separately.
+  app.use((req, res, next) => {
+    if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
+    const origin = String(req.headers.origin || '');
+    if (!origin) return next();
+    try {
+      if (new URL(origin).host !== req.headers.host) return fail(res, 403, 'Cross-site request rejected.');
+    } catch (_) { return fail(res, 403, 'Cross-site request rejected.'); }
+    next();
+  });
+  if (TEST_SITE_MODE) {
+    const gateAttempts = new Map();
+    const gateCookie = (req) => {
+      const raw = String(req.headers.cookie || '');
+      for (const part of raw.split(';')) {
+        const [k, ...v] = part.trim().split('=');
+        if (k === 'primi_test_gate') return decodeURIComponent(v.join('=') || '');
+      }
+      return '';
+    };
+    const gateToken = (expires) => expires + '.' + crypto.createHmac('sha256', TEST_SITE_PASSWORD).update('primi-test-gate:' + expires).digest('hex');
+    const gateOk = (req) => {
+      if (!TEST_SITE_PASSWORD) return false;
+      const token = gateCookie(req);
+      const expires = Number(token.split('.')[0]);
+      return Number.isFinite(expires) && expires > Date.now() && safeEqual(token, gateToken(expires));
+    };
+    const gatePage = (message, status = 401) => '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Primi Math test site</title><style>body{font-family:Arial,sans-serif;background:#070b14;color:#f3f4f6;display:grid;place-items:center;min-height:100vh;margin:0}main{width:min(420px,90vw);background:#14181f;border:1px solid #333;border-radius:16px;padding:28px}input,button{width:100%;box-sizing:border-box;padding:12px;margin-top:12px;border-radius:10px}button{background:#c6f24e;border:0;font-weight:700}.err{color:#fda4af}</style></head><body><main><h1>Primi Math test site</h1><p>Enter the test-site password to continue.</p>' + (message ? '<p class="err">' + message + '</p>' : '') + '<form method="post" action="/__test-login"><label>Password<input type="password" name="password" autocomplete="current-password" required autofocus></label><button type="submit">Open test site</button></form></main></body></html>';
+    app.use((req, res, next) => {
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      res.setHeader('Cache-Control', 'no-store');
+      if (req.path === '/api/health') return next();
+      if (!TEST_SITE_PASSWORD) {
+        return res.status(503).type('html').send('<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><title>Test site not configured</title></head><body><h1>Test site password is not configured</h1><p>Set TEST_SITE_PASSWORD in the test service environment, keep TEST_SITE_MODE=1, and redeploy or restart. Do not set either variable on the live service.</p></body></html>');
+      }
+      if (req.path === '/__test-login' && req.method === 'GET') return res.type('html').send(gatePage(''));
+      if (req.path === '/__test-login' && req.method === 'POST') {
+        return express.urlencoded({ extended: false, limit: '4kb' })(req, res, () => {
+          const ip = req.ip || 'unknown';
+          const now = Date.now();
+          const attempts = (gateAttempts.get(ip) || []).filter((t) => now - t < 60000);
+          if (attempts.length >= 10) return res.status(429).type('html').send(gatePage('Too many attempts. Wait a minute and try again.', 429));
+          const given = String((req.body && req.body.password) || '');
+          if (!given || !safeEqual(given, TEST_SITE_PASSWORD)) {
+            attempts.push(now); gateAttempts.set(ip, attempts);
+            return res.status(401).type('html').send(gatePage('Incorrect password.'));
+          }
+          gateAttempts.delete(ip);
+          const expires = now + 12 * 60 * 60 * 1000;
+          res.setHeader('Set-Cookie', 'primi_test_gate=' + encodeURIComponent(gateToken(expires)) + '; Path=/; HttpOnly; SameSite=Lax; Max-Age=43200' + (BASE_URL.startsWith('https://') ? '; Secure' : ''));
+          return res.redirect(303, '/');
+        });
+      }
+      if (req.path === '/__test-logout') {
+        res.setHeader('Set-Cookie', 'primi_test_gate=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0' + (BASE_URL.startsWith('https://') ? '; Secure' : ''));
+        return res.redirect(303, '/__test-login');
+      }
+      if (gateOk(req)) return next();
+      if (req.path.startsWith('/api/')) return fail(res, 401, 'Test-site password required.');
+      return res.status(401).type('html').send(gatePage(''));
+    });
+  }
   // primimath.com is the real address. The old platform address
   // (primi-math.onrender.com) still serves this same app, but the
   // Stripe Payment Links created before the Dec 1 move still point
@@ -789,7 +885,6 @@ async function main() {
     const query = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
     return res.redirect(301, target + (target.includes('#') ? '' : query));
   });
-  app.use(helmet({ contentSecurityPolicy: false }));
 
   // ---------- Stripe webhook (mock-test purchases) ----------
   // POST /api/stripe/webhook — Stripe calls this when a Payment Link
@@ -1087,7 +1182,8 @@ async function main() {
         contestDate,
         followingContestDate: schedule.contestDatesAfter(contestDate, 1)[0],
         announcement, pinnedAnnouncement, solutionsUrl, hardestProblemUrl,
-        testOpen: startState.state === 'open',
+        testOpen: TEST_SITE_MODE || startState.state === 'open',
+        testSiteMode: TEST_SITE_MODE,
         startWindow: { start: startState.start.toISOString(), end: startState.end.toISOString(), state: startState.state, label: '2:00 PM to 4:00 PM CT' },
         resultsFriday: schedule.resultsFriday(contestDate),
         today,
@@ -1392,8 +1488,8 @@ async function main() {
       req.session.signupId = user.id;
       const contestDate = await db.getContestKey();
       const student = publicStudent(user);
-      student.registeredForContest = await db.isRegisteredForContest(user.id, contestDate);
-      student.parentEmailConfirmed = !!user.parent_email_confirmed;
+      student.registeredForContest = TEST_SITE_MODE || await db.isRegisteredForContest(user.id, contestDate);
+      student.parentEmailConfirmed = TEST_SITE_MODE || !!user.parent_email_confirmed;
       res.json({ ok: true, student, test: await testStatusFor(user) });
     })
   );
@@ -1405,8 +1501,8 @@ async function main() {
       if (!user) return fail(res, 401, 'Please log in first.');
       const contestDate = await db.getContestKey();
       const student = publicStudent(user);
-      student.registeredForContest = await db.isRegisteredForContest(user.id, contestDate);
-      student.parentEmailConfirmed = !!user.parent_email_confirmed;
+      student.registeredForContest = TEST_SITE_MODE || await db.isRegisteredForContest(user.id, contestDate);
+      student.parentEmailConfirmed = TEST_SITE_MODE || !!user.parent_email_confirmed;
       const potw = await db.getUserPotwXp(user.username);
       res.json({ ok: true, student, test: await testStatusFor(user), totalXp: potw.totalXp });
     })
@@ -1447,10 +1543,11 @@ async function main() {
     requireLogin,
     ah(async (req, res) => {
       const contestDate = await db.getContestKey();
-      if (!(await db.isRegisteredForContest(req.user.id, contestDate))) {
+      if (TEST_SITE_MODE) await db.registerForContest(req.user.id, contestDate);
+      else if (!(await db.isRegisteredForContest(req.user.id, contestDate))) {
         return res.status(403).json({ ok: false, error: 'not-registered', contestDate });
       }
-      if (!req.user.parent_email_confirmed) {
+      if (!TEST_SITE_MODE && !req.user.parent_email_confirmed) {
         return res.status(403).json({ ok: false, error: 'email-not-confirmed', contestDate });
       }
       let sess = await db.findSessionBySignup(req.user.id);
@@ -1470,7 +1567,7 @@ async function main() {
         return res.json(out);
       }
       if (!sess) {
-        if (startState.state !== 'open') {
+        if (!TEST_SITE_MODE && startState.state !== 'open') {
           return res.status(403).json({
             ok: false, error: 'locked', contestDate,
             startWindow: { start: startState.start.toISOString(), end: startState.end.toISOString(), state: startState.state, label: '2:00 PM to 4:00 PM CT' },
@@ -1513,7 +1610,8 @@ async function main() {
       // then auto-submit on expiry, exactly like /submit does: the
       // last answer clicked as time runs out is kept, not dropped.
       const saved = parseAnswersJson(sess.answers_json);
-      const incoming = cleanAnswers(req.body && req.body.answers);
+      const contestProblems = await db.getProblemsByDivision(req.user.division || db.divisionForGrade(req.user.grade));
+      const incoming = validAnswersOnly(cleanAnswers(req.body && req.body.answers), contestProblems);
       applyAnswers(saved, incoming);
       const savedFlags = parseAnswersJson(sess.flags_json);
       Object.assign(savedFlags, cleanFlags(req.body && req.body.flags));
@@ -1573,7 +1671,7 @@ async function main() {
   app.post('/api/test/scratch/upload', requireLogin, ah(async (req, res) => {
     const sess = await db.findSessionBySignup(req.user.id);
     if (!sess || !sess.submitted_at) return fail(res, 400, 'Submit your test before uploading scratch work.');
-    if (!sess.scratch_deadline_at || Date.now() > Date.parse(sess.scratch_deadline_at)) {
+    if (!TEST_SITE_MODE && (!sess.scratch_deadline_at || Date.now() > Date.parse(sess.scratch_deadline_at))) {
       return fail(res, 403, 'The 15 minute scratch work upload window has closed. Your score still counts, but top 3 prize eligibility needs scratch work uploaded in time.');
     }
     const checked = validateScratchFiles(req.body && req.body.files, true);
@@ -1592,7 +1690,8 @@ async function main() {
         return fail(res, 400, 'No test in progress.');
       }
       const saved = parseAnswersJson(sess.answers_json);
-      const incoming = cleanAnswers(req.body && req.body.answers);
+      const contestProblems = await db.getProblemsByDivision(req.user.division || db.divisionForGrade(req.user.grade));
+      const incoming = validAnswersOnly(cleanAnswers(req.body && req.body.answers), contestProblems);
       applyAnswers(saved, incoming);
       const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
       await db.updateSessionAnswerTimes(sess.id, JSON.stringify(times));
@@ -1857,13 +1956,13 @@ async function main() {
           divisions: b.divisions || (b.division ? [b.division] : []),
           title: b.title,
           testCount: b.testCount,
-          priceCents: b.priceCents || db.BUNDLE_PRICE_CENTS,
+          priceCents: TEST_SITE_MODE ? 0 : (b.priceCents || db.BUNDLE_PRICE_CENTS),
           version,
           versionLabel: db.versionLabel(version),
-          ownedCurrent: bundleOwnedCurrent,
-          owned: bundleOwned,
+          ownedCurrent: TEST_SITE_MODE || bundleOwnedCurrent,
+          owned: TEST_SITE_MODE || bundleOwned,
           olderVersion: await olderVersionForBundle(b.id),
-          paymentReady: Boolean(links[b.id]),
+          paymentReady: TEST_SITE_MODE || Boolean(links[b.id]),
           bundleExpiresAt: bundleExp,
           expiresAt: bundleExp,
         };
@@ -1887,8 +1986,8 @@ async function main() {
         version,
         versionLabel: db.versionLabel(version),
         versionMonth: db.versionMonth(version),
-        priceCents: 299,
-        bundlePriceCents: db.BUNDLE_PRICE_CENTS,
+        priceCents: TEST_SITE_MODE ? 0 : 299,
+        bundlePriceCents: TEST_SITE_MODE ? 0 : db.BUNDLE_PRICE_CENTS,
         bundles,
         tests: tests.map((t) => ({
           id: t.id,
@@ -1896,13 +1995,13 @@ async function main() {
           grades: db.divisionGrades(t.division),
           testNumber: t.testNumber,
           title: t.title,
-          priceCents: t.priceCents,
+          priceCents: TEST_SITE_MODE ? 0 : t.priceCents,
           version,
           versionLabel: db.versionLabel(version),
-          ownedCurrent: user ? owned.has(t.id) && testAccess[t.id] !== undefined : false,
-          owned: owned.has(t.id),
+          ownedCurrent: TEST_SITE_MODE || (user ? owned.has(t.id) && testAccess[t.id] !== undefined : false),
+          owned: TEST_SITE_MODE || owned.has(t.id),
           olderVersion: testOlder[t.id] || null,
-          paymentReady: Boolean(links[t.id]),
+          paymentReady: TEST_SITE_MODE || Boolean(links[t.id]),
           expiresAt: testAccess[t.id] ? testAccess[t.id].expiresAt : null,
           accessType: testAccess[t.id] ? testAccess[t.id].accessType : null,
           bundleExpiresAt: testAccess[t.id] && testAccess[t.id].accessType === 'bundle' ? testAccess[t.id].expiresAt : null,
@@ -1941,6 +2040,12 @@ async function main() {
           const single = purchaseByKey.get(key);
           const bundle = purchaseByKey.get(`${db.bundleIdForDivision(test.division)}|${v}`);
           ownedPairs.set(key, { test, version: v, purchase: single || bundle || null });
+        }
+      }
+      if (TEST_SITE_MODE) {
+        for (const test of currentTests) {
+          const key = `${test.id}|${version}`;
+          if (!ownedPairs.has(key)) ownedPairs.set(key, { test, version, purchase: { purchased_at: new Date().toISOString() } });
         }
       }
       const out = [];
@@ -1999,14 +2104,14 @@ async function main() {
             // The report for this attempt is included with the mock
             // test: owned means owning the test, never a purchase.
             reportKey: scoreReport.mockReportKey(test.id, a.version || v, a.id),
-            reportOwned: await db.ownsMockTest(req.user.username, test.id),
+            reportOwned: TEST_SITE_MODE || await db.ownsMockTest(req.user.username, test.id),
           }))),
         });
       }
       const bundlesOwned = {};
       const bundleExpiresAt = {};
       for (const b of db.BUNDLES) {
-        bundlesOwned[b.id] = await db.hasBundleIdPurchaseVersion(req.user.username, b.id, version);
+        bundlesOwned[b.id] = TEST_SITE_MODE || await db.hasBundleIdPurchaseVersion(req.user.username, b.id, version);
         bundleExpiresAt[b.id] = bundlesOwned[b.id]
           ? await db.mockBundleExpiryForVersion(req.user.username, b.id, version)
           : null;
@@ -2028,6 +2133,9 @@ async function main() {
           });
         }
       }
+      if (TEST_SITE_MODE) {
+        for (const b of db.BUNDLES) if (!bundles.some((x) => x.id === b.id && x.version === version)) bundles.push({ id: b.id, division: b.division, title: b.title, version, versionLabel: db.versionLabel(version), owned: true, bundleExpiresAt: null, expiresAt: null });
+      }
       res.json({ ok: true, tests: out, bundles, bundlesOwned, bundleExpiresAt, bundleOwned: Object.values(bundlesOwned).some(Boolean) });
     })
   );
@@ -2046,6 +2154,7 @@ async function main() {
     ah(async (req, res) => {
       const id = String(req.params.id);
       const version = db.getCurrentMockVersion();
+      if (TEST_SITE_MODE) return res.json({ ok: true, owned: true, freeTestSite: true, mockTestId: id, bundle: db.isBundleId(id), version, versionLabel: db.versionLabel(version) });
       const bundle = db.bundleForId(id);
       if (bundle) {
         // Owning only an older version does NOT block buying the current
@@ -2087,6 +2196,7 @@ async function main() {
     ah(async (req, res) => {
       const id = String(req.params.id);
       const version = db.getCurrentMockVersion();
+      if (TEST_SITE_MODE) return res.json({ ok: true, owned: true, freeTestSite: true, mockTestId: id, bundle: db.isBundleId(id), version, versionLabel: db.versionLabel(version) });
       if (db.isBundleId(id)) {
         const bundle = db.bundleForId(id);
         // Owned means owning the CURRENT version, so the success page
@@ -2119,7 +2229,7 @@ async function main() {
       const id = String(req.params.id);
       const test = await db.findMockTest(id);
       if (!test) return fail(res, 404, 'Mock test not found.');
-      if (!(await db.ownsMockTest(req.user.username, id))) {
+      if (!TEST_SITE_MODE && !(await db.ownsMockTest(req.user.username, id))) {
         return fail(res, 403, 'Buy this mock test first, it costs $2.99 (or $25 for your division bundle, all 10 tests).');
       }
       // Which version the student takes: the purchase with the latest
@@ -2127,7 +2237,7 @@ async function main() {
       // resumes in ITS version; a fresh session is created in the
       // purchase version.
       const purchase = await db.mockPurchaseVersion(req.user.username, id);
-      if (purchase && !purchase.valid) {
+      if (!TEST_SITE_MODE && purchase && !purchase.valid) {
         return res.status(403).json({
           ok: false,
           error: 'access-expired',
@@ -2145,7 +2255,7 @@ async function main() {
       }
       if (!sess) {
         const now = new Date();
-        const sessionVersion = purchase ? purchase.version : db.getCurrentMockVersion();
+        const sessionVersion = TEST_SITE_MODE ? db.getCurrentMockVersion() : (purchase ? purchase.version : db.getCurrentMockVersion());
         sess = await db.createMockSession(
           req.user.id,
           req.user.username,
@@ -2191,7 +2301,7 @@ async function main() {
       // Merge the incoming answers and flags into the saved set FIRST,
       // then auto-submit on expiry, exactly like /submit does.
       const saved = parseAnswersJson(sess.answers_json);
-      const incoming = cleanAnswers(req.body && req.body.answers);
+      const incoming = validAnswersOnly(cleanAnswers(req.body && req.body.answers), await db.getMockProblems(id, sess.version));
       applyAnswers(saved, incoming);
       const savedFlags = parseAnswersJson(sess.flags_json);
       Object.assign(savedFlags, cleanFlags(req.body && req.body.flags));
@@ -2235,7 +2345,7 @@ async function main() {
       const sess = await db.findMockSession(req.user.username, id, true);
       if (!sess) return fail(res, 400, 'No mock test in progress.');
       const saved = parseAnswersJson(sess.answers_json);
-      const incoming = cleanAnswers(req.body && req.body.answers);
+      const incoming = validAnswersOnly(cleanAnswers(req.body && req.body.answers), await db.getMockProblems(id, sess.version));
       applyAnswers(saved, incoming);
       const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
       await db.updateMockSessionAnswerTimes(sess.id, JSON.stringify(times));
@@ -2370,7 +2480,12 @@ async function main() {
       // Only the display name is exposed, never the claim email.
       const potwSponsor = await db.findPaidPotwSponsorClaim(weekStart);
       out.sponsorName = potwSponsor ? potwSponsor.display_name : '';
-      if (user) {
+      if (TEST_SITE_MODE) {
+        if (user) out.totalXp = (await db.getUserPotwXp(user.username)).totalXp;
+        out.division = user ? (user.division || db.divisionForGrade(user.grade)) : '';
+        const both = await Promise.all(['division-1', 'division-2'].map((d) => db.getPotwProblemForWeek(weekStart, d)));
+        out.problems = await Promise.all(both.filter(Boolean).map((problem) => potwProblemView(problem, user)));
+      } else if (user) {
         const potw = await db.getUserPotwXp(user.username);
         out.totalXp = potw.totalXp;
         // A signed-in student gets their own division's problem only.
@@ -2411,7 +2526,7 @@ async function main() {
         if (!problem || problem.week_start !== weekStart) {
           return fail(res, 404, 'No problem this week yet. The next problem arrives Monday.');
         }
-        if (problem.division && problem.division !== division) {
+        if (!TEST_SITE_MODE && problem.division && problem.division !== division) {
           return fail(res, 403, 'That problem is for the other division.');
         }
       } else {
@@ -2513,11 +2628,11 @@ async function main() {
       activeTheme: profile.activeTheme,
       badges: XP_BADGES.map((b) => ({
         id: b.id, name: b.name, threshold: b.threshold, tagline: b.tagline, svg: b.svg,
-        earned: profile.lifetimeXp >= b.threshold,
+        earned: TEST_SITE_MODE || profile.lifetimeXp >= b.threshold,
       })),
       themes: XP_THEMES.map((t) => ({
         id: t.id, name: t.name, description: t.description, swatch: t.swatch, cost: t.cost,
-        unlocked: t.id === 'lime' || profile.unlockedThemes.includes(t.id),
+        unlocked: TEST_SITE_MODE || t.id === 'lime' || profile.unlockedThemes.includes(t.id),
         active: profile.activeTheme === t.id,
       })),
     };
@@ -2549,7 +2664,7 @@ async function main() {
       const theme = XP_THEMES.find((t) => t.id === themeId);
       if (!theme) return fail(res, 400, 'That theme does not exist.');
       const profile = await db.getXpProfile(req.user.username);
-      if (themeId !== 'lime' && !profile.unlockedThemes.includes(themeId)) {
+      if (!TEST_SITE_MODE && themeId !== 'lime' && !profile.unlockedThemes.includes(themeId)) {
         return fail(res, 400, 'That theme is not unlocked yet. Email help@primimath.com to redeem it for 20 XP.');
       }
       res.json(xpProfileResponse(await db.setActiveThemeForUser(req.user.username, themeId)));
@@ -2649,11 +2764,11 @@ async function main() {
       : null;
     res.json({
       ok: true,
-      chipInUrl,
-      sponsorProblemReady: Boolean(supportPaymentUrl('SPONSOR_PROBLEM_URL')),
-      sponsorProblemPriceCents: 2500,
-      potwSponsorReady: Boolean(supportPaymentUrl('POTW_SPONSOR_URL')),
-      potwSponsorPriceCents: 5000,
+      chipInUrl: TEST_SITE_MODE ? '/support-thanks.html' : chipInUrl,
+      sponsorProblemReady: TEST_SITE_MODE || Boolean(supportPaymentUrl('SPONSOR_PROBLEM_URL')),
+      sponsorProblemPriceCents: TEST_SITE_MODE ? 0 : 2500,
+      potwSponsorReady: TEST_SITE_MODE || Boolean(supportPaymentUrl('POTW_SPONSOR_URL')),
+      potwSponsorPriceCents: TEST_SITE_MODE ? 0 : 5000,
     });
   });
 
@@ -2662,8 +2777,8 @@ async function main() {
     ah(async (req, res) => {
       res.json({
         ok: true,
-        priceCents: 2500,
-        paymentReady: Boolean(supportPaymentUrl('SPONSOR_PROBLEM_URL')),
+        priceCents: TEST_SITE_MODE ? 0 : 2500,
+        paymentReady: TEST_SITE_MODE || Boolean(supportPaymentUrl('SPONSOR_PROBLEM_URL')),
         ...(await problemSponsorGrid()),
       });
     })
@@ -2673,7 +2788,7 @@ async function main() {
     '/api/problem-sponsors/claim',
     ah(async (req, res) => {
       const sponsorUrl = supportPaymentUrl('SPONSOR_PROBLEM_URL');
-      if (!sponsorUrl) {
+      if (!TEST_SITE_MODE && !sponsorUrl) {
         return fail(res, 503, 'Sponsor a problem is coming soon. Please check back shortly.');
       }
       const body = req.body || {};
@@ -2713,6 +2828,10 @@ async function main() {
           else throw err;
         }
       }
+      if (TEST_SITE_MODE) {
+        await db.markProblemSponsorPaid(claim.id, 'test-site-free', { amountMismatch: false });
+        return res.json({ ok: true, claimId: claim.id, division, problemNumber, freeTestSite: true, redirectUrl: '/support-thanks.html' });
+      }
       const sep = sponsorUrl.includes('?') ? '&' : '?';
       res.json({
         ok: true,
@@ -2749,8 +2868,8 @@ async function main() {
       });
       res.json({
         ok: true,
-        priceCents: 5000,
-        paymentReady: Boolean(supportPaymentUrl('POTW_SPONSOR_URL')),
+        priceCents: TEST_SITE_MODE ? 0 : 5000,
+        paymentReady: TEST_SITE_MODE || Boolean(supportPaymentUrl('POTW_SPONSOR_URL')),
         weeks,
       });
     })
@@ -2760,7 +2879,7 @@ async function main() {
     '/api/potw-sponsors/claim',
     ah(async (req, res) => {
       const sponsorUrl = supportPaymentUrl('POTW_SPONSOR_URL');
-      if (!sponsorUrl) {
+      if (!TEST_SITE_MODE && !sponsorUrl) {
         return fail(res, 503, 'Sponsor the Problem of the Week is coming soon. Please check back shortly.');
       }
       const body = req.body || {};
@@ -2796,6 +2915,10 @@ async function main() {
           else throw err;
         }
       }
+      if (TEST_SITE_MODE) {
+        await db.markPotwSponsorPaid(claim.id, 'test-site-free', { amountMismatch: false });
+        return res.json({ ok: true, claimId: claim.id, weekStart, freeTestSite: true, redirectUrl: '/support-thanks.html' });
+      }
       const sep = sponsorUrl.includes('?') ? '&' : '?';
       res.json({
         ok: true,
@@ -2824,7 +2947,7 @@ async function main() {
     ah(async (req, res) => {
       // Public listing: retired earlier editions are hidden. Their
       // owners still see them under /api/shop/mine.
-      const products = readShopProducts().filter((p) => !p.retired);
+      const products = TEST_SITE_MODE ? readShopProducts() : readShopProducts().filter((p) => !p.retired);
       const links = readShopLinks();
       const user = await currentUser(req);
       const owned = new Set();
@@ -2839,10 +2962,10 @@ async function main() {
           description: p.description,
           category: p.category,
           level: p.level,
-          priceCents: p.priceCents,
+          priceCents: TEST_SITE_MODE ? 0 : p.priceCents,
           files: p.files.map((f) => ({ key: f.key, label: f.label })),
-          owned: owned.has(p.id),
-          paymentReady: Boolean(links[p.id]),
+          owned: TEST_SITE_MODE || owned.has(p.id),
+          paymentReady: TEST_SITE_MODE || Boolean(links[p.id]),
         })),
       });
     })
@@ -2856,6 +2979,10 @@ async function main() {
       const products = readShopProducts();
       const byId = new Map(products.map((p) => [p.id, p]));
       const out = [];
+      if (TEST_SITE_MODE) {
+        for (const product of products) out.push({ id: product.id, title: product.title, purchasedAt: new Date().toISOString(), files: product.files.map((f) => ({ key: f.key, label: f.label })) });
+        return res.json({ ok: true, products: out });
+      }
       for (const p of await db.getShopPurchasesByUsername(req.user.username)) {
         const product = byId.get(p.product_id);
         if (!product) continue;
@@ -2885,8 +3012,8 @@ async function main() {
       const id = String(req.params.id);
       const product = findShopProduct(id);
       if (!product) return fail(res, 404, 'Shop product not found.');
-      if (await db.hasShopPurchase(req.user.username, id)) {
-        return res.json({ ok: true, owned: true, productId: id });
+      if (TEST_SITE_MODE || await db.hasShopPurchase(req.user.username, id)) {
+        return res.json({ ok: true, owned: true, freeTestSite: TEST_SITE_MODE, productId: id });
       }
       // Retired earlier editions are not for sale to new buyers; the
       // current edition is a separate catalog entry.
@@ -2909,7 +3036,7 @@ async function main() {
       const id = String(req.params.id);
       const product = findShopProduct(id);
       if (!product) return fail(res, 404, 'Shop product not found.');
-      const owned = await db.hasShopPurchase(req.user.username, id);
+      const owned = TEST_SITE_MODE || await db.hasShopPurchase(req.user.username, id);
       res.json({ ok: true, productId: id, owned, files: owned ? product.files.map((f) => ({ key: f.key, label: f.label })) : [] });
     })
   );
@@ -2926,7 +3053,7 @@ async function main() {
       const id = String(req.params.id);
       const product = findShopProduct(id);
       if (!product) return fail(res, 404, 'Shop product not found.');
-      if (!(await db.hasShopPurchase(req.user.username, id))) {
+      if (!TEST_SITE_MODE && !(await db.hasShopPurchase(req.user.username, id))) {
         return fail(res, 403, 'You do not own this product yet. Buy it from the shop first.');
       }
       const fileKey = String(req.query.file || product.files[0].key);
@@ -2964,9 +3091,9 @@ async function main() {
     return {
       reportKey,
       kind: 'contest',
-      priceCents: REPORT_PRICE_CENTS,
-      owned: await db.hasReportPurchase(user.username, reportKey),
-      paymentReady: Boolean(readReportLinks().report),
+      priceCents: TEST_SITE_MODE ? 0 : REPORT_PRICE_CENTS,
+      owned: TEST_SITE_MODE || await db.hasReportPurchase(user.username, reportKey),
+      paymentReady: TEST_SITE_MODE || Boolean(readReportLinks().report),
     };
   }
 
@@ -2979,8 +3106,8 @@ async function main() {
       mockTestId: sess.mock_test_id,
       version: sess.version,
       attemptId: sess.id,
-      priceCents: REPORT_PRICE_CENTS,
-      owned: await db.ownsMockTest(user.username, sess.mock_test_id),
+      priceCents: TEST_SITE_MODE ? 0 : REPORT_PRICE_CENTS,
+      owned: TEST_SITE_MODE || await db.ownsMockTest(user.username, sess.mock_test_id),
       paymentReady: false, // mock reports are never bought; no Stripe link is consulted
     };
   }
@@ -3100,6 +3227,7 @@ async function main() {
         }
       }
       if (!sess || !sess.submitted_at) return fail(res, 400, 'Take the test first, the report is built from your submitted answers.');
+      if (TEST_SITE_MODE) return res.json({ ok: true, owned: true, freeTestSite: true, reportKey });
       if (parsed.kind === 'mock') {
         return fail(res, 400, 'Mock score reports are included with your mock test. Open the report from your result page.');
       }
@@ -3125,7 +3253,7 @@ async function main() {
     ah(async (req, res) => {
       const reportKey = String((req.body && req.body.reportKey) || '').trim();
       if (!scoreReport.parseReportKey(reportKey)) return fail(res, 400, 'Unknown score report.');
-      const owned = await db.hasReportPurchase(req.user.username, reportKey);
+      const owned = TEST_SITE_MODE || await db.hasReportPurchase(req.user.username, reportKey);
       res.json({ ok: true, owned, reportKey });
     })
   );
@@ -3155,7 +3283,7 @@ async function main() {
       if (!parsed) return fail(res, 404, 'Score report not found.');
       let report = null;
       if (parsed.kind === 'contest') {
-        if (!(await db.hasReportPurchase(req.user.username, reportKey))) {
+        if (!TEST_SITE_MODE && !(await db.hasReportPurchase(req.user.username, reportKey))) {
           return fail(res, 403, 'This score report has not been purchased yet.');
         }
         const sess = await db.findSessionBySignup(req.user.id);
@@ -3166,7 +3294,7 @@ async function main() {
         if (!sess || sess.username !== req.user.username || sess.mock_test_id !== parsed.mockTestId || sess.version !== parsed.version || !sess.submitted_at) {
           return fail(res, 404, 'Score report not found.');
         }
-        if (!(await db.ownsMockTest(req.user.username, sess.mock_test_id))) {
+        if (!TEST_SITE_MODE && !(await db.ownsMockTest(req.user.username, sess.mock_test_id))) {
           return fail(res, 403, 'This mock test is not in your library, so its detailed score report is not available.');
         }
         report = await buildMockReport(req.user, sess);
@@ -3238,9 +3366,9 @@ async function main() {
     // email, report card or school ID), and a student flagged for a
     // random audit needs the same proof. Unverified top-3 students stay
     // at participation until the proof is marked.
-    const published = (await db.getSetting('results_published')) === '1';
+    const published = TEST_SITE_MODE || (await db.getSetting('results_published')) === '1';
     const verification = await db.getEntryVerification(user.id, await db.getContestKey());
-    const gradeVerified = !!verification.gradeVerified;
+    const gradeVerified = TEST_SITE_MODE || !!verification.gradeVerified;
     const certificateType = !published ? 'participant'
       : !disqualified && gradeVerified && place === 1 ? 'gold'
       : !disqualified && gradeVerified && place === 2 ? 'silver'
@@ -3303,7 +3431,7 @@ async function main() {
   app.get(
     '/api/standings',
     ah(async (req, res) => {
-      const published = (await db.getSetting('results_published')) === '1';
+      const published = TEST_SITE_MODE || (await db.getSetting('results_published')) === '1';
       const contestDate = await db.getContestKey();
       if (!published) return res.json({ ok: true, published: false, contestDate });
       const rows = await db.getAll(
@@ -3381,10 +3509,12 @@ async function main() {
       if (!secret || !totp.verifyCode(secret, code)) {
         return res.status(401).json({ ok: false, totpRequired: true, error: 'That authenticator code is wrong or has expired. Check the app and try the current code.' });
       }
+      await new Promise((resolve, reject) => req.session.regenerate((e) => (e ? reject(e) : resolve())));
       req.session.organizer = true;
       req.session.organizer2fa = true;
       return res.json({ ok: true });
     }
+    await new Promise((resolve, reject) => req.session.regenerate((e) => (e ? reject(e) : resolve())));
     req.session.organizer = true;
     res.json({ ok: true });
   }));
@@ -3477,8 +3607,8 @@ async function main() {
     })
   );
 
-  app.get('/api/organizer/me', (req, res) => {
-    res.json({ ok: true, organizer: Boolean(req.session && req.session.organizer) });
+  app.get('/api/organizer/me', requireOrganizer, (req, res) => {
+    res.json({ ok: true, organizer: true });
   });
 
   app.get(
@@ -4253,6 +4383,21 @@ async function main() {
     })
   );
 
+  // ---------- organizer UI (server-gated; never in public bundle) ----------
+  const organizerAuthed = (req) => Boolean(req.session && req.session.organizer && (!organizerTotpEnabled || req.session.organizer2fa));
+  app.get('/organizer.html', (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    const file = organizerAuthed(req)
+      ? path.join(__dirname, 'private', 'organizer.html')
+      : path.join(__dirname, 'public', 'organizer.html');
+    res.sendFile(file);
+  });
+  app.get('/organizer.js', requireOrganizer, (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.type('application/javascript').sendFile(path.join(__dirname, 'private', 'organizer.js'));
+  });
+
   // ---------- shop files guard ----------
   // Product PDFs live in public/shop-files/, but a static file is
   // downloadable by anyone who knows its URL, so direct requests
@@ -4265,7 +4410,7 @@ async function main() {
     const product = products.find((p) => p.files.some((f) => f.file === file));
     if (!product) return fail(res, 404, 'File not found.');
     const user = await currentUser(req);
-    if (!user || !(await db.hasShopPurchase(user.username, product.id))) {
+    if (!TEST_SITE_MODE && (!user || !(await db.hasShopPurchase(user.username, product.id)))) {
       return fail(res, 403, 'This file is part of a paid shop product. Buy it from the shop first.');
     }
     next();
@@ -4304,6 +4449,7 @@ async function main() {
       + '</div></main></body></html>';
   }
   app.get('/journal.html', (req, res, next) => {
+    if (TEST_SITE_MODE) return next();
     const state = articleOfWeek.articleOfWeek();
     if (!state.live) return next(); // Before the anchor: all six, as today.
     const tpl = journalTemplateHtml();
@@ -4321,6 +4467,7 @@ async function main() {
     res.type('html').send(tpl.slice(0, start) + card + tpl.slice(end + '</article>'.length));
   });
   app.get('/journal/:slug', (req, res, next) => {
+    if (TEST_SITE_MODE) return next();
     const slug = String(req.params.slug || '');
     if (!/\.html$/i.test(slug)) return next(); // Hero images and other assets pass through.
     const state = articleOfWeek.articleOfWeek();
@@ -4329,6 +4476,7 @@ async function main() {
     return res.status(404).type('html').send(articleGoneHtml(state));
   });
   app.get('/sitemap.xml', (req, res, next) => {
+    if (TEST_SITE_MODE) return next();
     const state = articleOfWeek.articleOfWeek();
     if (!state.live) return next(); // Before the anchor: all six articles listed.
     let xml;
@@ -4359,6 +4507,7 @@ async function main() {
   app.listen(PORT, () => {
     console.log(`Primi Math listening on http://localhost:${PORT} (BASE_URL ${BASE_URL})`);
     console.log(`Database: ${db.describeBackend()}`);
+    if (TEST_SITE_MODE) console.log('TEST SITE MODE: password gate on, everything free/unlocked, contest start anytime.');
     if (!db.isReady()) console.log('NOTE: database not yet reachable — API routes answer 503 until it connects (retrying).');
     if (SESSION_SECRET.startsWith('dev-only')) console.log('WARNING: using dev SESSION_SECRET — set SESSION_SECRET in production.');
     if (!ORGANIZER_PASSWORD) console.log('WARNING: ORGANIZER_PASSWORD is not set — organizer login will always fail.');
