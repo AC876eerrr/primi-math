@@ -1,4 +1,4 @@
-/* Primi Math — deep navy / lime, with a light theme (the toggle lives in the top bar) */
+/* Primi Math: deep navy / lime, with a light theme (the toggle lives in the top bar) */
 :root{
   --bg:#070B14;
   --panel:#0D1524;
@@ -145,7 +145,7 @@ html[data-theme="light"][data-xp-theme="mint"]{--lime:#0D9488;--lime-dim:#0F766E
 .founder-quote footer{margin-top:12px;font-size:.9rem;color:var(--muted)}
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:var(--bg)}
 body{
   background:var(--bg);
   color:var(--text);
@@ -919,3 +919,52 @@ a.level-card:hover{border-color:var(--lime-text)}
     -webkit-print-color-adjust:exact;print-color-adjust:exact;
   }
 }
+
+/* Drill pack identities: subject color, symbol and pattern; level shape.
+   AMC 8 cards are rounded with a circular seal. AMC 10 cards are angular
+   with a clipped seal and a stronger top rule. */
+.drill-showcase-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 18px}
+.drill-card{--drill:#C6F24E;--drill-ink:#243300;--drill-soft:rgba(198,242,78,.14);position:relative;overflow:hidden;background:linear-gradient(155deg,var(--drill-soft),transparent 58%),var(--panel);border:1px solid color-mix(in srgb,var(--drill) 58%,var(--border));padding:0;isolation:isolate;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.drill-card:hover{transform:translateY(-3px);border-color:var(--drill);box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.drill-card:focus-visible{outline:3px solid var(--drill);outline-offset:3px}
+.drill-card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(circle at 88% 8%,color-mix(in srgb,var(--drill) 34%,transparent) 0 52px,transparent 53px)}
+.drill-number-theory{--drill:#E8C468;--drill-ink:#3A2A00;--drill-soft:rgba(232,196,104,.16)}
+.drill-counting-probability{--drill:#9B7BFF;--drill-ink:#24104D;--drill-soft:rgba(155,123,255,.16)}
+.drill-algebra{--drill:#2DD4BF;--drill-ink:#003B34;--drill-soft:rgba(45,212,191,.15)}
+.drill-geometry{--drill:#FF7A59;--drill-ink:#4A1608;--drill-soft:rgba(255,122,89,.16)}
+.drill-number-theory::before{background-image:radial-gradient(circle,color-mix(in srgb,var(--drill) 38%,transparent) 2px,transparent 2.5px);background-size:22px 22px;background-position:88% 0}
+.drill-counting-probability::before{background-image:linear-gradient(color-mix(in srgb,var(--drill) 24%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--drill) 24%,transparent) 1px,transparent 1px);background-size:24px 24px}
+.drill-algebra::before{background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--drill) 20%,transparent) 0 2px,transparent 2px 18px)}
+.drill-geometry::before{background-image:linear-gradient(30deg,transparent 49%,color-mix(in srgb,var(--drill) 30%,transparent) 50%,transparent 51%),linear-gradient(150deg,transparent 49%,color-mix(in srgb,var(--drill) 30%,transparent) 50%,transparent 51%);background-size:42px 42px}
+.drill-level-amc8{border-radius:22px}
+.drill-level-amc10{border-radius:6px;border-top:6px solid var(--drill)}
+.drill-art{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 4px}
+.drill-symbol{display:grid;place-items:center;width:58px;height:58px;flex:0 0 58px;background:var(--drill);color:var(--drill-ink);font-family:"Bricolage Grotesque","Archivo",sans-serif;font-size:1.55rem;font-weight:800;line-height:1}
+.drill-level-amc8 .drill-symbol{border-radius:50%}
+.drill-level-amc10 .drill-symbol{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.drill-level-seal{font-family:"Bricolage Grotesque","Archivo",sans-serif;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;color:var(--text);border:1px solid color-mix(in srgb,var(--drill) 65%,var(--border));padding:7px 10px;background:color-mix(in srgb,var(--panel) 82%,transparent)}
+.drill-level-amc8 .drill-level-seal{border-radius:999px}
+.drill-level-amc10 .drill-level-seal{border-radius:3px}
+.drill-card-body{padding:10px 18px 18px;display:flex;flex-direction:column;flex:1}
+.drill-card h3{font-size:1.28rem;margin:4px 0 8px}
+.drill-subject{color:var(--drill);font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.72rem}
+[data-theme="light"] .drill-subject{color:color-mix(in srgb,var(--drill) 58%,#111)}
+.drill-topics{color:var(--muted);font-size:.94rem;line-height:1.55}
+.drill-facts{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.drill-fact{font-size:.78rem;font-weight:700;border:1px solid var(--border);padding:5px 8px;background:color-mix(in srgb,var(--panel) 78%,transparent)}
+.drill-level-amc8 .drill-fact{border-radius:999px}
+.drill-card .mock-price{color:var(--text);margin-top:auto}
+.drill-card .mock-action .btn{width:100%;text-align:center;background:var(--drill);border-color:var(--drill);color:var(--drill-ink)}
+.drill-card .mock-action .btn:hover{filter:brightness(1.08)}
+.drill-owned{font-weight:800;color:var(--drill);margin:4px 0 8px}
+a.drill-card{color:var(--text);text-decoration:none;display:flex;flex-direction:column;min-height:238px}
+a.drill-card .drill-card-body{padding-bottom:18px}
+.drill-home-price{margin-top:auto;padding-top:14px;font-family:"Bricolage Grotesque","Archivo",sans-serif;font-size:1.35rem;font-weight:800}
+.drill-home-link{font-weight:800;color:var(--drill)}
+[data-theme="light"] .drill-home-link{color:color-mix(in srgb,var(--drill) 58%,#111)}
+.drill-showcase-note{color:var(--muted);max-width:720px}
+.shop-grade .div-grid{grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.shop-grade .div-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:900px){.drill-showcase-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.drill-showcase-grid,.shop-grade .div-grid{grid-template-columns:1fr}.drill-card{min-height:0}.drill-art{padding:16px 16px 2px}.drill-card-body{padding:8px 16px 16px}}
+@media(prefers-reduced-motion:reduce){.drill-card{transition:none}.drill-card:hover{transform:none}}
