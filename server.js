@@ -749,13 +749,39 @@ async function main() {
   // Reject cross-site state-changing requests when a browser sends an
   // Origin that does not match this host. Stripe webhooks send no Origin
   // and are signature-verified separately.
+  //
+  // Compare hostnames, not raw Host values: behind Render's proxy the
+  // raw Host header can carry an internal name/port while the browser
+  // Origin carries the public hostname (this broke POST /__test-login
+  // on the test service). Express (trust proxy) derives req.hostname
+  // from X-Forwarded-Host; BASE_URL is the configured canonical host.
+  // An Origin matching any of those is same-site; anything else, or a
+  // malformed Origin, is rejected. This applies to every POST,
+  // including /__test-login: the gate gets no CSRF exemption.
+  const hostnameOf = (value) => {
+    let host = String(value || '').split(',')[0].trim().toLowerCase();
+    if (!host) return '';
+    if (host.startsWith('[')) { // IPv6 literal, maybe with port
+      const end = host.indexOf(']');
+      return end > 0 ? host.slice(1, end) : '';
+    }
+    return host.split(':')[0];
+  };
   app.use((req, res, next) => {
     if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
     const origin = String(req.headers.origin || '');
     if (!origin) return next();
-    try {
-      if (new URL(origin).host !== req.headers.host) return fail(res, 403, 'Cross-site request rejected.');
-    } catch (_) { return fail(res, 403, 'Cross-site request rejected.'); }
+    let originHostname = '';
+    try { originHostname = new URL(origin).hostname.toLowerCase(); } catch (_) { /* malformed */ }
+    const allowed = new Set([
+      hostnameOf(req.hostname),
+      hostnameOf(req.headers['x-forwarded-host']),
+      hostnameOf(req.headers.host),
+      hostnameOf(new URL(BASE_URL).hostname),
+    ].filter(Boolean));
+    if (!originHostname || !allowed.has(originHostname)) {
+      return fail(res, 403, 'Cross-site request rejected.');
+    }
     next();
   });
   if (TEST_SITE_MODE) {
