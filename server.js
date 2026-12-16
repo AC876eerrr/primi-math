@@ -1300,10 +1300,21 @@ async function main() {
         return fail(res, 400, 'Username must be 3-20 characters: lowercase letters, numbers, and underscores only.');
       }
       // Public names are username only: no offensive, impersonating,
-      // or real-name usernames (see lib/username-moderation.js). The
-      // error never says which rule matched.
-      if (!usernameModeration.isUsernameAllowed(username, { studentName })) {
-        return fail(res, 400, 'Please choose a different username.');
+      // or real-name usernames (see lib/username-moderation.js).
+      // Full-name blocks say so clearly; offensive/impersonation
+      // blocks stay generic. Test site only: Anderson may register
+      // his own anderson_cheng handle for testing; live moderation
+      // is unchanged and every other username still goes through
+      // the full check even in test mode.
+      const testOwnerUsername = TEST_SITE_MODE && username === 'anderson_cheng';
+      if (!testOwnerUsername) {
+        const blockReason = usernameModeration.usernameBlockReason(username, { studentName });
+        if (blockReason === 'real-name') {
+          return fail(res, 400, 'Usernames cannot be your full name. Please choose a nickname or handle instead.');
+        }
+        if (blockReason) {
+          return fail(res, 400, 'Please choose a different username.');
+        }
       }
       if (password.length < 8 || password.length > 72) {
         return fail(res, 400, 'Password must be 8-72 characters.');
