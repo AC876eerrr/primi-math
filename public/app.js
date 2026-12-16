@@ -2387,7 +2387,7 @@ function mockCardHtml(t, loggedIn, bundleExpiries, topVersionMonth) {
   }
   const divLabel = t.division === 'division-1' ? 'Division 1 · Grades 4 to 6' : t.division === 'division-2' ? 'Division 2 · Grades 7 to 8' : '';
   const expiry = ownedCurrent ? mockExpiryText(t, bundleExpiries) : '';
-  return '<div class="div-tile mock-card"><span class="grade-tag">Mock test</span><h3>' + esc(t.title) + '</h3>'
+  return '<div class="div-tile mock-card" data-product-id="' + esc(t.id) + '"><span class="grade-tag">Mock test</span><h3>' + esc(t.title) + '</h3>'
     + '<div class="mock-meta">15 problems · 30 minutes · Hints + topics included' + (divLabel ? ' · ' + esc(divLabel) : '') + (expiry ? ' · <span class="mock-expiry">' + esc(expiry) + '</span>' : '') + '</div>'
     + (olderNote ? '<div class="mock-meta">' + olderNote + '</div>' : '')
     + '<div class="mock-price">' + price + '</div>'
@@ -2415,7 +2415,7 @@ function bundleCardHtml(bundle, loggedIn, topVersionMonth) {
   } else {
     action = '<button type="button" class="btn small" data-mock-buy="' + esc(bundle.id) + '">' + esc(buyLabel) + '</button>';
   }
-  return '<div class="div-tile mock-card"><span class="grade-tag">Best value</span><h3>' + esc(bundle.title) + '</h3>'
+  return '<div class="div-tile mock-card" data-product-id="' + esc(bundle.id) + '"><span class="grade-tag">Best value</span><h3>' + esc(bundle.title) + '</h3>'
     + '<div class="mock-meta">All ' + (bundle.testCount || 10) + ' mock tests' + ' in this division' + ' · 15 problems · 30 minutes each</div>'
     + (olderNote ? '<div class="mock-meta">' + olderNote + '</div>' : '')
     + '<div class="mock-price">' + price + ' <span class="muted small">($2.99 each separately)</span></div>'
@@ -2576,7 +2576,7 @@ function shopCardHtml(p, loggedIn) {
   } else {
     action = '<button type="button" class="btn small" data-shop-buy="' + esc(p.id) + '">Buy: ' + price + '</button>';
   }
-  return '<div class="div-tile mock-card"><span class="grade-tag">' + esc(shopTagLabel(p)) + '</span><h3>' + esc(p.title) + '</h3>'
+  return '<div class="div-tile mock-card" data-product-id="' + esc(p.id) + '"><span class="grade-tag">' + esc(shopTagLabel(p)) + '</span><h3>' + esc(p.title) + '</h3>'
     + '<div class="mock-meta">' + esc(p.description || '') + '</div>'
     + (p.owned ? '<div class="mock-meta">You own this.</div>' : '')
     + '<div class="mock-price">' + price + '</div>'
@@ -2609,6 +2609,8 @@ async function loadShop() {
       group.innerHTML = '<h3>' + esc(heading) + '</h3><div class="div-grid">' + list.map((p) => shopCardHtml(p, loggedIn)).join('') + '</div>';
       grid.appendChild(group);
     });
+    const wantedPack = new URLSearchParams(window.location.search).get('pack');
+    if (wantedPack) { const card = grid.querySelector('[data-product-id="' + CSS.escape(wantedPack) + '"]'); if (card) { card.style.outline = '3px solid var(--lime)'; card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
     $$('[data-shop-buy]', grid).forEach((btn) => btn.addEventListener('click', () => handleShopBuy(btn.getAttribute('data-shop-buy'), btn)));
     $$('[data-shop-signin]', grid).forEach((btn) => btn.addEventListener('click', goToSignIn));
   } catch (e) {
