@@ -100,7 +100,6 @@ h1 i{color:var(--teal)}
 .bar-track{height:10px;background:var(--surface2);border-radius:999px;position:relative;margin:10px 0 6px;overflow:visible}
 .bar-fill{height:100%;border-radius:999px;width:0;transition:width .9s ease}
 .avg-mark{position:absolute;top:-4px;width:2px;height:18px;background:var(--ink);opacity:.7}
-.avg-mark::after{content:"Div. avg";position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:10px;white-space:nowrap;color:var(--muted);font-weight:700}
 .bar-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
 .topic-detail{display:none;margin-top:10px;font-size:14px;color:var(--muted);background:var(--surface2);padding:12px;border-radius:10px}
 .topic.open .topic-detail{display:block}
@@ -135,6 +134,12 @@ h1 i{color:var(--teal)}
 .week li:first-child{border-top:none}
 .week li::before{content:"→";position:absolute;left:4px;font-weight:800;color:var(--teal)}
 .week li span{color:var(--muted);display:block;font-size:13px}
+.drill-box{margin-top:16px;border:3px solid var(--lime);background:var(--lime-bg);border-radius:20px;padding:24px;box-shadow:0 0 0 4px rgba(198,242,78,.15)}
+.drill-box h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:32px;margin:0 0 6px}
+.drill-rec{background:var(--surface);border:2px solid var(--lime);border-radius:16px;padding:20px;margin-top:14px}
+.drill-rec h3{font-size:22px;margin:0 0 8px}
+.drill-rec p{font-size:16px;margin:6px 0}
+.drill-rec .drill-link{display:inline-block;margin-top:10px;background:var(--lime);color:#0A1005;font-weight:900;font-size:16px;padding:12px 18px;border-radius:999px;text-decoration:none}
 .parent{background:var(--navy);color:#fff;border-radius:18px;padding:22px;margin-top:16px}
 .parent h2{color:#fff;margin:0 0 8px;font-family:"DM Serif Display",serif;font-weight:400;font-size:26px}
 .parent p{opacity:.9;margin:0;font-size:15px;max-width:700px}
@@ -227,10 +232,6 @@ h1 i{color:var(--teal)}
     var dateLabel = d.contestDate
       ? new Date(d.contestDate + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
       : (d.submittedAt ? new Date(String(d.submittedAt).replace(' ', 'T')).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '');
-    var vsAvg = d.divisionAverage != null ? (d.score - d.divisionAverage) : null;
-    var vsAvgText = vsAvg == null ? 'Division average not available yet'
-      : (vsAvg > 0 ? '+' + vsAvg.toFixed(1) + ' pts' : vsAvg < 0 ? vsAvg.toFixed(1) + ' pts' : 'At the division average');
-    var vsAvgSub = d.divisionAverage != null ? 'Division average was ' + d.divisionAverage + ' / ' + d.total : '';
 
     var html = '';
     var pillText = d.kind === 'mock' ? 'INCLUDED WITH MOCK' : '$4.99 REPORT';
@@ -251,12 +252,12 @@ h1 i{color:var(--teal)}
       + '<div class="score-center"><strong>' + d.score + '/' + d.total + '</strong><small>' + pct + '% correct</small></div>'
       + '</div></div>'
       + '<div class="stats">'
-      + '<div class="stat"><label>Percentile</label><b>' + (d.percentile != null ? ordinal(d.percentile) : '-') + '</b><p>' + (d.percentile != null ? 'Scored higher than ' + d.percentile + '% of ' + esc(d.divisionLabel || 'the division') : 'Not enough students yet to rank') + '</p></div>'
-      + '<div class="stat"><label>Division Rank</label><b>' + (d.rank != null ? ordinal(d.rank) + ' / ' + d.totalStudents : '-') + '</b><p>' + (d.rank != null ? 'Of ' + d.totalStudents + ' students in ' + esc(d.divisionLabel || 'the division') : '') + '</p></div>'
+      + '<div class="stat"><label>Correct</label><b>' + d.correctCount + ' / ' + d.total + '</b><p>' + d.answeredCount + ' answered</p></div>'
+      + '<div class="stat"><label>Wrong / Blank</label><b>' + d.wrongCount + ' / ' + d.blankCount + '</b><p>Wrong -0.50, blank +0.25</p></div>'
       + '<div class="stat"><label>Time Used</label><b>' + fmtMMSS(d.elapsedSeconds) + '</b><p>of 30:00</p></div>'
-      + '<div class="stat"><label>vs. Division Avg</label><b>' + esc(vsAvgText) + '</b><p>' + esc(vsAvgSub) + '</p></div>'
+      + '<div class="stat"><label>Points</label><b>' + d.score + ' / ' + d.total + '</b><p>' + d.percent + '% of available points</p></div>'
       + '</div>'
-      + '<div class="verdict"><b>The one-sentence verdict:</b> ' + esc(d.verdict) + '</div>'
+      + '<div class="verdict"><b>Diagnosis:</b> ' + esc(d.verdict) + '</div>'
       + '</section>';
 
     // Strengths + weak spots
@@ -270,7 +271,7 @@ h1 i{color:var(--teal)}
     });
     html += '</article>';
     html += '<article class="card"><div class="kicker red">◎ Weak Spots: Where Points Were Lost</div><h2 style="margin-top:6px">Exactly what to fix</h2><p class="lede">' + (d.missedCount ? 'All ' + d.missedCount + ' missed point' + (d.missedCount === 1 ? ' is' : 's are') + ' explained below.' : 'No points were missed.') + '</p>';
-    if (!d.weakSpots.length) html += '<p class="lede">Nothing here: every topic was at or above the division average.</p>';
+    if (!d.weakSpots.length) html += '<p class="lede">Nothing here: no topic had a missed question.</p>';
     d.weakSpots.forEach(function (w) {
       var badgeClass = w.severity === 'gap' ? 'r' : 'y';
       var badgeText = w.correct + ' / ' + w.total + ' · ' + w.percent + '%';
@@ -282,22 +283,29 @@ h1 i{color:var(--teal)}
     });
     html += '</article></div>';
 
+    if (d.drillRecommendations && d.drillRecommendations.length) {
+      html += '<section class="drill-box"><div class="kicker green">Practice next</div><h2>Recommended drill packs</h2><p style="font-size:16px;margin:0">Matched directly to the topics missed on this test, in priority order.</p>';
+      d.drillRecommendations.forEach(function (r) {
+        html += '<div class="drill-rec"><h3>' + esc(r.title) + ' <span class="badge y">$4.99</span></h3><p><b>Weak area:</b> ' + esc(r.topic) + '</p><p><b>Missed:</b> ' + r.missedNumbers.map(function(n){return 'Q'+n;}).join(', ') + '</p><p>' + esc(r.reason || '') + '</p><a class="drill-link" href="' + esc(r.url) + '">View this drill pack</a></div>';
+      });
+      html += '</section>';
+    }
+
     // Topic breakdown
-    html += '<section class="card section"><div class="section-head"><div><h2>Topic-by-topic breakdown</h2><p>Score in each topic vs. the division average (black tick). Tap any topic for the detail behind the bar.</p></div></div><div id="topics">';
+    html += '<section class="card section"><div class="section-head"><div><h2>Topic-by-topic breakdown</h2><p>Score in each topic. Tap any topic for the detail behind the bar.</p></div></div><div id="topics">';
     d.topics.forEach(function (t, i) {
       html += '<div class="topic' + (i === 0 ? ' open' : '') + '"><div class="topic-head"><b>' + esc(t.name) + '</b><span class="topic-score">' + t.correct + ' / ' + t.total + ' · ' + t.percent + '%</span></div>'
         + '<div class="bar-track"><div class="bar-fill" data-w="' + t.percent + '" style="background:' + esc(t.color) + ';width:' + t.percent + '%"></div>'
-        + (t.divisionAveragePercent != null ? '<div class="avg-mark" style="left:' + t.divisionAveragePercent + '%"></div>' : '')
         + '</div><div class="bar-meta"><span>' + esc(firstName) + ': ' + t.percent + '%</span><span>Division average: ' + (t.divisionAveragePercent != null ? t.divisionAveragePercent + '%' : 'not available yet') + '</span></div>'
         + '<div class="topic-detail">' + esc(t.detail) + ' Questions: ' + t.numbers.map(function (n) { return 'Q' + n; }).join(', ') + '.</div></div>';
     });
-    html += '</div><p style="font-size:12px;color:var(--muted);margin:12px 0 0">Reading this: a bar shorter than the tick means the student is behind the division in that topic, even if the raw score looks okay.</p></section>';
+    html += '</div><p style="font-size:12px;color:var(--muted);margin:12px 0 0">Reading this: shorter bars show the topics to practice first.</p></section>';
 
     // Difficulty + time
     html += '<section class="card section"><div class="section-head"><div><h2>Difficulty &amp; time analysis</h2><p>Where the student stands as problems get harder, and how time was spent. Problems run easiest to hardest, so Q1-4 are Easy, Q5-9 Medium, Q10-15 Hard.</p></div></div><div class="diff-grid">';
     d.difficulty.forEach(function (g) {
       var kickerClass = g.label === 'Easy' ? 'green' : (g.label === 'Medium' ? 'gold' : 'red');
-      html += '<div class="diff"><label class="kicker ' + kickerClass + '">' + esc(g.label) + ' · ' + g.questions + ' questions</label><b>' + g.correct + ' / ' + g.total + '</b><span>' + g.percent + '% (Division avg ' + (g.divisionAveragePercent != null ? g.divisionAveragePercent + '%' : 'not available yet') + ').</span></div>';
+      html += '<div class="diff"><label class="kicker ' + kickerClass + '">' + esc(g.label) + ' · ' + g.questions + ' questions</label><b>' + g.correct + ' / ' + g.total + '</b><span>' + g.percent + '% correct.</span></div>';
     });
     html += '</div>';
     if (d.time && d.time.hasTimes) {
