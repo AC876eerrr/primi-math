@@ -1409,6 +1409,9 @@ async function setPasswordHash(userId, passwordHash) {
 async function findUserByParentEmail(email) {
   return (await getOne('SELECT * FROM users WHERE LOWER(parent_email) = LOWER(?) ORDER BY id DESC LIMIT 1', [email])) || null;
 }
+async function findUsersByParentEmail(email) {
+  return getAll('SELECT * FROM users WHERE LOWER(parent_email) = LOWER(?) ORDER BY id ASC', [email]);
+}
 
 // ---- contest reminders ("Remind me", Dec 7, 2026) ----
 // Dedupe by email: re-submitting updates the division and, if the
@@ -2717,6 +2720,7 @@ module.exports = {
   setParentEmailConfirmed,
   setPasswordHash,
   findUserByParentEmail,
+  findUsersByParentEmail,
   countProblems,
   getProblemsByDivision,
   getAllProblems,
