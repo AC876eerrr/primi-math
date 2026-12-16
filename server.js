@@ -2985,7 +2985,7 @@ async function main() {
     ah(async (req, res) => {
       // Public listing: retired earlier editions are hidden. Their
       // owners still see them under /api/shop/mine.
-      const products = TEST_SITE_MODE ? readShopProducts() : readShopProducts().filter((p) => !p.retired);
+      const products = readShopProducts().filter((p) => !p.retired);
       const links = readShopLinks();
       const user = await currentUser(req);
       const owned = new Set();
@@ -3018,7 +3018,7 @@ async function main() {
       const byId = new Map(products.map((p) => [p.id, p]));
       const out = [];
       if (TEST_SITE_MODE) {
-        for (const product of products) out.push({ id: product.id, title: product.title, purchasedAt: new Date().toISOString(), files: product.files.map((f) => ({ key: f.key, label: f.label })) });
+        for (const product of products.filter((p) => !p.retired)) out.push({ id: product.id, title: product.title, purchasedAt: new Date().toISOString(), files: product.files.map((f) => ({ key: f.key, label: f.label })) });
         return res.json({ ok: true, products: out });
       }
       for (const p of await db.getShopPurchasesByUsername(req.user.username)) {
@@ -3050,12 +3050,12 @@ async function main() {
       const id = String(req.params.id);
       const product = findShopProduct(id);
       if (!product) return fail(res, 404, 'Shop product not found.');
+      // Retired earlier editions are never listed or sold, including
+      // on the test site. Existing owners keep mine/download access.
+      if (product.retired) return fail(res, 404, 'Shop product not found.');
       if (TEST_SITE_MODE || await db.hasShopPurchase(req.user.username, id)) {
         return res.json({ ok: true, owned: true, freeTestSite: TEST_SITE_MODE, productId: id });
       }
-      // Retired earlier editions are not for sale to new buyers; the
-      // current edition is a separate catalog entry.
-      if (product.retired) return fail(res, 404, 'Shop product not found.');
       const link = readShopLinks()[id];
       if (!link) {
         return fail(res, 503, 'Payment setup is coming soon, shop purchases are not open yet. Check back shortly.');
