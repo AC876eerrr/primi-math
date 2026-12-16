@@ -802,7 +802,7 @@ async function main() {
       const expires = Number(token.split('.')[0]);
       return Number.isFinite(expires) && expires > Date.now() && safeEqual(token, gateToken(expires));
     };
-    const gatePage = (message, status = 401) => '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Primi Math test site</title><style>body{font-family:Arial,sans-serif;background:#070b14;color:#f3f4f6;display:grid;place-items:center;min-height:100vh;margin:0}main{width:min(420px,90vw);background:#14181f;border:1px solid #333;border-radius:16px;padding:28px}input,button{width:100%;box-sizing:border-box;padding:12px;margin-top:12px;border-radius:10px}button{background:#c6f24e;border:0;font-weight:700}.err{color:#fda4af}</style></head><body><main><h1>Primi Math test site</h1><p>Enter the test-site password to continue.</p>' + (message ? '<p class="err">' + message + '</p>' : '') + '<form method="post" action="/__test-login"><label>Password<input type="password" name="password" autocomplete="current-password" required autofocus></label><button type="submit">Open test site</button></form></main></body></html>';
+    const gatePage = (message, status = 401) => '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Primi Math test site</title><style>body{font-family:Arial,sans-serif;background:#070b14;color:#f3f4f6;display:grid;place-items:center;min-height:100vh;margin:0}main{width:min(420px,90vw);background:#14181f;border:1px solid #333;border-radius:16px;padding:28px}input,button{width:100%;box-sizing:border-box;padding:12px;margin-top:12px;border-radius:10px}button{background:#c6f24e;border:0;font-weight:700}.err{color:#fda4af}</style></head><body><main><h1>Primi Math test site</h1><p>Enter the test-site password to continue.</p>' + (message ? '<p class="err">' + message + '</p>' : '') + '<form method="post" action="/__test-login"><label>Password<span style="position:relative;display:block"><input type="password" name="password" autocomplete="current-password" required autofocus style="padding-right:48px"><button type="button" aria-label="Show password" aria-pressed="false" title="Show password" onclick="var i=this.previousElementSibling;var show=i.type===\'password\';i.type=show?\'text\':\'password\';this.setAttribute(\'aria-label\',show?\'Hide password\':\'Show password\');this.setAttribute(\'aria-pressed\',show);this.title=show?\'Hide password\':\'Show password\';i.focus()" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;margin:0;padding:0;background:transparent;color:#9aa7b8;font-size:18px">👁</button></span></label><button type="submit">Open test site</button></form></main></body></html>';
     app.use((req, res, next) => {
       res.setHeader('X-Robots-Tag', 'noindex, nofollow');
       res.setHeader('Cache-Control', 'no-store');
@@ -1395,17 +1395,19 @@ async function main() {
   app.post(
     '/api/portal/forgot-username',
     ah(async (req, res) => {
-      const parentEmail = String((req.body && req.body.email) || '').trim();
+      const parentEmail = String((req.body && req.body.email) || '').trim().toLowerCase();
+      let accounts = [];
       if (parentEmail) {
-        const user = await db.findUserByParentEmail(parentEmail);
-        if (user) {
+        const users = await db.findUsersByParentEmail(parentEmail);
+        accounts = users.map((u) => ({ studentName: u.student_name, username: u.username }));
+        if (users.length) {
           await email.sendMail({
             to: parentEmail,
-            ...email.forgotUsernameEmail({ studentName: user.student_name, username: user.username }),
+            ...email.forgotUsernameEmail({ studentName: users[0].student_name, username: users[0].username, accounts }),
           });
         }
       }
-      res.json({ ok: true });
+      res.json(TEST_SITE_MODE ? { ok: true, testAccounts: accounts } : { ok: true });
     })
   );
 
@@ -1414,19 +1416,25 @@ async function main() {
   app.post(
     '/api/portal/forgot-password',
     ah(async (req, res) => {
-      const parentEmail = String((req.body && req.body.email) || '').trim();
+      const parentEmail = String((req.body && req.body.email) || '').trim().toLowerCase();
+      let accounts = [];
       if (parentEmail) {
-        const user = await db.findUserByParentEmail(parentEmail);
-        if (user) {
+        const users = await db.findUsersByParentEmail(parentEmail);
+        for (const user of users) {
           const token = await db.createEmailToken(user.id, 'password-reset', 1);
-          const resetUrl = email.baseUrl() + '/reset-password.html?token=' + token;
-          await email.sendMail({
+          accounts.push({ studentName: user.student_name, username: user.username, resetUrl: email.baseUrl() + '/reset-password.html?token=' + encodeURIComponent(token) });
+        }
+        if (accounts.length) {
+          const result = await email.sendMail({
             to: parentEmail,
-            ...email.passwordResetEmail({ studentName: user.student_name, resetUrl }),
+            ...email.passwordResetEmail({ studentName: accounts[0].studentName, resetUrl: accounts[0].resetUrl, accounts }),
           });
+          if (!result.sent && !result.captured) console.error('password reset email not sent:', result.reason || 'unknown');
         }
       }
-      res.json({ ok: true });
+      // Test mode captures mail instead of sending it, so surface the
+      // captured links to the gated tester. Never do this live.
+      res.json(TEST_SITE_MODE ? { ok: true, testResetLinks: accounts } : { ok: true });
     })
   );
 

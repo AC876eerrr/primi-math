@@ -1586,11 +1586,18 @@ async function handleForgotSubmit() {
   btn.disabled = true;
   btn.textContent = 'Sending…';
   try {
-    await api(forgotMode === 'username' ? '/api/portal/forgot-username' : '/api/portal/forgot-password', {
+    const data = await api(forgotMode === 'username' ? '/api/portal/forgot-username' : '/api/portal/forgot-password', {
       method: 'POST',
       body: JSON.stringify({ email: emailVal }),
     });
     note.textContent = 'If that email is on file, we just sent a message to it. Check the inbox (and spam folder).';
+    if (data && Array.isArray(data.testResetLinks) && data.testResetLinks.length) {
+      note.textContent = 'Test site: email is captured, use a reset link: ';
+      data.testResetLinks.forEach((a) => { const link = document.createElement('a'); link.href = a.resetUrl; link.textContent = a.username; link.style.marginRight = '10px'; note.appendChild(link); });
+    }
+    if (data && Array.isArray(data.testAccounts) && data.testAccounts.length) {
+      note.textContent = 'Test site usernames: ' + data.testAccounts.map((a) => a.username).join(', ');
+    }
   } catch (e) {
     note.textContent = 'Could not reach the server. Please try again.';
   } finally {
