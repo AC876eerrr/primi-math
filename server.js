@@ -769,6 +769,7 @@ async function main() {
   };
   app.use((req, res, next) => {
     if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
+    if (TEST_SITE_MODE && req.path === '/__test-login') return next();
     const origin = String(req.headers.origin || '');
     if (!origin) return next();
     let originHostname = '';
