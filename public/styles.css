@@ -968,3 +968,5 @@ a.drill-card .drill-card-body{padding-bottom:18px}
 @media(max-width:900px){.drill-showcase-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.drill-showcase-grid,.shop-grade .div-grid{grid-template-columns:1fr}.drill-card{min-height:0}.drill-art{padding:16px 16px 2px}.drill-card-body{padding:8px 16px 16px}}
 @media(prefers-reduced-motion:reduce){.drill-card{transition:none}.drill-card:hover{transform:none}}
+
+.password-wrap{position:relative;display:block}.password-wrap input{padding-right:48px!important}.password-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;background:transparent;border:0;color:var(--muted);cursor:pointer;border-radius:8px}.password-eye:hover,.password-eye:focus-visible{color:var(--text);outline:2px solid var(--lime);outline-offset:1px}.password-eye.is-visible{color:var(--lime)}
