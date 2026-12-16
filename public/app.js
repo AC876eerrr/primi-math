@@ -1210,17 +1210,26 @@ function clearLocalScratch(kind) {
 (function initTheme() {
   const root = document.documentElement;
   const btn = $('#theme-toggle');
-  if (!btn) return;
   let saved = null;
   try { saved = window.localStorage.getItem('primi-theme'); } catch (e) { saved = null; }
-  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  root.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
   function paint() {
+    if (!btn) return;
     const dark = root.getAttribute('data-theme') !== 'light';
     btn.textContent = dark ? '☀ Light' : '☾ Dark';
     btn.setAttribute('aria-pressed', dark ? 'false' : 'true');
   }
   paint();
-  btn.addEventListener('click', () => {
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'primi-theme') {
+      root.setAttribute('data-theme', e.newValue === 'light' ? 'light' : 'dark');
+      paint();
+    }
+    if (e.key === 'primi-xp-theme' && typeof applyXpTheme === 'function') {
+      applyXpTheme(e.newValue || 'lime');
+    }
+  });
+  if (btn) btn.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
     root.setAttribute('data-theme', next);
     try { window.localStorage.setItem('primi-theme', next); } catch (e) { /* private mode */ }
@@ -2576,11 +2585,16 @@ function shopCardHtml(p, loggedIn) {
   } else {
     action = '<button type="button" class="btn small" data-shop-buy="' + esc(p.id) + '">Buy: ' + price + '</button>';
   }
-  return '<div class="div-tile mock-card" data-product-id="' + esc(p.id) + '"><span class="grade-tag">' + esc(shopTagLabel(p)) + '</span><h3>' + esc(p.title) + '</h3>'
-    + '<div class="mock-meta">' + esc(p.description || '') + '</div>'
-    + (p.owned ? '<div class="mock-meta">You own this.</div>' : '')
+  const subject = p.id.includes('number-theory') ? ['number-theory', 'Number Theory', '7'] : p.id.includes('counting-probability') ? ['counting-probability', 'Counting and Probability', 'C'] : p.id.includes('geometry') ? ['geometry', 'Geometry', '△'] : ['algebra', 'Algebra', 'x'];
+  const levelClass = p.level === 'AMC 10' ? 'drill-level-amc10' : 'drill-level-amc8';
+  return '<article class="div-tile mock-card drill-card drill-' + subject[0] + ' ' + levelClass + '" data-product-id="' + esc(p.id) + '">'
+    + '<div class="drill-art" aria-hidden="true"><span class="drill-symbol">' + subject[2] + '</span><span class="drill-level-seal">' + esc(p.level || 'Drill') + '</span></div>'
+    + '<div class="drill-card-body"><span class="drill-subject">' + subject[1] + '</span><h3>' + esc(p.title) + '</h3>'
+    + '<p class="drill-topics">' + esc(p.description || '') + '</p>'
+    + '<div class="drill-facts"><span class="drill-fact">' + (p.level === 'AMC 10' ? 'Division 2, grades 7 to 8' : 'Division 1, grades 4 to 6') + '</span><span class="drill-fact">50 problems</span><span class="drill-fact">Easy to hard</span><span class="drill-fact">Solutions included</span></div>'
+    + (p.owned ? '<div class="drill-owned">You own this pack.</div>' : '')
     + '<div class="mock-price">' + price + '</div>'
-    + '<div class="mock-action">' + action + '</div></div>';
+    + '<div class="mock-action">' + action + '</div></div></article>';
 }
 
 async function loadShop() {
@@ -2597,8 +2611,8 @@ async function loadShop() {
     const loggedIn = !!(state.portalStudent);
     grid.innerHTML = '';
     const groups = [
-      ['AMC 8 drills · $4.99 each', (p) => p.category === 'drill' && p.level === 'AMC 8'],
-      ['AMC 10 drills · $4.99 each', (p) => p.category === 'drill' && p.level === 'AMC 10'],
+      ['AMC 8 level drills for Division 1, grades 4 to 6 · $4.99 each', (p) => p.category === 'drill' && p.level === 'AMC 8'],
+      ['AMC 10 level drills for Division 2, grades 7 to 8 · $4.99 each', (p) => p.category === 'drill' && p.level === 'AMC 10'],
       ['Posters · $2.99 each', (p) => p.category === 'poster'],
     ];
     groups.forEach(([heading, match]) => {
@@ -4209,11 +4223,16 @@ async function fillPortalPotw() {
 let activeXpTheme = 'lime';
 
 function applyXpTheme(themeId) {
-  const id = (themeId && themeId !== 'lime') ? String(themeId) : 'lime';
+  const allowed = ['ocean', 'sunset', 'violet', 'rose', 'gold', 'mint'];
+  const id = allowed.includes(themeId) ? themeId : 'lime';
   activeXpTheme = id;
   const root = document.documentElement;
   if (id === 'lime') root.removeAttribute('data-xp-theme');
   else root.setAttribute('data-xp-theme', id);
+  try {
+    if (id === 'lime') window.localStorage.removeItem('primi-xp-theme');
+    else window.localStorage.setItem('primi-xp-theme', id);
+  } catch (e) { /* private mode */ }
 }
 
 function xpBadgeCardHtml(b) {

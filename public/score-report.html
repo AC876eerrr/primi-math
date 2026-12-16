@@ -2,9 +2,9 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8"/>
+<script src="/theme-init.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
-<script>try{var _t=window.localStorage.getItem('primi-theme');if(_t==='light'||_t==='dark')document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script>
 <title>Detailed Score Report | Primi Math</title>
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:image" content="https://primimath.com/flyer.png">
@@ -296,7 +296,7 @@ h1 i{color:var(--teal)}
     d.topics.forEach(function (t, i) {
       html += '<div class="topic' + (i === 0 ? ' open' : '') + '"><div class="topic-head"><b>' + esc(t.name) + '</b><span class="topic-score">' + t.correct + ' / ' + t.total + ' · ' + t.percent + '%</span></div>'
         + '<div class="bar-track"><div class="bar-fill" data-w="' + t.percent + '" style="background:' + esc(t.color) + ';width:' + t.percent + '%"></div>'
-        + '</div><div class="bar-meta"><span>' + esc(firstName) + ': ' + t.percent + '%</span><span>Division average: ' + (t.divisionAveragePercent != null ? t.divisionAveragePercent + '%' : 'not available yet') + '</span></div>'
+        + '</div><div class="bar-meta"><span>' + esc(firstName) + ': ' + t.percent + '%</span></div>'
         + '<div class="topic-detail">' + esc(t.detail) + ' Questions: ' + t.numbers.map(function (n) { return 'Q' + n; }).join(', ') + '.</div></div>';
     });
     html += '</div><p style="font-size:12px;color:var(--muted);margin:12px 0 0">Reading this: shorter bars show the topics to practice first.</p></section>';
