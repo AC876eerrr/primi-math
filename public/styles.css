@@ -825,12 +825,26 @@ a.level-card:hover{border-color:var(--lime-text)}
 .tier-head h3{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-size:1.4rem}
 .tier-impact{color:var(--text);font-weight:600;margin:0}
 .tier-card ul{margin:0;padding-left:20px;color:var(--muted);display:grid;gap:8px}
-.tier-table-wrap{overflow-x:auto;margin:16px 0}
+.tier-table-wrap{overflow-x:auto;margin:16px 0;-webkit-overflow-scrolling:touch}
 .tier-table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:760px}
-.tier-table th,.tier-table td{border-bottom:1px solid var(--border);padding:10px;text-align:left;vertical-align:top}
+.tier-table th,.tier-table td{border-bottom:1px solid var(--border);padding:10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .tier-table thead th{color:var(--lime-text);font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem}
 .tier-table tbody th{color:var(--text);min-width:200px}
 .tier-table td{color:var(--muted)}
+@media (max-width:700px){
+  .tier-table-wrap{overflow-x:visible}
+  .tier-table{min-width:0;font-size:.875rem;line-height:1.45}
+  .tier-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tier-table tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:14px;background:var(--panel-2)}
+  .tier-table tbody th{grid-column:1/-1;min-width:0;width:auto;font-size:.95rem;padding:0 0 10px;border-bottom:1px solid var(--border);margin-bottom:8px}
+  .tier-table td{display:block;padding:7px 0;border-bottom:0;font-size:.875rem}
+  .tier-table td::before{display:block;font-weight:800;color:var(--lime-text);font-size:.8125rem;margin-bottom:2px}
+  .tier-table td:nth-child(2)::before{content:"$100"}
+  .tier-table td:nth-child(3)::before{content:"$250"}
+  .tier-table td:nth-child(4)::before{content:"$500"}
+  .tier-table td:nth-child(5)::before{content:"$1,000"}
+  .tier-table td:nth-child(6)::before{content:"$5,000";color:var(--gold-text,var(--lime-text))}
+}
 
 /* Portal organization, scoring, uploads, and test watermark. */
 .pinned-announcement{
