@@ -207,8 +207,11 @@ function findShopProduct(id) {
 // /support-thanks.html. Only genuine Stripe checkout hosts are
 // accepted. When a variable is unset or invalid, the matching button
 // is hidden or disabled instead of sending anyone to a broken page.
+const SUPPORT_PAYMENT_DEFAULTS = {
+  POTW_SPONSOR_URL: 'https://buy.stripe.com/14A9ATbNm3Vj2o24i333W0J',
+};
 function supportPaymentUrl(envName) {
-  const value = String(process.env[envName] || '').trim();
+  const value = String(process.env[envName] || SUPPORT_PAYMENT_DEFAULTS[envName] || '').trim();
   return /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(value) ? value : '';
 }
 
@@ -448,6 +451,12 @@ function testSiteHtml(html) {
     [/Score report purchase: Primi Math/g, 'Score report test access: Primi Math'],
     [/Sponsor the Problem of the Week for \$50/g, 'Sponsor the Problem of the Week free on test site'],
     [/Sponsor a problem for \$25/g, 'Sponsor a problem free on test site'],
+    [/href="https:\/\/buy\.stripe\.com\/9B6aEXaJi0J70fU15R33W0K"/g, 'href="/support-thanks.html"'],
+    [/href="https:\/\/buy\.stripe\.com\/bJe4gz2cMezX6Ei01N33W0L"/g, 'href="/support-thanks.html"'],
+    [/href="https:\/\/buy\.stripe\.com\/14A3cv2cM4ZngeSdSD33W0M"/g, 'href="/support-thanks.html"'],
+    [/Sponsor at \$100/g, 'Sponsor free on test site'],
+    [/Sponsor at \$250/g, 'Sponsor free on test site'],
+    [/Sponsor at \$500/g, 'Sponsor free on test site'],
     // Parent confirmation is bypassed in test mode.
     [/<strong>Your parent hasn&rsquo;t confirmed their email yet\.<\/strong> You can sign in and use practice tests, but you cannot start the contest test until they click the confirmation link we emailed them\./g, '<strong>Test site: no parent confirmation needed.</strong> You can start the contest anytime.'],
     [/Required, we email the parent to confirm this address, and password resets go here\./g, 'Required for the account record. On this test site, no parent confirmation is needed to start.'],
