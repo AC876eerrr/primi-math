@@ -966,6 +966,8 @@ async function main() {
     ['sponsorship', '/sponsorship.html'],
     ['support-thanks', '/support-thanks.html'],
     ['terms', '/terms.html'],
+    ['topics-division-2', '/topics-division-2.html'],
+    ['topics-division-1', '/topics-division-1.html'],
     // Removed Dec 2026 POTW champion pages. The live POTW page is the
     // closest real destination; do not recreate fake Hall/Badge pages.
     ['hall-of-fame', '/problem-of-the-week.html'],
