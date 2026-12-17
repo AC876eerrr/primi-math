@@ -405,6 +405,80 @@ const STRIPE_WEBHOOK_SECRET = (process.env.STRIPE_WEBHOOK_SECRET || '').trim();
 const TEST_SITE_MODE = process.env.TEST_SITE_MODE === '1';
 const TEST_SITE_PASSWORD = process.env.TEST_SITE_PASSWORD || '';
 const TEST_MINUTES = 30;
+// Test-site presentation only. Live HTML is never transformed: this
+// helper is called only when TEST_SITE_MODE is on. It adds one clear
+// banner to every user-facing page and rewrites purchase, parent
+// confirmation, and fixed contest-window copy that would otherwise
+// contradict the test site rules (everything free and unlocked,
+// contest start anytime, no parent confirmation needed).
+const TEST_SITE_BANNER = '<div class="primi-test-banner" role="note" aria-label="Test site notice">'
+  + '<strong>TEST SITE</strong><span>Everything is free and unlocked. Contest can start anytime. No parent confirmation needed.</span></div>'
+  + '<style>.primi-test-banner{position:sticky;top:0;z-index:9999;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;padding:10px 16px;background:#facc15;color:#111827;border-bottom:3px solid #111827;font:700 15px/1.35 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center}.primi-test-banner strong{letter-spacing:.08em;background:#111827;color:#facc15;padding:2px 8px;border-radius:999px}</style>';
+function testSiteHtml(html) {
+  let out = String(html || '');
+  const replacements = [
+    // Purchase prices and access limits. Prize and sponsor amounts are
+    // intentionally left alone; they describe contest prizes, not a
+    // price a tester is being asked to pay.
+    [/Mock tests, \$2\.99/g, 'Mock tests, free on test site'],
+    [/mock tests \$2\.99 each, \$25 per division bundle, plus drill packs with 50 problems ranging from easy to hard at \$4\.99 each/g, 'mock tests and drill packs are free and unlocked on this test site'],
+    [/Primi Math mock tests now live in the Shop: \$2\.99 each or \$25 for all 10 tests in one division, with topics, hints, and a free score report\./g, 'Primi Math mock tests are free and unlocked on this test site, with topics, hints, and a detailed score report.'],
+    [/<strong>\$2\.99 per test, or \$25 for all 10 tests in one division\.<\/strong> A single test gives you access for 1 month and a bundle gives you access for 6 months, both counted from purchase\./g, '<strong>Free and unlocked on this test site.</strong> Take and retake mock tests anytime.'],
+    [/They cost \$2\.99 each or \$25 for all 10 tests in one division, and you can retake them as many times as you like while your access lasts\. A single test gives you access for 1 month and a bundle gives you access for 6 months, both counted from purchase\./g, 'They are free and unlocked on this test site, and you can retake them as many times as you like.'],
+    [/Practice tests cost \$2\.99 each, or \$25 for all 10 tests in one division\. Mock test access lasts 1 month for a single test and 6 months for a bundle, counted from purchase\./g, 'Practice tests are free and unlocked on this test site.'],
+    [/Mock test access lasts 1 month for a single test and 6 months for a bundle, counted from purchase\./g, 'Mock tests are free and unlocked on this test site.'],
+    [/Mock test access lasts 6 months for a bundle, counted from purchase\. You can take any of them any time while your access lasts/g, 'Mock tests are free and unlocked on this test site. You can take any of them anytime'],
+    [/Mock test access lasts 1 month for a single test, counted from purchase\. You can take it any time while your access lasts/g, 'Mock tests are free and unlocked on this test site. You can take it anytime'],
+    [/Browse all 20 mock tests, \$2\.99 each, or \$25 per division's 10 tests/g, 'Browse all 20 mock tests, free and unlocked on this test site'],
+    [/Full 15-question mock tests, \$2\.99 each\./g, 'Full 15-question mock tests, free and unlocked on this test site.'],
+    [/<span class="drill-home-price">\$4\.99<\/span>/g, '<span class="drill-home-price">Free on test site</span>'],
+    [/Every file is yours to keep once you buy it: download it any time from My shop downloads in the testing portal\. Exactly eight drill packs are for sale:/g, 'Download every file free on this test site from My shop downloads in the testing portal. Exactly eight drill packs are available:'],
+    [/<strong>\$4\.99 each\.<\/strong>/g, '<strong>Free and unlocked on this test site.</strong>'],
+    [/\$2\.99/g, 'free on this test site'],
+    [/\$4\.99/g, 'Free on test site'],
+    [/Practice tests you own\. Take them any time while your access lasts/g, 'Practice tests are free and unlocked on this test site. Take them anytime'],
+    [/Take any mock test any time while your access lasts/g, 'Take any mock test anytime on this test site'],
+    [/while your access lasts/g, 'on this test site'],
+    [/Thanks for your purchase!/g, 'Test site: no purchase needed'],
+    [/Confirming your payment…/g, 'Checking your free test access…'],
+    [/Your payment went through\./g, 'Your free test access is unlocked.'],
+    [/Your payment is still being confirmed, check/g, 'Your free test access is still being checked, check'],
+    [/Your payment may still have gone through, check/g, 'Your free test access may already be unlocked, check'],
+    [/Your purchase could not be confirmed\. Please email help@primimath\.com with your receipt\./g, 'Your free test access could not be confirmed. Please try again.'],
+    [/Score report purchase: Primi Math/g, 'Score report test access: Primi Math'],
+    [/Sponsor the Problem of the Week for \$50/g, 'Sponsor the Problem of the Week free on test site'],
+    [/Sponsor a problem for \$25/g, 'Sponsor a problem free on test site'],
+    // Parent confirmation is bypassed in test mode.
+    [/<strong>Your parent hasn&rsquo;t confirmed their email yet\.<\/strong> You can sign in and use practice tests, but you cannot start the contest test until they click the confirmation link we emailed them\./g, '<strong>Test site: no parent confirmation needed.</strong> You can start the contest anytime.'],
+    [/Required, we email the parent to confirm this address, and password resets go here\./g, 'Required for the account record. On this test site, no parent confirmation is needed to start.'],
+    [/You will get a confirmation email with your registration details\./g, 'On this test site, no parent confirmation is needed to start.'],
+    [/Thank you! The parent email is now confirmed\. The student can now start the contest test on contest day\./g, 'Thank you! On this test site, no parent confirmation is needed and the contest can start anytime.'],
+    [/This page needs a confirmation link from the email we sent\. Ask for a new one from the testing portal\./g, 'This is the test site. No parent confirmation is needed, and the contest can start anytime from the testing portal.'],
+    [/Parent email address \(we email the parent to confirm this address, and password resets go here;/g, 'Parent email address (on this test site, no parent confirmation is needed; password resets go here;'],
+    // Fixed contest window copy becomes contest anytime in test mode.
+    [/<h4 id="contest-window-heading">Contest start window<\/h4>\s*<p><strong>You may start the contest between 2:00 PM and 4:00 PM CT on contest day\.<\/strong> Once you start, you have 30 minutes\. Please sign in early, finish the checklist below, and test your scratch paper upload before the start window opens\.<\/p>/g, '<h4 id="contest-window-heading">Test site contest access</h4><p><strong>You can start the contest anytime on this test site.</strong> Once you start, you have 30 minutes. Everything is free and unlocked, and no parent confirmation is needed.</p>'],
+    [/Start between 2:00 PM and 4:00 PM CT on contest day\./g, 'On this test site, you can start the contest anytime.'],
+    [/Start the test between 2:00 PM and 4:00 PM CT on contest day\./g, 'On this test site, you can start the contest anytime.'],
+    [/start between 2:00 PM and 4:00 PM CT on contest day/g, 'start anytime on this test site'],
+    [/Start the test between 2:00 PM and 4:00 PM CT on contest day/g, 'Start the contest anytime on this test site'],
+    [/Plan to be ready before 2:00 PM CT, because you cannot start after 4:00 PM CT\./g, 'On this test site, there is no fixed start window.'],
+    [/Everyone starts in the same two hour window\./g, 'On this test site, you can start anytime.'],
+    [/Everyone starts in the same 2:00 PM to 4:00 PM CT window\./g, 'On this test site, you can start anytime.'],
+    [/Everyone must start in the same simultaneous window, between 2:00 PM and 4:00 PM CT on contest day, and gets 30 minutes once they begin, so problems cannot be passed to students taking the test many hours later\./g, 'On this test site, the contest can start anytime and each student gets 30 minutes once they begin.'],
+    [/On contest day, sign in on the/g, 'Sign in on the'],
+    [/used on contest day/g, 'used in the testing portal'],
+    [/You will sign in with these on contest day\./g, 'You will sign in with these in the testing portal.'],
+    [/Sign in on contest day with your username and password, and start the test between 2:00 PM and 4:00 PM CT\./g, 'Sign in with your username and password, and start the contest anytime on this test site.'],
+  ];
+  for (const [pattern, replacement] of replacements) out = out.replace(pattern, replacement);
+  if (!/<body\b/i.test(out)) return out;
+  out = out.replace(/<body\b([^>]*)>/i, (match, attrs) => {
+    const cleanAttrs = String(attrs || '').replace(/\sdata-test-site=(?:"[^"]*"|'[^']*'|[^\s>]+)/i, '');
+    return '<body' + cleanAttrs + ' data-test-site="1">' + TEST_SITE_BANNER;
+  });
+  return out;
+}
+
 const TEST_SECONDS = TEST_MINUTES * 60;
 
 // ---------- helpers ----------
@@ -804,7 +878,7 @@ async function main() {
     };
     // Eye toggle uses external /password-toggle.js: Helmet CSP blocks
     // inline event handlers (script-src-attr), so no onclick here.
-    const gatePage = (message, status = 401) => '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Primi Math test site</title><style>body{font-family:Arial,sans-serif;background:#070b14;color:#f3f4f6;display:grid;place-items:center;min-height:100vh;margin:0}main{width:min(420px,90vw);background:#14181f;border:1px solid #333;border-radius:16px;padding:28px}input,button{width:100%;box-sizing:border-box;padding:12px;margin-top:12px;border-radius:10px}button{background:#c6f24e;border:0;font-weight:700}.err{color:#fda4af}.password-wrap{position:relative;display:block}.password-wrap input{padding-right:48px}.password-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;background:transparent;border:0;color:#9aa7b8;cursor:pointer;border-radius:8px;margin:0;padding:0}.password-eye:hover,.password-eye:focus-visible{color:#f3f4f6;outline:2px solid #c6f24e;outline-offset:1px}.password-eye.is-visible{color:#c6f24e}</style><script src="/password-toggle.js" defer></script></head><body><main><h1>Primi Math test site</h1><p>Enter the test-site password to continue.</p>' + (message ? '<p class="err">' + message + '</p>' : '') + '<form method="post" action="/__test-login"><label>Password<input type="password" name="password" autocomplete="current-password" required autofocus></label><button type="submit">Open test site</button></form></main></body></html>';
+    const gatePage = (message, status = 401) => '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Primi Math test site</title><style>body{font-family:Arial,sans-serif;background:#070b14;color:#f3f4f6;display:grid;place-items:center;min-height:100vh;margin:0}main{width:min(420px,90vw);background:#14181f;border:1px solid #333;border-radius:16px;padding:28px}input,button{width:100%;box-sizing:border-box;padding:12px;margin-top:12px;border-radius:10px}button{background:#c6f24e;border:0;font-weight:700}.err{color:#fda4af}.password-wrap{position:relative;display:block}.password-wrap input{padding-right:48px}.password-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;background:transparent;border:0;color:#9aa7b8;cursor:pointer;border-radius:8px;margin:0;padding:0}.password-eye:hover,.password-eye:focus-visible{color:#f3f4f6;outline:2px solid #c6f24e;outline-offset:1px}.password-eye.is-visible{color:#c6f24e}</style><script src="/password-toggle.js" defer></script></head><body><main><h1>Primi Math test site</h1><p>Enter the test-site password to continue. Everything inside is free and unlocked, the contest can start anytime, and no parent confirmation is needed.</p>' + (message ? '<p class="err">' + message + '</p>' : '') + '<form method="post" action="/__test-login"><label>Password<input type="password" name="password" autocomplete="current-password" required autofocus></label><button type="submit">Open test site</button></form></main></body></html>';
     app.use((req, res, next) => {
       res.setHeader('X-Robots-Tag', 'noindex, nofollow');
       res.setHeader('Cache-Control', 'no-store');
@@ -4439,6 +4513,7 @@ async function main() {
     const file = organizerAuthed(req)
       ? path.join(__dirname, 'private', 'organizer.html')
       : path.join(__dirname, 'public', 'organizer.html');
+    if (TEST_SITE_MODE) return res.type('html').send(testSiteHtml(fs.readFileSync(file, 'utf8')));
     res.sendFile(file);
   });
   app.get('/organizer.js', requireOrganizer, (req, res) => {
@@ -4541,6 +4616,20 @@ async function main() {
   });
 
   // ---------- static frontend ----------
+  if (TEST_SITE_MODE) {
+    app.use((req, res, next) => {
+      if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+      let requestPath = req.path || '/';
+      try { requestPath = decodeURIComponent(requestPath); } catch (_) { return next(); }
+      if (requestPath === '/') requestPath = '/index.html';
+      if (!/\.html$/i.test(requestPath)) return next();
+      if (/^\/google[0-9a-f]+\.html$/i.test(requestPath)) return next();
+      const publicDir = path.join(__dirname, 'public');
+      const file = path.resolve(publicDir, '.' + requestPath);
+      if (!file.startsWith(publicDir + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return next();
+      return res.type('html').send(testSiteHtml(fs.readFileSync(file, 'utf8')));
+    });
+  }
   app.use(express.static(path.join(__dirname, 'public')));
 
   // ---------- 404 + errors ----------
