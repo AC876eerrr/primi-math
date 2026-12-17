@@ -1003,3 +1003,54 @@ a.drill-card .drill-card-body{padding-bottom:18px}
 .topic-leaves{columns:2;column-gap:36px;margin:12px 0 8px;padding-left:22px;line-height:1.65}
 .topic-leaves li{break-inside:avoid}
 @media(max-width:640px){.topic-leaves{columns:1}.topic-subject{padding:16px}}
+
+/* Sleek subject color system, extended from drill packs.
+   Algebra teal, Geometry coral, Number Theory gold, Counting violet.
+   Division 1 lime and rounded; Division 2 violet and angular.
+   Color is an accent on dark panels, never body text on saturated fills. */
+:root{--subject-algebra:#2DD4BF;--subject-algebra-text:#2DD4BF;--subject-geometry:#FF7A59;--subject-geometry-text:#FF9A82;--subject-number-theory:#E8C468;--subject-number-theory-text:#E8C468;--subject-counting:#9B7BFF;--subject-counting-text:#B7A3FF;--division-1:#C6F24E;--division-1-text:#C6F24E;--division-2:#9B7BFF;--division-2-text:#B7A3FF}
+[data-theme="light"]{--subject-algebra-text:#0F766E;--subject-geometry-text:#B23A0E;--subject-number-theory-text:#8A6A14;--subject-counting-text:#5B21B6;--division-1-text:#4E7300;--division-2-text:#5B21B6}
+.subject-algebra{--subject:var(--subject-algebra);--subject-text:var(--subject-algebra-text)}
+.subject-geometry{--subject:var(--subject-geometry);--subject-text:var(--subject-geometry-text)}
+.subject-number-theory{--subject:var(--subject-number-theory);--subject-text:var(--subject-number-theory-text)}
+.subject-counting-probability{--subject:var(--subject-counting);--subject-text:var(--subject-counting-text)}
+body[data-page="problem-of-the-week"],body[data-page="journal"]{--page-accent:var(--violet);--page-accent-text:var(--violet-text)}
+body[data-page="topics"]{--page-accent:var(--teal);--page-accent-text:var(--teal-text)}
+body[data-page="contest"]{--page-accent:var(--lime);--page-accent-text:var(--lime-text)}
+/* Shared sleek card treatment */
+.step,.div-tile,.stat-card,.count-box,.journal-card{position:relative}
+.step,.div-tile,.stat-card{background:linear-gradient(155deg,color-mix(in srgb,var(--page-accent) 7%,transparent),transparent 55%),var(--panel);border-color:color-mix(in srgb,var(--page-accent) 28%,var(--border))}
+.step{border-top:3px solid color-mix(in srgb,var(--page-accent) 72%,var(--border))}
+.stats-row .stat-card:nth-child(1){--page-accent:var(--subject-algebra);--page-accent-text:var(--subject-algebra-text)}
+.stats-row .stat-card:nth-child(2){--page-accent:var(--subject-counting);--page-accent-text:var(--subject-counting-text)}
+.stats-row .stat-card:nth-child(3){--page-accent:var(--subject-geometry);--page-accent-text:var(--subject-geometry-text)}
+.countdown .count-box:nth-child(1){border-top:3px solid var(--subject-algebra)}.countdown .count-box:nth-child(2){border-top:3px solid var(--subject-counting)}.countdown .count-box:nth-child(3){border-top:3px solid var(--subject-number-theory)}.countdown .count-box:nth-child(4){border-top:3px solid var(--subject-geometry)}
+/* Division accents */
+.div-grid>.div-tile:first-child{--division:var(--division-1);--division-text:var(--division-1-text);border-radius:18px}
+.div-grid>.div-tile:nth-child(2){--division:var(--division-2);--division-text:var(--division-2-text);border-radius:6px}
+.div-tile{background:linear-gradient(150deg,color-mix(in srgb,var(--division,var(--lime)) 13%,transparent),transparent 58%),var(--panel);border-color:color-mix(in srgb,var(--division,var(--lime)) 45%,var(--border));transition:transform .18s ease,border-color .18s ease}
+a.div-tile:hover{transform:translateY(-3px);border-color:var(--division,var(--lime))}
+.div-tile .grade-tag{color:var(--division-text,var(--muted));font-weight:800}
+.div-tile h3{margin-top:6px}
+/* Practice samples by subject */
+.sample-problem{border-top:5px solid var(--subject);background:linear-gradient(155deg,color-mix(in srgb,var(--subject) 11%,transparent),transparent 55%),var(--panel)}
+.sample-problem .div-label{color:var(--subject-text)}
+.sample-problem .sample-answer summary{color:var(--subject-text)}
+.sample-divider::before{border-top-color:var(--division-1)}.sample-divider::after{border-top-color:var(--division-2)}.sample-divider span{color:var(--division-2-text)}
+/* POTW division cards */
+#potw-teaser{background:radial-gradient(circle at 88% 0,color-mix(in srgb,var(--violet) 16%,transparent),transparent 34%),radial-gradient(circle at 8% 100%,color-mix(in srgb,var(--lime) 10%,transparent),transparent 30%)}
+.potw-card{border-top:5px solid var(--division,var(--violet));background:linear-gradient(155deg,color-mix(in srgb,var(--division,var(--violet)) 11%,transparent),transparent 55%),var(--panel-2)}
+.potw-card.division-1{--division:var(--division-1);border-radius:18px}.potw-card.division-2{--division:var(--division-2);border-radius:6px}
+.potw-card .q-num{color:var(--division-text,var(--violet-text))}.potw-card.division-1{--division-text:var(--division-1-text)}.potw-card.division-2{--division-text:var(--division-2-text)}
+/* Journal: one restrained accent per article */
+.journal-card{padding:24px 18px 24px 20px;border-left:4px solid var(--journal,var(--violet));background:linear-gradient(90deg,color-mix(in srgb,var(--journal,var(--violet)) 7%,transparent),transparent 45%)}
+.journal-card:nth-of-type(4n+1){--journal:var(--subject-algebra)}.journal-card:nth-of-type(4n+2){--journal:var(--subject-counting)}.journal-card:nth-of-type(4n+3){--journal:var(--subject-number-theory)}.journal-card:nth-of-type(4n){--journal:var(--subject-geometry)}
+.journal-card h2 a:hover{color:var(--page-accent-text)}
+/* Topic trees */
+.topic-subject{border-top:6px solid var(--subject);border-color:color-mix(in srgb,var(--subject) 45%,var(--border));background:linear-gradient(155deg,color-mix(in srgb,var(--subject) 10%,transparent),transparent 48%),var(--panel)}
+.topic-subject h2{color:var(--subject-text)}
+.topic-subject .topic-branch summary::marker{color:var(--subject-text)}
+.topic-subject .topic-leaves li::marker{color:var(--subject-text)}
+/* Contest schedule and steps keep one page accent, with division tiles above */
+.sched-list li.next{border-color:var(--lime);background:linear-gradient(90deg,color-mix(in srgb,var(--lime) 10%,transparent),transparent 55%),var(--panel)}
+@media(prefers-reduced-motion:reduce){.div-tile{transition:none}a.div-tile:hover{transform:none}}

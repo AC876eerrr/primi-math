@@ -4013,7 +4013,7 @@ function potwBuildCard(problem, loggedIn) {
   const st = { selected: null, answered: false, myAnswer: null, correct: false };
   potwState.byId[problem.id] = st;
   const card = document.createElement('div');
-  card.className = 'q-card potw-card';
+  card.className = 'q-card potw-card ' + (problem.division === 'division-2' ? 'division-2' : 'division-1');
   card.setAttribute('data-potw-id', String(problem.id));
   const num = document.createElement('div');
   num.className = 'q-num';

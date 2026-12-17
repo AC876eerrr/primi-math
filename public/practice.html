@@ -86,7 +86,7 @@
         <div class="sec-body">
         <p class="sec-sub">Four from each division, one each for Number Theory, Counting and Probability, Algebra, and Geometry. Free for everyone, no signup needed. Tap A, B, C, D, or E to check your answer right away. These are samples only and will never appear in a real contest.</p>
         <div class="steps" id="sample-problems">
-<div class="step sample-problem" data-answer="C">
+<div class="step sample-problem subject-number-theory" data-answer="C">
   <div class="div-label">Division 1 &middot; Grades 4 to 6 &middot; Number Theory</div>
   <h3>Sample problem 1</h3>
   <p>What is the smallest positive integer that leaves a remainder of $1$ when divided by $3$, a remainder of $2$ when divided by $4$, and a remainder of $3$ when divided by $5$?</p>
@@ -95,7 +95,7 @@
   <button type="button" class="btn ghost small sample-retry hidden">Try again</button>
   <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: C, $58$.</strong> Each remainder is $2$ less than the divisor, so adding $2$ to the number makes it divisible by $3$, by $4$, and by $5$. The smallest positive number divisible by all three is $\operatorname{lcm}(3, 4, 5) = 60$, so the number is $60 - 2 = 58$. Check: $58 = 3 \cdot 19 + 1 = 4 \cdot 14 + 2 = 5 \cdot 11 + 3$.</p></details>
 </div>
-<div class="step sample-problem" data-answer="A">
+<div class="step sample-problem subject-counting-probability" data-answer="A">
   <div class="div-label">Division 1 &middot; Grades 4 to 6 &middot; Counting and Probability</div>
   <h3>Sample problem 2</h3>
   <p>Maya wants to pay exactly $75$ cents using only quarters, dimes, and nickels. In how many different ways can she do it? Two ways are different if they use a different number of quarters, dimes, or nickels.</p>
@@ -104,7 +104,7 @@
   <button type="button" class="btn ghost small sample-retry hidden">Try again</button>
   <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: A, $18$.</strong> Count the ways by how many quarters Maya uses. She cannot use $4$ quarters, since that is already $100$ cents, so she uses $0$, $1$, $2$, or $3$ quarters. With $0$ quarters, $75$ cents are left for dimes and nickels, so she can use $0$ to $7$ dimes, giving $8$ ways. With $1$ quarter, $50$ cents are left, so she can use $0$ to $5$ dimes, giving $6$ ways. With $2$ quarters, $25$ cents are left, so she can use $0$, $1$, or $2$ dimes, giving $3$ ways. With $3$ quarters, she has exactly $75$ cents, giving $1$ way. In each case the number of dimes fixes the number of nickels, so the total is $8 + 6 + 3 + 1 = 18$.</p></details>
 </div>
-<div class="step sample-problem" data-answer="D">
+<div class="step sample-problem subject-algebra" data-answer="D">
   <div class="div-label">Division 1 &middot; Grades 4 to 6 &middot; Algebra</div>
   <h3>Sample problem 3</h3>
   <p>Lena is $3$ times as old as her brother. In $8$ years, Lena will be twice as old as her brother. How old is Lena now?</p>
@@ -113,7 +113,7 @@
   <button type="button" class="btn ghost small sample-retry hidden">Try again</button>
   <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: D, $24$.</strong> Let her brother be $x$ years old now, so Lena is $3x$. In $8$ years they will be $x + 8$ and $3x + 8$, and Lena will be twice as old, so $3x + 8 = 2(x + 8)$. Solving gives $3x + 8 = 2x + 16$, so $x = 8$ and Lena is $3 \cdot 8 = 24$ years old now. Check: in $8$ years they are $16$ and $32$, and $32$ is twice $16$.</p></details>
 </div>
-<div class="step sample-problem" data-answer="B">
+<div class="step sample-problem subject-geometry" data-answer="B">
   <div class="div-label">Division 1 &middot; Grades 4 to 6 &middot; Geometry</div>
   <h3>Sample problem 4</h3>
   <p>A rectangle has perimeter $36$. Its length is $3$ more than twice its width. What is the area of the rectangle?</p>
@@ -123,7 +123,7 @@
   <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: B, $65$.</strong> Let the width be $w$, so the length is $2w + 3$. The perimeter is $2(w + 2w + 3) = 36$, so $3w + 3 = 18$ and $w = 5$. The length is $2 \cdot 5 + 3 = 13$, and the area is $5 \cdot 13 = 65$.</p></details>
 </div>
 <div class="sample-divider" role="separator" aria-label="Division 2 sample problems"><span>Division 2 &middot; Grades 7 to 8</span></div>
-<div class="step sample-problem" data-answer="E">
+<div class="step sample-problem subject-number-theory" data-answer="E">
   <div class="div-label">Division 2 &middot; Grades 7 to 8 &middot; Number Theory</div>
   <h3>Sample problem 5</h3>
   <p>What is the units digit of $7^{2027}$?</p>
@@ -132,7 +132,7 @@
   <button type="button" class="btn ghost small sample-retry hidden">Try again</button>
   <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: E, $3$.</strong> The units digits of powers of $7$ cycle with period $4$: $7^1$ ends in $7$, $7^2$ ends in $9$, $7^3$ ends in $3$, $7^4$ ends in $1$, and then it repeats. Since $2027 = 4 \cdot 506 + 3$, the units digit of $7^{2027}$ matches the units digit of $7^3$, which is $3$.</p></details>
 </div>
-<div class="step sample-problem" data-answer="C">
+<div class="step sample-problem subject-counting-probability" data-answer="C">
   <div class="div-label">Division 2 &middot; Grades 7 to 8 &middot; Counting and Probability</div>
   <h3>Sample problem 6</h3>
   <p>A committee of $4$ students is chosen from a group of $6$ boys and $5$ girls. In how many ways can the committee have exactly $2$ girls?</p>
@@ -141,7 +141,7 @@
   <button type="button" class="btn ghost small sample-retry hidden">Try again</button>
   <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: C, $150$.</strong> Exactly $2$ girls means exactly $2$ boys as well. The girls can be chosen in $\binom{5}{2} = 10$ ways and the boys in $\binom{6}{2} = 15$ ways. The choices are independent, so the total is $10 \cdot 15 = 150$.</p></details>
 </div>
-<div class="step sample-problem" data-answer="B">
+<div class="step sample-problem subject-algebra" data-answer="B">
   <div class="div-label">Division 2 &middot; Grades 7 to 8 &middot; Algebra</div>
   <h3>Sample problem 7</h3>
   <p>If $x + \dfrac{1}{x} = 5$, what is the value of $x^2 + \dfrac{1}{x^2}$?</p>
@@ -150,7 +150,7 @@
   <button type="button" class="btn ghost small sample-retry hidden">Try again</button>
   <details class="sample-answer"><summary>Show answer</summary><p><strong>Answer: B, $23$.</strong> Square both sides: $\left(x + \dfrac{1}{x}\right)^2 = x^2 + 2 \cdot x \cdot \dfrac{1}{x} + \dfrac{1}{x^2} = x^2 + \dfrac{1}{x^2} + 2$. The left side is $5^2 = 25$, so $x^2 + \dfrac{1}{x^2} = 25 - 2 = 23$.</p></details>
 </div>
-<div class="step sample-problem" data-answer="D">
+<div class="step sample-problem subject-geometry" data-answer="D">
   <div class="div-label">Division 2 &middot; Grades 7 to 8 &middot; Geometry</div>
   <h3>Sample problem 8</h3>
   <p>$ABCD$ is a square with side length $6$, and its corners are labelled in order. Point $P$ lies inside the square. The distances from $P$ to three of the corners are $PA = \sqrt{5}$, $PB = \sqrt{17}$, and $PC = \sqrt{41}$. What is the distance from $P$ to the fourth corner, $PD$?</p>
