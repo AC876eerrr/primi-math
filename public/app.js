@@ -15,6 +15,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
    with CONTEST_DATES in schedule.js. */
 const CONTEST_DATES = ['2027-02-20', '2027-05-15', '2027-09-11'];
 
+const TEST_SITE = !!(document.body && document.body.dataset && document.body.dataset.testSite === '1');
+
 const state = {
   settings: null,
   portalStudent: null,
@@ -1310,9 +1312,9 @@ async function loadSettings() {
   if (!data.contestDate) return;
 
   const topChip = $('#top-chip');
-  if (topChip) topChip.textContent = 'Next contest · ' + fmtLong(data.contestDate);
+  if (topChip) topChip.textContent = TEST_SITE ? 'Test site · Contest anytime' : 'Next contest · ' + fmtLong(data.contestDate);
   const regHeading = $('#register-heading');
-  if (regHeading) regHeading.textContent = 'Register for ' + fmtLong(data.contestDate);
+  if (regHeading) regHeading.textContent = TEST_SITE ? 'Register on the test site' : 'Register for ' + fmtLong(data.contestDate);
 
   const ann = (data.announcement || '').trim();
   const annText = $('#announcement-text');
@@ -1344,7 +1346,7 @@ function startCountdown() {
       $('#cd-hours').textContent = '00';
       $('#cd-mins').textContent = '00';
       $('#cd-secs').textContent = '00';
-      note.textContent = 'Contest day: you may start between 2:00 PM and 4:00 PM CT';
+      note.textContent = TEST_SITE ? 'Test site: contest can start anytime. Everything is free and unlocked.' : 'Contest day: you may start between 2:00 PM and 4:00 PM CT';
       note.classList.add('open');
       chip.classList.add('live');
       return;
@@ -1360,7 +1362,7 @@ function startCountdown() {
     $('#cd-hours').textContent = String(hours).padStart(2, '0');
     $('#cd-mins').textContent = String(mins).padStart(2, '0');
     $('#cd-secs').textContent = String(secs).padStart(2, '0');
-    note.textContent = 'until the next contest · ' + fmtLong(state.settings.contestDate) + ' · start between 2:00 PM and 4:00 PM CT';
+    note.textContent = TEST_SITE ? 'Test site: contest can start anytime. Everything is free and unlocked. No parent confirmation needed.' : 'until the next contest · ' + fmtLong(state.settings.contestDate) + ' · start between 2:00 PM and 4:00 PM CT';
   }
   tick();
   if (countdownTimerId) clearInterval(countdownTimerId);
@@ -1529,7 +1531,7 @@ async function handleRegisterSubmit(event) {
       $('#register-success-title').textContent = "You're in, " + name + '!';
       $('#register-success-text').innerHTML = 'Your portal username is <strong>@' + esc(username) + '</strong>. '
         + 'You are in <strong>' + esc(data.division === 'division-1' ? 'Division 1 (Grades 4 to 6)' : 'Division 2 (Grades 7 to 8)') + '</strong>. '
-        + 'We emailed your parent a confirmation link, the contest test stays locked until they click it.';
+        + (TEST_SITE ? 'This is the test site: everything is free and unlocked, the contest can start anytime, and no parent confirmation is needed.' : 'We emailed your parent a confirmation link, the contest test stays locked until they click it.');
       $('#register-success').classList.remove('hidden');
       $('#register-success').scrollIntoView({ behavior: 'smooth', block: 'center' });
       $('#portal-username').value = username;
@@ -1680,12 +1682,12 @@ function updatePortalNotices() {
     confNotice.classList.add('hidden');
     return;
   }
-  const registered = !!s.registeredForContest;
+  const registered = TEST_SITE || !!s.registeredForContest;
   regNotice.classList.toggle('hidden', registered);
   if (!registered && state.settings) {
     $('#portal-register-date').textContent = fmtLong(state.settings.contestDate);
   }
-  confNotice.classList.toggle('hidden', !!s.parentEmailConfirmed);
+  confNotice.classList.toggle('hidden', TEST_SITE || !!s.parentEmailConfirmed);
   updateStartButton();
 }
 
@@ -1730,9 +1732,14 @@ function updatePortalOpensNotice() {
   const notice = $('#portal-opens-notice');
   if (!notice) return;
   if (!state.settings) return;
-  const open = !!state.settings.testOpen;
+  const open = TEST_SITE || !!state.settings.testOpen;
   if (open) {
-    notice.classList.add('hidden');
+    if (TEST_SITE) {
+      notice.innerHTML = '<strong>Test site: contest can start anytime.</strong> Everything is free and unlocked, and no parent confirmation is needed.';
+      notice.classList.remove('hidden');
+    } else {
+      notice.classList.add('hidden');
+    }
     return;
   }
   notice.innerHTML = '<strong>The contest is on ' + esc(fmtLong(state.settings.contestDate)) + '.</strong> '
@@ -1752,9 +1759,9 @@ function updateStartButton() {
   const agreeEl = $('#rules-agree');
   if (!btn || !agreeEl) return;
   const agreed = pretestChecklistComplete();
-  const open = !!(state.settings && state.settings.testOpen);
-  const registered = !!(state.portalStudent && state.portalStudent.registeredForContest);
-  const confirmed = !!(state.portalStudent && state.portalStudent.parentEmailConfirmed);
+  const open = TEST_SITE || !!(state.settings && state.settings.testOpen);
+  const registered = TEST_SITE || !!(state.portalStudent && state.portalStudent.registeredForContest);
+  const confirmed = TEST_SITE || !!(state.portalStudent && state.portalStudent.parentEmailConfirmed);
   btn.disabled = !(agreed && open && registered && confirmed);
   btn.textContent = !registered ? 'Register for this contest first'
     : !confirmed ? 'Start test (waiting for parent email confirmation)'
@@ -2029,9 +2036,9 @@ async function handleStartTest() {
       if (data.error === 'not-registered') {
         errBox.textContent = 'You are not registered for this contest yet. Use the "Register for this contest" button above.';
       } else if (data.error === 'email-not-confirmed') {
-        errBox.textContent = 'Your parent has not confirmed their email yet. Ask them to click the confirmation link we emailed them (or resend it from above).';
+        errBox.textContent = TEST_SITE ? 'The contest could not be started on the test site. Please try again.' : 'Your parent has not confirmed their email yet. Ask them to click the confirmation link we emailed them (or resend it from above).';
       } else if (data.error === 'locked') {
-        errBox.textContent = 'The test is locked. On ' + fmtLong(data.contestDate || (state.settings && state.settings.contestDate)) + ', you may start between 2:00 PM and 4:00 PM CT.';
+        errBox.textContent = TEST_SITE ? 'The contest could not be started on the test site. Please try again.' : 'The test is locked. On ' + fmtLong(data.contestDate || (state.settings && state.settings.contestDate)) + ', you may start between 2:00 PM and 4:00 PM CT.';
       } else {
         errBox.textContent = 'The test could not be started. Please try again.';
       }
@@ -2349,13 +2356,13 @@ function detachAntiCheat() {
 
 /* ---------- mock tests (shop + practice) ---------- */
 function mockPriceLabel(cents) {
-  return '$' + (Number(cents || 0) / 100).toFixed(2);
+  return TEST_SITE ? 'Free on test site' : '$' + (Number(cents || 0) / 100).toFixed(2);
 }
 
 /* "Access until Jan 15, 2027" for a single test, "Bundle access until
    Jun 15, 2027" for a bundle test. Empty when the server sent no date. */
 function mockExpiryText(t, bundleExpiries) {
-  if (!t) return '';
+  if (TEST_SITE || !t) return '';
   if (t.accessType === 'bundle') {
     const exp = t.bundleExpiresAt || (t.bundleId && bundleExpiries && bundleExpiries[t.bundleId]) || t.expiresAt;
     return exp ? 'Bundle access until ' + fmtAccessDate(exp) : '';
@@ -2375,7 +2382,7 @@ function versionMonthOf(item, fallback) {
    access-until date when the server sent one. Empty when no older version.
    For bundles the expiry reads "Bundle access until ...". */
 function olderVersionNote(older, fallbackExpiry, isBundle) {
-  if (!older) return '';
+  if (TEST_SITE || !older) return '';
   const label = older.versionLabel || (older.versionMonth ? older.versionMonth + ' set' : '');
   if (!label) return '';
   const exp = older.expiresAt || fallbackExpiry;
@@ -2389,13 +2396,13 @@ function mockCardHtml(t, loggedIn, bundleExpiries, topVersionMonth) {
      the field yet, the old owned flag means the same thing. */
   const ownedCurrent = t.ownedCurrent != null ? !!t.ownedCurrent : !!t.owned;
   const vm = versionMonthOf(t, topVersionMonth);
-  const buyLabel = vm ? 'Buy ' + vm + ' set: ' + price : 'Buy: ' + price;
+  const buyLabel = TEST_SITE ? 'Use free on test site' : (vm ? 'Buy ' + vm + ' set: ' + price : 'Buy: ' + price);
   const olderNote = (!ownedCurrent && t.olderVersion) ? olderVersionNote(t.olderVersion) : '';
   let action = '';
   if (ownedCurrent) {
     action = '<button type="button" class="btn small" data-mock-start="' + esc(t.id) + '">Take test</button>';
   } else if (!loggedIn) {
-    action = '<button type="button" class="btn ghost small" data-mock-signin="1">Sign in to buy</button>';
+    action = '<button type="button" class="btn ghost small" data-mock-signin="1">' + (TEST_SITE ? 'Sign in to use free' : 'Sign in to buy') + '</button>';
   } else if (!t.paymentReady) {
     action = '<button type="button" class="btn dark small" disabled>Payment setup coming soon</button>';
   } else {
@@ -2417,15 +2424,15 @@ function bundleCardHtml(bundle, loggedIn, topVersionMonth) {
      flag when the server has not added the new field yet. */
   const ownedCurrent = bundle.ownedCurrent != null ? !!bundle.ownedCurrent : !!bundle.owned;
   const vm = versionMonthOf(bundle, topVersionMonth);
-  const buyLabel = vm ? 'Buy ' + vm + ' bundle: ' + price : 'Buy bundle: ' + price;
+  const buyLabel = TEST_SITE ? 'Use free on test site' : (vm ? 'Buy ' + vm + ' bundle: ' + price : 'Buy bundle: ' + price);
   const olderNote = (!ownedCurrent && bundle.olderVersion)
     ? olderVersionNote(bundle.olderVersion, bundle.bundleExpiresAt || bundle.expiresAt, true) : '';
   let action = '';
   if (ownedCurrent) {
     const exp = bundle.bundleExpiresAt || bundle.expiresAt;
-    action = '<span class="mock-meta">You own all ' + (bundle.testCount || 10) + ' mock tests in this bundle.' + (exp ? ' <span class="mock-expiry">Bundle access until ' + esc(fmtAccessDate(exp)) + '</span>' : '') + '</span>';
+    action = '<span class="mock-meta">' + (TEST_SITE ? 'All ' + (bundle.testCount || 10) + ' mock tests in this bundle are free and unlocked.' : 'You own all ' + (bundle.testCount || 10) + ' mock tests in this bundle.' + (exp ? ' <span class="mock-expiry">Bundle access until ' + esc(fmtAccessDate(exp)) + '</span>' : '')) + '</span>';
   } else if (!loggedIn) {
-    action = '<button type="button" class="btn ghost small" data-mock-signin="1">Sign in to buy</button>';
+    action = '<button type="button" class="btn ghost small" data-mock-signin="1">' + (TEST_SITE ? 'Sign in to use free' : 'Sign in to buy') + '</button>';
   } else if (!bundle.paymentReady) {
     action = '<button type="button" class="btn dark small" disabled>Payment setup coming soon</button>';
   } else {
@@ -2434,7 +2441,7 @@ function bundleCardHtml(bundle, loggedIn, topVersionMonth) {
   return '<div class="div-tile mock-card" data-product-id="' + esc(bundle.id) + '"><span class="grade-tag">Best value</span><h3>' + esc(bundle.title) + '</h3>'
     + '<div class="mock-meta">All ' + (bundle.testCount || 10) + ' mock tests' + ' in this division' + ' · 15 problems · 30 minutes each</div>'
     + (olderNote ? '<div class="mock-meta">' + olderNote + '</div>' : '')
-    + '<div class="mock-price">' + price + ' <span class="muted small">($2.99 each separately)</span></div>'
+    + '<div class="mock-price">' + price + (TEST_SITE ? '' : ' <span class="muted small">($2.99 each separately)</span>') + '</div>'
     + '<div class="mock-action">' + action + '</div></div>';
 }
 
@@ -2552,10 +2559,10 @@ function reportOfferHtml(offer) {
   }
   if (offer.kind === 'mock') return '';
   if (!offer.paymentReady) {
-    return '<div class="report-offer soon"><strong>Detailed score report: $4.99</strong>'
+    return '<div class="report-offer soon"><strong>Detailed score report: ' + (TEST_SITE ? 'Free on test site' : '$4.99') + '</strong>'
       + '<p>Topic-by-topic strengths and weak spots, what caused each miss, and a 2-week practice plan, built from your answers. Payment setup is coming soon, check back shortly.</p></div>';
   }
-  return '<div class="report-offer"><strong>Get your detailed score report: $4.99</strong>'
+  return '<div class="report-offer"><strong>Get your detailed score report: ' + (TEST_SITE ? 'Free on test site' : '$4.99') + '</strong>'
     + '<p>Topic-by-topic strengths and weak spots, what caused each miss, and a 2-week practice plan, built from your answers. One report covers this test only.</p>'
     + '<button type="button" class="btn" data-report-buy="' + esc(offer.reportKey) + '">Get your detailed score report: $4.99</button>'
     + '<p class="report-note hidden"></p></div>';
@@ -2570,7 +2577,7 @@ function renderReportOffer(wrap, offer) {
 
 /* ---------- shop (paid PDFs: drill packs) ---------- */
 function shopPriceLabel(cents) {
-  return '$' + (Number(cents || 0) / 100).toFixed(2);
+  return TEST_SITE ? 'Free on test site' : '$' + (Number(cents || 0) / 100).toFixed(2);
 }
 
 function shopTagLabel(p) {
@@ -2586,11 +2593,11 @@ function shopCardHtml(p, loggedIn) {
   if (p.owned) {
     action = (p.files || []).map((f) => '<a class="btn small" href="/api/shop/' + esc(p.id) + '/download?file=' + esc(f.key) + '">Download: ' + esc(f.label) + '</a>').join(' ');
   } else if (!loggedIn) {
-    action = '<button type="button" class="btn ghost small" data-shop-signin="1">Sign in to buy</button>';
+    action = '<button type="button" class="btn ghost small" data-shop-signin="1">' + (TEST_SITE ? 'Sign in to use free' : 'Sign in to buy') + '</button>';
   } else if (!p.paymentReady) {
     action = '<button type="button" class="btn dark small" disabled>Payment setup coming soon</button>';
   } else {
-    action = '<button type="button" class="btn small" data-shop-buy="' + esc(p.id) + '">Buy: ' + price + '</button>';
+    action = '<button type="button" class="btn small" data-shop-buy="' + esc(p.id) + '">' + (TEST_SITE ? 'Use free on test site' : 'Buy: ' + price) + '</button>';
   }
   const subject = p.id.includes('number-theory') ? ['number-theory', 'Number Theory', '7'] : p.id.includes('counting-probability') ? ['counting-probability', 'Counting and Probability', 'C'] : p.id.includes('geometry') ? ['geometry', 'Geometry', '△'] : ['algebra', 'Algebra', 'x'];
   const levelClass = p.level === 'AMC 10' ? 'drill-level-amc10' : 'drill-level-amc8';
@@ -2599,7 +2606,7 @@ function shopCardHtml(p, loggedIn) {
     + '<div class="drill-card-body"><span class="drill-subject">' + subject[1] + '</span><h3>' + esc(p.title) + '</h3>'
     + '<p class="drill-topics">' + esc(p.description || '') + '</p>'
     + '<div class="drill-facts"><span class="drill-fact">' + (p.level === 'AMC 10' ? 'Division 2, grades 7 to 8' : 'Division 1, grades 4 to 6') + '</span><span class="drill-fact">50 problems</span><span class="drill-fact">Easy to hard</span><span class="drill-fact">Solutions included</span></div>'
-    + (p.owned ? '<div class="drill-owned">You own this pack.</div>' : '')
+    + (p.owned ? '<div class="drill-owned">' + (TEST_SITE ? 'Free and unlocked on this test site.' : 'You own this pack.') + '</div>' : '')
     + '<div class="mock-price">' + price + '</div>'
     + '<div class="mock-action">' + action + '</div></div></article>';
 }
@@ -2618,9 +2625,9 @@ async function loadShop() {
     const loggedIn = !!(state.portalStudent);
     grid.innerHTML = '';
     const groups = [
-      ['AMC 8 level drills for Division 1, grades 4 to 6 · $4.99 each', (p) => p.category === 'drill' && p.level === 'AMC 8'],
-      ['AMC 10 level drills for Division 2, grades 7 to 8 · $4.99 each', (p) => p.category === 'drill' && p.level === 'AMC 10'],
-      ['Posters · $2.99 each', (p) => p.category === 'poster'],
+      [TEST_SITE ? 'AMC 8 level drills for Division 1, grades 4 to 6 · Free on test site' : 'AMC 8 level drills for Division 1, grades 4 to 6 · $4.99 each', (p) => p.category === 'drill' && p.level === 'AMC 8'],
+      [TEST_SITE ? 'AMC 10 level drills for Division 2, grades 7 to 8 · Free on test site' : 'AMC 10 level drills for Division 2, grades 7 to 8 · $4.99 each', (p) => p.category === 'drill' && p.level === 'AMC 10'],
+      [TEST_SITE ? 'Posters · Free on test site' : 'Posters · $2.99 each', (p) => p.category === 'poster'],
     ];
     groups.forEach(([heading, match]) => {
       const list = products.filter(match);
@@ -2702,11 +2709,11 @@ async function loadMyMocks() {
       if (b.id && exp) bundleExpiries[b.id] = exp;
     });
     if (!tests.length) {
-      list.innerHTML = '<p class="muted">You have not bought any mock tests yet. Browse the shop below, $2.99 each, or $25 per division\'s 10 tests.</p>';
+      list.innerHTML = TEST_SITE ? '<p class="muted">Mock tests are free and unlocked on this test site. Browse the shop below to take one anytime.</p>' : '<p class="muted">You have not bought any mock tests yet. Browse the shop below, $2.99 each, or $25 per division\'s 10 tests.</p>';
       return;
     }
     list.innerHTML = '';
-    const ownedBundles = ((data && data.bundles) || []).filter((b) => (b.owned == null || b.owned) && (b.bundleExpiresAt || b.expiresAt));
+    const ownedBundles = TEST_SITE ? [] : ((data && data.bundles) || []).filter((b) => (b.owned == null || b.owned) && (b.bundleExpiresAt || b.expiresAt));
     if (ownedBundles.length) {
       const bundleNote = document.createElement('p');
       bundleNote.className = 'muted small';
@@ -2892,7 +2899,7 @@ async function startMockTest(id, opts) {
       const date = data.expiresAt ? fmtAccessDate(data.expiresAt) : '';
       const buyUrl = (data.buyUrl && String(data.buyUrl)) || '#mock-tests';
       if (expiredNote) {
-        expiredNote.innerHTML = 'Your access to this mock test ended' + (date ? ' on ' + esc(date) : '') + '. Buy it again to keep practicing. <a href="' + esc(buyUrl) + '">Buy again</a>';
+        expiredNote.innerHTML = TEST_SITE ? 'This mock test is free and unlocked on the test site. Please try again.' : 'Your access to this mock test ended' + (date ? ' on ' + esc(date) : '') + '. Buy it again to keep practicing. <a href="' + esc(buyUrl) + '">Buy again</a>';
         expiredNote.classList.remove('hidden');
       }
       portalShowRules();
@@ -3298,7 +3305,7 @@ async function loadSponsorGrid() {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'btn small';
-            btn.textContent = data.paymentReady ? 'Sponsor for $25' : 'Coming soon';
+            btn.textContent = TEST_SITE ? 'Sponsor free on test site' : (data.paymentReady ? 'Sponsor for $25' : 'Coming soon');
             btn.disabled = !data.paymentReady;
             btn.addEventListener('click', () => selectSponsorProblem(division, problem));
             card.appendChild(btn);
@@ -3350,7 +3357,7 @@ function selectSponsorProblem(division, problem) {
   const form = $('#sponsor-claim-form');
   const title = $('#sponsor-claim-title');
   const error = $('#sponsor-claim-error');
-  if (title) title.textContent = 'Sponsor ' + division.label + ' Problem ' + problem.problemNumber + ' for $25';
+  if (title) title.textContent = 'Sponsor ' + division.label + ' Problem ' + problem.problemNumber + (TEST_SITE ? ' free on test site' : ' for $25');
   if (error) { error.textContent = ''; error.classList.remove('show'); }
   if (form) {
     form.classList.remove('hidden');
@@ -3448,7 +3455,7 @@ async function loadPotwSponsorGrid() {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn small';
-        btn.textContent = data.paymentReady ? 'Sponsor for $50' : 'Coming soon';
+        btn.textContent = TEST_SITE ? 'Sponsor free on test site' : (data.paymentReady ? 'Sponsor for $50' : 'Coming soon');
         btn.disabled = !data.paymentReady;
         btn.addEventListener('click', () => selectPotwSponsorWeek(week));
         card.appendChild(btn);
@@ -3471,7 +3478,7 @@ function selectPotwSponsorWeek(week) {
   const form = $('#potw-sponsor-claim-form');
   const title = $('#potw-sponsor-claim-title');
   const error = $('#potw-sponsor-claim-error');
-  if (title) title.textContent = 'Sponsor the week of ' + fmtLong(week.weekStart) + ' for $50';
+  if (title) title.textContent = 'Sponsor the week of ' + fmtLong(week.weekStart) + (TEST_SITE ? ' free on test site' : ' for $50');
   if (error) { error.textContent = ''; error.classList.remove('show'); }
   if (form) {
     form.classList.remove('hidden');
@@ -3574,21 +3581,47 @@ function initSiteNav() {
   $$('.nav-group').forEach((group) => {
     const btn = $('.nav-group-btn', group);
     if (!btn) return;
+    const setOpen = (open) => {
+      group.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       const wasOpen = group.classList.contains('open');
       closeNavMenus();
-      if (!wasOpen) {
-        group.classList.add('open');
-        btn.setAttribute('aria-expanded', 'true');
-      }
+      if (!wasOpen) setOpen(true);
+    });
+    btn.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      closeNavMenus();
+      setOpen(true);
+      const first = $('.nav-menu-link', group);
+      if (first) first.focus();
+    });
+    group.addEventListener('mouseenter', () => {
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) setOpen(true);
+    });
+    group.addEventListener('mouseleave', () => {
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !group.contains(document.activeElement)) setOpen(false);
+    });
+    group.addEventListener('focusout', () => {
+      window.setTimeout(() => {
+        if (!group.contains(document.activeElement)) setOpen(false);
+      }, 0);
     });
   });
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.nav-group')) closeNavMenus();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeNavMenus();
+    if (e.key !== 'Escape') return;
+    const openGroup = $('.nav-group.open');
+    closeNavMenus();
+    if (openGroup && openGroup.contains(document.activeElement)) {
+      const btn = $('.nav-group-btn', openGroup);
+      if (btn) btn.focus();
+    }
   });
 
   // Collapsible landing sections: the heading row toggles, the button
