@@ -992,3 +992,14 @@ a.drill-card .drill-card-body{padding-bottom:18px}
 @media(prefers-reduced-motion:reduce){.drill-card{transition:none}.drill-card:hover{transform:none}}
 
 .password-wrap{position:relative;display:block}.password-wrap input{padding-right:48px!important}.password-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;background:transparent;border:0;color:var(--muted);cursor:pointer;border-radius:8px}.password-eye:hover,.password-eye:focus-visible{color:var(--text);outline:2px solid var(--lime);outline-offset:1px}.password-eye.is-visible{color:var(--lime)}
+
+/* Topic trees */
+.topic-tree{display:grid;gap:28px;margin-top:24px}
+.topic-subject{border:1px solid var(--border,rgba(255,255,255,.14));border-radius:18px;padding:22px;background:var(--card,rgba(255,255,255,.04))}
+.topic-subject h2{margin:0 0 4px}
+.topic-branch{border-top:1px solid var(--border,rgba(255,255,255,.12));padding:12px 0 4px;margin-top:12px}
+.topic-branch summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.topic-branch summary span{opacity:.65;font-weight:500}
+.topic-leaves{columns:2;column-gap:36px;margin:12px 0 8px;padding-left:22px;line-height:1.65}
+.topic-leaves li{break-inside:avoid}
+@media(max-width:640px){.topic-leaves{columns:1}.topic-subject{padding:16px}}
