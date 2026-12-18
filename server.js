@@ -5023,7 +5023,11 @@ async function main() {
       return res.type('html').send(testSiteHtml(fs.readFileSync(file, 'utf8')));
     });
   }
-  app.use(express.static(path.join(__dirname, 'public')));
+  app.use(express.static(path.join(__dirname, 'public'), {
+    setHeaders(res, filePath) {
+      if (/\.(html|js|css)$/i.test(filePath)) res.setHeader('Cache-Control', 'no-cache');
+    },
+  }));
 
   // ---------- 404 + errors ----------
   app.use('/api/', (req, res) => fail(res, 404, 'Unknown API endpoint.'));
