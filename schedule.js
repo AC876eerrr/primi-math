@@ -66,11 +66,10 @@ function todayOverride() {
   return null;
 }
 
-// ---- contest start window (Dec 14, 2026) ----
-// Students may START only from 2:00 PM to 4:00 PM Central Time on the
+// ---- contest start window (updated Dec 18, 2026) ----
+// Students may START only from 12:00 PM to 8:00 PM Central Time on the
 // contest date. Once started, the 30 minute clock runs in full, so a
-// 3:59 PM start ends at 4:29 PM. This simultaneous window replaces
-// the old all-day window and closes the scout-account leak.
+// 7:59 PM start ends at 8:29 PM.
 function chicagoWallParts(date) {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -94,7 +93,7 @@ function chicagoWallToDate(contestDate, hour, minute) {
   return new Date(guess);
 }
 function contestStartWindow(contestDate) {
-  return { start: chicagoWallToDate(contestDate, 14, 0), end: chicagoWallToDate(contestDate, 16, 0) };
+  return { start: chicagoWallToDate(contestDate, 12, 0), end: chicagoWallToDate(contestDate, 20, 0) };
 }
 function contestStartState(contestDate, now) {
   const at = now instanceof Date ? now : new Date(now || Date.now());
