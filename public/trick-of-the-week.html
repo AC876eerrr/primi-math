@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Primi Math Trick of the Week</title>
-<meta name="description" content="A new Primi Math number sense trick every Saturday at 10:00 AM CT. Ten short answer practice problems, numerical answers only. Get 8 or more right to earn 10 XP.">
+<meta name="description" content="A new Primi Math number sense trick every Saturday at 10:00 AM CT. Ten short answer practice problems, numerical answers only. Get 8 or more right to earn 5 XP.">
 <link rel="canonical" href="https://primimath.com/trick-of-the-week.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Primi Math">
@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="Build math speed and number sense for Primi Math and other timed competitions like AMC.">
 <meta name="twitter:image" content="https://primimath.com/flyer.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Primi Math","url":"https://primimath.com/trick-of-the-week.html","description":"Two new Primi Math problems every Monday, one for each division. Division 1 is gentler, Division 2 is stretchier. A correct answer earns 10 XP."}
+{"@context":"https://schema.org","@type":"WebSite","name":"Primi Math","url":"https://primimath.com/trick-of-the-week.html","description":"A new Primi Math number sense trick every Saturday at 10:00 AM CT. Ten short answer practice problems, numerical answers only. Get 8 or more right to earn 5 XP."}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,7 +85,7 @@
         <div class="sec-head"><h2 class="sec-title">Trick of the Week</h2></div>
         <div class="sec-body">
           <p class="sec-sub">A new trick every Saturday at 10:00 AM CT, starting Saturday, January 2, 2027. Build math speed and number sense for Primi Math and other timed competitions like AMC.</p>
-          <p class="notice lime"><strong>Practice rules:</strong> 10 short answer problems. Numerical answers only, with no commas or units. Get 8 or more right to earn 10 XP. One submission per student per week.</p>
+          <p class="notice lime"><strong>Practice rules:</strong> 10 short answer problems. Numerical answers only, with no commas or units. Get 8 or more right to earn 5 XP. One submission per student per week.</p>
           <div id="trick-content"><p class="muted">Loading this week&rsquo;s trick…</p></div>
         </div>
       </div>
@@ -111,7 +111,7 @@
     var h='<h3>'+esc(d.title)+'</h3><p>'+mf(d.intro)+'</p><p><strong>When:</strong> '+mf(d.when)+'</p><ol>';
     d.steps.forEach(function(x){h+='<li>'+mf(x)+'</li>';}); h+='</ol>';
     d.examples.forEach(function(e,i){h+='<div class="trick-example"><strong>Example '+(i+1)+': '+mf(e.problem)+'</strong><br>'+e.work.map(mf).join('<br>')+'<br><strong>Answer = '+mf(e.answer)+'</strong></div>';});
-    h+='<h3>Practice: 10 problems</h3><p><strong>Short answer. Numerical answers only.</strong> Get 8 or more right to earn 10 XP.</p>';
+    h+='<h3>Practice: 10 problems</h3><p><strong>Short answer. Numerical answers only.</strong> Get 8 or more right to earn 5 XP.</p>';
     if(!d.signedIn)h+='<p class="notice">Sign in through the <a href="/portal.html">Testing portal</a> to submit and earn XP.</p>';
     h+='<form id="trick-form"><div class="trick-grid">';
     d.problems.forEach(function(q,i){var val=d.myAnswers?d.myAnswers[i]:'';h+='<div class="trick-q" id="tq-'+i+'"><label for="ta-'+i+'">'+(i+1)+'. '+mf(q.prompt)+' =</label><input id="ta-'+i+'" inputmode="numeric" autocomplete="off" value="'+esc(val)+'" '+(d.alreadyAnswered?'disabled':'')+'></div>';});
