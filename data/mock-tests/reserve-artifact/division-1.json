@@ -140,7 +140,7 @@
             "31"
           ],
           "correctAnswer": "29",
-          "working": "$7.40$ dollars is 740 cents. Since $740 \\div 25 = 29.6$, you can buy 29 whole stickers.",
+          "working": "\\$7.40 is 740 cents. Since $740 \\div 25 = 29.6$, you can buy 29 whole stickers.",
           "diagram": "",
           "workingDiagram": "",
           "topic": "Arithmetic",
@@ -940,7 +940,7 @@
             "16"
           ],
           "correctAnswer": "8",
-          "working": "Going backward one day halves the height. From day 10 back to day 7 gives $64, then 32, then 16, then 8$, so it was 8 cm tall.",
+          "working": "Going backward one day halves the height. From day 10 back to day 7 gives 64, then 32, then 16, then 8, so it was 8 cm tall.",
           "diagram": "",
           "workingDiagram": "",
           "topic": "Algebra",
