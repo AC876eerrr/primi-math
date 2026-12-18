@@ -1057,7 +1057,20 @@ a.div-tile:hover{transform:translateY(-3px);border-color:var(--division,var(--li
 .potw-card.division-1{--division:var(--division-1);border-radius:18px}.potw-card.division-2{--division:var(--division-2);border-radius:6px}
 .potw-card .q-num{color:var(--division-text,var(--violet-text))}.potw-card.division-1{--division-text:var(--division-1-text)}.potw-card.division-2{--division-text:var(--division-2-text)}
 /* Journal: one restrained accent per article */
-.journal-card{padding:24px 18px 24px 20px;border-left:4px solid var(--journal,var(--violet));background:linear-gradient(90deg,color-mix(in srgb,var(--journal,var(--violet)) 7%,transparent),transparent 45%)}
+/* Card box: border and accent bar sit inside the card, text keeps
+   clear padding on every side, phone included. */
+.journal-card{box-sizing:border-box;padding:20px 20px 20px 24px;margin:0 0 16px;border:1px solid var(--border);border-left:4px solid var(--journal,var(--violet));border-radius:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--journal,var(--violet)) 7%,transparent),transparent 45%),var(--panel)}
+.journal-card:last-of-type{margin-bottom:0}
+.journal-card h2{font-size:1.35rem;line-height:1.3;margin:0 0 8px}
+.journal-card h2 a{color:var(--text);text-decoration:none}
+.journal-card h2 a:hover{text-decoration:underline}
+.journal-card p{margin:0 0 8px;line-height:1.55}
+.journal-card p:last-child{margin-bottom:0}
+@media(max-width:640px){
+ .journal-card{padding:18px 16px 18px 20px;border-radius:12px}
+ .journal-card h2{font-size:1.18rem;line-height:1.32}
+ .journal-card p{line-height:1.52}
+}
 .journal-card:nth-of-type(4n+1){--journal:var(--subject-algebra)}.journal-card:nth-of-type(4n+2){--journal:var(--subject-counting)}.journal-card:nth-of-type(4n+3){--journal:var(--subject-number-theory)}.journal-card:nth-of-type(4n){--journal:var(--subject-geometry)}
 .journal-card h2 a:hover{color:var(--page-accent-text)}
 /* Topic trees */
@@ -1092,8 +1105,6 @@ body.anim-page main{animation:pageFade .22s ease-out}
 .reveal-armed{opacity:0;transform:translateY(16px)}
 .reveal-armed.reveal-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease}
 .sec-title{position:relative;display:inline-block}
-.sec-title::after{content:"";position:absolute;left:0;bottom:-6px;height:4px;width:100%;border-radius:2px;background:linear-gradient(90deg,var(--subject-algebra),var(--subject-counting),var(--subject-geometry));transform:scaleX(0);transform-origin:left;transition:transform .7s ease .1s}
-.reveal-in .sec-title::after,.sec-head.reveal-in .sec-title::after{transform:scaleX(1)}
 /* Hover and tap microinteractions */
 .stat-card,.div-tile,.drill-card,.journal-card,.potw-card,.topic-subject{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
 .stat-card:hover,.drill-card:hover,.journal-card:hover,.topic-subject:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.22)}
@@ -1103,8 +1114,6 @@ body.anim-page main{animation:pageFade .22s ease-out}
 .btn:hover::after{left:125%}
 .btn:active{transform:scale(.97)}
 .nav-link{position:relative}
-.nav-link::after{content:"";position:absolute;left:50%;bottom:2px;height:3px;width:0;border-radius:2px;background:var(--subject-number-theory);transform:translateX(-50%);transition:width .25s ease}
-.nav-link:hover::after,.nav-link.active::after{width:62%}
 /* Podium rise, bronze then silver then gold */
 .hero-prize-strip .hero-prize{transform-origin:bottom}
 .podium-armed .hero-prize{opacity:0;transform:translateY(34px) scaleY(.86)}
@@ -1140,3 +1149,19 @@ body.anim-page main{animation:pageFade .22s ease-out}
  .btn::after{display:none}
  .stat-card:hover,.drill-card:hover,.journal-card:hover,.topic-subject:hover{transform:none}
 }
+
+/* Structured problem text (Dec 17, 2026): paragraphs and numbered
+   steps instead of one jumbo paragraph, in contest, mock, review,
+   and Problem of the Week prompts and solutions. */
+.problem-para{margin:0 0 12px;line-height:1.65}
+.problem-para:last-child{margin-bottom:0}
+.problem-steps{margin:0 0 14px;padding-left:26px;line-height:1.65}
+.problem-steps:last-child{margin-bottom:0}
+.problem-steps li{margin:0 0 8px;padding-left:4px}
+.problem-steps li:last-child{margin-bottom:0}
+.q-prompt .problem-para,.q-prompt .problem-steps{font-size:inherit}
+.review-prompt .problem-para,.review-prompt .problem-steps{margin-bottom:10px}
+.potw-solution .problem-para{margin-bottom:12px}
+/* Number Theory drill symbol is p for prime, set like math italic
+   so it never reads as a stray digit. */
+.drill-number-theory .drill-symbol{font-style:italic}
