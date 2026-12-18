@@ -1646,7 +1646,7 @@ function startCountdown() {
       $('#cd-hours').textContent = '00';
       $('#cd-mins').textContent = '00';
       $('#cd-secs').textContent = '00';
-      note.textContent = TEST_SITE ? 'Test site: contest can start anytime. Everything is free and unlocked.' : 'Contest day: you may start between 2:00 PM and 4:00 PM CT';
+      note.textContent = TEST_SITE ? 'Test site: contest can start anytime. Everything is free and unlocked.' : 'Contest day: you may start between 12:00 PM and 8:00 PM CT';
       note.classList.add('open');
       chip.classList.add('live');
       return;
@@ -1662,7 +1662,7 @@ function startCountdown() {
     $('#cd-hours').textContent = String(hours).padStart(2, '0');
     $('#cd-mins').textContent = String(mins).padStart(2, '0');
     $('#cd-secs').textContent = String(secs).padStart(2, '0');
-    note.textContent = TEST_SITE ? 'Test site: contest can start anytime. Everything is free and unlocked. No parent confirmation needed.' : 'until the next contest · ' + fmtLong(state.settings.contestDate) + ' · start between 2:00 PM and 4:00 PM CT';
+    note.textContent = TEST_SITE ? 'Test site: contest can start anytime. Everything is free and unlocked. No parent confirmation needed.' : 'until the next contest · ' + fmtLong(state.settings.contestDate) + ' · start between 12:00 PM and 8:00 PM CT';
   }
   tick();
   if (countdownTimerId) clearInterval(countdownTimerId);
@@ -2043,7 +2043,7 @@ function updatePortalOpensNotice() {
     return;
   }
   notice.innerHTML = '<strong>The contest is on ' + esc(fmtLong(state.settings.contestDate)) + '.</strong> '
-    + 'You may start between 2:00 PM and 4:00 PM CT on contest day. Sign in early, finish the pretest checklist, and test your scratch paper upload before the start window opens.';
+    + 'You may start between 12:00 PM and 8:00 PM CT on contest day. Sign in early, finish the pretest checklist, and test your scratch paper upload before the start window opens.';
   notice.classList.remove('hidden');
 }
 
@@ -2066,7 +2066,7 @@ function updateStartButton() {
   btn.textContent = !registered ? 'Register for this contest first'
     : !confirmed ? 'Start test (waiting for parent email confirmation)'
     : !agreed ? 'Complete the pretest checklist to start'
-    : open ? 'Start test' : 'Start test (start window is 2:00 PM to 4:00 PM CT)';
+    : open ? 'Start test' : 'Start test (start window is 12:00 PM to 8:00 PM CT)';
 }
 
 function showResult(result) {
@@ -2339,7 +2339,7 @@ async function handleStartTest() {
       } else if (data.error === 'email-not-confirmed') {
         errBox.textContent = TEST_SITE ? 'The contest could not be started on the test site. Please try again.' : 'Your parent has not confirmed their email yet. Ask them to click the confirmation link we emailed them (or resend it from above).';
       } else if (data.error === 'locked') {
-        errBox.textContent = TEST_SITE ? 'The contest could not be started on the test site. Please try again.' : 'The test is locked. On ' + fmtLong(data.contestDate || (state.settings && state.settings.contestDate)) + ', you may start between 2:00 PM and 4:00 PM CT.';
+        errBox.textContent = TEST_SITE ? 'The contest could not be started on the test site. Please try again.' : 'The test is locked. On ' + fmtLong(data.contestDate || (state.settings && state.settings.contestDate)) + ', you may start between 12:00 PM and 8:00 PM CT.';
       } else {
         errBox.textContent = 'The test could not be started. Please try again.';
       }
