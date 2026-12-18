@@ -2019,6 +2019,22 @@ async function handleForgotSubmit() {
    the contest from inside the portal instead. */
 function updateLandingAuthState() {
   const loggedIn = !!state.portalStudent;
+  if (TEST_SITE) {
+    $$('a[href="/register.html"]').forEach((a) => {
+      a.classList.add('hidden');
+      a.setAttribute('aria-hidden', 'true');
+      a.tabIndex = -1;
+    });
+    $$('.special-mock-banner').forEach((banner) => banner.classList.add('hidden'));
+    const regSection = $('#register');
+    if (regSection) regSection.classList.add('hidden');
+    const heroCta = $('#hero-register-cta');
+    if (heroCta) { heroCta.textContent = 'Open testing portal'; heroCta.href = '/portal.html'; heroCta.classList.remove('hidden'); }
+    const logout = $('#portal-logout');
+    if (logout) logout.classList.add('hidden');
+    const portalSub = $('#portal .sec-sub');
+    if (portalSub) portalSub.textContent = 'You are in automatically as a test guest. No sign up, registration, or sign in needed.';
+  }
   const reg = $('#register');
   if (reg) reg.classList.toggle('hidden', loggedIn);
   const cta = $('#hero-register-cta');
@@ -2353,6 +2369,35 @@ function enterPortal(student, test, scratchUpload) {
   if (line) {
     const divLabel = student.divisionLabel || (student.division === 'division-1' ? 'Division 1' : student.division === 'division-2' ? 'Division 2' : '');
     line.textContent = 'Grade ' + student.grade + (divLabel ? ' · ' + divLabel : '') + ' · @' + student.username;
+  }
+  if (TEST_SITE && student.testGuest) {
+    let switcher = $('#test-guest-division-switch');
+    if (!switcher && $('#portal-main')) {
+      switcher = document.createElement('div');
+      switcher.id = 'test-guest-division-switch';
+      switcher.className = 'notice';
+      switcher.innerHTML = '<strong>Test guest division:</strong> '
+        + '<button type="button" class="btn small" data-test-guest-division="division-1">Division 1</button> '
+        + '<button type="button" class="btn small" data-test-guest-division="division-2">Division 2</button>'
+        + '<span class="muted small"> Switch anytime. Each division keeps its own contest and mock progress.</span>';
+      const head = $('#portal-main .portal-head');
+      if (head && head.parentNode) head.parentNode.insertBefore(switcher, head.nextSibling);
+      switcher.querySelectorAll('[data-test-guest-division]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          const { data } = await api('/api/test-guest/division', { method: 'POST', body: JSON.stringify({ division: btn.dataset.testGuestDivision }) });
+          if (data && data.ok) window.location.reload();
+          else btn.disabled = false;
+        });
+      });
+    }
+    if (switcher) {
+      switcher.querySelectorAll('[data-test-guest-division]').forEach((btn) => {
+        const active = btn.dataset.testGuestDivision === student.division;
+        btn.classList.toggle('ghost', !active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
   }
   if (test && (test.status === 'submitted' || test.status === 'complete' || test.score != null)) {
     showResult({ score: test.score, total: test.total || 15, elapsedSeconds: test.elapsedSeconds, prizeDisqualified: test.prizeDisqualified, report: test.report, counts: test.counts, correctCount: test.correctCount, wrongCount: test.wrongCount, blankCount: test.blankCount, scratchUpload: scratchUpload !== undefined ? scratchUpload : test.scratchUpload });
