@@ -149,7 +149,7 @@ Pick the hardest problem by percent correct among answered attempts, and say so.
 ```text
 Thank you for competing in Primi Math.
 
-Next contest: [date]. Start the test between 2:00 PM and 4:00 PM CT on contest day.
+Next contest: [date]. Start the test between 12:00 PM and 8:00 PM CT on contest day.
 Once you begin, you have 30 minutes.
 
 Questions or a spotted error? Email help@primimath.com.

@@ -114,7 +114,7 @@ Official results and the complete PDF solution guide for this contest are on the
 Results page: [results URL]
 Solutions PDF: [PDF URL]
 
-Next Primi Math contest: [date]. Start the test between 2:00 PM and 4:00 PM CT
+Next Primi Math contest: [date]. Start the test between 12:00 PM and 8:00 PM CT
 on contest day. Once you begin, you have 30 minutes. Entry is free.
 ```
 
@@ -147,6 +147,6 @@ Contest day is Saturday. Publication day is the Friday after contest day.
 * [ ] The variant problem is new and its answer was verified by a fresh solve.
 * [ ] No em dashes or en dashes anywhere in the article.
 * [ ] Scoring, if mentioned, reads: correct +1, wrong -0.50, blank +0.25, maximum 15.
-* [ ] Next contest date and the 2:00 PM to 4:00 PM CT start window are correct.
+* [ ] Next contest date and the 12:00 PM to 8:00 PM CT start window are correct.
 * [ ] Article reads correctly in light mode, dark mode, and at phone width.
 * [ ] The template file itself stays unpublished and out of the sitemap.

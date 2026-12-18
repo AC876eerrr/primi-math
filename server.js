@@ -466,19 +466,19 @@ function testSiteHtml(html) {
     [/This page needs a confirmation link from the email we sent\. Ask for a new one from the testing portal\./g, 'This is the test site. No parent confirmation is needed, and the contest can start anytime from the testing portal.'],
     [/Parent email address \(we email the parent to confirm this address, and password resets go here;/g, 'Parent email address (on this test site, no parent confirmation is needed; password resets go here;'],
     // Fixed contest window copy becomes contest anytime in test mode.
-    [/<h4 id="contest-window-heading">Contest start window<\/h4>\s*<p><strong>You may start the contest between 2:00 PM and 4:00 PM CT on contest day\.<\/strong> Once you start, you have 30 minutes\. Please sign in early, finish the checklist below, and test your scratch paper upload before the start window opens\.<\/p>/g, '<h4 id="contest-window-heading">Test site contest access</h4><p><strong>You can start the contest anytime on this test site.</strong> Once you start, you have 30 minutes. Everything is free and unlocked, and no parent confirmation is needed.</p>'],
-    [/Start between 2:00 PM and 4:00 PM CT on contest day\./g, 'On this test site, you can start the contest anytime.'],
-    [/Start the test between 2:00 PM and 4:00 PM CT on contest day\./g, 'On this test site, you can start the contest anytime.'],
-    [/start between 2:00 PM and 4:00 PM CT on contest day/g, 'start anytime on this test site'],
-    [/Start the test between 2:00 PM and 4:00 PM CT on contest day/g, 'Start the contest anytime on this test site'],
-    [/Plan to be ready before 2:00 PM CT, because you cannot start after 4:00 PM CT\./g, 'On this test site, there is no fixed start window.'],
-    [/Everyone starts in the same two hour window\./g, 'On this test site, you can start anytime.'],
-    [/Everyone starts in the same 2:00 PM to 4:00 PM CT window\./g, 'On this test site, you can start anytime.'],
-    [/Everyone must start in the same simultaneous window, between 2:00 PM and 4:00 PM CT on contest day, and gets 30 minutes once they begin, so problems cannot be passed to students taking the test many hours later\./g, 'On this test site, the contest can start anytime and each student gets 30 minutes once they begin.'],
+    [/<h4 id="contest-window-heading">Contest start window<\/h4>\s*<p><strong>You may start the contest between 12:00 PM and 8:00 PM CT on contest day\.<\/strong> Once you start, you have 30 minutes\. Please sign in early, finish the checklist below, and test your scratch paper upload before the start window opens\.<\/p>/g, '<h4 id="contest-window-heading">Test site contest access</h4><p><strong>You can start the contest anytime on this test site.</strong> Once you start, you have 30 minutes. Everything is free and unlocked, and no parent confirmation is needed.</p>'],
+    [/Start between 12:00 PM and 8:00 PM CT on contest day\./g, 'On this test site, you can start the contest anytime.'],
+    [/Start the test between 12:00 PM and 8:00 PM CT on contest day\./g, 'On this test site, you can start the contest anytime.'],
+    [/start between 12:00 PM and 8:00 PM CT on contest day/g, 'start anytime on this test site'],
+    [/Start the test between 12:00 PM and 8:00 PM CT on contest day/g, 'Start the contest anytime on this test site'],
+    [/Plan to be ready before 12:00 PM CT, because you cannot start after 8:00 PM CT\./g, 'On this test site, there is no fixed start window.'],
+    [/Everyone starts in the same eight hour window\./g, 'On this test site, you can start anytime.'],
+    [/Everyone starts in the same 12:00 PM to 8:00 PM CT window\./g, 'On this test site, you can start anytime.'],
+    [/Everyone must start in the same contest day window, between 12:00 PM and 8:00 PM CT on contest day, and gets 30 minutes once they begin, with watermarking, timing, and scratch work checks helping protect fairness\./g, 'On this test site, the contest can start anytime and each student gets 30 minutes once they begin.'],
     [/On contest day, sign in on the/g, 'Sign in on the'],
     [/used on contest day/g, 'used in the testing portal'],
     [/You will sign in with these on contest day\./g, 'You will sign in with these in the testing portal.'],
-    [/Sign in on contest day with your username and password, and start the test between 2:00 PM and 4:00 PM CT\./g, 'Sign in with your username and password, and start the contest anytime on this test site.'],
+    [/Sign in on contest day with your username and password, and start the test between 12:00 PM and 8:00 PM CT\./g, 'Sign in with your username and password, and start the contest anytime on this test site.'],
     // Trick of the Week is published early on the test site only.
     // Live keeps the Saturday, January 2, 2027 start.
     [/A new trick every Saturday at 10:00 AM CT, starting Saturday, January 2, 2027\./g, 'Test site: Trick of the Week is open now. Play all 10 practice sets anytime.'],
@@ -1343,7 +1343,7 @@ async function main() {
         announcement, pinnedAnnouncement, solutionsUrl, hardestProblemUrl,
         testOpen: TEST_SITE_MODE || startState.state === 'open',
         testSiteMode: TEST_SITE_MODE,
-        startWindow: { start: startState.start.toISOString(), end: startState.end.toISOString(), state: startState.state, label: '2:00 PM to 4:00 PM CT' },
+        startWindow: { start: startState.start.toISOString(), end: startState.end.toISOString(), state: startState.state, label: '12:00 PM to 8:00 PM CT' },
         resultsFriday: schedule.resultsFriday(contestDate),
         today,
       });
@@ -1752,8 +1752,8 @@ async function main() {
         if (!TEST_SITE_MODE && startState.state !== 'open') {
           return res.status(403).json({
             ok: false, error: 'locked', contestDate,
-            startWindow: { start: startState.start.toISOString(), end: startState.end.toISOString(), state: startState.state, label: '2:00 PM to 4:00 PM CT' },
-            message: 'You may start the test from 2:00 PM to 4:00 PM CT on contest day. Once you begin, you have 30 minutes.',
+            startWindow: { start: startState.start.toISOString(), end: startState.end.toISOString(), state: startState.state, label: '12:00 PM to 8:00 PM CT' },
+            message: 'You may start the test from 12:00 PM to 8:00 PM CT on contest day. Once you begin, you have 30 minutes.',
           });
         }
         const body = req.body || {};
@@ -1769,7 +1769,7 @@ async function main() {
         division: req.user.division || db.divisionForGrade(req.user.grade),
         problems: publicProblems(divisionProblems),
         startedAt: sess.started_at, endsAt: sess.ends_at,
-        startWindow: { start: startState.start.toISOString(), end: startState.end.toISOString(), state: startState.state, label: '2:00 PM to 4:00 PM CT' },
+        startWindow: { start: startState.start.toISOString(), end: startState.end.toISOString(), state: startState.state, label: '12:00 PM to 8:00 PM CT' },
         remainingSeconds, serverNow: now.toISOString(),
         answers: parseAnswersJson(sess.answers_json), flags: parseAnswersJson(sess.flags_json),
         problemTimes: parseAnswersJson(sess.problem_timing_json),
