@@ -4619,10 +4619,10 @@ document.addEventListener('DOMContentLoaded', initPotw);
       timer = setTimeout(function () { deleting = true; tick(); }, 1600);
     }
 
-    /* Floating primes and symbols in hero only */
+    /* Floating prime numbers in hero only */
     var hero = document.querySelector('.hero');
     if (hero && !reduced && !calm) {
-      var symbols = ['2', '3', '5', '7', '11', '13', '+', '×', 'π', '√', '∞', '△', '★', '17'];
+      var symbols = ['2', '3', '5', '7', '11', '13', '17', '19', '23', '29', '31', '37', '41', '43'];
       var colors = ['var(--subject-algebra)', 'var(--subject-geometry)', 'var(--subject-number-theory)', 'var(--subject-counting)', 'var(--division-1)'];
       var cap = window.innerWidth < 640 ? 8 : 14;
       var layer = document.createElement('div');
@@ -4634,7 +4634,7 @@ document.addEventListener('DOMContentLoaded', initPotw);
         sp.textContent = symbols[i % symbols.length];
         sp.style.left = (4 + (i * 67) % 92) + '%';
         sp.style.top = (6 + (i * 41) % 82) + '%';
-        sp.style.fontSize = (20 + (i * 13) % 30) + 'px';
+        sp.style.fontSize = (18 + (i * 11) % 24) + 'px';
         sp.style.color = colors[i % colors.length];
         sp.style.animationDuration = (7 + (i % 5) * 1.7) + 's';
         sp.style.animationDelay = (-i * 1.3) + 's';
