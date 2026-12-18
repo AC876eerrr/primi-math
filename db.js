@@ -1774,6 +1774,45 @@ async function insertSpecialMockProblem(mockTestId, problemNumber, prompt, optio
     [SPECIAL_MOCK_VERSION, mockTestId, problemNumber, prompt, JSON.stringify(options), correctAnswer, working || '', diagram || '', hint || '', topic || '', workingDiagram || '']
   );
 }
+// One-time Dec 17, 2026 correction (Anderson): the first SPECIAL seed
+// shipped two wrong keys. D1 Q15 asks for the SUM of all possible
+// knight counts (4 and 5, answer 9, not 5), and D2 Q3 asks for the
+// expected minutes itself (6, not m+n=7). This updates exactly those
+// two already-seeded rows from the JSON, once, guarded by a settings
+// marker. After it runs, SPECIAL is insert-only frozen again: no code
+// path updates SPECIAL rows.
+const SPECIAL_CORRECTION_20261217_KEY = 'special_correction_2026_12_17';
+const SPECIAL_CORRECTION_20261217_ROWS = [
+  { mockTestId: 'd1-special', problemNumber: 15 },
+  { mockTestId: 'd2-special', problemNumber: 3 },
+];
+async function applySpecialCorrection20261217(corrections) {
+  if (await getSetting(SPECIAL_CORRECTION_20261217_KEY)) return false;
+  const byKey = new Map((corrections || []).map((c) => [c.mockTestId + ':' + c.problemNumber, c]));
+  const rows = SPECIAL_CORRECTION_20261217_ROWS.map((r) => byKey.get(r.mockTestId + ':' + r.problemNumber));
+  if (rows.some((r) => !r)) return false;
+  for (const r of rows) {
+    const existing = await getOne(
+      'SELECT mock_test_id FROM mock_problems WHERE version = ? AND mock_test_id = ? AND problem_number = ?',
+      [SPECIAL_MOCK_VERSION, r.mockTestId, r.problemNumber]
+    );
+    if (!existing) return false; // not seeded yet; retry next boot, no marker
+  }
+  await batch([
+    ...rows.map((r) => ({
+      sql: `UPDATE mock_problems
+            SET prompt = ?, options_json = ?, correct_answer = ?, working = ?,
+                diagram = ?, hint = ?, topic = ?, working_diagram = ?
+            WHERE version = ? AND mock_test_id = ? AND problem_number = ?`,
+      args: [r.prompt, JSON.stringify(r.options), r.correctAnswer, r.working || '', r.diagram || '', r.hint || '', r.topic || '', r.workingDiagram || '', SPECIAL_MOCK_VERSION, r.mockTestId, r.problemNumber],
+    })),
+    {
+      sql: 'INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)',
+      args: [SPECIAL_CORRECTION_20261217_KEY, 'applied'],
+    },
+  ]);
+  return true;
+}
 // Grant the one SPECIAL free mock for the student's own division.
 // Idempotent: the unique (username, mock_test_id, version) row means a
 // second grant records nothing. Called at signup, and lazily for
@@ -2880,6 +2919,7 @@ module.exports = {
   isSpecialMockId,
   insertSpecialMockTest,
   insertSpecialMockProblem,
+  applySpecialCorrection20261217,
   grantSpecialMock,
   GRANT_CURRENT_MOCK_VERSION_TO_ALL_OWNERS,
   versionLabel,
