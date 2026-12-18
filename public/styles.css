@@ -971,6 +971,8 @@ a.level-card:hover{border-color:var(--lime-text)}
 .drill-counting-probability{--drill:#9B7BFF;--drill-ink:#24104D;--drill-soft:rgba(155,123,255,.16)}
 .drill-algebra{--drill:#2DD4BF;--drill-ink:#003B34;--drill-soft:rgba(45,212,191,.15)}
 .drill-geometry{--drill:#FF7A59;--drill-ink:#4A1608;--drill-soft:rgba(255,122,89,.16)}
+.drill-bundle{--drill:#C6F24E;--drill-ink:#243300;--drill-soft:rgba(198,242,78,.18)}
+.drill-bundle-card{border-width:2px}
 .drill-number-theory::before{background-image:radial-gradient(circle,color-mix(in srgb,var(--drill) 38%,transparent) 2px,transparent 2.5px);background-size:22px 22px;background-position:88% 0}
 .drill-counting-probability::before{background-image:linear-gradient(color-mix(in srgb,var(--drill) 24%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--drill) 24%,transparent) 1px,transparent 1px);background-size:24px 24px}
 .drill-algebra::before{background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--drill) 20%,transparent) 0 2px,transparent 2px 18px)}

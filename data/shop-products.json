@@ -93,6 +93,42 @@
    "title": "AMC 8 Geometry Drill"
   },
   {
+   "bundleProductIds": [
+    "drill-amc8-number-theory-v2",
+    "drill-amc8-counting-probability",
+    "drill-amc8-algebra",
+    "drill-amc8-geometry-v2"
+   ],
+   "category": "drill-bundle",
+   "description": "All four AMC 8 drill packs together: Number Theory, Counting and Probability, Algebra, and Geometry. 200 problems ranging from easy to hard. Worked solutions and answer keys included. $16.99 for all four, instead of $19.96 separately.",
+   "files": [
+    {
+     "file": "amc-8-number-theory-drill.pdf",
+     "key": "number-theory",
+     "label": "AMC 8 Number Theory Drill (PDF)"
+    },
+    {
+     "file": "amc-8-counting-and-probability-drill.pdf",
+     "key": "counting-probability",
+     "label": "AMC 8 Counting and Probability Drill (PDF)"
+    },
+    {
+     "file": "amc-8-algebra-drill.pdf",
+     "key": "algebra",
+     "label": "AMC 8 Algebra Drill (PDF)"
+    },
+    {
+     "file": "amc-8-geometry-drill.pdf",
+     "key": "geometry",
+     "label": "AMC 8 Geometry Drill (PDF)"
+    }
+   ],
+   "id": "drill-amc8-bundle",
+   "level": "AMC 8",
+   "priceCents": 1699,
+   "title": "AMC 8 Drill Pack Bundle (All 4 Subjects)"
+  },
+  {
    "category": "drill",
    "description": "Divisor counting, modular arithmetic, orders, Diophantine equations, bases, and digit tricks. 50 problems ranging from easy to hard. Worked solutions and answer key included.",
    "files": [
@@ -167,6 +203,42 @@
    "level": "AMC 10",
    "priceCents": 499,
    "title": "AMC 10 Geometry Drill"
+  },
+  {
+   "bundleProductIds": [
+    "drill-amc10-number-theory",
+    "drill-amc10-counting-probability",
+    "drill-amc10-algebra",
+    "drill-amc10-geometry-v2"
+   ],
+   "category": "drill-bundle",
+   "description": "All four AMC 10 drill packs together: Number Theory, Counting and Probability, Algebra, and Geometry. 200 problems ranging from easy to hard. Worked solutions and answer keys included. $16.99 for all four, instead of $19.96 separately.",
+   "files": [
+    {
+     "file": "amc-10-number-theory-drill.pdf",
+     "key": "number-theory",
+     "label": "AMC 10 Number Theory Drill (PDF)"
+    },
+    {
+     "file": "amc-10-counting-and-probability-drill.pdf",
+     "key": "counting-probability",
+     "label": "AMC 10 Counting and Probability Drill (PDF)"
+    },
+    {
+     "file": "amc-10-algebra-drill.pdf",
+     "key": "algebra",
+     "label": "AMC 10 Algebra Drill (PDF)"
+    },
+    {
+     "file": "amc-10-geometry-drill.pdf",
+     "key": "geometry",
+     "label": "AMC 10 Geometry Drill (PDF)"
+    }
+   ],
+   "id": "drill-amc10-bundle",
+   "level": "AMC 10",
+   "priceCents": 1699,
+   "title": "AMC 10 Drill Pack Bundle (All 4 Subjects)"
   }
  ]
 }

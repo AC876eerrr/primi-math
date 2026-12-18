@@ -1917,6 +1917,17 @@ async function recordShopPurchase(signupId, username, productId, stripePaymentLi
   );
   return findShopPurchase(username, productId);
 }
+// Drill bundle purchase: records the bundle row AND one purchase row
+// per included drill pack, so the buyer owns the bundle and every
+// individual pack. Idempotent through recordShopPurchase, so a
+// repeated Stripe webhook records nothing new.
+async function recordShopBundlePurchase(signupId, username, bundleId, productIds, stripePaymentLink) {
+  await recordShopPurchase(signupId, username, bundleId, stripePaymentLink || '');
+  for (const productId of productIds || []) {
+    await recordShopPurchase(signupId, username, productId, stripePaymentLink || '');
+  }
+  return findShopPurchase(username, bundleId);
+}
 async function recordMockPurchase(signupId, username, mockTestId, stripePaymentLink, version) {
   const v = version || getCurrentMockVersion();
   await run(
@@ -2986,6 +2997,7 @@ module.exports = {
   hasShopPurchase,
   getShopPurchasesByUsername,
   recordShopPurchase,
+  recordShopBundlePurchase,
   hasBundlePurchase,
   hasBundlePurchaseVersion,
   mockAccessExpiry,

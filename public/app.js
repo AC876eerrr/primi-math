@@ -2885,6 +2885,7 @@ function shopPriceLabel(cents) {
 }
 
 function shopTagLabel(p) {
+  if (p.category === 'drill-bundle') return p.level ? p.level + ' bundle' : 'Drill bundle';
   if (p.category === 'drill') return p.level ? p.level + ' drill' : 'Drill pack';
   if (p.category === 'logic') return 'Logic pack';
   if (p.category === 'poster') return 'Poster';
@@ -2903,14 +2904,15 @@ function shopCardHtml(p, loggedIn) {
   } else {
     action = '<button type="button" class="btn small" data-shop-buy="' + esc(p.id) + '">' + (TEST_SITE ? 'Use free on test site' : 'Buy: ' + price) + '</button>';
   }
-  const subject = p.id.includes('number-theory') ? ['number-theory', 'Number Theory', 'p'] : p.id.includes('counting-probability') ? ['counting-probability', 'Counting and Probability', 'C'] : p.id.includes('geometry') ? ['geometry', 'Geometry', '△'] : ['algebra', 'Algebra', 'x'];
+  const isBundle = p.category === 'drill-bundle';
+  const subject = isBundle ? ['bundle', 'All 4 subjects', '4'] : p.id.includes('number-theory') ? ['number-theory', 'Number Theory', 'p'] : p.id.includes('counting-probability') ? ['counting-probability', 'Counting and Probability', 'C'] : p.id.includes('geometry') ? ['geometry', 'Geometry', '△'] : ['algebra', 'Algebra', 'x'];
   const levelClass = p.level === 'AMC 10' ? 'drill-level-amc10' : 'drill-level-amc8';
-  return '<article class="div-tile mock-card drill-card drill-' + subject[0] + ' ' + levelClass + '" data-product-id="' + esc(p.id) + '">'
-    + '<div class="drill-art" aria-hidden="true"><span class="drill-symbol">' + subject[2] + '</span><span class="drill-level-seal">' + esc(p.level || 'Drill') + '</span></div>'
+  return '<article class="div-tile mock-card drill-card drill-' + subject[0] + ' ' + levelClass + (isBundle ? ' drill-bundle-card' : '') + '" data-product-id="' + esc(p.id) + '">'
+    + '<div class="drill-art" aria-hidden="true"><span class="drill-symbol">' + subject[2] + '</span><span class="drill-level-seal">' + esc(p.level || 'Drill') + (isBundle ? ' bundle' : '') + '</span></div>'
     + '<div class="drill-card-body"><span class="drill-subject">' + subject[1] + '</span><h3>' + esc(p.title) + '</h3>'
     + '<p class="drill-topics">' + esc(p.description || '') + '</p>'
-    + '<div class="drill-facts"><span class="drill-fact">' + (p.level === 'AMC 10' ? 'Division 2, grades 7 to 8' : 'Division 1, grades 4 to 6') + '</span><span class="drill-fact">50 problems</span><span class="drill-fact">Easy to hard</span><span class="drill-fact">Solutions included</span></div>'
-    + (p.owned ? '<div class="drill-owned">' + (TEST_SITE ? 'Free and unlocked on this test site.' : 'You own this pack.') + '</div>' : '')
+    + '<div class="drill-facts"><span class="drill-fact">' + (p.level === 'AMC 10' ? 'Division 2, grades 7 to 8' : 'Division 1, grades 4 to 6') + '</span><span class="drill-fact">' + (isBundle ? '4 packs · 200 problems' : '50 problems') + '</span><span class="drill-fact">Easy to hard</span><span class="drill-fact">Solutions included</span></div>'
+    + (p.owned ? '<div class="drill-owned">' + (TEST_SITE ? 'Free and unlocked on this test site.' : isBundle ? 'You own this bundle.' : 'You own this pack.') + '</div>' : '')
     + '<div class="mock-price">' + price + '</div>'
     + '<div class="mock-action">' + action + '</div></div></article>';
 }
@@ -2929,8 +2931,8 @@ async function loadShop() {
     const loggedIn = !!(state.portalStudent);
     grid.innerHTML = '';
     const groups = [
-      [TEST_SITE ? 'AMC 8 level drills for Division 1, grades 4 to 6 · Free on test site' : 'AMC 8 level drills for Division 1, grades 4 to 6 · $4.99 each', (p) => p.category === 'drill' && p.level === 'AMC 8'],
-      [TEST_SITE ? 'AMC 10 level drills for Division 2, grades 7 to 8 · Free on test site' : 'AMC 10 level drills for Division 2, grades 7 to 8 · $4.99 each', (p) => p.category === 'drill' && p.level === 'AMC 10'],
+      [TEST_SITE ? 'AMC 8 level drills for Division 1, grades 4 to 6 · Free on test site' : 'AMC 8 level drills for Division 1, grades 4 to 6 · $4.99 each, or all 4 for $16.99', (p) => (p.category === 'drill' || p.category === 'drill-bundle') && p.level === 'AMC 8'],
+      [TEST_SITE ? 'AMC 10 level drills for Division 2, grades 7 to 8 · Free on test site' : 'AMC 10 level drills for Division 2, grades 7 to 8 · $4.99 each, or all 4 for $16.99', (p) => (p.category === 'drill' || p.category === 'drill-bundle') && p.level === 'AMC 10'],
       [TEST_SITE ? 'Posters · Free on test site' : 'Posters · $2.99 each', (p) => p.category === 'poster'],
     ];
     groups.forEach(([heading, match]) => {

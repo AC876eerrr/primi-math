@@ -168,10 +168,11 @@ function readShopLinks() {
 }
 
 // ---------- shop product catalog ----------
-// data/shop-products.json is the shop catalog: 8 drill packs for sale
-// plus retired earlier editions, each with an id, title, description,
-// price in cents, category, and the files a buyer gets (one PDF per
-// pack). Read fresh on every request so a catalog edit takes effect
+// data/shop-products.json is the shop catalog: 8 drill packs and 2
+// all-subject drill bundles for sale, plus retired earlier editions,
+// each with an id, title, description, price in cents, category, and
+// the files a buyer gets (one PDF per pack, four PDFs per bundle).
+// Read fresh on every request so a catalog edit takes effect
 // without restarting the server. A product id here is the only thing
 // the webhook and the download endpoint will ever trust: unknown ids
 // are rejected everywhere.
@@ -189,13 +190,36 @@ function readShopProducts() {
       && typeof p.title === 'string' && Number.isInteger(p.priceCents) && p.priceCents > 0
       && Array.isArray(p.files) && p.files.length
       && p.files.every((f) => f && typeof f.key === 'string' && typeof f.file === 'string'
-        && /^[^/\\]+$/.test(f.file) && typeof f.label === 'string'));
+        && /^[^/\\]+$/.test(f.file) && typeof f.label === 'string')
+      && (p.bundleProductIds == null || (Array.isArray(p.bundleProductIds) && p.bundleProductIds.length
+        && p.bundleProductIds.every((id) => typeof id === 'string' && id))));
   } catch (_) {
     return [];
   }
 }
 function findShopProduct(id) {
   return readShopProducts().find((p) => p.id === id) || null;
+}
+// A drill bundle names the four individual packs it includes. Bundle
+// ownership also counts as owning each included pack, and owning all
+// four packs individually counts as owning the bundle. The webhook
+// records all five rows, but these checks keep downloads working even
+// if a bundle row was recorded without its expansion rows.
+function shopBundleProductIds(product) {
+  return product && Array.isArray(product.bundleProductIds) ? product.bundleProductIds : [];
+}
+function expandedShopOwnedIds(products, purchaseRows) {
+  const owned = new Set((purchaseRows || []).map((p) => p.product_id));
+  for (const product of products || []) {
+    const included = shopBundleProductIds(product);
+    if (!included.length) continue;
+    if (owned.has(product.id)) included.forEach((id) => owned.add(id));
+    else if (included.every((id) => owned.has(id))) owned.add(product.id);
+  }
+  return owned;
+}
+async function shopOwnedIdsForUser(username) {
+  return expandedShopOwnedIds(readShopProducts(), await db.getShopPurchasesByUsername(username));
 }
 
 // ---------- prize funding support links ----------
@@ -425,7 +449,7 @@ function testSiteHtml(html) {
     // intentionally left alone; they describe contest prizes, not a
     // price a tester is being asked to pay.
     [/Mock tests, \$2\.99/g, 'Mock tests, free on test site'],
-    [/mock tests \$2\.99 each, \$25 per division bundle, plus drill packs with 50 problems ranging from easy to hard at \$4\.99 each/g, 'mock tests and drill packs are free and unlocked on this test site'],
+    [/mock tests \$2\.99 each, \$25 per division bundle, plus drill packs with 50 problems ranging from easy to hard at \$4\.99 each, or all four subjects at one level for \$16\.99/g, 'mock tests and drill packs are free and unlocked on this test site'],
     [/Primi Math mock tests now live in the Shop: \$2\.99 each or \$25 for all 10 tests in one division, with topics, hints, and a free score report\./g, 'Primi Math mock tests are free and unlocked on this test site, with topics, hints, and a detailed score report.'],
     [/<strong>\$2\.99 per test, or \$25 for all 10 tests in one division\.<\/strong> A single test gives you access for 1 month and a bundle gives you access for 6 months, both counted from purchase\./g, '<strong>Free and unlocked on this test site.</strong> Take and retake mock tests anytime.'],
     [/They cost \$2\.99 each or \$25 for all 10 tests in one division, and you can retake them as many times as you like while your access lasts\. A single test gives you access for 1 month and a bundle gives you access for 6 months, both counted from purchase\./g, 'They are free and unlocked on this test site, and you can retake them as many times as you like.'],
@@ -437,8 +461,10 @@ function testSiteHtml(html) {
     [/Full 15-question mock tests, \$2\.99 each\./g, 'Full 15-question mock tests, free and unlocked on this test site.'],
     [/<span class="drill-home-price">\$4\.99<\/span>/g, '<span class="drill-home-price">Free on test site</span>'],
     [/Every file is yours to keep once you buy it: download it any time from My shop downloads in the testing portal\. Exactly eight drill packs are for sale:/g, 'Download every file free on this test site from My shop downloads in the testing portal. Exactly eight drill packs are available:'],
-    [/<strong>\$4\.99 each\.<\/strong>/g, '<strong>Free and unlocked on this test site.</strong>'],
+    [/<strong>\$4\.99 each, or get all four subjects at one level in a bundle for \$16\.99\.<\/strong>/g, '<strong>Free and unlocked on this test site.</strong>'],
     [/\$2\.99/g, 'free on this test site'],
+    [/Packs are \$4\.99 each, or get all four subjects at one level for \$16\.99 in the shop\./g, 'Packs and bundles are free and unlocked on this test site.'],
+    [/\$16\.99/g, 'Free on test site'],
     [/\$4\.99/g, 'Free on test site'],
     [/Practice tests you own\. Take them any time while your access lasts/g, 'Practice tests are free and unlocked on this test site. Take them anytime'],
     [/Take any mock test any time while your access lasts/g, 'Take any mock test anytime on this test site'],
@@ -1101,12 +1127,23 @@ async function main() {
           });
           return res.json({ ok: true, received: true, ignored: 'missing-reference' });
         }
+        const shopPaymentStatus = String(session.payment_status || '').trim();
+        if (shopPaymentStatus && !['paid', 'no_payment_required'].includes(shopPaymentStatus)) {
+          console.log(`STRIPE WEBHOOK: shop checkout not paid yet (${shopPaymentStatus}, session ${session.id || 'unknown'}).`);
+          return res.json({ ok: true, received: true, ignored: 'shop-not-paid' });
+        }
         const shopUser = await db.findUserByUsername(shopUsername);
         if (!shopUser) {
           console.error('STRIPE WEBHOOK: shop checkout for unknown username —', shopUsername);
           return res.json({ ok: true, received: true, ignored: 'unknown-user' });
         }
-        await db.recordShopPurchase(shopUser.id, shopUser.username, product.id, '');
+        const includedProductIds = shopBundleProductIds(product)
+          .filter((id) => findShopProduct(id) && !findShopProduct(id).retired);
+        if (includedProductIds.length) {
+          await db.recordShopBundlePurchase(shopUser.id, shopUser.username, product.id, includedProductIds, '');
+        } else {
+          await db.recordShopPurchase(shopUser.id, shopUser.username, product.id, '');
+        }
         console.log(`STRIPE WEBHOOK: shop product ${product.id} recorded for ${shopUser.username} (session ${session.id}).`);
         return res.json({ ok: true, received: true });
       }
@@ -3416,10 +3453,7 @@ async function main() {
       const products = readShopProducts().filter((p) => !p.retired);
       const links = readShopLinks();
       const user = await currentUser(req);
-      const owned = new Set();
-      if (user) {
-        for (const p of await db.getShopPurchasesByUsername(user.username)) owned.add(p.product_id);
-      }
+      const owned = user ? await shopOwnedIdsForUser(user.username) : new Set();
       res.json({
         ok: true,
         products: products.map((p) => ({
@@ -3428,6 +3462,7 @@ async function main() {
           description: p.description,
           category: p.category,
           level: p.level,
+          bundleProductIds: shopBundleProductIds(p),
           priceCents: TEST_SITE_MODE ? 0 : p.priceCents,
           files: p.files.map((f) => ({ key: f.key, label: f.label })),
           owned: TEST_SITE_MODE || owned.has(p.id),
@@ -3446,12 +3481,25 @@ async function main() {
       const byId = new Map(products.map((p) => [p.id, p]));
       const out = [];
       if (TEST_SITE_MODE) {
-        for (const product of products.filter((p) => !p.retired)) out.push({ id: product.id, title: product.title, purchasedAt: new Date().toISOString(), files: product.files.map((f) => ({ key: f.key, label: f.label })) });
+        const covered = new Set();
+        for (const product of products) shopBundleProductIds(product).forEach((id) => covered.add(id));
+        for (const product of products.filter((p) => !p.retired && !covered.has(p.id))) out.push({ id: product.id, title: product.title, purchasedAt: new Date().toISOString(), files: product.files.map((f) => ({ key: f.key, label: f.label })) });
         return res.json({ ok: true, products: out });
       }
-      for (const p of await db.getShopPurchasesByUsername(req.user.username)) {
+      const purchaseRows = await db.getShopPurchasesByUsername(req.user.username);
+      const ownedIds = expandedShopOwnedIds(products, purchaseRows);
+      const bundleCoveredIds = new Set();
+      for (const product of products) {
+        if (ownedIds.has(product.id)) shopBundleProductIds(product).forEach((id) => bundleCoveredIds.add(id));
+      }
+      const shownIds = new Set();
+      for (const p of purchaseRows) {
         const product = byId.get(p.product_id);
-        if (!product) continue;
+        if (!product || shownIds.has(product.id)) continue;
+        // A bundle entry already carries all four downloads, so do not
+        // repeat its included packs as separate rows in My downloads.
+        if (bundleCoveredIds.has(product.id) && !shopBundleProductIds(product).length) continue;
+        shownIds.add(product.id);
         out.push({
           id: product.id,
           title: product.title,
@@ -3481,7 +3529,7 @@ async function main() {
       // Retired earlier editions are never listed or sold, including
       // on the test site. Existing owners keep mine/download access.
       if (product.retired) return fail(res, 404, 'Shop product not found.');
-      if (TEST_SITE_MODE || await db.hasShopPurchase(req.user.username, id)) {
+      if (TEST_SITE_MODE || (await shopOwnedIdsForUser(req.user.username)).has(id)) {
         return res.json({ ok: true, owned: true, freeTestSite: TEST_SITE_MODE, productId: id });
       }
       const link = readShopLinks()[id];
@@ -3502,7 +3550,7 @@ async function main() {
       const id = String(req.params.id);
       const product = findShopProduct(id);
       if (!product) return fail(res, 404, 'Shop product not found.');
-      const owned = TEST_SITE_MODE || await db.hasShopPurchase(req.user.username, id);
+      const owned = TEST_SITE_MODE || (await shopOwnedIdsForUser(req.user.username)).has(id);
       res.json({ ok: true, productId: id, owned, files: owned ? product.files.map((f) => ({ key: f.key, label: f.label })) : [] });
     })
   );
@@ -3519,7 +3567,7 @@ async function main() {
       const id = String(req.params.id);
       const product = findShopProduct(id);
       if (!product) return fail(res, 404, 'Shop product not found.');
-      if (!TEST_SITE_MODE && !(await db.hasShopPurchase(req.user.username, id))) {
+      if (!TEST_SITE_MODE && !(await shopOwnedIdsForUser(req.user.username)).has(id)) {
         return fail(res, 403, 'You do not own this product yet. Buy it from the shop first.');
       }
       const fileKey = String(req.query.file || product.files[0].key);
@@ -4874,10 +4922,11 @@ async function main() {
   app.use('/shop-files', ah(async (req, res, next) => {
     const file = String(req.path || '').replace(/^\/+/, '');
     const products = readShopProducts();
-    const product = products.find((p) => p.files.some((f) => f.file === file));
-    if (!product) return fail(res, 404, 'File not found.');
+    const containing = products.filter((p) => p.files.some((f) => f.file === file));
+    if (!containing.length) return fail(res, 404, 'File not found.');
     const user = await currentUser(req);
-    if (!TEST_SITE_MODE && (!user || !(await db.hasShopPurchase(user.username, product.id)))) {
+    const ownedIds = user ? await shopOwnedIdsForUser(user.username) : new Set();
+    if (!TEST_SITE_MODE && !containing.some((p) => ownedIds.has(p.id))) {
       return fail(res, 403, 'This file is part of a paid shop product. Buy it from the shop first.');
     }
     next();
