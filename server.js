@@ -849,6 +849,12 @@ async function main() {
   // ---------- app ----------
   const app = express();
   app.set('trust proxy', 1);
+  // Simple liveness checks. Registered before every gate, redirect,
+  // parser, and database-backed route so Render can tell that the
+  // process is up even while other services are still waking.
+  app.get(['/health', '/api/health'], (req, res) => {
+    res.status(200).json({ ok: true });
+  });
   // Security headers on every response. CSP allows only this origin,
   // Google Fonts, and the pinned KaTeX CDN already used by pages.
   // Inline script/style remain allowed because several static pages use
@@ -932,7 +938,7 @@ async function main() {
     app.use((req, res, next) => {
       res.setHeader('X-Robots-Tag', 'noindex, nofollow');
       res.setHeader('Cache-Control', 'no-store');
-      if (req.path === '/api/health' || req.path === '/password-toggle.js') return next();
+      if (req.path === '/health' || req.path === '/api/health' || req.path === '/password-toggle.js') return next();
       if (!TEST_SITE_PASSWORD) {
         return res.status(503).type('html').send('<!DOCTYPE html><html><head><meta name="robots" content="noindex,nofollow"><title>Test site not configured</title></head><body><h1>Test site password is not configured</h1><p>Set TEST_SITE_PASSWORD in the test service environment, keep TEST_SITE_MODE=1, and redeploy or restart. Do not set either variable on the live service.</p></body></html>');
       }
@@ -1307,10 +1313,7 @@ async function main() {
     };
   }
 
-  // ---------- health (never gated — Render uses this for liveness) ----------
-  app.get('/api/health', (req, res) => {
-    res.json({ ok: true, db: db.isReady() ? 'ready' : 'unavailable' });
-  });
+  // Health routes are registered near app creation, before all gates.
 
   // ---------- server clock (public, no login) ----------
   // The test timer runs off the server clock, not the browser clock:
