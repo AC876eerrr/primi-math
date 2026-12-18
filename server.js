@@ -440,7 +440,7 @@ const TEST_MINUTES = 30;
 // contradict the test site rules (everything free and unlocked,
 // contest start anytime, no parent confirmation needed).
 const TEST_SITE_BANNER = '<div class="primi-test-banner" role="note" aria-label="Test site notice">'
-  + '<strong>TEST SITE</strong><span>Everything is free and unlocked. Contest can start anytime. No parent confirmation needed.</span></div>'
+  + '<strong>TEST SITE</strong><span>Everything is free and unlocked. No sign up, registration, sign in, or parent confirmation needed. Contest can start anytime.</span></div>'
   + '<style>.primi-test-banner{position:sticky;top:0;z-index:9999;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;padding:10px 16px;background:#facc15;color:#111827;border-bottom:3px solid #111827;font:700 15px/1.35 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center}.primi-test-banner strong{letter-spacing:.08em;background:#111827;color:#facc15;padding:2px 8px;border-radius:999px}</style>';
 function testSiteHtml(html) {
   let out = String(html || '');
@@ -505,6 +505,12 @@ function testSiteHtml(html) {
     [/used on contest day/g, 'used in the testing portal'],
     [/You will sign in with these on contest day\./g, 'You will sign in with these in the testing portal.'],
     [/Sign in on contest day with your username and password, and start the test between 12:00 PM and 8:00 PM CT\./g, 'Sign in with your username and password, and start the contest anytime on this test site.'],
+    [/Sign in with the username and password you chose when you registered\./g, 'You are in automatically as a test guest. No sign up, registration, or sign in needed.'],
+    [/SPECIAL free mock test with every signup\./g, 'SPECIAL free mock test is unlocked on this test site.'],
+    [/Register free and get one SPECIAL mock test for your division/g, 'Open the testing portal and get one SPECIAL mock test for your division'],
+    [/Register free to claim yours/g, 'Open testing portal'],
+    [/Register, free entry/g, 'Open testing portal'],
+    [/Register free/g, 'Open testing portal'],
     // Trick of the Week is published early on the test site only.
     // Live keeps the Saturday, January 2, 2027 start.
     [/A new trick every Saturday at 10:00 AM CT, starting Saturday, January 2, 2027\./g, 'Test site: Trick of the Week is open now. Play all 10 practice sets anytime.'],
@@ -1299,6 +1305,94 @@ async function main() {
     next();
   };
 
+  // Test site only: Anderson asked for no sign up, registration, or
+  // sign in. After the separate test-site password gate, each browser
+  // automatically gets its own guest student account in the TEST
+  // database. Division 1 and Division 2 guests are separate so contest
+  // and mock progress for each division can be inspected independently.
+  // This never runs live and never grants organizer access.
+  const testGuestInFlight = new Map();
+  async function createTestGuest(division) {
+    const grade = division === 'division-1' ? 6 : 8;
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const username = 'test_guest_' + crypto.randomBytes(6).toString('hex');
+      try {
+        const hash = await bcrypt.hash(crypto.randomBytes(32).toString('hex'), 4);
+        const user = await db.createUser(
+          'Test Guest', grade, division, 'test-guest@primimath.invalid',
+          grade === 6 ? '2015-01-01' : '2013-01-01',
+          'Test Site', 'USA', 'Texas', username, hash
+        );
+        await db.registerForContest(user.id, await db.getContestKey());
+        await seedSpecialMockIfNeeded();
+        await db.grantSpecialMock(user);
+        return user;
+      } catch (e) {
+        if (!/UNIQUE constraint failed/i.test(e.message || '')) throw e;
+      }
+    }
+    throw new Error('Could not create a test guest account.');
+  }
+  async function ensureTestGuest(req, division = 'division-2') {
+    if (!TEST_SITE_MODE || !req.session) return null;
+    if (!req.session.testGuestIds || typeof req.session.testGuestIds !== 'object') req.session.testGuestIds = {};
+    const existingId = req.session.testGuestIds[division];
+    if (existingId) {
+      const existing = await db.findUserById(existingId);
+      if (existing && String(existing.username || '').startsWith('test_guest_')) {
+        req.session.signupId = existing.id;
+        return existing;
+      }
+      delete req.session.testGuestIds[division];
+    }
+    const key = String(req.sessionID || 'no-session') + ':' + division;
+    if (!testGuestInFlight.has(key)) {
+      testGuestInFlight.set(key, createTestGuest(division).finally(() => testGuestInFlight.delete(key)));
+    }
+    const user = await testGuestInFlight.get(key);
+    req.session.testGuestIds[division] = user.id;
+    req.session.signupId = user.id;
+    return user;
+  }
+  if (TEST_SITE_MODE) {
+    app.use(async (req, res, next) => {
+      try {
+        if (!db.isReady() || !req.session) return next();
+        const path = req.path || '';
+        // Organizer stays separately authenticated. Webhooks and the
+        // test gate never create a student guest.
+        if (path.startsWith('/api/organizer') || path === '/organizer.html' || path === '/organizer'
+          || path === '/api/stripe/webhook' || path.startsWith('/__test-')
+          || path === '/health' || path === '/api/health') return next();
+        const isPage = req.method === 'GET' && (path === '/' || path.endsWith('.html'));
+        const isStudentApi = path.startsWith('/api/');
+        if (!isPage && !isStudentApi) return next();
+        if (req.session.signupId) {
+          const current = await db.findUserById(req.session.signupId);
+          if (current) return next();
+          delete req.session.signupId;
+        }
+        await ensureTestGuest(req, req.session.testGuestDivision || 'division-2');
+        return next();
+      } catch (e) {
+        return next(e);
+      }
+    });
+    app.post('/api/test-guest/division', ah(async (req, res) => {
+      const division = String((req.body && req.body.division) || '');
+      if (division !== 'division-1' && division !== 'division-2') {
+        return fail(res, 400, 'Choose Division 1 or Division 2.');
+      }
+      req.session.testGuestDivision = division;
+      const user = await ensureTestGuest(req, division);
+      const contestDate = await db.getContestKey();
+      const student = publicStudent(user);
+      student.registeredForContest = true;
+      student.parentEmailConfirmed = true;
+      res.json({ ok: true, student, contestDate, test: await testStatusFor(user) });
+    }));
+  }
+
   // ---------- organizer two-factor sign-in (authenticator app, Dec 9, 2026) ----------
   // Two-factor is on when a secret exists: the ORGANIZER_TOTP_SECRET
   // env var wins, else the secret enrolled in the organizer panel
@@ -1347,6 +1441,7 @@ async function main() {
       division,
       divisionLabel: division === 'division-1' ? 'Division 1' : 'Division 2',
       username: user.username,
+      testGuest: TEST_SITE_MODE && String(user.username || '').startsWith('test_guest_'),
     };
   }
 
@@ -1360,6 +1455,10 @@ async function main() {
   app.get('/api/time', (req, res) => {
     res.json({ serverNow: new Date().toISOString() });
   });
+
+  if (TEST_SITE_MODE) {
+    app.get(['/register.html', '/register', '/reset-password.html', '/confirm-email.html'], (req, res) => res.redirect(302, '/portal.html'));
+  }
 
   // ---------- public settings / counts ----------
   app.get(
