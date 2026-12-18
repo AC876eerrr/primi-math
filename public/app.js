@@ -1246,6 +1246,209 @@ function esc(s) {
   }[c]));
 }
 
+/* ---------- Math formatting: real LaTeX radicals everywhere ----------
+   Stored problems mix three notations: LaTeX in $...$ (samples,
+   Problem of the Week), Unicode roots like √85 and √(x² + 1)
+   (contest and mock bank), and plain sqrt(...) in some workings.
+   mathifyHtml turns the Unicode and sqrt() forms into KaTeX
+   $\sqrt{...}$ so the radical bar covers the whole radicand,
+   exactly like the sample problems. Existing $...$ is left alone.
+   Input is raw text; output is escaped HTML with $...$ segments
+   ready for renderMathIn(). */
+function latexifyRadicand(s) {
+  const sup = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
+  const sub = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
+  let out = '';
+  let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (sup[c] != null) {
+      let run = '';
+      while (i < s.length && sup[s[i]] != null) { run += sup[s[i]]; i++; }
+      out += '^{' + run + '}';
+    } else if (sub[c] != null) {
+      let run = '';
+      while (i < s.length && sub[s[i]] != null) { run += sub[s[i]]; i++; }
+      out += '_{' + run + '}';
+    } else if (c === '√' || c === '∛') {
+      const root = readRootAt(s, i);
+      if (root) { out += root.latex; i = root.end; } else { out += c; i++; }
+    } else if (s.startsWith('sqrt', i) && !/[A-Za-z]/.test(s[i - 1] || '')) {
+      const root = readRootAt(s, i);
+      if (root) { out += root.latex; i = root.end; } else { out += c; i++; }
+    } else if (c === '−' || c === '–') { out += '-'; i++; }
+    else if (c === '·' || c === '∙') { out += '\\cdot '; i++; }
+    else if (c === '×') { out += '\\times '; i++; }
+    else if (c === '÷') { out += '/'; i++; }
+    else if (c === 'π') { out += '\\pi '; i++; }
+    else if (c === '∞') { out += '\\infty '; i++; }
+    else if (c === '°') { out += '^\\circ '; i++; }
+    else if (c === '≤') { out += '\\le '; i++; }
+    else if (c === '≥') { out += '\\ge '; i++; }
+    else if (c === '≠') { out += '\\ne '; i++; }
+    else if (c === '…' || c === '⋯') { out += '\\cdots '; i++; }
+    else if (c === 'θ') { out += '\\theta '; i++; }
+    else if (c === '△') { out += '\\triangle '; i++; }
+    else { out += c; i++; }
+  }
+  return out;
+}
+
+/* Read one root starting at index i: √(balanced), √85, √x, ∛(...),
+   or sqrt(balanced). Returns { latex, end } or null. */
+function readRootAt(s, i) {
+  let j = i;
+  let index = '';
+  if (s.startsWith('sqrt', j)) { j += 4; }
+  else if (s[j] === '√') { j += 1; }
+  else if (s[j] === '∛') { j += 1; index = '[3]'; }
+  else return null;
+  while (s[j] === ' ') j++;
+  let radicand = null;
+  if (s[j] === '(') {
+    let depth = 0;
+    let k = j;
+    for (; k < s.length; k++) {
+      if (s[k] === '(') depth++;
+      else if (s[k] === ')') { depth--; if (depth === 0) break; }
+    }
+    if (depth !== 0) return null;
+    radicand = s.slice(j + 1, k);
+    j = k + 1;
+  } else {
+    const m = /^[0-9]+(?:\.[0-9]+)?|^[A-Za-zπ∞]/.exec(s.slice(j));
+    if (!m) return null;
+    radicand = m[0];
+    j += m[0].length;
+  }
+  if (!String(radicand).trim()) return null;
+  return { latex: '\\sqrt' + index + '{' + latexifyRadicand(radicand) + '}', end: j };
+}
+
+function mathifySegment(seg) {
+  let out = '';
+  let i = 0;
+  while (i < seg.length) {
+    const c = seg[i];
+    if (c === '√' || c === '∛' || (seg.startsWith('sqrt', i) && !/[A-Za-z]/.test(seg[i - 1] || ''))) {
+      const root = readRootAt(seg, i);
+      if (root) { out += '$' + root.latex + '$'; i = root.end; continue; }
+    }
+    out += c;
+    i++;
+  }
+  return out;
+}
+
+/* Raw text to escaped HTML with roots as KaTeX. Existing $...$ and
+   $$...$$ LaTeX passes through untouched. With allowHtml, basic
+   stored markup like <b> in solutions is kept instead of escaped. */
+function mathifyHtml(text, allowHtml) {
+  const raw = String(text == null ? '' : text);
+  const parts = raw.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]*?\$)/g);
+  return parts.map((part) => {
+    if (part.startsWith('$')) return allowHtml ? part : esc(part);
+    return mathifySegment(allowHtml ? part : esc(part));
+  }).join('');
+}
+
+/* Structured problem text: blank lines become paragraphs, numbered
+   lines (1. 2. 3.) become a real ordered list, bullet lines become
+   a list, and an inline 1. 2. 3. run in one paragraph is split
+   into a list too. This is what stops Problem of the Week prompts
+   rendering as one jumbo paragraph. */
+function formatProblemHtml(text, allowHtml) {
+  const raw = String(text == null ? '' : text).replace(/\r\n?/g, '\n').trim();
+  if (!raw) return '';
+  const para = (t) => '<p class="problem-para">' + mathifyHtml(t.trim(), allowHtml) + '</p>';
+  const list = (items, ordered, start) => {
+    const tag = ordered ? 'ol' : 'ul';
+    const startAttr = ordered && start > 1 ? ' start="' + start + '"' : '';
+    return '<' + tag + ' class="problem-steps"' + startAttr + '>'
+      + items.map((t) => '<li>' + mathifyHtml(t.trim(), allowHtml) + '</li>').join('')
+      + '</' + tag + '>';
+  };
+  const out = [];
+  raw.split(/\n\s*\n/).forEach((block) => {
+    const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) return;
+    let buf = [];
+    let items = null;
+    let ordered = false;
+    let start = 1;
+    const flushBuf = () => { if (buf.length) { out.push(para(buf.join(' '))); buf = []; } };
+    const flushItems = () => { if (items && items.length) out.push(list(items, ordered, start)); items = null; };
+    lines.forEach((line) => {
+      const num = /^(\d{1,2})[.)]\s+(.*)$/.exec(line);
+      const bul = /^[-•]\s+(.*)$/.exec(line);
+      if (num && !line.startsWith('$$')) {
+        flushBuf();
+        if (!items || !ordered) { flushItems(); items = []; ordered = true; start = Number(num[1]); }
+        items.push(num[2]);
+      } else if (bul) {
+        flushBuf();
+        if (!items || ordered) { flushItems(); items = []; ordered = false; start = 1; }
+        items.push(bul[1]);
+      } else if (items && !/^\$\$/.test(line)) {
+        items[items.length - 1] += ' ' + line;
+      } else {
+        flushItems();
+        buf.push(line);
+      }
+    });
+    flushBuf();
+    flushItems();
+  });
+  /* Inline numbered run inside a single paragraph, for example
+     "Buttons: 1. Double it. 2. Add 3. 3. Flip it." Split only a
+     clean 1, 2, 3 sequence so decimals and dates stay untouched. */
+  return out.map((html) => {
+    if (!html.startsWith('<p class="problem-para">')) return html;
+    const inner = html.slice('<p class="problem-para">'.length, -'</p>'.length);
+    if (inner.includes('$')) return html;
+    const marks = [];
+    const re = /(^|[:;]\s+|\.\s+)(\d{1,2})[.)]\s+/g;
+    let m;
+    while ((m = re.exec(inner)) !== null) {
+      marks.push({ at: m.index + m[1].length, num: Number(m[2]), len: m[0].length - m[1].length });
+    }
+    const seq = marks.filter((x, idx) => x.num === idx + 1);
+    if (seq.length < 3 || seq.length !== marks.length) return html;
+    const intro = inner.slice(0, seq[0].at).trim();
+    const items = seq.map((x, idx) => inner.slice(x.at + x.len, idx + 1 < seq.length ? seq[idx + 1].at : inner.length).trim());
+    if (items.some((t) => !t)) return html;
+    return (intro ? '<p class="problem-para">' + intro + '</p>' : '')
+      + '<ol class="problem-steps">' + items.map((t) => '<li>' + t + '</li>').join('') + '</ol>';
+  }).join('');
+}
+
+/* Run KaTeX auto-render over $...$ and $$...$$ in one container.
+   Guarded: when the CDN scripts did not load yet, retry on window
+   load; if they never load, the LaTeX source stays visible. */
+function renderMathIn(root) {
+  if (!root) return;
+  if (typeof window.renderMathInElement !== 'function') {
+    window.addEventListener('load', function retry() {
+      window.removeEventListener('load', retry);
+      renderMathIn(root);
+    });
+    return;
+  }
+  try {
+    window.renderMathInElement(root, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false },
+      ],
+      throwOnError: false,
+    });
+  } catch (e) { /* leave the LaTeX source visible */ }
+}
+
+if (typeof window !== 'undefined') {
+  window.PrimiMathFormat = { mathifyHtml, formatProblemHtml, renderMathIn };
+}
+
 async function api(path, options) {
   const res = await fetch(path, Object.assign(
     { headers: { 'Content-Type': 'application/json' } }, options || {}));
@@ -1819,6 +2022,7 @@ async function loadContestReview() {
     box.innerHTML = '<h4 class="mt">Review your answers</h4>'
       + '<p class="muted small">Your scratch work shows under each question, so you can see what you were thinking.</p>'
       + renderAttemptReview(data);
+    renderMathIn(box);
   } catch (e) {
     box.innerHTML = '';
   }
@@ -2172,7 +2376,9 @@ function renderQuestion() {
   // Swap the visible scratch pad to this question's own pad.
   scratchSwitchTo('contest');
   $('#q-num').textContent = 'Question ' + p.number + ' of ' + state.test.problems.length;
-  $('#q-prompt').textContent = p.prompt;
+  const qPrompt = $('#q-prompt');
+  qPrompt.innerHTML = formatProblemHtml(p.prompt);
+  renderMathIn(qPrompt);
   // Figure for this question, when the problem has one (an image path
   // under /diagrams/). Hidden when the problem has no figure.
   const dg = $('#q-diagram');
@@ -2184,7 +2390,7 @@ function renderQuestion() {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'opt' + (state.test.answers[p.id] === opt ? ' selected' : '');
-    b.innerHTML = '<span class="opt-key">' + choiceLabel(i) + '</span>' + esc(opt);
+    b.innerHTML = '<span class="opt-key">' + choiceLabel(i) + '</span>' + mathifyHtml(opt);
     b.addEventListener('click', () => selectOption(p, opt));
     box.appendChild(b);
   });
@@ -2194,6 +2400,7 @@ function renderQuestion() {
   clearBtn.textContent = 'Clear Selection (Leave Blank)';
   clearBtn.addEventListener('click', () => clearOption(p));
   box.appendChild(clearBtn);
+  renderMathIn(box);
   const blankNote = document.createElement('p');
   blankNote.className = 'blank-answer-note';
   blankNote.textContent = state.test.answers[p.id] == null
@@ -2599,7 +2806,7 @@ function shopCardHtml(p, loggedIn) {
   } else {
     action = '<button type="button" class="btn small" data-shop-buy="' + esc(p.id) + '">' + (TEST_SITE ? 'Use free on test site' : 'Buy: ' + price) + '</button>';
   }
-  const subject = p.id.includes('number-theory') ? ['number-theory', 'Number Theory', '7'] : p.id.includes('counting-probability') ? ['counting-probability', 'Counting and Probability', 'C'] : p.id.includes('geometry') ? ['geometry', 'Geometry', '△'] : ['algebra', 'Algebra', 'x'];
+  const subject = p.id.includes('number-theory') ? ['number-theory', 'Number Theory', 'p'] : p.id.includes('counting-probability') ? ['counting-probability', 'Counting and Probability', 'C'] : p.id.includes('geometry') ? ['geometry', 'Geometry', '△'] : ['algebra', 'Algebra', 'x'];
   const levelClass = p.level === 'AMC 10' ? 'drill-level-amc10' : 'drill-level-amc8';
   return '<article class="div-tile mock-card drill-card drill-' + subject[0] + ' ' + levelClass + '" data-product-id="' + esc(p.id) + '">'
     + '<div class="drill-art" aria-hidden="true"><span class="drill-symbol">' + subject[2] + '</span><span class="drill-level-seal">' + esc(p.level || 'Drill') + '</span></div>'
@@ -2799,7 +3006,7 @@ function reviewItemHtml(r) {
     if (isCorrect && isYours) tag = ' <span class="review-tag">Your answer · Correct</span>';
     else if (isCorrect) tag = ' <span class="review-tag">Correct answer</span>';
     else if (isYours) tag = ' <span class="review-tag yours">Your answer</span>';
-    return '<div class="' + optCls + '"><span class="opt-key">' + choiceLabel(i) + '</span>' + esc(o) + tag + '</div>';
+    return '<div class="' + optCls + '"><span class="opt-key">' + choiceLabel(i) + '</span>' + mathifyHtml(o) + tag + '</div>';
   }).join('');
   const topicTag = r.topic ? ' <span class="review-tag q-topic-tag">' + esc(r.topic) + '</span>' : '';
   // The student's own scratch work for this question, saved during
@@ -2808,12 +3015,12 @@ function reviewItemHtml(r) {
     ? '<div class="review-scratch"><strong>Your scratch work:</strong><img src="' + esc(r.scratch) + '" alt="Your scratch work for Question ' + esc(r.number) + '"></div>'
     : '';
   return '<div class="' + cls + '"><div class="review-head"><strong>Question ' + esc(r.number) + '</strong>' + topicTag + ' <span class="review-verdict">' + verdict + missedTag + '</span></div>'
-    + '<div class="review-prompt">' + esc(r.prompt) + '</div>'
+    + '<div class="review-prompt">' + formatProblemHtml(r.prompt) + '</div>'
     + (r.diagram ? '<div class="q-diagram"><img src="' + esc(r.diagram) + '" alt="Figure for this question"></div>' : '')
     + optsHtml
-    + (r.working ? '<div class="review-working"><strong>How it works:</strong> ' + esc(r.working) + '</div>' : '')
+    + (r.working ? '<div class="review-working"><strong>How it works:</strong> ' + mathifyHtml(r.working) + '</div>' : '')
     + workingDiagramHtml(r.workingDiagram)
-    + (r.hint ? '<div class="review-hint"><strong>Hint:</strong> ' + esc(r.hint) + '</div>' : '')
+    + (r.hint ? '<div class="review-hint"><strong>Hint:</strong> ' + mathifyHtml(r.hint) + '</div>' : '')
     + scratchHtml
     + '</div>';
 }
@@ -2865,6 +3072,7 @@ async function toggleAttemptReview(btn) {
       box.innerHTML = '<p class="muted small">Could not load this review. Please try again.</p>';
     } else {
       box.innerHTML = renderAttemptReview(data);
+      renderMathIn(box);
     }
   } catch (e) {
     box.innerHTML = '<p class="muted small">Could not load this review. Please try again.</p>';
@@ -3080,7 +3288,8 @@ function syncMockHintEls() {
   const shown = !!state.mockHintsShown[p.id];
   els.btn.textContent = shown ? 'Hide hint' : 'Show hint';
   els.btn.setAttribute('aria-expanded', shown ? 'true' : 'false');
-  els.hint.innerHTML = '<strong>Hint:</strong> ' + esc(p.hint);
+  els.hint.innerHTML = '<strong>Hint:</strong> ' + mathifyHtml(p.hint);
+  renderMathIn(els.hint);
   els.hint.hidden = !shown;
 }
 
@@ -3091,7 +3300,9 @@ function renderMockQuestion() {
   // Swap the visible scratch pad to this question's own pad.
   scratchSwitchTo('mock');
   $('#mock-q-num').textContent = 'Question ' + p.number + ' of ' + state.mockTest.problems.length;
-  $('#mock-q-prompt').textContent = p.prompt;
+  const mockPrompt = $('#mock-q-prompt');
+  mockPrompt.innerHTML = formatProblemHtml(p.prompt);
+  renderMathIn(mockPrompt);
   // Figure for this question, when the problem has one (an image path
   // under /diagrams/). Hidden when the problem has no figure.
   const dg = $('#mock-q-diagram');
@@ -3103,7 +3314,7 @@ function renderMockQuestion() {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'opt' + (state.mockTest.answers[p.id] === opt ? ' selected' : '');
-    b.innerHTML = '<span class="opt-key">' + choiceLabel(i) + '</span>' + esc(opt);
+    b.innerHTML = '<span class="opt-key">' + choiceLabel(i) + '</span>' + mathifyHtml(opt);
     b.addEventListener('click', () => selectMockOption(p, opt));
     box.appendChild(b);
   });
@@ -3113,6 +3324,7 @@ function renderMockQuestion() {
   clearBtn.textContent = 'Clear Selection (Leave Blank)';
   clearBtn.addEventListener('click', () => clearMockOption(p));
   box.appendChild(clearBtn);
+  renderMathIn(box);
   const blankNote = document.createElement('p');
   blankNote.className = 'blank-answer-note';
   blankNote.textContent = state.mockTest.answers[p.id] == null
@@ -3198,6 +3410,7 @@ function showMockResult(data) {
   renderReportOffer($('#mock-result-report'), data.report);
   const review = $('#mock-review');
   review.innerHTML = (data.review || []).map(reviewItemHtml).join('');
+  renderMathIn(review);
   renderScratchUploadBanner();
   loadMyMocks();
   $('#portal-mock-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3910,18 +4123,7 @@ const potwState = { data: null, byId: {} };
 /* Run KaTeX auto-render over $...$ and $$...$$ in one container.
    Guarded: when the CDN scripts did not load, this is a no-op and the
    LaTeX source the page already shows stays visible. */
-function potwRenderMath(root) {
-  if (!root || typeof window.renderMathInElement !== 'function') return;
-  try {
-    window.renderMathInElement(root, {
-      delimiters: [
-        { left: '$$', right: '$$', display: true },
-        { left: '$', right: '$', display: false },
-      ],
-      throwOnError: false,
-    });
-  } catch (e) { /* leave the LaTeX source visible */ }
-}
+function potwRenderMath(root) { renderMathIn(root); }
 
 /* Practice page sample problems use the same KaTeX setup. The KaTeX
    scripts are deferred, so wait for load before rendering. */
@@ -3973,12 +4175,7 @@ function potwCheer(problem) {
 function potwShowSolution(card, solution) {
   const box = card.querySelector('.potw-solution');
   if (!box) return;
-  box.innerHTML = '';
-  String(solution || '').split(/\n\s*\n/).forEach((para) => {
-    const p = document.createElement('p');
-    p.innerHTML = para;
-    box.appendChild(p);
-  });
+  box.innerHTML = formatProblemHtml(solution, true);
   potwRenderMath(box);
 }
 
@@ -4032,8 +4229,8 @@ function potwBuildCard(problem, loggedIn) {
     card.appendChild(img);
   }
   const promptEl = document.createElement('div');
-  promptEl.className = 'q-prompt';
-  promptEl.textContent = problem.prompt;
+  promptEl.className = 'q-prompt potw-prompt';
+  promptEl.innerHTML = formatProblemHtml(problem.prompt);
   card.appendChild(promptEl);
   potwRenderMath(promptEl);
   const optionsBox = document.createElement('div');
@@ -4048,7 +4245,7 @@ function potwBuildCard(problem, loggedIn) {
     key.className = 'opt-key';
     key.textContent = letter;
     const val = document.createElement('span');
-    val.textContent = opt;
+    val.innerHTML = mathifyHtml(opt);
     b.appendChild(key);
     b.appendChild(val);
     b.addEventListener('click', () => {

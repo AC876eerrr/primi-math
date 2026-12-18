@@ -153,11 +153,19 @@ h1 i{color:var(--teal)}
 .state p{color:var(--muted);margin:0 0 16px}
 .state a{font-weight:700}
 </style>
+<!-- KaTeX 0.16.11, jsDelivr only. Renders $...$ LaTeX, including
+     \sqrt{...} with the radical bar over the whole radicand, the
+     same setup as the sample problems. Source stays visible if the
+     CDN fails, so the page never breaks. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
 </head>
 <body>
 <div class="wrap" id="wrap">
   <div class="state" id="state"><h2>Loading your report…</h2><p>Generating the analysis from your submitted answers.</p></div>
 </div>
+<script src="/app.js"></script>
 <script>
 (function () {
   var params = new URLSearchParams(window.location.search);
@@ -332,7 +340,7 @@ h1 i{color:var(--teal)}
         ? 'Correct. ' + (q.working ? 'Working: ' + q.working : '')
         : 'Your answer: ' + (q.yourAnswer == null ? 'no answer' : q.yourAnswer) + '. Correct answer: ' + q.correctAnswer + '. ' + (q.working ? 'Working: ' + q.working : 'Review the topic above for the fix.');
       html += '<div class="q" data-correct="' + (q.correct ? '1' : '0') + '"><div class="qnum ' + (q.correct ? 'ok' : 'no') + '">' + q.number + '</div>'
-        + '<div><h4>Q' + q.number + ': ' + esc(q.prompt) + '</h4><p>' + esc(line) + '</p>' + diagramHtml(q.workingDiagram) + '<div class="tags">' + tags + '</div></div>'
+        + '<div><h4>Q' + q.number + ': ' + (window.PrimiMathFormat ? window.PrimiMathFormat.mathifyHtml(q.prompt) : esc(q.prompt)) + '</h4><p>' + (window.PrimiMathFormat ? window.PrimiMathFormat.mathifyHtml(line) : esc(line)) + '</p>' + diagramHtml(q.workingDiagram) + '<div class="tags">' + tags + '</div></div>'
         + '<div class="time">' + (q.seconds != null ? '<b>' + fmtMMSS(q.seconds) + '</b>on this question' : 'time not recorded') + '</div></div>';
     });
     html += '</div></section>';
@@ -361,6 +369,7 @@ h1 i{color:var(--teal)}
 
     html += '<p class="foot">Primi Math: Detailed Score Report · Generated from ' + esc(d.studentName) + '’s actual answers on ' + esc(d.testLabel) + '.<br><a href="/portal.html">Back to the portal</a></p>';
     wrap.innerHTML = html;
+    if (window.PrimiMathFormat) window.PrimiMathFormat.renderMathIn(wrap);
 
     // Topic expand + question filters
     Array.prototype.forEach.call(wrap.querySelectorAll('.topic'), function (el) {
