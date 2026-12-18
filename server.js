@@ -2710,7 +2710,7 @@ async function main() {
   // ---------- Trick of the Week (Dec 17, 2026) ----------
   // A new trick every Saturday at 10:00 AM CT, starting Jan 2, 2027.
   // Anderson chooses each trick. Practice is 10 short answer problems,
-  // numerical answers only. Eight or more correct earns 10 XP, once
+  // numerical answers only. Eight or more correct earns 5 XP, once
   // per week per account. Answers stay server side until submission.
   const TRICKS = [
     {
@@ -2789,7 +2789,7 @@ async function main() {
       }
       const numeric = answers.map(Number);
       const correctCount = numeric.filter((a, i) => a === trick.problems[i].answer).length;
-      const xpEarned = correctCount >= 8 ? 10 : 0;
+      const xpEarned = correctCount >= 8 ? 5 : 0;
       try {
         await db.insertTrickSubmission(req.user.username, trick.weekStart, numeric, correctCount, xpEarned);
       } catch (e) {
@@ -2803,8 +2803,8 @@ async function main() {
   );
 
   // ---------- XP badges, themes and rewards (Dec 9, 2026) ----------
-  // Earning: 10 XP per correct Problem of the Week answer, the only XP
-  // source. Badges are earned on LIFETIME XP (50/100/250/500), so
+  // Earning: 10 XP per correct Problem of the Week answer and 5 XP
+  // for 8 or more correct Trick of the Week answers. Badges are earned on LIFETIME XP (50/100/250/500), so
   // spending XP never loses a badge. A theme color costs 20 spendable
   // XP; a free mock test costs 100 spendable XP. There is NO
   // self-serve redeem: a student redeems by emailing
