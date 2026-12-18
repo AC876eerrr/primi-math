@@ -62,7 +62,7 @@
         },
         {
           "problemNumber": 4,
-          "prompt": "Buy three, get one. Juice boxes cost $12 each, and for every 3 you pay for, you get a 4th one free. How many dollars do 10 juice boxes cost?",
+          "prompt": "Buy three, get one. Juice boxes cost 12 dollars each, and for every 3 you pay for, you get a 4th one free. How many dollars do 10 juice boxes cost?",
           "options": [
             "84",
             "108",
@@ -258,7 +258,7 @@
             "672"
           ],
           "correctAnswer": "555",
-          "working": "For each $b$, the number of choices for $a\\\\le b$ relatively prime to $b$ is $\\\\varphi(b)$, with $\\\\varphi(1)=1$. Since $\\\\sum_{b=1}^{30}\\\\varphi(b)=278$, symmetry gives $2\\\\cdot278-1=555$ ordered pairs, subtracting the double-counted pair $(1,1)$ once.",
+          "working": "For each $b$, the number of choices for $a\\le b$ relatively prime to $b$ is $\\varphi(b)$, with $\\varphi(1)=1$. Since $\\sum_{b=1}^{30}\\varphi(b)=278$, symmetry gives $2\\cdot278-1=555$ ordered pairs, subtracting the double-counted pair $(1,1)$ once.",
           "diagram": "",
           "workingDiagram": "",
           "topic": "Number Theory: coprime pairs and Euler's totient",
@@ -519,7 +519,7 @@
             "256"
           ],
           "correctAnswer": "219",
-          "working": "There are $9$ one-digit numbers, $\\\\binom{10}{2}=45$ two-digit numbers using digits $1$ through $9$ with repetition allowed in nondecreasing order, and $\\\\binom{11}{3}=165$ three-digit numbers. The total is $9+45+165=219$.",
+          "working": "There are $9$ one-digit numbers, $\\binom{10}{2}=45$ two-digit numbers using digits $1$ through $9$ with repetition allowed in nondecreasing order, and $\\binom{11}{3}=165$ three-digit numbers. The total is $9+45+165=219$.",
           "diagram": "",
           "workingDiagram": "",
           "topic": "Counting: nondecreasing digit strings",
@@ -746,7 +746,7 @@
             "686"
           ],
           "correctAnswer": "567",
-          "working": "Choose the first digit in $9$ ways and the other digit in $9$ ways. The other digit can occupy any nonempty subset of the last three positions, giving $2^3-1=7$ choices. The total is $9\\\\cdot9\\\\cdot7=567$.",
+          "working": "Choose the first digit in $9$ ways and the other digit in $9$ ways. The other digit can occupy any nonempty subset of the last three positions, giving $2^3-1=7$ choices. The total is $9\\cdot9\\cdot7=567$.",
           "diagram": "",
           "workingDiagram": "",
           "topic": "Counting: numbers with restricted distinct digits",
@@ -780,7 +780,7 @@
             "337"
           ],
           "correctAnswer": "300",
-          "working": "The sum equals $\\\\sum n^2+\\\\sum n=328350+4950=333300$. Its remainder modulo $1000$ is $300$.",
+          "working": "The sum equals $\\sum n^2+\\sum n=328350+4950=333300$. Its remainder modulo $1000$ is $300$.",
           "diagram": "",
           "workingDiagram": "",
           "topic": "Algebra: sums of powers modulo 1000",
@@ -1007,7 +1007,7 @@
             "14"
           ],
           "correctAnswer": "9",
-          "working": "Since $3^{20}\\\\equiv1\\\\pmod{100}$, we have $3^{102}=(3^{20})^5\\\\cdot3^2\\\\equiv9\\\\pmod{100}$. The remainder is $9$.",
+          "working": "Since $3^{20}\\equiv1\\pmod{100}$, we have $3^{102}=(3^{20})^5\\cdot3^2\\equiv9\\pmod{100}$. The remainder is $9$.",
           "diagram": "",
           "workingDiagram": "",
           "topic": "Number Theory: modular exponent cycles",
@@ -1024,7 +1024,7 @@
             "58"
           ],
           "correctAnswer": "43",
-          "working": "The number of five-element subsets with no consecutive elements is $\\\\binom{6}{5}=6$. Out of $\\\\binom{10}{5}=252$ subsets, the probability is $6/252=1/42$, so $m+n=43$.",
+          "working": "The number of five-element subsets with no consecutive elements is $\\binom{6}{5}=6$. Out of $\\binom{10}{5}=252$ subsets, the probability is $6/252=1/42$, so $m+n=43$.",
           "diagram": "",
           "workingDiagram": "",
           "topic": "Probability: subsets with no consecutive elements",
@@ -1234,7 +1234,7 @@
             "26"
           ],
           "correctAnswer": "21",
-          "working": "The two semicircles together have the area of one circle of radius $5$, namely $25\\\\pi$. The uncovered area is $100-25\\\\pi\\\\approx21.46$, which rounds to $21$.",
+          "working": "The two semicircles together have the area of one circle of radius $5$, namely $25\\pi$. The uncovered area is $100-25\\pi\\approx21.46$, which rounds to $21$.",
           "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%20width%3D%22400%22%20height%3D%22300%22%20role%3D%22img%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22white%22%2F%3E%3Cstyle%3Etext%7Bfont-family%3AArial%2Csans-serif%3Bfont-size%3A16px%3Bfill%3A%23111827%7D.s%7Bstroke%3A%23111827%3Bstroke-width%3A2.5%3Bfill%3Anone%3Bstroke-linejoin%3Around%7D.f%7Bstroke%3A%23111827%3Bstroke-width%3A2.5%3Bfill%3A%23dbeafe%3Bstroke-linejoin%3Around%7D.d%7Bstroke%3A%23dc2626%3Bstroke-width%3A2.5%3Bfill%3Anone%3Bstroke-dasharray%3A7%205%7D.a%7Bstroke%3A%232563eb%3Bstroke-width%3A2.5%3Bfill%3Anone%7D.pt%7Bfill%3A%23dc2626%7D%3C%2Fstyle%3E%3Crect%20class%3D%22s%22%20x%3D%2280%22%20y%3D%2230%22%20width%3D%22240%22%20height%3D%22240%22%2F%3E%3Cpath%20class%3D%22f%22%20d%3D%22M80%20270%20A120%20120%200%200%201%20320%20270%20Z%22%2F%3E%3Cpath%20class%3D%22f%22%20d%3D%22M80%2030%20A120%20120%200%200%200%20320%2030%20Z%22%2F%3E%3Ctext%20x%3D%2262%22%20y%3D%22288%22%3EA%3C%2Ftext%3E%3Ctext%20x%3D%22326%22%20y%3D%22288%22%3EB%3C%2Ftext%3E%3Ctext%20x%3D%22326%22%20y%3D%2228%22%3EC%3C%2Ftext%3E%3Ctext%20x%3D%2258%22%20y%3D%2228%22%3ED%3C%2Ftext%3E%3Ctext%20x%3D%22200%22%20y%3D%22294%22%20text-anchor%3D%22middle%22%3E10%3C%2Ftext%3E%3C%2Fsvg%3E",
           "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" width=\"400\" height=\"300\" role=\"img\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><style>text{font-family:Arial,sans-serif;font-size:16px;fill:#111827}.s{stroke:#111827;stroke-width:2.5;fill:none;stroke-linejoin:round}.f{stroke:#111827;stroke-width:2.5;fill:#dbeafe;stroke-linejoin:round}.d{stroke:#dc2626;stroke-width:2.5;fill:none;stroke-dasharray:7 5}.a{stroke:#2563eb;stroke-width:2.5;fill:none}.pt{fill:#dc2626}</style><rect class=\"s\" x=\"80\" y=\"30\" width=\"240\" height=\"240\"/><path class=\"f\" d=\"M80 270 A120 120 0 0 1 320 270 Z\"/><path class=\"f\" d=\"M80 30 A120 120 0 0 0 320 30 Z\"/><text x=\"62\" y=\"288\">A</text><text x=\"326\" y=\"288\">B</text><text x=\"326\" y=\"28\">C</text><text x=\"58\" y=\"28\">D</text><text x=\"200\" y=\"294\" text-anchor=\"middle\">10</text><text x=\"200\" y=\"158\" text-anchor=\"middle\">uncovered 100 − 25π</text></svg>",
           "topic": "Geometry: area with semicircles",
@@ -1268,7 +1268,7 @@
             "7"
           ],
           "correctAnswer": "2",
-          "working": "Powers of $2$ modulo $7$ cycle through $2,4,1$ with period $3$. Since $100$ leaves remainder $1$ upon division by $3$, $2^{100}\\\\equiv2\\\\pmod7$.",
+          "working": "Powers of $2$ modulo $7$ cycle through $2,4,1$ with period $3$. Since $100$ leaves remainder $1$ upon division by $3$, $2^{100}\\equiv2\\pmod7$.",
           "diagram": "",
           "workingDiagram": "",
           "topic": "Number Theory: modular cycles",
@@ -1285,7 +1285,7 @@
             "1143"
           ],
           "correctAnswer": "945",
-          "working": "Line up the people in $10!$ orders and pair consecutive people. Divide by $2^5$ for order within pairs and by $5!$ for order of the pairs: $10!/(2^5\\\\cdot5!)=945$.",
+          "working": "Line up the people in $10!$ orders and pair consecutive people. Divide by $2^5$ for order within pairs and by $5!$ for order of the pairs: $10!/(2^5\\cdot5!)=945$.",
           "diagram": "",
           "workingDiagram": "",
           "topic": "Counting: pair partitions",

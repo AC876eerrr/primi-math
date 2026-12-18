@@ -131,7 +131,7 @@
         },
         {
           "problemNumber": 8,
-          "prompt": "Stickers cost 25 cents each. What is the greatest number of stickers you can buy with $7.40?",
+          "prompt": "Stickers cost 25 cents each. What is the greatest number of stickers you can buy with 7.40 dollars?",
           "options": [
             "27",
             "29",
@@ -290,7 +290,7 @@
         },
         {
           "problemNumber": 2,
-          "prompt": "Popcorn comes in packs of 4 bags for $10 or packs of 10 bags for $22. What is the least number of dollars needed to buy at least 18 bags?",
+          "prompt": "Popcorn comes in packs of 4 bags for 10 dollars or packs of 10 bags for 22 dollars. What is the least number of dollars needed to buy at least 18 bags?",
           "options": [
             "42",
             "40",
@@ -392,7 +392,7 @@
         },
         {
           "problemNumber": 8,
-          "prompt": "Tim starts with $0 and saves $4 each week. Sara starts with $30 and saves $2 each week. After how many weeks will they have the same amount?",
+          "prompt": "Tim starts with 0 dollars and saves 4 dollars each week. Sara starts with 30 dollars and saves 2 dollars each week. After how many weeks will they have the same amount?",
           "options": [
             "15",
             "10",

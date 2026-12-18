@@ -71,7 +71,7 @@ const POTW_WEEK_2_D2 = {
   correctAnswer: 'C',
   solution: [
     '<b>Answer: (C) 17</b>',
-    'Key insight: for a number with digits a b c d e, the remainder after dividing by 11 matches a - b + c - d + e. The digits 1 to 5 add to 15, so a - b + c - d + e = 15 - 2(b + d). Each remainder tells you the sum of the 2nd and 4th digits.',
+    'Key insight: for a number with digits a b c d e, the remainder after dividing by 11 is a - b + c - d + e, brought into the range 0 to 10 by adding or subtracting 11 if needed. The digits 1 to 5 add to 15, so a - b + c - d + e = 15 - 2(b + d). Each remainder therefore tells you the sum of the 2nd and 4th digits.',
     'The completed grid is: row 1: 4 2 3 1 5; row 2: 3 4 5 2 1; row 3: 5 1 2 4 3; row 4: 1 5 4 3 2; row 5: 2 3 1 5 4.',
     'The diagonal digits are 4, 4, 2, 3 and 4, and 4 + 4 + 2 + 3 + 4 = 17.',
     'Think further: no arrangement of 1 to 5 is ever divisible by 11. Can you explain why?',
