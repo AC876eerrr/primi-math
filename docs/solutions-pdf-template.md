@@ -56,7 +56,7 @@ Division 1 (grades 4 to 6) and Division 2 (grades 7 to 8)
 15 problems. 30 minutes. 5 choices per problem.
 Correct: +1 point. Wrong: -0.50 points. Blank: +0.25 points. Maximum score: 15.
 
-Two is the only even prime, That's why it's odd.
+Two is the only even prime, that's why it's odd.
 ```
 
 Cover layout:
