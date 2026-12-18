@@ -75,6 +75,8 @@
         <p class="eyebrow">A triannual contest · Grades 4 to 8</p>
         <h1>Where primes<br>take <span class="accent">center stage.</span></h1>
         <p class="slogan">Two is the only even prime, That's why it's odd.</p>
+        <p class="typed-wrap"><span class="sr-only">Free math contests for grades 4 to 8. New trick every Saturday. Problem of the Week every Monday.</span><span class="typed-text" id="typed-phrase" aria-hidden="true">Free math contests for grades 4 to 8</span><span class="typed-caret" aria-hidden="true"></span></p>
+        <div class="hero-chips" aria-hidden="true"><span class="hero-chip chip-teal">34 &times; 36 = 1224</span><span class="hero-chip chip-gold">2 3 5 7 11 13</span><span class="hero-chip chip-violet">&pi; &radic; &infin;</span></div>
         <p class="lede"><strong>15 questions. 30 minutes. Free for every student.</strong><br>Start between 2:00 PM and 4:00 PM CT on contest day.</p>
         <div class="hero-prize-heading">Prizes in each division</div>
         <div class="hero-prize-strip" aria-label="Contest prizes">
@@ -120,6 +122,7 @@
         <div class="sec-body">
           <p class="sec-sub" id="potw-teaser-text">Two new problems every Monday, one for each division. Division 1 is gentler, Division 2 is stretchier. A correct answer earns 10 XP.</p>
           <p class="muted small" id="potw-teaser-week"></p>
+          <div class="potw-preview division-1" id="potw-preview"><div class="potw-preview-toggle" role="group" aria-label="Preview division"><button type="button" class="potw-div-btn active" data-div="1">Division 1</button><button type="button" class="potw-div-btn" data-div="2">Division 2</button></div><p class="potw-preview-text" id="potw-preview-text">Division 1, grades 4 to 6: a gentler problem every Monday.</p><div class="xp-bar" aria-hidden="true"><span class="xp-bar-fill" id="potw-xp-fill"></span></div><p class="muted small">Correct answer: +10 XP</p></div>
           <p><a class="btn" href="/problem-of-the-week.html">Try this week&rsquo;s problem</a></p>
         </div>
       </div>
@@ -246,7 +249,7 @@
       </div>
     </section>
 
-    <section class="block" id="trick-of-the-week-home"><div class="wrap"><div class="sec-head"><h2 class="sec-title">Trick of the Week</h2></div><div class="sec-body"><p class="sec-sub">A new number sense trick every Saturday at 10:00 AM CT, starting Saturday, January 2, 2027. Build math speed and number sense for Primi Math and other timed competitions like AMC. Each trick has 10 short answer practice problems. Numerical answers only. Get 8 or more right to earn 10 XP.</p><p><a class="btn" href="/trick-of-the-week.html">See Trick of the Week</a></p></div></div></section>
+    <section class="block" id="trick-of-the-week-home"><div class="wrap"><div class="sec-head"><h2 class="sec-title">Trick of the Week</h2></div><div class="sec-body"><p class="sec-sub">A new number sense trick every Saturday at 10:00 AM CT, starting Saturday, January 2, 2027. Build math speed and number sense for Primi Math and other timed competitions like AMC. Each trick has 10 short answer practice problems. Numerical answers only. Get 8 or more right to earn 10 XP.</p><div class="trick-demo" id="trick-demo"><p class="trick-demo-line"><span id="trick-demo-typed">34 &times; 36</span><span class="typed-caret" aria-hidden="true"></span></p><p class="trick-demo-step" data-step>Ones: 4 &times; 6 = 24</p><p class="trick-demo-step" data-step>Tens: 3 &times; 4 = 12</p><p class="trick-demo-result">Answer: <strong id="trick-demo-answer">1224</strong></p><div class="xp-bar" aria-hidden="true"><span class="xp-bar-fill" id="trick-xp-fill"></span></div><p class="muted small">8 or more right: +10 XP</p><button type="button" class="btn ghost small" id="trick-demo-replay">Replay demo</button></div><p><a class="btn" href="/trick-of-the-week.html">See Trick of the Week</a></p></div></div></section>
 
     <!-- Topic trees -->
     <section class="block" id="topic-trees">
