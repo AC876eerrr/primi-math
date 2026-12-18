@@ -28,6 +28,7 @@ const db = require('./db');
 const schedule = require('./schedule');
 const articleOfWeek = require('./lib/article-of-week');
 const scoreReport = require('./lib/score-report');
+const { solutionDiagram } = require('./lib/geometry-diagram');
 const totp = require('./lib/totp');
 const usernameModeration = require('./lib/username-moderation');
 const scoring = require('./lib/scoring');
@@ -1961,6 +1962,8 @@ async function main() {
           prompt: p.prompt,
           options: JSON.parse(p.optionsJson),
           correctAnswer: p.correctAnswer,
+          working: p.working || '',
+          workingDiagram: solutionDiagram(p),
           diagram: p.diagram || '',
           yourAnswer: answers[String(p.problemNumber)] || null,
           scratch: scratch[String(p.problemNumber)] || null,
@@ -2002,7 +2005,7 @@ async function main() {
         yourAnswer,
         correctAnswer: p.correctAnswer,
         working: p.working || '',
-        workingDiagram: p.workingDiagram || '',
+        workingDiagram: solutionDiagram(p),
         diagram: p.diagram || '',
         topic: p.topic || '',
         hint: p.hint || '',
@@ -2539,7 +2542,7 @@ async function main() {
           options: JSON.parse(p.optionsJson),
           correctAnswer: p.correctAnswer,
           working: p.working || '',
-          workingDiagram: p.workingDiagram || '',
+          workingDiagram: solutionDiagram(p),
           diagram: p.diagram || '',
           topic: p.topic || '',
           hint: p.hint || '',
@@ -2598,6 +2601,7 @@ async function main() {
         // Solution only after submitting, so a returning student can
         // re-read it after a refresh.
         view.solution = problem.solution;
+        view.solutionDiagram = solutionDiagram(problem);
       }
     }
     return view;
@@ -2679,6 +2683,7 @@ async function main() {
           correct: existing.correct === 1,
           xpEarned: existing.xp_earned,
           solution: problem.solution,
+          solutionDiagram: solutionDiagram(problem),
         });
       }
       const correct = answer === problem.correct_answer;
@@ -2702,7 +2707,7 @@ async function main() {
         throw e;
       }
       const potw = await db.getUserPotwXp(req.user.username);
-      res.json({ ok: true, correct, xpEarned, totalXp: potw.totalXp, solution: problem.solution });
+      res.json({ ok: true, correct, xpEarned, totalXp: potw.totalXp, solution: problem.solution, solutionDiagram: solutionDiagram(problem) });
     })
   );
 
