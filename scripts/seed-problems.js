@@ -62,13 +62,19 @@ function validateProblemFile(data) {
       if (!p.prompt || typeof p.prompt !== 'string' || !p.prompt.trim()) {
         return { ok: false, error: `${division} problem ${num} has an empty prompt.` };
       }
-      if (!Array.isArray(p.options) || ![4,5].includes(p.options.length)) {
+      if (!Array.isArray(p.options) || [4,5].includes(p.options.length) === false) {
         return { ok: false, error: `${division} problem ${num} must have 4 or 5 options during transition, target 5 real options.` };
       }
       for (const o of p.options) {
         if (typeof o !== 'string' || !o.trim()) {
           return { ok: false, error: `${division} problem ${num} has an empty option.` };
         }
+      }
+      if (new Set(p.options.map((o) => String(o).trim())).size !== p.options.length) {
+        return { ok: false, error: `${division} problem ${num} has duplicate options.` };
+      }
+      if (typeof p.working !== 'string' || !p.working.trim()) {
+        return { ok: false, error: `${division} problem ${num} is missing a working.` };
       }
       if (!p.options.includes(p.correctAnswer)) {
         return { ok: false, error: `${division} problem ${num}: correctAnswer is not one of the options.` };

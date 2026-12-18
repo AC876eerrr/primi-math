@@ -39,7 +39,7 @@ function readCurrentVersion() {
   try {
     const raw = JSON.parse(fs.readFileSync(CURRENT_VERSION_FILE, 'utf8'));
     const v = String((raw && raw.version) || '').trim();
-    if (/^\d{4}-\d{2}$/.test(v)) return v;
+    if (/^\d{4}-\d{2}[a-z]?$/.test(v)) return v;
   } catch (_) { /* fall through to default */ }
   return DEFAULT_VERSION;
 }
@@ -94,7 +94,7 @@ function validateMockFile(data, version) {
       if (!p.prompt || typeof p.prompt !== 'string' || !p.prompt.trim()) {
         return { ok: false, error: `${division} test ${num} problem ${pn} has an empty prompt.` };
       }
-      if (!Array.isArray(p.options) || ![4,5].includes(p.options.length)) {
+      if (!Array.isArray(p.options) || (version === '2027-02b' ? p.options.length !== 5 : ![4,5].includes(p.options.length))) {
         return { ok: false, error: `${division} test ${num} problem ${pn} must have 4 or 5 options during transition, target 5 real options.` };
       }
       const optSet = new Set();
@@ -115,7 +115,7 @@ function validateMockFile(data, version) {
       }
       // 2027-02 only: every problem must carry a hint (one-line nudge,
       // never the answer) and a topic ("Bucket: Specific skill").
-      if (version === '2027-02') {
+      if (version === '2027-02' || version === '2027-02b') {
         if (typeof p.hint !== 'string' || !p.hint.trim()) {
           return { ok: false, error: `${division} test ${num} problem ${pn} is missing a hint.` };
         }
@@ -191,7 +191,7 @@ async function main() {
   let version = versionArg || null;
   if (!version && dirArg) {
     const base = path.basename(path.resolve(dirArg));
-    if (/^\d{4}-\d{2}$/.test(base)) version = base;
+    if (/^\d{4}-\d{2}[a-z]?$/.test(base)) version = base;
   }
   if (!version) version = readCurrentVersion();
   await db.ensureReady();
