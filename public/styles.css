@@ -485,6 +485,8 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 .review-working strong{color:var(--text)}
 .review-working-diagram{margin-top:10px}
 .review-working-diagram svg{display:block;max-width:100%;height:auto}
+.diagram-latex-label{display:flex;align-items:center;justify-content:center;width:100%;height:100%;white-space:nowrap;line-height:1;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.diagram-latex-label .katex{font-size:1em}
 .review-scratch{margin-top:12px}
 .review-scratch strong{color:var(--text)}
 .review-scratch img{display:block;width:100%;max-width:700px;background:#fff;border:1px solid var(--border);margin-top:6px}
@@ -1198,3 +1200,27 @@ body.anim-page main{animation:pageFade .22s ease-out}
 /* Number Theory drill symbol is p for prime, set like math italic
    so it never reads as a stray digit. */
 .drill-number-theory .drill-symbol{font-style:italic}
+
+/* Practice top: simple division topic tree diagrams. Root, four
+   subject branches, then one big link to the detailed tree. */
+.mini-tree-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}
+.mini-tree{--division:var(--division-1);--division-text:var(--division-1-text);border:2px solid color-mix(in srgb,var(--division) 55%,var(--border));border-radius:18px;padding:22px;background:linear-gradient(155deg,color-mix(in srgb,var(--division) 10%,transparent),transparent 55%),var(--panel);text-align:center}
+.mini-tree-division-2{--division:var(--division-2);--division-text:var(--division-2-text);border-radius:6px}
+.mini-tree-root{display:inline-flex;flex-direction:column;gap:2px;border:2px solid var(--division);border-radius:999px;padding:10px 28px;background:var(--panel-2);position:relative;z-index:1}
+.mini-tree-division-2 .mini-tree-root{border-radius:6px}
+.mini-tree-root strong{font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;color:var(--division-text);line-height:1.15}
+.mini-tree-root span{font-size:.92rem;font-weight:700;color:var(--muted)}
+.mini-tree-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;position:relative;margin-top:34px}
+.mini-tree-branches::before{content:"";position:absolute;left:25%;right:25%;top:-18px;border-top:3px solid color-mix(in srgb,var(--division) 65%,var(--border))}
+.mini-tree-branches::after{content:"";position:absolute;left:50%;top:-34px;height:16px;border-left:3px solid color-mix(in srgb,var(--division) 65%,var(--border))}
+.mini-branch{--subject:var(--division);--subject-text:var(--division-text);position:relative;border:2px solid color-mix(in srgb,var(--subject) 60%,var(--border));border-radius:14px;padding:14px 10px;background:linear-gradient(155deg,color-mix(in srgb,var(--subject) 13%,transparent),transparent 60%),var(--panel-2);font-weight:800;line-height:1.3;color:var(--text)}
+.mini-tree-division-2 .mini-branch{border-radius:6px}
+.mini-branch::before{content:"";position:absolute;left:50%;top:-18px;height:16px;border-left:3px solid color-mix(in srgb,var(--subject) 65%,var(--border))}
+.mini-branch-symbol{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.45rem;line-height:1.1;color:var(--subject-text);margin-bottom:4px}
+.mini-branch-prime{font-style:italic}
+.mini-tree-link{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;margin-top:20px;padding:14px 18px;border:2px solid var(--division);border-radius:999px;background:var(--division);color:#141414;font-size:1.08rem;font-weight:800;line-height:1.25;text-decoration:none}
+.mini-tree-division-2 .mini-tree-link{border-radius:6px;color:#FFFFFF}
+.mini-tree-link:hover{filter:brightness(1.08);color:#141414}
+.mini-tree-division-2 .mini-tree-link:hover{color:#FFFFFF}
+.mini-tree-link:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+@media(max-width:760px){.mini-tree-grid{grid-template-columns:1fr}.mini-tree{padding:18px 14px}.mini-branch{font-size:.95rem;padding:12px 7px}.mini-tree-link{font-size:1.02rem}}
