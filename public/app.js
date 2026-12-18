@@ -4172,10 +4172,10 @@ function potwCheer(problem) {
   if (problem.division === 'division-2') return 'A stretchier puzzle for this week. Stuck? Take a breath, sketch it out, and try one small step.';
   return 'Give it a go. Every try makes you sharper.';
 }
-function potwShowSolution(card, solution) {
+function potwShowSolution(card, solution, diagram) {
   const box = card.querySelector('.potw-solution');
   if (!box) return;
-  box.innerHTML = formatProblemHtml(solution, true);
+  box.innerHTML = formatProblemHtml(solution, true) + workingDiagramHtml(diagram || '');
   potwRenderMath(box);
 }
 
@@ -4305,7 +4305,7 @@ function potwBuildCard(problem, loggedIn) {
     st.correct = !!problem.correct;
     potwMarkOptions(card, st);
     potwShowResult(card, !!problem.correct, problem.correct ? 10 : 0, potwState.data ? potwState.data.totalXp : null);
-    if (problem.solution) potwShowSolution(card, problem.solution);
+    if (problem.solution) potwShowSolution(card, problem.solution, problem.solutionDiagram);
   }
   return card;
 }
@@ -4377,7 +4377,7 @@ async function potwSubmit(problemId) {
       st.correct = !!data.correct;
       potwMarkOptions(card, st);
       potwShowResult(card, !!data.correct, data.xpEarned, null);
-      if (data.solution) potwShowSolution(card, data.solution);
+      if (data.solution) potwShowSolution(card, data.solution, data.solutionDiagram);
       if (err) err.textContent = 'You already answered this week, so this answer was not counted again.';
       return;
     }
@@ -4391,7 +4391,7 @@ async function potwSubmit(problemId) {
     st.correct = !!data.correct;
     potwMarkOptions(card, st);
     potwShowResult(card, !!data.correct, data.xpEarned, data.totalXp);
-    if (data.solution) potwShowSolution(card, data.solution);
+    if (data.solution) potwShowSolution(card, data.solution, data.solutionDiagram);
     if (btn) btn.hidden = true;
     const xpLine = $('#potw-xp-line');
     if (xpLine && data.totalXp != null) xpLine.textContent = 'Your total XP: ' + data.totalXp;
