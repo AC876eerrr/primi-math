@@ -1,0 +1,1315 @@
+{
+  "division": "division-1",
+  "grades": [
+    4,
+    5,
+    6
+  ],
+  "tests": [
+    {
+      "testNumber": 11,
+      "title": "Division 1 Reserve Test 11",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "Starfish have 5 arms and octopuses have 8 arms. A tank holds 13 of these animals, with 80 arms in all. How many octopuses are in the tank?",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "correctAnswer": "5",
+          "working": "If all 13 were starfish there would be $13 \\times 5 = 65$ arms. Each octopus adds $8-5=3$ arms, and $80-65=15$, so there are $15 \\div 3 = 5$ octopuses.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Algebra",
+          "hint": "Start by imagining that every animal is a starfish."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "Ten frogs sit on a log. Every minute, 3 frogs jump off (or all of them, if fewer than 3 are left). Then, if any frogs are still on the log, 2 new frogs hop on. After how many minutes is the log empty for the first time?",
+          "options": [
+            "5",
+            "7",
+            "9",
+            "8",
+            "10"
+          ],
+          "correctAnswer": "8",
+          "working": "Each full minute changes the count by $-3+2=-1$, so the minutes start with $10,9,8,7,6,5,4,3$ frogs. In minute 8 the last 3 jump off, so the log is empty after 8 minutes.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Arithmetic",
+          "hint": "Track how the number of frogs changes during one full minute."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "How many days are there from February 10, 2026 to May 10, 2026?",
+          "options": [
+            "89",
+            "87",
+            "88",
+            "90",
+            "91"
+          ],
+          "correctAnswer": "89",
+          "working": "February 2026 has 28 days, March has 31 days, and April has 30 days. Moving from February 10 to May 10 adds $28+31+30=89$ days.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Arithmetic",
+          "hint": "Add the lengths of the months you pass through."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "Two numbers add up to 50, and one is 14 more than the other. What is the larger number?",
+          "options": [
+            "18",
+            "30",
+            "34",
+            "36",
+            "32"
+          ],
+          "correctAnswer": "32",
+          "working": "Removing the extra 14 leaves $50-14=36$ split equally, so the smaller number is $36 \\div 2 = 18$. The larger number is $18+14=32$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Algebra",
+          "hint": "First remove the extra 14 from the total."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "A square garden has an area of 81 square meters. A fence goes around it with a post at every corner and every 3 meters. How many posts are there?",
+          "options": [
+            "9",
+            "10",
+            "12",
+            "14",
+            "16"
+          ],
+          "correctAnswer": "12",
+          "working": "The side length is $\\sqrt{81}=9$ meters, so the perimeter is $4 \\times 9 = 36$ meters. Posts every 3 meters around a closed loop number $36 \\div 3 = 12$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Geometry",
+          "hint": "Find the side length of the square first."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "How many two-digit numbers are divisible by both 3 and 4?",
+          "options": [
+            "8",
+            "6",
+            "7",
+            "9",
+            "10"
+          ],
+          "correctAnswer": "8",
+          "working": "A number divisible by both 3 and 4 is divisible by 12. The two-digit multiples of 12 are $12,24,36,48,60,72,84,96$, which is 8 numbers.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Number Theory",
+          "hint": "Combine the two divisibility conditions into one."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "12 minutes is m/n of an hour, in lowest terms. Find m + n.",
+          "options": [
+            "5",
+            "7",
+            "12",
+            "6",
+            "17"
+          ],
+          "correctAnswer": "6",
+          "working": "There are 60 minutes in an hour, and $\\frac{12}{60}=\\frac{1}{5}$. Thus $m+n=1+5=6$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Fractions",
+          "hint": "Write 12 minutes as a fraction of 60 minutes."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "Stickers cost 25 cents each. What is the greatest number of stickers you can buy with $7.40?",
+          "options": [
+            "27",
+            "29",
+            "28",
+            "30",
+            "31"
+          ],
+          "correctAnswer": "29",
+          "working": "$7.40$ dollars is 740 cents. Since $740 \\div 25 = 29.6$, you can buy 29 whole stickers.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Arithmetic",
+          "hint": "Change the money into cents first."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "A tower is built from layers of cubes: 1 cube on top, then a 2-by-2 layer, then 3-by-3, then 4-by-4, then a 5-by-5 layer at the bottom. How many cubes are in the tower?",
+          "options": [
+            "45",
+            "50",
+            "60",
+            "65",
+            "55"
+          ],
+          "correctAnswer": "55",
+          "working": "The layers contain $1,4,9,16,25$ cubes. Their total is $1+4+9+16+25=55$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Arithmetic",
+          "hint": "Count the cubes in each square layer."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "A rectangle's length is 3 more than its width, and its area is 70. What is its perimeter?",
+          "options": [
+            "30",
+            "32",
+            "34",
+            "36",
+            "38"
+          ],
+          "correctAnswer": "34",
+          "working": "Two factors of 70 that differ by 3 are 7 and 10, so the rectangle is 7 by 10. Its perimeter is $2(7+10)=34$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Geometry",
+          "hint": "Look for two factors of 70 that differ by 3."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "A cheetah runs 30 meters every second. How many meters does it run in 1.5 minutes?",
+          "options": [
+            "450",
+            "2700",
+            "1800",
+            "2400",
+            "3000"
+          ],
+          "correctAnswer": "2700",
+          "working": "1.5 minutes is $1.5 \\times 60 = 90$ seconds. In that time the cheetah runs $90 \\times 30 = 2700$ meters.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Arithmetic",
+          "hint": "Change 1.5 minutes into seconds."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "In a line of kids, Ana is 7th from the front and 12th from the back. How many kids are in the line?",
+          "options": [
+            "18",
+            "16",
+            "17",
+            "19",
+            "20"
+          ],
+          "correctAnswer": "18",
+          "working": "There are 6 kids in front of Ana and 11 kids behind her. Including Ana gives $6+1+11=18$ kids.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Counting & Probability",
+          "hint": "Count the kids in front of Ana and behind her separately."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "Two consecutive whole numbers multiply to 552. What is their sum?",
+          "options": [
+            "45",
+            "46",
+            "48",
+            "49",
+            "47"
+          ],
+          "correctAnswer": "47",
+          "working": "Since $23 \\times 24 = 552$, the numbers are 23 and 24. Their sum is $23+24=47$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Number Theory",
+          "hint": "Estimate the size of each number using a nearby square."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "A letter of the alphabet is chosen at random. The probability that it appears in the word MATHCOUNTS is m/n in lowest terms. Find m + n.",
+          "options": [
+            "33",
+            "34",
+            "36",
+            "35",
+            "37"
+          ],
+          "correctAnswer": "35",
+          "working": "The distinct letters are M, A, T, H, C, O, U, N, and S, which is 9 letters out of 26. The probability is $\\frac{9}{26}$, so $m+n=9+26=35$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Counting & Probability",
+          "hint": "Count each different letter in the word only once."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "From the top corner of a triangle, 3 lines are drawn down to the bottom side, splitting the triangle into 4 thin triangles side by side. Then one straight line is drawn across the whole triangle, parallel to the bottom side. How many triangles of any size are in the figure?",
+          "options": [
+            "10",
+            "16",
+            "20",
+            "18",
+            "24"
+          ],
+          "correctAnswer": "20",
+          "working": "Every triangle has its top vertex at the top corner and uses two of the 5 lines from that corner, giving $\\binom{5}{2}=10$ choices. Its base can lie on the drawn cross line or on the bottom side, so there are $10 \\times 2 = 20$ triangles.",
+          "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%20width%3D%22400%22%20height%3D%22300%22%20role%3D%22img%22%20aria-label%3D%22Triangle%20split%20by%20three%20lines%20from%20the%20top%20corner%20and%20one%20line%20across%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22white%22%2F%3E%3Cg%20stroke%3D%22black%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%3E%3Cline%20x1%3D%22200%22%20y1%3D%2220%22%20x2%3D%2240%22%20y2%3D%22280%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%2220%22%20x2%3D%22120%22%20y2%3D%22280%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%2220%22%20x2%3D%22200%22%20y2%3D%22280%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%2220%22%20x2%3D%22280%22%20y2%3D%22280%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%2220%22%20x2%3D%22360%22%20y2%3D%22280%22%2F%3E%3Cline%20x1%3D%2240%22%20y1%3D%22280%22%20x2%3D%22360%22%20y2%3D%22280%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22150%22%20x2%3D%22280%22%20y2%3D%22150%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+          "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" width=\"400\" height=\"300\" role=\"img\" aria-label=\"Triangle split by three lines from the top corner and one line across\"><rect width=\"400\" height=\"300\" fill=\"white\"/><g stroke=\"black\" stroke-width=\"3\" stroke-linecap=\"round\"><line x1=\"200\" y1=\"20\" x2=\"40\" y2=\"280\"/><line x1=\"200\" y1=\"20\" x2=\"120\" y2=\"280\"/><line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"280\"/><line x1=\"200\" y1=\"20\" x2=\"280\" y2=\"280\"/><line x1=\"200\" y1=\"20\" x2=\"360\" y2=\"280\"/><line x1=\"40\" y1=\"280\" x2=\"360\" y2=\"280\"/><line x1=\"120\" y1=\"150\" x2=\"280\" y2=\"150\"/></g></svg>",
+          "topic": "Geometry",
+          "hint": "Choose which two lines from the top corner form the sides."
+        }
+      ]
+    },
+    {
+      "testNumber": 12,
+      "title": "Division 1 Reserve Test 12",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "A parking area holds 12 bikes and tricycles, with 29 wheels in all. How many tricycles are there?",
+          "options": [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          "correctAnswer": "5",
+          "working": "If all 12 were bikes there would be $12 \\times 2 = 24$ wheels. Each tricycle adds 1 wheel, and $29-24=5$, so there are 5 tricycles.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Algebra",
+          "hint": "Start by imagining that every vehicle is a bike."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "Popcorn comes in packs of 4 bags for $10 or packs of 10 bags for $22. What is the least number of dollars needed to buy at least 18 bags?",
+          "options": [
+            "42",
+            "40",
+            "44",
+            "46",
+            "50"
+          ],
+          "correctAnswer": "42",
+          "working": "One 10-pack and two 4-packs give exactly $10+4+4=18$ bags for $22+10+10=42$ dollars. Two 10-packs cost 44 dollars and five 4-packs cost 50 dollars, so 42 dollars is least.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Arithmetic",
+          "hint": "Try combinations of packs that reach at least 18 bags."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "What is 1 + 2 - 3 + 4 + 5 - 6 + 7 + 8 - 9 + ... + 28 + 29 - 30?",
+          "options": [
+            "105",
+            "120",
+            "150",
+            "165",
+            "135"
+          ],
+          "correctAnswer": "135",
+          "working": "Group in threes: $1+2-3=0$, $4+5-6=3$, and so on up to $28+29-30=27$. The sum is $0+3+6+\\cdots+27 = 135$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Arithmetic",
+          "hint": "Group the terms three at a time."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "An equilateral triangle has a perimeter of 42. How long is each side?",
+          "options": [
+            "12",
+            "14",
+            "13",
+            "15",
+            "21"
+          ],
+          "correctAnswer": "14",
+          "working": "An equilateral triangle has 3 equal sides, so each side is $42 \\div 3 = 14$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Geometry",
+          "hint": "Share the perimeter equally among the sides."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "A number is doubled, and then 6 is added. The result is 50. What was the number?",
+          "options": [
+            "18",
+            "20",
+            "24",
+            "22",
+            "28"
+          ],
+          "correctAnswer": "22",
+          "working": "Work backwards: subtract 6 to get $50-6=44$, then halve to get $44 \\div 2 = 22$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Algebra",
+          "hint": "Undo the steps in reverse order."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "How many odd numbers are between 100 and 200?",
+          "options": [
+            "49",
+            "51",
+            "99",
+            "50",
+            "100"
+          ],
+          "correctAnswer": "50",
+          "working": "The odd numbers are $101,103,\\ldots,199$. Their count is $\\frac{199-101}{2}+1 = 50$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Number Theory",
+          "hint": "List the first and last odd numbers in the range."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "A tic-tac-toe board is a 3-by-3 grid of small squares. How many squares of any size can you find on it?",
+          "options": [
+            "9",
+            "13",
+            "14",
+            "15",
+            "16"
+          ],
+          "correctAnswer": "14",
+          "working": "There are nine 1-by-1 squares, four 2-by-2 squares, and one 3-by-3 square. The total is $9+4+1=14$.",
+          "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20390%20300%22%20width%3D%22390%22%20height%3D%22300%22%20role%3D%22img%22%20aria-label%3D%223%20by%203%20tic-tac-toe%20grid%22%3E%3Crect%20width%3D%22390%22%20height%3D%22300%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%2215%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%2215%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%2215%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22105%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%22105%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%22105%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22195%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%22195%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%22195%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E",
+          "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 300\" width=\"390\" height=\"300\" role=\"img\" aria-label=\"3 by 3 tic-tac-toe grid\"><rect width=\"390\" height=\"300\" fill=\"white\"/><rect x=\"60\" y=\"15\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"150\" y=\"15\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"240\" y=\"15\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"60\" y=\"105\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"150\" y=\"105\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"240\" y=\"105\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"60\" y=\"195\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"150\" y=\"195\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"240\" y=\"195\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/></svg>",
+          "topic": "Geometry",
+          "hint": "Count squares of each possible size."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "Tim starts with $0 and saves $4 each week. Sara starts with $30 and saves $2 each week. After how many weeks will they have the same amount?",
+          "options": [
+            "15",
+            "10",
+            "12",
+            "20",
+            "30"
+          ],
+          "correctAnswer": "15",
+          "working": "Tim gains $4-2=2$ dollars per week on Sara, who starts 30 dollars ahead. He catches up after $30 \\div 2 = 15$ weeks.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Algebra",
+          "hint": "Find how much Tim gains on Sara each week."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "What is the sum of the digits of 2¹⁰?",
+          "options": [
+            "5",
+            "6",
+            "8",
+            "10",
+            "7"
+          ],
+          "correctAnswer": "7",
+          "working": "2¹⁰ is 1024. Its digit sum is $1+0+2+4=7$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Number Theory",
+          "hint": "Work out the power of two first."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "A recipe for 6 people uses 450 grams of flour. How many grams of flour are needed for 10 people?",
+          "options": [
+            "650",
+            "750",
+            "700",
+            "800",
+            "900"
+          ],
+          "correctAnswer": "750",
+          "working": "Each person needs $450 \\div 6 = 75$ grams. For 10 people this is $10 \\times 75 = 750$ grams.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Fractions",
+          "hint": "Find the flour needed for one person."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "Six equilateral triangles, each with perimeter 12, are put together to form a regular hexagon. What is the perimeter of the hexagon?",
+          "options": [
+            "18",
+            "36",
+            "48",
+            "72",
+            "24"
+          ],
+          "correctAnswer": "24",
+          "working": "Each triangle has side length $12 \\div 3 = 4$. The outside of the hexagon consists of 6 such sides, so its perimeter is $6 \\times 4 = 24$.",
+          "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%20width%3D%22400%22%20height%3D%22300%22%20role%3D%22img%22%20aria-label%3D%22Regular%20hexagon%20made%20of%20six%20equilateral%20triangles%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22white%22%2F%3E%3Cg%20stroke%3D%22black%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%3E%3Cpolygon%20points%3D%22200.0%2C20.0%20312.6%2C85.0%20312.6%2C215.0%20200.0%2C280.0%2087.4%2C215.0%2087.4%2C85.0%22%20fill%3D%22white%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%22150%22%20x2%3D%22200.0%22%20y2%3D%2220.0%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%22150%22%20x2%3D%22312.6%22%20y2%3D%2285.0%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%22150%22%20x2%3D%22312.6%22%20y2%3D%22215.0%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%22150%22%20x2%3D%22200.0%22%20y2%3D%22280.0%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%22150%22%20x2%3D%2287.4%22%20y2%3D%22215.0%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%22150%22%20x2%3D%2287.4%22%20y2%3D%2285.0%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+          "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" width=\"400\" height=\"300\" role=\"img\" aria-label=\"Regular hexagon made of six equilateral triangles\"><rect width=\"400\" height=\"300\" fill=\"white\"/><g stroke=\"black\" stroke-width=\"3\" stroke-linejoin=\"round\"><polygon points=\"200.0,20.0 312.6,85.0 312.6,215.0 200.0,280.0 87.4,215.0 87.4,85.0\" fill=\"white\"/><line x1=\"200\" y1=\"150\" x2=\"200.0\" y2=\"20.0\"/><line x1=\"200\" y1=\"150\" x2=\"312.6\" y2=\"85.0\"/><line x1=\"200\" y1=\"150\" x2=\"312.6\" y2=\"215.0\"/><line x1=\"200\" y1=\"150\" x2=\"200.0\" y2=\"280.0\"/><line x1=\"200\" y1=\"150\" x2=\"87.4\" y2=\"215.0\"/><line x1=\"200\" y1=\"150\" x2=\"87.4\" y2=\"85.0\"/></g></svg>",
+          "topic": "Geometry",
+          "hint": "Find one side of a triangle, then look at the outside edge."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "What is the largest prime number that divides 2026?",
+          "options": [
+            "506",
+            "673",
+            "1019",
+            "1013",
+            "2026"
+          ],
+          "correctAnswer": "1013",
+          "working": "$2026 = 2 \\times 1013$. The number 1013 has no prime factor up to 31, and $32 \\times 32 = 1024$ is greater than 1013, so 1013 is prime and is the largest prime divisor.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Number Theory",
+          "hint": "Start by factoring out small primes."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "In a class vote, 3/8 of the students chose pizza, 1/4 chose tacos, and the other 15 students chose burgers. How many students voted?",
+          "options": [
+            "32",
+            "40",
+            "36",
+            "45",
+            "48"
+          ],
+          "correctAnswer": "40",
+          "working": "Pizza and tacos together are $\\frac{3}{8}+\\frac{1}{4}=\\frac{5}{8}$ of the class, so burgers are $\\frac{3}{8}$ of the class. Since $\\frac{3}{8}$ of the class is 15 students, the class has $15 \\div 3 \\times 8 = 40$ students.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Fractions",
+          "hint": "Find what fraction of the class chose burgers."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "Two dice are rolled. The probability that the two numbers differ by exactly 2 is m/n in lowest terms. Find m + n.",
+          "options": [
+            "9",
+            "10",
+            "11",
+            "12",
+            "13"
+          ],
+          "correctAnswer": "11",
+          "working": "The favorable pairs are $(1,3),(2,4),(3,5),(4,6)$ and their reverses, for 8 outcomes out of 36. Since $\\frac{8}{36}=\\frac{2}{9}$, we get $m+n=2+9=11$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Counting & Probability",
+          "hint": "List the pairs whose numbers differ by 2."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "How many whole numbers from 1 to 200 are divisible by 4 or by 6, but not by both?",
+          "options": [
+            "51",
+            "49",
+            "50",
+            "52",
+            "67"
+          ],
+          "correctAnswer": "51",
+          "working": "There are 50 multiples of 4, 33 multiples of 6, and 16 multiples of both. Exactly one condition holds for $(50-16)+(33-16)=51$ numbers.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Number Theory",
+          "hint": "Count multiples of 4, multiples of 6, and multiples of both."
+        }
+      ]
+    },
+    {
+      "testNumber": 13,
+      "title": "Division 1 Reserve Test 13",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "A hive has 120 bees. One-quarter of them fly out to collect nectar. Then one-third of the bees still in the hive fly out too. How many bees are left in the hive?",
+          "options": [
+            "40",
+            "50",
+            "70",
+            "60",
+            "80"
+          ],
+          "correctAnswer": "60",
+          "working": "One-quarter of 120 is 30, leaving 90 bees. One-third of 90 is 30, so $90-30=60$ bees are left.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Fractions",
+          "hint": "Work out how many bees remain after the first group leaves."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "A 36-meter rope is cut into 3 pieces. The second piece is twice as long as the first, and the third is 6 meters longer than the second. How long is the longest piece?",
+          "options": [
+            "12",
+            "15",
+            "16",
+            "20",
+            "18"
+          ],
+          "correctAnswer": "18",
+          "working": "Call the first piece $a$ meters. Then $a+2a+(2a+6)=36$, so $5a=30$ and $a=6$. The pieces are 6, 12, and 18 meters, so the longest is 18 meters.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Algebra",
+          "hint": "Name the shortest piece and write the others using it."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "What is the sum of all prime numbers between 80 and 100?",
+          "options": [
+            "249",
+            "269",
+            "259",
+            "271",
+            "281"
+          ],
+          "correctAnswer": "269",
+          "working": "The primes between 80 and 100 are 83, 89, and 97. Their sum is $83+89+97=269$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Number Theory",
+          "hint": "Check each odd number in the range for small factors."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "A watch shows 10:50. How many minutes until it shows 1:15?",
+          "options": [
+            "145",
+            "125",
+            "135",
+            "155",
+            "165"
+          ],
+          "correctAnswer": "145",
+          "working": "From 10:50 to 12:50 is 120 minutes. From 12:50 to 1:15 is 25 more minutes, for a total of $120+25=145$ minutes.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Arithmetic",
+          "hint": "Split the time at a whole hour that is easy to reach."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "How many 1-cm cubes fit exactly inside a box that is 4 cm by 5 cm by 6 cm?",
+          "options": [
+            "60",
+            "100",
+            "120",
+            "110",
+            "130"
+          ],
+          "correctAnswer": "120",
+          "working": "The box holds $4 \\times 5 \\times 6 = 120$ unit cubes.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Geometry",
+          "hint": "Multiply the three side lengths."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "In a race, Zoe finished ahead of 7 runners and behind 5 runners. How many runners were in the race?",
+          "options": [
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "correctAnswer": "13",
+          "working": "There are 5 runners ahead of Zoe, Zoe herself, and 7 runners behind her. The total is $5+1+7=13$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Counting & Probability",
+          "hint": "Remember to count Zoe herself."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "How many two-digit numbers have digits that multiply to 12?",
+          "options": [
+            "3",
+            "5",
+            "6",
+            "4",
+            "8"
+          ],
+          "correctAnswer": "4",
+          "working": "The digit pairs are $2 \\times 6$ and $3 \\times 4$, and each pair can be ordered two ways. The numbers are 26, 62, 34, and 43, so there are 4.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Number Theory",
+          "hint": "Find pairs of digits whose product is 12."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "A rectangle is 3 times as long as it is wide and has area 48. What is its perimeter?",
+          "options": [
+            "24",
+            "28",
+            "36",
+            "40",
+            "32"
+          ],
+          "correctAnswer": "32",
+          "working": "If the width is $w$, then $3w \\times w = 48$, so $w \\times w = 16$ and $w=4$. The length is 12, and the perimeter is $2(4+12)=32$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Geometry",
+          "hint": "Write the length in terms of the width."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "The average of 6, 8, 10 and x is 9. What is x?",
+          "options": [
+            "12",
+            "10",
+            "11",
+            "13",
+            "14"
+          ],
+          "correctAnswer": "12",
+          "working": "Four numbers with average 9 add to $4 \\times 9 = 36$. Since $6+8+10=24$, we need $x=36-24=12$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Algebra",
+          "hint": "Turn the average into a total."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "How many days are there in the years 2024, 2025 and 2026 together? (2024 is a leap year.)",
+          "options": [
+            "1086",
+            "1096",
+            "1095",
+            "1097",
+            "1106"
+          ],
+          "correctAnswer": "1096",
+          "working": "The years have 366, 365, and 365 days. Together they have $366+365+365=1096$ days.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Arithmetic",
+          "hint": "Write down the number of days in each year."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "The four-digit number 53A2 is divisible by 9, where A is a digit. What is A?",
+          "options": [
+            "5",
+            "8",
+            "6",
+            "7",
+            "9"
+          ],
+          "correctAnswer": "8",
+          "working": "A number divisible by 9 has digit sum divisible by 9. Here the digit sum is $5+3+A+2=10+A$, so $A=8$ makes the sum 18.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Number Theory",
+          "hint": "Use the digit sum test for divisibility by 9."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "A five-sided polygon has angles of 100°, 110°, 120°, 90° and x°. What is x?",
+          "options": [
+            "100",
+            "110",
+            "120",
+            "130",
+            "140"
+          ],
+          "correctAnswer": "120",
+          "working": "The inside angles of a pentagon add to $540$ degrees. The known angles add to $100+110+120+90=420$ degrees, so $x=540-420=120$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Geometry",
+          "hint": "Recall the total of the inside angles of a pentagon."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "You have six sticks of lengths 1, 2, 3, 4, 5 and 6. In how many ways can you pick three sticks that form a triangle?",
+          "options": [
+            "7",
+            "6",
+            "8",
+            "9",
+            "10"
+          ],
+          "correctAnswer": "7",
+          "working": "The two shorter sticks must add to more than the longest. Checking by longest stick gives the sets $2,3,4$; $2,4,5$; $2,5,6$; $3,4,5$; $3,4,6$; $3,5,6$; and $4,5,6$, which is 7 ways.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Counting & Probability",
+          "hint": "Use the rule that two shorter sides must beat the longest side."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "A three-digit number is chosen at random. The probability that all three digits are the same is m/n in lowest terms. Find m + n.",
+          "options": [
+            "99",
+            "100",
+            "102",
+            "111",
+            "101"
+          ],
+          "correctAnswer": "101",
+          "working": "There are 9 such numbers, from 111 to 999, out of 900 three-digit numbers. Since $\\frac{9}{900}=\\frac{1}{100}$, we get $m+n=1+100=101$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Counting & Probability",
+          "hint": "Count the three-digit numbers with all digits equal."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "In how many ways can you make 30 cents using pennies, nickels, dimes and quarters?",
+          "options": [
+            "16",
+            "17",
+            "19",
+            "18",
+            "20"
+          ],
+          "correctAnswer": "18",
+          "working": "With a quarter, the remaining 5 cents can be a nickel or 5 pennies, giving 2 ways. Without a quarter, using 0, 1, 2, or 3 dimes leaves amounts that can be filled with nickels and pennies in 7, 5, 3, and 1 ways. The total is $2+7+5+3+1=18$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Counting & Probability",
+          "hint": "Split into cases based on whether a quarter is used."
+        }
+      ]
+    },
+    {
+      "testNumber": 14,
+      "title": "Division 1 Reserve Test 14",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "An aquarium has octopuses with 8 arms each and starfish with 5 arms each. There are 15 animals and 102 arms. How many octopuses are there?",
+          "options": [
+            "7",
+            "8",
+            "10",
+            "11",
+            "9"
+          ],
+          "correctAnswer": "9",
+          "working": "If all 15 were starfish there would be $15 \\times 5 = 75$ arms. Each octopus adds 3 arms, and $102-75=27$, so there are $27 \\div 3 = 9$ octopuses.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Algebra",
+          "hint": "Start by imagining that every animal is a starfish."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "Two movies, each 1 hour and 50 minutes long, play back to back with a 15-minute break between them. The first starts at 6:45 in the evening. How many minutes after 10:00 does the second one end?",
+          "options": [
+            "30",
+            "35",
+            "40",
+            "45",
+            "50"
+          ],
+          "correctAnswer": "40",
+          "working": "The total time is $110+15+110=235$ minutes, which is 3 hours and 55 minutes. Starting at 6:45 gives an ending time of 10:40, which is 40 minutes after 10:00.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Arithmetic",
+          "hint": "Add the two movie lengths and the break."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "Start with 500. One round means: halve the number, then subtract 30. What number do you have after 3 rounds?",
+          "options": [
+            "5",
+            "15",
+            "20",
+            "10",
+            "25"
+          ],
+          "correctAnswer": "10",
+          "working": "Round 1 gives $250-30=220$. Round 2 gives $110-30=80$. Round 3 gives $40-30=10$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Arithmetic",
+          "hint": "Apply the two steps one round at a time."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "Gumballs cost 25 cents for 3. How many cents do 24 gumballs cost?",
+          "options": [
+            "175",
+            "200",
+            "180",
+            "225",
+            "240"
+          ],
+          "correctAnswer": "200",
+          "working": "24 gumballs make $24 \\div 3 = 8$ groups of 3. They cost $8 \\times 25 = 200$ cents.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Arithmetic",
+          "hint": "Count how many groups of 3 are in 24."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "How many sides do 4 hexagons and 3 pentagons have altogether?",
+          "options": [
+            "39",
+            "36",
+            "38",
+            "40",
+            "42"
+          ],
+          "correctAnswer": "39",
+          "working": "The hexagons have $4 \\times 6 = 24$ sides and the pentagons have $3 \\times 5 = 15$ sides. Together they have $24+15=39$ sides.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Geometry",
+          "hint": "Count the sides of the hexagons and pentagons separately."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "What is the smallest positive whole number divisible by 2, 3, 4, 5 and 6?",
+          "options": [
+            "60",
+            "24",
+            "30",
+            "90",
+            "120"
+          ],
+          "correctAnswer": "60",
+          "working": "The number must include factors 4, 3, and 5, giving $4 \\times 3 \\times 5 = 60$. This is also divisible by 2 and by 6, and no smaller positive number works.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Number Theory",
+          "hint": "Look for the factors that must all be present."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "How many two-digit numbers are perfect squares?",
+          "options": [
+            "5",
+            "7",
+            "8",
+            "9",
+            "6"
+          ],
+          "correctAnswer": "6",
+          "working": "The two-digit perfect squares are $16,25,36,49,64,81$. There are 6 of them.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Number Theory",
+          "hint": "List squares starting from the smallest two-digit one."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "A rectangle has whole-number sides and perimeter 26. What is the largest area it can have?",
+          "options": [
+            "36",
+            "40",
+            "42",
+            "44",
+            "48"
+          ],
+          "correctAnswer": "42",
+          "working": "Length plus width is $26 \\div 2 = 13$. The closest whole numbers adding to 13 are 6 and 7, giving area $6 \\times 7 = 42$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Geometry",
+          "hint": "Find what the length and width add to."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "A magic bean plant doubles its height every day. On day 10 it is 64 cm tall. How tall was it on day 7, in cm?",
+          "options": [
+            "6",
+            "8",
+            "10",
+            "12",
+            "16"
+          ],
+          "correctAnswer": "8",
+          "working": "Going backward one day halves the height. From day 10 back to day 7 gives $64, then 32, then 16, then 8$, so it was 8 cm tall.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Algebra",
+          "hint": "Work backward from day 10, halving each day."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "Add up all the inside angles of two triangles and one square. What is the total, in degrees?",
+          "options": [
+            "540",
+            "630",
+            "810",
+            "720",
+            "900"
+          ],
+          "correctAnswer": "720",
+          "working": "Each triangle contributes 180 degrees and the square contributes 360 degrees. The total is $180+180+360=720$ degrees.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Geometry",
+          "hint": "Recall the angle total for a triangle and for a square."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "At a shelter, the ratio of cats to dogs is 4 to 7. There are 33 animals in all. How many are dogs?",
+          "options": [
+            "18",
+            "20",
+            "22",
+            "21",
+            "24"
+          ],
+          "correctAnswer": "21",
+          "working": "The ratio has $4+7=11$ equal parts, and $33 \\div 11 = 3$ animals per part. Dogs make up 7 parts, so there are $7 \\times 3 = 21$ dogs.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Fractions",
+          "hint": "Split the animals into equal ratio parts."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "What is the remainder when 2026 is divided by 9?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "8"
+          ],
+          "correctAnswer": "1",
+          "working": "A number leaves the same remainder on division by 9 as its digit sum. The digit sum is $2+0+2+6=10$, which leaves remainder 1.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Number Theory",
+          "hint": "Use the digit sum to find the remainder."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "A 4-by-4-by-4 cube made of 64 small cubes is painted on the outside. How many small cubes have no paint at all?",
+          "options": [
+            "6",
+            "12",
+            "16",
+            "27",
+            "8"
+          ],
+          "correctAnswer": "8",
+          "working": "Removing the painted outer layer leaves a $2$-by-$2$-by-$2$ block inside. That block has $2 \\times 2 \\times 2 = 8$ small cubes.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Geometry",
+          "hint": "Picture the unpainted block hidden inside."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "A spinner with the numbers 1 to 8, all equally likely, is spun twice. The probability that the product of the two numbers is odd is m/n in lowest terms. Find m + n.",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "7",
+            "9"
+          ],
+          "correctAnswer": "5",
+          "working": "The product is odd only when both numbers are odd. That probability is $\\frac{4}{8} \\times \\frac{4}{8} = \\frac{1}{4}$, so $m+n=1+4=5$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Counting & Probability",
+          "hint": "Think about when a product of two numbers is odd."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "How many three-digit numbers have digits that add up to 10?",
+          "options": [
+            "45",
+            "50",
+            "54",
+            "55",
+            "60"
+          ],
+          "correctAnswer": "54",
+          "working": "If the first digit is $a$, the last two digits must add to $10-a$, which can happen in $11-a$ ways for $a$ from 1 to 9. The total is $10+9+\\cdots+2 = 54$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Counting & Probability",
+          "hint": "Fix the first digit, then count choices for the last two."
+        }
+      ]
+    },
+    {
+      "testNumber": 15,
+      "title": "Division 1 Reserve Test 15",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "A cave holds dragons, each with 3 heads and 4 legs, and knights, each with 1 head and 2 legs. Together they have 30 heads and 50 legs. How many dragons are there?",
+          "options": [
+            "5",
+            "4",
+            "6",
+            "7",
+            "8"
+          ],
+          "correctAnswer": "5",
+          "working": "If there are $d$ dragons, the knights have $30-3d$ heads, so there are $30-3d$ knights. Counting legs gives $4d+2(30-3d)=50$, so $60-2d=50$ and $d=5$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Algebra",
+          "hint": "Let a letter stand for the number of dragons."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "A robot walks 5 steps forward and then 2 steps back, over and over. Each forward-then-back is one round. In which round does the robot first reach a spot 30 steps forward of its start?",
+          "options": [
+            "8",
+            "9",
+            "11",
+            "12",
+            "10"
+          ],
+          "correctAnswer": "10",
+          "working": "Each full round moves the robot $5-2=3$ steps forward. After 8 rounds it is at 24 and reaches only 29 during round 9. After 9 rounds it is at 27, and during round 10 it walks forward to 32, passing 30.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Arithmetic",
+          "hint": "Track the position after each full round, then check the forward walk."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "A wizard gives 1/5 of her potions to the elves, then 1/4 of the potions left to the gnomes, then 1/3 of the potions left after that to the trolls. She keeps the last 24 potions. How many potions did she start with?",
+          "options": [
+            "48",
+            "72",
+            "60",
+            "80",
+            "96"
+          ],
+          "correctAnswer": "60",
+          "working": "She keeps $\\frac{4}{5} \\times \\frac{3}{4} \\times \\frac{2}{3} = \\frac{2}{5}$ of her potions. Since $\\frac{2}{5}$ of the starting number is 24, she started with $24 \\div 2 \\times 5 = 60$ potions.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Fractions",
+          "hint": "Find what fraction of the potions she keeps."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "What is the smallest three-digit number whose digits add up to 20?",
+          "options": [
+            "199",
+            "289",
+            "298",
+            "299",
+            "389"
+          ],
+          "correctAnswer": "299",
+          "working": "The last two digits add to at most 18, so the first digit is at least 2. Using first digit 2 leaves 18 for the last two digits, giving $299$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Number Theory",
+          "hint": "Make the first digit as small as possible."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "How many minutes are in 3 and a half hours?",
+          "options": [
+            "180",
+            "210",
+            "200",
+            "220",
+            "240"
+          ],
+          "correctAnswer": "210",
+          "working": "Each hour has 60 minutes, so 3.5 hours has $3.5 \\times 60 = 210$ minutes.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Arithmetic",
+          "hint": "Multiply the hours by 60."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "A hockey team played 24 games with no ties. It won 3 times as many games as it lost. How many games did it win?",
+          "options": [
+            "12",
+            "18",
+            "16",
+            "20",
+            "21"
+          ],
+          "correctAnswer": "18",
+          "working": "Wins and losses form $3+1=4$ equal parts of 24 games, so each part is 6 games. Wins are 3 parts, giving $3 \\times 6 = 18$ wins.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Algebra",
+          "hint": "Split the games into equal parts using the ratio."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "A square has a diagonal of length 10. What is its area?",
+          "options": [
+            "50",
+            "25",
+            "40",
+            "60",
+            "100"
+          ],
+          "correctAnswer": "50",
+          "working": "The area of a square is half the square of its diagonal. Here that is $\\frac{10 \\times 10}{2} = 50$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Geometry",
+          "hint": "Relate the area of a square to its diagonal."
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "How many even numbers from 1 to 99 are divisible by 3?",
+          "options": [
+            "15",
+            "17",
+            "18",
+            "16",
+            "33"
+          ],
+          "correctAnswer": "16",
+          "working": "Even multiples of 3 are multiples of 6. They are $6,12,\\ldots,96$, and their count is $96 \\div 6 = 16$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Number Theory",
+          "hint": "Combine even with divisible by 3."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "Trains leave every 25 minutes, starting at 6:00 in the morning. How many trains leave from 6:00 up to and including 10:00?",
+          "options": [
+            "8",
+            "9",
+            "11",
+            "12",
+            "10"
+          ],
+          "correctAnswer": "10",
+          "working": "From 6:00 to 10:00 is 240 minutes. Trains leave at 0, 25, 50, and so on up to 225 minutes after 6:00, which is $10$ trains.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Arithmetic",
+          "hint": "Measure the time span in minutes."
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "Five friends have an average height of 140 cm. When the tallest leaves, the other four average 136 cm. How tall is the tallest, in cm?",
+          "options": [
+            "144",
+            "150",
+            "156",
+            "152",
+            "160"
+          ],
+          "correctAnswer": "156",
+          "working": "All five heights add to $5 \\times 140 = 700$ cm. The other four add to $4 \\times 136 = 544$ cm. The tallest is $700-544=156$ cm tall.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Algebra",
+          "hint": "Turn each average into a total height."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "How many three-digit numbers are multiples of 25?",
+          "options": [
+            "32",
+            "35",
+            "36",
+            "37",
+            "40"
+          ],
+          "correctAnswer": "36",
+          "working": "They run from 100 to 975 in steps of 25. Their count is $\\frac{975-100}{25}+1 = 36$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Number Theory",
+          "hint": "Find the first and last three-digit multiples of 25."
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "A square is split into a 3-by-3 grid of equal small squares. The 4 corner squares and the center square are shaded. The shaded fraction is m/n in lowest terms. Find m + n.",
+          "options": [
+            "12",
+            "14",
+            "13",
+            "15",
+            "16"
+          ],
+          "correctAnswer": "14",
+          "working": "There are $4+1=5$ shaded squares out of 9 small squares. The shaded fraction is $\\frac{5}{9}$, so $m+n=5+9=14$.",
+          "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20390%20300%22%20width%3D%22390%22%20height%3D%22300%22%20role%3D%22img%22%20aria-label%3D%223%20by%203%20grid%20with%20corner%20and%20center%20squares%20shaded%22%3E%3Crect%20width%3D%22390%22%20height%3D%22300%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%2215%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%2215%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%2215%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22105%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%22105%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%22105%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22195%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%22195%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%22195%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E",
+          "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 300\" width=\"390\" height=\"300\" role=\"img\" aria-label=\"3 by 3 grid with corner and center squares shaded\"><rect width=\"390\" height=\"300\" fill=\"white\"/><rect x=\"60\" y=\"15\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"150\" y=\"15\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"240\" y=\"15\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"60\" y=\"105\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"150\" y=\"105\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"240\" y=\"105\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"60\" y=\"195\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"150\" y=\"195\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"240\" y=\"195\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/></svg>",
+          "topic": "Geometry",
+          "hint": "Count the shaded small squares out of all small squares."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "A diagonal of a cube joins two corners that are not on the same edge. How many diagonals does a cube have?",
+          "options": [
+            "12",
+            "14",
+            "18",
+            "20",
+            "16"
+          ],
+          "correctAnswer": "16",
+          "working": "Each of the 6 faces has 2 diagonals, giving $6 \\times 2 = 12$ face diagonals. There are also 4 diagonals through the middle of the cube, for a total of $12+4=16$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Geometry",
+          "hint": "Count face diagonals and space diagonals separately."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "A whole number from 1 to 50 is chosen at random. The probability that it has at least one digit that is 1 or 2 is m/n in lowest terms. Find m + n.",
+          "options": [
+            "38",
+            "36",
+            "37",
+            "39",
+            "40"
+          ],
+          "correctAnswer": "38",
+          "working": "Numbers containing a 1 are $1$, $10$ to $19$, $21$, $31$, and $41$, which is 14 numbers. Numbers containing a 2 but no 1 are $2$, $20$, $22$ to $29$, $32$, and $42$, which is 12 numbers. That is 26 of 50, or $\\frac{13}{25}$, so $m+n=13+25=38$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Counting & Probability",
+          "hint": "Count numbers with a 1 first, then add numbers with a 2 and no 1."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "When the cookies in a jar are shared equally among 3 kids, 1 is left over. Among 4 kids, 2 are left over. Among 5 kids, 3 are left over. There are fewer than 100 cookies. What is the largest possible number of cookies?",
+          "options": [
+            "53",
+            "63",
+            "88",
+            "58",
+            "98"
+          ],
+          "correctAnswer": "58",
+          "working": "In each case the number of cookies is 2 short of another full share, so the number plus 2 is a multiple of 3, 4, and 5, hence a multiple of 60. Below 100 cookies, the largest choice is $60-2=58$.",
+          "diagram": "",
+          "workingDiagram": "",
+          "topic": "Number Theory",
+          "hint": "Notice how far each remainder is from a full share."
+        }
+      ]
+    }
+  ]
+}
