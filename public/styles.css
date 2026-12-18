@@ -1224,3 +1224,16 @@ body.anim-page main{animation:pageFade .22s ease-out}
 .mini-tree-division-2 .mini-tree-link:hover{color:#FFFFFF}
 .mini-tree-link:focus-visible{outline:3px solid var(--text);outline-offset:3px}
 @media(max-width:760px){.mini-tree-grid{grid-template-columns:1fr}.mini-tree{padding:18px 14px}.mini-branch{font-size:.95rem;padding:12px 7px}.mini-tree-link{font-size:1.02rem}}
+
+/* SPECIAL free mock banner + visible homepage sponsors (Dec 17, 2026) */
+.special-mock-banner{max-width:1060px;margin:18px auto 0;padding:16px 20px;text-align:center;font-size:1.05rem;line-height:1.55;background:linear-gradient(135deg,rgba(255,216,77,.20),rgba(168,85,247,.18));border:2px solid rgba(255,216,77,.65);border-radius:16px;color:var(--text)}
+.special-mock-banner strong{font-weight:800}
+.special-mock-banner a{font-weight:800;color:var(--lime-text);white-space:nowrap}
+.sponsor-strip{border-top:1px solid var(--border)}
+.sponsor-strip-label{font-size:.9rem;color:var(--text)}
+.sponsor-logo{display:block;max-width:100%;object-fit:contain}
+.sponsor-logo-large{height:64px}
+.sponsor-logo-small{height:40px}
+.sponsor-logo-small .sponsor-logo-icon{height:40px}
+.sponsor-logo-small .sponsor-logo-wordmark{height:27px}
+@media(max-width:520px){.special-mock-banner{margin:14px 14px 0;font-size:1rem}.special-mock-banner a{white-space:normal}.sponsor-logo-large{height:52px}.sponsor-logo-small{height:34px}.sponsor-logo-small .sponsor-logo-icon{height:34px}.sponsor-logo-small .sponsor-logo-wordmark{height:23px}}

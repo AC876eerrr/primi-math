@@ -1316,7 +1316,7 @@ function readRootAt(s, i) {
     radicand = s.slice(j + 1, k);
     j = k + 1;
   } else {
-    const m = /^[0-9]+(?:\.[0-9]+)?|^[A-Za-zπ∞]/.exec(s.slice(j));
+    const m = /^[0-9]+(?:\.[0-9]+)?|^[A-Za-zπ∞][₀₁₂₃₄₅₆₇₈₉ₙₖ]*/.exec(s.slice(j));
     if (!m) return null;
     radicand = m[0];
     j += m[0].length;
@@ -1330,6 +1330,12 @@ function mathifySegment(seg) {
   let i = 0;
   while (i < seg.length) {
     const c = seg[i];
+    const subM = /^(log|\d+|[A-Za-z])_(\{[^}]+\}|[A-Za-z0-9]+)/.exec(seg.slice(i));
+    if (subM && !/[A-Za-z0-9_]/.test(seg[i - 1] || '')) {
+      const base = subM[1] === 'log' ? '\\log' : subM[1];
+      const sub = subM[2].startsWith('{') ? subM[2] : '{' + subM[2] + '}';
+      out += '$' + base + '_' + sub + '$'; i += subM[0].length; continue;
+    }
     if (c === '√' || c === '∛' || (seg.startsWith('sqrt', i) && !/[A-Za-z]/.test(seg[i - 1] || ''))) {
       const root = readRootAt(seg, i);
       if (root) { out += '$' + root.latex + '$'; i = root.end; continue; }
@@ -1345,7 +1351,7 @@ function mathifySegment(seg) {
    stored markup like <b> in solutions is kept instead of escaped. */
 function mathifyHtml(text, allowHtml) {
   const raw = String(text == null ? '' : text);
-  const parts = raw.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]*?\$)/g);
+  const parts = raw.split(/(\$\$[\s\S]*?\$\$|\$(?![0-9])[^$\n]*?\$)/g);
   return parts.map((part) => {
     if (part.startsWith('$')) return allowHtml ? part : esc(part);
     return mathifySegment(allowHtml ? part : esc(part));
@@ -1452,14 +1458,14 @@ function diagramLabelLatex(raw) {
   out = out.replace(/′/g, "'").replace(/−/g, '-');
   out = out.replace(/\bangle\s+/gi, '\\angle ');
   out = out.replace(/\bminus\b/gi, '-');
-  out = out.replace(/(\d)\s*(cm|mm|km|m)\b/g, '$1\\ \\text{$2}');
+  out = out.replace(/(\d)\s*(cm|mm|km|m)\b/g, (m,d,u) => d + '\\ \\text{' + u + '}');
   out = out.replace(/(\\[a-zA-Z]+)|([A-Za-z]+)/g, (m, cmd, word) => {
     if (cmd) return cmd;
     if (/^[A-Z]+$/.test(word) || word.length === 1) return word;
-    if (/^(?:ab|xy|rs|st)$/.test(word)) return word;
+    if (/^(?:ab|xy|rs|st|cm|mm|km)$/.test(word)) return word;
     return '\\text{' + word + '}';
   });
-  out = out.replace(/\\text\{([^}]*)\} /g, '\\text{$1 }').replace(/ \\text\{/g, '\\ \\text{');
+  out = out.replace(/\\text\{([^}]*)\} /g, '\\text{$1 }').replace(/(?<!\\) \\text\{/g, '\\ \\text{');
   return out;
 }
 
