@@ -1,0 +1,2620 @@
+{
+ "division": "division-1",
+ "grades": [
+  4,
+  5,
+  6
+ ],
+ "tests": [
+  {
+   "testNumber": 1,
+   "title": "Division 1 Mock Test 1",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "Movie night. A movie theater has 12 rows with 15 seats in each row. Two-thirds of the seats are full when the movie starts. Then 17 more people arrive and sit down. How many seats are still empty?",
+     "options": [
+      "40",
+      "46",
+      "43",
+      "60",
+      "137"
+     ],
+     "correctAnswer": "43",
+     "working": "There are $12 \\times 15 = 180$ seats. Two-thirds of 180 is 120, and 17 more people make 137 filled seats. So $180 - 137 = 43$ seats are still empty.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: fractions of a total",
+     "hint": "First find the total number of seats in the theater."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Bookworm week. Maya reads 14 pages every weekday (Monday to Friday) and twice as many pages on each weekend day. She starts a 400-page book on a Monday, which is day 1. On which day does she finish the book?",
+     "options": [
+      "23",
+      "21",
+      "22",
+      "24",
+      "25"
+     ],
+     "correctAnswer": "23",
+     "working": "In one week Maya reads $5 \\times 14 + 2 \\times 28 = 70 + 56 = 126$ pages. In 3 weeks she reads $3 \\times 126 = 378$ pages, leaving 22 pages. Day 22 is a Monday and adds 14 pages, reaching 392, and day 23 adds 14 more, passing 400. She finishes on day 23.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: weekly rates",
+     "hint": "Work out how many pages she reads in one full week."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "Bouncy robot. A robot writes 50. Then it adds 7, subtracts 3, adds 7, subtracts 3, and so on, writing each new number: 50, 57, 54, 61, 58, ... What is the first number the robot writes that is greater than 100?",
+     "options": [
+      "98",
+      "102",
+      "104",
+      "105",
+      "101"
+     ],
+     "correctAnswer": "101",
+     "working": "Each add-7 step gives 57, 61, 65, ..., increasing by 4 each time. This list first passes 100 at $57 + 11 \\times 4 = 101$. Just before that the robot wrote 98, so 101 is the first number greater than 100.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: patterns and sequences",
+     "hint": "Look only at the numbers written right after each add-7 step."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Flip-flop number. I am a two-digit number. My digits add up to 11. If you swap my two digits, the new number is 27 more than me. What number am I?",
+     "options": [
+      "38",
+      "47",
+      "56",
+      "65",
+      "74"
+     ],
+     "correctAnswer": "47",
+     "working": "Let the digits be $a$ and $b$. Then $a + b = 11$, and swapping changes the number by $9(b-a) = 27$, so $b - a = 3$. Solving gives $a = 4$ and $b = 7$, so the number is 47.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: digit equations",
+     "hint": "Write one equation for the digit sum and one for the swap."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "Long garden. A rectangular garden is twice as long as it is wide. Its perimeter is 30 meters. What is its area, in square meters?",
+     "options": [
+      "45",
+      "56",
+      "60",
+      "50",
+      "75"
+     ],
+     "correctAnswer": "50",
+     "working": "Let the width be $w$ meters, so the length is $2w$ meters. The perimeter is $2(w + 2w) = 6w = 30$, so $w = 5$ and the length is 10. The area is $5 \\times 10 = 50$ square meters.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20200%22%20width%3D%22360%22%20height%3D%22200%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22360%22%20height%3D%22200%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2280%22%20y%3D%2245%22%20width%3D%22220%22%20height%3D%22110%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22190%22%20y%3D%2235%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3Elength%20%3D%202%20x%20width%3C%2Ftext%3E%3Ctext%20x%3D%2240%22%20y%3D%22105%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3Ewidth%3C%2Ftext%3E%3Ctext%20x%3D%22190%22%20y%3D%22182%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3Eperimeter%2030%20m%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" width=\"360\" height=\"200\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"200\" fill=\"#ffffff\"/><rect x=\"80\" y=\"45\" width=\"220\" height=\"110\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><text x=\"190\" y=\"35\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">length = 2 x width</text><text x=\"40\" y=\"105\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">width</text><text x=\"190\" y=\"182\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">perimeter 30 m</text></svg>",
+     "topic": "Geometry: perimeter and area",
+     "hint": "Call the width $w$ and write the perimeter in terms of $w$."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Fair share. The red bag has 3 times as many marbles as the blue bag. If 12 marbles are moved from the red bag to the blue bag, the two bags have the same number. How many marbles are there in all?",
+     "options": [
+      "36",
+      "42",
+      "54",
+      "48",
+      "60"
+     ],
+     "correctAnswer": "48",
+     "working": "Let the blue bag start with $b$ marbles, so the red bag starts with $3b$. After moving 12, $3b - 12 = b + 12$, so $2b = 24$ and $b = 12$. The total is $12 + 36 = 48$ marbles.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: equalizing quantities",
+     "hint": "Let the blue bag start with $b$ marbles and set the two bags equal after the move."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "Three-divisor club. The number 9 has exactly three positive divisors: 1, 3 and 9. How many whole numbers from 1 to 100 have exactly three positive divisors?",
+     "options": [
+      "3",
+      "4",
+      "5",
+      "6",
+      "9"
+     ],
+     "correctAnswer": "4",
+     "working": "A number has exactly three positive divisors exactly when it is the square of a prime. The prime squares up to 100 are $2^2 = 4$, $3^2 = 9$, $5^2 = 25$, and $7^2 = 49$. There are 4 such numbers.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: divisors",
+     "hint": "Think about what form a number with exactly three divisors must take."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "Chatty clock. A clock chimes once at 1:00, twice at 2:00, and so on up to 12 times at 12:00. It also chimes once at every half hour (1:30, 2:30, and so on). How many times does it chime in one full 24-hour day?",
+     "options": [
+      "180",
+      "156",
+      "168",
+      "192",
+      "204"
+     ],
+     "correctAnswer": "180",
+     "working": "In 12 hours the hour chimes total $1 + 2 + \\cdots + 12 = 78$, so in 24 hours they total $2 \\times 78 = 156$. There are also 24 half-hour chimes, one each hour. The total is $156 + 24 = 180$ chimes.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: summing a sequence",
+     "hint": "Count the hour chimes and the half-hour chimes separately."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "Frog that hopped away. Five frogs have an average weight of 12 grams. One frog hops away, and the four frogs left have an average weight of 10 grams. How many grams does the frog that hopped away weigh?",
+     "options": [
+      "14",
+      "16",
+      "18",
+      "22",
+      "20"
+     ],
+     "correctAnswer": "20",
+     "working": "The five frogs weigh $5 \\times 12 = 60$ grams in total. The four remaining frogs weigh $4 \\times 10 = 40$ grams. The frog that left weighs $60 - 40 = 20$ grams.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: averages and totals",
+     "hint": "Turn each average into a total weight first."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "Rectangle hunt. A 2-by-4 grid is made of 8 small squares. How many rectangles of any size can you find in the grid? (Squares count as rectangles.)",
+     "options": [
+      "20",
+      "24",
+      "30",
+      "28",
+      "36"
+     ],
+     "correctAnswer": "30",
+     "working": "A rectangle is determined by choosing 2 of the 5 vertical grid lines and 2 of the 3 horizontal grid lines. There are $\\binom{5}{2} = 10$ ways to choose the vertical lines and $\\binom{3}{2} = 3$ ways to choose the horizontal lines. So there are $10 \\times 3 = 30$ rectangles.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20205%22%20width%3D%22360%22%20height%3D%22205%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22360%22%20height%3D%22205%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%2240%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22120%22%20y%3D%2240%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22180%22%20y%3D%2240%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%2240%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22100%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22120%22%20y%3D%22100%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22180%22%20y%3D%22100%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%22100%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22185%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E2%20rows%20by%204%20columns%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 205\" width=\"360\" height=\"205\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"205\" fill=\"#ffffff\"/><rect x=\"60\" y=\"40\" width=\"60\" height=\"60\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><rect x=\"120\" y=\"40\" width=\"60\" height=\"60\" fill=\"#ffffff\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><rect x=\"180\" y=\"40\" width=\"60\" height=\"60\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><rect x=\"240\" y=\"40\" width=\"60\" height=\"60\" fill=\"#ffffff\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><rect x=\"60\" y=\"100\" width=\"60\" height=\"60\" fill=\"#ffffff\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><rect x=\"120\" y=\"100\" width=\"60\" height=\"60\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><rect x=\"180\" y=\"100\" width=\"60\" height=\"60\" fill=\"#ffffff\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><rect x=\"240\" y=\"100\" width=\"60\" height=\"60\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><text x=\"180\" y=\"185\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">2 rows by 4 columns</text></svg>",
+     "topic": "Counting & Probability: counting rectangles",
+     "hint": "A rectangle is fixed once you choose its left and right sides and its top and bottom sides."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "Digit factory. What is the smallest positive whole number whose digits multiply to 72?",
+     "options": [
+      "79",
+      "98",
+      "289",
+      "388",
+      "89"
+     ],
+     "correctAnswer": "89",
+     "working": "No one-digit number has digit product 72. For two digits, $72 = 8 \\times 9$, giving 89 and 98, and any number with more digits is larger. So the smallest such number is 89.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: digit products",
+     "hint": "Try to build the number with as few digits as possible first."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "Tunnel train. A train 200 meters long travels at 20 meters per second toward a tunnel 400 meters long. How many seconds pass from the moment the front of the train enters the tunnel until the back of the train comes out?",
+     "options": [
+      "20",
+      "25",
+      "30",
+      "35",
+      "40"
+     ],
+     "correctAnswer": "30",
+     "working": "The front of the train must travel the 400-meter tunnel and then 200 more meters so the back clears the tunnel. That is 600 meters at 20 meters per second, taking $600 \\div 20 = 30$ seconds.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: distance, speed and time",
+     "hint": "Work out how far the front of the train travels in total."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "Matching marbles. A bag holds 3 red marbles and 2 blue marbles. Two marbles are pulled out at the same time without looking. The probability that they are the same color is $m/n$ in lowest terms. Find $m + n$.",
+     "options": [
+      "5",
+      "8",
+      "9",
+      "7",
+      "14"
+     ],
+     "correctAnswer": "7",
+     "working": "There are $\\binom{5}{2} = 10$ equally likely pairs. Matching pairs are $\\binom{3}{2} = 3$ red pairs and $\\binom{2}{2} = 1$ blue pair, for 4 matching pairs. The probability is $4/10 = 2/5$, so $m + n = 2 + 5 = 7$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting & Probability: probability with pairs",
+     "hint": "Count all pairs of marbles, then count the matching pairs."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "Odd only. How many three-digit numbers use only odd digits and have digits that add up to 9?",
+     "options": [
+      "10",
+      "6",
+      "9",
+      "12",
+      "15"
+     ],
+     "correctAnswer": "10",
+     "working": "The odd digits must add to 9. The possible digit sets are $3,3,3$, which gives 1 number; $1,1,7$, which gives 3 numbers; and $1,3,5$, which gives $3! = 6$ numbers. The total is $1 + 3 + 6 = 10$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting & Probability: digit counting",
+     "hint": "List the sets of three odd digits that add to 9 first."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "Light switch puzzle. Nine lights sit in a 3-by-3 grid, and all are off. Pressing a light flips it (off to on, or on to off) and also flips every light directly above, below, left or right of it. What is the fewest number of presses needed to turn all nine lights on?",
+     "options": [
+      "3",
+      "5",
+      "4",
+      "6",
+      "9"
+     ],
+     "correctAnswer": "5",
+     "working": "Pressing a light twice cancels out, so only the set of pressed lights matters. Pressing the four corners and the center works: each corner flips once, each edge light flips 3 times, and the center flips once, so all nine end on. Checking the press sets with 4 or fewer presses shows none of them turns all nine on, so the fewest number is 5.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20225%22%20width%3D%22360%22%20height%3D%22225%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22360%22%20height%3D%22225%22%20fill%3D%22%23ffffff%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2255%22%20r%3D%2224%22%20fill%3D%22%23e5e7eb%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2255%22%20r%3D%2224%22%20fill%3D%22%23e5e7eb%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22250%22%20cy%3D%2255%22%20r%3D%2224%22%20fill%3D%22%23e5e7eb%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22115%22%20r%3D%2224%22%20fill%3D%22%23e5e7eb%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22115%22%20r%3D%2224%22%20fill%3D%22%23e5e7eb%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22250%22%20cy%3D%22115%22%20r%3D%2224%22%20fill%3D%22%23e5e7eb%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22175%22%20r%3D%2224%22%20fill%3D%22%23e5e7eb%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22175%22%20r%3D%2224%22%20fill%3D%22%23e5e7eb%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22250%22%20cy%3D%22175%22%20r%3D%2224%22%20fill%3D%22%23e5e7eb%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22205%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E3%20by%203%20lights%2C%20all%20off%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 225\" width=\"360\" height=\"225\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"225\" fill=\"#ffffff\"/><circle cx=\"110\" cy=\"55\" r=\"24\" fill=\"#e5e7eb\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"55\" r=\"24\" fill=\"#e5e7eb\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><circle cx=\"250\" cy=\"55\" r=\"24\" fill=\"#e5e7eb\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"115\" r=\"24\" fill=\"#e5e7eb\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"115\" r=\"24\" fill=\"#e5e7eb\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><circle cx=\"250\" cy=\"115\" r=\"24\" fill=\"#e5e7eb\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"175\" r=\"24\" fill=\"#e5e7eb\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"175\" r=\"24\" fill=\"#e5e7eb\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><circle cx=\"250\" cy=\"175\" r=\"24\" fill=\"#e5e7eb\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><text x=\"180\" y=\"205\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">3 by 3 lights, all off</text></svg>",
+     "topic": "Counting & Probability: parity and cases",
+     "hint": "Notice that pressing the same light twice cancels out, so only which lights are pressed matters."
+    }
+   ]
+  },
+  {
+   "testNumber": 2,
+   "title": "Division 1 Mock Test 2",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "Bake sale. A baker makes 8 trays of cupcakes with 12 cupcakes on each tray. She sells three-quarters of them for $2 each and the rest for $1 each. How many dollars does she collect?",
+     "options": [
+      "144",
+      "168",
+      "156",
+      "180",
+      "192"
+     ],
+     "correctAnswer": "168",
+     "working": "There are $8 \\times 12 = 96$ cupcakes. Three-quarters of them is 72 cupcakes, bringing in $72 \\times 2 = 144$ dollars. The other 24 cupcakes bring in 24 dollars, for a total of $144 + 24 = 168$ dollars.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: fractions and money",
+     "hint": "Find how many cupcakes are sold at each price."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Pet shop count. A pet shop has only cats, parrots and 2 snakes. Together they have 20 heads and 56 legs. How many cats are there?",
+     "options": [
+      "8",
+      "9",
+      "11",
+      "10",
+      "12"
+     ],
+     "correctAnswer": "10",
+     "working": "Leaving out the 2 snakes, there are 18 cats and parrots with 56 legs. If all 18 were parrots there would be 36 legs. Each cat adds 2 more legs, and $56 - 36 = 20$ more legs are needed, so there are $20 \\div 2 = 10$ cats.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: heads and legs",
+     "hint": "Set the snakes aside and imagine all the other animals are parrots."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "Big brother. Liam is 3 times as old as his sister. In 6 years, he will be twice as old as she will be then. How old is Liam now?",
+     "options": [
+      "18",
+      "12",
+      "15",
+      "21",
+      "24"
+     ],
+     "correctAnswer": "18",
+     "working": "Let his sister be $s$ years old now, so Liam is $3s$. In 6 years, $3s + 6 = 2(s + 6)$, which gives $s = 6$. Liam is $3 \\times 6 = 18$ years old now.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: age problems",
+     "hint": "Let the sister's current age be $s$ and write both ages in 6 years."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Digit swap sum. A and B are different digits. The two-digit number AB plus the two-digit number BA equals 121, and A is 3 more than B. What is the two-digit number AB?",
+     "options": [
+      "47",
+      "65",
+      "83",
+      "92",
+      "74"
+     ],
+     "correctAnswer": "74",
+     "working": "The sum is $(10A + B) + (10B + A) = 11(A + B) = 121$, so $A + B = 11$. Also $A - B = 3$, so solving gives $A = 7$ and $B = 4$. The number AB is 74.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: digit equations",
+     "hint": "Write AB as $10A + B$ and BA as $10B + A$, then add."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "Gift wrap. A box is 2 inches by 3 inches by 4 inches. How many square inches of paper cover all six faces exactly, with no overlap?",
+     "options": [
+      "26",
+      "48",
+      "52",
+      "56",
+      "60"
+     ],
+     "correctAnswer": "52",
+     "working": "The faces come in three matching pairs with areas $2 \\times 3 = 6$, $2 \\times 4 = 8$, and $3 \\times 4 = 12$ square inches. The total surface area is $2 \\times (6 + 8 + 12) = 52$ square inches.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20225%22%20width%3D%22360%22%20height%3D%22225%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22360%22%20height%3D%22225%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%2270.0%2C80.0%20140.0%2C35.0%20290.0%2C35.0%20220.0%2C80.0%22%20fill%3D%22%23fef3c7%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22220.0%2C80.0%20290.0%2C35.0%20290.0%2C135.0%20220.0%2C180.0%22%20fill%3D%22%23bfdbfe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3Crect%20x%3D%2270%22%20y%3D%2280%22%20width%3D%22150%22%20height%3D%22100%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22145.0%22%20y%3D%22204%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E3%20in%3C%2Ftext%3E%3Ctext%20x%3D%2248%22%20y%3D%22130.0%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E2%20in%3C%2Ftext%3E%3Ctext%20x%3D%22308%22%20y%3D%22120.0%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E4%20in%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 225\" width=\"360\" height=\"225\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"225\" fill=\"#ffffff\"/><polygon points=\"70.0,80.0 140.0,35.0 290.0,35.0 220.0,80.0\" fill=\"#fef3c7\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"220.0,80.0 290.0,35.0 290.0,135.0 220.0,180.0\" fill=\"#bfdbfe\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"70\" y=\"80\" width=\"150\" height=\"100\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><text x=\"145.0\" y=\"204\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">3 in</text><text x=\"48\" y=\"130.0\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">2 in</text><text x=\"308\" y=\"120.0\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">4 in</text></svg>",
+     "topic": "Geometry: surface area",
+     "hint": "Find the areas of the three different face sizes first."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Outfit picker. Zoe has 4 shirts, 3 pairs of pants and 2 hats. An outfit is one shirt, one pair of pants, and either one hat or no hat. How many different outfits can she make?",
+     "options": [
+      "24",
+      "30",
+      "42",
+      "48",
+      "36"
+     ],
+     "correctAnswer": "36",
+     "working": "There are $4 \\times 3 = 12$ shirt and pants pairs. For each pair there are 3 hat choices: the first hat, the second hat, or no hat. So she can make $12 \\times 3 = 36$ outfits.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting & Probability: multiplication principle",
+     "hint": "Count the hat choices carefully, including wearing no hat."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "Test comeback. Sam's average on 4 tests is 85. What score does he need on the 5th test to raise his average to exactly 87?",
+     "options": [
+      "90",
+      "92",
+      "95",
+      "97",
+      "100"
+     ],
+     "correctAnswer": "95",
+     "working": "Sam has $4 \\times 85 = 340$ points so far. An average of 87 over 5 tests needs $5 \\times 87 = 435$ points. He needs $435 - 340 = 95$ on the 5th test.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: averages and totals",
+     "hint": "Turn the target average into a target total score."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "Downhill numbers. How many two-digit numbers have a tens digit that is greater than their ones digit? (For example, 52 counts but 25 and 55 do not.)",
+     "options": [
+      "36",
+      "45",
+      "40",
+      "50",
+      "55"
+     ],
+     "correctAnswer": "45",
+     "working": "With tens digit 1 there is 1 choice for the ones digit, with tens digit 2 there are 2 choices, and so on up to 9 choices with tens digit 9. The total is $1 + 2 + \\cdots + 9 = 45$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting & Probability: digit counting",
+     "hint": "Count separately for each possible tens digit."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "Toothpick squares. Squares are made from toothpicks in a single row, sharing sides: 1 square uses 4 toothpicks, 2 squares use 7, and 3 squares use 10. How many toothpicks make a row of 25 squares?",
+     "options": [
+      "73",
+      "75",
+      "79",
+      "76",
+      "100"
+     ],
+     "correctAnswer": "76",
+     "working": "The first square uses 4 toothpicks, and each extra square shares one side so it adds only 3 toothpicks. A row of 25 squares uses $4 + 24 \\times 3 = 76$ toothpicks.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20205%22%20width%3D%22360%22%20height%3D%22205%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22360%22%20height%3D%22205%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2245%22%20y%3D%2260%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22135%22%20y%3D%2260%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22225%22%20y%3D%2260%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22185%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E3%20squares%20in%20a%20row%3A%2010%20toothpicks%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 205\" width=\"360\" height=\"205\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"205\" fill=\"#ffffff\"/><rect x=\"45\" y=\"60\" width=\"90\" height=\"90\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"3\"/><rect x=\"135\" y=\"60\" width=\"90\" height=\"90\" fill=\"#ffffff\" stroke=\"#1f3a5f\" stroke-width=\"3\"/><rect x=\"225\" y=\"60\" width=\"90\" height=\"90\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"3\"/><text x=\"180\" y=\"185\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">3 squares in a row: 10 toothpicks</text></svg>",
+     "topic": "Algebra: patterns and sequences",
+     "hint": "Notice how many toothpicks each new square adds to the row."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "Half past four. What is the smaller angle, in degrees, between the hour hand and the minute hand of a clock at 4:30?",
+     "options": [
+      "45",
+      "30",
+      "60",
+      "75",
+      "90"
+     ],
+     "correctAnswer": "45",
+     "working": "At 4:30 the minute hand points at the 6, which is $180^\\circ$ from the 12. The hour hand is halfway from the 4 to the 5, at $4.5 \\times 30^\\circ = 135^\\circ$ from the 12. The angle between them is $180^\\circ - 135^\\circ = 45^\\circ$.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20235%22%20width%3D%22360%22%20height%3D%22235%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22360%22%20height%3D%22235%22%20fill%3D%22%23ffffff%22%2F%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22105%22%20r%3D%2285%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%22180.0%22%20y1%3D%2230.0%22%20x2%3D%22180.0%22%20y2%3D%2220.0%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22217.5%22%20y1%3D%2240.0%22%20x2%3D%22222.5%22%20y2%3D%2231.4%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22245.0%22%20y1%3D%2267.5%22%20x2%3D%22253.6%22%20y2%3D%2262.5%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22255.0%22%20y1%3D%22105.0%22%20x2%3D%22265.0%22%20y2%3D%22105.0%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22245.0%22%20y1%3D%22142.5%22%20x2%3D%22253.6%22%20y2%3D%22147.5%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22217.5%22%20y1%3D%22170.0%22%20x2%3D%22222.5%22%20y2%3D%22178.6%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22180.0%22%20y1%3D%22180.0%22%20x2%3D%22180.0%22%20y2%3D%22190.0%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22142.5%22%20y1%3D%22170.0%22%20x2%3D%22137.5%22%20y2%3D%22178.6%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22115.0%22%20y1%3D%22142.5%22%20x2%3D%22106.4%22%20y2%3D%22147.5%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22105.0%22%20y1%3D%22105.0%22%20x2%3D%2295.0%22%20y2%3D%22105.0%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22115.0%22%20y1%3D%2267.5%22%20x2%3D%22106.4%22%20y2%3D%2262.5%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22142.5%22%20y1%3D%2240.0%22%20x2%3D%22137.5%22%20y2%3D%2231.4%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Ctext%20x%3D%22180.0%22%20y%3D%2249.0%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E12%3C%2Ftext%3E%3Ctext%20x%3D%22241.0%22%20y%3D%22110.0%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E3%3C%2Ftext%3E%3Ctext%20x%3D%22180.0%22%20y%3D%22171.0%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E6%3C%2Ftext%3E%3Ctext%20x%3D%22119.0%22%20y%3D%22110.00000000000001%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E9%3C%2Ftext%3E%3Cline%20x1%3D%22180.0%22%20y1%3D%22105.0%22%20x2%3D%22180.0%22%20y2%3D%22173.0%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22180.0%22%20y1%3D%22105.0%22%20x2%3D%22216.8%22%20y2%3D%22141.8%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22105%22%20r%3D%225%22%20fill%3D%22%231f3a5f%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22215%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E4%3A30%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 235\" width=\"360\" height=\"235\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"235\" fill=\"#ffffff\"/><circle cx=\"180\" cy=\"105\" r=\"85\" fill=\"#ffffff\" stroke=\"#1f3a5f\" stroke-width=\"3\"/><line x1=\"180.0\" y1=\"30.0\" x2=\"180.0\" y2=\"20.0\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"217.5\" y1=\"40.0\" x2=\"222.5\" y2=\"31.4\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"245.0\" y1=\"67.5\" x2=\"253.6\" y2=\"62.5\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"255.0\" y1=\"105.0\" x2=\"265.0\" y2=\"105.0\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"245.0\" y1=\"142.5\" x2=\"253.6\" y2=\"147.5\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"217.5\" y1=\"170.0\" x2=\"222.5\" y2=\"178.6\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"180.0\" x2=\"180.0\" y2=\"190.0\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"142.5\" y1=\"170.0\" x2=\"137.5\" y2=\"178.6\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"115.0\" y1=\"142.5\" x2=\"106.4\" y2=\"147.5\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"105.0\" y1=\"105.0\" x2=\"95.0\" y2=\"105.0\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"115.0\" y1=\"67.5\" x2=\"106.4\" y2=\"62.5\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"142.5\" y1=\"40.0\" x2=\"137.5\" y2=\"31.4\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"180.0\" y=\"49.0\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">12</text><text x=\"241.0\" y=\"110.0\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">3</text><text x=\"180.0\" y=\"171.0\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">6</text><text x=\"119.0\" y=\"110.00000000000001\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">9</text><line x1=\"180.0\" y1=\"105.0\" x2=\"180.0\" y2=\"173.0\" stroke=\"#b45309\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"105.0\" x2=\"216.8\" y2=\"141.8\" stroke=\"#1f3a5f\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"180\" cy=\"105\" r=\"5\" fill=\"#1f3a5f\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><text x=\"180\" y=\"215\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">4:30</text></svg>",
+     "topic": "Geometry: clock angles",
+     "hint": "Remember that the hour hand moves partway toward the next number."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "Cats and dogs. In a class of 30 students, 18 like cats, 15 like dogs and 5 like neither. How many students like both cats and dogs?",
+     "options": [
+      "8",
+      "3",
+      "5",
+      "10",
+      "13"
+     ],
+     "correctAnswer": "8",
+     "working": "Since 5 students like neither, $30 - 5 = 25$ students like at least one animal. Adding 18 and 15 counts the students who like both twice, so the number who like both is $18 + 15 - 25 = 8$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting & Probability: overlapping groups",
+     "hint": "First find how many students like at least one of the two animals."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "Secret number. A number between 50 and 100 is a multiple of 5. When it is divided by 7, the remainder is 3. What is the number?",
+     "options": [
+      "65",
+      "75",
+      "85",
+      "95",
+      "80"
+     ],
+     "correctAnswer": "80",
+     "working": "The multiples of 5 between 50 and 100 are 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, and 100. Checking remainders upon division by 7, only 80 leaves remainder 3, since $80 = 7 \\times 11 + 3$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: remainders",
+     "hint": "List the multiples of 5 in the range and test each one."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "More heads. Four fair coins are flipped. The probability of getting more heads than tails is $m/n$ in lowest terms. Find $m + n$.",
+     "options": [
+      "11",
+      "21",
+      "16",
+      "19",
+      "27"
+     ],
+     "correctAnswer": "21",
+     "working": "There are $2^4 = 16$ equally likely outcomes. More heads than tails means 3 heads, which can happen in 4 ways, or 4 heads, which can happen in 1 way. The probability is $5/16$, so $m + n = 5 + 16 = 21$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting & Probability: coin probability",
+     "hint": "More heads than tails with four coins means 3 or 4 heads."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "Square in a corner. A right triangle has legs 6 and 8. A square sits inside it with one corner at the right angle, two sides along the legs, and the opposite corner touching the longest side. The side length of the square is $m/n$ in lowest terms. Find $m + n$.",
+     "options": [
+      "13",
+      "17",
+      "25",
+      "31",
+      "35"
+     ],
+     "correctAnswer": "31",
+     "working": "Let the square have side $s$. Its far corner lies on the longest side, and similar triangles give $s/8 + s/6 = 1$. So $7s/24 = 1$ and $s = 24/7$, giving $m + n = 24 + 7 = 31$.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20330%20225%22%20width%3D%22330%22%20height%3D%22225%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22330%22%20height%3D%22225%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%2260.0%2C185.0%20252.0%2C185.0%2060.0%2C41.0%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22102.71428571428572%22%20width%3D%2282.28571428571428%22%20height%3D%2282.28571428571428%22%20fill%3D%22%23fef3c7%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22156.0%22%20y%3D%22209%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E8%3C%2Ftext%3E%3Ctext%20x%3D%2242%22%20y%3D%22113.0%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E6%3C%2Ftext%3E%3Ctext%20x%3D%22101.14285714285714%22%20y%3D%2292.71428571428572%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3Esquare%3C%2Ftext%3E%3Cpolygon%20points%3D%2260.0%2C185.0%2074.0%2C185.0%2074.0%2C171.0%2060.0%2C171.0%22%20fill%3D%22none%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 225\" width=\"330\" height=\"225\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"330\" height=\"225\" fill=\"#ffffff\"/><polygon points=\"60.0,185.0 252.0,185.0 60.0,41.0\" fill=\"#eff6ff\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"60\" y=\"102.71428571428572\" width=\"82.28571428571428\" height=\"82.28571428571428\" fill=\"#fef3c7\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><text x=\"156.0\" y=\"209\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">8</text><text x=\"42\" y=\"113.0\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">6</text><text x=\"101.14285714285714\" y=\"92.71428571428572\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">square</text><polygon points=\"60.0,185.0 74.0,185.0 74.0,171.0 60.0,171.0\" fill=\"none\" stroke=\"#1f3a5f\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg>",
+     "topic": "Geometry: similar triangles",
+     "hint": "Use coordinates or similar triangles with the square's far corner on the longest side."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "Spot the 3. How many of the whole numbers from 1 to 1000 have at least one digit that is a 3?",
+     "options": [
+      "243",
+      "270",
+      "271",
+      "300",
+      "343"
+     ],
+     "correctAnswer": "271",
+     "working": "Count the numbers with no digit 3 instead. From 0 to 999, writing three digits each, every digit has 9 choices, giving $9^3 = 729$ numbers with no 3, including 000. So from 1 to 1000 there are still 729 numbers with no 3, since 1000 has no 3 either. The count with at least one 3 is $1000 - 729 = 271$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting & Probability: complementary counting",
+     "hint": "Count the numbers with no digit 3 instead, then subtract."
+    }
+   ]
+  },
+  {
+   "testNumber": 3,
+   "title": "Division 1 Mock Test 3",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "Bug jar. A jar holds 12 bugs, all spiders and ants. A spider has 8 legs and an ant has 6 legs. Together they have 82 legs. How many spiders are in the jar?",
+     "options": [
+      "4",
+      "6",
+      "7",
+      "8",
+      "5"
+     ],
+     "correctAnswer": "5",
+     "working": "If all 12 bugs were ants, there would be $12 \\times 6 = 72$ legs. Each spider adds 2 more legs than an ant, and $82 - 72 = 10$ more legs are needed. So there are $10 \\div 2 = 5$ spiders.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: heads and legs",
+     "hint": "Imagine all 12 bugs are ants, then see how many extra legs are needed."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Zoo trip. Zoo tickets cost $11 for an adult and $7 for a child. A group of 9 people pays $79 in all. How many adults are in the group?",
+     "options": [
+      "3",
+      "5",
+      "4",
+      "6",
+      "7"
+     ],
+     "correctAnswer": "4",
+     "working": "If all 9 people paid the child price, the cost would be $9 \\times 7 = 63$ dollars. Each adult adds 4 more dollars, and $79 - 63 = 16$ more dollars are needed. So there are $16 \\div 4 = 4$ adults.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: mixture problems",
+     "hint": "Imagine everyone pays the child price, then account for the extra cost."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "Digit counter. Nina writes every whole number from 1 to 150. How many digits does she write in all?",
+     "options": [
+      "300",
+      "342",
+      "339",
+      "351",
+      "450"
+     ],
+     "correctAnswer": "342",
+     "working": "The numbers 1 to 9 use 9 digits. The numbers 10 to 99 are 90 numbers using $90 \\times 2 = 180$ digits. The numbers 100 to 150 are 51 numbers using $51 \\times 3 = 153$ digits. The total is $9 + 180 + 153 = 342$ digits.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting & Probability: counting digits",
+     "hint": "Split the numbers into one-digit, two-digit, and three-digit groups."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Pancake math. A recipe uses 3 eggs to make 8 pancakes. How many eggs are needed to make 40 pancakes?",
+     "options": [
+      "12",
+      "14",
+      "16",
+      "15",
+      "18"
+     ],
+     "correctAnswer": "15",
+     "working": "Making 40 pancakes takes $40 \\div 8 = 5$ batches of the recipe. Each batch uses 3 eggs, so $5 \\times 3 = 15$ eggs are needed.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: ratios and scaling",
+     "hint": "Work out how many batches of 8 pancakes make 40 pancakes."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "Magic middle. The numbers 1 to 9 are placed in a 3-by-3 grid so that every row, every column and both diagonals have the same sum. What number must be in the center square?",
+     "options": [
+      "5",
+      "3",
+      "4",
+      "6",
+      "7"
+     ],
+     "correctAnswer": "5",
+     "working": "The numbers 1 to 9 add to 45, split into 3 rows, so each row, column, and diagonal sums to 15. The middle row, middle column, and two diagonals together use every number once, plus the center 3 extra times, so $4 \\times 15 = 45 + 3 \\times \\text{center}$. This gives center $= 5$.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20370%20240%22%20width%3D%22370%22%20height%3D%22240%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22370%22%20height%3D%22240%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2295%22%20y%3D%2225%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22155%22%20y%3D%2225%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22215%22%20y%3D%2225%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2295%22%20y%3D%2285%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22155%22%20y%3D%2285%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%23fef3c7%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22215%22%20y%3D%2285%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2295%22%20y%3D%22145%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22155%22%20y%3D%22145%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22215%22%20y%3D%22145%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22185%22%20y%3D%22143%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22bold%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E%3F%3C%2Ftext%3E%3Ctext%20x%3D%22185%22%20y%3D%22222%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3Enumbers%201%20to%209%2C%20equal%20line%20sums%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 240\" width=\"370\" height=\"240\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"370\" height=\"240\" fill=\"#ffffff\"/><rect x=\"95\" y=\"25\" width=\"60\" height=\"60\" fill=\"#ffffff\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><rect x=\"155\" y=\"25\" width=\"60\" height=\"60\" fill=\"#ffffff\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><rect x=\"215\" y=\"25\" width=\"60\" height=\"60\" fill=\"#ffffff\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><rect x=\"95\" y=\"85\" width=\"60\" height=\"60\" fill=\"#ffffff\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><rect x=\"155\" y=\"85\" width=\"60\" height=\"60\" fill=\"#fef3c7\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><rect x=\"215\" y=\"85\" width=\"60\" height=\"60\" fill=\"#ffffff\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><rect x=\"95\" y=\"145\" width=\"60\" height=\"60\" fill=\"#ffffff\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><rect x=\"155\" y=\"145\" width=\"60\" height=\"60\" fill=\"#ffffff\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><rect x=\"215\" y=\"145\" width=\"60\" height=\"60\" fill=\"#ffffff\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><text x=\"185\" y=\"143\" font-family=\"Arial, sans-serif\" font-size=\"24\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">?</text><text x=\"185\" y=\"222\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">numbers 1 to 9, equal line sums</text></svg>",
+     "topic": "Algebra: magic squares",
+     "hint": "Add the four lines that pass through the center square."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Fence posts. A straight fence is 60 meters long. There is a post at each end and a post every 4 meters in between. How many posts are there?",
+     "options": [
+      "16",
+      "14",
+      "15",
+      "17",
+      "20"
+     ],
+     "correctAnswer": "16",
+     "working": "Posts every 4 meters along 60 meters make $60 \\div 4 = 15$ gaps between posts. A straight fence has one more post than gaps, so there are $15 + 1 = 16$ posts.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: fencepost counting",
+     "hint": "Count the gaps between posts first, then relate gaps to posts."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "Bus and train. A bus leaves the station every 12 minutes and a train leaves every 18 minutes. Both leave at 8:00. How many minutes after 8:00 do they next leave at the same time?",
+     "options": [
+      "24",
+      "30",
+      "48",
+      "36",
+      "54"
+     ],
+     "correctAnswer": "36",
+     "working": "The bus leaves after 12, 24, 36, ... minutes, and the train leaves after 18, 36, ... minutes. The first shared time is after 36 minutes, the least common multiple of 12 and 18.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: least common multiple",
+     "hint": "Find the smallest number that is a multiple of both 12 and 18."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "Square spotting. How many perfect squares are there from 100 to 1000, including 100?",
+     "options": [
+      "20",
+      "21",
+      "23",
+      "31",
+      "22"
+     ],
+     "correctAnswer": "22",
+     "working": "The smallest square in the range is $10^2 = 100$. The largest is $31^2 = 961$, since $32^2 = 1024$ is too big. The bases run from 10 to 31, which is $31 - 10 + 1 = 22$ squares.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: perfect squares",
+     "hint": "Find the smallest and largest whole numbers whose squares are in the range."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "Triple divisible. What is the largest three-digit number that is divisible by 4, by 6 and by 9?",
+     "options": [
+      "936",
+      "960",
+      "972",
+      "984",
+      "996"
+     ],
+     "correctAnswer": "972",
+     "working": "A number divisible by 4, 6, and 9 must be a multiple of their least common multiple, which is 36. Since $36 \\times 27 = 972$ and $36 \\times 28 = 1008$ is too big, the largest three-digit choice is 972.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: least common multiple",
+     "hint": "The number must be a multiple of the least common multiple of 4, 6, and 9."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "Page numbers. The pages of a book are numbered 1, 2, 3, and so on. Printing all the page numbers uses exactly 192 digits. How many pages does the book have?",
+     "options": [
+      "96",
+      "100",
+      "99",
+      "101",
+      "104"
+     ],
+     "correctAnswer": "100",
+     "working": "Pages 1 to 9 use 9 digits, and pages 10 to 99 use $90 \\times 2 = 180$ digits, for 189 digits in all. The remaining $192 - 189 = 3$ digits make page 100, so the book has 100 pages.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting & Probability: counting digits",
+     "hint": "Count the digits used by one-digit and two-digit page numbers first."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "Chess club. In a chess club the ratio of boys to girls is 3 to 5. After 6 more boys join, the ratio is 3 to 4. How many girls are in the club?",
+     "options": [
+      "24",
+      "40",
+      "32",
+      "45",
+      "48"
+     ],
+     "correctAnswer": "40",
+     "working": "Let there be $3k$ boys and $5k$ girls. After 6 boys join, $(3k + 6) : 5k = 3 : 4$, so $4(3k + 6) = 15k$, giving $24 = 3k$ and $k = 8$. There are $5 \\times 8 = 40$ girls.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: ratios",
+     "hint": "Write the numbers of boys and girls as $3k$ and $5k$ using the first ratio."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "Clipped corners. A square piece of paper is 12 cm on each side. From each corner, a right triangle with two 3-cm sides is cut off. What is the area of the paper that is left, in square cm?",
+     "options": [
+      "126",
+      "108",
+      "117",
+      "135",
+      "144"
+     ],
+     "correctAnswer": "126",
+     "working": "The full square has area $12 \\times 12 = 144$ square cm. Each cut-off triangle has area $3 \\times 3 \\div 2 = 4.5$ square cm, so the four triangles remove $4 \\times 4.5 = 18$ square cm. The area left is $144 - 18 = 126$ square cm.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20265%22%20width%3D%22360%22%20height%3D%22265%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22360%22%20height%3D%22265%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2280%22%20y%3D%2225%22%20width%3D%22190%22%20height%3D%22190%22%20fill%3D%22%23f3f4f6%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Cpolygon%20points%3D%2280.0%2C25.0%20127.5%2C25.0%2080.0%2C72.5%22%20fill%3D%22%23fecaca%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22270.0%2C25.0%20222.5%2C25.0%20270.0%2C72.5%22%20fill%3D%22%23fecaca%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22270.0%2C215.0%20222.5%2C215.0%20270.0%2C167.5%22%20fill%3D%22%23fecaca%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2280.0%2C215.0%20127.5%2C215.0%2080.0%2C167.5%22%20fill%3D%22%23fecaca%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22127.5%2C25.0%20222.5%2C25.0%20270.0%2C72.5%20270.0%2C167.5%20222.5%2C215.0%20127.5%2C215.0%2080.0%2C167.5%2080.0%2C72.5%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ctext%20x%3D%22175.0%22%20y%3D%2217%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E12%20cm%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22120.0%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E12%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22103.75%22%20y%3D%2294.5%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E3%20cm%3C%2Ftext%3E%3Ctext%20x%3D%22175.0%22%20y%3D%22241%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E3%20cm%20cut%20from%20each%20corner%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 265\" width=\"360\" height=\"265\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"265\" fill=\"#ffffff\"/><rect x=\"80\" y=\"25\" width=\"190\" height=\"190\" fill=\"#f3f4f6\" stroke=\"#1f3a5f\" stroke-width=\"1.5\"/><polygon points=\"80.0,25.0 127.5,25.0 80.0,72.5\" fill=\"#fecaca\" stroke=\"#1f3a5f\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"270.0,25.0 222.5,25.0 270.0,72.5\" fill=\"#fecaca\" stroke=\"#1f3a5f\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"270.0,215.0 222.5,215.0 270.0,167.5\" fill=\"#fecaca\" stroke=\"#1f3a5f\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"80.0,215.0 127.5,215.0 80.0,167.5\" fill=\"#fecaca\" stroke=\"#1f3a5f\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"127.5,25.0 222.5,25.0 270.0,72.5 270.0,167.5 222.5,215.0 127.5,215.0 80.0,167.5 80.0,72.5\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"175.0\" y=\"17\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">12 cm</text><text x=\"52\" y=\"120.0\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">12 cm</text><text x=\"103.75\" y=\"94.5\" font-family=\"Arial, sans-serif\" font-size=\"13\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">3 cm</text><text x=\"175.0\" y=\"241\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">3 cm cut from each corner</text></svg>",
+     "topic": "Geometry: area with cut corners",
+     "hint": "Subtract the four corner triangles from the full square."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "Letter shuffle. How many different arrangements of the letters L, E, V, E, L are there? (LEVEL and ELVEL are two of them.)",
+     "options": [
+      "20",
+      "24",
+      "60",
+      "120",
+      "30"
+     ],
+     "correctAnswer": "30",
+     "working": "If all 5 letters were different there would be $5! = 120$ arrangements. Swapping the two L letters or the two E letters does not change the arrangement, so divide by $2 \\times 2 = 4$. There are $120 \\div 4 = 30$ arrangements.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting & Probability: arrangements with repeats",
+     "hint": "Pretend all five letters are different first, then fix the double counting."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "Two or three. A whole number from 1 to 100 is chosen at random. The probability that it is divisible by 2 or by 3 is $m/n$ in lowest terms. Find $m + n$.",
+     "options": [
+      "83",
+      "100",
+      "133",
+      "167",
+      "150"
+     ],
+     "correctAnswer": "167",
+     "working": "From 1 to 100 there are 50 multiples of 2, 33 multiples of 3, and 16 multiples of 6 counted in both groups. So $50 + 33 - 16 = 67$ numbers work. The probability is $67/100$, so $m + n = 167$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting & Probability: overlapping groups",
+     "hint": "Count multiples of 2 and multiples of 3, then fix the overlap."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "Leftover one. What is the smallest whole number greater than 1 that leaves a remainder of 1 when divided by 2, 3, 4, 5 or 6, and is divisible by 7?",
+     "options": [
+      "61",
+      "181",
+      "301",
+      "241",
+      "361"
+     ],
+     "correctAnswer": "301",
+     "working": "A number leaving remainder 1 upon division by 2, 3, 4, 5, and 6 is 1 more than a multiple of 60, so the candidates are 61, 121, 181, 241, 301, and so on. The first of these divisible by 7 is $301 = 7 \\times 43$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: remainders and multiples",
+     "hint": "The number is 1 more than a common multiple of 2, 3, 4, 5, and 6."
+    }
+   ]
+  },
+  {
+   "testNumber": 4,
+   "title": "Division 1 Mock Test 4",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "Hungry caterpillar. A caterpillar eats 3 leaves on Monday. Each day after that, it eats 2 more leaves than the day before. How many leaves does it eat in the whole week, Monday through Sunday?",
+     "options": [
+      "63",
+      "56",
+      "60",
+      "66",
+      "70"
+     ],
+     "correctAnswer": "63",
+     "working": "The caterpillar eats 3, 5, 7, 9, 11, 13, and 15 leaves on the seven days. Adding them gives $3 + 5 + 7 + 9 + 11 + 13 + 15 = 63$ leaves.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: adding a sequence",
+     "hint": "List the number of leaves eaten on each of the seven days."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Robot factory. Machine A builds 45 toy robots every hour, and machine B builds 30 every hour. Working together, how many minutes do they take to build 300 robots?",
+     "options": [
+      "180",
+      "210",
+      "270",
+      "300",
+      "240"
+     ],
+     "correctAnswer": "240",
+     "working": "Together the machines build $45 + 30 = 75$ robots per hour. Building 300 robots takes $300 \\div 75 = 4$ hours, which is $4 \\times 60 = 240$ minutes.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: combined rates",
+     "hint": "Add the two building rates before finding the time."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "Number machine. A number machine doubles whatever goes in, then subtracts 5. Ben puts in 8, puts the answer back in, and then does that one more time. What number comes out the third time?",
+     "options": [
+      "17",
+      "23",
+      "33",
+      "29",
+      "41"
+     ],
+     "correctAnswer": "29",
+     "working": "The first output is $2 \\times 8 - 5 = 11$. Putting 11 back in gives $2 \\times 11 - 5 = 17$. Putting 17 back in gives $2 \\times 17 - 5 = 29$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: function machines",
+     "hint": "Apply the double-and-subtract rule one step at a time."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Sock drawer. A dark drawer holds 6 red socks and 6 blue socks. What is the fewest socks you must pull out, without looking, to be sure you have two of the same color?",
+     "options": [
+      "2",
+      "4",
+      "3",
+      "6",
+      "7"
+     ],
+     "correctAnswer": "3",
+     "working": "Two socks could be one red and one blue, so 2 socks are not enough to be sure. A third sock must match one of the first two, since there are only two colors. So 3 socks guarantee a matching pair.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting & Probability: worst-case counting",
+     "hint": "Think about the unluckiest possible first pulls."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "Long errand. Dad leaves home at 9:45 in the morning and gets back at 1:20 in the afternoon. How many minutes was he gone?",
+     "options": [
+      "195",
+      "215",
+      "205",
+      "225",
+      "235"
+     ],
+     "correctAnswer": "215",
+     "working": "From 9:45 to 12:45 is 3 hours, or 180 minutes. From 12:45 to 1:20 is 35 more minutes. He was gone for $180 + 35 = 215$ minutes.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: elapsed time",
+     "hint": "Split the trip at a round time like 12:45 to make the counting easier."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Nines everywhere. The number $10^{20} - 1$ is written out in full. What is the sum of its digits?",
+     "options": [
+      "99",
+      "171",
+      "180",
+      "189",
+      "200"
+     ],
+     "correctAnswer": "180",
+     "working": "The number $10^{20}$ is 1 followed by twenty 0 digits, so $10^{20} - 1$ is twenty 9 digits in a row. Its digit sum is $20 \\times 9 = 180$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: place value",
+     "hint": "Try the same idea with a smaller power, like $10^3 - 1 = 999$."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "Same fence. A square and a 4-by-10 rectangle have the same perimeter. What is the area of the square?",
+     "options": [
+      "36",
+      "49",
+      "40",
+      "56",
+      "64"
+     ],
+     "correctAnswer": "49",
+     "working": "The rectangle has perimeter $2 \\times (4 + 10) = 28$. The square has the same perimeter, so each side is $28 \\div 4 = 7$. Its area is $7 \\times 7 = 49$.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20370%20205%22%20width%3D%22370%22%20height%3D%22205%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22370%22%20height%3D%22205%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2255%22%20width%3D%22110%22%20height%3D%22110%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2290%22%20y%3D%2240%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3Esquare%3C%2Ftext%3E%3Ctext%20x%3D%2290%22%20y%3D%22190%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3Esame%20perimeter%3C%2Ftext%3E%3Crect%20x%3D%22185%22%20y%3D%2280%22%20width%3D%22150%22%20height%3D%2260%22%20fill%3D%22%23fef3c7%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22260%22%20y%3D%2265%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E4%20by%2010%20rectangle%3C%2Ftext%3E%3Ctext%20x%3D%22260%22%20y%3D%22165%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E10%3C%2Ftext%3E%3Ctext%20x%3D%22168%22%20y%3D%22115%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E4%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 205\" width=\"370\" height=\"205\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"370\" height=\"205\" fill=\"#ffffff\"/><rect x=\"35\" y=\"55\" width=\"110\" height=\"110\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><text x=\"90\" y=\"40\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">square</text><text x=\"90\" y=\"190\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">same perimeter</text><rect x=\"185\" y=\"80\" width=\"150\" height=\"60\" fill=\"#fef3c7\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><text x=\"260\" y=\"65\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">4 by 10 rectangle</text><text x=\"260\" y=\"165\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">10</text><text x=\"168\" y=\"115\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">4</text></svg>",
+     "topic": "Geometry: perimeter and area",
+     "hint": "Find the shared perimeter from the rectangle first."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "Skipping numbers. How many whole numbers from 1 to 60 are divisible by neither 2 nor 3?",
+     "options": [
+      "18",
+      "24",
+      "30",
+      "40",
+      "20"
+     ],
+     "correctAnswer": "20",
+     "working": "In each block of 6 consecutive numbers, exactly 2 are divisible by neither 2 nor 3, like 1 and 5. There are $60 \\div 6 = 10$ such blocks, so there are $10 \\times 2 = 20$ such numbers.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: divisibility patterns",
+     "hint": "Look at one block of 6 numbers and repeat the pattern."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "Catching up. Mom is 36 years old. Her children are 6 and 8. In how many years will Mom's age equal the sum of her children's ages?",
+     "options": [
+      "22",
+      "18",
+      "20",
+      "24",
+      "26"
+     ],
+     "correctAnswer": "22",
+     "working": "The children are $6 + 8 = 14$ years old together, so Mom is $36 - 14 = 22$ years ahead of their sum. Each year Mom gains 1 year while the children's sum gains 2 years, closing the gap by 1 year. It takes 22 years.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: age problems",
+     "hint": "Track the gap between Mom's age and the children's total age."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "Road trip speed. A car drives 60 miles at 30 miles per hour, then another 60 miles at 60 miles per hour. What is its average speed for the whole trip, in miles per hour?",
+     "options": [
+      "36",
+      "42",
+      "45",
+      "40",
+      "48"
+     ],
+     "correctAnswer": "40",
+     "working": "The first part takes $60 \\div 30 = 2$ hours, and the second part takes $60 \\div 60 = 1$ hour. The car drives 120 miles in 3 hours, so its average speed is $120 \\div 3 = 40$ miles per hour.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: average speed",
+     "hint": "Find the time for each part of the trip separately."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "Painted cube. A 3-by-3-by-3 cube is built from 27 small cubes, and the whole outside is painted. How many small cubes have paint on exactly two faces?",
+     "options": [
+      "6",
+      "8",
+      "18",
+      "12",
+      "20"
+     ],
+     "correctAnswer": "12",
+     "working": "A small cube with paint on exactly two faces sits in the middle of an edge of the big cube. The big cube has 12 edges, and each edge has exactly 1 such middle cube. So 12 small cubes have paint on exactly two faces.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20370%20260%22%20width%3D%22370%22%20height%3D%22260%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22370%22%20height%3D%22260%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%2270.0%2C80.0%20125.0%2C40.0%20251.0%2C40.0%20196.0%2C80.0%22%20fill%3D%22%23fef3c7%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22112.0%22%20y1%3D%2280.0%22%20x2%3D%22167.0%22%20y2%3D%2240.0%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2288.3%22%20y1%3D%2266.7%22%20x2%3D%22214.3%22%20y2%3D%2266.7%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22154.0%22%20y1%3D%2280.0%22%20x2%3D%22209.0%22%20y2%3D%2240.0%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22106.7%22%20y1%3D%2253.3%22%20x2%3D%22232.7%22%20y2%3D%2253.3%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22196.0%2C80.0%20251.0%2C40.0%20251.0%2C166.0%20196.0%2C206.0%22%20fill%3D%22%23bfdbfe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22196.0%22%20y1%3D%22122.0%22%20x2%3D%22251.0%22%20y2%3D%2282.0%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22214.3%22%20y1%3D%2266.7%22%20x2%3D%22214.3%22%20y2%3D%22192.7%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22196.0%22%20y1%3D%22164.0%22%20x2%3D%22251.0%22%20y2%3D%22124.0%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22232.7%22%20y1%3D%2253.3%22%20x2%3D%22232.7%22%20y2%3D%22179.3%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2270%22%20y%3D%2280%22%20width%3D%2242%22%20height%3D%2242%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22112%22%20y%3D%2280%22%20width%3D%2242%22%20height%3D%2242%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22154%22%20y%3D%2280%22%20width%3D%2242%22%20height%3D%2242%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%2270%22%20y%3D%22122%22%20width%3D%2242%22%20height%3D%2242%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22112%22%20y%3D%22122%22%20width%3D%2242%22%20height%3D%2242%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22154%22%20y%3D%22122%22%20width%3D%2242%22%20height%3D%2242%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%2270%22%20y%3D%22164%22%20width%3D%2242%22%20height%3D%2242%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22112%22%20y%3D%22164%22%20width%3D%2242%22%20height%3D%2242%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22154%22%20y%3D%22164%22%20width%3D%2242%22%20height%3D%2242%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Ctext%20x%3D%22185%22%20y%3D%22245%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E3%20by%203%20by%203%20cube%2C%20outside%20painted%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 260\" width=\"370\" height=\"260\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"370\" height=\"260\" fill=\"#ffffff\"/><polygon points=\"70.0,80.0 125.0,40.0 251.0,40.0 196.0,80.0\" fill=\"#fef3c7\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"112.0\" y1=\"80.0\" x2=\"167.0\" y2=\"40.0\" stroke=\"#1f3a5f\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"88.3\" y1=\"66.7\" x2=\"214.3\" y2=\"66.7\" stroke=\"#1f3a5f\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"154.0\" y1=\"80.0\" x2=\"209.0\" y2=\"40.0\" stroke=\"#1f3a5f\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"106.7\" y1=\"53.3\" x2=\"232.7\" y2=\"53.3\" stroke=\"#1f3a5f\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><polygon points=\"196.0,80.0 251.0,40.0 251.0,166.0 196.0,206.0\" fill=\"#bfdbfe\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"196.0\" y1=\"122.0\" x2=\"251.0\" y2=\"82.0\" stroke=\"#1f3a5f\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"214.3\" y1=\"66.7\" x2=\"214.3\" y2=\"192.7\" stroke=\"#1f3a5f\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"196.0\" y1=\"164.0\" x2=\"251.0\" y2=\"124.0\" stroke=\"#1f3a5f\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"232.7\" y1=\"53.3\" x2=\"232.7\" y2=\"179.3\" stroke=\"#1f3a5f\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><rect x=\"70\" y=\"80\" width=\"42\" height=\"42\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"1.5\"/><rect x=\"112\" y=\"80\" width=\"42\" height=\"42\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"1.5\"/><rect x=\"154\" y=\"80\" width=\"42\" height=\"42\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"1.5\"/><rect x=\"70\" y=\"122\" width=\"42\" height=\"42\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"1.5\"/><rect x=\"112\" y=\"122\" width=\"42\" height=\"42\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"1.5\"/><rect x=\"154\" y=\"122\" width=\"42\" height=\"42\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"1.5\"/><rect x=\"70\" y=\"164\" width=\"42\" height=\"42\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"1.5\"/><rect x=\"112\" y=\"164\" width=\"42\" height=\"42\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"1.5\"/><rect x=\"154\" y=\"164\" width=\"42\" height=\"42\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"1.5\"/><text x=\"185\" y=\"245\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">3 by 3 by 3 cube, outside painted</text></svg>",
+     "topic": "Geometry: painted cubes",
+     "hint": "Think about where a small cube can touch exactly two outside faces."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "Sunday count. What is the greatest number of Sundays that can fall within 45 days in a row?",
+     "options": [
+      "6",
+      "8",
+      "7",
+      "9",
+      "10"
+     ],
+     "correctAnswer": "7",
+     "working": "A span of 45 days is 6 full weeks plus 3 extra days. The 6 full weeks contain 6 Sundays, and the extra 3 days can include at most 1 more Sunday. Starting the span on a Sunday gives Sundays on days 1, 8, 15, 22, 29, 36, and 43, so the greatest number is 7.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: calendar counting",
+     "hint": "Break 45 days into full weeks plus leftover days."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "Dot triangles. Dots are arranged in triangles: the 1st has 1 dot, the 2nd has 3 dots, the 3rd has 6 dots, the 4th has 10 dots, and so on. How many dots are in the 20th triangle?",
+     "options": [
+      "190",
+      "200",
+      "220",
+      "231",
+      "210"
+     ],
+     "correctAnswer": "210",
+     "working": "The 20th triangle has rows of 1, 2, 3, ..., 20 dots. The total is $1 + 2 + \\cdots + 20 = 20 \\times 21 \\div 2 = 210$ dots.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20220%22%20width%3D%22360%22%20height%3D%22220%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22360%22%20height%3D%22220%22%20fill%3D%22%23ffffff%22%2F%3E%3Ccircle%20cx%3D%2270.0%22%20cy%3D%2245%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ctext%20x%3D%2270%22%20y%3D%22175%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E1%20dots%3C%2Ftext%3E%3Ccircle%20cx%3D%22180.0%22%20cy%3D%2245%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22163.0%22%20cy%3D%2279%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22197.0%22%20cy%3D%2279%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22175%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E3%20dots%3C%2Ftext%3E%3Ccircle%20cx%3D%22290.0%22%20cy%3D%2245%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22273.0%22%20cy%3D%2279%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22307.0%22%20cy%3D%2279%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22256.0%22%20cy%3D%22113%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22290.0%22%20cy%3D%22113%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22324.0%22%20cy%3D%22113%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ctext%20x%3D%22290%22%20y%3D%22175%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E6%20dots%3C%2Ftext%3E%3Ctext%20x%3D%22180%22%20y%3D%22205%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E1st%2C%202nd%20and%203rd%20dot%20triangles%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" width=\"360\" height=\"220\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"220\" fill=\"#ffffff\"/><circle cx=\"70.0\" cy=\"45\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><text x=\"70\" y=\"175\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">1 dots</text><circle cx=\"180.0\" cy=\"45\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"163.0\" cy=\"79\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"197.0\" cy=\"79\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><text x=\"180\" y=\"175\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">3 dots</text><circle cx=\"290.0\" cy=\"45\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"273.0\" cy=\"79\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"307.0\" cy=\"79\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"256.0\" cy=\"113\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"290.0\" cy=\"113\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"324.0\" cy=\"113\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><text x=\"290\" y=\"175\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">6 dots</text><text x=\"180\" y=\"205\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">1st, 2nd and 3rd dot triangles</text></svg>",
+     "topic": "Algebra: triangular numbers",
+     "hint": "The dot counts are sums of consecutive whole numbers starting from 1."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "Digit sum nine. A two-digit number is chosen at random. The probability that its digits add up to 9 is $m/n$ in lowest terms. Find $m + n$.",
+     "options": [
+      "9",
+      "11",
+      "10",
+      "19",
+      "99"
+     ],
+     "correctAnswer": "11",
+     "working": "The two-digit numbers with digit sum 9 are 18, 27, 36, 45, 54, 63, 72, 81, and 90, which is 9 numbers. There are 90 two-digit numbers in all, so the probability is $9/90 = 1/10$ and $m + n = 11$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting & Probability: digit probability",
+     "hint": "List the two-digit numbers whose digits add to 9."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "Consecutive sums. The number 9 can be written as a sum of one or more consecutive positive whole numbers in 3 ways: 9, 4 + 5, and 2 + 3 + 4. In how many ways can 105 be written this way?",
+     "options": [
+      "8",
+      "6",
+      "7",
+      "9",
+      "12"
+     ],
+     "correctAnswer": "8",
+     "working": "A run with an odd number of terms has its middle term equal to 105 divided by the number of terms, and lengths 1, 3, 5, and 7 work: 105; $34 + 35 + 36$; 19 to 23; and 12 to 18. A run with an even number of terms pairs up to an odd total each pair, and lengths 2, 6, 10, and 14 work: $52 + 53$; 15 to 20; 6 to 15; and 1 to 14. That is $4 + 4 = 8$ ways in all.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: consecutive sums",
+     "hint": "Try runs with odd lengths and runs with even lengths separately."
+    }
+   ]
+  },
+  {
+   "testNumber": 5,
+   "title": "Division 1 Mock Test 5",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "Night owl. One owl hoots every 6 minutes and another owl hoots every 10 minutes. Both hoot at exactly midnight. From midnight to 2:00, counting both midnight and 2:00, how many times do they hoot at the same moment?",
+     "options": [
+      "4",
+      "6",
+      "7",
+      "5",
+      "9"
+     ],
+     "correctAnswer": "5",
+     "working": "They hoot together every 30 minutes, the least common multiple of 6 and 10. In 120 minutes this happens at 0, 30, 60, 90, and 120 minutes after midnight, which is 5 times.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: least common multiple",
+     "hint": "Find how often the two hooting cycles line up."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Pizza party. Three pizzas are each cut into 8 equal slices. Tom eats 3/8 of a pizza, Sara eats 1/4 of a pizza, and four friends eat 3 slices each. How many slices are left?",
+     "options": [
+      "5",
+      "7",
+      "6",
+      "8",
+      "10"
+     ],
+     "correctAnswer": "7",
+     "working": "There are $3 \\times 8 = 24$ slices in all. Tom eats 3 slices, Sara eats 2 slices, and the four friends eat $4 \\times 3 = 12$ slices. That leaves $24 - 3 - 2 - 12 = 7$ slices.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: fractions of a whole",
+     "hint": "Turn each person's share into a number of slices."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "Jump rope. Ella jumps rope 84 times per minute and Jo jumps 72 times per minute. Jo starts 1 minute before Ella. After how many seconds of Ella jumping have they done the same number of jumps?",
+     "options": [
+      "300",
+      "330",
+      "420",
+      "480",
+      "360"
+     ],
+     "correctAnswer": "360",
+     "working": "When Ella starts, Jo is already 72 jumps ahead. Ella gains $84 - 72 = 12$ jumps per minute, so she catches up after $72 \\div 12 = 6$ minutes. That is $6 \\times 60 = 360$ seconds of Ella jumping.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: catching up rates",
+     "hint": "Work out Jo's head start and how fast Ella gains on her."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Lemonade stand. Kai sells lemonade for $0.75 a cup and earns $27. How many cups does he sell?",
+     "options": [
+      "36",
+      "32",
+      "34",
+      "38",
+      "40"
+     ],
+     "correctAnswer": "36",
+     "working": "Four cups earn $4 \\times 0.75 = 3$ dollars. Earning 27 dollars takes $27 \\div 3 = 9$ groups of four cups, so Kai sells $9 \\times 4 = 36$ cups.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: money and division",
+     "hint": "Find how many cups earn a round amount like 3 dollars."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "Pyramid edges. A pyramid has a six-sided base. How many edges does it have?",
+     "options": [
+      "9",
+      "10",
+      "12",
+      "14",
+      "18"
+     ],
+     "correctAnswer": "12",
+     "working": "The six-sided base has 6 edges. Six more edges run from the corners of the base up to the top point. The pyramid has $6 + 6 = 12$ edges in all.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20238%22%20width%3D%22360%22%20height%3D%22238%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22360%22%20height%3D%22238%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22285.0%2C150.0%20232.5%2C186.4%20127.5%2C186.4%2075.0%2C150.0%20127.5%2C113.6%20232.5%2C113.6%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%22180.0%22%20y1%3D%2235.0%22%20x2%3D%22285.0%22%20y2%3D%22150.0%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22180.0%22%20y1%3D%2235.0%22%20x2%3D%22232.5%22%20y2%3D%22186.4%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22180.0%22%20y1%3D%2235.0%22%20x2%3D%22127.5%22%20y2%3D%22186.4%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22180.0%22%20y1%3D%2235.0%22%20x2%3D%2275.0%22%20y2%3D%22150.0%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22180.0%22%20y1%3D%2235.0%22%20x2%3D%22127.5%22%20y2%3D%22113.6%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22180.0%22%20y1%3D%2235.0%22%20x2%3D%22232.5%22%20y2%3D%22113.6%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2235%22%20r%3D%224%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22222%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3Esix-sided%20base%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 238\" width=\"360\" height=\"238\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"238\" fill=\"#ffffff\"/><polygon points=\"285.0,150.0 232.5,186.4 127.5,186.4 75.0,150.0 127.5,113.6 232.5,113.6\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"180.0\" y1=\"35.0\" x2=\"285.0\" y2=\"150.0\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"35.0\" x2=\"232.5\" y2=\"186.4\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"35.0\" x2=\"127.5\" y2=\"186.4\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"35.0\" x2=\"75.0\" y2=\"150.0\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"35.0\" x2=\"127.5\" y2=\"113.6\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"35.0\" x2=\"232.5\" y2=\"113.6\" stroke=\"#1f3a5f\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"180\" cy=\"35\" r=\"4\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><text x=\"180\" y=\"222\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">six-sided base</text></svg>",
+     "topic": "Geometry: edges of solids",
+     "hint": "Count the base edges and the edges up to the top separately."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Odd sevens. How many two-digit numbers are odd multiples of 7?",
+     "options": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "13"
+     ],
+     "correctAnswer": "6",
+     "working": "The two-digit multiples of 7 are 14, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84, 91, and 98. The odd ones are 21, 35, 49, 63, 77, and 91, which is 6 numbers.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: multiples",
+     "hint": "List the two-digit multiples of 7 and pick out the odd ones."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "Plus, minus. What is $1 - 2 + 3 - 4 + 5 - 6 + \\cdots - 50 + 51$?",
+     "options": [
+      "24",
+      "25",
+      "27",
+      "51",
+      "26"
+     ],
+     "correctAnswer": "26",
+     "working": "Pair the terms as $(1 - 2), (3 - 4), \\ldots, (49 - 50)$. There are 25 pairs, each equal to $-1$, giving $-25$. Adding the final 51 gives $-25 + 51 = 26$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: pairing terms",
+     "hint": "Group neighboring terms into pairs with the same value."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "Half a rectangle. A 6-by-8 rectangle is cut along a diagonal into two triangles. What is the perimeter of one triangle?",
+     "options": [
+      "20",
+      "22",
+      "24",
+      "26",
+      "28"
+     ],
+     "correctAnswer": "24",
+     "working": "The diagonal is the hypotenuse of a right triangle with legs 6 and 8, so it has length $\\sqrt{6^2 + 8^2} = \\sqrt{100} = 10$. The triangle has sides 6, 8, and 10, so its perimeter is $6 + 8 + 10 = 24$.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20255%22%20width%3D%22360%22%20height%3D%22255%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22360%22%20height%3D%22255%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%2245%22%20width%3D%22240%22%20height%3D%22180%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%222%22%2F%3E%3Cpolygon%20points%3D%2260.0%2C225.0%20300.0%2C225.0%20300.0%2C45.0%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cline%20x1%3D%2260.0%22%20y1%3D%22225.0%22%20x2%3D%22300.0%22%20y2%3D%2245.0%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Ctext%20x%3D%22180.0%22%20y%3D%2233%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E8%3C%2Ftext%3E%3Ctext%20x%3D%22318%22%20y%3D%22135.0%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E6%3C%2Ftext%3E%3Ctext%20x%3D%22180.0%22%20y%3D%22251%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3Ecut%20along%20a%20diagonal%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 255\" width=\"360\" height=\"255\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"255\" fill=\"#ffffff\"/><rect x=\"60\" y=\"45\" width=\"240\" height=\"180\" fill=\"#eff6ff\" stroke=\"#1f3a5f\" stroke-width=\"2\"/><polygon points=\"60.0,225.0 300.0,225.0 300.0,45.0\" fill=\"#dbeafe\" stroke=\"#1f3a5f\" stroke-width=\"1\" stroke-linejoin=\"round\"/><line x1=\"60.0\" y1=\"225.0\" x2=\"300.0\" y2=\"45.0\" stroke=\"#b45309\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"180.0\" y=\"33\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">8</text><text x=\"318\" y=\"135.0\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">6</text><text x=\"180.0\" y=\"251\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">cut along a diagonal</text></svg>",
+     "topic": "Geometry: Pythagorean theorem",
+     "hint": "Find the diagonal length before adding the three sides."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "Coin jar. A jar has 15 coins, all nickels (5 cents) and dimes (10 cents), worth $1.10 in all. How many nickels are there?",
+     "options": [
+      "6",
+      "7",
+      "9",
+      "8",
+      "10"
+     ],
+     "correctAnswer": "8",
+     "working": "If all 15 coins were nickels, they would be worth $15 \\times 5 = 75$ cents. Each dime adds 5 extra cents, and $110 - 75 = 35$ extra cents are needed, so there are $35 \\div 5 = 7$ dimes. That leaves $15 - 7 = 8$ nickels.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: coin problems",
+     "hint": "Imagine all the coins are nickels, then account for the extra value."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "Fruit scale. An apple and a banana weigh 300 grams together. The banana and a cherry weigh 250 grams. The apple and the cherry weigh 350 grams. How many grams does the apple weigh?",
+     "options": [
+      "200",
+      "150",
+      "175",
+      "225",
+      "250"
+     ],
+     "correctAnswer": "200",
+     "working": "Adding all three facts counts each fruit twice, giving $300 + 250 + 350 = 900$ grams, so all three fruits weigh $900 \\div 2 = 450$ grams. Removing the banana and cherry, which weigh 250 grams, leaves $450 - 250 = 200$ grams for the apple.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: systems of equations",
+     "hint": "Add all three weighings together and see what each fruit contributes."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "Octagon lines. How many diagonals does an eight-sided polygon have?",
+     "options": [
+      "16",
+      "24",
+      "20",
+      "28",
+      "40"
+     ],
+     "correctAnswer": "20",
+     "working": "From each corner, diagonals go to every corner except itself and its two neighbors, which is $8 - 3 = 5$ diagonals per corner. Counting from all 8 corners counts each diagonal twice, so there are $8 \\times 5 \\div 2 = 20$ diagonals.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20248%22%20width%3D%22360%22%20height%3D%22248%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22360%22%20height%3D%22248%22%20fill%3D%22%23ffffff%22%2F%3E%3Cline%20x1%3D%22215.2%22%20y1%3D%2230.0%22%20x2%3D%22265.0%22%20y2%3D%22150.2%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22215.2%22%20y1%3D%2230.0%22%20x2%3D%22215.2%22%20y2%3D%22200.0%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22215.2%22%20y1%3D%2230.0%22%20x2%3D%22144.8%22%20y2%3D%22200.0%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22215.2%22%20y1%3D%2230.0%22%20x2%3D%2295.0%22%20y2%3D%22150.2%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22215.2%22%20y1%3D%2230.0%22%20x2%3D%2295.0%22%20y2%3D%2279.8%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22265.0%22%20y1%3D%2279.8%22%20x2%3D%22215.2%22%20y2%3D%22200.0%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22265.0%22%20y1%3D%2279.8%22%20x2%3D%22144.8%22%20y2%3D%22200.0%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22265.0%22%20y1%3D%2279.8%22%20x2%3D%2295.0%22%20y2%3D%22150.2%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22265.0%22%20y1%3D%2279.8%22%20x2%3D%2295.0%22%20y2%3D%2279.8%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22265.0%22%20y1%3D%2279.8%22%20x2%3D%22144.8%22%20y2%3D%2230.0%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22265.0%22%20y1%3D%22150.2%22%20x2%3D%22144.8%22%20y2%3D%22200.0%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22265.0%22%20y1%3D%22150.2%22%20x2%3D%2295.0%22%20y2%3D%22150.2%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22265.0%22%20y1%3D%22150.2%22%20x2%3D%2295.0%22%20y2%3D%2279.8%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22265.0%22%20y1%3D%22150.2%22%20x2%3D%22144.8%22%20y2%3D%2230.0%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22215.2%22%20y1%3D%22200.0%22%20x2%3D%2295.0%22%20y2%3D%22150.2%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22215.2%22%20y1%3D%22200.0%22%20x2%3D%2295.0%22%20y2%3D%2279.8%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22215.2%22%20y1%3D%22200.0%22%20x2%3D%22144.8%22%20y2%3D%2230.0%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22144.8%22%20y1%3D%22200.0%22%20x2%3D%2295.0%22%20y2%3D%2279.8%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%22144.8%22%20y1%3D%22200.0%22%20x2%3D%22144.8%22%20y2%3D%2230.0%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cline%20x1%3D%2295.0%22%20y1%3D%22150.2%22%20x2%3D%22144.8%22%20y2%3D%2230.0%22%20stroke%3D%22%2393c5fd%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpolygon%20points%3D%22215.2%2C30.0%20265.0%2C79.8%20265.0%2C150.2%20215.2%2C200.0%20144.8%2C200.0%2095.0%2C150.2%2095.0%2C79.8%20144.8%2C30.0%22%20fill%3D%22none%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%22215.20687577758827%22%20cy%3D%2230.003083008961625%22%20r%3D%224%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22264.99691699103835%22%20cy%3D%2279.79312422241173%22%20r%3D%224%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22264.99691699103835%22%20cy%3D%22150.20687577758827%22%20r%3D%224%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22215.20687577758827%22%20cy%3D%22199.99691699103838%22%20r%3D%224%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22144.79312422241173%22%20cy%3D%22199.99691699103838%22%20r%3D%224%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%2295.00308300896162%22%20cy%3D%22150.20687577758827%22%20r%3D%224%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%2295.00308300896161%22%20cy%3D%2279.79312422241175%22%20r%3D%224%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22144.79312422241176%22%20cy%3D%2230.00308300896161%22%20r%3D%224%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22232%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3Eeight-sided%20polygon%20and%20its%20diagonals%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 248\" width=\"360\" height=\"248\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"248\" fill=\"#ffffff\"/><line x1=\"215.2\" y1=\"30.0\" x2=\"265.0\" y2=\"150.2\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"215.2\" y1=\"30.0\" x2=\"215.2\" y2=\"200.0\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"215.2\" y1=\"30.0\" x2=\"144.8\" y2=\"200.0\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"215.2\" y1=\"30.0\" x2=\"95.0\" y2=\"150.2\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"215.2\" y1=\"30.0\" x2=\"95.0\" y2=\"79.8\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"265.0\" y1=\"79.8\" x2=\"215.2\" y2=\"200.0\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"265.0\" y1=\"79.8\" x2=\"144.8\" y2=\"200.0\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"265.0\" y1=\"79.8\" x2=\"95.0\" y2=\"150.2\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"265.0\" y1=\"79.8\" x2=\"95.0\" y2=\"79.8\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"265.0\" y1=\"79.8\" x2=\"144.8\" y2=\"30.0\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"265.0\" y1=\"150.2\" x2=\"144.8\" y2=\"200.0\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"265.0\" y1=\"150.2\" x2=\"95.0\" y2=\"150.2\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"265.0\" y1=\"150.2\" x2=\"95.0\" y2=\"79.8\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"265.0\" y1=\"150.2\" x2=\"144.8\" y2=\"30.0\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"215.2\" y1=\"200.0\" x2=\"95.0\" y2=\"150.2\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"215.2\" y1=\"200.0\" x2=\"95.0\" y2=\"79.8\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"215.2\" y1=\"200.0\" x2=\"144.8\" y2=\"30.0\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"144.8\" y1=\"200.0\" x2=\"95.0\" y2=\"79.8\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"144.8\" y1=\"200.0\" x2=\"144.8\" y2=\"30.0\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><line x1=\"95.0\" y1=\"150.2\" x2=\"144.8\" y2=\"30.0\" stroke=\"#93c5fd\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><polygon points=\"215.2,30.0 265.0,79.8 265.0,150.2 215.2,200.0 144.8,200.0 95.0,150.2 95.0,79.8 144.8,30.0\" fill=\"none\" stroke=\"#1f3a5f\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"215.20687577758827\" cy=\"30.003083008961625\" r=\"4\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"264.99691699103835\" cy=\"79.79312422241173\" r=\"4\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"264.99691699103835\" cy=\"150.20687577758827\" r=\"4\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"215.20687577758827\" cy=\"199.99691699103838\" r=\"4\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"144.79312422241173\" cy=\"199.99691699103838\" r=\"4\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"95.00308300896162\" cy=\"150.20687577758827\" r=\"4\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"95.00308300896161\" cy=\"79.79312422241175\" r=\"4\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"144.79312422241176\" cy=\"30.00308300896161\" r=\"4\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><text x=\"180\" y=\"232\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">eight-sided polygon and its diagonals</text></svg>",
+     "topic": "Geometry: diagonals of polygons",
+     "hint": "Count the diagonals from one corner, then fix the double counting."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "Prime roll. Two standard dice are rolled. The probability that the sum is a prime number is $m/n$ in lowest terms. Find $m + n$.",
+     "options": [
+      "17",
+      "12",
+      "15",
+      "19",
+      "23"
+     ],
+     "correctAnswer": "17",
+     "working": "There are 36 equally likely outcomes. Prime sums are 2, 3, 5, 7, and 11, with 1, 2, 4, 6, and 2 ways respectively, for $1 + 2 + 4 + 6 + 2 = 15$ outcomes. The probability is $15/36 = 5/12$, so $m + n = 17$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting & Probability: dice probability",
+     "hint": "Count the outcomes for each prime sum separately."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "Last digit. What is the ones digit of $2^{2026}$?",
+     "options": [
+      "2",
+      "6",
+      "8",
+      "4",
+      "9"
+     ],
+     "correctAnswer": "4",
+     "working": "The ones digits of powers of 2 repeat in the cycle 2, 4, 8, 6. Since 2026 leaves remainder 2 when divided by 4, $2^{2026}$ matches the second entry in the cycle. Its ones digit is 4.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: ones digit cycles",
+     "hint": "Write out the ones digits of the first few powers of 2 and look for a cycle."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "Divisor product. What is the product of all the positive divisors of 12?",
+     "options": [
+      "864",
+      "1296",
+      "2592",
+      "3456",
+      "1728"
+     ],
+     "correctAnswer": "1728",
+     "working": "The positive divisors of 12 are 1, 2, 3, 4, 6, and 12. They pair up as $1 \\times 12$, $2 \\times 6$, and $3 \\times 4$, each pair giving 12. The product is $12 \\times 12 \\times 12 = 1728$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: divisors",
+     "hint": "Pair each divisor with the divisor that multiplies with it to make 12."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "Two rows of dots. Three dots are on one straight line, and three more dots are on a different line parallel to it. How many triangles have all three corners at these six dots?",
+     "options": [
+      "12",
+      "18",
+      "15",
+      "19",
+      "20"
+     ],
+     "correctAnswer": "18",
+     "working": "There are $\\binom{6}{3} = 20$ ways to choose 3 of the 6 dots. Only 2 choices fail to make a triangle: the 3 dots on one line and the 3 dots on the other line. So there are $20 - 2 = 18$ triangles.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20220%22%20width%3D%22360%22%20height%3D%22220%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22360%22%20height%3D%22220%22%20fill%3D%22%23ffffff%22%2F%3E%3Cline%20x1%3D%2245.0%22%20y1%3D%2270.0%22%20x2%3D%22315.0%22%20y2%3D%2270.0%22%20stroke%3D%22%239ca3af%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%226%205%22%2F%3E%3Cline%20x1%3D%2245.0%22%20y1%3D%22160.0%22%20x2%3D%22315.0%22%20y2%3D%22160.0%22%20stroke%3D%22%239ca3af%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%226%205%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%2270%22%20r%3D%2210%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%22160%22%20r%3D%2210%22%20fill%3D%22%231f3a5f%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2270%22%20r%3D%2210%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22160%22%20r%3D%2210%22%20fill%3D%22%231f3a5f%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22270%22%20cy%3D%2270%22%20r%3D%2210%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22270%22%20cy%3D%22160%22%20r%3D%2210%22%20fill%3D%22%231f3a5f%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22205%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3Ethree%20dots%20on%20each%20of%20two%20parallel%20lines%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" width=\"360\" height=\"220\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"220\" fill=\"#ffffff\"/><line x1=\"45.0\" y1=\"70.0\" x2=\"315.0\" y2=\"70.0\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 5\"/><line x1=\"45.0\" y1=\"160.0\" x2=\"315.0\" y2=\"160.0\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"6 5\"/><circle cx=\"90\" cy=\"70\" r=\"10\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"90\" cy=\"160\" r=\"10\" fill=\"#1f3a5f\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"180\" cy=\"70\" r=\"10\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"180\" cy=\"160\" r=\"10\" fill=\"#1f3a5f\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"270\" cy=\"70\" r=\"10\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"270\" cy=\"160\" r=\"10\" fill=\"#1f3a5f\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><text x=\"180\" y=\"205\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">three dots on each of two parallel lines</text></svg>",
+     "topic": "Counting & Probability: choosing triangle corners",
+     "hint": "Count all choices of 3 dots, then remove the choices that are not triangles."
+    }
+   ]
+  },
+  {
+   "testNumber": 6,
+   "title": "Division 1 Mock Test 6",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "Snail A crawls 3 cm per minute. Snail B starts from the same spot 4 minutes later and crawls the same way at 5 cm per minute. How many cm from the start are they when snail B catches up?",
+     "options": [
+      "36",
+      "20",
+      "30",
+      "40",
+      "24"
+     ],
+     "correctAnswer": "30",
+     "working": "Step 1: When B starts, A is $4 \\times 3 = 12$ cm ahead. Step 2: B gains $5 - 3 = 2$ cm each minute, so B needs $12 \\div 2 = 6$ minutes to catch up. Step 3: In that time B crawls $6 \\times 5 = 30$ cm.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: Catch-up motion",
+     "hint": "Work out how far ahead snail A is when snail B starts."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A bag has fewer than 50 candies. When they are shared equally among 6 kids, with as many as possible for each, 5 candies are left over. Shared the same way among 7 kids, 3 are left over. How many candies are in the bag?",
+     "options": [
+      "17",
+      "11",
+      "35",
+      "23",
+      "29"
+     ],
+     "correctAnswer": "17",
+     "working": "Step 1: Numbers under 50 leaving 5 when divided by 6 are $5, 11, 17, 23, 29, 35, 41, 47$. Step 2: Check each one when divided by 7. Only $17 = 2 \\times 7 + 3$ leaves 3, so there are 17 candies.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: Remainders",
+     "hint": "List the numbers under 50 that leave 5 when divided by 6."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "What is the largest four-digit number whose four digits are all different and add up to 20?",
+     "options": [
+      "9821",
+      "9803",
+      "8930",
+      "9740",
+      "9830"
+     ],
+     "correctAnswer": "9830",
+     "working": "Step 1: Make the first digit as large as possible, so use 9. Step 2: Make the second digit as large as possible, so use 8. Step 3: The last two digits must add to $20 - 9 - 8 = 3$, and the largest choice with different digits is 3 then 0. The number is 9830.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: Digit sums and place value",
+     "hint": "Choose the largest possible first digit, then the largest possible second digit."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "January 1 is a Monday. On what date in January is the third Friday?",
+     "options": [
+      "18",
+      "19",
+      "12",
+      "20",
+      "26"
+     ],
+     "correctAnswer": "19",
+     "working": "Step 1: January 1 is Monday, so January 5 is Friday. Step 2: Add 7 days each time to get the next Fridays: $5, 12, 19$. Step 3: The third Friday is January 19.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Calendar patterns",
+     "hint": "Find the date of the first Friday."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "A 5-by-5 square is made of 25 small square tiles. How many tiles touch the outside edge of the big square?",
+     "options": [
+      "12",
+      "15",
+      "24",
+      "16",
+      "20"
+     ],
+     "correctAnswer": "16",
+     "working": "Step 1: The tiles that do not touch the edge form a $3 \\times 3$ square in the middle. Step 2: That is $3 \\times 3 = 9$ inside tiles. Step 3: The border tiles number $25 - 9 = 16$.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20290%22%20width%3D%22100%25%22%20style%3D%22max-width%3A340px%22%20role%3D%22img%22%3E%3Crect%20x%3D%2240%22%20y%3D%2225%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2284%22%20y%3D%2225%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22128%22%20y%3D%2225%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22172%22%20y%3D%2225%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22216%22%20y%3D%2225%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2269%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2284%22%20y%3D%2269%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22128%22%20y%3D%2269%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22172%22%20y%3D%2269%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22216%22%20y%3D%2269%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22113%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2284%22%20y%3D%22113%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22128%22%20y%3D%22113%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22172%22%20y%3D%22113%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22216%22%20y%3D%22113%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22157%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2284%22%20y%3D%22157%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22128%22%20y%3D%22157%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22172%22%20y%3D%22157%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22216%22%20y%3D%22157%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22201%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%2284%22%20y%3D%22201%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22128%22%20y%3D%22201%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22172%22%20y%3D%22201%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22216%22%20y%3D%22201%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22150%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3E5%20by%205%20tiles%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 290\" width=\"100%\" style=\"max-width:340px\" role=\"img\"><rect x=\"40\" y=\"25\" width=\"44\" height=\"44\" fill=\"#fde68a\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"84\" y=\"25\" width=\"44\" height=\"44\" fill=\"#fde68a\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"128\" y=\"25\" width=\"44\" height=\"44\" fill=\"#fde68a\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"172\" y=\"25\" width=\"44\" height=\"44\" fill=\"#fde68a\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"216\" y=\"25\" width=\"44\" height=\"44\" fill=\"#fde68a\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"40\" y=\"69\" width=\"44\" height=\"44\" fill=\"#fde68a\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"84\" y=\"69\" width=\"44\" height=\"44\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"128\" y=\"69\" width=\"44\" height=\"44\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"172\" y=\"69\" width=\"44\" height=\"44\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"216\" y=\"69\" width=\"44\" height=\"44\" fill=\"#fde68a\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"40\" y=\"113\" width=\"44\" height=\"44\" fill=\"#fde68a\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"84\" y=\"113\" width=\"44\" height=\"44\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"128\" y=\"113\" width=\"44\" height=\"44\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"172\" y=\"113\" width=\"44\" height=\"44\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"216\" y=\"113\" width=\"44\" height=\"44\" fill=\"#fde68a\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"40\" y=\"157\" width=\"44\" height=\"44\" fill=\"#fde68a\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"84\" y=\"157\" width=\"44\" height=\"44\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"128\" y=\"157\" width=\"44\" height=\"44\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"172\" y=\"157\" width=\"44\" height=\"44\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"216\" y=\"157\" width=\"44\" height=\"44\" fill=\"#fde68a\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"40\" y=\"201\" width=\"44\" height=\"44\" fill=\"#fde68a\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"84\" y=\"201\" width=\"44\" height=\"44\" fill=\"#fde68a\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"128\" y=\"201\" width=\"44\" height=\"44\" fill=\"#fde68a\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"172\" y=\"201\" width=\"44\" height=\"44\" fill=\"#fde68a\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><rect x=\"216\" y=\"201\" width=\"44\" height=\"44\" fill=\"#fde68a\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><text x=\"150\" y=\"275\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">16 border tiles, 9 inside tiles</text></svg>",
+     "topic": "Geometry: Border tiles in a square array",
+     "hint": "Count the tiles in the middle that do not touch the edge."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Lily has $3 more than Max. Together they have $27. How many dollars does Lily have?",
+     "options": [
+      "16",
+      "13",
+      "15",
+      "12",
+      "14"
+     ],
+     "correctAnswer": "15",
+     "working": "Step 1: Set aside Lily's extra $3$ dollars. The remaining $27 - 3 = 24$ dollars split evenly, so Max has $24 \\div 2 = 12$ dollars. Step 2: Lily has $12 + 3 = 15$ dollars.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: Sum and difference",
+     "hint": "Set aside the extra 3 dollars and split what is left evenly."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "How many seconds are in $\\frac14$ of an hour plus $\\frac15$ of a minute?",
+     "options": [
+      "912",
+      "972",
+      "900",
+      "930",
+      "720"
+     ],
+     "correctAnswer": "912",
+     "working": "Step 1: One quarter of an hour is 15 minutes, which is $15 \\times 60 = 900$ seconds. Step 2: One fifth of a minute is $60 \\div 5 = 12$ seconds. Step 3: Together that is $900 + 12 = 912$ seconds.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Fractions of time units",
+     "hint": "Convert each part into seconds before adding."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "The year 2002 reads the same forwards and backwards. What is the first year after 2026 that does?",
+     "options": [
+      "2022",
+      "2121",
+      "2202",
+      "2222",
+      "2112"
+     ],
+     "correctAnswer": "2112",
+     "working": "Step 1: A four-digit year that reads the same both ways has the form $abba$, where $a$ and $b$ are digits. Step 2: Starting with $a = 2$, the years are $2002, 2112, 2222, \\ldots$. Step 3: The first one after 2026 is 2112.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: Palindromic numbers",
+     "hint": "Write such a year in the form abba and list the possibilities in order."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "A library fine is 25 cents on the first late day, and each day it is 10 cents more than the day before. How many cents does a book cost in fines after 5 late days?",
+     "options": [
+      "200",
+      "225",
+      "250",
+      "325",
+      "175"
+     ],
+     "correctAnswer": "225",
+     "working": "Step 1: The daily fines are $25, 35, 45, 55, 65$ cents. Step 2: Add them: $25 + 35 + 45 + 55 + 65 = 225$ cents.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Adding a growing pattern",
+     "hint": "List the fine for each of the five days."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "A tank is $\\frac34$ full. After 20 liters are used, it is $\\frac12$ full. How many liters does the full tank hold?",
+     "options": [
+      "100",
+      "120",
+      "60",
+      "80",
+      "40"
+     ],
+     "correctAnswer": "80",
+     "working": "Step 1: The water used is $\\frac34 - \\frac12 = \\frac14$ of the tank. Step 2: So one quarter of the tank holds 20 liters. Step 3: The full tank holds $4 \\times 20 = 80$ liters.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: Fractions of a whole",
+     "hint": "Work out what fraction of the tank the 20 liters represent."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A robot walks along the lines of a 3-by-3 square grid, from the top-left corner to the bottom-right corner, moving only right or down along the lines. How many different paths can it take?",
+     "options": [
+      "9",
+      "12",
+      "20",
+      "18",
+      "24"
+     ],
+     "correctAnswer": "20",
+     "working": "Step 1: Every path uses 3 moves right and 3 moves down, for 6 moves in all. Step 2: Choose which 3 of the 6 moves are the rightward moves. Step 3: That gives $\\binom{6}{3} = 20$ paths.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20285%22%20width%3D%22100%25%22%20style%3D%22max-width%3A340px%22%20role%3D%22img%22%3E%3Cline%20x1%3D%2245%22%20y1%3D%2235%22%20x2%3D%2245%22%20y2%3D%22245%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2245%22%20y1%3D%2235%22%20x2%3D%22255%22%20y2%3D%2235%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22115%22%20y1%3D%2235%22%20x2%3D%22115%22%20y2%3D%22245%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2245%22%20y1%3D%22105%22%20x2%3D%22255%22%20y2%3D%22105%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22185%22%20y1%3D%2235%22%20x2%3D%22185%22%20y2%3D%22245%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2245%22%20y1%3D%22175%22%20x2%3D%22255%22%20y2%3D%22175%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22255%22%20y1%3D%2235%22%20x2%3D%22255%22%20y2%3D%22245%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2245%22%20y1%3D%22245%22%20x2%3D%22255%22%20y2%3D%22245%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2235%22%20r%3D%227%22%20fill%3D%22%23dc2626%22%2F%3E%3Ccircle%20cx%3D%22255%22%20cy%3D%22245%22%20r%3D%227%22%20fill%3D%22%2316a34a%22%2F%3E%3Ctext%20x%3D%2245%22%20y%3D%2220%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3Estart%3C%2Ftext%3E%3Ctext%20x%3D%22255%22%20y%3D%22272%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3Efinish%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 305\" width=\"100%\" style=\"max-width:340px\" role=\"img\"><line x1=\"45\" y1=\"35\" x2=\"45\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"45\" y1=\"35\" x2=\"255\" y2=\"35\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"115\" y1=\"35\" x2=\"115\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"45\" y1=\"105\" x2=\"255\" y2=\"105\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"185\" y1=\"35\" x2=\"185\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"45\" y1=\"175\" x2=\"255\" y2=\"175\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"255\" y1=\"35\" x2=\"255\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"45\" y1=\"245\" x2=\"255\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><polyline points=\"45,35 115,35 185,35 185,105 255,105 255,175 255,245\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"4\"/><circle cx=\"45\" cy=\"35\" r=\"7\" fill=\"#dc2626\"/><circle cx=\"255\" cy=\"245\" r=\"7\" fill=\"#16a34a\"/><text x=\"45\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">start</text><text x=\"255\" y=\"272\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">finish</text><text x=\"150\" y=\"292\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">every path: 3 right and 3 down</text></svg>",
+     "topic": "Counting and Probability: Paths on a grid",
+     "hint": "Count how many right moves and down moves every path must use."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "What is the sum of the five inside angles of any five-sided polygon, in degrees?",
+     "options": [
+      "540",
+      "360",
+      "450",
+      "720",
+      "630"
+     ],
+     "correctAnswer": "540",
+     "working": "Step 1: Draw diagonals from one corner to split the pentagon into 3 triangles. Step 2: Each triangle has inside angles adding to $180°$. Step 3: The total is $3 \\times 180° = 540°$.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20235%22%20width%3D%22100%25%22%20style%3D%22max-width%3A340px%22%20role%3D%22img%22%3E%3Cpolygon%20points%3D%22150%2C30%20245%2C99%20209%2C211%2091%2C211%2055%2C99%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%22150%22%20y%3D%22232%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3Ea%20five-sided%20polygon%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 260\" width=\"100%\" style=\"max-width:340px\" role=\"img\"><polygon points=\"150,30 245,99 209,211 91,211 55,99\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><line x1=\"150\" y1=\"30\" x2=\"209\" y2=\"211\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"150\" y1=\"30\" x2=\"91\" y2=\"211\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"150\" y=\"245\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">3 triangles from one corner</text></svg>",
+     "topic": "Geometry: Interior angles of a polygon",
+     "hint": "Split the pentagon into triangles from one corner."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "What is the sum of all the two-digit numbers, from 10 to 99?",
+     "options": [
+      "4850",
+      "5005",
+      "4455",
+      "4950",
+      "4905"
+     ],
+     "correctAnswer": "4905",
+     "working": "Step 1: There are 90 two-digit numbers. Step 2: Pair them as $10 + 99$, $11 + 98$, and so on. Each pair adds to 109, and there are $90 \\div 2 = 45$ pairs. Step 3: The sum is $45 \\times 109 = 4905$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Pairing terms in a sum",
+     "hint": "Pair the smallest number with the largest number."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "One letter is picked at random from the 11 letters of MISSISSIPPI. The probability that it is an S or a P is m/n in lowest terms. Find m + n.",
+     "options": [
+      "18",
+      "17",
+      "22",
+      "15",
+      "16"
+     ],
+     "correctAnswer": "17",
+     "working": "Step 1: MISSISSIPPI has 4 copies of S and 2 copies of P, so 6 of the 11 letters work. Step 2: The probability is $\\frac{6}{11}$, already in lowest terms. Step 3: So $m + n = 6 + 11 = 17$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting and Probability: Probability from letter counts",
+     "hint": "Count how many of the 11 letters are S or P."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "A four-digit number is balanced if its first two digits add up to the same total as its last two digits, like 3524 (3 + 5 = 2 + 4). How many four-digit numbers are balanced?",
+     "options": [
+      "660",
+      "600",
+      "630",
+      "615",
+      "570"
+     ],
+     "correctAnswer": "615",
+     "working": "Step 1: Fix the common digit total $s$. For $s$ from 1 to 9, the first two digits can make $s$ in $s$ ways and the last two in $s + 1$ ways, giving $s(s + 1)$ numbers. Step 2: For $s$ from 10 to 18, each pair can make $s$ in $19 - s$ ways, giving $(19 - s)²$ numbers. Step 3: Adding gives $330 + 285 = 615$ balanced numbers.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting and Probability: Counting by digit total",
+     "hint": "Fix the common total of the first two digits and the last two digits."
+    }
+   ]
+  },
+  {
+   "testNumber": 7,
+   "title": "Division 1 Mock Test 7",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A spider spins 4 webs every day, but every second day the wind blows away 1 of its webs. It starts with no webs. How many webs does it have after 2 weeks?",
+     "options": [
+      "42",
+      "49",
+      "50",
+      "48",
+      "56"
+     ],
+     "correctAnswer": "49",
+     "working": "Step 1: Two weeks is 14 days, so the spider spins $14 \\times 4 = 56$ webs. Step 2: The wind blows one away on $14 \\div 2 = 7$ days. Step 3: It has $56 - 7 = 49$ webs.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Rates over two weeks",
+     "hint": "Count the webs spun in 14 days, then subtract the webs blown away."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "At a party, every pair of guests shakes hands exactly once. There are 28 handshakes in all. How many guests are at the party?",
+     "options": [
+      "14",
+      "6",
+      "7",
+      "8",
+      "9"
+     ],
+     "correctAnswer": "8",
+     "working": "Step 1: With $n$ guests, each guest shakes hands with $n - 1$ others, and each handshake is counted twice. Step 2: So the number of handshakes is $\\frac{n(n - 1)}{2}$. Step 3: Since $\\frac{8 \\times 7}{2} = 28$, there are 8 guests.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting and Probability: Counting pairs",
+     "hint": "Try a number of guests and count the pairs they form."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "What number is one-third of the way from 18 to 63?",
+     "options": [
+      "33",
+      "27",
+      "30",
+      "36",
+      "39"
+     ],
+     "correctAnswer": "33",
+     "working": "Step 1: The distance from 18 to 63 is $63 - 18 = 45$. Step 2: One third of that distance is $45 \\div 3 = 15$. Step 3: Starting at 18 and moving 15 gives $18 + 15 = 33$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: Fractions of a distance",
+     "hint": "Find the full distance from 18 to 63 first."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Three notebooks and two pens cost $13. One notebook costs $3. How many dollars does one pen cost?",
+     "options": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "2"
+     ],
+     "correctAnswer": "2",
+     "working": "Step 1: The three notebooks cost $3 \\times 3 = 9$ dollars. Step 2: So the two pens cost $13 - 9 = 4$ dollars. Step 3: One pen costs $4 \\div 2 = 2$ dollars.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: Finding an unknown cost",
+     "hint": "Work out the cost of the three notebooks first."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "A whole number rounded to the nearest ten is 70. How many different whole numbers could it be?",
+     "options": [
+      "11",
+      "20",
+      "10",
+      "5",
+      "9"
+     ],
+     "correctAnswer": "10",
+     "working": "Step 1: Numbers from 65 up to 74 round to 70, since 65 rounds up and 75 would round to 80. Step 2: Counting from 65 to 74 inclusive gives $74 - 65 + 1 = 10$ numbers.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Rounding to the nearest ten",
+     "hint": "Find the smallest and largest whole numbers that round to 70."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "How many of the numbers from 1 to 100 are perfect squares that are also even?",
+     "options": [
+      "10",
+      "5",
+      "3",
+      "4",
+      "6"
+     ],
+     "correctAnswer": "5",
+     "working": "Step 1: The perfect squares up to 100 are $1, 4, 9, 16, 25, 36, 49, 64, 81, 100$. Step 2: The even ones are $4, 16, 36, 64, 100$. Step 3: There are 5 of them.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: Perfect squares",
+     "hint": "List the perfect squares up to 100 and pick out the even ones."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "A ribbon 5 meters long is cut into pieces that are each 35 cm long. How many full pieces can be cut?",
+     "options": [
+      "16",
+      "15",
+      "13",
+      "14",
+      "12"
+     ],
+     "correctAnswer": "14",
+     "working": "Step 1: Five meters is $5 \\times 100 = 500$ cm. Step 2: Fourteen pieces use $14 \\times 35 = 490$ cm, which fits. Step 3: Fifteen pieces would need $15 \\times 35 = 525$ cm, which is too much, so 14 full pieces can be cut.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Division with a remainder",
+     "hint": "Convert the ribbon length into centimeters."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A frog starts at 0 on a number line. Each turn it jumps 3 forward and then slides 1 back. On which turn does it first reach 20 or more?",
+     "options": [
+      "10",
+      "9",
+      "11",
+      "8",
+      "12"
+     ],
+     "correctAnswer": "10",
+     "working": "Step 1: Each full turn moves the frog $3 - 1 = 2$ steps forward. Step 2: After 9 turns it is at $9 \\times 2 = 18$, and during turn 9 it reached only $16 + 3 = 19$. Step 3: During turn 10 it jumps from 18 to $18 + 3 = 21$, so it first reaches 20 or more on turn 10.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: Repeated jumps and slides",
+     "hint": "Work out where the frog is after each full turn."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "What is the average of the first 15 odd numbers, 1, 3, 5, ..., 29?",
+     "options": [
+      "16",
+      "13",
+      "29",
+      "14",
+      "15"
+     ],
+     "correctAnswer": "15",
+     "working": "Step 1: The first 15 odd numbers add to $15² = 225$. Step 2: Their average is $225 \\div 15 = 15$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Averages of odd numbers",
+     "hint": "The odd numbers are evenly spaced, so look at the middle one."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "A rectangle has whole-number side lengths and area 48. What is the largest possible perimeter?",
+     "options": [
+      "96",
+      "100",
+      "98",
+      "56",
+      "64"
+     ],
+     "correctAnswer": "98",
+     "working": "Step 1: The side lengths multiply to 48. The skinniest choice is 1 by 48. Step 2: Its perimeter is $2 \\times (1 + 48) = 98$. Step 3: Every other factor pair is less skinny and gives a smaller perimeter, so the largest perimeter is 98.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Geometry: Perimeter for a fixed area",
+     "hint": "Try the factor pairs of 48 and see which rectangle is skinniest."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "Ann can paint a fence in 3 hours. Ben can paint the same fence in 6 hours. Working together, how many minutes do they take?",
+     "options": [
+      "60",
+      "120",
+      "90",
+      "135",
+      "180"
+     ],
+     "correctAnswer": "120",
+     "working": "Step 1: In one hour Ann paints $\\frac13$ of the fence and Ben paints $\\frac16$. Step 2: Together they paint $\\frac13 + \\frac16 = \\frac12$ of the fence each hour. Step 3: The whole fence takes 2 hours, which is $2 \\times 60 = 120$ minutes.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: Combined work rates",
+     "hint": "Work out what fraction of the fence each person paints in one hour."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "How many different triangles have whole-number side lengths and a perimeter of 12? Triangles with the same three side lengths count once.",
+     "options": [
+      "4",
+      "2",
+      "5",
+      "3",
+      "6"
+     ],
+     "correctAnswer": "3",
+     "working": "Step 1: The longest side must be less than half the perimeter, so it is at most 5. Step 2: Listing side lengths in increasing order gives $2, 5, 5$ and $3, 4, 5$ and $4, 4, 4$. Step 3: There are 3 such triangles.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Geometry: Triangle side lengths",
+     "hint": "The longest side must be shorter than the other two sides combined."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "The fraction $\\frac17 = 0.142857142857\\ldots$ repeats forever. What is the 2026th digit after the decimal point?",
+     "options": [
+      "8",
+      "4",
+      "2",
+      "5",
+      "1"
+     ],
+     "correctAnswer": "8",
+     "working": "Step 1: The repeating block $142857$ has 6 digits. Step 2: Since $2026 = 6 \\times 337 + 4$, the 2026th digit matches the 4th digit of the block. Step 3: The 4th digit of $142857$ is 8.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: Repeating decimals",
+     "hint": "Divide 2026 by the length of the repeating block."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "Three coins are flipped. The probability of getting at least one head and at least one tail is m/n in lowest terms. Find m + n.",
+     "options": [
+      "9",
+      "11",
+      "6",
+      "8",
+      "7"
+     ],
+     "correctAnswer": "7",
+     "working": "Step 1: Three coins have $2³ = 8$ equally likely outcomes. Step 2: Only all heads and all tails fail, so $8 - 2 = 6$ outcomes work. Step 3: The probability is $\\frac68 = \\frac34$, so $m + n = 3 + 4 = 7$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting and Probability: Coin flip outcomes",
+     "hint": "Count the outcomes that fail the condition."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "How many three-digit numbers are multiples of 5 and have digits that add up to 15?",
+     "options": [
+      "15",
+      "12",
+      "13",
+      "14",
+      "10"
+     ],
+     "correctAnswer": "13",
+     "working": "Step 1: A multiple of 5 ends in 0 or 5. Step 2: Ending in 0, the first two digits add to 15, giving $690, 780, 870, 960$, which is 4 numbers. Step 3: Ending in 5, the first two digits add to 10, giving 9 numbers from 195 to 915. Step 4: The total is $4 + 9 = 13$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting and Probability: Counting by last digit",
+     "hint": "Split into numbers ending in 0 and numbers ending in 5."
+    }
+   ]
+  },
+  {
+   "testNumber": 8,
+   "title": "Division 1 Mock Test 8",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "A single scoop costs $1.50 and a double scoop costs $2.50. A class buys 12 doubles and 8 singles. How many dollars do they spend?",
+     "options": [
+      "44",
+      "38",
+      "46",
+      "42",
+      "40"
+     ],
+     "correctAnswer": "42",
+     "working": "Step 1: The doubles cost $12 \\times 2.50 = 30$ dollars. Step 2: The singles cost $8 \\times 1.50 = 12$ dollars. Step 3: Together they spend $30 + 12 = 42$ dollars.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Money multiplication and addition",
+     "hint": "Work out the cost of the doubles and the singles separately."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Each of 12 hens lays 5 eggs a week. The eggs are packed in cartons of 12. How many full cartons do the hens fill in 4 weeks?",
+     "options": [
+      "16",
+      "20",
+      "30",
+      "18",
+      "24"
+     ],
+     "correctAnswer": "20",
+     "working": "Step 1: In 4 weeks the hens lay $12 \\times 5 \\times 4 = 240$ eggs. Step 2: Each carton holds 12 eggs, so they fill $240 \\div 12 = 20$ full cartons.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Multiplication then division",
+     "hint": "First count all the eggs laid in 4 weeks."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "A triangular prism is shaped like a tent: two triangle ends joined by three rectangles. Add its number of faces, corners and edges. What is the total?",
+     "options": [
+      "24",
+      "18",
+      "21",
+      "19",
+      "20"
+     ],
+     "correctAnswer": "20",
+     "working": "Step 1: The prism has 5 faces: 2 triangles and 3 rectangles. Step 2: It has 6 corners, 3 on each triangle end. Step 3: It has 9 edges: 3 around each triangle end and 3 joining them. Step 4: The total is $5 + 6 + 9 = 20$.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20340%20210%22%20width%3D%22100%25%22%20style%3D%22max-width%3A340px%22%20role%3D%22img%22%3E%3Cpolygon%20points%3D%2270%2C185%20175%2C185%20122%2C70%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cpolygon%20points%3D%22165%2C148%20270%2C148%20217%2C33%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%2270%22%20y1%3D%22185%22%20x2%3D%22165%22%20y2%3D%22148%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%22175%22%20y1%3D%22185%22%20x2%3D%22270%22%20y2%3D%22148%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%22122%22%20y1%3D%2270%22%20x2%3D%22217%22%20y2%3D%2233%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%22170%22%20y%3D%22207%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3Ea%20triangular%20prism%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 235\" width=\"100%\" style=\"max-width:340px\" role=\"img\"><polygon points=\"70,185 175,185 122,70\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><polygon points=\"165,148 270,148 217,33\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><line x1=\"70\" y1=\"185\" x2=\"165\" y2=\"148\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><line x1=\"175\" y1=\"185\" x2=\"270\" y2=\"148\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><line x1=\"122\" y1=\"70\" x2=\"217\" y2=\"33\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><text x=\"170\" y=\"220\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">5 faces, 6 corners, 9 edges</text></svg>",
+     "topic": "Geometry: Faces, corners and edges of a prism",
+     "hint": "Count the faces, corners and edges one kind at a time."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "Start with 1 and double it 10 times. What number do you get?",
+     "options": [
+      "1024",
+      "512",
+      "1000",
+      "2048",
+      "100"
+     ],
+     "correctAnswer": "1024",
+     "working": "Step 1: Doubling gives $1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024$. Step 2: After 10 doublings the number is 1024.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Repeated doubling",
+     "hint": "Write out the doubling chain and count the doublings."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "How many hours are in the month of March?",
+     "options": [
+      "696",
+      "768",
+      "744",
+      "730",
+      "720"
+     ],
+     "correctAnswer": "744",
+     "working": "Step 1: March has 31 days. Step 2: Each day has 24 hours, so March has $31 \\times 24 = 744$ hours.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Days to hours",
+     "hint": "Recall how many days March has."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "Mia's first three test scores are 82, 90 and 77. What must she score on the fourth test so that her average is exactly 85?",
+     "options": [
+      "92",
+      "85",
+      "89",
+      "91",
+      "90"
+     ],
+     "correctAnswer": "91",
+     "working": "Step 1: Four tests averaging 85 need a total of $4 \\times 85 = 340$ points. Step 2: Mia already has $82 + 90 + 77 = 249$ points. Step 3: She needs $340 - 249 = 91$ points on the fourth test.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: Finding a score from an average",
+     "hint": "Work out the total points needed for an average of 85."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "How many whole numbers from 1 to 50 have digits that add up to 5?",
+     "options": [
+      "8",
+      "6",
+      "5",
+      "7",
+      "4"
+     ],
+     "correctAnswer": "6",
+     "working": "Step 1: The numbers are $5, 14, 23, 32, 41, 50$. Step 2: Each has digits adding to 5, and no other number up to 50 does. Step 3: There are 6 such numbers.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting and Probability: Counting by digit sum",
+     "hint": "List numbers whose tens digit and ones digit add to 5."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A necklace has beads in the repeating pattern red, red, blue, green, red, red, blue, green, ... How many blue beads are among the first 50 beads?",
+     "options": [
+      "13",
+      "11",
+      "10",
+      "25",
+      "12"
+     ],
+     "correctAnswer": "12",
+     "working": "Step 1: Each group of 4 beads contains exactly 1 blue bead. Step 2: Fifty beads make 12 full groups with 2 beads left over, since $50 = 12 \\times 4 + 2$. Step 3: The 2 extra beads are red, so there are 12 blue beads.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Repeating patterns",
+     "hint": "Count how many full groups of 4 beads fit in 50 beads."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "A box has 24 chocolates. On Monday, $\\frac13$ of them are eaten. On Tuesday, $\\frac14$ of the chocolates left are eaten. How many chocolates are left now?",
+     "options": [
+      "12",
+      "14",
+      "16",
+      "8",
+      "10"
+     ],
+     "correctAnswer": "12",
+     "working": "Step 1: On Monday $24 \\div 3 = 8$ chocolates are eaten, leaving $24 - 8 = 16$. Step 2: On Tuesday $16 \\div 4 = 4$ more are eaten. Step 3: There are $16 - 4 = 12$ chocolates left.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Fractions of what is left",
+     "hint": "After Monday, the Tuesday fraction is taken from the smaller amount."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "What is the sum of all perfect squares that are greater than 100 and less than 200?",
+     "options": [
+      "600",
+      "660",
+      "630",
+      "620",
+      "640"
+     ],
+     "correctAnswer": "630",
+     "working": "Step 1: The perfect squares between 100 and 200 are $121, 144, 169, 196$. Step 2: Their sum is $121 + 144 + 169 + 196 = 630$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: Perfect squares in a range",
+     "hint": "List the squares of 11, 12, 13 and 14."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A bicycle wheel travels 2 meters each time it turns once. How many full turns does it make in 1 kilometer?",
+     "options": [
+      "600",
+      "250",
+      "1000",
+      "500",
+      "400"
+     ],
+     "correctAnswer": "500",
+     "working": "Step 1: One kilometer is 1000 meters. Step 2: Each turn covers 2 meters, so the wheel makes $1000 \\div 2 = 500$ full turns.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Unit conversion and division",
+     "hint": "Convert 1 kilometer into meters."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "What is the area of the triangle with corners at (1, 1), (7, 1) and (4, 9)?",
+     "options": [
+      "48",
+      "24",
+      "36",
+      "18",
+      "30"
+     ],
+     "correctAnswer": "24",
+     "working": "Step 1: The base from $(1, 1)$ to $(7, 1)$ has length $7 - 1 = 6$. Step 2: The top corner $(4, 9)$ is $9 - 1 = 8$ units above the base, so the height is 8. Step 3: The area is $\\frac{6 \\times 8}{2} = 24$.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20295%22%20width%3D%22100%25%22%20style%3D%22max-width%3A340px%22%20role%3D%22img%22%3E%3Cline%20x1%3D%2250%22%20y1%3D%2220%22%20x2%3D%2250%22%20y2%3D%22290%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221%22%2F%3E%3Cline%20x1%3D%2280%22%20y1%3D%2220%22%20x2%3D%2280%22%20y2%3D%22290%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221%22%2F%3E%3Cline%20x1%3D%22110%22%20y1%3D%2220%22%20x2%3D%22110%22%20y2%3D%22290%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221%22%2F%3E%3Cline%20x1%3D%22140%22%20y1%3D%2220%22%20x2%3D%22140%22%20y2%3D%22290%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221%22%2F%3E%3Cline%20x1%3D%22170%22%20y1%3D%2220%22%20x2%3D%22170%22%20y2%3D%22290%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%2220%22%20x2%3D%22200%22%20y2%3D%22290%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221%22%2F%3E%3Cline%20x1%3D%22230%22%20y1%3D%2220%22%20x2%3D%22230%22%20y2%3D%22290%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221%22%2F%3E%3Cline%20x1%3D%22260%22%20y1%3D%2220%22%20x2%3D%22260%22%20y2%3D%22290%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221%22%2F%3E%3Cline%20x1%3D%22290%22%20y1%3D%2220%22%20x2%3D%22290%22%20y2%3D%22290%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221%22%2F%3E%3Cline%20x1%3D%2250%22%20y1%3D%2220%22%20x2%3D%22290%22%20y2%3D%2220%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221%22%2F%3E%3Cline%20x1%3D%2250%22%20y1%3D%2250%22%20x2%3D%22290%22%20y2%3D%2250%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221%22%2F%3E%3Cline%20x1%3D%2250%22%20y1%3D%2280%22%20x2%3D%22290%22%20y2%3D%2280%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221%22%2F%3E%3Cline%20x1%3D%2250%22%20y1%3D%22110%22%20x2%3D%22290%22%20y2%3D%22110%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221%22%2F%3E%3Cline%20x1%3D%2250%22%20y1%3D%22140%22%20x2%3D%22290%22%20y2%3D%22140%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221%22%2F%3E%3Cline%20x1%3D%2250%22%20y1%3D%22170%22%20x2%3D%22290%22%20y2%3D%22170%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221%22%2F%3E%3Cline%20x1%3D%2250%22%20y1%3D%22200%22%20x2%3D%22290%22%20y2%3D%22200%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221%22%2F%3E%3Cline%20x1%3D%2250%22%20y1%3D%22230%22%20x2%3D%22290%22%20y2%3D%22230%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221%22%2F%3E%3Cline%20x1%3D%2250%22%20y1%3D%22260%22%20x2%3D%22290%22%20y2%3D%22260%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221%22%2F%3E%3Cline%20x1%3D%2250%22%20y1%3D%22290%22%20x2%3D%22290%22%20y2%3D%22290%22%20stroke%3D%22%23cbd5e1%22%20stroke-width%3D%221%22%2F%3E%3Cpolygon%20points%3D%2250%2C260%20230%2C260%20140%2C20%22%20fill%3D%22%23eff6ff%22%20fill-opacity%3D%220.7%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2238%22%20y%3D%22278%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3E%281%2C%201%29%3C%2Ftext%3E%3Ctext%20x%3D%22238%22%20y%3D%22278%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3E%287%2C%201%29%3C%2Ftext%3E%3Ctext%20x%3D%22140%22%20y%3D%2214%22%20text-anchor%3D%22middle%22%20font-size%3D%2212%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3E%284%2C%209%29%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 295\" width=\"100%\" style=\"max-width:340px\" role=\"img\"><line x1=\"50\" y1=\"20\" x2=\"50\" y2=\"290\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"80\" y1=\"20\" x2=\"80\" y2=\"290\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"110\" y1=\"20\" x2=\"110\" y2=\"290\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"140\" y1=\"20\" x2=\"140\" y2=\"290\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"170\" y1=\"20\" x2=\"170\" y2=\"290\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"290\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"230\" y1=\"20\" x2=\"230\" y2=\"290\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"260\" y1=\"20\" x2=\"260\" y2=\"290\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"290\" y1=\"20\" x2=\"290\" y2=\"290\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"50\" y1=\"20\" x2=\"290\" y2=\"20\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"50\" y1=\"50\" x2=\"290\" y2=\"50\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"50\" y1=\"80\" x2=\"290\" y2=\"80\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"50\" y1=\"110\" x2=\"290\" y2=\"110\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"50\" y1=\"140\" x2=\"290\" y2=\"140\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"50\" y1=\"170\" x2=\"290\" y2=\"170\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"50\" y1=\"200\" x2=\"290\" y2=\"200\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"50\" y1=\"230\" x2=\"290\" y2=\"230\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"50\" y1=\"260\" x2=\"290\" y2=\"260\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><line x1=\"50\" y1=\"290\" x2=\"290\" y2=\"290\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><polygon points=\"50,260 230,260 140,20\" fill=\"#eff6ff\" fill-opacity=\"0.7\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><text x=\"38\" y=\"278\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">(1, 1)</text><text x=\"238\" y=\"278\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">(7, 1)</text><text x=\"140\" y=\"14\" text-anchor=\"middle\" font-size=\"12\" font-family=\"sans-serif\" fill=\"#1e3a5f\">(4, 9)</text><line x1=\"140\" y1=\"20\" x2=\"140\" y2=\"260\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text x=\"140\" y=\"252\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">base 6</text><text x=\"162\" y=\"145\" text-anchor=\"start\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#dc2626\">height 8</text></svg>",
+     "topic": "Geometry: Area of a triangle on a grid",
+     "hint": "Use the side along the bottom as the base."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "In how many ways can Theo choose 3 books to borrow from a shelf of 7 different books?",
+     "options": [
+      "42",
+      "30",
+      "70",
+      "21",
+      "35"
+     ],
+     "correctAnswer": "35",
+     "working": "Step 1: Choosing 3 books from 7, where order does not matter, gives $\\binom{7}{3}$ ways. Step 2: That is $\\frac{7 \\times 6 \\times 5}{3 \\times 2 \\times 1} = 35$ ways.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting and Probability: Choosing a group",
+     "hint": "The order in which the books are picked does not matter."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "What is the smallest whole number that has exactly 6 positive divisors?",
+     "options": [
+      "12",
+      "16",
+      "24",
+      "18",
+      "20"
+     ],
+     "correctAnswer": "12",
+     "working": "Step 1: The divisors of 12 are $1, 2, 3, 4, 6, 12$, which is exactly 6 divisors. Step 2: Checking the whole numbers from 1 to 11, none of them has 6 divisors. Step 3: So the smallest such number is 12.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: Counting divisors",
+     "hint": "Check small whole numbers and count their divisors."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "Some numbers can be written as a sum of two or more consecutive positive whole numbers, like 9 = 4 + 5 or 10 = 1 + 2 + 3 + 4. How many of the numbers from 1 to 100 can be written this way?",
+     "options": [
+      "50",
+      "90",
+      "93",
+      "95",
+      "92"
+     ],
+     "correctAnswer": "93",
+     "working": "Step 1: A run of $k$ consecutive numbers starting at $a$ adds to $\\frac{k(2a + k - 1)}{2}$, and the two factors $k$ and $2a + k - 1$ have opposite parity and are both at least 2. Step 2: So every such sum has an odd factor greater than 1, which means powers of 2 never work. Step 3: Every other number does work, for example an odd number $2m + 1 = m + (m + 1)$. Step 4: The powers of 2 up to 100 are $1, 2, 4, 8, 16, 32, 64$, which is 7 numbers, so $100 - 7 = 93$ numbers can be written this way.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: Sums of consecutive numbers",
+     "hint": "Think about which numbers have an odd factor greater than 1."
+    }
+   ]
+  },
+  {
+   "testNumber": 9,
+   "title": "Division 1 Mock Test 9",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "Ladybugs have 7 spots and beetles have 4 spots. Ten bugs, all ladybugs and beetles, have 58 spots in all. How many of them are ladybugs?",
+     "options": [
+      "5",
+      "7",
+      "8",
+      "4",
+      "6"
+     ],
+     "correctAnswer": "6",
+     "working": "Step 1: If all 10 bugs were beetles, there would be $10 \\times 4 = 40$ spots. Step 2: Each ladybug instead of a beetle adds $7 - 4 = 3$ extra spots, and we need $58 - 40 = 18$ extra spots. Step 3: So there are $18 \\div 3 = 6$ ladybugs.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: Assuming all of one kind",
+     "hint": "Imagine all ten bugs are beetles, then swap in ladybugs."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "Pencils cost 35 cents each, or 3 for $1. What is the greatest number of pencils you can buy with $5?",
+     "options": [
+      "13",
+      "12",
+      "15",
+      "14",
+      "16"
+     ],
+     "correctAnswer": "15",
+     "working": "Step 1: Five packs of 3 pencils cost exactly $5 \\times 1 = 5$ dollars and give $5 \\times 3 = 15$ pencils. Step 2: Single pencils never help, since 3 singles cost $1.05, more than a pack. Step 3: Sixteen pencils would cost more than $5, so the greatest number is 15.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Best value packs",
+     "hint": "Compare the cost of three single pencils with one pack."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "The list 2, 6, 12, 20, 30, ... keeps going in the same pattern. What is the 10th number on the list?",
+     "options": [
+      "110",
+      "99",
+      "100",
+      "90",
+      "120"
+     ],
+     "correctAnswer": "110",
+     "working": "Step 1: The numbers are $1 \\times 2$, $2 \\times 3$, $3 \\times 4$, $4 \\times 5$, $5 \\times 6$, and so on. Step 2: The 10th number is $10 \\times 11 = 110$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: Number patterns",
+     "hint": "Each number is a product of two neighboring whole numbers."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "What is 25% of 30% of 400?",
+     "options": [
+      "25",
+      "40",
+      "120",
+      "30",
+      "55"
+     ],
+     "correctAnswer": "30",
+     "working": "Step 1: First find 30% of 400, which is $0.30 \\times 400 = 120$. Step 2: Then 25% of 120 is $0.25 \\times 120 = 30$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Percent of a percent",
+     "hint": "Work from the inside out, starting with 30% of 400."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "A garden has 8 rows of 9 tomato plants. Six plants die. How many plants are left?",
+     "options": [
+      "64",
+      "66",
+      "68",
+      "72",
+      "62"
+     ],
+     "correctAnswer": "66",
+     "working": "Step 1: The garden starts with $8 \\times 9 = 72$ plants. Step 2: After 6 plants die, $72 - 6 = 66$ plants are left.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Multiplication and subtraction",
+     "hint": "Count all the plants in the rows first."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "A cube has a volume of 64 cubic cm. What is its total surface area, in square cm?",
+     "options": [
+      "80",
+      "112",
+      "64",
+      "128",
+      "96"
+     ],
+     "correctAnswer": "96",
+     "working": "Step 1: The edge length is 4 cm, since $4 \\times 4 \\times 4 = 64$. Step 2: Each face has area $4 \\times 4 = 16$ square cm. Step 3: A cube has 6 faces, so the surface area is $6 \\times 16 = 96$ square cm.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20330%20250%22%20width%3D%22100%25%22%20style%3D%22max-width%3A340px%22%20role%3D%22img%22%3E%3Crect%20x%3D%2270%22%20y%3D%2295%22%20width%3D%22135%22%20height%3D%22135%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cpolygon%20points%3D%2270%2C95%20125%2C45%20260%2C45%20205%2C95%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cpolygon%20points%3D%22205%2C95%20260%2C45%20260%2C180%20205%2C230%22%20fill%3D%22%23bfdbfe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%22165%22%20y%3D%22248%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3Ea%20cube%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 270\" width=\"100%\" style=\"max-width:340px\" role=\"img\"><rect x=\"70\" y=\"95\" width=\"135\" height=\"135\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><polygon points=\"70,95 125,45 260,45 205,95\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><polygon points=\"205,95 260,45 260,180 205,230\" fill=\"#bfdbfe\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><text x=\"137\" y=\"255\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">edge 4 cm, each face 16 square cm</text></svg>",
+     "topic": "Geometry: Surface area of a cube",
+     "hint": "Find the edge length from the volume first."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "Four consecutive even numbers add up to 100. What is the largest of them?",
+     "options": [
+      "32",
+      "26",
+      "28",
+      "30",
+      "24"
+     ],
+     "correctAnswer": "28",
+     "working": "Step 1: The average of the four numbers is $100 \\div 4 = 25$. Step 2: The numbers sit evenly around 25, so they are $22, 24, 26, 28$. Step 3: The largest is 28.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: Consecutive even numbers",
+     "hint": "The average of the four numbers sits in the middle of the list."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "How many minutes does it take the minute hand of a clock to turn 270 degrees?",
+     "options": [
+      "45",
+      "40",
+      "50",
+      "30",
+      "60"
+     ],
+     "correctAnswer": "45",
+     "working": "Step 1: The minute hand turns $360°$ in 60 minutes, which is $360 \\div 60 = 6$ degrees per minute. Step 2: Turning $270°$ takes $270 \\div 6 = 45$ minutes.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20330%20250%22%20width%3D%22100%25%22%20style%3D%22max-width%3A340px%22%20role%3D%22img%22%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22135%22%20r%3D%22100%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%22150.0%22%20y1%3D%2253.0%22%20x2%3D%22150.0%22%20y2%3D%2240.0%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%22191.0%22%20y1%3D%2264.0%22%20x2%3D%22197.5%22%20y2%3D%2252.7%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%22221.0%22%20y1%3D%2294.0%22%20x2%3D%22232.3%22%20y2%3D%2287.5%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%22232.0%22%20y1%3D%22135.0%22%20x2%3D%22245.0%22%20y2%3D%22135.0%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%22221.0%22%20y1%3D%22176.0%22%20x2%3D%22232.3%22%20y2%3D%22182.5%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%22191.0%22%20y1%3D%22206.0%22%20x2%3D%22197.5%22%20y2%3D%22217.3%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%22150.0%22%20y1%3D%22217.0%22%20x2%3D%22150.0%22%20y2%3D%22230.0%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%22109.0%22%20y1%3D%22206.0%22%20x2%3D%22102.5%22%20y2%3D%22217.3%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%2279.0%22%20y1%3D%22176.0%22%20x2%3D%2267.7%22%20y2%3D%22182.5%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%2268.0%22%20y1%3D%22135.0%22%20x2%3D%2255.0%22%20y2%3D%22135.0%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%2279.0%22%20y1%3D%2294.0%22%20x2%3D%2267.7%22%20y2%3D%2287.5%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%22109.0%22%20y1%3D%2264.0%22%20x2%3D%22102.5%22%20y2%3D%2252.7%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M%20150%2055%20A%2080%2080%200%201%201%2070%20135%22%20fill%3D%22none%22%20stroke%3D%22%23dc2626%22%20stroke-width%3D%223%22%2F%3E%3Cpolygon%20points%3D%2270%2C135%2058%2C118%2084%2C120%22%20fill%3D%22%23dc2626%22%2F%3E%3Cline%20x1%3D%22150%22%20y1%3D%22135%22%20x2%3D%22150%22%20y2%3D%2255%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%224%22%2F%3E%3Cline%20x1%3D%22150%22%20y1%3D%22135%22%20x2%3D%2275%22%20y2%3D%22135%22%20stroke%3D%22%23dc2626%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22135%22%20r%3D%226%22%20fill%3D%22%231e3a5f%22%2F%3E%3Ctext%20x%3D%22215%22%20y%3D%2280%22%20text-anchor%3D%22start%22%20font-size%3D%2214%22%20font-family%3D%22sans-serif%22%20fill%3D%22%23dc2626%22%3E270%20degrees%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 275\" width=\"100%\" style=\"max-width:340px\" role=\"img\"><circle cx=\"150\" cy=\"135\" r=\"100\" fill=\"#ffffff\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><line x1=\"150.0\" y1=\"53.0\" x2=\"150.0\" y2=\"40.0\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><line x1=\"191.0\" y1=\"64.0\" x2=\"197.5\" y2=\"52.7\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><line x1=\"221.0\" y1=\"94.0\" x2=\"232.3\" y2=\"87.5\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><line x1=\"232.0\" y1=\"135.0\" x2=\"245.0\" y2=\"135.0\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><line x1=\"221.0\" y1=\"176.0\" x2=\"232.3\" y2=\"182.5\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><line x1=\"191.0\" y1=\"206.0\" x2=\"197.5\" y2=\"217.3\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><line x1=\"150.0\" y1=\"217.0\" x2=\"150.0\" y2=\"230.0\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><line x1=\"109.0\" y1=\"206.0\" x2=\"102.5\" y2=\"217.3\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><line x1=\"79.0\" y1=\"176.0\" x2=\"67.7\" y2=\"182.5\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><line x1=\"68.0\" y1=\"135.0\" x2=\"55.0\" y2=\"135.0\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><line x1=\"79.0\" y1=\"94.0\" x2=\"67.7\" y2=\"87.5\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><line x1=\"109.0\" y1=\"64.0\" x2=\"102.5\" y2=\"52.7\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><path d=\"M 150 55 A 80 80 0 1 1 70 135\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3\"/><polygon points=\"70,135 58,118 84,120\" fill=\"#dc2626\"/><line x1=\"150\" y1=\"135\" x2=\"150\" y2=\"55\" stroke=\"#1e3a5f\" stroke-width=\"4\"/><line x1=\"150\" y1=\"135\" x2=\"75\" y2=\"135\" stroke=\"#dc2626\" stroke-width=\"4\"/><circle cx=\"150\" cy=\"135\" r=\"6\" fill=\"#1e3a5f\"/><text x=\"215\" y=\"80\" text-anchor=\"start\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#dc2626\">270 degrees</text><text x=\"150\" y=\"262\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">270 degrees at 6 degrees per minute</text></svg>",
+     "topic": "Geometry: Clock hand angles",
+     "hint": "Work out how many degrees the minute hand turns each minute."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "What is the smallest three-digit multiple of 13?",
+     "options": [
+      "100",
+      "91",
+      "130",
+      "104",
+      "117"
+     ],
+     "correctAnswer": "104",
+     "working": "Step 1: Multiples of 13 near 100 are $13 \\times 7 = 91$ and $13 \\times 8 = 104$. Step 2: The first one with three digits is 104.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: Multiples",
+     "hint": "List multiples of 13 until you pass 100."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "Three friends have an average age of 12. When their teacher joins them, the average age of all four is 18. How old is the teacher?",
+     "options": [
+      "24",
+      "36",
+      "48",
+      "30",
+      "42"
+     ],
+     "correctAnswer": "36",
+     "working": "Step 1: The three friends' ages add to $3 \\times 12 = 36$. Step 2: All four ages add to $4 \\times 18 = 72$. Step 3: The teacher is $72 - 36 = 36$ years old.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: Averages and totals",
+     "hint": "Turn each average into a total age."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "On a map, 1 cm stands for 4 km. Two towns are 7.5 cm apart on the map. How many km apart are they really?",
+     "options": [
+      "36",
+      "28",
+      "32",
+      "24",
+      "30"
+     ],
+     "correctAnswer": "30",
+     "working": "Step 1: Each centimeter on the map stands for 4 km. Step 2: So 7.5 cm stands for $7.5 \\times 4 = 30$ km.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Map scales",
+     "hint": "Multiply the map distance by the scale."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "How many three-digit numbers have a hundreds digit equal to the sum of the other two digits? (For example, 734, since 3 + 4 = 7.)",
+     "options": [
+      "45",
+      "50",
+      "54",
+      "55",
+      "63"
+     ],
+     "correctAnswer": "54",
+     "working": "Step 1: If the hundreds digit is $a$, the other two digits must add to $a$, which can happen in $a + 1$ ways. Step 2: The hundreds digit runs from 1 to 9. Step 3: Adding the counts gives $2 + 3 + \\cdots + 10 = 54$ numbers.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting and Probability: Counting by hundreds digit",
+     "hint": "Fix the hundreds digit and count the pairs that add to it."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "A square and an equilateral triangle have the same perimeter. The square has area 36. What is the side length of the triangle?",
+     "options": [
+      "8",
+      "9",
+      "12",
+      "7",
+      "6"
+     ],
+     "correctAnswer": "8",
+     "working": "Step 1: The square has side length 6, since $6 \\times 6 = 36$. Step 2: Its perimeter is $4 \\times 6 = 24$. Step 3: The triangle has the same perimeter, so each side is $24 \\div 3 = 8$.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20390%20225%22%20width%3D%22100%25%22%20style%3D%22max-width%3A340px%22%20role%3D%22img%22%3E%3Crect%20x%3D%2245%22%20y%3D%2270%22%20width%3D%22115%22%20height%3D%22115%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Cpolygon%20points%3D%22215%2C185%20345%2C185%20280%2C73%22%20fill%3D%22%23fef9c3%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%22102%22%20y%3D%22132%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3Earea%2036%3C%2Ftext%3E%3Ctext%20x%3D%22102%22%20y%3D%22210%22%20text-anchor%3D%22middle%22%20font-size%3D%2213%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3Esquare%3C%2Ftext%3E%3Ctext%20x%3D%22280%22%20y%3D%22210%22%20text-anchor%3D%22middle%22%20font-size%3D%2213%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3Eequilateral%20triangle%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 225\" width=\"100%\" style=\"max-width:340px\" role=\"img\"><rect x=\"45\" y=\"70\" width=\"115\" height=\"115\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><polygon points=\"215,185 345,185 280,73\" fill=\"#fef9c3\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><text x=\"102\" y=\"132\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">area 36</text><text x=\"102\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">side 6, perimeter 24</text><text x=\"280\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">side 8</text></svg>",
+     "topic": "Geometry: Equal perimeters",
+     "hint": "Find the side length of the square from its area."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A bag has 4 red marbles and 4 green marbles. Two marbles are drawn at the same time. The probability of getting one of each color is m/n in lowest terms. Find m + n.",
+     "options": [
+      "9",
+      "15",
+      "10",
+      "11",
+      "12"
+     ],
+     "correctAnswer": "11",
+     "working": "Step 1: There are $\\binom{8}{2} = 28$ pairs of marbles. Step 2: Pairs with one of each color number $4 \\times 4 = 16$. Step 3: The probability is $\\frac{16}{28} = \\frac47$, so $m + n = 4 + 7 = 11$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting and Probability: Drawing two marbles",
+     "hint": "Count all pairs, then count the pairs with one of each color."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "How many whole numbers from 1 to 1000 are perfect squares or perfect cubes (or both)?",
+     "options": [
+      "31",
+      "38",
+      "41",
+      "35",
+      "40"
+     ],
+     "correctAnswer": "38",
+     "working": "Step 1: The perfect squares up to 1000 are $1²$ through $31²$, which is 31 numbers. Step 2: The perfect cubes are $1³$ through $10³$, which is 10 numbers. Step 3: The numbers that are both are $1, 64, 729$, which is 3 numbers counted twice. Step 4: The total is $31 + 10 - 3 = 38$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting and Probability: Overlap of squares and cubes",
+     "hint": "Count the squares and cubes, then fix the double counting."
+    }
+   ]
+  },
+  {
+   "testNumber": 10,
+   "title": "Division 1 Mock Test 10",
+   "problems": [
+    {
+     "problemNumber": 1,
+     "prompt": "An empty bus has 42 seats. At each of 4 stops, 9 people get on and then 2 people get off. Everyone sits. How many seats are empty after the 4th stop?",
+     "options": [
+      "14",
+      "18",
+      "28",
+      "6",
+      "10"
+     ],
+     "correctAnswer": "14",
+     "working": "Step 1: Each stop adds $9 - 2 = 7$ riders. Step 2: After 4 stops there are $4 \\times 7 = 28$ riders. Step 3: The empty seats number $42 - 28 = 14$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Net change at each stop",
+     "hint": "Work out the net gain of riders at one stop."
+    },
+    {
+     "problemNumber": 2,
+     "prompt": "A small kite needs 3 meters of string and a big kite needs 5 meters. Exactly 50 meters of string is used to make 12 kites. How many big kites are there?",
+     "options": [
+      "8",
+      "10",
+      "5",
+      "6",
+      "7"
+     ],
+     "correctAnswer": "7",
+     "working": "Step 1: If all 12 kites were small, they would use $12 \\times 3 = 36$ meters. Step 2: Each big kite uses $5 - 3 = 2$ extra meters, and $50 - 36 = 14$ extra meters were used. Step 3: So there are $14 \\div 2 = 7$ big kites.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: Assuming all of one kind",
+     "hint": "Imagine all twelve kites are small, then swap in big kites."
+    },
+    {
+     "problemNumber": 3,
+     "prompt": "What is 99 × 99 + 99?",
+     "options": [
+      "9899",
+      "9801",
+      "9900",
+      "9999",
+      "9909"
+     ],
+     "correctAnswer": "9900",
+     "working": "Step 1: Write the last 99 as $99 \\times 1$. Step 2: Then $99 \\times 99 + 99 \\times 1 = 99 \\times (99 + 1) = 99 \\times 100 = 9900$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Factoring a common factor",
+     "hint": "Both terms share a factor of 99."
+    },
+    {
+     "problemNumber": 4,
+     "prompt": "A dog runs 2 laps of a 400-meter track every morning. How many meters does it run in one week?",
+     "options": [
+      "2800",
+      "5600",
+      "4800",
+      "6400",
+      "800"
+     ],
+     "correctAnswer": "5600",
+     "working": "Step 1: Each morning the dog runs $2 \\times 400 = 800$ meters. Step 2: In 7 mornings it runs $7 \\times 800 = 5600$ meters.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Distance over a week",
+     "hint": "Work out the distance run in one morning first."
+    },
+    {
+     "problemNumber": 5,
+     "prompt": "How many corners do 3 triangles and 2 squares have altogether?",
+     "options": [
+      "19",
+      "14",
+      "20",
+      "17",
+      "15"
+     ],
+     "correctAnswer": "17",
+     "working": "Step 1: Three triangles have $3 \\times 3 = 9$ corners. Step 2: Two squares have $2 \\times 4 = 8$ corners. Step 3: Altogether there are $9 + 8 = 17$ corners.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Geometry: Corners of polygons",
+     "hint": "Count the corners of the triangles and squares separately."
+    },
+    {
+     "problemNumber": 6,
+     "prompt": "How many two-digit numbers have two even digits?",
+     "options": [
+      "20",
+      "24",
+      "18",
+      "16",
+      "25"
+     ],
+     "correctAnswer": "20",
+     "working": "Step 1: The tens digit can be $2, 4, 6, 8$, which is 4 choices, since it cannot be 0. Step 2: The ones digit can be $0, 2, 4, 6, 8$, which is 5 choices. Step 3: There are $4 \\times 5 = 20$ such numbers.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting and Probability: Counting by digit choices",
+     "hint": "Count the choices for the tens digit and the ones digit separately."
+    },
+    {
+     "problemNumber": 7,
+     "prompt": "One water bottle fills $\\frac16$ of a jug. How many bottles fill 2 and a half jugs?",
+     "options": [
+      "16",
+      "12",
+      "18",
+      "10",
+      "15"
+     ],
+     "correctAnswer": "15",
+     "working": "Step 1: One jug takes 6 bottles. Step 2: Two and a half jugs take $2.5 \\times 6 = 15$ bottles.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Fractions and scaling",
+     "hint": "Work out how many bottles fill one whole jug."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "Raffle tickets are numbered 1 to 80. How many tickets have at least one digit 8?",
+     "options": [
+      "8",
+      "10",
+      "9",
+      "16",
+      "17"
+     ],
+     "correctAnswer": "9",
+     "working": "Step 1: The tickets with a ones digit of 8 are $8, 18, 28, 38, 48, 58, 68, 78$. Step 2: The only other ticket with a digit 8 is 80. Step 3: That makes $8 + 1 = 9$ tickets.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting and Probability: Counting numbers with a digit",
+     "hint": "List the tickets ending in 8, then check the eighties."
+    },
+    {
+     "problemNumber": 9,
+     "prompt": "The number 10 can be written as 3 + 7, a sum of two different primes. What is the smallest number that can be written as a sum of two different primes in two different ways?",
+     "options": [
+      "18",
+      "16",
+      "20",
+      "15",
+      "14"
+     ],
+     "correctAnswer": "16",
+     "working": "Step 1: The number 16 works in two ways: $16 = 3 + 13 = 5 + 11$. Step 2: Smaller numbers have at most one way using two different primes, since for example $14 = 3 + 11$ and the only other split $7 + 7$ repeats a prime. Step 3: So the smallest such number is 16.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: Sums of two primes",
+     "hint": "Try even numbers in increasing order and list their prime splits."
+    },
+    {
+     "problemNumber": 10,
+     "prompt": "A 15-by-6 rectangle is cut into equal squares, as large as possible, with nothing left over. How many squares are there?",
+     "options": [
+      "15",
+      "6",
+      "9",
+      "10",
+      "12"
+     ],
+     "correctAnswer": "10",
+     "working": "Step 1: The largest square side that divides both 15 and 6 is 3. Step 2: Along the 15 side there are $15 \\div 3 = 5$ squares, and along the 6 side there are $6 \\div 3 = 2$ squares. Step 3: There are $5 \\times 2 = 10$ squares.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20370%20205%22%20width%3D%22100%25%22%20style%3D%22max-width%3A340px%22%20role%3D%22img%22%3E%3Crect%20x%3D%2235%22%20y%3D%2265%22%20width%3D%22300%22%20height%3D%22120%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%22185%22%20y%3D%2250%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3E15%3C%2Ftext%3E%3Ctext%20x%3D%2218%22%20y%3D%22130%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3E6%3C%2Ftext%3E%3Ctext%20x%3D%22185%22%20y%3D%22205%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3E15%20by%206%20rectangle%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 230\" width=\"100%\" style=\"max-width:340px\" role=\"img\"><rect x=\"35\" y=\"65\" width=\"300\" height=\"120\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><text x=\"185\" y=\"50\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">15</text><text x=\"18\" y=\"130\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">6</text><line x1=\"95\" y1=\"65\" x2=\"95\" y2=\"185\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"155\" y1=\"65\" x2=\"155\" y2=\"185\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"215\" y1=\"65\" x2=\"215\" y2=\"185\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"275\" y1=\"65\" x2=\"275\" y2=\"185\" stroke=\"#dc2626\" stroke-width=\"2\"/><line x1=\"35\" y1=\"125\" x2=\"335\" y2=\"125\" stroke=\"#dc2626\" stroke-width=\"2\"/><text x=\"185\" y=\"215\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">squares of side 3: 5 by 2</text></svg>",
+     "topic": "Geometry: Cutting a rectangle into squares",
+     "hint": "The square side must divide both side lengths of the rectangle."
+    },
+    {
+     "problemNumber": 11,
+     "prompt": "A clock gains 5 minutes every hour. It is set correctly at noon. Later, the clock shows 6:30 in the evening. How many minutes have really passed since noon?",
+     "options": [
+      "360",
+      "375",
+      "390",
+      "350",
+      "330"
+     ],
+     "correctAnswer": "360",
+     "working": "Step 1: The clock moves $60 + 5 = 65$ minutes for every 60 real minutes. Step 2: From noon to 6:30 the clock has moved $6 \\times 60 + 30 = 390$ minutes. Step 3: Since $390 = 6 \\times 65$, exactly 6 real hours have passed, which is $6 \\times 60 = 360$ minutes.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: Fast clock rates",
+     "hint": "Work out how far the clock hands move in one real hour."
+    },
+    {
+     "problemNumber": 12,
+     "prompt": "What is the average of all the multiples of 3 from 3 to 99?",
+     "options": [
+      "48",
+      "50",
+      "52",
+      "54",
+      "51"
+     ],
+     "correctAnswer": "51",
+     "working": "Step 1: The multiples of 3 from 3 to 99 are evenly spaced. Step 2: Their average is the middle value, which is $\\frac{3 + 99}{2} = 51$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Arithmetic: Average of evenly spaced numbers",
+     "hint": "For evenly spaced numbers, average the first and last."
+    },
+    {
+     "problemNumber": 13,
+     "prompt": "The angles of a triangle are in the ratio 2 : 3 : 4. What is the largest angle, in degrees?",
+     "options": [
+      "90",
+      "72",
+      "80",
+      "100",
+      "60"
+     ],
+     "correctAnswer": "80",
+     "working": "Step 1: The ratio has $2 + 3 + 4 = 9$ equal parts. Step 2: The angles add to $180°$, so each part is $180 \\div 9 = 20$ degrees. Step 3: The largest angle is $4 \\times 20 = 80$ degrees.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20375%20245%22%20width%3D%22100%25%22%20style%3D%22max-width%3A340px%22%20role%3D%22img%22%3E%3Cpolygon%20points%3D%2250%2C225%20325%2C225%20232%2C68%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2282%22%20y%3D%22212%22%20text-anchor%3D%22middle%22%20font-size%3D%2213%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3E2%20parts%3C%2Ftext%3E%3Ctext%20x%3D%22292%22%20y%3D%22212%22%20text-anchor%3D%22middle%22%20font-size%3D%2213%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3E3%20parts%3C%2Ftext%3E%3Ctext%20x%3D%22232%22%20y%3D%2258%22%20text-anchor%3D%22middle%22%20font-size%3D%2213%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3E4%20parts%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 375 245\" width=\"100%\" style=\"max-width:340px\" role=\"img\"><polygon points=\"50,225 325,225 232,68\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"3\"/><text x=\"82\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">40 degrees</text><text x=\"292\" y=\"212\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">60 degrees</text><text x=\"232\" y=\"58\" text-anchor=\"middle\" font-size=\"13\" font-family=\"sans-serif\" fill=\"#1e3a5f\">80 degrees</text></svg>",
+     "topic": "Geometry: Angles in a ratio",
+     "hint": "Count the equal parts in the ratio first."
+    },
+    {
+     "problemNumber": 14,
+     "prompt": "A whole number from 1 to 30 is chosen at random. The probability that it is prime is m/n in lowest terms. Find m + n.",
+     "options": [
+      "13",
+      "4",
+      "40",
+      "5",
+      "7"
+     ],
+     "correctAnswer": "4",
+     "working": "Step 1: The primes up to 30 are $2, 3, 5, 7, 11, 13, 17, 19, 23, 29$, which is 10 primes. Step 2: The probability is $\\frac{10}{30} = \\frac13$. Step 3: So $m + n = 1 + 3 = 4$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting and Probability: Probability of a prime",
+     "hint": "List the primes from 1 to 30."
+    },
+    {
+     "problemNumber": 15,
+     "prompt": "How many odd three-digit numbers have digits that strictly increase from left to right, like 147?",
+     "options": [
+      "40",
+      "45",
+      "55",
+      "50",
+      "60"
+     ],
+     "correctAnswer": "50",
+     "working": "Step 1: The last digit must be odd, and the first two digits are smaller digits chosen from 1 upward. Step 2: Last digit 3 gives $\\binom{2}{2} = 1$ way, last digit 5 gives $\\binom{4}{2} = 6$ ways, last digit 7 gives $\\binom{6}{2} = 15$ ways, and last digit 9 gives $\\binom{8}{2} = 28$ ways. Step 3: The total is $1 + 6 + 15 + 28 = 50$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Counting and Probability: Increasing digits",
+     "hint": "Fix the last digit, then choose the two smaller digits before it."
+    }
+   ]
+  }
+ ]
+}

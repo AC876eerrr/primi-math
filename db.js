@@ -511,7 +511,7 @@ function readCurrentMockVersion() {
   try {
     const raw = JSON.parse(fs.readFileSync(MOCK_VERSION_FILE, 'utf8'));
     const v = String((raw && raw.version) || '').trim();
-    if (/^\d{4}-\d{2}$/.test(v)) return v;
+    if (/^\d{4}-\d{2}[a-z]?$/.test(v)) return v;
   } catch (_) { /* missing or unreadable marker: fall through to default */ }
   return DEFAULT_MOCK_VERSION;
 }
@@ -520,7 +520,7 @@ function getCurrentMockVersion() {
   return cachedMockVersion;
 }
 function versionMonth(version) {
-  const m = /^(\d{4})-(\d{2})$/.exec(String(version || ''));
+  const m = /^(\d{4})-(\d{2})[a-z]?$/.exec(String(version || ''));
   if (!m) return String(version || '');
   const month = Number(m[2]);
   if (month < 1 || month > 12) return String(version);
@@ -1139,6 +1139,53 @@ async function ensureReady() {
       }
     } catch (e) {
       console.error('February Set 1 load skipped (site still boots):', e.message);
+    }
+    // --- Dec 18, 2026 migration: Anderson approved replacing the
+    // February 2027 official contest with the new artifact tests.
+    // One-time and marker-guarded: back up every current problem row
+    // (including workings and diagrams) before loading the validated
+    // data/problems-2027-02.json, then never overwrite organizer edits
+    // again. Runs on live and test for parity. A failure leaves the
+    // marker unset so the next boot can retry; the site still boots.
+    try {
+      const artifactMarker = await getOne("SELECT value FROM settings WHERE key = 'official_artifact_20261218_loaded'");
+      if (!artifactMarker) {
+        const febFile = path.join(__dirname, 'data', 'problems-2027-02.json');
+        if (fs.existsSync(febFile)) {
+          const febData = JSON.parse(fs.readFileSync(febFile, 'utf8'));
+          const { validateProblemFile, loadProblemData } = require('./scripts/seed-problems');
+          const check = validateProblemFile(febData);
+          if (!check.ok) throw new Error(check.error);
+          if (febData.contestDate !== '2027-02-20') throw new Error('Official artifact contestDate must be 2027-02-20.');
+          for (const division of ['division-1', 'division-2']) {
+            for (const prob of febData.divisions[division].problems) {
+              if (!Array.isArray(prob.options) || prob.options.length !== 5) throw new Error(division + ' problem ' + prob.problemNumber + ' must have exactly 5 options.');
+              if (String(prob.correctAnswer).trim() === '0') throw new Error(division + ' problem ' + prob.problemNumber + ' cannot have answer 0.');
+            }
+          }
+          await client.execute(`CREATE TABLE IF NOT EXISTS problems_backup_before_artifact_20261218 (
+            division TEXT NOT NULL,
+            problem_number INTEGER NOT NULL,
+            prompt TEXT NOT NULL,
+            options_json TEXT NOT NULL,
+            correct_answer TEXT NOT NULL,
+            working TEXT NOT NULL DEFAULT '',
+            diagram TEXT NOT NULL DEFAULT '',
+            working_diagram TEXT NOT NULL DEFAULT '',
+            backed_up_at TEXT NOT NULL DEFAULT (datetime('now')),
+            PRIMARY KEY (division, problem_number)
+          )`);
+          const backupCount = await getOne('SELECT COUNT(*) AS n FROM problems_backup_before_artifact_20261218');
+          if (Number((backupCount && backupCount.n) || 0) === 0) {
+            await client.execute('INSERT INTO problems_backup_before_artifact_20261218 (division, problem_number, prompt, options_json, correct_answer, working, diagram, working_diagram) SELECT division, problem_number, prompt, options_json, correct_answer, working, diagram, working_diagram FROM problems');
+          }
+          const result = await loadProblemData(febData);
+          await client.execute({ sql: "INSERT OR IGNORE INTO settings (key, value) VALUES ('official_artifact_20261218_loaded', ?)", args: [new Date().toISOString()] });
+          console.log(`Loaded official artifact February 2027 contest: ${result.loaded} problems. Prior set backed up to problems_backup_before_artifact_20261218.`);
+        }
+      }
+    } catch (e) {
+      console.error('Official artifact contest load skipped (site still boots):', e.message);
     }
     // --- Dec 3, 2026 migration: per-question answer times for score reports ---
     // Sessions store only a TOTAL elapsed time, so a report cannot say
