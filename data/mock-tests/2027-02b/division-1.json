@@ -12,7 +12,7 @@
    "problems": [
     {
      "problemNumber": 1,
-     "prompt": "Movie night. A movie theater has 12 rows with 15 seats in each row. Two-thirds of the seats are full when the movie starts. Then 17 more people arrive and sit down. How many seats are still empty?",
+     "prompt": "A movie theater has 12 rows with 15 seats in each row. Two-thirds of the seats are full when the movie starts. Then 17 more people arrive and sit down. How many seats are still empty?",
      "options": [
       "40",
       "46",
@@ -29,7 +29,7 @@
     },
     {
      "problemNumber": 2,
-     "prompt": "Bookworm week. Maya reads 14 pages every weekday (Monday to Friday) and twice as many pages on each weekend day. She starts a 400-page book on a Monday, which is day 1. On which day does she finish the book?",
+     "prompt": "Maya reads 14 pages every weekday (Monday to Friday) and twice as many pages on each weekend day. She starts a 400-page book on a Monday, which is day 1. On which day does she finish the book?",
      "options": [
       "23",
       "21",
@@ -46,7 +46,7 @@
     },
     {
      "problemNumber": 3,
-     "prompt": "Bouncy robot. A robot writes 50. Then it adds 7, subtracts 3, adds 7, subtracts 3, and so on, writing each new number: 50, 57, 54, 61, 58, ... What is the first number the robot writes that is greater than 100?",
+     "prompt": "A robot writes 50. Then it adds 7, subtracts 3, adds 7, subtracts 3, and so on, writing each new number: 50, 57, 54, 61, 58, ... What is the first number the robot writes that is greater than 100?",
      "options": [
       "98",
       "102",
@@ -63,7 +63,7 @@
     },
     {
      "problemNumber": 4,
-     "prompt": "Flip-flop number. I am a two-digit number. My digits add up to 11. If you swap my two digits, the new number is 27 more than me. What number am I?",
+     "prompt": "I am a two-digit number. My digits add up to 11. If you swap my two digits, the new number is 27 more than me. What number am I?",
      "options": [
       "38",
       "47",
@@ -80,7 +80,7 @@
     },
     {
      "problemNumber": 5,
-     "prompt": "Long garden. A rectangular garden is twice as long as it is wide. Its perimeter is 30 meters. What is its area, in square meters?",
+     "prompt": "A rectangular garden is twice as long as it is wide. Its perimeter is 30 meters. What is its area, in square meters?",
      "options": [
       "45",
       "56",
@@ -97,7 +97,7 @@
     },
     {
      "problemNumber": 6,
-     "prompt": "Fair share. The red bag has 3 times as many marbles as the blue bag. If 12 marbles are moved from the red bag to the blue bag, the two bags have the same number. How many marbles are there in all?",
+     "prompt": "The red bag has 3 times as many marbles as the blue bag. If 12 marbles are moved from the red bag to the blue bag, the two bags have the same number. How many marbles are there in all?",
      "options": [
       "36",
       "42",
@@ -114,7 +114,7 @@
     },
     {
      "problemNumber": 7,
-     "prompt": "Three-divisor club. The number 9 has exactly three positive divisors: 1, 3 and 9. How many whole numbers from 1 to 100 have exactly three positive divisors?",
+     "prompt": "The number 9 has exactly three positive divisors: 1, 3 and 9. How many whole numbers from 1 to 100 have exactly three positive divisors?",
      "options": [
       "3",
       "4",
@@ -131,7 +131,7 @@
     },
     {
      "problemNumber": 8,
-     "prompt": "Chatty clock. A clock chimes once at 1:00, twice at 2:00, and so on up to 12 times at 12:00. It also chimes once at every half hour (1:30, 2:30, and so on). How many times does it chime in one full 24-hour day?",
+     "prompt": "A clock chimes once at 1:00, twice at 2:00, and so on up to 12 times at 12:00. It also chimes once at every half hour (1:30, 2:30, and so on). How many times does it chime in one full 24-hour day?",
      "options": [
       "180",
       "156",
@@ -148,7 +148,7 @@
     },
     {
      "problemNumber": 9,
-     "prompt": "Frog that hopped away. Five frogs have an average weight of 12 grams. One frog hops away, and the four frogs left have an average weight of 10 grams. How many grams does the frog that hopped away weigh?",
+     "prompt": "Five frogs have an average weight of 12 grams. One frog hops away, and the four frogs left have an average weight of 10 grams. How many grams does the frog that hopped away weigh?",
      "options": [
       "14",
       "16",
@@ -165,7 +165,7 @@
     },
     {
      "problemNumber": 10,
-     "prompt": "Rectangle hunt. A 2-by-4 grid is made of 8 small squares. How many rectangles of any size can you find in the grid? (Squares count as rectangles.)",
+     "prompt": "A 2-by-4 grid is made of 8 small squares. How many rectangles of any size can you find in the grid? (Squares count as rectangles.)",
      "options": [
       "20",
       "24",
@@ -182,7 +182,7 @@
     },
     {
      "problemNumber": 11,
-     "prompt": "Digit factory. What is the smallest positive whole number whose digits multiply to 72?",
+     "prompt": "What is the smallest positive whole number whose digits multiply to 72?",
      "options": [
       "79",
       "98",
@@ -199,7 +199,7 @@
     },
     {
      "problemNumber": 12,
-     "prompt": "Tunnel train. A train 200 meters long travels at 20 meters per second toward a tunnel 400 meters long. How many seconds pass from the moment the front of the train enters the tunnel until the back of the train comes out?",
+     "prompt": "A train 200 meters long travels at 20 meters per second toward a tunnel 400 meters long. How many seconds pass from the moment the front of the train enters the tunnel until the back of the train comes out?",
      "options": [
       "20",
       "25",
@@ -216,7 +216,7 @@
     },
     {
      "problemNumber": 13,
-     "prompt": "Matching marbles. A bag holds 3 red marbles and 2 blue marbles. Two marbles are pulled out at the same time without looking. The probability that they are the same color is $m/n$ in lowest terms. Find $m + n$.",
+     "prompt": "A bag holds 3 red marbles and 2 blue marbles. Two marbles are pulled out at the same time without looking. The probability that they are the same color is $m/n$ in lowest terms. Find $m + n$.",
      "options": [
       "5",
       "8",
@@ -233,7 +233,7 @@
     },
     {
      "problemNumber": 14,
-     "prompt": "Odd only. How many three-digit numbers use only odd digits and have digits that add up to 9?",
+     "prompt": "How many three-digit numbers use only odd digits and have digits that add up to 9?",
      "options": [
       "10",
       "6",
@@ -250,7 +250,7 @@
     },
     {
      "problemNumber": 15,
-     "prompt": "Light switch puzzle. Nine lights sit in a 3-by-3 grid, and all are off. Pressing a light flips it (off to on, or on to off) and also flips every light directly above, below, left or right of it. What is the fewest number of presses needed to turn all nine lights on?",
+     "prompt": "Nine lights sit in a 3-by-3 grid, and all are off. Pressing a light flips it (off to on, or on to off) and also flips every light directly above, below, left or right of it. What is the fewest number of presses needed to turn all nine lights on?",
      "options": [
       "3",
       "5",
@@ -273,7 +273,7 @@
    "problems": [
     {
      "problemNumber": 1,
-     "prompt": "Bake sale. A baker makes 8 trays of cupcakes with 12 cupcakes on each tray. She sells three-quarters of them for \\$2 each and the rest for \\$1 each. How many dollars does she collect?",
+     "prompt": "A baker makes 8 trays of cupcakes with 12 cupcakes on each tray. She sells three-quarters of them for \\$2 each and the rest for \\$1 each. How many dollars does she collect?",
      "options": [
       "144",
       "168",
@@ -290,7 +290,7 @@
     },
     {
      "problemNumber": 2,
-     "prompt": "Pet shop count. A pet shop has only cats, parrots and 2 snakes. Together they have 20 heads and 56 legs. How many cats are there?",
+     "prompt": "A pet shop has only cats, parrots and 2 snakes. Together they have 20 heads and 56 legs. How many cats are there?",
      "options": [
       "8",
       "9",
@@ -307,7 +307,7 @@
     },
     {
      "problemNumber": 3,
-     "prompt": "Big brother. Liam is 3 times as old as his sister. In 6 years, he will be twice as old as she will be then. How old is Liam now?",
+     "prompt": "Liam is 3 times as old as his sister. In 6 years, he will be twice as old as she will be then. How old is Liam now?",
      "options": [
       "18",
       "12",
@@ -324,7 +324,7 @@
     },
     {
      "problemNumber": 4,
-     "prompt": "Digit swap sum. A and B are different digits. The two-digit number AB plus the two-digit number BA equals 121, and A is 3 more than B. What is the two-digit number AB?",
+     "prompt": "A and B are different digits. The two-digit number AB plus the two-digit number BA equals 121, and A is 3 more than B. What is the two-digit number AB?",
      "options": [
       "47",
       "65",
@@ -341,7 +341,7 @@
     },
     {
      "problemNumber": 5,
-     "prompt": "Gift wrap. A box is 2 inches by 3 inches by 4 inches. How many square inches of paper cover all six faces exactly, with no overlap?",
+     "prompt": "A box is 2 inches by 3 inches by 4 inches. How many square inches of paper cover all six faces exactly, with no overlap?",
      "options": [
       "26",
       "48",
@@ -358,7 +358,7 @@
     },
     {
      "problemNumber": 6,
-     "prompt": "Outfit picker. Zoe has 4 shirts, 3 pairs of pants and 2 hats. An outfit is one shirt, one pair of pants, and either one hat or no hat. How many different outfits can she make?",
+     "prompt": "Zoe has 4 shirts, 3 pairs of pants and 2 hats. An outfit is one shirt, one pair of pants, and either one hat or no hat. How many different outfits can she make?",
      "options": [
       "24",
       "30",
@@ -375,7 +375,7 @@
     },
     {
      "problemNumber": 7,
-     "prompt": "Test comeback. Sam's average on 4 tests is 85. What score does he need on the 5th test to raise his average to exactly 87?",
+     "prompt": "Sam's average on 4 tests is 85. What score does he need on the 5th test to raise his average to exactly 87?",
      "options": [
       "90",
       "92",
@@ -392,7 +392,7 @@
     },
     {
      "problemNumber": 8,
-     "prompt": "Downhill numbers. How many two-digit numbers have a tens digit that is greater than their ones digit? (For example, 52 counts but 25 and 55 do not.)",
+     "prompt": "How many two-digit numbers have a tens digit that is greater than their ones digit? (For example, 52 counts but 25 and 55 do not.)",
      "options": [
       "36",
       "45",
@@ -409,7 +409,7 @@
     },
     {
      "problemNumber": 9,
-     "prompt": "Toothpick squares. Squares are made from toothpicks in a single row, sharing sides: 1 square uses 4 toothpicks, 2 squares use 7, and 3 squares use 10. How many toothpicks make a row of 25 squares?",
+     "prompt": "Squares are made from toothpicks in a single row, sharing sides: 1 square uses 4 toothpicks, 2 squares use 7, and 3 squares use 10. How many toothpicks make a row of 25 squares?",
      "options": [
       "73",
       "75",
@@ -426,7 +426,7 @@
     },
     {
      "problemNumber": 10,
-     "prompt": "Half past four. What is the smaller angle, in degrees, between the hour hand and the minute hand of a clock at 4:30?",
+     "prompt": "What is the smaller angle, in degrees, between the hour hand and the minute hand of a clock at 4:30?",
      "options": [
       "45",
       "30",
@@ -443,7 +443,7 @@
     },
     {
      "problemNumber": 11,
-     "prompt": "Cats and dogs. In a class of 30 students, 18 like cats, 15 like dogs and 5 like neither. How many students like both cats and dogs?",
+     "prompt": "In a class of 30 students, 18 like cats, 15 like dogs and 5 like neither. How many students like both cats and dogs?",
      "options": [
       "8",
       "3",
@@ -460,7 +460,7 @@
     },
     {
      "problemNumber": 12,
-     "prompt": "Secret number. A number between 50 and 100 is a multiple of 5. When it is divided by 7, the remainder is 3. What is the number?",
+     "prompt": "A number between 50 and 100 is a multiple of 5. When it is divided by 7, the remainder is 3. What is the number?",
      "options": [
       "65",
       "75",
@@ -477,7 +477,7 @@
     },
     {
      "problemNumber": 13,
-     "prompt": "More heads. Four fair coins are flipped. The probability of getting more heads than tails is $m/n$ in lowest terms. Find $m + n$.",
+     "prompt": "Four fair coins are flipped. The probability of getting more heads than tails is $m/n$ in lowest terms. Find $m + n$.",
      "options": [
       "11",
       "21",
@@ -494,7 +494,7 @@
     },
     {
      "problemNumber": 14,
-     "prompt": "Square in a corner. A right triangle has legs 6 and 8. A square sits inside it with one corner at the right angle, two sides along the legs, and the opposite corner touching the longest side. The side length of the square is $m/n$ in lowest terms. Find $m + n$.",
+     "prompt": "A right triangle has legs 6 and 8. A square sits inside it with one corner at the right angle, two sides along the legs, and the opposite corner touching the longest side. The side length of the square is $m/n$ in lowest terms. Find $m + n$.",
      "options": [
       "13",
       "17",
@@ -511,7 +511,7 @@
     },
     {
      "problemNumber": 15,
-     "prompt": "Spot the 3. How many of the whole numbers from 1 to 1000 have at least one digit that is a 3?",
+     "prompt": "How many of the whole numbers from 1 to 1000 have at least one digit that is a 3?",
      "options": [
       "243",
       "270",
@@ -534,7 +534,7 @@
    "problems": [
     {
      "problemNumber": 1,
-     "prompt": "Bug jar. A jar holds 12 bugs, all spiders and ants. A spider has 8 legs and an ant has 6 legs. Together they have 82 legs. How many spiders are in the jar?",
+     "prompt": "A jar holds 12 bugs, all spiders and ants. A spider has 8 legs and an ant has 6 legs. Together they have 82 legs. How many spiders are in the jar?",
      "options": [
       "4",
       "6",
@@ -551,7 +551,7 @@
     },
     {
      "problemNumber": 2,
-     "prompt": "Zoo trip. Zoo tickets cost \\$11 for an adult and \\$7 for a child. A group of 9 people pays \\$79 in all. How many adults are in the group?",
+     "prompt": "Zoo tickets cost \\$11 for an adult and \\$7 for a child. A group of 9 people pays \\$79 in all. How many adults are in the group?",
      "options": [
       "3",
       "5",
@@ -568,7 +568,7 @@
     },
     {
      "problemNumber": 3,
-     "prompt": "Digit counter. Nina writes every whole number from 1 to 150. How many digits does she write in all?",
+     "prompt": "Nina writes every whole number from 1 to 150. How many digits does she write in all?",
      "options": [
       "300",
       "342",
@@ -585,7 +585,7 @@
     },
     {
      "problemNumber": 4,
-     "prompt": "Pancake math. A recipe uses 3 eggs to make 8 pancakes. How many eggs are needed to make 40 pancakes?",
+     "prompt": "A recipe uses 3 eggs to make 8 pancakes. How many eggs are needed to make 40 pancakes?",
      "options": [
       "12",
       "14",
@@ -602,7 +602,7 @@
     },
     {
      "problemNumber": 5,
-     "prompt": "Magic middle. The numbers 1 to 9 are placed in a 3-by-3 grid so that every row, every column and both diagonals have the same sum. What number must be in the center square?",
+     "prompt": "The numbers 1 to 9 are placed in a 3-by-3 grid so that every row, every column and both diagonals have the same sum. What number must be in the center square?",
      "options": [
       "5",
       "3",
@@ -619,7 +619,7 @@
     },
     {
      "problemNumber": 6,
-     "prompt": "Fence posts. A straight fence is 60 meters long. There is a post at each end and a post every 4 meters in between. How many posts are there?",
+     "prompt": "A straight fence is 60 meters long. There is a post at each end and a post every 4 meters in between. How many posts are there?",
      "options": [
       "16",
       "14",
@@ -636,7 +636,7 @@
     },
     {
      "problemNumber": 7,
-     "prompt": "Bus and train. A bus leaves the station every 12 minutes and a train leaves every 18 minutes. Both leave at 8:00. How many minutes after 8:00 do they next leave at the same time?",
+     "prompt": "A bus leaves the station every 12 minutes and a train leaves every 18 minutes. Both leave at 8:00. How many minutes after 8:00 do they next leave at the same time?",
      "options": [
       "24",
       "30",
@@ -653,7 +653,7 @@
     },
     {
      "problemNumber": 8,
-     "prompt": "Square spotting. How many perfect squares are there from 100 to 1000, including 100?",
+     "prompt": "How many perfect squares are there from 100 to 1000, including 100?",
      "options": [
       "20",
       "21",
@@ -670,7 +670,7 @@
     },
     {
      "problemNumber": 9,
-     "prompt": "Triple divisible. What is the largest three-digit number that is divisible by 4, by 6 and by 9?",
+     "prompt": "What is the largest three-digit number that is divisible by 4, by 6 and by 9?",
      "options": [
       "936",
       "960",
@@ -687,7 +687,7 @@
     },
     {
      "problemNumber": 10,
-     "prompt": "Page numbers. The pages of a book are numbered 1, 2, 3, and so on. Printing all the page numbers uses exactly 192 digits. How many pages does the book have?",
+     "prompt": "The pages of a book are numbered 1, 2, 3, and so on. Printing all the page numbers uses exactly 192 digits. How many pages does the book have?",
      "options": [
       "96",
       "100",
@@ -704,7 +704,7 @@
     },
     {
      "problemNumber": 11,
-     "prompt": "Chess club. In a chess club the ratio of boys to girls is 3 to 5. After 6 more boys join, the ratio is 3 to 4. How many girls are in the club?",
+     "prompt": "In a chess club the ratio of boys to girls is 3 to 5. After 6 more boys join, the ratio is 3 to 4. How many girls are in the club?",
      "options": [
       "24",
       "40",
@@ -721,7 +721,7 @@
     },
     {
      "problemNumber": 12,
-     "prompt": "Clipped corners. A square piece of paper is 12 cm on each side. From each corner, a right triangle with two 3-cm sides is cut off. What is the area of the paper that is left, in square cm?",
+     "prompt": "A square piece of paper is 12 cm on each side. From each corner, a right triangle with two 3-cm sides is cut off. What is the area of the paper that is left, in square cm?",
      "options": [
       "126",
       "108",
@@ -738,7 +738,7 @@
     },
     {
      "problemNumber": 13,
-     "prompt": "Letter shuffle. How many different arrangements of the letters L, E, V, E, L are there? (LEVEL and ELVEL are two of them.)",
+     "prompt": "How many different arrangements of the letters L, E, V, E, L are there? (LEVEL and ELVEL are two of them.)",
      "options": [
       "20",
       "24",
@@ -755,7 +755,7 @@
     },
     {
      "problemNumber": 14,
-     "prompt": "Two or three. A whole number from 1 to 100 is chosen at random. The probability that it is divisible by 2 or by 3 is $m/n$ in lowest terms. Find $m + n$.",
+     "prompt": "A whole number from 1 to 100 is chosen at random. The probability that it is divisible by 2 or by 3 is $m/n$ in lowest terms. Find $m + n$.",
      "options": [
       "83",
       "100",
@@ -772,7 +772,7 @@
     },
     {
      "problemNumber": 15,
-     "prompt": "Leftover one. What is the smallest whole number greater than 1 that leaves a remainder of 1 when divided by 2, 3, 4, 5 or 6, and is divisible by 7?",
+     "prompt": "What is the smallest whole number greater than 1 that leaves a remainder of 1 when divided by 2, 3, 4, 5 or 6, and is divisible by 7?",
      "options": [
       "61",
       "181",
@@ -795,7 +795,7 @@
    "problems": [
     {
      "problemNumber": 1,
-     "prompt": "Hungry caterpillar. A caterpillar eats 3 leaves on Monday. Each day after that, it eats 2 more leaves than the day before. How many leaves does it eat in the whole week, Monday through Sunday?",
+     "prompt": "A caterpillar eats 3 leaves on Monday. Each day after that, it eats 2 more leaves than the day before. How many leaves does it eat in the whole week, Monday through Sunday?",
      "options": [
       "63",
       "56",
@@ -812,7 +812,7 @@
     },
     {
      "problemNumber": 2,
-     "prompt": "Robot factory. Machine A builds 45 toy robots every hour, and machine B builds 30 every hour. Working together, how many minutes do they take to build 300 robots?",
+     "prompt": "Machine A builds 45 toy robots every hour, and machine B builds 30 every hour. Working together, how many minutes do they take to build 300 robots?",
      "options": [
       "180",
       "210",
@@ -829,7 +829,7 @@
     },
     {
      "problemNumber": 3,
-     "prompt": "Number machine. A number machine doubles whatever goes in, then subtracts 5. Ben puts in 8, puts the answer back in, and then does that one more time. What number comes out the third time?",
+     "prompt": "A number machine doubles whatever goes in, then subtracts 5. Ben puts in 8, puts the answer back in, and then does that one more time. What number comes out the third time?",
      "options": [
       "17",
       "23",
@@ -846,7 +846,7 @@
     },
     {
      "problemNumber": 4,
-     "prompt": "Sock drawer. A dark drawer holds 6 red socks and 6 blue socks. What is the fewest socks you must pull out, without looking, to be sure you have two of the same color?",
+     "prompt": "A dark drawer holds 6 red socks and 6 blue socks. What is the fewest socks you must pull out, without looking, to be sure you have two of the same color?",
      "options": [
       "2",
       "4",
@@ -863,7 +863,7 @@
     },
     {
      "problemNumber": 5,
-     "prompt": "Long errand. Dad leaves home at 9:45 in the morning and gets back at 1:20 in the afternoon. How many minutes was he gone?",
+     "prompt": "Dad leaves home at 9:45 in the morning and gets back at 1:20 in the afternoon. How many minutes was he gone?",
      "options": [
       "195",
       "215",
@@ -880,7 +880,7 @@
     },
     {
      "problemNumber": 6,
-     "prompt": "Nines everywhere. The number $10^{20} - 1$ is written out in full. What is the sum of its digits?",
+     "prompt": "The number $10^{20} - 1$ is written out in full. What is the sum of its digits?",
      "options": [
       "99",
       "171",
@@ -897,7 +897,7 @@
     },
     {
      "problemNumber": 7,
-     "prompt": "Same fence. A square and a 4-by-10 rectangle have the same perimeter. What is the area of the square?",
+     "prompt": "A square and a 4-by-10 rectangle have the same perimeter. What is the area of the square?",
      "options": [
       "36",
       "49",
@@ -914,7 +914,7 @@
     },
     {
      "problemNumber": 8,
-     "prompt": "Skipping numbers. How many whole numbers from 1 to 60 are divisible by neither 2 nor 3?",
+     "prompt": "How many whole numbers from 1 to 60 are divisible by neither 2 nor 3?",
      "options": [
       "18",
       "24",
@@ -931,7 +931,7 @@
     },
     {
      "problemNumber": 9,
-     "prompt": "Catching up. Mom is 36 years old. Her children are 6 and 8. In how many years will Mom's age equal the sum of her children's ages?",
+     "prompt": "Mom is 36 years old. Her children are 6 and 8. In how many years will Mom's age equal the sum of her children's ages?",
      "options": [
       "22",
       "18",
@@ -948,7 +948,7 @@
     },
     {
      "problemNumber": 10,
-     "prompt": "Road trip speed. A car drives 60 miles at 30 miles per hour, then another 60 miles at 60 miles per hour. What is its average speed for the whole trip, in miles per hour?",
+     "prompt": "A car drives 60 miles at 30 miles per hour, then another 60 miles at 60 miles per hour. What is its average speed for the whole trip, in miles per hour?",
      "options": [
       "36",
       "42",
@@ -965,7 +965,7 @@
     },
     {
      "problemNumber": 11,
-     "prompt": "Painted cube. A 3-by-3-by-3 cube is built from 27 small cubes, and the whole outside is painted. How many small cubes have paint on exactly two faces?",
+     "prompt": "A 3-by-3-by-3 cube is built from 27 small cubes, and the whole outside is painted. How many small cubes have paint on exactly two faces?",
      "options": [
       "6",
       "8",
@@ -982,7 +982,7 @@
     },
     {
      "problemNumber": 12,
-     "prompt": "Sunday count. What is the greatest number of Sundays that can fall within 45 days in a row?",
+     "prompt": "What is the greatest number of Sundays that can fall within 45 days in a row?",
      "options": [
       "6",
       "8",
@@ -999,7 +999,7 @@
     },
     {
      "problemNumber": 13,
-     "prompt": "Dot triangles. Dots are arranged in triangles: the 1st has 1 dot, the 2nd has 3 dots, the 3rd has 6 dots, the 4th has 10 dots, and so on. How many dots are in the 20th triangle?",
+     "prompt": "Dots are arranged in triangles: the 1st has 1 dot, the 2nd has 3 dots, the 3rd has 6 dots, the 4th has 10 dots, and so on. How many dots are in the 20th triangle?",
      "options": [
       "190",
       "200",
@@ -1016,7 +1016,7 @@
     },
     {
      "problemNumber": 14,
-     "prompt": "Digit sum nine. A two-digit number is chosen at random. The probability that its digits add up to 9 is $m/n$ in lowest terms. Find $m + n$.",
+     "prompt": "A two-digit number is chosen at random. The probability that its digits add up to 9 is $m/n$ in lowest terms. Find $m + n$.",
      "options": [
       "9",
       "11",
@@ -1033,7 +1033,7 @@
     },
     {
      "problemNumber": 15,
-     "prompt": "Consecutive sums. The number 9 can be written as a sum of one or more consecutive positive whole numbers in 3 ways: 9, 4 + 5, and 2 + 3 + 4. In how many ways can 105 be written this way?",
+     "prompt": "The number 9 can be written as a sum of one or more consecutive positive whole numbers in 3 ways: 9, 4 + 5, and 2 + 3 + 4. In how many ways can 105 be written this way?",
      "options": [
       "8",
       "6",
@@ -1056,7 +1056,7 @@
    "problems": [
     {
      "problemNumber": 1,
-     "prompt": "Night owl. One owl hoots every 6 minutes and another owl hoots every 10 minutes. Both hoot at exactly midnight. From midnight to 2:00, counting both midnight and 2:00, how many times do they hoot at the same moment?",
+     "prompt": "One owl hoots every 6 minutes and another owl hoots every 10 minutes. Both hoot at exactly midnight. From midnight to 2:00, counting both midnight and 2:00, how many times do they hoot at the same moment?",
      "options": [
       "4",
       "6",
@@ -1073,7 +1073,7 @@
     },
     {
      "problemNumber": 2,
-     "prompt": "Pizza party. Three pizzas are each cut into 8 equal slices. Tom eats 3/8 of a pizza, Sara eats 1/4 of a pizza, and four friends eat 3 slices each. How many slices are left?",
+     "prompt": "Three pizzas are each cut into 8 equal slices. Tom eats 3/8 of a pizza, Sara eats 1/4 of a pizza, and four friends eat 3 slices each. How many slices are left?",
      "options": [
       "5",
       "7",
@@ -1090,7 +1090,7 @@
     },
     {
      "problemNumber": 3,
-     "prompt": "Jump rope. Ella jumps rope 84 times per minute and Jo jumps 72 times per minute. Jo starts 1 minute before Ella. After how many seconds of Ella jumping have they done the same number of jumps?",
+     "prompt": "Ella jumps rope 84 times per minute and Jo jumps 72 times per minute. Jo starts 1 minute before Ella. After how many seconds of Ella jumping have they done the same number of jumps?",
      "options": [
       "300",
       "330",
@@ -1107,7 +1107,7 @@
     },
     {
      "problemNumber": 4,
-     "prompt": "Lemonade stand. Kai sells lemonade for \\$0.75 a cup and earns \\$27. How many cups does he sell?",
+     "prompt": "Kai sells lemonade for \\$0.75 a cup and earns \\$27. How many cups does he sell?",
      "options": [
       "36",
       "32",
@@ -1124,7 +1124,7 @@
     },
     {
      "problemNumber": 5,
-     "prompt": "Pyramid edges. A pyramid has a six-sided base. How many edges does it have?",
+     "prompt": "A pyramid has a six-sided base. How many edges does it have?",
      "options": [
       "9",
       "10",
@@ -1141,7 +1141,7 @@
     },
     {
      "problemNumber": 6,
-     "prompt": "Odd sevens. How many two-digit numbers are odd multiples of 7?",
+     "prompt": "How many two-digit numbers are odd multiples of 7?",
      "options": [
       "5",
       "6",
@@ -1158,7 +1158,7 @@
     },
     {
      "problemNumber": 7,
-     "prompt": "Plus, minus. What is $1 - 2 + 3 - 4 + 5 - 6 + \\cdots - 50 + 51$?",
+     "prompt": "What is $1 - 2 + 3 - 4 + 5 - 6 + \\cdots - 50 + 51$?",
      "options": [
       "24",
       "25",
@@ -1175,7 +1175,7 @@
     },
     {
      "problemNumber": 8,
-     "prompt": "Half a rectangle. A 6-by-8 rectangle is cut along a diagonal into two triangles. What is the perimeter of one triangle?",
+     "prompt": "A 6-by-8 rectangle is cut along a diagonal into two triangles. What is the perimeter of one triangle?",
      "options": [
       "20",
       "22",
@@ -1192,7 +1192,7 @@
     },
     {
      "problemNumber": 9,
-     "prompt": "Coin jar. A jar has 15 coins, all nickels (5 cents) and dimes (10 cents), worth \\$1.10 in all. How many nickels are there?",
+     "prompt": "A jar has 15 coins, all nickels (5 cents) and dimes (10 cents), worth \\$1.10 in all. How many nickels are there?",
      "options": [
       "6",
       "7",
@@ -1209,7 +1209,7 @@
     },
     {
      "problemNumber": 10,
-     "prompt": "Fruit scale. An apple and a banana weigh 300 grams together. The banana and a cherry weigh 250 grams. The apple and the cherry weigh 350 grams. How many grams does the apple weigh?",
+     "prompt": "An apple and a banana weigh 300 grams together. The banana and a cherry weigh 250 grams. The apple and the cherry weigh 350 grams. How many grams does the apple weigh?",
      "options": [
       "200",
       "150",
@@ -1226,7 +1226,7 @@
     },
     {
      "problemNumber": 11,
-     "prompt": "Octagon lines. How many diagonals does an eight-sided polygon have?",
+     "prompt": "How many diagonals does an eight-sided polygon have?",
      "options": [
       "16",
       "24",
@@ -1243,7 +1243,7 @@
     },
     {
      "problemNumber": 12,
-     "prompt": "Prime roll. Two standard dice are rolled. The probability that the sum is a prime number is $m/n$ in lowest terms. Find $m + n$.",
+     "prompt": "Two standard dice are rolled. The probability that the sum is a prime number is $m/n$ in lowest terms. Find $m + n$.",
      "options": [
       "17",
       "12",
@@ -1260,7 +1260,7 @@
     },
     {
      "problemNumber": 13,
-     "prompt": "Last digit. What is the ones digit of $2^{2026}$?",
+     "prompt": "What is the ones digit of $2^{2026}$?",
      "options": [
       "2",
       "6",
@@ -1277,7 +1277,7 @@
     },
     {
      "problemNumber": 14,
-     "prompt": "Divisor product. What is the product of all the positive divisors of 12?",
+     "prompt": "What is the product of all the positive divisors of 12?",
      "options": [
       "864",
       "1296",
@@ -1294,7 +1294,7 @@
     },
     {
      "problemNumber": 15,
-     "prompt": "Two rows of dots. Three dots are on one straight line, and three more dots are on a different line parallel to it. How many triangles have all three corners at these six dots?",
+     "prompt": "Three dots are on one straight line, and three more dots are on a different line parallel to it. How many triangles have all three corners at these six dots?",
      "options": [
       "12",
       "18",
