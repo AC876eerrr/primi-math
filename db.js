@@ -398,7 +398,7 @@ const SCHEMA = [
     UNIQUE(username, problem_id)
   )`,
   // ---- Trick of the Week (Dec 17, 2026) ----
-  // One submission per student per trick week. XP is 10 when at
+  // One submission per student per trick week. XP is 5 when at
   // least 8 of 10 numerical answers are correct, counted in total XP.
   `CREATE TABLE IF NOT EXISTS trick_submissions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -2178,8 +2178,8 @@ async function deleteScratchForSession(kind, sessionId) {
 }
 
 // ---- Problem of the Week (Dec 7, 2026) ----
-// XP is only for Problem of the Week: 10 XP per correct weekly
-// problem, computed as SUM(xp_earned) over potw_submissions. No
+// Problem of the Week XP: 10 XP per correct weekly problem.
+// Trick XP is added separately in getUserPotwXp. No
 // denormalized counter on users, so nothing can drift.
 // Dec 9, 2026: problems are per division. getPotwProblemForWeek
 // prefers the row for the student's division and falls back to the
@@ -2257,8 +2257,8 @@ async function insertTrickSubmission(username, weekStart, answers, correctCount,
 }
 
 // ---- XP accounting (Dec 9, 2026) ----
-// Lifetime XP is always SUM(xp_earned) over potw_submissions: the only
-// XP source is 10 XP per correct Problem of the Week answer. Spendable
+// Lifetime XP is SUM(xp_earned) over potw_submissions plus trick_submissions:
+// 10 XP per correct Problem of the Week answer, 5 XP for 8+ Trick answers. Spendable
 // XP is lifetime minus users.xp_spent. Badges are computed from
 // LIFETIME XP, never from the spendable balance, so spending XP on a
 // theme color or a free mock test never loses a badge. Themes live on
