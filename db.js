@@ -1187,6 +1187,30 @@ async function ensureReady() {
     } catch (e) {
       console.error('Official artifact contest load skipped (site still boots):', e.message);
     }
+    // Dec 18, 2026: strip problem title prefixes from official prompts.
+    // One-time, prompt-only update from the validated file; answers,
+    // workings, diagrams, and other organizer edits are preserved.
+    try {
+      const titleMarker = await getOne("SELECT value FROM settings WHERE key = 'official_title_strip_20261218'");
+      if (!titleMarker) {
+        const febFile = path.join(__dirname, 'data', 'problems-2027-02.json');
+        if (fs.existsSync(febFile)) {
+          const febData = JSON.parse(fs.readFileSync(febFile, 'utf8'));
+          for (const division of ['division-1', 'division-2']) {
+            for (const prob of febData.divisions[division].problems) {
+              await client.execute({
+                sql: 'UPDATE problems SET prompt = ? WHERE division = ? AND problem_number = ?',
+                args: [prob.prompt, division, Number(prob.problemNumber)],
+              });
+            }
+          }
+          await client.execute({ sql: "INSERT OR IGNORE INTO settings (key, value) VALUES ('official_title_strip_20261218', ?)", args: [new Date().toISOString()] });
+          console.log('Stripped official problem title prefixes.');
+        }
+      }
+    } catch (e) {
+      console.error('Official title strip skipped (site still boots):', e.message);
+    }
     // --- Dec 3, 2026 migration: per-question answer times for score reports ---
     // Sessions store only a TOTAL elapsed time, so a report cannot say
     // how long a student spent on each question. From now on the
