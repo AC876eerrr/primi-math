@@ -1040,9 +1040,40 @@ body[data-page="contest"]{--page-accent:var(--lime);--page-accent-text:var(--lim
 .stats-row .stat-card:nth-child(2){--page-accent:var(--subject-counting);--page-accent-text:var(--subject-counting-text)}
 .stats-row .stat-card:nth-child(3){--page-accent:var(--subject-geometry);--page-accent-text:var(--subject-geometry-text)}
 .countdown .count-box:nth-child(1){border-top:3px solid var(--subject-algebra)}.countdown .count-box:nth-child(2){border-top:3px solid var(--subject-counting)}.countdown .count-box:nth-child(3){border-top:3px solid var(--subject-number-theory)}.countdown .count-box:nth-child(4){border-top:3px solid var(--subject-geometry)}
-/* Division accents */
-.div-grid>.div-tile:first-child{--division:var(--division-1);--division-text:var(--division-1-text);border-radius:18px}
-.div-grid>.div-tile:nth-child(2){--division:var(--division-2);--division-text:var(--division-2-text);border-radius:6px}
+/* Division accents (homepage/contest division tiles only; shop mock
+   cards get their own palette below, so exclude .mock-card here or
+   mock #2 in every shop grid turns violet and the rest default lime) */
+.div-grid>.div-tile:not(.mock-card):first-child{--division:var(--division-1);--division-text:var(--division-1-text);border-radius:18px}
+.div-grid>.div-tile:not(.mock-card):nth-child(2){--division:var(--division-2);--division-text:var(--division-2-text);border-radius:6px}
+/* Shop mock cards: a distinct accent per test number, spread across
+   both divisions and the bundle cards. Text stays on --text/--muted;
+   only the tint, border, top bar, tag, and price carry the color. */
+#mock-shop-grid .mock-card{--mock:#C6F24E;--mock-text:#C6F24E;border-top:5px solid var(--mock);background:linear-gradient(150deg,color-mix(in srgb,var(--mock) 16%,transparent),transparent 58%),var(--panel);border-color:color-mix(in srgb,var(--mock) 55%,var(--border))}
+#mock-shop-grid .mock-card:nth-child(1){--mock:#C6F24E;--mock-text:#C6F24E}
+#mock-shop-grid .mock-card:nth-child(2){--mock:#9B7BFF;--mock-text:#B7A3FF}
+#mock-shop-grid .mock-card:nth-child(3){--mock:#2DD4BF;--mock-text:#2DD4BF}
+#mock-shop-grid .mock-card:nth-child(4){--mock:#FF7A59;--mock-text:#FF9A82}
+#mock-shop-grid .mock-card:nth-child(5){--mock:#E8C468;--mock-text:#E8C468}
+#mock-shop-grid .mock-card:nth-child(6){--mock:#38BDF8;--mock-text:#7DD3FC}
+#mock-shop-grid .mock-card:nth-child(7){--mock:#F472B6;--mock-text:#F9A8D4}
+#mock-shop-grid .mock-card:nth-child(8){--mock:#FB923C;--mock-text:#FDBA74}
+#mock-shop-grid .mock-card:nth-child(9){--mock:#4ADE80;--mock-text:#86EFAC}
+#mock-shop-grid .mock-card:nth-child(10){--mock:#818CF8;--mock-text:#A5B4FC}
+[data-theme="light"] #mock-shop-grid .mock-card:nth-child(1){--mock-text:#4E7300}
+[data-theme="light"] #mock-shop-grid .mock-card:nth-child(2){--mock-text:#5B21B6}
+[data-theme="light"] #mock-shop-grid .mock-card:nth-child(3){--mock-text:#0F766E}
+[data-theme="light"] #mock-shop-grid .mock-card:nth-child(4){--mock-text:#B23A0E}
+[data-theme="light"] #mock-shop-grid .mock-card:nth-child(5){--mock-text:#8A6A14}
+[data-theme="light"] #mock-shop-grid .mock-card:nth-child(6){--mock-text:#0369A1}
+[data-theme="light"] #mock-shop-grid .mock-card:nth-child(7){--mock-text:#BE185D}
+[data-theme="light"] #mock-shop-grid .mock-card:nth-child(8){--mock-text:#C2410C}
+[data-theme="light"] #mock-shop-grid .mock-card:nth-child(9){--mock-text:#15803D}
+[data-theme="light"] #mock-shop-grid .mock-card:nth-child(10){--mock-text:#4338CA}
+#mock-shop-grid .mock-card .grade-tag{color:var(--mock-text)}
+#mock-shop-grid .mock-card .mock-price{color:var(--mock-text)}
+#mock-shop-grid [data-mock-group="division-1"] .mock-card{border-radius:18px}
+#mock-shop-grid [data-mock-group="division-2"] .mock-card{border-radius:6px}
+#mock-shop-grid [data-mock-group="bundles"] .mock-card{border-radius:14px}
 .div-tile{background:linear-gradient(150deg,color-mix(in srgb,var(--division,var(--lime)) 13%,transparent),transparent 58%),var(--panel);border-color:color-mix(in srgb,var(--division,var(--lime)) 45%,var(--border));transition:transform .18s ease,border-color .18s ease}
 a.div-tile:hover{transform:translateY(-3px);border-color:var(--division,var(--lime))}
 .div-tile .grade-tag{color:var(--division-text,var(--muted));font-weight:800}
