@@ -527,7 +527,20 @@ function versionMonth(version) {
   return MONTH_NAMES[month - 1] + ' ' + m[1];
 }
 function versionLabel(version) {
+  if (version === SPECIAL_MOCK_VERSION) return 'SPECIAL free mock';
   return versionMonth(version) + ' set';
+}
+// SPECIAL free mock test (Dec 17, 2026, Anderson): one free mock test
+// per account signup, called SPECIAL. One permanent version per
+// division, frozen forever: it never refreshes with the paid catalog,
+// is never for sale, and access never expires.
+const SPECIAL_MOCK_VERSION = 'special';
+const SPECIAL_MOCK_IDS = { 'division-1': 'd1-special', 'division-2': 'd2-special' };
+function specialMockIdForDivision(division) {
+  return SPECIAL_MOCK_IDS[division] || null;
+}
+function isSpecialMockId(id) {
+  return Object.values(SPECIAL_MOCK_IDS).includes(String(id || ''));
 }
 
 function resolveConfig() {
@@ -1742,6 +1755,37 @@ async function upsertMockProblem(mockTestId, problemNumber, prompt, options, cor
     vals
   );
 }
+// SPECIAL catalog seeding is INSERT ONLY: once a SPECIAL row exists it
+// is never updated or deleted by any refresh, so the one SPECIAL
+// version can never change.
+async function insertSpecialMockTest(id, division, title) {
+  await run(
+    `INSERT INTO mock_tests (version, id, division, test_number, title, price_cents)
+     VALUES (?, ?, ?, 0, ?, 0)
+     ON CONFLICT(version, id) DO NOTHING`,
+    [SPECIAL_MOCK_VERSION, id, division, title]
+  );
+}
+async function insertSpecialMockProblem(mockTestId, problemNumber, prompt, options, correctAnswer, working, diagram, hint, topic, workingDiagram) {
+  await run(
+    `INSERT INTO mock_problems (version, mock_test_id, problem_number, prompt, options_json, correct_answer, working, diagram, hint, topic, working_diagram)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(version, mock_test_id, problem_number) DO NOTHING`,
+    [SPECIAL_MOCK_VERSION, mockTestId, problemNumber, prompt, JSON.stringify(options), correctAnswer, working || '', diagram || '', hint || '', topic || '', workingDiagram || '']
+  );
+}
+// Grant the one SPECIAL free mock for the student's own division.
+// Idempotent: the unique (username, mock_test_id, version) row means a
+// second grant records nothing. Called at signup, and lazily for
+// accounts created before SPECIAL existed.
+async function grantSpecialMock(user) {
+  if (!user || !user.username) return null;
+  const division = user.division || divisionForGrade(user.grade);
+  const id = specialMockIdForDivision(division);
+  if (!id) return null;
+  await recordMockPurchase(user.id, user.username, id, 'special-signup', SPECIAL_MOCK_VERSION);
+  return { id, division, version: SPECIAL_MOCK_VERSION, title: 'Division ' + (division === 'division-1' ? '1' : '2') + ' SPECIAL Free Mock Test' };
+}
 async function getAllMockTests(version) {
   const v = version || getCurrentMockVersion();
   return getAll('SELECT version, id, division, test_number AS testNumber, title, price_cents AS priceCents FROM mock_tests WHERE version = ? ORDER BY division ASC, test_number ASC', [v]);
@@ -1914,12 +1958,14 @@ async function mockAccessExpiry(username, mockTestId) {
 async function mockTestDivision(mockTestId) {
   const row = await getOne('SELECT division FROM mock_tests WHERE id = ? ORDER BY version DESC LIMIT 1', [mockTestId]);
   if (row) return row.division;
-  const m = /^d([12])-m\d+$/.exec(String(mockTestId || ''));
+  const m = /^d([12])-(?:m\d+|special)$/.exec(String(mockTestId || ''));
   return m ? (m[1] === '1' ? 'division-1' : 'division-2') : null;
 }
 // Same as mockAccessExpiry, but only purchases of one version count.
 async function mockAccessExpiryForVersion(username, mockTestId, version) {
   const v = version || getCurrentMockVersion();
+  // SPECIAL access never expires.
+  if (isSpecialMockId(mockTestId)) return null;
   const division = await mockTestDivision(mockTestId);
   if (!division) return null;
   const purchases = await getAll(
@@ -1987,6 +2033,11 @@ async function mockBundleExpiryForVersion(username, bundleId, version) {
 // access expiry (null expiry when no usable purchase date exists).
 // Sorted by version ascending.
 async function getOwnedMockVersions(username, mockTestId) {
+  if (isSpecialMockId(mockTestId)) {
+    return (await findMockPurchase(username, mockTestId, SPECIAL_MOCK_VERSION))
+      ? [{ version: SPECIAL_MOCK_VERSION, expiresAt: null, expiresAtMs: null, accessType: 'special' }]
+      : [];
+  }
   const division = await mockTestDivision(mockTestId);
   if (!division) return [];
   const bundleIds = bundleIdsForDivision(division);
@@ -2041,6 +2092,10 @@ async function getOwnedBundleVersions(username, bundleId) {
 // usable purchase date exists, fails open with valid: true and the
 // latest owned version. Null when no purchase rows exist.
 async function mockPurchaseVersion(username, mockTestId) {
+  if (isSpecialMockId(mockTestId)) {
+    if (!(await findMockPurchase(username, mockTestId, SPECIAL_MOCK_VERSION))) return null;
+    return { version: SPECIAL_MOCK_VERSION, expiresAt: null, expiresAtMs: null, accessType: 'special', valid: true };
+  }
   const versions = await getOwnedMockVersions(username, mockTestId);
   if (!versions.length) return null;
   const withExpiry = versions.filter((v) => v.expiresAtMs != null);
@@ -2065,6 +2120,11 @@ async function mockPurchaseVersion(username, mockTestId) {
 }
 // True when the student owns this test outright or via its division's bundle.
 async function ownsMockTest(username, mockTestId) {
+  // SPECIAL is owned only by its own signup grant row, never through a
+  // paid bundle, so one signup gets exactly one SPECIAL mock.
+  if (isSpecialMockId(mockTestId)) {
+    return !!(await findMockPurchase(username, mockTestId, SPECIAL_MOCK_VERSION));
+  }
   if (await findMockPurchase(username, mockTestId)) return true;
   const division = await mockTestDivision(mockTestId);
   if (!division) return false;
@@ -2072,6 +2132,9 @@ async function ownsMockTest(username, mockTestId) {
 }
 async function ownsMockTestVersion(username, mockTestId, version) {
   const v = version || getCurrentMockVersion();
+  if (isSpecialMockId(mockTestId)) {
+    return v === SPECIAL_MOCK_VERSION && !!(await findMockPurchase(username, mockTestId, SPECIAL_MOCK_VERSION));
+  }
   if (await findMockPurchase(username, mockTestId, v)) return true;
   const division = await mockTestDivision(mockTestId);
   if (!division) return false;
@@ -2812,6 +2875,12 @@ module.exports = {
   upsertProblem,
   deleteProblem,
   getCurrentMockVersion,
+  SPECIAL_MOCK_VERSION,
+  specialMockIdForDivision,
+  isSpecialMockId,
+  insertSpecialMockTest,
+  insertSpecialMockProblem,
+  grantSpecialMock,
   GRANT_CURRENT_MOCK_VERSION_TO_ALL_OWNERS,
   versionLabel,
   versionMonth,
