@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Primi Math Trick of the Week</title>
-<meta name="description" content="A new Primi Math number sense trick every Saturday at 10:00 AM CT. Ten short answer practice problems, numerical answers only. Get 8 or more right to earn 5 XP.">
+<meta name="description" content="A new Primi Math number sense trick every Saturday at 10:00 AM CT. Ten short answer practice problems in 90 seconds, numerical answers only, with 10 sets to try. Get 8 or more right to earn 5 XP once a week.">
 <link rel="canonical" href="https://primimath.com/trick-of-the-week.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Primi Math">
@@ -19,20 +19,41 @@
 <meta name="twitter:description" content="Build math speed and number sense for Primi Math and other timed competitions like AMC.">
 <meta name="twitter:image" content="https://primimath.com/flyer.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Primi Math","url":"https://primimath.com/trick-of-the-week.html","description":"A new Primi Math number sense trick every Saturday at 10:00 AM CT. Ten short answer practice problems, numerical answers only. Get 8 or more right to earn 5 XP."}
+{"@context":"https://schema.org","@type":"WebSite","name":"Primi Math","url":"https://primimath.com/trick-of-the-week.html","description":"A new Primi Math number sense trick every Saturday at 10:00 AM CT. Ten short answer practice problems in 90 seconds, numerical answers only, with 10 sets to try. Get 8 or more right to earn 5 XP once a week."}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <style>
-.trick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:20px 0}
-.trick-q{border:1px solid var(--border);border-radius:14px;padding:16px;background:var(--panel)}
-.trick-q label{display:block;font-weight:700;margin-bottom:10px}
-.trick-q input{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--panel-2);color:var(--text);font-size:1rem}
-.trick-q.right{border-color:var(--lime)}
-.trick-q.wrong{border-color:var(--danger)}
 .trick-example{border:1px solid var(--border);border-radius:14px;padding:16px;margin:12px 0;background:var(--panel)}
+.trick-practice{border:2px solid var(--border);border-radius:20px;padding:22px;margin:20px 0;background:var(--panel)}
+.trick-set-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}
+.trick-set-btn{min-height:56px;border-radius:14px;border:2px solid var(--border);background:var(--panel-2);color:var(--text);font-size:1.15rem;font-weight:800;cursor:pointer}
+.trick-set-btn.selected{border-color:var(--lime);background:var(--lime-tint-2);color:var(--lime-tint-text)}
+.trick-big-btn{width:100%;min-height:64px;font-size:1.25rem;border-radius:16px}
+.trick-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.trick-progress-label{font-size:1.1rem;font-weight:800}
+.trick-timer{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;padding:6px 14px;border-radius:999px;background:var(--panel-2);border:2px solid var(--border)}
+.trick-timer.low{border-color:var(--danger);color:var(--danger-text)}
+.trick-bar{height:14px;border-radius:999px;background:var(--panel-2);border:1px solid var(--border);overflow:hidden;margin:14px 0 8px}
+.trick-bar-fill{height:100%;width:0;background:var(--lime);border-radius:999px;transition:width .25s ease}
+.trick-dots{display:flex;gap:8px;justify-content:center;margin:10px 0 4px;flex-wrap:wrap}
+.trick-dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--border);background:var(--panel-2);color:var(--muted);font-weight:800;cursor:pointer;padding:0}
+.trick-dot.answered{border-color:var(--lime);color:var(--lime-tint-text);background:var(--lime-tint-2)}
+.trick-dot.current{outline:3px solid var(--lime);outline-offset:2px;color:var(--text)}
+.trick-prompt{font-size:clamp(2.4rem,9vw,4rem);font-weight:800;text-align:center;margin:26px 0 8px;line-height:1.15}
+.trick-cheer{text-align:center;min-height:1.6em;font-size:1.05rem;color:var(--lime-tint-text);font-weight:700;margin:6px 0 14px}
+.trick-answer{width:100%;box-sizing:border-box;text-align:center;font-size:2rem;font-weight:800;padding:18px;border:3px solid var(--border);border-radius:16px;background:var(--panel-2);color:var(--text)}
+.trick-answer:focus{outline:3px solid var(--lime);outline-offset:2px;border-color:var(--lime)}
+.trick-nav{display:grid;grid-template-columns:auto 1fr;gap:12px;margin-top:16px}
+.trick-back-btn{min-height:64px;padding:0 22px;font-size:1.05rem;border-radius:16px}
+.trick-review{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.trick-review li{border:1px solid var(--border);border-radius:14px;padding:14px 16px;background:var(--panel-2);font-size:1.05rem}
+.trick-review li.right{border-color:var(--lime)}
+.trick-result-actions{display:grid;gap:12px;margin-top:16px}
+@media(max-width:640px){.trick-practice{padding:18px 14px}.trick-set-grid{grid-template-columns:repeat(5,1fr);gap:7px}.trick-set-btn{min-height:52px;font-size:1rem}.trick-dot{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.trick-bar-fill{transition:none}}
 </style>
 <!-- KaTeX 0.16.11, jsDelivr only. Renders $...$ LaTeX, including
      \sqrt{...} with the radical bar over the whole radicand, the
@@ -85,7 +106,7 @@
         <div class="sec-head"><h2 class="sec-title">Trick of the Week</h2></div>
         <div class="sec-body">
           <p class="sec-sub">A new trick every Saturday at 10:00 AM CT, starting Saturday, January 2, 2027. Build math speed and number sense for Primi Math and other timed competitions like AMC.</p>
-          <p class="notice lime"><strong>Practice rules:</strong> 10 short answer problems. Numerical answers only, with no commas or units. Get 8 or more right to earn 5 XP. One submission per student per week.</p>
+          <p class="notice lime"><strong>Practice rules:</strong> 10 short answer problems in 90 seconds, one problem at a time. Numerical answers only, with no commas or units. There are 10 different sets, and you can try again as many times as you like. Get 8 or more right to earn 5 XP, once per week.</p>
           <div id="trick-content"><p class="muted">Loading this week&rsquo;s trick…</p></div>
         </div>
       </div>
@@ -104,37 +125,186 @@
 <script>
 (function(){
   var box=document.getElementById('trick-content');
+  var CHEERS=['Nice work. Keep going.','You are doing great.','One step at a time. You have got this.','Great focus. Next one.','Halfway there. Keep it up.','Strong work. Keep going.','Almost there. You can do it.','Great effort. Two more.','One more after this. Finish strong.','Last one. Give it your best try.'];
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function mf(s){return window.PrimiMathFormat?window.PrimiMathFormat.mathifyHtml(s):esc(s);}
+  function fmtTime(sec){sec=Math.max(0,Math.ceil(sec));return Math.floor(sec/60)+':'+('0'+(sec%60)).slice(-2);}
+  function fmtElapsed(sec){return (Math.round(sec*10)/10).toFixed(1)+' seconds';}
+
+  var state=null;
+
   function render(d){
-    if(!d.started){box.innerHTML='<p class="notice">The first trick, <strong>'+esc(d.title)+'</strong>, starts Saturday, January 2, 2027 at 10:00 AM CT. Come back then for the lesson and 10 practice problems.</p>';return;}
+    if(!d.started){box.innerHTML='<p class="notice">The first trick, <strong>'+esc(d.title)+'</strong>, starts Saturday, January 2, 2027 at 10:00 AM CT. Come back then for the lesson and practice sets.</p>';return;}
     var h='<h3>'+esc(d.title)+'</h3><p>'+mf(d.intro)+'</p><p><strong>When:</strong> '+mf(d.when)+'</p><ol>';
     d.steps.forEach(function(x){h+='<li>'+mf(x)+'</li>';}); h+='</ol>';
     d.examples.forEach(function(e,i){h+='<div class="trick-example"><strong>Example '+(i+1)+': '+mf(e.problem)+'</strong><br>'+e.work.map(mf).join('<br>')+'<br><strong>Answer = '+mf(e.answer)+'</strong></div>';});
-    h+='<h3>Practice: 10 problems</h3><p><strong>Short answer. Numerical answers only.</strong> Get 8 or more right to earn 5 XP.</p>';
-    if(!d.signedIn)h+='<p class="notice">Sign in through the <a href="/portal.html">Testing portal</a> to submit and earn XP.</p>';
-    h+='<form id="trick-form"><div class="trick-grid">';
-    d.problems.forEach(function(q,i){var val=d.myAnswers?d.myAnswers[i]:'';h+='<div class="trick-q" id="tq-'+i+'"><label for="ta-'+i+'">'+(i+1)+'. '+mf(q.prompt)+' =</label><input id="ta-'+i+'" inputmode="numeric" autocomplete="off" value="'+esc(val)+'" '+(d.alreadyAnswered?'disabled':'')+'></div>';});
-    h+='</div><p class="form-error" id="trick-error" role="alert"></p>';
-    if(!d.alreadyAnswered)h+='<button type="submit" class="btn">Submit answers</button>';
-    h+='</form><div id="trick-result" role="status"></div>';
+    h+='<div class="trick-practice" id="trick-practice"></div>';
     box.innerHTML=h;
     if(window.PrimiMathFormat)window.PrimiMathFormat.renderMathIn(box);
-    if(d.alreadyAnswered)showResult(d);
-    var form=document.getElementById('trick-form');
-    form.addEventListener('submit',function(ev){ev.preventDefault();
-      var answers=d.problems.map(function(_,i){return document.getElementById('ta-'+i).value.trim();});
-      fetch('/api/trick-of-the-week/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:answers})})
-      .then(function(r){return r.json().then(function(j){return {status:r.status,j:j};});})
-      .then(function(x){if(x.j.ok||x.j.error==='already-answered'){d.myAnswers=answers.map(Number);showResult(x.j);}else{document.getElementById('trick-error').textContent=x.j.error||'Please check your answers.';}})
-      .catch(function(){document.getElementById('trick-error').textContent='Something went wrong. Please try again.';});
+    showPicker(d,0);
+  }
+
+  function xpLine(d){
+    if(!d.signedIn)return 'Sign in through the <a href="/portal.html">Testing portal</a> to earn XP. You can still practice here.';
+    if(d.xpEarnedThisWeek>0)return 'You already earned your 5 XP for this trick. Practice sets are still open, just for fun and speed.';
+    return 'Get 8 or more right in one set to earn 5 XP. If this set is tough, try another set. You can earn the XP on any try.';
+  }
+
+  function showPicker(d,selected){
+    state={data:d,selected:selected||0};
+    var el=document.getElementById('trick-practice');
+    var h='<h3>Practice: pick a set</h3>';
+    h+='<p><strong>10 problems, 90 seconds, one problem at a time.</strong> Short answer. Numerical answers only.</p>';
+    h+='<p>There are '+esc(d.setCount)+' different sets for this trick. Try one, then try another whenever you like. There is no limit on practice tries.</p>';
+    if(d.signedIn&&d.attempts>0)h+='<p class="muted">Your tries so far: '+esc(d.attempts)+'. Best score: '+esc(d.bestCorrect)+' out of 10.</p>';
+    h+='<p>'+xpLine(d)+'</p>';
+    h+='<div class="trick-set-grid" role="group" aria-label="Choose a practice set">';
+    for(var i=0;i<d.setCount;i++){
+      h+='<button type="button" class="trick-set-btn'+(i===state.selected?' selected':'')+'" data-set="'+i+'" aria-pressed="'+(i===state.selected)+'">Set '+(i+1)+'</button>';
+    }
+    h+='</div>';
+    h+='<button type="button" class="btn trick-big-btn" id="trick-start">Start Set '+(state.selected+1)+' ▶</button>';
+    h+='<p class="form-error" id="trick-error" role="alert"></p>';
+    el.innerHTML=h;
+    el.querySelectorAll('.trick-set-btn').forEach(function(btn){
+      btn.addEventListener('click',function(){showPicker(d,Number(btn.getAttribute('data-set')));});
+    });
+    document.getElementById('trick-start').addEventListener('click',function(){startSet(d,state.selected);});
+  }
+
+  function startSet(d,setIndex){
+    var btn=document.getElementById('trick-start');
+    if(btn){btn.disabled=true;btn.textContent='Getting your set ready…';}
+    fetch('/api/trick-of-the-week/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({setIndex:setIndex})})
+    .then(function(r){return r.json().then(function(j){return {status:r.status,j:j};});})
+    .then(function(x){
+      if(!x.j.ok){showPicker(d,setIndex);var e=document.getElementById('trick-error');if(e)e.textContent=x.j.error||'Could not start. Please try again.';return;}
+      state={data:d,attemptId:x.j.attemptId,setIndex:x.j.setIndex,problems:x.j.problems,answers:['','','','','','','','','',''],index:0,endsAt:Date.now()+x.j.timeLimitSeconds*1000,timeLimit:x.j.timeLimitSeconds,submitted:false,timer:null};
+      showProblem();
+      state.timer=setInterval(tick,100);
+      tick();
+    })
+    .catch(function(){showPicker(d,setIndex);var e=document.getElementById('trick-error');if(e)e.textContent='Something went wrong. Please try again.';});
+  }
+
+  function tick(){
+    if(!state||state.submitted)return;
+    var left=(state.endsAt-Date.now())/1000;
+    var t=document.getElementById('trick-timer');
+    if(t){t.textContent='⏱ '+fmtTime(left);t.classList.toggle('low',left<=15);}
+    if(left<=0){saveCurrent();submitSet(true);}
+  }
+
+  function saveCurrent(){
+    var input=document.getElementById('trick-answer');
+    if(input&&state)state.answers[state.index]=input.value.trim();
+  }
+
+  function showProblem(){
+    var el=document.getElementById('trick-practice');
+    var i=state.index;
+    var dots='';
+    for(var k=0;k<10;k++){
+      dots+='<button type="button" class="trick-dot'+(state.answers[k]!==''?' answered':'')+(k===i?' current':'')+'" data-dot="'+k+'" aria-label="Go to problem '+(k+1)+'">'+(k+1)+'</button>';
+    }
+    var h='<div class="trick-top"><span class="trick-progress-label">Set '+(state.setIndex+1)+' · Problem '+(i+1)+' of 10</span><span class="trick-timer" id="trick-timer" aria-label="Time left">⏱ '+fmtTime((state.endsAt-Date.now())/1000)+'</span></div>';
+    h+='<div class="trick-bar" aria-hidden="true"><div class="trick-bar-fill" style="width:'+((i)/10*100)+'%"></div></div>';
+    h+='<div class="trick-dots">'+dots+'</div>';
+    h+='<div class="trick-prompt">'+mf(state.problems[i].prompt)+' = ?</div>';
+    h+='<p class="trick-cheer" role="status">'+esc(CHEERS[i])+'</p>';
+    h+='<label class="sr-only" for="trick-answer">Your answer for problem '+(i+1)+'. Numerical answers only.</label>';
+    h+='<input class="trick-answer" id="trick-answer" inputmode="numeric" autocomplete="off" placeholder="Type your answer" value="'+esc(state.answers[i])+'">';
+    h+='<div class="trick-nav">';
+    h+='<button type="button" class="btn ghost trick-back-btn" id="trick-back" '+(i===0?'disabled':'')+'>← Back</button>';
+    h+='<button type="button" class="btn trick-big-btn" id="trick-next">'+(i===9?'Finish ✓':'Next problem →')+'</button>';
+    h+='</div>';
+    h+='<p class="muted" style="text-align:center">Press Enter or tap the big button to go to the next problem. You can tap a number dot to go back.</p>';
+    h+='<p class="form-error" id="trick-error" role="alert"></p>';
+    el.innerHTML=h;
+    if(window.PrimiMathFormat)window.PrimiMathFormat.renderMathIn(el);
+    var input=document.getElementById('trick-answer');
+    input.focus();
+    input.select();
+    input.addEventListener('input',function(){
+      var v=input.value.replace(/[^\d-]/g,'');
+      if(v.indexOf('-')>0)v=v.replace(/-/g,'');
+      if(input.value!==v)input.value=v;
+      state.answers[state.index]=input.value.trim();
+      var dot=el.querySelector('[data-dot="'+state.index+'"]');
+      if(dot)dot.classList.toggle('answered',input.value.trim()!=='');
+    });
+    input.addEventListener('keydown',function(ev){
+      if(ev.key==='Enter'){ev.preventDefault();next();}
+    });
+    document.getElementById('trick-next').addEventListener('click',next);
+    var back=document.getElementById('trick-back');
+    if(back)back.addEventListener('click',function(){saveCurrent();if(state.index>0){state.index--;showProblem();}});
+    el.querySelectorAll('.trick-dot').forEach(function(dot){
+      dot.addEventListener('click',function(){saveCurrent();state.index=Number(dot.getAttribute('data-dot'));showProblem();});
     });
   }
-  function showResult(r){
-    if(r.answers){r.answers.forEach(function(ans,i){var input=document.getElementById('ta-'+i);var card=document.getElementById('tq-'+i);if(input&&card){input.disabled=true;card.classList.add(Number(input.value)===ans?'right':'wrong');}});}
-    var btn=document.querySelector('#trick-form button[type=submit]');if(btn)btn.remove();
-    document.getElementById('trick-result').innerHTML='<p class="notice lime">You got <strong>'+esc(r.correctCount)+' out of 10</strong> right and earned <strong>'+esc(r.xpEarned)+' XP</strong>.</p>';
+
+  function next(){
+    saveCurrent();
+    if(state.index<9){state.index++;showProblem();}
+    else submitSet(false);
   }
+
+  function submitSet(auto){
+    if(!state||state.submitted)return;
+    state.submitted=true;
+    if(state.timer)clearInterval(state.timer);
+    var el=document.getElementById('trick-practice');
+    el.innerHTML='<p class="notice lime">'+(auto?'Time is up. Great effort. Checking your answers…':'Great work finishing the set. Checking your answers…')+'</p>';
+    fetch('/api/trick-of-the-week/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({attemptId:state.attemptId,answers:state.answers})})
+    .then(function(r){return r.json().then(function(j){return {status:r.status,j:j};});})
+    .then(function(x){
+      if(x.j.ok)showResult(x.j);
+      else{
+        el.innerHTML='<p class="notice red">'+esc(x.j.error||'Something went wrong.')+'</p><div class="trick-result-actions"><button type="button" class="btn trick-big-btn" id="trick-again">Try a fresh set</button></div>';
+        document.getElementById('trick-again').addEventListener('click',function(){showPicker(state.data,(state.setIndex+1)%state.data.setCount);});
+      }
+    })
+    .catch(function(){
+      el.innerHTML='<p class="notice red">Something went wrong sending your answers. Please try a fresh set.</p><div class="trick-result-actions"><button type="button" class="btn trick-big-btn" id="trick-again">Try a fresh set</button></div>';
+      document.getElementById('trick-again').addEventListener('click',function(){showPicker(state.data,(state.setIndex+1)%state.data.setCount);});
+    });
+  }
+
+  function showResult(r){
+    var d=state.data;
+    if(r.attempts!=null)d.attempts=r.attempts;
+    if(r.bestCorrect!=null)d.bestCorrect=r.bestCorrect;
+    if(r.xpEarned>0||r.xpAlreadyEarned)d.xpEarnedThisWeek=5;
+    var el=document.getElementById('trick-practice');
+    var h='<h3>Set '+(r.setIndex+1)+' done</h3>';
+    h+='<p class="notice lime">You got <strong>'+esc(r.correctCount)+' out of 10</strong> right in <strong>'+esc(fmtElapsed(r.elapsedSeconds))+'</strong>.</p>';
+    h+='<p style="font-size:1.1rem;font-weight:700">'+esc(r.encouragement)+'</p>';
+    if(r.xpEarned>0)h+='<p class="notice lime">You earned <strong>5 XP</strong> for this trick. Nice work.</p>';
+    else if(r.xpAlreadyEarned)h+='<p>You already earned your 5 XP for this trick, so this try was practice. Practice still makes you faster.</p>';
+    else if(!d.signedIn)h+='<p>Sign in through the <a href="/portal.html">Testing portal</a> if you want to earn XP next time.</p>';
+    else if(r.correctCount<8)h+='<p>Eight or more right earns 5 XP, and you can try again with a fresh set. Every try gets you closer.</p>';
+    h+='<ol class="trick-review">';
+    state.problems.forEach(function(q,i){
+      var yours=r.yourAnswers&&r.yourAnswers[i]!=null?r.yourAnswers[i]:'blank';
+      var right=Number(yours)===Number(r.answers[i]);
+      h+='<li class="'+(right?'right':'')+'"><strong>'+(i+1)+'. '+mf(q.prompt)+' = '+esc(r.answers[i])+'</strong><br>'+(right?'You got it right. Great job.':'Your answer: '+esc(yours)+'. The trick steps above show the way. You will get the next one.')+'</li>';
+    });
+    h+='</ol>';
+    var nextSet=(r.setIndex+1)%d.setCount;
+    h+='<div class="trick-result-actions">';
+    h+='<button type="button" class="btn trick-big-btn" id="trick-next-set">Try Set '+(nextSet+1)+' with fresh problems →</button>';
+    h+='<button type="button" class="btn ghost trick-big-btn" id="trick-same-set">Try Set '+(r.setIndex+1)+' again</button>';
+    h+='<button type="button" class="btn ghost trick-big-btn" id="trick-pick">Pick any set</button>';
+    h+='</div>';
+    el.innerHTML=h;
+    if(window.PrimiMathFormat)window.PrimiMathFormat.renderMathIn(el);
+    document.getElementById('trick-next-set').addEventListener('click',function(){startSet(d,nextSet);});
+    document.getElementById('trick-same-set').addEventListener('click',function(){startSet(d,r.setIndex);});
+    document.getElementById('trick-pick').addEventListener('click',function(){showPicker(d,nextSet);});
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
   fetch('/api/trick-of-the-week').then(function(r){return r.json();}).then(render).catch(function(){box.innerHTML='<p class="notice red">Could not load the trick. Please refresh.</p>';});
 })();
 </script>
