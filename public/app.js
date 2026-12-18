@@ -4374,3 +4374,207 @@ function initPotw() {
 }
 
 document.addEventListener('DOMContentLoaded', initPotw);
+
+/* ===== Animation batch 1 (Dec 17, 2026) ===== */
+(function () {
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var path = location.pathname;
+  var calm = /\/(contest|portal|register|reset-password|organizer|sponsor-potw|sponsor-problem|mock-success|shop-success|report-success|confirm-email)(\.html)?$/.test(path);
+  function onReady(fn) {
+    if (document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
+  }
+  function countUp(el, target, prefix) {
+    if (reduced) { el.textContent = prefix + target; return; }
+    var start = null;
+    function frame(ts) {
+      if (!start) start = ts;
+      var t = Math.min(1, (ts - start) / 900);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = prefix + Math.round(target * eased);
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  onReady(function () {
+    if (!reduced && !calm) document.body.classList.add('anim-page');
+
+    /* Hero typing rotator, general phrases */
+    var typed = document.getElementById('typed-phrase');
+    if (typed && !reduced) {
+      var phrases = ['Free math contests for grades 4 to 8', '15 problems. 30 minutes. Pure speed.', 'New trick every Saturday', 'Problem of the Week every Monday', "Two is the only even prime, That's why it's odd."];
+      var pi = 0, ci = phrases[0].length, deleting = false, timer = null;
+      function tick() {
+        if (document.hidden) { timer = setTimeout(tick, 600); return; }
+        var phrase = phrases[pi];
+        if (!deleting) {
+          ci++;
+          typed.textContent = phrase.slice(0, ci);
+          if (ci >= phrase.length) { deleting = true; timer = setTimeout(tick, 1600); return; }
+          timer = setTimeout(tick, 45);
+        } else {
+          ci--;
+          typed.textContent = phrase.slice(0, ci);
+          if (ci <= 0) { deleting = false; pi = (pi + 1) % phrases.length; timer = setTimeout(tick, 350); return; }
+          timer = setTimeout(tick, 22);
+        }
+      }
+      timer = setTimeout(function () { deleting = true; tick(); }, 1600);
+    }
+
+    /* Floating primes and symbols in hero only */
+    var hero = document.querySelector('.hero');
+    if (hero && !reduced && !calm) {
+      var symbols = ['2', '3', '5', '7', '11', '13', '+', '×', 'π', '√', '∞', '△', '★', '17'];
+      var colors = ['var(--subject-algebra)', 'var(--subject-geometry)', 'var(--subject-number-theory)', 'var(--subject-counting)', 'var(--division-1)'];
+      var cap = window.innerWidth < 640 ? 8 : 14;
+      var layer = document.createElement('div');
+      layer.className = 'float-layer';
+      layer.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < cap; i++) {
+        var sp = document.createElement('span');
+        sp.className = 'float-symbol';
+        sp.textContent = symbols[i % symbols.length];
+        sp.style.left = (4 + (i * 67) % 92) + '%';
+        sp.style.top = (6 + (i * 41) % 82) + '%';
+        sp.style.fontSize = (20 + (i * 13) % 30) + 'px';
+        sp.style.color = colors[i % colors.length];
+        sp.style.animationDuration = (7 + (i % 5) * 1.7) + 's';
+        sp.style.animationDelay = (-i * 1.3) + 's';
+        sp.style.animationDirection = i % 2 ? 'alternate-reverse' : 'alternate';
+        layer.appendChild(sp);
+      }
+      hero.insertBefore(layer, hero.firstChild);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          layer.classList.toggle('paused', !entries[0].isIntersecting || document.hidden);
+        }).observe(hero);
+      }
+      document.addEventListener('visibilitychange', function () {
+        layer.classList.toggle('paused', document.hidden);
+      });
+    }
+
+    /* Scroll reveals and counters, once */
+    var revealSel = '.block .sec-head, .stat-card, .div-tile, .drill-card, .journal-card, .topic-subject, .potw-card';
+    var revealEls = calm ? [] : Array.prototype.slice.call(document.querySelectorAll(revealSel));
+    var counters = Array.prototype.slice.call(document.querySelectorAll('.stat-num, [data-count]'));
+    var podium = document.querySelector('.hero-prize-strip');
+    if (podium && !reduced) podium.classList.add('podium-armed');
+    function runCounters(scope) {
+      counters.forEach(function (el) {
+        if (el.dataset.counted) return;
+        if (scope && !scope.contains(el)) return;
+        el.dataset.counted = '1';
+        var raw = (el.dataset.count || el.textContent).replace(/[^0-9]/g, '');
+        if (raw) countUp(el, parseInt(raw, 10), '');
+      });
+    }
+    if ('IntersectionObserver' in window && !reduced) {
+      revealEls.forEach(function (el, idx) {
+        el.classList.add('reveal-armed');
+        el.style.transitionDelay = ((idx % 4) * 60) + 'ms';
+      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('reveal-in');
+          runCounters(entry.target);
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(function (el) { io.observe(el); });
+      if (podium) {
+        new IntersectionObserver(function (entries, obs) {
+          if (!entries[0].isIntersecting) return;
+          podium.classList.add('podium-in');
+          podium.querySelectorAll('.hero-prize strong').forEach(function (el) {
+            countUp(el, parseInt(el.textContent.replace(/[^0-9]/g, ''), 10), '$');
+          });
+          obs.disconnect();
+        }, { threshold: 0.25 }).observe(podium);
+      }
+      /* Safety: never leave armed content hidden */
+      setTimeout(function () {
+        revealEls.forEach(function (el) { el.classList.add('reveal-in'); });
+        if (podium) podium.classList.add('podium-in');
+        runCounters(null);
+      }, 3500);
+    } else {
+      runCounters(null);
+      if (podium) podium.classList.add('podium-in');
+    }
+
+    /* POTW preview division toggle and XP bar */
+    var preview = document.getElementById('potw-preview');
+    if (preview) {
+      var ptext = document.getElementById('potw-preview-text');
+      var texts = { '1': 'Division 1, grades 4 to 6: a gentler problem every Monday.', '2': 'Division 2, grades 7 to 8: a stretchier problem every Monday.' };
+      preview.querySelectorAll('.potw-div-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          preview.querySelectorAll('.potw-div-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          preview.classList.toggle('division-2', btn.dataset.div === '2');
+          preview.classList.toggle('division-1', btn.dataset.div === '1');
+          if (ptext) { ptext.style.opacity = '0'; setTimeout(function () { ptext.textContent = texts[btn.dataset.div]; ptext.style.opacity = '1'; }, reduced ? 0 : 180); }
+        });
+      });
+      var fill = document.getElementById('potw-xp-fill');
+      if (fill && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries, obs) {
+          if (entries[0].isIntersecting) { fill.classList.add('filled'); obs.disconnect(); }
+        }, { threshold: 0.4 }).observe(preview);
+      } else if (fill) fill.classList.add('filled');
+    }
+
+    /* Trick typing demo with replay */
+    var demo = document.getElementById('trick-demo');
+    if (demo) {
+      var dTyped = document.getElementById('trick-demo-typed');
+      var steps = demo.querySelectorAll('[data-step]');
+      var result = demo.querySelector('.trick-demo-result');
+      var answer = document.getElementById('trick-demo-answer');
+      var tFill = document.getElementById('trick-xp-fill');
+      var timers = [];
+      function playDemo() {
+        timers.forEach(clearTimeout); timers = [];
+        steps.forEach(function (s) { s.classList.remove('shown'); });
+        if (result) result.classList.remove('shown');
+        if (tFill) tFill.classList.remove('filled');
+        if (reduced) {
+          dTyped.textContent = '34 × 36';
+          steps.forEach(function (s) { s.classList.add('shown'); });
+          if (result) result.classList.add('shown');
+          if (answer) answer.textContent = '1224';
+          if (tFill) tFill.classList.add('filled');
+          return;
+        }
+        var full = '34 × 36', i = 0;
+        dTyped.textContent = '';
+        function typeStep() {
+          i++;
+          dTyped.textContent = full.slice(0, i);
+          if (i < full.length) timers.push(setTimeout(typeStep, 110));
+          else {
+            steps.forEach(function (s, idx) {
+              timers.push(setTimeout(function () { s.classList.add('shown'); }, 450 + idx * 550));
+            });
+            timers.push(setTimeout(function () {
+              if (result) result.classList.add('shown');
+              if (answer) countUp(answer, 1224, '');
+              if (tFill) tFill.classList.add('filled');
+            }, 450 + steps.length * 550 + 250));
+          }
+        }
+        typeStep();
+      }
+      var replay = document.getElementById('trick-demo-replay');
+      if (replay) replay.addEventListener('click', playDemo);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries, obs) {
+          if (entries[0].isIntersecting) { playDemo(); obs.disconnect(); }
+        }, { threshold: 0.35 }).observe(demo);
+      } else playDemo();
+    }
+  });
+})();
