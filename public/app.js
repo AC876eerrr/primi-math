@@ -1422,11 +1422,102 @@ function formatProblemHtml(text, allowHtml) {
   }).join('');
 }
 
+/* Geometry diagram labels in LaTeX. Server diagrams carry the LaTeX
+   form in data-latex; static sample diagrams fall back to converting
+   their plain label here. Each label is rendered by KaTeX into a
+   foreignObject overlay at the exact spot of the SVG text, which is
+   hidden only after KaTeX succeeds, so the plain label remains the
+   fallback when the CDN never loads. Prose captions stay plain. */
+function diagramLabelLatex(raw) {
+  const s = String(raw == null ? '' : raw).trim();
+  if (!s || s.length > 52) return null;
+  const mathWords = ['side', 'height', 'area', 'angle', 'diagonal', 'focus', 'coin', 'cut', 'fold', 'line', 'center', 'legs', 'square', 'hexagon', 'central', 'shaded', 'minus', 'degrees', 'degree', 'pi', 'root', 'over', 'radius', 'base', 'width', 'length', 'east', 'north', 'apart', 'hands', 'on', 'the', 'is', 'and', 'by', 'per', 'cm', 'mm', 'km', 'm'];
+  const words = s.match(/[A-Za-z]+/g) || [];
+  const prose = words.filter((w) => w.length >= 3 && mathWords.indexOf(w.toLowerCase()) === -1 && !/^[A-Z]+$/.test(w));
+  const hasMath = /[0-9=√°π²³×÷<>′]|\b(?:angle|side|height|area|diagonal|focus|radius)\b/i.test(s)
+    || /^[A-Za-z]$/.test(s) || /\b[A-Z]{2,4}\b/.test(s);
+  if (!hasMath || prose.length >= 3) return null;
+  if (s.length > 28 && words.length >= 5 && !/[=√°²³<>]/.test(s)) return null;
+  let out = s.replace(/&/g, '\\&').replace(/\$/g, '\\$').replace(/#/g, '\\#').replace(/%/g, '\\%');
+  out = out.replace(/√\(([^()]*)\)/g, (m, inner) => '\\sqrt{' + inner + '}');
+  out = out.replace(/√([0-9]+(?:\.[0-9]+)?|[A-Za-z])/g, '\\sqrt{$1}');
+  out = out.replace(/∛([0-9]+(?:\.[0-9]+)?|[A-Za-z])/g, '\\sqrt[3]{$1}');
+  out = out.replace(/(\d+)\s*\/\s*(\d+)/g, '\\frac{$1}{$2}');
+  const sup = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
+  out = out.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (run) => '^{' + Array.from(run).map((c) => sup[c]).join('') + '}');
+  out = out.replace(/°/g, '^\\circ').replace(/\bdegrees?\b/gi, '^\\circ');
+  out = out.replace(/π/g, '\\pi').replace(/\bpi\b/gi, '\\pi');
+  out = out.replace(/×/g, '\\times').replace(/÷/g, '\\div').replace(/[·∙]/g, '\\cdot');
+  out = out.replace(/≤/g, '\\le').replace(/≥/g, '\\ge').replace(/≠/g, '\\ne').replace(/△/g, '\\triangle');
+  out = out.replace(/′/g, "'").replace(/−/g, '-');
+  out = out.replace(/\bangle\s+/gi, '\\angle ');
+  out = out.replace(/\bminus\b/gi, '-');
+  out = out.replace(/(\d)\s*(cm|mm|km|m)\b/g, '$1\\ \\text{$2}');
+  out = out.replace(/(\\[a-zA-Z]+)|([A-Za-z]+)/g, (m, cmd, word) => {
+    if (cmd) return cmd;
+    if (/^[A-Z]+$/.test(word) || word.length === 1) return word;
+    if (/^(?:ab|xy|rs|st)$/.test(word)) return word;
+    return '\\text{' + word + '}';
+  });
+  out = out.replace(/\\text\{([^}]*)\} /g, '\\text{$1 }').replace(/ \\text\{/g, '\\ \\text{');
+  return out;
+}
+
+function renderDiagramMath(root) {
+  if (!root || !root.querySelectorAll) return;
+  const texts = root.querySelectorAll('.review-working-diagram svg text');
+  if (!texts.length) return;
+  if (!window.katex || typeof window.katex.render !== 'function') {
+    window.addEventListener('load', function retry() {
+      window.removeEventListener('load', retry);
+      renderDiagramMath(root);
+    });
+    return;
+  }
+  const NS = 'http://www.w3.org/2000/svg';
+  texts.forEach((el) => {
+    if (el.dataset.latexDone) return;
+    const latex = el.getAttribute('data-latex') || diagramLabelLatex(el.textContent);
+    if (!latex) { el.dataset.latexDone = 'plain'; return; }
+    const x = parseFloat(el.getAttribute('x'));
+    const y = parseFloat(el.getAttribute('y'));
+    if (!isFinite(x) || !isFinite(y)) return;
+    const size = parseFloat(el.getAttribute('font-size')) || 12;
+    const anchor = el.getAttribute('text-anchor') || 'middle';
+    const plain = String(el.textContent || '');
+    const tall = /\\frac|\\sqrt|\^\{/.test(latex);
+    const w = Math.min(344, Math.max(26, plain.length * size * 0.64 + 18));
+    const h = size * (tall ? 2.5 : 1.8);
+    const fx = anchor === 'start' ? x - 4 : anchor === 'end' ? x - w + 4 : x - w / 2;
+    const fo = document.createElementNS(NS, 'foreignObject');
+    fo.setAttribute('x', fx.toFixed(2));
+    fo.setAttribute('y', (y - h * 0.74).toFixed(2));
+    fo.setAttribute('width', w.toFixed(2));
+    fo.setAttribute('height', h.toFixed(2));
+    fo.setAttribute('style', 'overflow:visible;pointer-events:none');
+    const div = document.createElementNS('http://www.w3.org/1999/xhtml', 'div');
+    div.className = 'diagram-latex-label';
+    div.style.fontSize = size + 'px';
+    div.style.color = el.getAttribute('fill') || '#17365d';
+    div.style.fontWeight = el.getAttribute('font-weight') || '600';
+    div.style.justifyContent = anchor === 'start' ? 'flex-start' : anchor === 'end' ? 'flex-end' : 'center';
+    fo.appendChild(div);
+    try {
+      window.katex.render(latex, div, { throwOnError: false, strict: false });
+    } catch (e) { return; }
+    if (!div.querySelector('.katex') || div.querySelector('.katex-error')) return;
+    el.parentNode.insertBefore(fo, el.nextSibling);
+    el.style.visibility = 'hidden';
+    el.dataset.latexDone = 'katex';
+  });
+}
+
 /* Run KaTeX auto-render over $...$ and $$...$$ in one container.
    Guarded: when the CDN scripts did not load yet, retry on window
    load; if they never load, the LaTeX source stays visible. */
 function renderMathIn(root) {
   if (!root) return;
+  renderDiagramMath(root);
   if (typeof window.renderMathInElement !== 'function') {
     window.addEventListener('load', function retry() {
       window.removeEventListener('load', retry);
@@ -1446,7 +1537,7 @@ function renderMathIn(root) {
 }
 
 if (typeof window !== 'undefined') {
-  window.PrimiMathFormat = { mathifyHtml, formatProblemHtml, renderMathIn };
+  window.PrimiMathFormat = { mathifyHtml, formatProblemHtml, renderMathIn, renderDiagramMath, diagramLabelLatex };
 }
 
 async function api(path, options) {
