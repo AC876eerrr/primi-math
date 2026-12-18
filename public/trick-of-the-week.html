@@ -54,6 +54,62 @@
 .trick-result-actions{display:grid;gap:12px;margin-top:16px}
 @media(max-width:640px){.trick-practice{padding:18px 14px}.trick-set-grid{grid-template-columns:repeat(5,1fr);gap:7px}.trick-set-btn{min-height:52px;font-size:1rem}.trick-dot{width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){.trick-bar-fill{transition:none}}
+/* Colorful kid-friendly lesson presentation */
+.trick-rules{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.trick-rule{border:2px solid;border-radius:16px;padding:14px 12px;text-align:center;background:var(--panel);font-weight:800;line-height:1.35}
+.trick-rule small{display:block;font-weight:600;color:var(--muted);margin-top:4px}
+.trick-rule:nth-child(1){border-color:var(--teal);color:var(--teal-text)}
+.trick-rule:nth-child(2){border-color:var(--coral);color:var(--coral-text)}
+.trick-rule:nth-child(3){border-color:var(--gold);color:var(--gold-text)}
+.trick-rule:nth-child(4){border-color:var(--violet);color:var(--violet-text)}
+.trick-lesson{position:relative;overflow:hidden;border:3px solid transparent;border-radius:24px;padding:24px;margin:18px 0;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(120deg,var(--lime),var(--teal),var(--violet),var(--coral),var(--gold)) border-box}
+.trick-lesson:before,.trick-lesson:after{content:"2  3  5  7  11";position:absolute;font-weight:800;letter-spacing:.35em;color:var(--muted);opacity:.16;pointer-events:none}
+.trick-lesson:before{top:12px;right:18px;transform:rotate(4deg)}
+.trick-lesson:after{bottom:12px;left:18px;transform:rotate(-3deg)}
+.trick-kicker{display:inline-block;border-radius:999px;padding:6px 12px;background:var(--lime-tint-2);color:var(--lime-tint-text);font-weight:800;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em}
+.trick-lesson h3{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;margin:12px 0 8px}
+.trick-when{border-left:6px solid var(--gold);border-radius:0 16px 16px 0;background:var(--gold-bg);padding:14px 16px;font-size:1.05rem}
+.trick-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.trick-step{border-radius:20px;padding:18px;border:2px solid;background:var(--panel-2);position:relative}
+.trick-step:nth-child(1){border-color:var(--teal)}
+.trick-step:nth-child(2){border-color:var(--coral)}
+.trick-step:nth-child(3){border-color:var(--violet)}
+.trick-step-num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1.35rem;font-weight:800;color:#101408;background:var(--lime);margin-bottom:10px}
+.trick-step:nth-child(1) .trick-step-num{background:var(--teal)}
+.trick-step:nth-child(2) .trick-step-num{background:var(--coral)}
+.trick-step:nth-child(3) .trick-step-num{background:var(--violet)}
+.trick-step h4{margin:0 0 8px;font-size:1.1rem}
+.trick-examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.trick-example{border:2px solid;border-radius:20px;padding:18px;margin:0;background:var(--panel-2)}
+.trick-example:nth-child(1){border-color:var(--violet)}
+.trick-example:nth-child(2){border-color:var(--gold)}
+.trick-example-label{font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.trick-example-problem{font-size:2rem;font-weight:800;line-height:1.2;margin:6px 0 12px}
+.trick-work{display:grid;gap:8px;margin:10px 0}
+.trick-work span{border-radius:12px;padding:9px 12px;background:var(--panel);border:1px dashed var(--border);font-weight:700}
+.trick-answer-badge{display:inline-block;border-radius:999px;padding:8px 14px;background:var(--lime);color:#101408;font-weight:800;font-size:1.1rem}
+.trick-cheer-banner{border-radius:16px;padding:14px 16px;text-align:center;font-weight:800;background:linear-gradient(90deg,var(--lime-tint-2),var(--gold-bg));color:var(--text);border:2px dashed var(--gold)}
+.trick-practice{border:3px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(120deg,var(--coral),var(--gold),var(--lime),var(--teal),var(--violet)) border-box}
+.trick-set-btn{border-top-width:7px;transition:transform .15s ease}
+.trick-set-btn:hover{transform:translateY(-3px)}
+.trick-set-btn:nth-child(5n+1){border-top-color:var(--lime)}
+.trick-set-btn:nth-child(5n+2){border-top-color:var(--teal)}
+.trick-set-btn:nth-child(5n+3){border-top-color:var(--coral)}
+.trick-set-btn:nth-child(5n+4){border-top-color:var(--gold)}
+.trick-set-btn:nth-child(5n){border-top-color:var(--violet)}
+.trick-bar-fill{background:linear-gradient(90deg,var(--lime),var(--teal),var(--violet),var(--coral))}
+.trick-dot:nth-child(5n+1).answered{border-color:var(--lime);background:var(--lime-tint-2)}
+.trick-dot:nth-child(5n+2).answered{border-color:var(--teal)}
+.trick-dot:nth-child(5n+3).answered{border-color:var(--coral)}
+.trick-dot:nth-child(5n+4).answered{border-color:var(--gold)}
+.trick-dot:nth-child(5n).answered{border-color:var(--violet)}
+.trick-prompt-card{border-radius:22px;padding:8px 12px 18px;margin:18px 0;background:linear-gradient(135deg,var(--lime-soft),transparent 55%),var(--panel-2);border:2px dashed var(--teal)}
+.trick-cheer{display:inline-block;border-radius:999px;padding:7px 14px;background:var(--gold-bg);color:var(--gold-text)}
+.trick-review li.right{border-color:var(--lime);background:var(--lime-tint-2)}
+.trick-review li:not(.right){border-color:var(--coral)}
+@media(max-width:760px){.trick-rules{grid-template-columns:repeat(2,1fr)}.trick-lesson{padding:20px 16px}}
+@media(prefers-reduced-motion:reduce){.trick-set-btn{transition:none}.trick-set-btn:hover{transform:none}}
+
 </style>
 <!-- KaTeX 0.16.11, jsDelivr only. Renders $...$ LaTeX, including
      \sqrt{...} with the radical bar over the whole radicand, the
@@ -106,7 +162,7 @@
         <div class="sec-head"><h2 class="sec-title">Trick of the Week</h2></div>
         <div class="sec-body">
           <p class="sec-sub">A new trick every Saturday at 10:00 AM CT, starting Saturday, January 2, 2027. Build math speed and number sense for Primi Math and other timed competitions like AMC.</p>
-          <p class="notice lime"><strong>Practice rules:</strong> 10 short answer problems in 90 seconds, one problem at a time. Numerical answers only, with no commas or units. There are 10 different sets, and you can try again as many times as you like. Get 8 or more right to earn 5 XP, once per week.</p>
+          <div class="trick-rules" aria-label="Practice rules"><div class="trick-rule">10 problems<small>short answer, one at a time</small></div><div class="trick-rule">90 seconds<small>beat the clock</small></div><div class="trick-rule">Numbers only<small>no commas or units</small></div><div class="trick-rule">8+ right = 5 XP<small>once per week, 10 sets to try</small></div></div>
           <div id="trick-content"><p class="muted">Loading this week&rsquo;s trick…</p></div>
         </div>
       </div>
@@ -135,9 +191,10 @@
 
   function render(d){
     if(!d.started){box.innerHTML='<p class="notice">The first trick, <strong>'+esc(d.title)+'</strong>, starts Saturday, January 2, 2027 at 10:00 AM CT. Come back then for the lesson and practice sets.</p>';return;}
-    var h='<h3>'+esc(d.title)+'</h3><p>'+mf(d.intro)+'</p><p><strong>When:</strong> '+mf(d.when)+'</p><ol>';
-    d.steps.forEach(function(x){h+='<li>'+mf(x)+'</li>';}); h+='</ol>';
-    d.examples.forEach(function(e,i){h+='<div class="trick-example"><strong>Example '+(i+1)+': '+mf(e.problem)+'</strong><br>'+e.work.map(mf).join('<br>')+'<br><strong>Answer = '+mf(e.answer)+'</strong></div>';});
+    var h='<div class="trick-lesson"><span class="trick-kicker">This week\'s number sense trick</span><h3>'+esc(d.title)+'</h3><p>'+mf(d.intro)+'</p><p class="trick-when"><strong>Spot it:</strong> '+mf(d.when)+'</p><div class="trick-steps">';
+    d.steps.forEach(function(x,i){h+='<div class="trick-step"><div class="trick-step-num" aria-hidden="true">'+(i+1)+'</div><h4>Step '+(i+1)+'</h4><p>'+mf(x)+'</p></div>';}); h+='</div><h4>Watch it work</h4><div class="trick-examples">';
+    d.examples.forEach(function(e,i){h+='<div class="trick-example"><div class="trick-example-label">Example '+(i+1)+'</div><div class="trick-example-problem">'+mf(e.problem)+' = ?</div><div class="trick-work">'+e.work.map(function(w){return '<span>'+mf(w)+'</span>';}).join('')+'</div><span class="trick-answer-badge">Answer = '+mf(e.answer)+'</span></div>';});
+    h+='</div><p class="trick-cheer-banner">You have got this. Learn the steps, then race the clock for fun.</p></div>';
     h+='<div class="trick-practice" id="trick-practice"></div>';
     box.innerHTML=h;
     if(window.PrimiMathFormat)window.PrimiMathFormat.renderMathIn(box);
@@ -210,8 +267,7 @@
     var h='<div class="trick-top"><span class="trick-progress-label">Set '+(state.setIndex+1)+' · Problem '+(i+1)+' of 10</span><span class="trick-timer" id="trick-timer" aria-label="Time left">⏱ '+fmtTime((state.endsAt-Date.now())/1000)+'</span></div>';
     h+='<div class="trick-bar" aria-hidden="true"><div class="trick-bar-fill" style="width:'+((i)/10*100)+'%"></div></div>';
     h+='<div class="trick-dots">'+dots+'</div>';
-    h+='<div class="trick-prompt">'+mf(state.problems[i].prompt)+' = ?</div>';
-    h+='<p class="trick-cheer" role="status">'+esc(CHEERS[i])+'</p>';
+    h+='<div class="trick-prompt-card"><div class="trick-prompt">'+mf(state.problems[i].prompt)+' = ?</div><p style="text-align:center;margin:0"><span class="trick-cheer" role="status">'+esc(CHEERS[i])+'</span></p></div>';
     h+='<label class="sr-only" for="trick-answer">Your answer for problem '+(i+1)+'. Numerical answers only.</label>';
     h+='<input class="trick-answer" id="trick-answer" inputmode="numeric" autocomplete="off" placeholder="Type your answer" value="'+esc(state.answers[i])+'">';
     h+='<div class="trick-nav">';
