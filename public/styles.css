@@ -803,7 +803,8 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 .sample-feedback{font-weight:700;min-height:1.2em;margin:8px 0 4px}
 .sample-feedback.good{color:var(--lime-text)}
 .sample-feedback.bad{color:var(--danger-text)}
-.sample-retry{margin:4px 0 8px}
+.sample-actions{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 8px}
+.sample-actions .btn{min-height:44px}
 
 /* Sponsorship levels at the bottom of the homepage (Dec 14, 2026). */
 .levels-title{font-family:"Bricolage Grotesque",sans-serif;font-size:1.45rem;margin:34px 0 8px}

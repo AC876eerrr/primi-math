@@ -4067,42 +4067,88 @@ function initShopTabs() {
 document.addEventListener('DOMContentLoaded', initShopTabs);
 
 /* ---------- clickable sample problems (practice page) ----------
-   Tap A, B, C, D, or E for instant feedback: the right choice turns
-   lime, a wrong pick turns red and the right one is revealed, and
-   the worked solution opens. Try again resets the problem. */
+   Tap A, B, C, D, or E to check. A correct pick turns lime and the
+   worked solution opens right away, with no Try again. A wrong pick
+   turns red but reveals nothing: the student chooses Try again
+   (clears the pick, answer still hidden) or Show answer (reveals
+   the correct choice and opens the solution, geometry diagram
+   included). The solution stays hidden until one of those happens,
+   so there is no point peeking at an answer already shown. */
 function initSampleProblems() {
   $$('.sample-problem').forEach((card) => {
     const answer = card.dataset.answer;
     const choices = $$('.sample-choice', card);
     const feedback = $('.sample-feedback', card);
+    const actions = $('.sample-actions', card);
     const retry = $('.sample-retry', card);
+    const showAnswer = $('.sample-show-answer', card);
     const solution = $('.sample-answer', card);
     if (!answer || !choices.length) return;
+    function revealSolution() {
+      if (!solution) return;
+      solution.classList.remove('hidden');
+      solution.open = true;
+    }
+    function hideSolution() {
+      if (!solution) return;
+      solution.open = false;
+      solution.classList.add('hidden');
+    }
+    hideSolution();
     choices.forEach((btn) => btn.addEventListener('click', () => {
-      if (card.dataset.answered) return;
-      card.dataset.answered = '1';
+      if (card.dataset.state) return;
       const picked = btn.dataset.choice;
+      if (picked === answer) {
+        card.dataset.state = 'correct';
+        choices.forEach((b) => {
+          b.disabled = true;
+          if (b === btn) b.classList.add('correct');
+          else b.classList.add('dimmed');
+        });
+        if (feedback) {
+          feedback.textContent = 'Correct. Nice work.';
+          feedback.className = 'sample-feedback good';
+        }
+        if (actions) actions.classList.add('hidden');
+        revealSolution();
+      } else {
+        card.dataset.state = 'wrong';
+        choices.forEach((b) => {
+          b.disabled = true;
+          if (b === btn) b.classList.add('wrong');
+        });
+        if (feedback) {
+          feedback.textContent = 'Not quite. Try again, or show the answer.';
+          feedback.className = 'sample-feedback bad';
+        }
+        if (actions) actions.classList.remove('hidden');
+        hideSolution();
+      }
+    }));
+    if (retry) retry.addEventListener('click', () => {
+      if (card.dataset.state !== 'wrong') return;
+      delete card.dataset.state;
+      choices.forEach((b) => { b.disabled = false; b.classList.remove('correct', 'wrong', 'dimmed'); });
+      if (feedback) { feedback.textContent = ''; feedback.className = 'sample-feedback'; }
+      if (actions) actions.classList.add('hidden');
+      hideSolution();
+      const first = choices[0];
+      if (first) first.focus();
+    });
+    if (showAnswer) showAnswer.addEventListener('click', () => {
+      if (card.dataset.state !== 'wrong') return;
+      card.dataset.state = 'revealed';
       choices.forEach((b) => {
         b.disabled = true;
         if (b.dataset.choice === answer) b.classList.add('correct');
-        else if (b === btn) b.classList.add('wrong');
-        else b.classList.add('dimmed');
+        else if (!b.classList.contains('wrong')) b.classList.add('dimmed');
       });
       if (feedback) {
-        feedback.textContent = picked === answer
-          ? 'Correct. Nice work.'
-          : 'Not quite. The correct answer is ' + answer + '.';
-        feedback.className = 'sample-feedback ' + (picked === answer ? 'good' : 'bad');
+        feedback.textContent = 'The correct answer is ' + answer + '.';
+        feedback.className = 'sample-feedback bad';
       }
-      if (solution) solution.open = true;
-      if (retry) retry.classList.remove('hidden');
-    }));
-    if (retry) retry.addEventListener('click', () => {
-      delete card.dataset.answered;
-      choices.forEach((b) => { b.disabled = false; b.classList.remove('correct', 'wrong', 'dimmed'); });
-      if (feedback) { feedback.textContent = ''; feedback.className = 'sample-feedback'; }
-      if (solution) solution.open = false;
-      retry.classList.add('hidden');
+      if (actions) actions.classList.add('hidden');
+      revealSolution();
     });
   });
 }
@@ -4599,7 +4645,7 @@ document.addEventListener('DOMContentLoaded', initPotw);
     /* Hero typing rotator, general phrases */
     var typed = document.getElementById('typed-phrase');
     if (typed && !reduced) {
-      var phrases = ['Free math contests for grades 4 to 8', '15 problems. 30 minutes. Pure speed.', 'New trick every Saturday', 'Problem of the Week every Monday', "Two is the only even prime, That's why it's odd."];
+      var phrases = ['Free math contests for grades 4 to 8', '15 problems. 30 minutes. Pure speed.', 'New trick every Saturday', 'Problem of the Week every Monday'];
       var pi = 0, ci = phrases[0].length, deleting = false, timer = null;
       function tick() {
         if (document.hidden) { timer = setTimeout(tick, 600); return; }
