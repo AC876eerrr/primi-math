@@ -479,6 +479,9 @@ function testSiteHtml(html) {
     [/used on contest day/g, 'used in the testing portal'],
     [/You will sign in with these on contest day\./g, 'You will sign in with these in the testing portal.'],
     [/Sign in on contest day with your username and password, and start the test between 2:00 PM and 4:00 PM CT\./g, 'Sign in with your username and password, and start the contest anytime on this test site.'],
+    // Trick of the Week is published early on the test site only.
+    // Live keeps the Saturday, January 2, 2027 start.
+    [/A new trick every Saturday at 10:00 AM CT, starting Saturday, January 2, 2027\./g, 'Test site: Trick of the Week is open now. Play all 10 practice sets anytime.'],
   ];
   for (const [pattern, replacement] of replacements) out = out.replace(pattern, replacement);
   if (!/<body\b/i.test(out)) return out;
