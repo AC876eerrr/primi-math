@@ -1,0 +1,262 @@
+{
+  "division": "division-1",
+  "grades": [
+    4,
+    5,
+    6
+  ],
+  "special": true,
+  "frozen": true,
+  "note": "SPECIAL free mock test. One permanent version per division. Do not edit, refresh, or replace.",
+  "tests": [
+    {
+      "testNumber": 0,
+      "title": "Division 1 SPECIAL Free Mock Test",
+      "problems": [
+        {
+          "problemNumber": 1,
+          "prompt": "Coins worth 1, 5, and 12 cents are available. Using the fewest possible coins, how many coins are needed to make exactly 15 cents?",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "correctAnswer": "3",
+          "working": "One 12-cent coin and three 1-cent coins uses 4 coins, but three 5-cent coins make $3\\times5=15$ cents with only 3 coins. Two coins can make at most $12+5=17$ or $12+1=13$ or $5+5=10$, never 15, so 3 is fewest.",
+          "diagram": "",
+          "topic": "Number Theory: Coin problems",
+          "hint": "Try using only one kind of coin."
+        },
+        {
+          "problemNumber": 2,
+          "prompt": "A truck odometer shows 15951, which reads the same forward and backward. How many more miles must it travel to reach the next such palindrome number?",
+          "options": [
+            "100",
+            "101",
+            "120",
+            "110",
+            "1000"
+          ],
+          "correctAnswer": "110",
+          "working": "The next palindrome with the same first digits is $16061$. The distance is $16061-15951=110$ miles.",
+          "diagram": "",
+          "topic": "Number Theory: Palindromes",
+          "hint": "Keep the first two digits and mirror them."
+        },
+        {
+          "problemNumber": 3,
+          "prompt": "Thirty gems are packed into chests holding 4 gems and chests holding 7 gems. Every chest is full. How many chests are used in all?",
+          "options": [
+            "6",
+            "5",
+            "7",
+            "8",
+            "9"
+          ],
+          "correctAnswer": "6",
+          "working": "Solve $4a+7b=30$. Trying $b=2$ gives $4a=16$, so $a=4$. That is $4+2=6$ chests. No other value of $b$ leaves a multiple of 4.",
+          "diagram": "",
+          "topic": "Algebra: Diophantine equations",
+          "hint": "Try possible numbers of 7-gem chests."
+        },
+        {
+          "problemNumber": 4,
+          "prompt": "Five players have an average score of 80. When the coach joins, the average of all six people becomes 82. What is the coach's score?",
+          "options": [
+            "82",
+            "88",
+            "90",
+            "94",
+            "92"
+          ],
+          "correctAnswer": "92",
+          "working": "The five players total $5\\times80=400$. Six people averaging 82 total $6\\times82=492$. The coach scored $492-400=92$.",
+          "diagram": "",
+          "topic": "Algebra: Averages",
+          "hint": "Turn each average into a total."
+        },
+        {
+          "problemNumber": 5,
+          "prompt": "How many three-digit numbers have digits that add to 5?",
+          "options": [
+            "10",
+            "12",
+            "15",
+            "18",
+            "21"
+          ],
+          "correctAnswer": "15",
+          "working": "Let the hundreds digit be $a\\ge1$. Put one unit in the hundreds place first; then distribute the remaining 4 among three digits. The count is $\\binom{4+3-1}{2}=\\binom62=15$.",
+          "diagram": "",
+          "topic": "Counting and Probability: Stars and bars",
+          "hint": "Reserve 1 for the hundreds digit first."
+        },
+        {
+          "problemNumber": 6,
+          "prompt": "A kangaroo hops 3 feet, then 6 feet, then 9 feet, and so on, each hop 3 feet longer than the one before. After how many hops has it first traveled more than 100 feet in all?",
+          "options": [
+            "7",
+            "9",
+            "8",
+            "10",
+            "12"
+          ],
+          "correctAnswer": "8",
+          "working": "After $n$ hops the distance is $3+6+\\cdots+3n=\\frac{3n(n+1)}2$. For $n=7$ this is 84 feet, and for $n=8$ it is 108 feet, so the answer is 8.",
+          "diagram": "",
+          "topic": "Algebra: Arithmetic series",
+          "hint": "Add the hop lengths as a series."
+        },
+        {
+          "problemNumber": 7,
+          "prompt": "A staircase is made from unit square tiles. The bottom row has 10 tiles, the next row has 9, and so on up to a top row of 1 tile, all left-aligned. What is the perimeter of the staircase shape, in unit lengths?",
+          "options": [
+            "40",
+            "38",
+            "42",
+            "44",
+            "55"
+          ],
+          "correctAnswer": "40",
+          "working": "The bottom contributes 10 and the left side contributes 10. The staircase steps across the top and right also total 10 horizontally and 10 vertically. The perimeter is $10+10+10+10=40$.",
+          "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20264%22%20width%3D%22100%25%22%20style%3D%22max-width%3A360px%22%20role%3D%22img%22%3E%3Crect%20width%3D%22360%22%20height%3D%22264%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2230%22%20width%3D%2226%22%20height%3D%22180%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%2F%3E%3Crect%20x%3D%2266%22%20y%3D%2248%22%20width%3D%2226%22%20height%3D%22162%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%2F%3E%3Crect%20x%3D%2292%22%20y%3D%2266%22%20width%3D%2226%22%20height%3D%22144%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%2F%3E%3Crect%20x%3D%22118%22%20y%3D%2284%22%20width%3D%2226%22%20height%3D%22126%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%2F%3E%3Crect%20x%3D%22144%22%20y%3D%22102%22%20width%3D%2226%22%20height%3D%22108%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%2F%3E%3Crect%20x%3D%22170%22%20y%3D%22120%22%20width%3D%2226%22%20height%3D%2290%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%2F%3E%3Crect%20x%3D%22196%22%20y%3D%22138%22%20width%3D%2226%22%20height%3D%2272%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%2F%3E%3Crect%20x%3D%22222%22%20y%3D%22156%22%20width%3D%2226%22%20height%3D%2254%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%2F%3E%3Crect%20x%3D%22248%22%20y%3D%22174%22%20width%3D%2226%22%20height%3D%2236%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%2F%3E%3Crect%20x%3D%22274%22%20y%3D%22192%22%20width%3D%2226%22%20height%3D%2218%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22245%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3Erows%20of%2010%2C%209%2C%20...%2C%201%20unit%20tiles%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "topic": "Geometry: Perimeter",
+          "hint": "Project the steps onto the sides of a 10 by 10 square.",
+          "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 264\" width=\"100%\" style=\"max-width:360px\" role=\"img\"><rect width=\"360\" height=\"264\" fill=\"#ffffff\"/><rect x=\"40\" y=\"30\" width=\"26\" height=\"180\" fill=\"#dbeafe\" stroke=\"#1e3a5f\"/><rect x=\"66\" y=\"48\" width=\"26\" height=\"162\" fill=\"#dbeafe\" stroke=\"#1e3a5f\"/><rect x=\"92\" y=\"66\" width=\"26\" height=\"144\" fill=\"#dbeafe\" stroke=\"#1e3a5f\"/><rect x=\"118\" y=\"84\" width=\"26\" height=\"126\" fill=\"#dbeafe\" stroke=\"#1e3a5f\"/><rect x=\"144\" y=\"102\" width=\"26\" height=\"108\" fill=\"#dbeafe\" stroke=\"#1e3a5f\"/><rect x=\"170\" y=\"120\" width=\"26\" height=\"90\" fill=\"#dbeafe\" stroke=\"#1e3a5f\"/><rect x=\"196\" y=\"138\" width=\"26\" height=\"72\" fill=\"#dbeafe\" stroke=\"#1e3a5f\"/><rect x=\"222\" y=\"156\" width=\"26\" height=\"54\" fill=\"#dbeafe\" stroke=\"#1e3a5f\"/><rect x=\"248\" y=\"174\" width=\"26\" height=\"36\" fill=\"#dbeafe\" stroke=\"#1e3a5f\"/><rect x=\"274\" y=\"192\" width=\"26\" height=\"18\" fill=\"#dbeafe\" stroke=\"#1e3a5f\"/><text x=\"180\" y=\"245\" text-anchor=\"middle\" font-size=\"15\" font-family=\"sans-serif\" fill=\"#1e3a5f\">rows of 10, 9, ..., 1 unit tiles</text></svg>"
+        },
+        {
+          "problemNumber": 8,
+          "prompt": "Houses are numbered 1 through 300. How many times does the digit 7 appear in all the house numbers?",
+          "options": [
+            "57",
+            "59",
+            "61",
+            "63",
+            "60"
+          ],
+          "correctAnswer": "60",
+          "working": "In the ones place, 7 appears 30 times. In the tens place it appears in 70 to 79, 170 to 179, and 270 to 279, for 30 more. It never appears in the hundreds place. The total is $30+30=60$.",
+          "diagram": "",
+          "topic": "Counting and Probability: Digit counting",
+          "hint": "Count each place value separately."
+        },
+        {
+          "problemNumber": 9,
+          "prompt": "An ant moves on grid points from $(0,0)$ to $(4,3)$, moving only east or north one unit at a time. It may not pass through $(2,1)$. How many paths can it take?",
+          "options": [
+            "15",
+            "17",
+            "18",
+            "20",
+            "25"
+          ],
+          "correctAnswer": "17",
+          "working": "Without the blocked point there are $\\binom{7}{3}=35$ paths. Paths through $(2,1)$ number $\\binom{3}{1}\\times\\binom{4}{2}=3\\times6=18$. The allowed paths are $35-18=17$.",
+          "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20264%22%20width%3D%22100%25%22%20style%3D%22max-width%3A360px%22%20role%3D%22img%22%3E%3Crect%20width%3D%22360%22%20height%3D%22264%22%20fill%3D%22%23ffffff%22%2F%3E%3Cline%20x1%3D%2260%22%20y1%3D%2240%22%20x2%3D%2260%22%20y2%3D%22220%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%2240%22%20x2%3D%22120%22%20y2%3D%22220%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Cline%20x1%3D%22180%22%20y1%3D%2240%22%20x2%3D%22180%22%20y2%3D%22220%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Cline%20x1%3D%22240%22%20y1%3D%2240%22%20x2%3D%22240%22%20y2%3D%22220%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Cline%20x1%3D%22300%22%20y1%3D%2240%22%20x2%3D%22300%22%20y2%3D%22220%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Cline%20x1%3D%2260%22%20y1%3D%2240%22%20x2%3D%22300%22%20y2%3D%2240%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Cline%20x1%3D%2260%22%20y1%3D%22100%22%20x2%3D%22300%22%20y2%3D%22100%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Cline%20x1%3D%2260%22%20y1%3D%22160%22%20x2%3D%22300%22%20y2%3D%22160%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Cline%20x1%3D%2260%22%20y1%3D%22220%22%20x2%3D%22300%22%20y2%3D%22220%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22220%22%20r%3D%227%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%2240%22%20r%3D%227%22%20fill%3D%22%23dc2626%22%2F%3E%3Cpath%20d%3D%22M180%20160%20l14%2014%20M194%20160%20l-14%2014%22%20stroke%3D%22%23dc2626%22%20stroke-width%3D%224%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22250%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3Estart%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%2225%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3Efinish%3C%2Ftext%3E%3Ctext%20x%3D%22187%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3E%282%2C1%29%20blocked%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "topic": "Counting and Probability: Lattice paths",
+          "hint": "Subtract the paths through the blocked point.",
+          "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 264\" width=\"100%\" style=\"max-width:360px\" role=\"img\"><rect width=\"360\" height=\"264\" fill=\"#ffffff\"/><line x1=\"60\" y1=\"40\" x2=\"60\" y2=\"220\" stroke=\"#94a3b8\"/><line x1=\"120\" y1=\"40\" x2=\"120\" y2=\"220\" stroke=\"#94a3b8\"/><line x1=\"180\" y1=\"40\" x2=\"180\" y2=\"220\" stroke=\"#94a3b8\"/><line x1=\"240\" y1=\"40\" x2=\"240\" y2=\"220\" stroke=\"#94a3b8\"/><line x1=\"300\" y1=\"40\" x2=\"300\" y2=\"220\" stroke=\"#94a3b8\"/><line x1=\"60\" y1=\"40\" x2=\"300\" y2=\"40\" stroke=\"#94a3b8\"/><line x1=\"60\" y1=\"100\" x2=\"300\" y2=\"100\" stroke=\"#94a3b8\"/><line x1=\"60\" y1=\"160\" x2=\"300\" y2=\"160\" stroke=\"#94a3b8\"/><line x1=\"60\" y1=\"220\" x2=\"300\" y2=\"220\" stroke=\"#94a3b8\"/><circle cx=\"60\" cy=\"220\" r=\"7\" fill=\"#16a34a\"/><circle cx=\"300\" cy=\"40\" r=\"7\" fill=\"#dc2626\"/><path d=\"M180 160 l14 14 M194 160 l-14 14\" stroke=\"#dc2626\" stroke-width=\"4\"/><text x=\"60\" y=\"250\" text-anchor=\"middle\" font-size=\"15\" font-family=\"sans-serif\" fill=\"#1e3a5f\">start</text><text x=\"300\" y=\"25\" text-anchor=\"middle\" font-size=\"15\" font-family=\"sans-serif\" fill=\"#1e3a5f\">finish</text><text x=\"187\" y=\"145\" text-anchor=\"middle\" font-size=\"15\" font-family=\"sans-serif\" fill=\"#1e3a5f\">(2,1) blocked</text></svg>"
+        },
+        {
+          "problemNumber": 10,
+          "prompt": "Two fair six-sided dice are rolled. The probability that the product of the numbers is a perfect square is $\\frac{m}{n}$ in lowest terms. What is $m+n$?",
+          "options": [
+            "9",
+            "13",
+            "15",
+            "11",
+            "17"
+          ],
+          "correctAnswer": "11",
+          "working": "The square products occur for $(1,1),(1,4),(2,2),(3,3),(4,1),(4,4),(5,5),(6,6)$: 8 of 36 outcomes. The probability is $\\frac{8}{36}=\\frac29$, so $m+n=2+9=11$.",
+          "diagram": "",
+          "topic": "Counting and Probability: Dice probability",
+          "hint": "List pairs whose product is 1, 4, 9, 16, 25, or 36."
+        },
+        {
+          "problemNumber": 11,
+          "prompt": "A square has side length 10. On each side, mark the point 3 units clockwise from a corner, and join the four marked points to form a tilted square. What is the area of the tilted square?",
+          "options": [
+            "49",
+            "64",
+            "70",
+            "58",
+            "100"
+          ],
+          "correctAnswer": "58",
+          "working": "Each corner cut off is a right triangle with legs 3 and 7, area $\\frac{3\\times7}{2}=10.5$. Four triangles remove $42$ from the outer area $100$, leaving $100-42=58$.",
+          "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20264%22%20width%3D%22100%25%22%20style%3D%22max-width%3A360px%22%20role%3D%22img%22%3E%3Crect%20width%3D%22360%22%20height%3D%22264%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2280%22%20y%3D%2232%22%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Cpolygon%20points%3D%22140%2C32%20280%2C92%20220%2C232%2080%2C172%22%20fill%3D%22%23fde68a%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3Eouter%20square%20side%2010%3B%20marks%203%20and%207%3C%2Ftext%3E%3C%2Fsvg%3E",
+          "topic": "Geometry: Area by subtraction",
+          "hint": "Subtract the four corner triangles.",
+          "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 264\" width=\"100%\" style=\"max-width:360px\" role=\"img\"><rect width=\"360\" height=\"264\" fill=\"#ffffff\"/><rect x=\"80\" y=\"32\" width=\"200\" height=\"200\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><polygon points=\"140,32 280,92 220,232 80,172\" fill=\"#fde68a\" fill-opacity=\".75\" stroke=\"#b45309\" stroke-width=\"3\"/><text x=\"180\" y=\"255\" text-anchor=\"middle\" font-size=\"15\" font-family=\"sans-serif\" fill=\"#1e3a5f\">outer square side 10; marks 3 and 7</text></svg>"
+        },
+        {
+          "problemNumber": 12,
+          "prompt": "A marching band has more than 100 and fewer than 140 members. In rows of 2 there is 1 left over, in rows of 3 there are 2 left over, and in rows of 5 there are 4 left over. How many members are there?",
+          "options": [
+            "109",
+            "129",
+            "139",
+            "149",
+            "119"
+          ],
+          "correctAnswer": "119",
+          "working": "The number is 1 less than a multiple of 2, of 3, and of 5, so it is 1 less than a multiple of $30$. Between 100 and 140, that gives $120-1=119$.",
+          "diagram": "",
+          "topic": "Number Theory: Remainders",
+          "hint": "Look at one more than the number of members."
+        },
+        {
+          "problemNumber": 13,
+          "prompt": "A $5\\times5\\times5$ cube is painted red on all outer faces and cut into unit cubes. One small cube is chosen at random and placed on a table in the same orientation it had in the big cube. The probability that its top face is red is $\\frac{m}{n}$ in lowest terms. What is $m+n$?",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "correctAnswer": "6",
+          "working": "The top face is red exactly for the $5\\times5=25$ small cubes in the top layer. There are $5^3=125$ small cubes, so the probability is $\\frac{25}{125}=\\frac15$, and $m+n=1+5=6$.",
+          "diagram": "",
+          "topic": "Counting and Probability: Painted cube",
+          "hint": "Count the cubes in the top layer."
+        },
+        {
+          "problemNumber": 14,
+          "prompt": "A staircase has 10 steps. You climb by taking steps of size 1 or 2, but you may not land on step 5. How many ways can you reach step 10?",
+          "options": [
+            "25",
+            "21",
+            "34",
+            "55",
+            "89"
+          ],
+          "correctAnswer": "25",
+          "working": "Let $f(n)$ be the ways to reach step $n$. Then $f(0)=1,f(1)=1,f(2)=2,f(3)=3,f(4)=5$, and $f(5)=0$. Continuing, $f(6)=5,f(7)=5,f(8)=10,f(9)=15,f(10)=25$.",
+          "diagram": "",
+          "topic": "Counting and Probability: Recurrence",
+          "hint": "Build the counts step by step, with step 5 equal to zero."
+        },
+        {
+          "problemNumber": 15,
+          "prompt": "Ten knights sit in a circle. Each knight is either a truth-teller or a liar, and every knight says, \"Both of my neighbors are liars.\" What is the largest possible number of truth-tellers?",
+          "options": [
+            "4",
+            "6",
+            "5",
+            "8",
+            "10"
+          ],
+          "correctAnswer": "5",
+          "working": "A truth-teller's neighbors are liars, so no two truth-tellers can be adjacent. On a circle of 10 that allows at most 5. Alternating truth-teller and liar works: each truth-teller has liar neighbors, and each liar falsely claims both neighbors are liars. So the maximum is 5.",
+          "diagram": "",
+          "topic": "Logic: Truth-tellers and liars",
+          "hint": "Can two truth-tellers sit next to each other?"
+        }
+      ]
+    }
+  ]
+}
