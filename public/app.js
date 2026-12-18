@@ -1256,8 +1256,8 @@ function esc(s) {
    Input is raw text; output is escaped HTML with $...$ segments
    ready for renderMathIn(). */
 function latexifyRadicand(s) {
-  const sup = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
-  const sub = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
+  const sup = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', 'ˣ': 'x', 'ʸ': 'y', 'ⁿ': 'n' };
+  const sub = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', 'ₙ': 'n', 'ₖ': 'k', '₊': '+', '₋': '-' };
   let out = '';
   let i = 0;
   while (i < s.length) {
@@ -1286,6 +1286,9 @@ function latexifyRadicand(s) {
     else if (c === '≤') { out += '\\le '; i++; }
     else if (c === '≥') { out += '\\ge '; i++; }
     else if (c === '≠') { out += '\\ne '; i++; }
+    else if (c === '≡') { out += '\\equiv '; i++; }
+    else if (c === '∈') { out += '\\in '; i++; }
+    else if (c === '′') { out += "'"; i++; }
     else if (c === '…' || c === '⋯') { out += '\\cdots '; i++; }
     else if (c === 'θ') { out += '\\theta '; i++; }
     else if (c === '△') { out += '\\triangle '; i++; }
@@ -1331,14 +1334,30 @@ function mathifySegment(seg) {
   while (i < seg.length) {
     const c = seg[i];
     const subM = /^(log|\d+|[A-Za-z])_(\{[^}]+\}|[A-Za-z0-9]+)/.exec(seg.slice(i));
-    if (subM && !/[A-Za-z0-9_]/.test(seg[i - 1] || '')) {
+    if (subM && !/[A-Za-z0-9_]/.test(seg[i - 1] || '')
+      && !(/^\d+$/.test(subM[1]) && /^\d+$/.test(subM[2]))) {
       const base = subM[1] === 'log' ? '\\log' : subM[1];
       const sub = subM[2].startsWith('{') ? subM[2] : '{' + subM[2] + '}';
       out += '$' + base + '_' + sub + '$'; i += subM[0].length; continue;
     }
+    const powM = /^(\d+(?:\.\d+)?|[A-Za-z]|\([^()]*\))\^(\{[^}]+\}|-?\d+|[A-Za-z])/.exec(seg.slice(i));
+    if (powM && !/[A-Za-z0-9_]/.test(seg[i - 1] || '')) {
+      const exp = powM[2].startsWith('{') ? powM[2] : '{' + powM[2] + '}';
+      out += '$' + powM[1] + '^' + exp + '$'; i += powM[0].length; continue;
+    }
+    const rootFracM = /^(\d*)\s*(√|∛)\s*(\d+(?:\.\d+)?|[A-Za-z])\s*\/\s*(\d+(?:\.\d+)?)/.exec(seg.slice(i));
+    if (rootFracM && !/[A-Za-z0-9]/.test(seg[i - 1] || '')) {
+      const index = rootFracM[2] === '∛' ? '[3]' : '';
+      out += '$\\frac{' + rootFracM[1] + '\\sqrt' + index + '{' + rootFracM[3] + '}}{' + rootFracM[4] + '}$';
+      i += rootFracM[0].length; continue;
+    }
     if (c === '√' || c === '∛' || (seg.startsWith('sqrt', i) && !/[A-Za-z]/.test(seg[i - 1] || ''))) {
       const root = readRootAt(seg, i);
       if (root) { out += '$' + root.latex + '$'; i = root.end; continue; }
+    }
+    const fracM = /^(\d+)\s*\/\s*(\d+)\b/.exec(seg.slice(i));
+    if (fracM && !/[A-Za-z0-9.]/.test(seg[i - 1] || '')) {
+      out += '$\\frac{' + fracM[1] + '}{' + fracM[2] + '}$'; i += fracM[0].length; continue;
     }
     out += c;
     i++;
@@ -1346,17 +1365,101 @@ function mathifySegment(seg) {
   return out;
 }
 
+const CURRENCY_DOLLAR_HTML = '<span class="currency-dollar">$</span>';
+
+/* Decide whether a $ before an amount is money rather than the start
+   of $...$ math. Money in stored problems is written three ways:
+   escaped (\$2 each), plain ($50. He buys... at $6 each), and in
+   plain equations ($40 - $31 = $9). Pairing any two of those dollar
+   signs as KaTeX delimiters renders the words between them as math,
+   which is the vertical-letters bug. A candidate between two dollar
+   signs is math only when it is a complete expression: no prose
+   words, no sentence break, and it does not end mid-expression. */
+function currencyDollarAt(raw, i) {
+  const amount = /^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/.exec(raw.slice(i + 1));
+  if (!amount) return null;
+  const afterAmount = i + 1 + amount[0].length;
+  let close = -1;
+  for (let j = afterAmount; j < raw.length; j++) {
+    if (raw[j] === '\n') break;
+    if (raw[j] === '$' && raw[j - 1] !== '\\') { close = j; break; }
+  }
+  if (close === -1) return { end: afterAmount };
+  const candidate = raw.slice(i + 1, close);
+  const following = raw.slice(close + 1);
+  if (/^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$/.test(candidate)
+    && /^\s*(?:dollars?|cents?)\b/i.test(following)) {
+    return { end: close + 1, amountOnly: true };
+  }
+  if (/\\[A-Za-z]+/.test(candidate)) return null;
+  const prose = candidate.replace(/\\[A-Za-z]+/g, ' ');
+  if (/\.\s+[A-Z]/.test(prose)) return { end: afterAmount };
+  if (/(?:^|\s)[A-Za-z]{2,}(?:\s|[.,;:!?]|$)/.test(prose)
+    && !/^\d[\d,]*(?:\.\d+)?\s*(?:cm|mm|km|kg|mg|ml|m|g|l)$/i.test(candidate.trim())) {
+    return { end: afterAmount };
+  }
+  if (/[+\-−–*/=<>×÷·:]\s*$/.test(candidate)) return { end: afterAmount };
+  if (/^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?[;,]\s*$/.test(candidate)) return { end: afterAmount };
+  return null;
+}
+
 /* Raw text to escaped HTML with roots as KaTeX. Existing $...$ and
-   $$...$$ LaTeX passes through untouched. With allowHtml, basic
-   stored markup like <b> in solutions is kept instead of escaped. */
+   $$...$$ LaTeX passes through with Unicode math symbols normalized
+   for KaTeX. Currency dollar signs are wrapped in a span that
+   renderMathIn tells KaTeX to ignore, so they can never pair up as
+   math delimiters. With allowHtml, basic stored markup like <b> in
+   solutions is kept instead of escaped. */
 function mathifyHtml(text, allowHtml) {
-  const raw = String(text == null ? '' : text).replace(/\\\$/g, '\uE000');
-  const parts = raw.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]*?\$)/g);
-  return parts.map((part) => {
-    if (part.startsWith('$')) return allowHtml ? part : esc(part);
-    const plain = allowHtml ? part : esc(part);
-    return mathifySegment(plain).replace(/\b(\d+)\/(\d+)\b/g, '$\\frac{$1}{$2}$');
-  }).join('').replace(/\uE000/g, '$');
+  const raw = String(text == null ? '' : text);
+  let out = '';
+  let plain = '';
+  const flushPlain = () => {
+    if (!plain) return;
+    const seg = allowHtml ? plain : esc(plain);
+    out += mathifySegment(seg);
+    plain = '';
+  };
+  let i = 0;
+  while (i < raw.length) {
+    if (raw.startsWith('\\$', i)) {
+      flushPlain();
+      out += CURRENCY_DOLLAR_HTML;
+      i += 2;
+      continue;
+    }
+    if (raw.startsWith('$$', i)) {
+      const close = raw.indexOf('$$', i + 2);
+      if (close !== -1) {
+        flushPlain();
+        const math = '$$' + latexifyRadicand(raw.slice(i + 2, close)) + '$$';
+        out += allowHtml ? math : esc(math);
+        i = close + 2;
+        continue;
+      }
+    }
+    if (raw[i] === '$') {
+      const currency = currencyDollarAt(raw, i);
+      if (currency) {
+        flushPlain();
+        out += CURRENCY_DOLLAR_HTML + esc(raw.slice(i + 1, currency.amountOnly ? currency.end - 1 : currency.end));
+        i = currency.end;
+        continue;
+      }
+      const close = raw.indexOf('$', i + 1);
+      const newline = raw.indexOf('\n', i + 1);
+      if (close !== -1 && (newline === -1 || close < newline)) {
+        flushPlain();
+        const math = '$' + latexifyRadicand(raw.slice(i + 1, close)) + '$';
+        out += allowHtml ? math : esc(math);
+        i = close + 1;
+        continue;
+      }
+    }
+    plain += raw[i];
+    i++;
+  }
+  flushPlain();
+  return out;
 }
 
 /* Structured problem text: blank lines become paragraphs, numbered
@@ -1539,6 +1642,7 @@ function renderMathIn(root) {
         { left: '$', right: '$', display: false },
       ],
       throwOnError: false,
+      ignoredClasses: ['currency-dollar'],
     });
   } catch (e) { /* leave the LaTeX source visible */ }
 }
