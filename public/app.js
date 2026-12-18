@@ -1350,12 +1350,13 @@ function mathifySegment(seg) {
    $$...$$ LaTeX passes through untouched. With allowHtml, basic
    stored markup like <b> in solutions is kept instead of escaped. */
 function mathifyHtml(text, allowHtml) {
-  const raw = String(text == null ? '' : text);
-  const parts = raw.split(/(\$\$[\s\S]*?\$\$|\$(?![0-9])[^$\n]*?\$)/g);
+  const raw = String(text == null ? '' : text).replace(/\\\$/g, '\uE000');
+  const parts = raw.split(/(\$\$[\s\S]*?\$\$|\$[^$\n]*?\$)/g);
   return parts.map((part) => {
     if (part.startsWith('$')) return allowHtml ? part : esc(part);
-    return mathifySegment(allowHtml ? part : esc(part));
-  }).join('');
+    const plain = allowHtml ? part : esc(part);
+    return mathifySegment(plain).replace(/\b(\d+)\/(\d+)\b/g, '$\\frac{$1}{$2}$');
+  }).join('').replace(/\uE000/g, '$');
 }
 
 /* Structured problem text: blank lines become paragraphs, numbered
@@ -1918,6 +1919,7 @@ function updateLandingAuthState() {
   if (reg) reg.classList.toggle('hidden', loggedIn);
   const cta = $('#hero-register-cta');
   if (cta) cta.classList.toggle('hidden', loggedIn);
+  $$('.special-mock-banner').forEach((banner) => { banner.classList.toggle('hidden', loggedIn); });
   /* Header on every page: the nav Register button hides once signed
      in, and the Testing portal button shows who is signed in. The nav
      is duplicated per page, so this runs off the shared selectors

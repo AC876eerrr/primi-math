@@ -10,7 +10,7 @@
    "problems": [
     {
      "problemNumber": 1,
-     "prompt": "Pancake brunch. Mia cooks pancakes in batches of 6. Each of the 11 people at her brunch will eat exactly 4 pancakes. What is the fewest number of batches she must cook?",
+     "prompt": "Mia cooks pancakes in batches of 6. Each of the 11 people at her brunch will eat exactly 4 pancakes. What is the fewest number of batches she must cook?",
      "options": [
       "7",
       "9",
@@ -27,7 +27,7 @@
     },
     {
      "problemNumber": 2,
-     "prompt": "Odd run. Five consecutive odd numbers add up to 85. What is the largest of them?",
+     "prompt": "Five consecutive odd numbers add up to 85. What is the largest of them?",
      "options": [
       "21",
       "17",
@@ -44,7 +44,7 @@
     },
     {
      "problemNumber": 3,
-     "prompt": "Weekend count. A month has 31 days, and its 1st day is a Saturday. How many days in that month are Saturdays or Sundays?",
+     "prompt": "A month has 31 days, and its 1st day is a Saturday. How many days in that month are Saturdays or Sundays?",
      "options": [
       "8",
       "9",
@@ -61,7 +61,7 @@
     },
     {
      "problemNumber": 4,
-     "prompt": "Lemonade. A lemonade recipe mixes juice and water in the ratio $2 : 5$. Sam uses 14 cups of juice. How many cups of lemonade does he make in all?",
+     "prompt": "A lemonade recipe mixes juice and water in the ratio $2 : 5$. Sam uses 14 cups of juice. How many cups of lemonade does he make in all?",
      "options": [
       "35",
       "49",
@@ -78,7 +78,7 @@
     },
     {
      "problemNumber": 5,
-     "prompt": "Garden path. A square garden is 10 meters on each side. A path 2 meters wide runs all the way around the inside edge of the garden. What is the area of the path, in square meters?",
+     "prompt": "A square garden is 10 meters on each side. A path 2 meters wide runs all the way around the inside edge of the garden. What is the area of the path, in square meters?",
      "options": [
       "36",
       "40",
@@ -95,7 +95,7 @@
     },
     {
      "problemNumber": 6,
-     "prompt": "Number pyramid. In the pyramid, each brick holds the sum of the two bricks directly below it. The bottom row is 3, 5, $x$, 4 from left to right, and the top brick is 46. What is $x$?",
+     "prompt": "In the pyramid, each brick holds the sum of the two bricks directly below it. The bottom row is 3, 5, $x$, 4 from left to right, and the top brick is 46. What is $x$?",
      "options": [
       "8",
       "6",
@@ -112,7 +112,7 @@
     },
     {
      "problemNumber": 7,
-     "prompt": "Digit teamwork. How many two-digit numbers have a digit product that is exactly twice their digit sum? (For example, 36 counts: $3 \\times 6 = 18$ and $2 \\times (3 + 6) = 18$.)",
+     "prompt": "How many two-digit numbers have a digit product that is exactly twice their digit sum? (For example, 36 counts: $3 \\times 6 = 18$ and $2 \\times (3 + 6) = 18$.)",
      "options": [
       "1",
       "2",
@@ -129,7 +129,7 @@
     },
     {
      "problemNumber": 8,
-     "prompt": "Coin swap. Alex has twice as many coins as Bea. After Alex gives Bea 9 coins, Bea has twice as many coins as Alex. How many coins do they have together?",
+     "prompt": "Alex has twice as many coins as Bea. After Alex gives Bea 9 coins, Bea has twice as many coins as Alex. How many coins do they have together?",
      "options": [
       "18",
       "36",
@@ -146,7 +146,7 @@
     },
     {
      "problemNumber": 9,
-     "prompt": "Double and add. Ten numbers have an average of 7. Each number is doubled, and then 3 is added to it. What is the average of the ten new numbers?",
+     "prompt": "Ten numbers have an average of 7. Each number is doubled, and then 3 is added to it. What is the average of the ten new numbers?",
      "options": [
       "14",
       "17",
@@ -163,7 +163,7 @@
     },
     {
      "problemNumber": 10,
-     "prompt": "Round robin. In a chess tournament, every player plays every other player exactly once. In all, 45 games are played. How many players are in the tournament?",
+     "prompt": "In a chess tournament, every player plays every other player exactly once. In all, 45 games are played. How many players are in the tournament?",
      "options": [
       "9",
       "11",
@@ -180,7 +180,7 @@
     },
     {
      "problemNumber": 11,
-     "prompt": "Overlapping tiles. Two 6-by-6 square tiles lie flat on a table with their sides parallel. One corner of each tile is at the exact center of the other tile. What is the area of the table covered by the tiles?",
+     "prompt": "Two 6-by-6 square tiles lie flat on a table with their sides parallel. One corner of each tile is at the exact center of the other tile. What is the area of the table covered by the tiles?",
      "options": [
       "72",
       "54",
@@ -197,7 +197,7 @@
     },
     {
      "problemNumber": 12,
-     "prompt": "Prime triplets. For how many prime numbers $p$ less than 100 are $p + 10$ and $p + 20$ also both prime?",
+     "prompt": "For how many prime numbers $p$ less than 100 are $p + 10$ and $p + 20$ also both prime?",
      "options": [
       "2",
       "3",
@@ -214,7 +214,7 @@
     },
     {
      "problemNumber": 13,
-     "prompt": "Top die. Two fair six-sided dice are rolled. The probability that the larger of the two numbers is exactly 4 (if both show 4, the larger is 4) is $\\frac{m}{n}$ in lowest terms. Find $m + n$.",
+     "prompt": "Two fair six-sided dice are rolled. The probability that the larger of the two numbers is exactly 4 (if both show 4, the larger is 4) is $\\frac{m}{n}$ in lowest terms. Find $m + n$.",
      "options": [
       "43",
       "41",
@@ -231,7 +231,7 @@
     },
     {
      "problemNumber": 14,
-     "prompt": "No neighbors. Five cards numbered 1, 2, 3, 4 and 5 are laid in a row. In how many orders are no two consecutive numbers (like 2 and 3) next to each other?",
+     "prompt": "Five cards numbered 1, 2, 3, 4 and 5 are laid in a row. In how many orders are no two consecutive numbers (like 2 and 3) next to each other?",
      "options": [
       "24",
       "32",
@@ -248,7 +248,7 @@
     },
     {
      "problemNumber": 15,
-     "prompt": "Odd digits only. How many positive whole numbers less than 1000 have only odd digits and a digit sum of 15?",
+     "prompt": "How many positive whole numbers less than 1000 have only odd digits and a digit sum of 15?",
      "options": [
       "28",
       "19",
@@ -273,7 +273,7 @@
    "problems": [
     {
      "problemNumber": 1,
-     "prompt": "Year divisors. The number 2026 equals $2 \\times 1013$, and 1013 is prime. What is the sum of all positive divisors of 2026?",
+     "prompt": "The number 2026 equals $2 \\times 1013$, and 1013 is prime. What is the sum of all positive divisors of 2026?",
      "options": [
       "2026",
       "3042",
@@ -290,7 +290,7 @@
     },
     {
      "problemNumber": 2,
-     "prompt": "Reciprocal power. If $x + \\frac{1}{x} = 3$, find $x⁴ + \\frac{1}{x⁴}$.",
+     "prompt": "If $x + \\frac{1}{x} = 3$, find $x⁴ + \\frac{1}{x⁴}$.",
      "options": [
       "7",
       "49",
@@ -307,7 +307,7 @@
     },
     {
      "problemNumber": 3,
-     "prompt": "Threes in a factorial. What is the largest whole number $k$ such that $3ᵏ$ divides $30!$ (the product $1 \\times 2 \\times 3 \\times \\cdots \\times 30$)?",
+     "prompt": "What is the largest whole number $k$ such that $3ᵏ$ divides $30!$ (the product $1 \\times 2 \\times 3 \\times \\cdots \\times 30$)?",
      "options": [
       "14",
       "10",
@@ -324,7 +324,7 @@
     },
     {
      "problemNumber": 4,
-     "prompt": "Midpoint triangle. Square $ABCD$ has side 12. $M$ is the midpoint of side $BC$ and $N$ is the midpoint of side $CD$. What is the area of triangle $AMN$?",
+     "prompt": "Square $ABCD$ has side 12. $M$ is the midpoint of side $BC$ and $N$ is the midpoint of side $CD$. What is the area of triangle $AMN$?",
      "options": [
       "72",
       "60",
@@ -341,7 +341,7 @@
     },
     {
      "problemNumber": 5,
-     "prompt": "Evenly spaced. Three different numbers are chosen at random from 1 to 10. The probability that they can be arranged into an evenly spaced list (like 2, 5, 8) is $\\frac{m}{n}$ in lowest terms. Find $m + n$.",
+     "prompt": "Three different numbers are chosen at random from 1 to 10. The probability that they can be arranged into an evenly spaced list (like 2, 5, 8) is $\\frac{m}{n}$ in lowest terms. Find $m + n$.",
      "options": [
       "5",
       "11",
@@ -358,7 +358,7 @@
     },
     {
      "problemNumber": 6,
-     "prompt": "Fives. For how many whole numbers $n$ from 1 to 100 is $n² + 1$ divisible by 5?",
+     "prompt": "For how many whole numbers $n$ from 1 to 100 is $n² + 1$ divisible by 5?",
      "options": [
       "20",
       "50",
@@ -375,7 +375,7 @@
     },
     {
      "problemNumber": 7,
-     "prompt": "Picky multiples. How many whole numbers from 1 to 2026 are multiples of 4 or of 6, but are not multiples of 5?",
+     "prompt": "How many whole numbers from 1 to 2026 are multiples of 4 or of 6, but are not multiples of 5?",
      "options": [
       "540",
       "675",
@@ -392,7 +392,7 @@
     },
     {
      "problemNumber": 8,
-     "prompt": "Corner fold. A 16-by-12 rectangle of paper is folded so that one corner lands exactly on the opposite corner. How long is the crease?",
+     "prompt": "A 16-by-12 rectangle of paper is folded so that one corner lands exactly on the opposite corner. How long is the crease?",
      "options": [
       "20",
       "12",
@@ -409,7 +409,7 @@
     },
     {
      "problemNumber": 9,
-     "prompt": "Dividing nicely. Find the sum of all positive whole numbers $n$ for which $n² + 2n + 33$ is divisible by $n + 1$.",
+     "prompt": "Find the sum of all positive whole numbers $n$ for which $n² + 2n + 33$ is divisible by $n + 1$.",
      "options": [
       "31",
       "63",
@@ -426,7 +426,7 @@
     },
     {
      "problemNumber": 10,
-     "prompt": "Circle in a trapezoid. An isosceles trapezoid has parallel sides 8 and 18, and a circle fits inside it touching all four sides. What is the area of the trapezoid?",
+     "prompt": "An isosceles trapezoid has parallel sides 8 and 18, and a circle fits inside it touching all four sides. What is the area of the trapezoid?",
      "options": [
       "104",
       "156",
@@ -443,7 +443,7 @@
     },
     {
      "problemNumber": 11,
-     "prompt": "Color ring. Six squares in a row are each colored red, blue or green. Neighboring squares must have different colors, and the first and last squares must also have different colors. How many colorings are possible?",
+     "prompt": "Six squares in a row are each colored red, blue or green. Neighboring squares must have different colors, and the first and last squares must also have different colors. How many colorings are possible?",
      "options": [
       "66",
       "96",
@@ -460,7 +460,7 @@
     },
     {
      "problemNumber": 12,
-     "prompt": "Triangle bug. A bug sits at one corner of a triangle. Every minute it walks to one of the other two corners, choosing each with probability $\\frac{1}{2}$. The probability that it is back at its starting corner after exactly 6 minutes is $\\frac{m}{n}$ in lowest terms. Find $m + n$.",
+     "prompt": "A bug sits at one corner of a triangle. Every minute it walks to one of the other two corners, choosing each with probability $\\frac{1}{2}$. The probability that it is back at its starting corner after exactly 6 minutes is $\\frac{m}{n}$ in lowest terms. Find $m + n$.",
      "options": [
       "41",
       "45",
@@ -477,7 +477,7 @@
     },
     {
      "problemNumber": 13,
-     "prompt": "Big power. What is the remainder when $2²⁰²⁶$ is divided by 1000?",
+     "prompt": "What is the remainder when $2²⁰²⁶$ is divided by 1000?",
      "options": [
       "114",
       "864",
@@ -494,7 +494,7 @@
     },
     {
      "problemNumber": 14,
-     "prompt": "Square sum. Find the smallest positive whole number $n$ for which $1² + 2² + 3² + \\cdots + n²$ is divisible by 200.",
+     "prompt": "Find the smallest positive whole number $n$ for which $1² + 2² + 3² + \\cdots + n²$ is divisible by 200.",
      "options": [
       "100",
       "75",
@@ -511,7 +511,7 @@
     },
     {
      "problemNumber": 15,
-     "prompt": "Growing blocks. A six-digit number uses each of the digits 1, 2, 3, 4, 5 and 6 exactly once. Every digit after the first differs by exactly 1 from at least one digit somewhere to its left. (For example, 342516 works.) How many such numbers are there?",
+     "prompt": "A six-digit number uses each of the digits 1, 2, 3, 4, 5 and 6 exactly once. Every digit after the first differs by exactly 1 from at least one digit somewhere to its left. (For example, 342516 works.) How many such numbers are there?",
      "options": [
       "16",
       "64",
