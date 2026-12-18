@@ -769,7 +769,32 @@ async function main() {
   // data/mock-tests/<version>/division-N.json when the tables hold no
   // rows for that version. All-or-nothing (the loader requires both
   // division files), so a partial write never lands half a catalog.
+  // SPECIAL free mock test: one permanent version per division,
+  // seeded INSERT ONLY from data/mock-tests/special/. It is never
+  // refreshed, replaced, or deleted when the paid catalog rolls over.
+  let specialSeeded = false;
+  async function seedSpecialMockIfNeeded() {
+    if (specialSeeded) return;
+    try {
+      for (const division of ['division-1', 'division-2']) {
+        const file = path.join(MOCK_DIR, 'special', division + '.json');
+        if (!fs.existsSync(file)) continue;
+        const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+        const test = (data.tests || [])[0];
+        if (!test || !Array.isArray(test.problems) || test.problems.length !== 15) continue;
+        const id = db.specialMockIdForDivision(division);
+        await db.insertSpecialMockTest(id, division, String(test.title || 'SPECIAL Free Mock Test'));
+        for (const prob of test.problems) {
+          await db.insertSpecialMockProblem(id, Number(prob.problemNumber), prob.prompt, prob.options, prob.correctAnswer, prob.working, prob.diagram || '', prob.hint || '', prob.topic || '', prob.workingDiagram || '');
+        }
+      }
+      specialSeeded = true;
+    } catch (e) {
+      console.error('SPECIAL mock seed skipped:', e.message);
+    }
+  }
   async function seedMocksIfNeeded() {
+    await seedSpecialMockIfNeeded();
     try {
       const version = db.getCurrentMockVersion();
       if ((await db.countMockTests(version)) !== 0) return;
@@ -786,6 +811,7 @@ async function main() {
       await db.ensureReady();
       await seedIfNeeded();
       await reloadMockCatalog();
+      await seedSpecialMockIfNeeded();
     } catch (_) {
       // Keep retrying in the background; API routes answer 503 until ready.
     }
@@ -1417,6 +1443,10 @@ async function main() {
         const division = db.divisionForGrade(grade);
         const user = await db.createUser(studentName, grade, division, parentEmail, birthdate, school, country, state, username, hash);
         await db.registerForContest(user.id, contestDate);
+        // One SPECIAL free mock test per signup, for the student's
+        // own division. Permanent version, never refreshes.
+        await seedSpecialMockIfNeeded();
+        const specialMock = await db.grantSpecialMock(user);
         // Emails are best-effort: registration succeeds even if mail is
         // down or not configured yet — the parent can ask for a new
         // confirmation link from the portal (resend-confirmation).
@@ -1436,7 +1466,7 @@ async function main() {
             contestDate, contestDateLong: fmtLongDate(contestDate),
           }),
         }).catch(() => {});
-        res.status(201).json({ ok: true, id: user.id, username: user.username, division, registeredForContest: true, parentEmailConfirmed: false });
+        res.status(201).json({ ok: true, id: user.id, username: user.username, division, registeredForContest: true, parentEmailConfirmed: false, specialMock });
       } catch (e) {
         if (/UNIQUE constraint failed/i.test(e.message)) {
           return fail(res, 400, 'That username is already taken.');
@@ -2120,6 +2150,12 @@ async function main() {
       }
       res.json({
         ok: true,
+        specialMock: {
+          title: 'SPECIAL Free Mock Test',
+          note: 'One SPECIAL free mock test with every signup, for your division. It never changes and access never expires.',
+          version: db.SPECIAL_MOCK_VERSION,
+          ids: { 'division-1': db.specialMockIdForDivision('division-1'), 'division-2': db.specialMockIdForDivision('division-2') },
+        },
         version,
         versionLabel: db.versionLabel(version),
         versionMonth: db.versionMonth(version),
@@ -2157,6 +2193,10 @@ async function main() {
     requireLogin,
     ah(async (req, res) => {
       const version = db.getCurrentMockVersion();
+      // Accounts created before SPECIAL existed get their one SPECIAL
+      // free mock here; the grant is idempotent.
+      await seedSpecialMockIfNeeded();
+      await db.grantSpecialMock(req.user);
       const purchases = await db.getMockPurchasesByUsername(req.user.username);
       const purchaseByKey = new Map(purchases.map((p) => [`${p.mock_test_id}|${p.version}`, p]));
       const currentTests = await db.getAllMockTests(version);
@@ -2200,7 +2240,7 @@ async function main() {
         // owned in both versions, the older row is skipped so the test
         // appears once. purchasedAt stays the real purchase date and
         // expiry still follows the purchase.
-        const grantCurrent = db.GRANT_CURRENT_MOCK_VERSION_TO_ALL_OWNERS && v !== version;
+        const grantCurrent = db.GRANT_CURRENT_MOCK_VERSION_TO_ALL_OWNERS && v !== version && v !== db.SPECIAL_MOCK_VERSION;
         if (grantCurrent && ownedPairs.has(`${test.id}|${version}`)) continue;
         const rowVersion = grantCurrent ? version : v;
         // History shows every attempt for this test across ALL versions.
@@ -2305,6 +2345,9 @@ async function main() {
         }
         return res.json({ ok: true, mockTestId: id, bundle: true, version, versionLabel: db.versionLabel(version), redirectUrl: paymentLinkForUser(link, req.user.username) });
       }
+      if (db.isSpecialMockId(id)) {
+        return fail(res, 400, 'The SPECIAL free mock test comes with signup and is not for sale.');
+      }
       const test = await db.findMockTest(id);
       if (!test) return fail(res, 404, 'Mock test not found.');
       if (await db.ownsMockTestVersion(req.user.username, id, version)) {
@@ -2364,10 +2407,19 @@ async function main() {
     requireLogin,
     ah(async (req, res) => {
       const id = String(req.params.id);
-      const test = await db.findMockTest(id);
+      const isSpecial = db.isSpecialMockId(id);
+      if (isSpecial) {
+        await seedSpecialMockIfNeeded();
+        await db.grantSpecialMock(req.user);
+      }
+      const test = isSpecial
+        ? await db.findMockTest(id, db.SPECIAL_MOCK_VERSION)
+        : await db.findMockTest(id);
       if (!test) return fail(res, 404, 'Mock test not found.');
       if (!TEST_SITE_MODE && !(await db.ownsMockTest(req.user.username, id))) {
-        return fail(res, 403, 'Buy this mock test first, it costs $2.99 (or $25 for your division bundle, all 10 tests).');
+        return fail(res, 403, isSpecial
+          ? 'Your SPECIAL free mock test is the one for your own division. Open it from your testing portal.'
+          : 'Buy this mock test first, it costs $2.99 (or $25 for your division bundle, all 10 tests).');
       }
       // Which version the student takes: the purchase with the latest
       // still-valid expiry (single or bundle). An in-progress session
@@ -2392,7 +2444,7 @@ async function main() {
       }
       if (!sess) {
         const now = new Date();
-        const sessionVersion = TEST_SITE_MODE ? db.getCurrentMockVersion() : (purchase ? purchase.version : db.getCurrentMockVersion());
+        const sessionVersion = isSpecial ? db.SPECIAL_MOCK_VERSION : (TEST_SITE_MODE ? db.getCurrentMockVersion() : (purchase ? purchase.version : db.getCurrentMockVersion()));
         sess = await db.createMockSession(
           req.user.id,
           req.user.username,
