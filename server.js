@@ -2710,8 +2710,79 @@ async function main() {
   // ---------- Trick of the Week (Dec 17, 2026) ----------
   // A new trick every Saturday at 10:00 AM CT, starting Jan 2, 2027.
   // Anderson chooses each trick. Practice is 10 short answer problems,
-  // numerical answers only. Eight or more correct earns 5 XP, once
-  // per week per account. Answers stay server side until submission.
+  // numerical answers only, in 90 seconds, one problem at a time.
+  // There are 10 different sets for the same trick so students can
+  // try again with fresh problems. Practice retries are unlimited.
+  // Eight or more correct earns 5 XP, but only once per week per
+  // account: the XP claim row is written the first time a student
+  // reaches 8, so retrying helps learning without XP farming.
+  // Answers stay server side until an attempt is submitted, and the
+  // server clock (attempt start row) decides elapsed time, with a
+  // small grace window for the auto-submit request to arrive.
+  const TRICK_TIME_LIMIT_SECONDS = 90;
+  const TRICK_SUBMIT_GRACE_MS = 5000;
+  const TRICK_SET_COUNT = 10;
+
+  // Deterministic seeded shuffle so the 10 sets are stable across
+  // restarts and deploys (same set number, same problems).
+  function trickSeededShuffle(items, seed) {
+    const out = items.slice();
+    let state = seed >>> 0;
+    const next = () => {
+      state = (state + 0x6d2b79f5) >>> 0;
+      let t = state;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(next() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
+
+  // Add to 10 Ones Digit: every valid prompt is tens digit 1-9 with
+  // ones digits 1-9 and 9-1 (81 prompts). Set 1 is Anderson's
+  // approved original set. Sets 2-10 are generated from the remaining
+  // prompts first, so repeats across sets are as rare as the math
+  // allows (100 slots, 81 possible prompts). No repeats inside a set,
+  // and every answer is the exact product, verified in local tests.
+  function buildAddTo10Sets(firstSet) {
+    const used = new Set(firstSet.map((q) => q.prompt));
+    const rest = [];
+    for (let tens = 1; tens <= 9; tens++) {
+      for (let ones = 1; ones <= 9; ones++) {
+        const a = tens * 10 + ones;
+        const b = tens * 10 + (10 - ones);
+        const prompt = `${a} × ${b}`;
+        if (!used.has(prompt)) rest.push({ prompt, answer: a * b });
+      }
+    }
+    const pool = trickSeededShuffle(rest, 20270102);
+    const refill = trickSeededShuffle(
+      [...firstSet, ...rest],
+      20270103
+    );
+    const sets = [firstSet];
+    let cursor = 0;
+    let refillCursor = 0;
+    for (let setIndex = 1; setIndex < TRICK_SET_COUNT; setIndex++) {
+      const set = [];
+      const inSet = new Set();
+      while (set.length < 10 && cursor < pool.length) {
+        const q = pool[cursor++];
+        if (!inSet.has(q.prompt)) { set.push(q); inSet.add(q.prompt); }
+      }
+      while (set.length < 10) {
+        const q = refill[refillCursor++ % refill.length];
+        if (!inSet.has(q.prompt)) { set.push(q); inSet.add(q.prompt); }
+      }
+      sets.push(set);
+    }
+    return sets;
+  }
+
   const TRICKS = [
     {
       weekStart: '2027-01-02',
@@ -2740,10 +2811,23 @@ async function main() {
       ],
     },
   ];
+  for (const trick of TRICKS) {
+    trick.sets = trick.title === 'Add to 10 Ones Digit'
+      ? buildAddTo10Sets(trick.problems)
+      : [trick.problems];
+  }
   function currentTrick(now) {
     const at = now instanceof Date ? now : new Date();
     const available = TRICKS.filter((t) => TEST_SITE_MODE || at >= schedule.chicagoWallToDate(t.weekStart, 10, 0));
     return available.length ? available[available.length - 1] : null;
+  }
+  function trickEncouragement(correctCount) {
+    if (correctCount >= 10) return 'Perfect set. You really own this trick.';
+    if (correctCount >= 8) return 'Great work. That speed is exactly what this trick is for.';
+    if (correctCount >= 6) return 'Nice progress. You are close, and a fresh set is a great next step.';
+    if (correctCount >= 4) return 'Good effort. Every try makes the steps feel easier.';
+    if (correctCount >= 1) return 'You got started, and that counts. Look at the steps once more, then try a fresh set.';
+    return 'Tough set, and that is okay. Read the two steps slowly, then try again. You can do this.';
   }
   app.get(
     '/api/trick-of-the-week',
@@ -2756,49 +2840,127 @@ async function main() {
       const out = {
         ok: true, started: true, weekStart: trick.weekStart, title: trick.title,
         intro: trick.intro, when: trick.when, steps: trick.steps, examples: trick.examples,
-        problems: trick.problems.map((q) => ({ prompt: q.prompt })),
+        setCount: trick.sets.length,
+        timeLimitSeconds: TRICK_TIME_LIMIT_SECONDS,
         signedIn: Boolean(user),
+        testSiteMode: TEST_SITE_MODE,
       };
       if (user) {
         out.totalXp = (await db.getUserPotwXp(user.username)).totalXp;
-        const sub = await db.getTrickSubmission(user.username, trick.weekStart);
-        if (sub) {
-          out.alreadyAnswered = true;
-          out.myAnswers = JSON.parse(sub.answers_json);
-          out.correctCount = sub.correct_count;
-          out.xpEarned = sub.xp_earned;
-          out.answers = trick.problems.map((q) => q.answer);
-        }
+        const claim = await db.getTrickSubmission(user.username, trick.weekStart);
+        const stats = await db.getTrickStats(user.username, trick.weekStart);
+        out.xpEarnedThisWeek = claim && claim.xp_earned > 0 ? claim.xp_earned : stats.xpEarned;
+        out.attempts = stats.attempts;
+        out.bestCorrect = stats.bestCorrect;
       }
       return res.json(out);
     })
   );
   app.post(
-    '/api/trick-of-the-week/submit',
-    requireLogin,
+    '/api/trick-of-the-week/start',
     ah(async (req, res) => {
       const trick = currentTrick();
       if (!trick) return fail(res, 404, 'Trick of the Week starts Saturday, January 2, 2027 at 10:00 AM CT.');
+      const setIndex = Number(req.body && req.body.setIndex);
+      if (!Number.isInteger(setIndex) || setIndex < 0 || setIndex >= trick.sets.length) {
+        return fail(res, 400, 'Pick a practice set from 1 to ' + trick.sets.length + '.');
+      }
+      const user = await currentUser(req);
+      const attemptId = crypto.randomUUID();
+      const startedAtMs = Date.now();
+      await db.createTrickAttempt(attemptId, user ? user.username : '', trick.weekStart, setIndex, startedAtMs);
+      return res.json({
+        ok: true,
+        attemptId,
+        setIndex,
+        setCount: trick.sets.length,
+        timeLimitSeconds: TRICK_TIME_LIMIT_SECONDS,
+        problems: trick.sets[setIndex].map((q) => ({ prompt: q.prompt })),
+        signedIn: Boolean(user),
+      });
+    })
+  );
+  app.post(
+    '/api/trick-of-the-week/submit',
+    ah(async (req, res) => {
+      const trick = currentTrick();
+      if (!trick) return fail(res, 404, 'Trick of the Week starts Saturday, January 2, 2027 at 10:00 AM CT.');
+      const attemptId = String((req.body && req.body.attemptId) || '');
+      const attempt = attemptId ? await db.getTrickAttempt(attemptId) : null;
+      if (!attempt || attempt.week_start !== trick.weekStart) {
+        return fail(res, 400, 'Start a practice set first, then submit.');
+      }
+      if (attempt.submitted_at_ms) {
+        return fail(res, 409, 'That set was already submitted. Try a fresh set.');
+      }
+      const user = await currentUser(req);
+      const username = user ? user.username : '';
+      if ((attempt.username || '') !== username) {
+        return fail(res, 403, 'That practice set belongs to a different sign in. Start a fresh set.');
+      }
+      const set = trick.sets[Number(attempt.set_index)] || trick.sets[0];
       const raw = req.body && req.body.answers;
       if (!Array.isArray(raw) || raw.length !== 10) return fail(res, 400, 'Answer all 10 problems. Numerical answers only.');
       const answers = raw.map((a) => String(a == null ? '' : a).trim());
-      if (answers.some((a) => !/^-?\d+$/.test(a))) return fail(res, 400, 'Numerical answers only. Use digits, with no commas or units.');
-      const existing = await db.getTrickSubmission(req.user.username, trick.weekStart);
-      if (existing) {
-        return res.status(409).json({ ok: false, error: 'already-answered', correctCount: existing.correct_count, xpEarned: existing.xp_earned, answers: trick.problems.map((q) => q.answer) });
+      if (answers.some((a) => a !== '' && !/^-?\d+$/.test(a))) {
+        return fail(res, 400, 'Numerical answers only. Use digits, with no commas or units.');
       }
-      const numeric = answers.map(Number);
-      const correctCount = numeric.filter((a, i) => a === trick.problems[i].answer).length;
-      const xpEarned = correctCount >= 8 ? 5 : 0;
-      try {
-        await db.insertTrickSubmission(req.user.username, trick.weekStart, numeric, correctCount, xpEarned);
-      } catch (e) {
-        const again = await db.getTrickSubmission(req.user.username, trick.weekStart);
-        if (again) return res.status(409).json({ ok: false, error: 'already-answered', correctCount: again.correct_count, xpEarned: again.xp_earned, answers: trick.problems.map((q) => q.answer) });
-        throw e;
+      const submittedAtMs = Date.now();
+      const elapsedMs = Math.max(0, submittedAtMs - Number(attempt.started_at_ms));
+      const timedOut = elapsedMs > TRICK_TIME_LIMIT_SECONDS * 1000 + TRICK_SUBMIT_GRACE_MS;
+      // Answers that arrive after the 90 second limit do not count.
+      // The client auto-submits at 90 seconds, so this only catches
+      // paused or edited timers.
+      const numeric = answers.map((a) => (a === '' ? null : Number(a)));
+      const correctCount = timedOut
+        ? 0
+        : numeric.filter((a, i) => a === set[i].answer).length;
+      let xpEarned = 0;
+      let xpAlreadyEarned = false;
+      if (user && !timedOut && correctCount >= 8) {
+        const claim = await db.getTrickSubmission(username, trick.weekStart);
+        if (claim && claim.xp_earned > 0) {
+          xpAlreadyEarned = true;
+        } else if (claim) {
+          // Legacy row from the one-submission version with 0 XP:
+          // it must not block earning XP on a retry.
+          await db.updateTrickSubmissionClaim(username, trick.weekStart, numeric, correctCount, 5);
+          xpEarned = 5;
+        } else {
+          try {
+            await db.insertTrickSubmission(username, trick.weekStart, numeric, correctCount, 5);
+            xpEarned = 5;
+          } catch (e) {
+            const again = await db.getTrickSubmission(username, trick.weekStart);
+            if (again && again.xp_earned > 0) xpAlreadyEarned = true;
+            else throw e;
+          }
+        }
+      } else if (user) {
+        const claim = await db.getTrickSubmission(username, trick.weekStart);
+        xpAlreadyEarned = Boolean(claim && claim.xp_earned > 0);
       }
-      const totalXp = (await db.getUserPotwXp(req.user.username)).totalXp;
-      return res.json({ ok: true, correctCount, xpEarned, totalXp, answers: trick.problems.map((q) => q.answer) });
+      await db.completeTrickAttempt(attemptId, numeric, correctCount, elapsedMs, xpEarned, submittedAtMs);
+      const totalXp = user ? (await db.getUserPotwXp(username)).totalXp : null;
+      const stats = user ? await db.getTrickStats(username, trick.weekStart) : null;
+      return res.json({
+        ok: true,
+        setIndex: Number(attempt.set_index),
+        correctCount,
+        xpEarned,
+        xpAlreadyEarned,
+        totalXp,
+        attempts: stats ? stats.attempts : null,
+        bestCorrect: stats ? stats.bestCorrect : null,
+        elapsedSeconds: Math.round(elapsedMs / 100) / 10,
+        timeLimitSeconds: TRICK_TIME_LIMIT_SECONDS,
+        timedOut,
+        encouragement: timedOut
+          ? 'Time ran out, and that is okay. The next set is a fresh chance to go a little faster.'
+          : trickEncouragement(correctCount),
+        answers: set.map((q) => q.answer),
+        yourAnswers: numeric,
+      });
     })
   );
 

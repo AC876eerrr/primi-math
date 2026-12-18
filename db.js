@@ -398,8 +398,10 @@ const SCHEMA = [
     UNIQUE(username, problem_id)
   )`,
   // ---- Trick of the Week (Dec 17, 2026) ----
-  // One submission per student per trick week. XP is 5 when at
-  // least 8 of 10 numerical answers are correct, counted in total XP.
+  // trick_submissions is the once-per-week XP claim: a row is written
+  // only when a student first reaches 8 of 10 and earns the 5 XP.
+  // Every timed try (including unlimited practice retries) is kept in
+  // trick_attempts, so retrying can still earn the XP once, never twice.
   `CREATE TABLE IF NOT EXISTS trick_submissions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT NOT NULL,
@@ -409,6 +411,19 @@ const SCHEMA = [
     xp_earned INTEGER NOT NULL DEFAULT 0,
     submitted_at TEXT NOT NULL DEFAULT (datetime('now')),
     UNIQUE(username, week_start)
+  )`,
+  `CREATE TABLE IF NOT EXISTS trick_attempts (
+    id TEXT PRIMARY KEY,
+    username TEXT NOT NULL DEFAULT '',
+    week_start TEXT NOT NULL,
+    set_index INTEGER NOT NULL DEFAULT 0,
+    started_at_ms INTEGER NOT NULL,
+    submitted_at_ms INTEGER,
+    answers_json TEXT NOT NULL DEFAULT '[]',
+    correct_count INTEGER,
+    elapsed_ms INTEGER,
+    xp_earned INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
   )`,
   // ---- integrity flags (Dec 9, 2026: manual review, no auto-disqualify) ----
   // A tab switch or focus loss no longer disqualifies automatically.
@@ -1357,6 +1372,7 @@ async function deleteUserAccount(userId) {
     { sql: 'DELETE FROM shop_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
     { sql: 'DELETE FROM potw_submissions WHERE username = ?', args: [user.username] },
     { sql: 'DELETE FROM trick_submissions WHERE username = ?', args: [user.username] },
+    { sql: 'DELETE FROM trick_attempts WHERE username = ?', args: [user.username] },
     { sql: 'DELETE FROM email_tokens WHERE user_id = ?', args: [userId] },
     { sql: 'DELETE FROM contest_entries WHERE user_id = ?', args: [userId] },
     { sql: 'DELETE FROM users WHERE id = ?', args: [userId] },
@@ -2256,6 +2272,47 @@ async function insertTrickSubmission(username, weekStart, answers, correctCount,
   return getOne('SELECT * FROM trick_submissions WHERE id = ?', [Number(info.lastInsertRowid)]);
 }
 
+async function updateTrickSubmissionClaim(username, weekStart, answers, correctCount, xpEarned) {
+  await run(
+    'UPDATE trick_submissions SET answers_json = ?, correct_count = ?, xp_earned = ? WHERE username = ? AND week_start = ?',
+    [JSON.stringify(answers), correctCount, xpEarned, username, weekStart]
+  );
+  return getTrickSubmission(username, weekStart);
+}
+async function createTrickAttempt(id, username, weekStart, setIndex, startedAtMs) {
+  await run(
+    'INSERT INTO trick_attempts (id, username, week_start, set_index, started_at_ms) VALUES (?, ?, ?, ?, ?)',
+    [id, username || '', weekStart, setIndex, startedAtMs]
+  );
+  return getTrickAttempt(id);
+}
+async function getTrickAttempt(id) {
+  return (await getOne('SELECT * FROM trick_attempts WHERE id = ?', [String(id || '')])) || null;
+}
+async function completeTrickAttempt(id, answers, correctCount, elapsedMs, xpEarned, submittedAtMs) {
+  await run(
+    `UPDATE trick_attempts
+     SET answers_json = ?, correct_count = ?, elapsed_ms = ?, xp_earned = ?, submitted_at_ms = ?
+     WHERE id = ? AND submitted_at_ms IS NULL`,
+    [JSON.stringify(answers), correctCount, elapsedMs, xpEarned, submittedAtMs, id]
+  );
+  return getTrickAttempt(id);
+}
+async function getTrickStats(username, weekStart) {
+  const row = await getOne(
+    `SELECT COUNT(*) AS attempts, COALESCE(MAX(correct_count), 0) AS bestCorrect,
+            COALESCE(SUM(xp_earned), 0) AS xpEarned
+     FROM trick_attempts
+     WHERE username = ? AND week_start = ? AND submitted_at_ms IS NOT NULL`,
+    [username, weekStart]
+  );
+  return {
+    attempts: Number((row && row.attempts) || 0),
+    bestCorrect: Number((row && row.bestCorrect) || 0),
+    xpEarned: Number((row && row.xpEarned) || 0),
+  };
+}
+
 // ---- XP accounting (Dec 9, 2026) ----
 // Lifetime XP is SUM(xp_earned) over potw_submissions plus trick_submissions:
 // 10 XP per correct Problem of the Week answer, 5 XP for 8+ Trick answers. Spendable
@@ -2832,6 +2889,11 @@ module.exports = {
   getUserPotwXp,
   getTrickSubmission,
   insertTrickSubmission,
+  updateTrickSubmissionClaim,
+  createTrickAttempt,
+  getTrickAttempt,
+  completeTrickAttempt,
+  getTrickStats,
   getXpProfile,
   spendXp,
   unlockThemeForUser,
