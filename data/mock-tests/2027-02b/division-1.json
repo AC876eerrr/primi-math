@@ -273,7 +273,7 @@
    "problems": [
     {
      "problemNumber": 1,
-     "prompt": "Bake sale. A baker makes 8 trays of cupcakes with 12 cupcakes on each tray. She sells three-quarters of them for $2 each and the rest for $1 each. How many dollars does she collect?",
+     "prompt": "Bake sale. A baker makes 8 trays of cupcakes with 12 cupcakes on each tray. She sells three-quarters of them for \\$2 each and the rest for \\$1 each. How many dollars does she collect?",
      "options": [
       "144",
       "168",
@@ -551,7 +551,7 @@
     },
     {
      "problemNumber": 2,
-     "prompt": "Zoo trip. Zoo tickets cost $11 for an adult and $7 for a child. A group of 9 people pays $79 in all. How many adults are in the group?",
+     "prompt": "Zoo trip. Zoo tickets cost \\$11 for an adult and \\$7 for a child. A group of 9 people pays \\$79 in all. How many adults are in the group?",
      "options": [
       "3",
       "5",
@@ -1009,8 +1009,8 @@
      ],
      "correctAnswer": "210",
      "working": "The 20th triangle has rows of 1, 2, 3, ..., 20 dots. The total is $1 + 2 + \\cdots + 20 = 20 \\times 21 \\div 2 = 210$ dots.",
-     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20220%22%20width%3D%22360%22%20height%3D%22220%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22360%22%20height%3D%22220%22%20fill%3D%22%23ffffff%22%2F%3E%3Ccircle%20cx%3D%2270.0%22%20cy%3D%2245%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ctext%20x%3D%2270%22%20y%3D%22175%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E1%20dots%3C%2Ftext%3E%3Ccircle%20cx%3D%22180.0%22%20cy%3D%2245%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22163.0%22%20cy%3D%2279%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22197.0%22%20cy%3D%2279%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22175%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E3%20dots%3C%2Ftext%3E%3Ccircle%20cx%3D%22290.0%22%20cy%3D%2245%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22273.0%22%20cy%3D%2279%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22307.0%22%20cy%3D%2279%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22256.0%22%20cy%3D%22113%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22290.0%22%20cy%3D%22113%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22324.0%22%20cy%3D%22113%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ctext%20x%3D%22290%22%20y%3D%22175%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E6%20dots%3C%2Ftext%3E%3Ctext%20x%3D%22180%22%20y%3D%22205%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E1st%2C%202nd%20and%203rd%20dot%20triangles%3C%2Ftext%3E%3C%2Fsvg%3E",
-     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" width=\"360\" height=\"220\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"220\" fill=\"#ffffff\"/><circle cx=\"70.0\" cy=\"45\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><text x=\"70\" y=\"175\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">1 dots</text><circle cx=\"180.0\" cy=\"45\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"163.0\" cy=\"79\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"197.0\" cy=\"79\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><text x=\"180\" y=\"175\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">3 dots</text><circle cx=\"290.0\" cy=\"45\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"273.0\" cy=\"79\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"307.0\" cy=\"79\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"256.0\" cy=\"113\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"290.0\" cy=\"113\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"324.0\" cy=\"113\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><text x=\"290\" y=\"175\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">6 dots</text><text x=\"180\" y=\"205\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">1st, 2nd and 3rd dot triangles</text></svg>",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20220%22%20width%3D%22360%22%20height%3D%22220%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22360%22%20height%3D%22220%22%20fill%3D%22%23ffffff%22%2F%3E%3Ccircle%20cx%3D%2270.0%22%20cy%3D%2245%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ctext%20x%3D%2270%22%20y%3D%22175%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E1%20dot%3C%2Ftext%3E%3Ccircle%20cx%3D%22180.0%22%20cy%3D%2245%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22163.0%22%20cy%3D%2279%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22197.0%22%20cy%3D%2279%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22175%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E3%20dots%3C%2Ftext%3E%3Ccircle%20cx%3D%22290.0%22%20cy%3D%2245%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22273.0%22%20cy%3D%2279%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22307.0%22%20cy%3D%2279%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22256.0%22%20cy%3D%22113%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22290.0%22%20cy%3D%22113%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ccircle%20cx%3D%22324.0%22%20cy%3D%22113%22%20r%3D%229%22%20fill%3D%22%23b45309%22%20stroke%3D%22%231f3a5f%22%20stroke-width%3D%221%22%2F%3E%3Ctext%20x%3D%22290%22%20y%3D%22175%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E6%20dots%3C%2Ftext%3E%3Ctext%20x%3D%22180%22%20y%3D%22205%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22normal%22%20fill%3D%22%23111827%22%20text-anchor%3D%22middle%22%3E1st%2C%202nd%20and%203rd%20dot%20triangles%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" width=\"360\" height=\"220\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"220\" fill=\"#ffffff\"/><circle cx=\"70.0\" cy=\"45\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><text x=\"70\" y=\"175\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">1 dot</text><circle cx=\"180.0\" cy=\"45\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"163.0\" cy=\"79\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"197.0\" cy=\"79\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><text x=\"180\" y=\"175\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">3 dots</text><circle cx=\"290.0\" cy=\"45\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"273.0\" cy=\"79\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"307.0\" cy=\"79\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"256.0\" cy=\"113\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"290.0\" cy=\"113\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><circle cx=\"324.0\" cy=\"113\" r=\"9\" fill=\"#b45309\" stroke=\"#1f3a5f\" stroke-width=\"1\"/><text x=\"290\" y=\"175\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">6 dots</text><text x=\"180\" y=\"205\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"normal\" fill=\"#111827\" text-anchor=\"middle\">1st, 2nd and 3rd dot triangles</text></svg>",
      "topic": "Algebra: triangular numbers",
      "hint": "The dot counts are sums of consecutive whole numbers starting from 1."
     },
@@ -1107,7 +1107,7 @@
     },
     {
      "problemNumber": 4,
-     "prompt": "Lemonade stand. Kai sells lemonade for $0.75 a cup and earns $27. How many cups does he sell?",
+     "prompt": "Lemonade stand. Kai sells lemonade for \\$0.75 a cup and earns \\$27. How many cups does he sell?",
      "options": [
       "36",
       "32",
@@ -1192,7 +1192,7 @@
     },
     {
      "problemNumber": 9,
-     "prompt": "Coin jar. A jar has 15 coins, all nickels (5 cents) and dimes (10 cents), worth $1.10 in all. How many nickels are there?",
+     "prompt": "Coin jar. A jar has 15 coins, all nickels (5 cents) and dimes (10 cents), worth \\$1.10 in all. How many nickels are there?",
      "options": [
       "6",
       "7",
@@ -1402,7 +1402,7 @@
     },
     {
      "problemNumber": 6,
-     "prompt": "Lily has $3 more than Max. Together they have $27. How many dollars does Lily have?",
+     "prompt": "Lily has \\$3 more than Max. Together they have \\$27. How many dollars does Lily have?",
      "options": [
       "16",
       "13",
@@ -1411,7 +1411,7 @@
       "14"
      ],
      "correctAnswer": "15",
-     "working": "Step 1: Set aside Lily's extra $3$ dollars. The remaining $27 - 3 = 24$ dollars split evenly, so Max has $24 \\div 2 = 12$ dollars. Step 2: Lily has $12 + 3 = 15$ dollars.",
+     "working": "Step 1: Set aside Lily's extra \\$3. The remaining $27 - 3 = 24$ dollars split evenly, so Max has $24 \\div 2 = 12$ dollars. Step 2: Lily has $12 + 3 = 15$ dollars.",
      "diagram": "",
      "workingDiagram": "",
      "topic": "Algebra: Sum and difference",
@@ -1499,7 +1499,7 @@
      "working": "Step 1: Every path uses 3 moves right and 3 moves down, for 6 moves in all. Step 2: Choose which 3 of the 6 moves are the rightward moves. Step 3: That gives $\\binom{6}{3} = 20$ paths.",
      "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20285%22%20width%3D%22100%25%22%20style%3D%22max-width%3A340px%22%20role%3D%22img%22%3E%3Cline%20x1%3D%2245%22%20y1%3D%2235%22%20x2%3D%2245%22%20y2%3D%22245%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2245%22%20y1%3D%2235%22%20x2%3D%22255%22%20y2%3D%2235%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22115%22%20y1%3D%2235%22%20x2%3D%22115%22%20y2%3D%22245%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2245%22%20y1%3D%22105%22%20x2%3D%22255%22%20y2%3D%22105%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22185%22%20y1%3D%2235%22%20x2%3D%22185%22%20y2%3D%22245%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2245%22%20y1%3D%22175%22%20x2%3D%22255%22%20y2%3D%22175%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22255%22%20y1%3D%2235%22%20x2%3D%22255%22%20y2%3D%22245%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2245%22%20y1%3D%22245%22%20x2%3D%22255%22%20y2%3D%22245%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2235%22%20r%3D%227%22%20fill%3D%22%23dc2626%22%2F%3E%3Ccircle%20cx%3D%22255%22%20cy%3D%22245%22%20r%3D%227%22%20fill%3D%22%2316a34a%22%2F%3E%3Ctext%20x%3D%2245%22%20y%3D%2220%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3Estart%3C%2Ftext%3E%3Ctext%20x%3D%22255%22%20y%3D%22272%22%20text-anchor%3D%22middle%22%20font-size%3D%2214%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3Efinish%3C%2Ftext%3E%3C%2Fsvg%3E",
      "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 305\" width=\"100%\" style=\"max-width:340px\" role=\"img\"><line x1=\"45\" y1=\"35\" x2=\"45\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"45\" y1=\"35\" x2=\"255\" y2=\"35\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"115\" y1=\"35\" x2=\"115\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"45\" y1=\"105\" x2=\"255\" y2=\"105\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"185\" y1=\"35\" x2=\"185\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"45\" y1=\"175\" x2=\"255\" y2=\"175\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"255\" y1=\"35\" x2=\"255\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><line x1=\"45\" y1=\"245\" x2=\"255\" y2=\"245\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><polyline points=\"45,35 115,35 185,35 185,105 255,105 255,175 255,245\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"4\"/><circle cx=\"45\" cy=\"35\" r=\"7\" fill=\"#dc2626\"/><circle cx=\"255\" cy=\"245\" r=\"7\" fill=\"#16a34a\"/><text x=\"45\" y=\"20\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">start</text><text x=\"255\" y=\"272\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">finish</text><text x=\"150\" y=\"292\" text-anchor=\"middle\" font-size=\"14\" font-family=\"sans-serif\" fill=\"#1e3a5f\">every path: 3 right and 3 down</text></svg>",
-     "topic": "Counting and Probability: Paths on a grid",
+     "topic": "Counting & Probability: Paths on a grid",
      "hint": "Count how many right moves and down moves every path must use."
     },
     {
@@ -1538,7 +1538,7 @@
     },
     {
      "problemNumber": 14,
-     "prompt": "One letter is picked at random from the 11 letters of MISSISSIPPI. The probability that it is an S or a P is m/n in lowest terms. Find m + n.",
+     "prompt": "One letter is picked at random from the 11 letters of MISSISSIPPI. The probability that it is an S or a P is $m/n$ in lowest terms. Find $m + n$.",
      "options": [
       "18",
       "17",
@@ -1550,7 +1550,7 @@
      "working": "Step 1: MISSISSIPPI has 4 copies of S and 2 copies of P, so 6 of the 11 letters work. Step 2: The probability is $\\frac{6}{11}$, already in lowest terms. Step 3: So $m + n = 6 + 11 = 17$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting and Probability: Probability from letter counts",
+     "topic": "Counting & Probability: Probability from letter counts",
      "hint": "Count how many of the 11 letters are S or P."
     },
     {
@@ -1567,7 +1567,7 @@
      "working": "Step 1: Fix the common digit total $s$. For $s$ from 1 to 9, the first two digits can make $s$ in $s$ ways and the last two in $s + 1$ ways, giving $s(s + 1)$ numbers. Step 2: For $s$ from 10 to 18, each pair can make $s$ in $19 - s$ ways, giving $(19 - s)²$ numbers. Step 3: Adding gives $330 + 285 = 615$ balanced numbers.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting and Probability: Counting by digit total",
+     "topic": "Counting & Probability: Counting by digit total",
      "hint": "Fix the common total of the first two digits and the last two digits."
     }
    ]
@@ -1607,7 +1607,7 @@
      "working": "Step 1: With $n$ guests, each guest shakes hands with $n - 1$ others, and each handshake is counted twice. Step 2: So the number of handshakes is $\\frac{n(n - 1)}{2}$. Step 3: Since $\\frac{8 \\times 7}{2} = 28$, there are 8 guests.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting and Probability: Counting pairs",
+     "topic": "Counting & Probability: Counting pairs",
      "hint": "Try a number of guests and count the pairs they form."
     },
     {
@@ -1629,7 +1629,7 @@
     },
     {
      "problemNumber": 4,
-     "prompt": "Three notebooks and two pens cost $13. One notebook costs $3. How many dollars does one pen cost?",
+     "prompt": "Three notebooks and two pens cost \\$13. One notebook costs \\$3. How many dollars does one pen cost?",
      "options": [
       "1",
       "3",
@@ -1799,7 +1799,7 @@
     },
     {
      "problemNumber": 14,
-     "prompt": "Three coins are flipped. The probability of getting at least one head and at least one tail is m/n in lowest terms. Find m + n.",
+     "prompt": "Three coins are flipped. The probability of getting at least one head and at least one tail is $m/n$ in lowest terms. Find $m + n$.",
      "options": [
       "9",
       "11",
@@ -1811,7 +1811,7 @@
      "working": "Step 1: Three coins have $2³ = 8$ equally likely outcomes. Step 2: Only all heads and all tails fail, so $8 - 2 = 6$ outcomes work. Step 3: The probability is $\\frac68 = \\frac34$, so $m + n = 3 + 4 = 7$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting and Probability: Coin flip outcomes",
+     "topic": "Counting & Probability: Coin flip outcomes",
      "hint": "Count the outcomes that fail the condition."
     },
     {
@@ -1828,7 +1828,7 @@
      "working": "Step 1: A multiple of 5 ends in 0 or 5. Step 2: Ending in 0, the first two digits add to 15, giving $690, 780, 870, 960$, which is 4 numbers. Step 3: Ending in 5, the first two digits add to 10, giving 9 numbers from 195 to 915. Step 4: The total is $4 + 9 = 13$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting and Probability: Counting by last digit",
+     "topic": "Counting & Probability: Counting by last digit",
      "hint": "Split into numbers ending in 0 and numbers ending in 5."
     }
    ]
@@ -1839,7 +1839,7 @@
    "problems": [
     {
      "problemNumber": 1,
-     "prompt": "A single scoop costs $1.50 and a double scoop costs $2.50. A class buys 12 doubles and 8 singles. How many dollars do they spend?",
+     "prompt": "A single scoop costs \\$1.50 and a double scoop costs \\$2.50. A class buys 12 doubles and 8 singles. How many dollars do they spend?",
      "options": [
       "44",
       "38",
@@ -1953,7 +1953,7 @@
      "working": "Step 1: The numbers are $5, 14, 23, 32, 41, 50$. Step 2: Each has digits adding to 5, and no other number up to 50 does. Step 3: There are 6 such numbers.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting and Probability: Counting by digit sum",
+     "topic": "Counting & Probability: Counting by digit sum",
      "hint": "List numbers whose tens digit and ones digit add to 5."
     },
     {
@@ -2055,7 +2055,7 @@
      "working": "Step 1: Choosing 3 books from 7, where order does not matter, gives $\\binom{7}{3}$ ways. Step 2: That is $\\frac{7 \\times 6 \\times 5}{3 \\times 2 \\times 1} = 35$ ways.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting and Probability: Choosing a group",
+     "topic": "Counting & Probability: Choosing a group",
      "hint": "The order in which the books are picked does not matter."
     },
     {
@@ -2117,7 +2117,7 @@
     },
     {
      "problemNumber": 2,
-     "prompt": "Pencils cost 35 cents each, or 3 for $1. What is the greatest number of pencils you can buy with $5?",
+     "prompt": "Pencils cost 35 cents each, or 3 for \\$1. What is the greatest number of pencils you can buy with \\$5?",
      "options": [
       "13",
       "12",
@@ -2126,7 +2126,7 @@
       "16"
      ],
      "correctAnswer": "15",
-     "working": "Step 1: Five packs of 3 pencils cost exactly $5 \\times 1 = 5$ dollars and give $5 \\times 3 = 15$ pencils. Step 2: Single pencils never help, since 3 singles cost $1.05, more than a pack. Step 3: Sixteen pencils would cost more than $5, so the greatest number is 15.",
+     "working": "Step 1: Five packs of 3 pencils cost exactly $5 \\times 1 = 5$ dollars and give $5 \\times 3 = 15$ pencils. Step 2: Single pencils never help, since 3 singles cost \\$1.05, more than a pack. Step 3: Sixteen pencils would cost more than \\$5, so the greatest number is 15.",
      "diagram": "",
      "workingDiagram": "",
      "topic": "Arithmetic: Best value packs",
@@ -2299,7 +2299,7 @@
      "working": "Step 1: If the hundreds digit is $a$, the other two digits must add to $a$, which can happen in $a + 1$ ways. Step 2: The hundreds digit runs from 1 to 9. Step 3: Adding the counts gives $2 + 3 + \\cdots + 10 = 54$ numbers.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting and Probability: Counting by hundreds digit",
+     "topic": "Counting & Probability: Counting by hundreds digit",
      "hint": "Fix the hundreds digit and count the pairs that add to it."
     },
     {
@@ -2321,7 +2321,7 @@
     },
     {
      "problemNumber": 14,
-     "prompt": "A bag has 4 red marbles and 4 green marbles. Two marbles are drawn at the same time. The probability of getting one of each color is m/n in lowest terms. Find m + n.",
+     "prompt": "A bag has 4 red marbles and 4 green marbles. Two marbles are drawn at the same time. The probability of getting one of each color is $m/n$ in lowest terms. Find $m + n$.",
      "options": [
       "9",
       "15",
@@ -2333,7 +2333,7 @@
      "working": "Step 1: There are $\\binom{8}{2} = 28$ pairs of marbles. Step 2: Pairs with one of each color number $4 \\times 4 = 16$. Step 3: The probability is $\\frac{16}{28} = \\frac47$, so $m + n = 4 + 7 = 11$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting and Probability: Drawing two marbles",
+     "topic": "Counting & Probability: Drawing two marbles",
      "hint": "Count all pairs, then count the pairs with one of each color."
     },
     {
@@ -2350,7 +2350,7 @@
      "working": "Step 1: The perfect squares up to 1000 are $1²$ through $31²$, which is 31 numbers. Step 2: The perfect cubes are $1³$ through $10³$, which is 10 numbers. Step 3: The numbers that are both are $1, 64, 729$, which is 3 numbers counted twice. Step 4: The total is $31 + 10 - 3 = 38$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting and Probability: Overlap of squares and cubes",
+     "topic": "Counting & Probability: Overlap of squares and cubes",
      "hint": "Count the squares and cubes, then fix the double counting."
     }
    ]
@@ -2395,7 +2395,7 @@
     },
     {
      "problemNumber": 3,
-     "prompt": "What is 99 × 99 + 99?",
+     "prompt": "What is $99 \\times 99 + 99$?",
      "options": [
       "9899",
       "9801",
@@ -2458,7 +2458,7 @@
      "working": "Step 1: The tens digit can be $2, 4, 6, 8$, which is 4 choices, since it cannot be 0. Step 2: The ones digit can be $0, 2, 4, 6, 8$, which is 5 choices. Step 3: There are $4 \\times 5 = 20$ such numbers.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting and Probability: Counting by digit choices",
+     "topic": "Counting & Probability: Counting by digit choices",
      "hint": "Count the choices for the tens digit and the ones digit separately."
     },
     {
@@ -2492,7 +2492,7 @@
      "working": "Step 1: The tickets with a ones digit of 8 are $8, 18, 28, 38, 48, 58, 68, 78$. Step 2: The only other ticket with a digit 8 is 80. Step 3: That makes $8 + 1 = 9$ tickets.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting and Probability: Counting numbers with a digit",
+     "topic": "Counting & Probability: Counting numbers with a digit",
      "hint": "List the tickets ending in 8, then check the eighties."
     },
     {
@@ -2582,7 +2582,7 @@
     },
     {
      "problemNumber": 14,
-     "prompt": "A whole number from 1 to 30 is chosen at random. The probability that it is prime is m/n in lowest terms. Find m + n.",
+     "prompt": "A whole number from 1 to 30 is chosen at random. The probability that it is prime is $m/n$ in lowest terms. Find $m + n$.",
      "options": [
       "13",
       "4",
@@ -2594,7 +2594,7 @@
      "working": "Step 1: The primes up to 30 are $2, 3, 5, 7, 11, 13, 17, 19, 23, 29$, which is 10 primes. Step 2: The probability is $\\frac{10}{30} = \\frac13$. Step 3: So $m + n = 1 + 3 = 4$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting and Probability: Probability of a prime",
+     "topic": "Counting & Probability: Probability of a prime",
      "hint": "List the primes from 1 to 30."
     },
     {
@@ -2611,7 +2611,7 @@
      "working": "Step 1: The last digit must be odd, and the first two digits are smaller digits chosen from 1 upward. Step 2: Last digit 3 gives $\\binom{2}{2} = 1$ way, last digit 5 gives $\\binom{4}{2} = 6$ ways, last digit 7 gives $\\binom{6}{2} = 15$ ways, and last digit 9 gives $\\binom{8}{2} = 28$ ways. Step 3: The total is $1 + 6 + 15 + 28 = 50$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting and Probability: Increasing digits",
+     "topic": "Counting & Probability: Increasing digits",
      "hint": "Fix the last digit, then choose the two smaller digits before it."
     }
    ]
