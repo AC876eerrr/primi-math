@@ -242,19 +242,19 @@
         },
         {
           "problemNumber": 15,
-          "prompt": "Ten knights sit in a circle. Each knight is either a truth-teller or a liar, and every knight says, \"Both of my neighbors are liars.\" What is the largest possible number of truth-tellers?",
+          "prompt": "Ten islanders stand in a circle. Each islander is either a knight, who always tells the truth, or a liar, who always lies. Every islander says, \"Both of my neighbors are liars.\" What is the sum of all possible numbers of knights?",
           "options": [
             "4",
-            "6",
             "5",
+            "9",
             "8",
             "10"
           ],
-          "correctAnswer": "5",
-          "working": "A truth-teller's neighbors are liars, so no two truth-tellers can be adjacent. On a circle of 10 that allows at most 5. Alternating truth-teller and liar works: each truth-teller has liar neighbors, and each liar falsely claims both neighbors are liars. So the maximum is 5.",
+          "correctAnswer": "9",
+          "working": "A knight has two liar neighbors, so no two knights are adjacent. Every liar has at least one knight neighbor, since a liar cannot truthfully have two liar neighbors. Five knights works by alternating knight and liar around the circle. Four knights also works, for example with knights in spots 1, 4, 7, and 9: each knight has two liar neighbors, and every liar has a knight neighbor. No other number is possible, because the gaps of liars between consecutive knights are each 1 or 2, and those gaps plus the knights total 10. The possible numbers are 4 and 5, so their sum is $4+5=9$.",
           "diagram": "",
           "topic": "Logic: Truth-tellers and liars",
-          "hint": "Can two truth-tellers sit next to each other?"
+          "hint": "Try alternating, then try one place with two liars in a row."
         }
       ]
     }

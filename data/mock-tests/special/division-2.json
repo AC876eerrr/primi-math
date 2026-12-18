@@ -46,19 +46,19 @@
         },
         {
           "problemNumber": 3,
-          "prompt": "A regular octahedron has faces numbered 1 through 8 so opposite faces sum to 9. A beetle sits on the face numbered 1 and moves to a uniformly random adjacent face. The probability it lands on a prime-numbered face is $\\frac{m}{n}$ in lowest terms. What is $m+n$?",
+          "prompt": "A beetle sits on the top vertex of a regular octahedron, which has a top vertex, a bottom vertex, and four vertices around the middle. Each minute, the beetle moves along an edge to a neighboring vertex, choosing equally likely among the neighbors. What is the expected number of minutes until it first reaches the bottom vertex?",
           "options": [
-            "7",
-            "5",
             "6",
+            "5",
+            "7",
             "8",
             "9"
           ],
-          "correctAnswer": "7",
-          "working": "The four faces adjacent to 1 are 2, 3, 6, and 7, since 8 is opposite 1. Three of these, 2, 3, and 7, are prime. The probability is $\\frac34$, so $m+n=3+4=7$.",
+          "correctAnswer": "6",
+          "working": "Let $T$ be the expected remaining minutes from the top vertex and $M$ the expected remaining minutes from a middle vertex. From the top, every move goes to a middle vertex, so $T=1+M$. From a middle vertex, the beetle has 4 neighbors: the top, the bottom, and 2 other middle vertices. So $M=1+\\frac{T}{4}+\\frac{M}{2}$, since reaching the bottom takes 0 more minutes. Solving gives $M=5$ and $T=6$. The expected number of minutes is 6.",
           "diagram": "",
-          "topic": "Counting and Probability: Probability on a solid",
-          "hint": "Which faces touch the face numbered 1?"
+          "topic": "Counting and Probability: Expected value",
+          "hint": "Set up equations for the expected time from the top and from a middle vertex."
         },
         {
           "problemNumber": 4,
