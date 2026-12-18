@@ -954,6 +954,7 @@ async function main() {
     ['privacy', '/privacy.html'],
     ['prizes', '/prizes.html'],
     ['problem-of-the-week', '/problem-of-the-week.html'],
+    ['trick-of-the-week', '/trick-of-the-week.html'],
     ['register', '/register.html'],
     ['report-success', '/report-success.html'],
     ['reset-password', '/reset-password.html'],
@@ -2702,6 +2703,102 @@ async function main() {
       }
       const potw = await db.getUserPotwXp(req.user.username);
       res.json({ ok: true, correct, xpEarned, totalXp: potw.totalXp, solution: problem.solution });
+    })
+  );
+
+
+  // ---------- Trick of the Week (Dec 17, 2026) ----------
+  // A new trick every Saturday at 10:00 AM CT, starting Jan 2, 2027.
+  // Anderson chooses each trick. Practice is 10 short answer problems,
+  // numerical answers only. Eight or more correct earns 10 XP, once
+  // per week per account. Answers stay server side until submission.
+  const TRICKS = [
+    {
+      weekStart: '2027-01-02',
+      title: 'Add to 10 Ones Digit',
+      intro: 'Build math speed and number sense for Primi Math and other timed competitions like AMC.',
+      when: 'Use this when multiplying two two-digit numbers whose ones digits add to 10 and whose tens digits are the same.',
+      steps: [
+        'Multiply the ones digits. This is the last two digits of the answer. If the result is a single digit number, include a zero place holder for the tens digit.',
+        'Add 1 to one of the tens digits, and multiply the new number by the other tens digit. The result is the first or the first two digits of the answer.',
+      ],
+      examples: [
+        { problem: '34 × 36', work: ['4 × 6 = 24', '3 × (3 + 1) = 12'], answer: 1224 },
+        { problem: '71 × 79', work: ['1 × 9 = 09', '7 × (7 + 1) = 56'], answer: 5609 },
+      ],
+      problems: [
+        { prompt: '23 × 27', answer: 621 },
+        { prompt: '42 × 48', answer: 2016 },
+        { prompt: '56 × 54', answer: 3024 },
+        { prompt: '61 × 69', answer: 4209 },
+        { prompt: '73 × 77', answer: 5621 },
+        { prompt: '84 × 86', answer: 7224 },
+        { prompt: '95 × 95', answer: 9025 },
+        { prompt: '18 × 12', answer: 216 },
+        { prompt: '37 × 33', answer: 1221 },
+        { prompt: '49 × 41', answer: 2009 },
+      ],
+    },
+  ];
+  function currentTrick(now) {
+    const at = now instanceof Date ? now : new Date();
+    const available = TRICKS.filter((t) => TEST_SITE_MODE || at >= schedule.chicagoWallToDate(t.weekStart, 10, 0));
+    return available.length ? available[available.length - 1] : null;
+  }
+  app.get(
+    '/api/trick-of-the-week',
+    ah(async (req, res) => {
+      const trick = currentTrick();
+      const user = await currentUser(req);
+      if (!trick) {
+        return res.json({ ok: true, started: false, startsAt: schedule.chicagoWallToDate(TRICKS[0].weekStart, 10, 0).toISOString(), title: TRICKS[0].title });
+      }
+      const out = {
+        ok: true, started: true, weekStart: trick.weekStart, title: trick.title,
+        intro: trick.intro, when: trick.when, steps: trick.steps, examples: trick.examples,
+        problems: trick.problems.map((q) => ({ prompt: q.prompt })),
+        signedIn: Boolean(user),
+      };
+      if (user) {
+        out.totalXp = (await db.getUserPotwXp(user.username)).totalXp;
+        const sub = await db.getTrickSubmission(user.username, trick.weekStart);
+        if (sub) {
+          out.alreadyAnswered = true;
+          out.myAnswers = JSON.parse(sub.answers_json);
+          out.correctCount = sub.correct_count;
+          out.xpEarned = sub.xp_earned;
+          out.answers = trick.problems.map((q) => q.answer);
+        }
+      }
+      return res.json(out);
+    })
+  );
+  app.post(
+    '/api/trick-of-the-week/submit',
+    requireLogin,
+    ah(async (req, res) => {
+      const trick = currentTrick();
+      if (!trick) return fail(res, 404, 'Trick of the Week starts Saturday, January 2, 2027 at 10:00 AM CT.');
+      const raw = req.body && req.body.answers;
+      if (!Array.isArray(raw) || raw.length !== 10) return fail(res, 400, 'Answer all 10 problems. Numerical answers only.');
+      const answers = raw.map((a) => String(a == null ? '' : a).trim());
+      if (answers.some((a) => !/^-?\d+$/.test(a))) return fail(res, 400, 'Numerical answers only. Use digits, with no commas or units.');
+      const existing = await db.getTrickSubmission(req.user.username, trick.weekStart);
+      if (existing) {
+        return res.status(409).json({ ok: false, error: 'already-answered', correctCount: existing.correct_count, xpEarned: existing.xp_earned, answers: trick.problems.map((q) => q.answer) });
+      }
+      const numeric = answers.map(Number);
+      const correctCount = numeric.filter((a, i) => a === trick.problems[i].answer).length;
+      const xpEarned = correctCount >= 8 ? 10 : 0;
+      try {
+        await db.insertTrickSubmission(req.user.username, trick.weekStart, numeric, correctCount, xpEarned);
+      } catch (e) {
+        const again = await db.getTrickSubmission(req.user.username, trick.weekStart);
+        if (again) return res.status(409).json({ ok: false, error: 'already-answered', correctCount: again.correct_count, xpEarned: again.xp_earned, answers: trick.problems.map((q) => q.answer) });
+        throw e;
+      }
+      const totalXp = (await db.getUserPotwXp(req.user.username)).totalXp;
+      return res.json({ ok: true, correctCount, xpEarned, totalXp, answers: trick.problems.map((q) => q.answer) });
     })
   );
 

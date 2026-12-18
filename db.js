@@ -397,6 +397,19 @@ const SCHEMA = [
     submitted_at TEXT NOT NULL DEFAULT (datetime('now')),
     UNIQUE(username, problem_id)
   )`,
+  // ---- Trick of the Week (Dec 17, 2026) ----
+  // One submission per student per trick week. XP is 10 when at
+  // least 8 of 10 numerical answers are correct, counted in total XP.
+  `CREATE TABLE IF NOT EXISTS trick_submissions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL,
+    week_start TEXT NOT NULL,
+    answers_json TEXT NOT NULL,
+    correct_count INTEGER NOT NULL DEFAULT 0,
+    xp_earned INTEGER NOT NULL DEFAULT 0,
+    submitted_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(username, week_start)
+  )`,
   // ---- integrity flags (Dec 9, 2026: manual review, no auto-disqualify) ----
   // A tab switch or focus loss no longer disqualifies automatically.
   // Each event stays pending until the organizer upholds or dismisses
@@ -1343,6 +1356,7 @@ async function deleteUserAccount(userId) {
     { sql: 'DELETE FROM report_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
     { sql: 'DELETE FROM shop_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
     { sql: 'DELETE FROM potw_submissions WHERE username = ?', args: [user.username] },
+    { sql: 'DELETE FROM trick_submissions WHERE username = ?', args: [user.username] },
     { sql: 'DELETE FROM email_tokens WHERE user_id = ?', args: [userId] },
     { sql: 'DELETE FROM contest_entries WHERE user_id = ?', args: [userId] },
     { sql: 'DELETE FROM users WHERE id = ?', args: [userId] },
@@ -2222,10 +2236,24 @@ async function getUserPotwXp(username) {
     'SELECT COALESCE(SUM(xp_earned), 0) AS totalXp, COALESCE(SUM(correct), 0) AS problemsCorrect FROM potw_submissions WHERE username = ?',
     [username]
   );
+  const trick = await getOne(
+    'SELECT COALESCE(SUM(xp_earned), 0) AS trickXp FROM trick_submissions WHERE username = ?',
+    [username]
+  );
   return {
-    totalXp: Number((row && row.totalXp) || 0),
+    totalXp: Number((row && row.totalXp) || 0) + Number((trick && trick.trickXp) || 0),
     problemsCorrect: Number((row && row.problemsCorrect) || 0),
   };
+}
+async function getTrickSubmission(username, weekStart) {
+  return (await getOne('SELECT * FROM trick_submissions WHERE username = ? AND week_start = ?', [username, weekStart])) || null;
+}
+async function insertTrickSubmission(username, weekStart, answers, correctCount, xpEarned) {
+  const info = await run(
+    'INSERT INTO trick_submissions (username, week_start, answers_json, correct_count, xp_earned) VALUES (?, ?, ?, ?, ?)',
+    [username, weekStart, JSON.stringify(answers), correctCount, xpEarned]
+  );
+  return getOne('SELECT * FROM trick_submissions WHERE id = ?', [Number(info.lastInsertRowid)]);
 }
 
 // ---- XP accounting (Dec 9, 2026) ----
@@ -2802,6 +2830,8 @@ module.exports = {
   insertPotwSubmission,
   getPotwSubmission,
   getUserPotwXp,
+  getTrickSubmission,
+  insertTrickSubmission,
   getXpProfile,
   spendXp,
   unlockThemeForUser,
