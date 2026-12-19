@@ -1049,6 +1049,27 @@ async function ensureReady() {
     } catch (e) {
       console.error('POTW Week 2-5 seed text update skipped (site still boots):', e.message);
     }
+    // Test site only (Anderson, Dec 18, 2026): Problem of the Week
+    // must never be gone for a test guest. The one-time migration
+    // above is marker-guarded, so if the test database marker was
+    // set while rows were missing (or rows were removed while
+    // testing), nothing would ever re-add them. On the test site,
+    // re-insert any missing Week 2-5 seed rows on every boot.
+    // INSERT OR IGNORE preserves existing rows and organizer edits.
+    // Live is untouched: a week Anderson removes there stays removed.
+    if (process.env.TEST_SITE_MODE === '1') {
+      try {
+        const seedProblems = [2, 3, 4, 5].flatMap(
+          (week) => require('./scripts/seed-potw-week-' + week).PROBLEMS
+        );
+        await batch(seedProblems.map((p) => ({
+          sql: 'INSERT OR IGNORE INTO potw_problems (week_start, division, title, image, prompt, options_json, correct_answer, solution) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+          args: [p.weekStart, p.division, p.title || '', p.image || '', p.prompt, JSON.stringify(p.options), p.correctAnswer, p.solution],
+        })));
+      } catch (e) {
+        console.error('Test-site POTW reseed skipped (site still boots):', e.message);
+      }
+    }
     // --- Dec 3, 2026 migration: legacy 2026-11 mock catalog for pre-publish attempts ---
     // The Dec 2 live publish (Dec 2, 10:21 PM CST) replaced the December
     // mock catalog with a much harder rewrite, but the versioning
@@ -2654,6 +2675,17 @@ async function getPotwProblemsForWeek(weekStart) {
     [weekStart]
   );
 }
+// Latest seeded POTW week on or before the given Monday. The test
+// site uses this as a fallback so Problem of the Week never looks
+// gone there just because the current week has no rows in the test
+// database yet (Anderson, Dec 18, 2026). Live never falls back.
+async function getLatestPotwWeekStart(onOrBefore) {
+  const row = await getOne(
+    'SELECT MAX(week_start) AS week_start FROM potw_problems WHERE week_start <= ?',
+    [onOrBefore]
+  );
+  return (row && row.week_start) || null;
+}
 // Insert one division problem for a week (staging seed script use).
 // INSERT OR IGNORE on UNIQUE (week_start, division): re-running the
 // seed changes nothing. image is the diagram path ('' when text only).
@@ -3327,6 +3359,7 @@ module.exports = {
   logCheatEvent,
   getPotwProblemForWeek,
   getPotwProblemsForWeek,
+  getLatestPotwWeekStart,
   insertPotwProblem,
   getPotwProblemById,
   insertPotwSubmission,
