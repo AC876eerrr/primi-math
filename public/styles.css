@@ -1926,11 +1926,9 @@ html[data-theme="light"] .snow-globe-dome{background:radial-gradient(circle at 3
 .snow-globe-prime{position:absolute;right:27px;bottom:39px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;font-family:"Bricolage Grotesque",sans-serif;font-size:24px;font-weight:900;color:#3A2600;background:radial-gradient(circle at 34% 28%,#FFF3C4,#FFD166 58%,#F59E0B);box-shadow:0 0 18px rgba(255,209,102,.72)}
 .snow-globe-ground{position:absolute;left:-8%;right:-8%;bottom:-24px;height:58px;border-radius:50%;background:radial-gradient(ellipse at 50% 0,#FFFFFF,#DFF3FF 62%,#BFE3F5);box-shadow:0 -3px 14px rgba(255,255,255,.55)}
 .snow-globe-glass{position:absolute;left:20px;top:15px;width:48px;height:82px;border-radius:50%;transform:rotate(24deg);background:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,255,255,.05));filter:blur(1px);pointer-events:none}
-.snow-globe-snow{position:absolute;color:#fff;line-height:1;opacity:.92;text-shadow:0 0 7px rgba(190,230,255,.95);pointer-events:none;z-index:3}
-.christmas-snow-globe.shaking .snow-globe-dome{animation:snowGlobeShake .55s ease-in-out 2}
-.christmas-snow-globe.shaking .snow-globe-snow{animation:snowGlobeSwirl 1.75s ease-out both}
-@keyframes snowGlobeShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3.2deg) translateX(-3px)}70%{transform:rotate(3.2deg) translateX(3px)}}
-@keyframes snowGlobeSwirl{0%{transform:translate(0,0) rotate(0);opacity:1}38%{transform:translate(var(--swirl-x),var(--swirl-y)) rotate(var(--swirl-r));opacity:1}100%{transform:translate(calc(var(--swirl-x) * .25),18px) rotate(calc(var(--swirl-r) * .4));opacity:.92}}
+.snow-globe-snow{position:absolute;left:0;top:0;color:#fff;line-height:1;text-shadow:0 0 7px rgba(190,230,255,.95),0 1px 2px rgba(20,70,110,.35);pointer-events:none;z-index:3;will-change:transform}
+.christmas-snow-globe.shaking .snow-globe-dome{animation:snowGlobeShake .58s ease-in-out 1}
+@keyframes snowGlobeShake{0%,100%{transform:rotate(0)}25%{transform:rotate(calc(var(--globe-shake-deg,3deg) * -1)) translateX(-3px)}70%{transform:rotate(var(--globe-shake-deg,3deg)) translateX(3px)}}
 .snow-globe-base{display:grid;place-items:center;width:150px;height:38px;margin:-13px auto 0;position:relative;z-index:2;color:#FFF3C4;font-weight:900;letter-spacing:.02em;
   background:linear-gradient(180deg,#B91C1C,#7F1D1D);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);box-shadow:0 12px 24px rgba(0,0,0,.28)}
 .snow-globe-base span{transform:translateY(3px)}
