@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Primi Math Trick of the Week</title>
-<meta name="description" content="A new Primi Math number sense trick every Saturday at 10:00 AM CT. Ten short answer practice problems in 90 seconds, numerical answers only, with 10 sets to try. Get 8 or more right to earn 5 XP once a week.">
+<meta name="description" content="A new Primi Math number sense trick every Saturday at 10:00 AM CT. Ten short answer practice problems in 90 seconds, numerical answers only, with 10 sets to try. Set 1 is free with no sign up. Sets 2 to 10 are free with sign up. Get 8 or more right to earn 5 XP once a week.">
 <link rel="canonical" href="https://primimath.com/trick-of-the-week.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Primi Math">
@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="Build math speed and number sense for Primi Math and other timed competitions like AMC.">
 <meta name="twitter:image" content="https://primimath.com/flyer.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Primi Math","url":"https://primimath.com/trick-of-the-week.html","description":"A new Primi Math number sense trick every Saturday at 10:00 AM CT. Ten short answer practice problems in 90 seconds, numerical answers only, with 10 sets to try. Get 8 or more right to earn 5 XP once a week."}
+{"@context":"https://schema.org","@type":"WebSite","name":"Primi Math","url":"https://primimath.com/trick-of-the-week.html","description":"A new Primi Math number sense trick every Saturday at 10:00 AM CT. Ten short answer practice problems in 90 seconds, numerical answers only, with 10 sets to try. Set 1 is free with no sign up. Sets 2 to 10 are free with sign up. Get 8 or more right to earn 5 XP once a week."}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +31,8 @@
 .trick-set-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}
 .trick-set-btn{min-height:56px;border-radius:14px;border:2px solid var(--border);background:var(--panel-2);color:var(--text);font-size:1.15rem;font-weight:800;cursor:pointer}
 .trick-set-btn.selected{border-color:var(--lime);background:var(--lime-tint-2);color:var(--lime-tint-text)}
+.trick-set-btn.locked{opacity:.72;border-style:dashed}
+.trick-set-btn small{display:block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
 .trick-big-btn{width:100%;min-height:64px;font-size:1.25rem;border-radius:16px}
 .trick-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .trick-progress-label{font-size:1.1rem;font-weight:800}
@@ -178,7 +180,7 @@ body.test-focus-mode #trick-of-the-week{padding-top:18px}
         <div class="sec-head"><h2 class="sec-title">Trick of the Week</h2></div>
         <div class="sec-body">
           <p class="sec-sub">A new trick every Saturday at 10:00 AM CT, starting Saturday, January 2, 2027. Build math speed and number sense for Primi Math and other timed competitions like AMC.</p>
-          <div class="trick-rules" aria-label="Practice rules"><div class="trick-rule">10 problems<small>short answer, one at a time</small></div><div class="trick-rule">90 seconds<small>full screen, stay on this page</small></div><div class="trick-rule">Numbers only<small>no commas or units</small></div><div class="trick-rule">8+ right = 5 XP<small>once per week, 10 sets to try</small></div></div>
+          <div class="trick-rules" aria-label="Practice rules"><div class="trick-rule">10 problems<small>short answer, one at a time</small></div><div class="trick-rule">90 seconds<small>full screen, stay on this page</small></div><div class="trick-rule">Numbers only<small>no commas or units</small></div><div class="trick-rule">8+ right = 5 XP<small>once per week, Set 1 no sign up</small></div></div>
           <div id="trick-content"><p class="muted">Loading this week&rsquo;s trick…</p></div>
         </div>
       </div>
@@ -248,8 +250,10 @@ body.test-focus-mode #trick-of-the-week{padding-top:18px}
     showPicker(d,0);
   }
 
+  function canPlaySet(d,i){return i===0||!!d.canPlayAllSets||!!d.signedIn||!!d.testSiteMode;}
   function xpLine(d){
-    if(!d.signedIn)return 'Sign in through the <a href="/portal.html">Testing portal</a> to earn XP. You can still practice here.';
+    if(d.testSiteMode)return 'Test site: all 10 sets are open. No sign up, registration, or sign in needed.';
+    if(!d.signedIn)return '<strong>Set 1 is free with no sign up.</strong> Sets 2 to 10 are free with sign up, and signing in lets you earn XP. <a href="/register.html">Sign up free</a> or <a href="/portal.html">sign in</a>.';
     if(d.xpEarnedThisWeek>0)return 'You already earned your 5 XP for this trick. Practice sets are still open, just for fun and speed.';
     return 'Get 8 or more right in one set to earn 5 XP. If this set is tough, try another set. You can earn the XP on any try.';
   }
@@ -261,24 +265,25 @@ body.test-focus-mode #trick-of-the-week{padding-top:18px}
     var h='<h3>Practice: pick a set</h3>';
     h+='<p><strong>10 problems, 90 seconds, one problem at a time.</strong> Short answer. Numerical answers only.</p>';
     h+='<p>The set opens in <strong>full screen</strong> with the timer pinned at the top. Stay in full screen and on this page until you finish: exiting full screen, switching tab or app, or leaving the page shows a warning, and the timer keeps running.</p>';
-    h+='<p>There are '+esc(d.setCount)+' different sets for this trick. Try one, then try another whenever you like. There is no limit on practice tries.</p>';
+    h+='<p>There are '+esc(d.setCount)+' different sets for this trick. '+(d.testSiteMode?'All sets are open on this test site.':'Set 1 needs no sign up. Sets 2 to 10 need a free account.')+' There is no limit on practice tries in the sets you can open.</p>';
     if(d.signedIn&&d.attempts>0)h+='<p class="muted">Your tries so far: '+esc(d.attempts)+'. Best score: '+esc(d.bestCorrect)+' out of 10.</p>';
     h+='<p>'+xpLine(d)+'</p>';
     h+='<div class="trick-set-grid" role="group" aria-label="Choose a practice set">';
     for(var i=0;i<d.setCount;i++){
-      h+='<button type="button" class="trick-set-btn'+(i===state.selected?' selected':'')+'" data-set="'+i+'" aria-pressed="'+(i===state.selected)+'">Set '+(i+1)+'</button>';
+      var locked=!canPlaySet(d,i);h+='<button type="button" class="trick-set-btn'+(i===state.selected?' selected':'')+(locked?' locked':'')+'" data-set="'+i+'" aria-pressed="'+(i===state.selected)+'" aria-label="Set '+(i+1)+(locked?', sign up needed':'')+'">Set '+(i+1)+(locked?'<small>Sign up</small>':(i===0&&!d.signedIn&&!d.testSiteMode?'<small>No sign up</small>':''))+'</button>';
     }
     h+='</div>';
-    h+='<button type="button" class="btn trick-big-btn" id="trick-start">Start Set '+(state.selected+1)+' ▶</button>';
+    var selectedLocked=!canPlaySet(d,state.selected);h+=selectedLocked?'<a class="btn trick-big-btn" id="trick-start" href="/register.html" style="display:grid;place-items:center;text-decoration:none">Sign up free, then sign in to unlock Set '+(state.selected+1)+'</a><p style="text-align:center">Already have an account? <a href="/portal.html">Sign in</a>.</p>':'<button type="button" class="btn trick-big-btn" id="trick-start">Start Set '+(state.selected+1)+' ▶</button>';
     h+='<p class="form-error" id="trick-error" role="alert"></p>';
     el.innerHTML=h;
     el.querySelectorAll('.trick-set-btn').forEach(function(btn){
       btn.addEventListener('click',function(){showPicker(d,Number(btn.getAttribute('data-set')));});
     });
-    document.getElementById('trick-start').addEventListener('click',function(){startSet(d,state.selected);});
+    if(canPlaySet(d,state.selected))document.getElementById('trick-start').addEventListener('click',function(){startSet(d,state.selected);});
   }
 
   function startSet(d,setIndex){
+    if(!canPlaySet(d,setIndex)){showPicker(d,setIndex);return;}
     if(fs()){fs().setTrickSubmitted(false);fs().prime('trick');}
     var btn=document.getElementById('trick-start');
     if(btn){btn.disabled=true;btn.textContent='Getting your set ready…';}
@@ -400,7 +405,7 @@ body.test-focus-mode #trick-of-the-week{padding-top:18px}
     h+=exitNoteHtml();
     if(r.xpEarned>0)h+='<p class="notice lime">You earned <strong>5 XP</strong> for this trick. Nice work.</p>';
     else if(r.xpAlreadyEarned)h+='<p>You already earned your 5 XP for this trick, so this try was practice. Practice still makes you faster.</p>';
-    else if(!d.signedIn)h+='<p>Sign in through the <a href="/portal.html">Testing portal</a> if you want to earn XP next time.</p>';
+    else if(!d.signedIn)h+='<p><strong>Set 1 was free with no sign up.</strong> <a href="/register.html">Sign up free</a> to unlock Sets 2 to 10 and earn XP, or <a href="/portal.html">sign in</a> if you already have an account.</p>';
     else if(r.correctCount<8)h+='<p>Eight or more right earns 5 XP, and you can try again with a fresh set. Every try gets you closer.</p>';
     h+='<ol class="trick-review">';
     state.problems.forEach(function(q,i){
@@ -411,13 +416,13 @@ body.test-focus-mode #trick-of-the-week{padding-top:18px}
     h+='</ol>';
     var nextSet=(r.setIndex+1)%d.setCount;
     h+='<div class="trick-result-actions">';
-    h+='<button type="button" class="btn trick-big-btn" id="trick-next-set">Try Set '+(nextSet+1)+' with fresh problems →</button>';
+    h+=canPlaySet(d,nextSet)?'<button type="button" class="btn trick-big-btn" id="trick-next-set">Try Set '+(nextSet+1)+' with fresh problems →</button>':'<a class="btn trick-big-btn" id="trick-next-set" href="/register.html" style="display:grid;place-items:center;text-decoration:none">Sign up free, then sign in to unlock Set '+(nextSet+1)+'</a>';
     h+='<button type="button" class="btn ghost trick-big-btn" id="trick-same-set">Try Set '+(r.setIndex+1)+' again</button>';
-    h+='<button type="button" class="btn ghost trick-big-btn" id="trick-pick">Pick any set</button>';
+    h+='<button type="button" class="btn ghost trick-big-btn" id="trick-pick">'+(d.canPlayAllSets||d.signedIn||d.testSiteMode?'Pick any set':'See all sets')+'</button>';
     h+='</div>';
     el.innerHTML=h;
     if(window.PrimiMathFormat)window.PrimiMathFormat.renderMathIn(el);
-    document.getElementById('trick-next-set').addEventListener('click',function(){startSet(d,nextSet);});
+    if(canPlaySet(d,nextSet))document.getElementById('trick-next-set').addEventListener('click',function(){startSet(d,nextSet);});
     document.getElementById('trick-same-set').addEventListener('click',function(){startSet(d,r.setIndex);});
     document.getElementById('trick-pick').addEventListener('click',function(){showPicker(d,nextSet);});
     wireExitNote();

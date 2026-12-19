@@ -516,6 +516,8 @@ function testSiteHtml(html) {
     // Trick of the Week is published early on the test site only.
     // Live keeps the Saturday, January 2, 2027 start.
     [/A new trick every Saturday at 10:00 AM CT, starting Saturday, January 2, 2027\./g, 'Test site: Trick of the Week is open now. Play all 10 practice sets anytime.'],
+    [/Set 1 is free with no sign up\. Sets 2 to 10 are free with sign up\./g, 'Test site: all 10 sets are open. No sign up, registration, or sign in needed.'],
+    [/with 10 different sets to try again\. Test site: all 10 sets are open\. No sign up, registration, or sign in needed\. Numerical answers only\./g, 'with 10 different sets to try again, all open on this test site with no sign up needed. Numerical answers only.'],
   ];
   for (const [pattern, replacement] of replacements) out = out.replace(pattern, replacement);
   if (!/<body\b/i.test(out)) return out;
@@ -3001,7 +3003,10 @@ async function main() {
   // Anderson chooses each trick. Practice is 10 short answer problems,
   // numerical answers only, in 90 seconds, one problem at a time.
   // There are 10 different sets for the same trick so students can
-  // try again with fresh problems. Practice retries are unlimited.
+  // try again with fresh problems. Set 1 needs no sign up; Sets 2-10
+  // need a signed-in account (Anderson, Dec 18, 2026). The test site
+  // guest counts as signed in, so every set stays open there.
+  // Practice retries are unlimited within the sets a student can open.
   // Eight or more correct earns 5 XP, but only once per week per
   // account: the XP claim row is written the first time a student
   // reaches 8, so retrying helps learning without XP farming.
@@ -3113,6 +3118,23 @@ async function main() {
     const available = TRICKS.filter((t) => TEST_SITE_MODE || at >= schedule.chicagoWallToDate(t.weekStart, 10, 0));
     return available.length ? available[available.length - 1] : null;
   }
+  async function trickUser(req) {
+    let user = await currentUser(req);
+    if (TEST_SITE_MODE && !user) user = await ensureTestGuest(req, req.session.testGuestDivision || 'division-2');
+    return user;
+  }
+  function trickCanPlayAllSets(user) {
+    return TEST_SITE_MODE || Boolean(user);
+  }
+  function trickSignupRequired(res, setIndex) {
+    return res.status(401).json({
+      ok: false,
+      code: 'TRICK_SIGNUP_REQUIRED',
+      error: 'Set 1 is free with no sign up. Sign up free, or sign in, to play Set ' + (setIndex + 1) + ' and the rest of the sets.',
+      registerUrl: '/register.html',
+      loginUrl: '/portal.html',
+    });
+  }
   function trickEncouragement(correctCount) {
     if (correctCount >= 10) return 'Perfect set. You really own this trick.';
     if (correctCount >= 8) return 'Great work. That speed is exactly what this trick is for.';
@@ -3125,9 +3147,9 @@ async function main() {
     '/api/trick-of-the-week',
     ah(async (req, res) => {
       const trick = currentTrick();
-      const user = await currentUser(req);
+      const user = await trickUser(req);
       if (!trick) {
-        return res.json({ ok: true, started: false, startsAt: schedule.chicagoWallToDate(TRICKS[0].weekStart, 10, 0).toISOString(), title: TRICKS[0].title });
+        return res.json({ ok: true, started: false, startsAt: schedule.chicagoWallToDate(TRICKS[0].weekStart, 10, 0).toISOString(), title: TRICKS[0].title, freeSetCount: 1, canPlayAllSets: trickCanPlayAllSets(user), signedIn: Boolean(user), testSiteMode: TEST_SITE_MODE });
       }
       const out = {
         ok: true, started: true, weekStart: trick.weekStart, title: trick.title,
@@ -3136,6 +3158,8 @@ async function main() {
         timeLimitSeconds: TRICK_TIME_LIMIT_SECONDS,
         signedIn: Boolean(user),
         testSiteMode: TEST_SITE_MODE,
+        freeSetCount: 1,
+        canPlayAllSets: trickCanPlayAllSets(user),
       };
       if (user) {
         out.totalXp = (await db.getUserPotwXp(user.username)).totalXp;
@@ -3157,7 +3181,8 @@ async function main() {
       if (!Number.isInteger(setIndex) || setIndex < 0 || setIndex >= trick.sets.length) {
         return fail(res, 400, 'Pick a practice set from 1 to ' + trick.sets.length + '.');
       }
-      const user = await currentUser(req);
+      const user = await trickUser(req);
+      if (setIndex >= 1 && !trickCanPlayAllSets(user)) return trickSignupRequired(res, setIndex);
       const attemptId = crypto.randomUUID();
       const startedAtMs = Date.now();
       await db.createTrickAttempt(attemptId, user ? user.username : '', trick.weekStart, setIndex, startedAtMs);
@@ -3169,6 +3194,7 @@ async function main() {
         timeLimitSeconds: TRICK_TIME_LIMIT_SECONDS,
         problems: trick.sets[setIndex].map((q) => ({ prompt: q.prompt })),
         signedIn: Boolean(user),
+        canPlayAllSets: trickCanPlayAllSets(user),
       });
     })
   );
@@ -3185,10 +3211,13 @@ async function main() {
       if (attempt.submitted_at_ms) {
         return fail(res, 409, 'That set was already submitted. Try a fresh set.');
       }
-      const user = await currentUser(req);
+      const user = await trickUser(req);
       const username = user ? user.username : '';
       if ((attempt.username || '') !== username) {
         return fail(res, 403, 'That practice set belongs to a different sign in. Start a fresh set.');
+      }
+      if (Number(attempt.set_index) >= 1 && !trickCanPlayAllSets(user)) {
+        return trickSignupRequired(res, Number(attempt.set_index));
       }
       const set = trick.sets[Number(attempt.set_index)] || trick.sets[0];
       const raw = req.body && req.body.answers;
