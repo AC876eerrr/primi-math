@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<script src="/theme-init.js?v=20261219-holiday5"></script>
+<script src="/theme-init.js?v=20261219-scoring1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Primi Math Contest</title>
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261219-holiday5">
+<link rel="stylesheet" href="/styles.css?v=20261219-scoring1">
 </head>
 <body data-page="contest">
 
@@ -93,7 +93,7 @@
           <div class="step"><h3>Step 1. Register</h3><p>Sign up on the <a href="/register.html">Register page</a> with your name, grade, and a portal username and password. It is free, and it takes around three minutes.</p></div>
           <div class="step"><h3>Step 2. Sign in to the testing portal</h3><p>On contest day, sign in on the <a href="/portal.html">Testing portal page</a> with the username and password you chose when you registered. Start the test between 12:00 PM and 8:00 PM CT on contest day. Once you begin, you have 30 minutes. Everyone starts in the same eight hour window.</p></div>
           <div class="step"><h3>Step 3. Read the rules</h3><p>Read the test rules and fair-play rules carefully, then check the box to agree before you start.</p></div>
-          <div class="step"><h3>Step 4. Take the test</h3><p>Answer 15 multiple-choice questions in 30 minutes. Move freely between questions, your answers save automatically. Each question has 5 choices. A correct answer earns +1 point, a wrong answer earns -0.50 points, and a blank answer earns +0.25 points. Use Clear Selection to return a question to blank. The maximum score is 15.</p></div>
+          <div class="step"><h3>Step 4. Take the test</h3><p>Answer 15 multiple-choice questions in 30 minutes. Move freely between questions, your answers save automatically. Each question has 5 choices. Questions 1 to 5 are worth +5 points each if correct, questions 6 to 10 are worth +10 points each, and questions 11 to 15 are worth +15 points each. A blank answer earns +1 point and a wrong answer earns -5 points. Use Clear Selection to return a question to blank. The maximum score is 150. <strong>Ties are broken by time. If scores are tied, the student who finished faster ranks higher.</strong> An exact tie on score and time shares the place.</p></div>
           <div class="step"><h3>Step 5. See your results</h3><p>Your score appears right after you submit. Keep every page of scratch work. Students who finish in the provisional top 3 in a division must upload photos or scans of all of their scratch work within 15 minutes after finishing, so the organizer can verify the result before prizes are final. Official results and the complete PDF solution guide are published on the Friday after contest day, within the same week. The Journal also publishes a Hardest Problem Breakdown for the contest.</p></div>
         </div>
         </div>
@@ -107,11 +107,11 @@
           <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Scoring and guessing strategy section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
         </div>
         <div class="sec-body">
-        <p class="sec-sub">Each question has 5 choices. A correct answer earns +1 point, a wrong answer earns -0.50 points, and a blank answer earns +0.25 points. Use Clear Selection to return a question to blank. The maximum score is 15. The scoring is built to reward real solving and make blind guessing a bad plan.</p>
+        <p class="sec-sub">Each question has 5 choices. Questions 1 to 5 are worth +5 points each if correct, questions 6 to 10 are worth +10 points each, and questions 11 to 15 are worth +15 points each. A blank answer earns +1 point and a wrong answer earns -5 points. Use Clear Selection to return a question to blank. The maximum score is 150. <strong>Ties are broken by time. If scores are tied, the student who finished faster ranks higher.</strong> An exact tie on score and time shares the place. The scoring is built to reward real solving and make blind guessing a bad plan.</p>
         <div class="steps">
-          <div class="step"><h3>Random guess among 5</h3><p>A random guess has an expected value of -0.20 points. Leaving the question blank earns +0.25 points for sure. Blank is better by 0.45 points in expectation.</p></div>
-          <div class="step"><h3>Eliminating choices</h3><p>Eliminate 1 choice and guess among the other 4: expected value -0.125 points. Eliminate 2, so 3 choices remain: 0 points. Eliminate 3, so 2 choices remain: +0.25 points, exactly the same expected value as blank.</p></div>
-          <div class="step"><h3>The exact rule</h3><p>Answering beats leaving a question blank in expected value only when you are more than 50% confident that your chosen answer is correct. At exactly 50% confidence, answering and blank have the same expected value, +0.25 points. Below 50% confidence, blank is better in expectation.</p></div>
+          <div class="step"><h3>Random guess among 5</h3><p>A random guess has an expected value of -3 points on questions 1 to 5, -2 points on questions 6 to 10, and -1 point on questions 11 to 15. Leaving the question blank earns +1 point for sure, so blank beats a random guess in every block.</p></div>
+          <div class="step"><h3>Eliminating choices</h3><p>Eliminating choices helps more in the later blocks. With 3 choices left, guessing is worth about -1.67 on questions 1 to 5, 0 on questions 6 to 10, and about +1.67 on questions 11 to 15. With 2 choices left, guessing is worth 0, +2.5, and +5 in the three blocks.</p></div>
+          <div class="step"><h3>The exact rule</h3><p>Answering beats leaving a question blank in expected value only when your chance of being correct is above 60% on questions 1 to 5, above 40% on questions 6 to 10, and above 30% on questions 11 to 15.</p></div>
         </div>
         </div>
       </div>
@@ -213,6 +213,6 @@
   </div>
 </footer>
 
-<script src="/app.js?v=20261219-holiday5"></script>
+<script src="/app.js?v=20261219-scoring1"></script>
 </body>
 </html>
