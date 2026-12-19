@@ -3629,6 +3629,14 @@ function workingDiagramHtml(value) {
   return '<div class="review-working-diagram">' + svg + '</div>';
 }
 
+function workingHtml(value) {
+  const text = String(value || '').trim();
+  if (!/^1\.\s/.test(text)) return mathifyHtml(text);
+  const steps = text.split(/\s+(?=\d+\.\s+[A-Z(])/).map((step) => step.replace(/^\d+\.\s+/, '').trim()).filter(Boolean);
+  if (steps.length < 2) return mathifyHtml(text);
+  return '<ol class="working-steps">' + steps.map((step) => '<li>' + mathifyHtml(step) + '</li>').join('') + '</ol>';
+}
+
 function reviewItemHtml(r) {
   // The result page sends a correct flag; the past-attempt endpoint sends
   // only yourAnswer and correctAnswer, so derive it when the flag is absent.
@@ -3658,7 +3666,7 @@ function reviewItemHtml(r) {
     + '<div class="review-prompt">' + formatProblemHtml(r.prompt) + '</div>'
     + (r.diagram ? '<div class="q-diagram"><img src="' + esc(r.diagram) + '" alt="Figure for this question"></div>' : '')
     + optsHtml
-    + (r.working ? '<div class="review-working"><strong>How it works:</strong> ' + mathifyHtml(r.working) + '</div>' : '')
+    + (r.working ? '<div class="review-working"><strong>How it works:</strong> ' + workingHtml(r.working) + '</div>' : '')
     + workingDiagramHtml(r.workingDiagram)
     + (r.hint ? '<div class="review-hint"><strong>Hint:</strong> ' + mathifyHtml(r.hint) + '</div>' : '')
     + scratchHtml
