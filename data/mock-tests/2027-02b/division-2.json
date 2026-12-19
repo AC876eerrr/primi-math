@@ -408,20 +408,20 @@
     },
     {
      "problemNumber": 9,
-     "prompt": "An infinite geometric series converges to 12. The squares of its terms form a series with sum 48. What is the first term?",
+     "prompt": "How many integers from 1 to 500 are relatively prime to 500?",
      "options": [
-      "6",
-      "3",
-      "4",
-      "8",
-      "9"
+      "172",
+      "191",
+      "200",
+      "213",
+      "237"
      ],
-     "correctAnswer": "6",
-     "working": "Let the first term be $a$ and the ratio be $r$. Then $\\frac{a}{1-r}=12$ and $\\frac{a²}{1-r²}=48$. Dividing the second equation by the first gives $\\frac{a}{1+r}=4$, while $a=12(1-r)$. Solving $12(1-r)=4(1+r)$ gives $r=\\frac{1}{2}$ and $a=6$.",
+     "correctAnswer": "200",
+     "working": "Since $500=2^2\\cdot5^3$, an integer is relatively prime to 500 exactly when it is divisible by neither 2 nor 5. There are $500-250-100+50=200$ such integers.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Algebra: geometric series",
-     "hint": "Write both sums using the first term and the ratio."
+     "topic": "Number Theory: counting coprime integers",
+     "hint": "Use inclusion-exclusion for divisibility by the prime factors of 500."
     },
     {
      "problemNumber": 10,
@@ -476,20 +476,20 @@
     },
     {
      "problemNumber": 13,
-     "prompt": "How many integers from 1 to 500 are relatively prime to 500?",
+     "prompt": "An infinite geometric series converges to 12. The squares of its terms form a series with sum 48. What is the first term?",
      "options": [
-      "172",
-      "191",
-      "200",
-      "213",
-      "237"
+      "6",
+      "3",
+      "4",
+      "8",
+      "9"
      ],
-     "correctAnswer": "200",
-     "working": "Since $500=2^2\\cdot5^3$, an integer is relatively prime to 500 exactly when it is divisible by neither 2 nor 5. There are $500-250-100+50=200$ such integers.",
+     "correctAnswer": "6",
+     "working": "Let the first term be $a$ and the ratio be $r$. Then $\\frac{a}{1-r}=12$ and $\\frac{a²}{1-r²}=48$. Dividing the second equation by the first gives $\\frac{a}{1+r}=4$, while $a=12(1-r)$. Solving $12(1-r)=4(1+r)$ gives $r=\\frac{1}{2}$ and $a=6$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Number Theory: counting coprime integers",
-     "hint": "Use inclusion-exclusion for divisibility by the prime factors of 500."
+     "topic": "Algebra: geometric series",
+     "hint": "Write both sums using the first term and the ratio."
     },
     {
      "problemNumber": 14,
@@ -533,23 +533,6 @@
    "problems": [
     {
      "problemNumber": 1,
-     "prompt": "A regular hexagon has side length 4. Its area is a√b, where b is not divisible by the square of any prime. Find $a+b$.",
-     "options": [
-      "21",
-      "24",
-      "30",
-      "33",
-      "27"
-     ],
-     "correctAnswer": "27",
-     "working": "A regular hexagon splits into six equilateral triangles of side $4$. Each has area $\\frac{\\sqrt{3}}{4}\\cdot16=4\\sqrt{3}$, so the hexagon has area $24\\sqrt{3}$ and $a+b=24+3=27$.",
-     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%20width%3D%22400%22%20height%3D%22300%22%20role%3D%22img%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22white%22%2F%3E%3Cstyle%3Etext%7Bfont-family%3AArial%2Csans-serif%3Bfont-size%3A16px%3Bfill%3A%23111827%7D.s%7Bstroke%3A%23111827%3Bstroke-width%3A2.5%3Bfill%3Anone%3Bstroke-linejoin%3Around%7D.f%7Bstroke%3A%23111827%3Bstroke-width%3A2.5%3Bfill%3A%23dbeafe%3Bstroke-linejoin%3Around%7D.d%7Bstroke%3A%23dc2626%3Bstroke-width%3A2.5%3Bfill%3Anone%3Bstroke-dasharray%3A7%205%7D.a%7Bstroke%3A%232563eb%3Bstroke-width%3A2.5%3Bfill%3Anone%7D.pt%7Bfill%3A%23dc2626%7D%3C%2Fstyle%3E%3Cpolygon%20class%3D%22f%22%20points%3D%22295.0%2C150.0%20247.5%2C232.3%20152.5%2C232.3%20105.0%2C150.0%20152.5%2C67.7%20247.5%2C67.7%22%2F%3E%3Ccircle%20class%3D%22pt%22%20cx%3D%22295.0%22%20cy%3D%22150.0%22%20r%3D%224%22%2F%3E%3Ccircle%20class%3D%22pt%22%20cx%3D%22247.5%22%20cy%3D%22232.27241335952166%22%20r%3D%224%22%2F%3E%3Ccircle%20class%3D%22pt%22%20cx%3D%22152.50000000000003%22%20cy%3D%22232.2724133595217%22%20r%3D%224%22%2F%3E%3Ccircle%20class%3D%22pt%22%20cx%3D%22105.0%22%20cy%3D%22150.0%22%20r%3D%224%22%2F%3E%3Ccircle%20class%3D%22pt%22%20cx%3D%22152.49999999999994%22%20cy%3D%2267.72758664047835%22%20r%3D%224%22%2F%3E%3Ccircle%20class%3D%22pt%22%20cx%3D%22247.5%22%20cy%3D%2267.72758664047834%22%20r%3D%224%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22282%22%20text-anchor%3D%22middle%22%3Eside%204%3C%2Ftext%3E%3C%2Fsvg%3E",
-     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" width=\"400\" height=\"300\" role=\"img\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon class=\"f\" points=\"295.0,150.0 247.5,232.3 152.5,232.3 105.0,150.0 152.5,67.7 247.5,67.7\" stroke=\"#111827\" stroke-width=\"2.5\" fill=\"#dbeafe\" stroke-linejoin=\"round\"/><circle class=\"pt\" cx=\"295.0\" cy=\"150.0\" r=\"4\" fill=\"#dc2626\"/><circle class=\"pt\" cx=\"247.5\" cy=\"232.27241335952166\" r=\"4\" fill=\"#dc2626\"/><circle class=\"pt\" cx=\"152.50000000000003\" cy=\"232.2724133595217\" r=\"4\" fill=\"#dc2626\"/><circle class=\"pt\" cx=\"105.0\" cy=\"150.0\" r=\"4\" fill=\"#dc2626\"/><circle class=\"pt\" cx=\"152.49999999999994\" cy=\"67.72758664047835\" r=\"4\" fill=\"#dc2626\"/><circle class=\"pt\" cx=\"247.5\" cy=\"67.72758664047834\" r=\"4\" fill=\"#dc2626\"/><line class=\"d\" x1=\"200\" y1=\"150\" x2=\"295.0\" y2=\"150.0\" stroke=\"#dc2626\" stroke-width=\"2.5\" fill=\"none\" stroke-dasharray=\"7 5\"/><line class=\"d\" x1=\"200\" y1=\"150\" x2=\"247.5\" y2=\"232.3\" stroke=\"#dc2626\" stroke-width=\"2.5\" fill=\"none\" stroke-dasharray=\"7 5\"/><line class=\"d\" x1=\"200\" y1=\"150\" x2=\"152.5\" y2=\"232.3\" stroke=\"#dc2626\" stroke-width=\"2.5\" fill=\"none\" stroke-dasharray=\"7 5\"/><line class=\"d\" x1=\"200\" y1=\"150\" x2=\"105.0\" y2=\"150.0\" stroke=\"#dc2626\" stroke-width=\"2.5\" fill=\"none\" stroke-dasharray=\"7 5\"/><line class=\"d\" x1=\"200\" y1=\"150\" x2=\"152.5\" y2=\"67.7\" stroke=\"#dc2626\" stroke-width=\"2.5\" fill=\"none\" stroke-dasharray=\"7 5\"/><line class=\"d\" x1=\"200\" y1=\"150\" x2=\"247.5\" y2=\"67.7\" stroke=\"#dc2626\" stroke-width=\"2.5\" fill=\"none\" stroke-dasharray=\"7 5\"/><circle class=\"pt\" cx=\"200\" cy=\"150\" r=\"4\" fill=\"#dc2626\"/><text x=\"200\" y=\"292\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">six equilateral triangles, side 4</text></svg>",
-     "topic": "Geometry: regular hexagon area",
-     "hint": "Split the hexagon into equilateral triangles from its center."
-    },
-    {
-     "problemNumber": 2,
      "prompt": "Two numbers add to 20 and multiply to 91. What is the sum of their squares?",
      "options": [
       "182",
@@ -566,7 +549,7 @@
      "hint": "Square the sum and subtract twice the product."
     },
     {
-     "problemNumber": 3,
+     "problemNumber": 2,
      "prompt": "How many positive whole numbers less than 1000 are divisible by 6 but not by 9?",
      "options": [
       "111",
@@ -583,7 +566,7 @@
      "hint": "Count multiples of 6, then remove those that are also multiples of 9."
     },
     {
-     "problemNumber": 4,
+     "problemNumber": 3,
      "prompt": "A 2-kilogram bag of mixed nuts is 30% peanuts by weight. How many grams of peanuts must be added to make the mix exactly 50% peanuts?",
      "options": [
       "400",
@@ -600,7 +583,7 @@
      "hint": "Track both the peanut weight and the total weight after adding."
     },
     {
-     "problemNumber": 5,
+     "problemNumber": 4,
      "prompt": "How many three-digit numbers have digits that strictly decrease from left to right, like 951 or 320?",
      "options": [
       "60",
@@ -617,7 +600,7 @@
      "hint": "Choose the three digits first; their decreasing order is forced."
     },
     {
-     "problemNumber": 6,
+     "problemNumber": 5,
      "prompt": "Two different numbers are picked at random from 1 to 10. The probability that their product is even is $\\frac{m}{n}$ in lowest terms. Find $m+n$.",
      "options": [
       "11",
@@ -634,7 +617,7 @@
      "hint": "Count the opposite event, where both numbers are odd."
     },
     {
-     "problemNumber": 7,
+     "problemNumber": 6,
      "prompt": "A 25-foot ladder leans against a wall with its foot 7 feet from the wall. The foot slides 8 feet farther from the wall. How many feet does the top of the ladder slide down?",
      "options": [
       "3",
@@ -651,7 +634,7 @@
      "hint": "Find the height of the top before and after the slide."
     },
     {
-     "problemNumber": 8,
+     "problemNumber": 7,
      "prompt": "For how many positive whole numbers a is the least common multiple of a and 72 equal to 216?",
      "options": [
       "4",
@@ -666,6 +649,23 @@
      "workingDiagram": "",
      "topic": "Number Theory: least common multiple",
      "hint": "Compare the prime exponents in 72 and 216."
+    },
+    {
+     "problemNumber": 8,
+     "prompt": "A regular hexagon has side length 4. Its area is a√b, where b is not divisible by the square of any prime. Find $a+b$.",
+     "options": [
+      "21",
+      "24",
+      "30",
+      "33",
+      "27"
+     ],
+     "correctAnswer": "27",
+     "working": "A regular hexagon splits into six equilateral triangles of side $4$. Each has area $\\frac{\\sqrt{3}}{4}\\cdot16=4\\sqrt{3}$, so the hexagon has area $24\\sqrt{3}$ and $a+b=24+3=27$.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%20width%3D%22400%22%20height%3D%22300%22%20role%3D%22img%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22white%22%2F%3E%3Cstyle%3Etext%7Bfont-family%3AArial%2Csans-serif%3Bfont-size%3A16px%3Bfill%3A%23111827%7D.s%7Bstroke%3A%23111827%3Bstroke-width%3A2.5%3Bfill%3Anone%3Bstroke-linejoin%3Around%7D.f%7Bstroke%3A%23111827%3Bstroke-width%3A2.5%3Bfill%3A%23dbeafe%3Bstroke-linejoin%3Around%7D.d%7Bstroke%3A%23dc2626%3Bstroke-width%3A2.5%3Bfill%3Anone%3Bstroke-dasharray%3A7%205%7D.a%7Bstroke%3A%232563eb%3Bstroke-width%3A2.5%3Bfill%3Anone%7D.pt%7Bfill%3A%23dc2626%7D%3C%2Fstyle%3E%3Cpolygon%20class%3D%22f%22%20points%3D%22295.0%2C150.0%20247.5%2C232.3%20152.5%2C232.3%20105.0%2C150.0%20152.5%2C67.7%20247.5%2C67.7%22%2F%3E%3Ccircle%20class%3D%22pt%22%20cx%3D%22295.0%22%20cy%3D%22150.0%22%20r%3D%224%22%2F%3E%3Ccircle%20class%3D%22pt%22%20cx%3D%22247.5%22%20cy%3D%22232.27241335952166%22%20r%3D%224%22%2F%3E%3Ccircle%20class%3D%22pt%22%20cx%3D%22152.50000000000003%22%20cy%3D%22232.2724133595217%22%20r%3D%224%22%2F%3E%3Ccircle%20class%3D%22pt%22%20cx%3D%22105.0%22%20cy%3D%22150.0%22%20r%3D%224%22%2F%3E%3Ccircle%20class%3D%22pt%22%20cx%3D%22152.49999999999994%22%20cy%3D%2267.72758664047835%22%20r%3D%224%22%2F%3E%3Ccircle%20class%3D%22pt%22%20cx%3D%22247.5%22%20cy%3D%2267.72758664047834%22%20r%3D%224%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22282%22%20text-anchor%3D%22middle%22%3Eside%204%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" width=\"400\" height=\"300\" role=\"img\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon class=\"f\" points=\"295.0,150.0 247.5,232.3 152.5,232.3 105.0,150.0 152.5,67.7 247.5,67.7\" stroke=\"#111827\" stroke-width=\"2.5\" fill=\"#dbeafe\" stroke-linejoin=\"round\"/><circle class=\"pt\" cx=\"295.0\" cy=\"150.0\" r=\"4\" fill=\"#dc2626\"/><circle class=\"pt\" cx=\"247.5\" cy=\"232.27241335952166\" r=\"4\" fill=\"#dc2626\"/><circle class=\"pt\" cx=\"152.50000000000003\" cy=\"232.2724133595217\" r=\"4\" fill=\"#dc2626\"/><circle class=\"pt\" cx=\"105.0\" cy=\"150.0\" r=\"4\" fill=\"#dc2626\"/><circle class=\"pt\" cx=\"152.49999999999994\" cy=\"67.72758664047835\" r=\"4\" fill=\"#dc2626\"/><circle class=\"pt\" cx=\"247.5\" cy=\"67.72758664047834\" r=\"4\" fill=\"#dc2626\"/><line class=\"d\" x1=\"200\" y1=\"150\" x2=\"295.0\" y2=\"150.0\" stroke=\"#dc2626\" stroke-width=\"2.5\" fill=\"none\" stroke-dasharray=\"7 5\"/><line class=\"d\" x1=\"200\" y1=\"150\" x2=\"247.5\" y2=\"232.3\" stroke=\"#dc2626\" stroke-width=\"2.5\" fill=\"none\" stroke-dasharray=\"7 5\"/><line class=\"d\" x1=\"200\" y1=\"150\" x2=\"152.5\" y2=\"232.3\" stroke=\"#dc2626\" stroke-width=\"2.5\" fill=\"none\" stroke-dasharray=\"7 5\"/><line class=\"d\" x1=\"200\" y1=\"150\" x2=\"105.0\" y2=\"150.0\" stroke=\"#dc2626\" stroke-width=\"2.5\" fill=\"none\" stroke-dasharray=\"7 5\"/><line class=\"d\" x1=\"200\" y1=\"150\" x2=\"152.5\" y2=\"67.7\" stroke=\"#dc2626\" stroke-width=\"2.5\" fill=\"none\" stroke-dasharray=\"7 5\"/><line class=\"d\" x1=\"200\" y1=\"150\" x2=\"247.5\" y2=\"67.7\" stroke=\"#dc2626\" stroke-width=\"2.5\" fill=\"none\" stroke-dasharray=\"7 5\"/><circle class=\"pt\" cx=\"200\" cy=\"150\" r=\"4\" fill=\"#dc2626\"/><text x=\"200\" y=\"292\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">six equilateral triangles, side 4</text></svg>",
+     "topic": "Geometry: regular hexagon area",
+     "hint": "Split the hexagon into equilateral triangles from its center."
     },
     {
      "problemNumber": 9,
@@ -913,20 +913,20 @@
     },
     {
      "problemNumber": 8,
-     "prompt": "A circle touches both the x-axis and the y-axis and passes through the point (2, 1). There are two such circles. Find the sum of their radii.",
+     "prompt": "A sequence begins 1, 3, and each later term is the sum of the two previous terms. What is the remainder when the 100th term is divided by 5?",
      "options": [
+      "3",
       "4",
-      "6",
-      "5",
-      "7",
-      "8"
+      "0",
+      "2",
+      "1"
      ],
-     "correctAnswer": "6",
-     "working": "The center must be $(\\pm r,\\pm r)$. Checking the four sign choices against the point $(2,1)$ leaves only the center $(r,r)$ with a positive radius: the other choices give equations with no positive solution. Passing through $(2,1)$ then gives $(2-r)^2+(1-r)^2=r^2$, which simplifies to $r^2-6r+5=0$. The radii are $1$ and $5$, with sum $6$.",
-     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%20width%3D%22400%22%20height%3D%22300%22%20role%3D%22img%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22white%22%2F%3E%3Cstyle%3Etext%7Bfont-family%3AArial%2Csans-serif%3Bfont-size%3A16px%3Bfill%3A%23111827%7D.s%7Bstroke%3A%23111827%3Bstroke-width%3A2.5%3Bfill%3Anone%3Bstroke-linejoin%3Around%7D.f%7Bstroke%3A%23111827%3Bstroke-width%3A2.5%3Bfill%3A%23dbeafe%3Bstroke-linejoin%3Around%7D.d%7Bstroke%3A%23dc2626%3Bstroke-width%3A2.5%3Bfill%3Anone%3Bstroke-dasharray%3A7%205%7D.a%7Bstroke%3A%232563eb%3Bstroke-width%3A2.5%3Bfill%3Anone%7D.pt%7Bfill%3A%23dc2626%7D%3C%2Fstyle%3E%3Cline%20class%3D%22s%22%20x1%3D%2235%22%20y1%3D%22270%22%20x2%3D%22375%22%20y2%3D%22270%22%2F%3E%3Cline%20class%3D%22s%22%20x1%3D%2270%22%20y1%3D%22285%22%20x2%3D%2270%22%20y2%3D%2220%22%2F%3E%3Ccircle%20class%3D%22f%22%20cx%3D%22190%22%20cy%3D%22150%22%20r%3D%22120%22%2F%3E%3Ccircle%20fill%3D%22%23fde68a%22%20stroke%3D%22%23111827%22%20stroke-width%3D%222.5%22%20cx%3D%2294%22%20cy%3D%22246%22%20r%3D%2224%22%2F%3E%3Ccircle%20class%3D%22pt%22%20cx%3D%22118%22%20cy%3D%22246%22%20r%3D%224%22%2F%3E%3Ctext%20x%3D%22140%22%20y%3D%22238%22%20text-anchor%3D%22middle%22%3E%282%2C%201%29%3C%2Ftext%3E%3Ctext%20x%3D%22378%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%3Ex%3C%2Ftext%3E%3Ctext%20x%3D%2256%22%20y%3D%2228%22%20text-anchor%3D%22middle%22%3Ey%3C%2Ftext%3E%3C%2Fsvg%3E",
-     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" width=\"400\" height=\"300\" role=\"img\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line class=\"s\" x1=\"35\" y1=\"270\" x2=\"375\" y2=\"270\" stroke=\"#111827\" stroke-width=\"2.5\" fill=\"none\" stroke-linejoin=\"round\"/><line class=\"s\" x1=\"70\" y1=\"285\" x2=\"70\" y2=\"20\" stroke=\"#111827\" stroke-width=\"2.5\" fill=\"none\" stroke-linejoin=\"round\"/><circle class=\"f\" cx=\"190\" cy=\"150\" r=\"120\" stroke=\"#111827\" stroke-width=\"2.5\" fill=\"#dbeafe\" stroke-linejoin=\"round\"/><circle fill=\"#fde68a\" stroke=\"#111827\" stroke-width=\"2.5\" cx=\"94\" cy=\"246\" r=\"24\"/><circle class=\"pt\" cx=\"118\" cy=\"246\" r=\"4\" fill=\"#dc2626\"/><text x=\"140\" y=\"238\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">(2, 1)</text><text x=\"378\" y=\"275\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">x</text><text x=\"56\" y=\"28\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">y</text><circle class=\"pt\" cx=\"94\" cy=\"246\" r=\"4\" fill=\"#dc2626\"/><circle class=\"pt\" cx=\"190\" cy=\"150\" r=\"4\" fill=\"#dc2626\"/><text x=\"120\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">r = 1</text><text x=\"190\" y=\"64\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">r = 5</text></svg>",
-     "topic": "Geometry: circles tangent to axes",
-     "hint": "Write the center in terms of the radius, then use the given point."
+     "correctAnswer": "2",
+     "working": "Modulo $5$, the sequence is $1,3,4,2,1,3,\\ldots$, so it has period $4$. The 100th term matches the 4th term modulo $5$, giving remainder $2$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Number Theory: periodic sequences modulo 5",
+     "hint": "Compute the sequence modulo 5 until it repeats."
     },
     {
      "problemNumber": 9,
@@ -1015,20 +1015,20 @@
     },
     {
      "problemNumber": 14,
-     "prompt": "A sequence begins 1, 3, and each later term is the sum of the two previous terms. What is the remainder when the 100th term is divided by 5?",
+     "prompt": "A circle touches both the x-axis and the y-axis and passes through the point (2, 1). There are two such circles. Find the sum of their radii.",
      "options": [
-      "3",
       "4",
-      "0",
-      "2",
-      "1"
+      "6",
+      "5",
+      "7",
+      "8"
      ],
-     "correctAnswer": "2",
-     "working": "Modulo $5$, the sequence is $1,3,4,2,1,3,\\ldots$, so it has period $4$. The 100th term matches the 4th term modulo $5$, giving remainder $2$.",
-     "diagram": "",
-     "workingDiagram": "",
-     "topic": "Number Theory: periodic sequences modulo 5",
-     "hint": "Compute the sequence modulo 5 until it repeats."
+     "correctAnswer": "6",
+     "working": "The center must be $(\\pm r,\\pm r)$. Checking the four sign choices against the point $(2,1)$ leaves only the center $(r,r)$ with a positive radius: the other choices give equations with no positive solution. Passing through $(2,1)$ then gives $(2-r)^2+(1-r)^2=r^2$, which simplifies to $r^2-6r+5=0$. The radii are $1$ and $5$, with sum $6$.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%20width%3D%22400%22%20height%3D%22300%22%20role%3D%22img%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22white%22%2F%3E%3Cstyle%3Etext%7Bfont-family%3AArial%2Csans-serif%3Bfont-size%3A16px%3Bfill%3A%23111827%7D.s%7Bstroke%3A%23111827%3Bstroke-width%3A2.5%3Bfill%3Anone%3Bstroke-linejoin%3Around%7D.f%7Bstroke%3A%23111827%3Bstroke-width%3A2.5%3Bfill%3A%23dbeafe%3Bstroke-linejoin%3Around%7D.d%7Bstroke%3A%23dc2626%3Bstroke-width%3A2.5%3Bfill%3Anone%3Bstroke-dasharray%3A7%205%7D.a%7Bstroke%3A%232563eb%3Bstroke-width%3A2.5%3Bfill%3Anone%7D.pt%7Bfill%3A%23dc2626%7D%3C%2Fstyle%3E%3Cline%20class%3D%22s%22%20x1%3D%2235%22%20y1%3D%22270%22%20x2%3D%22375%22%20y2%3D%22270%22%2F%3E%3Cline%20class%3D%22s%22%20x1%3D%2270%22%20y1%3D%22285%22%20x2%3D%2270%22%20y2%3D%2220%22%2F%3E%3Ccircle%20class%3D%22f%22%20cx%3D%22190%22%20cy%3D%22150%22%20r%3D%22120%22%2F%3E%3Ccircle%20fill%3D%22%23fde68a%22%20stroke%3D%22%23111827%22%20stroke-width%3D%222.5%22%20cx%3D%2294%22%20cy%3D%22246%22%20r%3D%2224%22%2F%3E%3Ccircle%20class%3D%22pt%22%20cx%3D%22118%22%20cy%3D%22246%22%20r%3D%224%22%2F%3E%3Ctext%20x%3D%22140%22%20y%3D%22238%22%20text-anchor%3D%22middle%22%3E%282%2C%201%29%3C%2Ftext%3E%3Ctext%20x%3D%22378%22%20y%3D%22275%22%20text-anchor%3D%22middle%22%3Ex%3C%2Ftext%3E%3Ctext%20x%3D%2256%22%20y%3D%2228%22%20text-anchor%3D%22middle%22%3Ey%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" width=\"400\" height=\"300\" role=\"img\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line class=\"s\" x1=\"35\" y1=\"270\" x2=\"375\" y2=\"270\" stroke=\"#111827\" stroke-width=\"2.5\" fill=\"none\" stroke-linejoin=\"round\"/><line class=\"s\" x1=\"70\" y1=\"285\" x2=\"70\" y2=\"20\" stroke=\"#111827\" stroke-width=\"2.5\" fill=\"none\" stroke-linejoin=\"round\"/><circle class=\"f\" cx=\"190\" cy=\"150\" r=\"120\" stroke=\"#111827\" stroke-width=\"2.5\" fill=\"#dbeafe\" stroke-linejoin=\"round\"/><circle fill=\"#fde68a\" stroke=\"#111827\" stroke-width=\"2.5\" cx=\"94\" cy=\"246\" r=\"24\"/><circle class=\"pt\" cx=\"118\" cy=\"246\" r=\"4\" fill=\"#dc2626\"/><text x=\"140\" y=\"238\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">(2, 1)</text><text x=\"378\" y=\"275\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">x</text><text x=\"56\" y=\"28\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">y</text><circle class=\"pt\" cx=\"94\" cy=\"246\" r=\"4\" fill=\"#dc2626\"/><circle class=\"pt\" cx=\"190\" cy=\"150\" r=\"4\" fill=\"#dc2626\"/><text x=\"120\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">r = 1</text><text x=\"190\" y=\"64\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">r = 5</text></svg>",
+     "topic": "Geometry: circles tangent to axes",
+     "hint": "Write the center in terms of the radius, then use the given point."
     },
     {
      "problemNumber": 15,
