@@ -5223,9 +5223,11 @@ function potwRenderProblem(data) {
   potwState.byId = {};
   const weekLine = $('#potw-week-line');
   if (weekLine) {
-    weekLine.textContent = data.weekStart
-      ? 'Week of ' + fmtLong(data.weekStart) + '. Answers close ' + potwDeadlineText(data.deadline) + '.'
-      : '';
+    weekLine.textContent = data.started === false
+      ? 'Problem of the Week starts ' + fmtLong(data.launchWeekStart || '2027-01-04') + '.'
+      : (data.weekStart
+        ? 'Week of ' + fmtLong(data.weekStart) + '. Answers close ' + potwDeadlineText(data.deadline) + '.'
+        : '');
   }
   const xpLine = $('#potw-xp-line');
   if (xpLine) {
@@ -5247,11 +5249,13 @@ function potwRenderProblem(data) {
   const loggedIn = TEST_SITE || ('totalXp' in data);
   const problems = (data.problems && data.problems.length ? data.problems : []).filter((p) => p.prompt && (p.options || []).length);
   if (!problems.length) {
-    holder.innerHTML = loggedIn
-      ? '<p class="muted">The next problem arrives Monday.</p>'
-      : (TEST_SITE
-        ? '<p class="muted">Problem of the Week is open on this test site. Please refresh the page.</p>'
-        : '<p class="muted">Sign in to see this week&rsquo;s problem. <a href="/portal.html">Go to the testing portal to sign in</a>, then come back here.</p>');
+    holder.innerHTML = data.started === false
+      ? '<p class="muted">The first problems arrive ' + fmtLong(data.launchWeekStart || '2027-01-04') + ', one for each division. A correct answer earns 10 XP.</p>'
+      : (loggedIn
+        ? '<p class="muted">The next problem arrives Monday.</p>'
+        : (TEST_SITE
+          ? '<p class="muted">Problem of the Week is open on this test site. Please refresh the page.</p>'
+          : '<p class="muted">Sign in to see this week&rsquo;s problem. <a href="/portal.html">Go to the testing portal to sign in</a>, then come back here.</p>'));
     return;
   }
   problems.forEach((problem) => {
@@ -5333,7 +5337,13 @@ async function loadPotwTeaser() {
       sponsorEl.textContent = 'This week\u2019s problems are sponsored by ' + data.sponsorName + '.';
       sponsorEl.classList.remove('hidden');
     }
-    if (data && data.prompt) {
+    if (data && data.started === false) {
+      textEl.textContent = 'Two new problems every Monday, one for each division. Division 1 is gentler, Division 2 is stretchier. A correct answer earns 10 XP.';
+      const weekEl = $('#potw-teaser-week');
+      if (weekEl) weekEl.textContent = 'Starts ' + fmtLong(data.launchWeekStart || '2027-01-04') + '.';
+      const ctaEl = $('#potw-teaser-cta');
+      if (ctaEl) ctaEl.textContent = 'See the launch date';
+    } else if (data && data.prompt) {
       textEl.textContent = potwTeaserText(data.prompt);
       const weekEl = $('#potw-teaser-week');
       if (weekEl && data.weekStart) weekEl.textContent = 'Week of ' + fmtLong(data.weekStart) + '. A correct answer earns 10 XP.';
