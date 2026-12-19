@@ -1056,20 +1056,20 @@
    "problems": [
     {
      "problemNumber": 1,
-     "prompt": "A cave holds dragons, each with 3 heads and 4 legs, and knights, each with 1 head and 2 legs. Together they have 30 heads and 50 legs. How many dragons are there?",
+     "prompt": "A square is split into a 3-by-3 grid of equal small squares. The 4 corner squares and the center square are shaded. The shaded fraction is $\\frac{m}{n}$ in lowest terms. Find $m + n$.",
      "options": [
-      "5",
-      "4",
-      "6",
-      "7",
-      "8"
+      "12",
+      "14",
+      "13",
+      "15",
+      "16"
      ],
-     "correctAnswer": "5",
-     "working": "If there are $d$ dragons, the knights have $30-3d$ heads, so there are $30-3d$ knights. Counting legs gives $4d+2(30-3d)=50$, so $60-2d=50$ and $d=5$.",
-     "diagram": "",
-     "workingDiagram": "",
-     "topic": "Algebra: heads and legs",
-     "hint": "Let a letter stand for the number of dragons."
+     "correctAnswer": "14",
+     "working": "There are $4+1=5$ shaded squares out of 9 small squares. The shaded fraction is $\\frac{5}{9}$, so $m+n=5+9=14$.",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20390%20300%22%20width%3D%22390%22%20height%3D%22300%22%20role%3D%22img%22%20aria-label%3D%223%20by%203%20grid%20with%20corner%20and%20center%20squares%20shaded%22%3E%3Crect%20width%3D%22390%22%20height%3D%22300%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%2215%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%2215%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%2215%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22105%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%22105%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%22105%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22195%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%22195%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%22195%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 300\" width=\"390\" height=\"300\" role=\"img\" aria-label=\"3 by 3 grid with corner and center squares shaded\"><rect width=\"390\" height=\"300\" fill=\"white\"/><rect x=\"60\" y=\"15\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"150\" y=\"15\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"240\" y=\"15\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"60\" y=\"105\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"150\" y=\"105\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"240\" y=\"105\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"60\" y=\"195\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"150\" y=\"195\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"240\" y=\"195\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/></svg>",
+     "topic": "Geometry: shaded fraction",
+     "hint": "Count the shaded small squares out of all small squares."
     },
     {
      "problemNumber": 2,
@@ -1243,20 +1243,20 @@
     },
     {
      "problemNumber": 12,
-     "prompt": "A square is split into a 3-by-3 grid of equal small squares. The 4 corner squares and the center square are shaded. The shaded fraction is $\\frac{m}{n}$ in lowest terms. Find $m + n$.",
+     "prompt": "A cave holds dragons, each with 3 heads and 4 legs, and knights, each with 1 head and 2 legs. Together they have 30 heads and 50 legs. How many dragons are there?",
      "options": [
-      "12",
-      "14",
-      "13",
-      "15",
-      "16"
+      "5",
+      "4",
+      "6",
+      "7",
+      "8"
      ],
-     "correctAnswer": "14",
-     "working": "There are $4+1=5$ shaded squares out of 9 small squares. The shaded fraction is $\\frac{5}{9}$, so $m+n=5+9=14$.",
-     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20390%20300%22%20width%3D%22390%22%20height%3D%22300%22%20role%3D%22img%22%20aria-label%3D%223%20by%203%20grid%20with%20corner%20and%20center%20squares%20shaded%22%3E%3Crect%20width%3D%22390%22%20height%3D%22300%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%2215%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%2215%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%2215%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22105%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%22105%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%22105%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22195%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%22195%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%22195%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E",
-     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 300\" width=\"390\" height=\"300\" role=\"img\" aria-label=\"3 by 3 grid with corner and center squares shaded\"><rect width=\"390\" height=\"300\" fill=\"white\"/><rect x=\"60\" y=\"15\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"150\" y=\"15\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"240\" y=\"15\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"60\" y=\"105\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"150\" y=\"105\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"240\" y=\"105\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"60\" y=\"195\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"150\" y=\"195\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"240\" y=\"195\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/></svg>",
-     "topic": "Geometry: shaded fraction",
-     "hint": "Count the shaded small squares out of all small squares."
+     "correctAnswer": "5",
+     "working": "If there are $d$ dragons, the knights have $30-3d$ heads, so there are $30-3d$ knights. Counting legs gives $4d+2(30-3d)=50$, so $60-2d=50$ and $d=5$.",
+     "diagram": "",
+     "workingDiagram": "",
+     "topic": "Algebra: heads and legs",
+     "hint": "Let a letter stand for the number of dragons."
     },
     {
      "problemNumber": 13,

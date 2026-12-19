@@ -1595,20 +1595,20 @@
     },
     {
      "problemNumber": 2,
-     "prompt": "At a party, every pair of guests shakes hands exactly once. There are 28 handshakes in all. How many guests are at the party?",
+     "prompt": "What is the average of the first 15 odd numbers, 1, 3, 5, ..., 29?",
      "options": [
+      "16",
+      "13",
+      "29",
       "14",
-      "6",
-      "7",
-      "8",
-      "9"
+      "15"
      ],
-     "correctAnswer": "8",
-     "working": "Step 1: With $n$ guests, each guest shakes hands with $n - 1$ others, and each handshake is counted twice. Step 2: So the number of handshakes is $\\frac{n(n - 1)}{2}$. Step 3: Since $\\frac{8 \\times 7}{2} = 28$, there are 8 guests.",
+     "correctAnswer": "15",
+     "working": "Step 1: The first 15 odd numbers are evenly spaced, so their average is the middle one, the 8th odd number. Step 2: The 8th odd number is $2 \\times 8 - 1 = 15$, so the average is 15.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting & Probability: Counting pairs",
-     "hint": "Try a number of guests and count the pairs they form."
+     "topic": "Arithmetic: Averages of odd numbers",
+     "hint": "The odd numbers are evenly spaced, so look at the middle one."
     },
     {
      "problemNumber": 3,
@@ -1714,20 +1714,20 @@
     },
     {
      "problemNumber": 9,
-     "prompt": "What is the average of the first 15 odd numbers, 1, 3, 5, ..., 29?",
+     "prompt": "At a party, every pair of guests shakes hands exactly once. There are 28 handshakes in all. How many guests are at the party?",
      "options": [
-      "16",
-      "13",
-      "29",
       "14",
-      "15"
+      "6",
+      "7",
+      "8",
+      "9"
      ],
-     "correctAnswer": "15",
-     "working": "Step 1: The first 15 odd numbers are evenly spaced, so their average is the middle one, the 8th odd number. Step 2: The 8th odd number is $2 \\times 8 - 1 = 15$, so the average is 15.",
+     "correctAnswer": "8",
+     "working": "Step 1: With $n$ guests, each guest shakes hands with $n - 1$ others, and each handshake is counted twice. Step 2: So the number of handshakes is $\\frac{n(n - 1)}{2}$. Step 3: Since $\\frac{8 \\times 7}{2} = 28$, there are 8 guests.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Arithmetic: Averages of odd numbers",
-     "hint": "The odd numbers are evenly spaced, so look at the middle one."
+     "topic": "Counting & Probability: Counting pairs",
+     "hint": "Try a number of guests and count the pairs they form."
     },
     {
      "problemNumber": 10,

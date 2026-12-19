@@ -981,6 +981,71 @@ async function ensureReady() {
       console.error('POTW division migration skipped (site still boots):', e.message);
       try { await client.execute('PRAGMA foreign_keys = ON'); } catch (_) { /* best effort */ }
     }
+    // --- Dec 18, 2026 migration: corrected POTW seed text, Weeks 2-5 ---
+    // The Week 2-5 seed scripts carry corrected prompt/solution text
+    // (mirror wording, Vault of Eleven remainder steps, grid rows
+    // written out instead of slash-separated, Number Wall squares
+    // instead of ??), but the seeds are INSERT OR IGNORE, so rows
+    // already in the live database keep the old text forever. This
+    // one-time, marker-guarded update copies title, image, prompt,
+    // options and solution from the seed scripts into the existing
+    // potw_problems rows. correct_answer is deliberately NOT in the
+    // UPDATE: the stored answer key is preserved exactly as it is,
+    // whatever the seed file says. A missing row is inserted first
+    // (INSERT OR IGNORE, with the seed answer, since there is no
+    // stored answer to preserve), so all eight Week 2-5 rows exist
+    // with the corrected text after this runs. The marker is written
+    // in the same batch, so a failure leaves it unset and the next
+    // boot retries; after it succeeds, later organizer edits to
+    // these rows are never overwritten. Runs after the per-division
+    // potw_problems migration above, so division/title/image exist.
+    try {
+      const potwTextMarker = await getOne(
+        "SELECT value FROM settings WHERE key = 'potw_seed_text_20261218'"
+      );
+      if (!potwTextMarker) {
+        // Lazy require: the seed scripts require this module, so they
+        // can only be loaded once this file has finished loading.
+        const seedProblems = [2, 3, 4, 5].flatMap(
+          (week) => require('./scripts/seed-potw-week-' + week).PROBLEMS
+        );
+        const seen = new Set();
+        for (const p of seedProblems) {
+          const key = p.weekStart + '|' + p.division;
+          if (seen.has(key)) throw new Error('Duplicate POTW seed row ' + key);
+          seen.add(key);
+          if (!Array.isArray(p.options) || p.options.length !== 5) {
+            throw new Error('POTW seed ' + key + ' must have exactly 5 options.');
+          }
+          if (!p.prompt || !p.solution || !p.correctAnswer) {
+            throw new Error('POTW seed ' + key + ' is missing prompt, solution or answer.');
+          }
+        }
+        if (seedProblems.length !== 8) {
+          throw new Error('Expected 8 POTW Week 2-5 seed rows, got ' + seedProblems.length + '.');
+        }
+        const statements = [];
+        for (const p of seedProblems) {
+          statements.push({
+            sql: 'INSERT OR IGNORE INTO potw_problems (week_start, division, title, image, prompt, options_json, correct_answer, solution) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+            args: [p.weekStart, p.division, p.title || '', p.image || '', p.prompt, JSON.stringify(p.options), p.correctAnswer, p.solution],
+          });
+          statements.push({
+            // No correct_answer here on purpose: preserve the stored key.
+            sql: 'UPDATE potw_problems SET title = ?, image = ?, prompt = ?, options_json = ?, solution = ? WHERE week_start = ? AND division = ?',
+            args: [p.title || '', p.image || '', p.prompt, JSON.stringify(p.options), p.solution, p.weekStart, p.division],
+          });
+        }
+        statements.push({
+          sql: "INSERT OR IGNORE INTO settings (key, value) VALUES ('potw_seed_text_20261218', ?)",
+          args: [new Date().toISOString()],
+        });
+        await batch(statements);
+        console.log('Updated POTW Weeks 2-5 to the corrected seed text (stored answers preserved).');
+      }
+    } catch (e) {
+      console.error('POTW Week 2-5 seed text update skipped (site still boots):', e.message);
+    }
     // --- Dec 3, 2026 migration: legacy 2026-11 mock catalog for pre-publish attempts ---
     // The Dec 2 live publish (Dec 2, 10:21 PM CST) replaced the December
     // mock catalog with a much harder rewrite, but the versioning
@@ -1210,6 +1275,46 @@ async function ensureReady() {
       }
     } catch (e) {
       console.error('Official title strip skipped (site still boots):', e.message);
+    }
+    // Dec 18, 2026: strengthened official workings (gap fixes and one
+    // punctuation fix). One-time, marker-guarded, workings-only update
+    // for the seven listed problems, copied from the validated file;
+    // prompts, options, answers, diagrams, hints, topics, and every
+    // other working are preserved, so organizer edits elsewhere are
+    // never overwritten. A failure leaves the marker unset so the
+    // next boot can retry; the site still boots.
+    try {
+      const workingsMarker = await getOne("SELECT value FROM settings WHERE key = 'official_workings_20261218'");
+      if (!workingsMarker) {
+        const febFile = path.join(__dirname, 'data', 'problems-2027-02.json');
+        if (fs.existsSync(febFile)) {
+          const febData = JSON.parse(fs.readFileSync(febFile, 'utf8'));
+          if (febData.contestDate !== '2027-02-20') throw new Error('Official workings contestDate must be 2027-02-20.');
+          const targets = [
+            ['division-1', 7], ['division-1', 12], ['division-1', 15],
+            ['division-2', 2], ['division-2', 11], ['division-2', 13],
+            ['division-2', 14],
+          ];
+          const updates = targets.map(([division, problemNumber]) => {
+            const prob = (febData.divisions[division].problems || [])
+              .find((p) => Number(p.problemNumber) === problemNumber);
+            if (!prob || typeof prob.working !== 'string' || !prob.working.trim()) {
+              throw new Error('Official working missing for ' + division + ' problem ' + problemNumber + '.');
+            }
+            return { division, problemNumber, working: prob.working };
+          });
+          for (const u of updates) {
+            await client.execute({
+              sql: 'UPDATE problems SET working = ? WHERE division = ? AND problem_number = ?',
+              args: [u.working, u.division, u.problemNumber],
+            });
+          }
+          await client.execute({ sql: "INSERT OR IGNORE INTO settings (key, value) VALUES ('official_workings_20261218', ?)", args: [new Date().toISOString()] });
+          console.log('Strengthened official February 2027 workings (7 problems, workings only).');
+        }
+      }
+    } catch (e) {
+      console.error('Official workings update skipped (site still boots):', e.message);
     }
     // --- Dec 3, 2026 migration: per-question answer times for score reports ---
     // Sessions store only a TOTAL elapsed time, so a report cannot say
@@ -1880,6 +1985,51 @@ async function applySpecialCorrection20261217(corrections) {
     {
       sql: 'INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)',
       args: [SPECIAL_CORRECTION_20261217_KEY, 'applied'],
+    },
+  ]);
+  return true;
+}
+// One-time Dec 18, 2026 diagram/working fix (Anderson approved):
+// the visual audit found wrong diagrams on D1 Q7 and D2 Q5, Q6, Q8,
+// Q14, Q15, a wrong working on D2 Q2, and working gaps on D2 Q11
+// and Q15. This updates ONLY the working, diagram, and
+// working_diagram columns of those eight already-seeded rows from
+// the JSON, once, guarded by a settings marker. Prompts, options,
+// correct answers, hints, and topics are not touched. After it runs,
+// SPECIAL is insert-only frozen again.
+const SPECIAL_DIAGRAM_WORKING_20261218_KEY = 'special_diagram_working_2026_12_18';
+const SPECIAL_DIAGRAM_WORKING_20261218_ROWS = [
+  { mockTestId: 'd1-special', problemNumber: 7 },
+  { mockTestId: 'd2-special', problemNumber: 2 },
+  { mockTestId: 'd2-special', problemNumber: 5 },
+  { mockTestId: 'd2-special', problemNumber: 6 },
+  { mockTestId: 'd2-special', problemNumber: 8 },
+  { mockTestId: 'd2-special', problemNumber: 11 },
+  { mockTestId: 'd2-special', problemNumber: 14 },
+  { mockTestId: 'd2-special', problemNumber: 15 },
+];
+async function applySpecialDiagramWorking20261218(updates) {
+  if (await getSetting(SPECIAL_DIAGRAM_WORKING_20261218_KEY)) return false;
+  const byKey = new Map((updates || []).map((u) => [u.mockTestId + ':' + u.problemNumber, u]));
+  const rows = SPECIAL_DIAGRAM_WORKING_20261218_ROWS.map((r) => byKey.get(r.mockTestId + ':' + r.problemNumber));
+  if (rows.some((r) => !r)) return false;
+  for (const r of rows) {
+    const existing = await getOne(
+      'SELECT mock_test_id FROM mock_problems WHERE version = ? AND mock_test_id = ? AND problem_number = ?',
+      [SPECIAL_MOCK_VERSION, r.mockTestId, r.problemNumber]
+    );
+    if (!existing) return false; // not seeded yet; retry next boot, no marker
+  }
+  await batch([
+    ...rows.map((r) => ({
+      sql: `UPDATE mock_problems
+            SET working = ?, diagram = ?, working_diagram = ?
+            WHERE version = ? AND mock_test_id = ? AND problem_number = ?`,
+      args: [r.working || '', r.diagram || '', r.workingDiagram || '', SPECIAL_MOCK_VERSION, r.mockTestId, r.problemNumber],
+    })),
+    {
+      sql: 'INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)',
+      args: [SPECIAL_DIAGRAM_WORKING_20261218_KEY, 'applied'],
     },
   ]);
   return true;
@@ -3002,6 +3152,7 @@ module.exports = {
   insertSpecialMockTest,
   insertSpecialMockProblem,
   applySpecialCorrection20261217,
+  applySpecialDiagramWorking20261218,
   grantSpecialMock,
   GRANT_CURRENT_MOCK_VERSION_TO_ALL_OWNERS,
   versionLabel,

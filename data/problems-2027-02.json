@@ -121,7 +121,7 @@
       "3"
      ],
      "correctAnswer": "3",
-     "working": "Call the digits $a$ and $b$. The condition $ab = 2(a + b)$ rearranges to $(a - 2)(b - 2) = 4$. Since $a$ and $b$ are digits with $a$ at least $1$, the factor pairs of $4$ give $(a - 2, b - 2)$ equal to $(1, 4)$, $(2, 2)$, or $(4, 1)$. These give the numbers $36$, $44$, and $63$, so there are $3$ such numbers.",
+     "working": "Call the digits $a$ and $b$, so $a$ is from $1$ to $9$ and $b$ is from $0$ to $9$. The condition $ab = 2(a + b)$ rearranges to $ab - 2a - 2b = 0$, and adding $4$ to both sides gives $(a - 2)(b - 2) = 4$. The integer factor pairs for $(a - 2, b - 2)$ are $(1, 4)$, $(2, 2)$, $(4, 1)$, $(-1, -4)$, $(-2, -2)$, and $(-4, -1)$. The last three would make $b$ negative or $a$ not a positive digit, so only the first three are possible. These give the numbers $36$, $44$, and $63$, so there are $3$ such numbers.",
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: Digit equations",
@@ -206,7 +206,7 @@
       "5"
      ],
      "correctAnswer": "1",
-     "working": "Look at remainders on division by $3$. Since $10$ leaves remainder $1$ and $20$ leaves remainder $2$, the numbers $p$, $p + 10$, and $p + 20$ leave three different remainders, so one of them is a multiple of $3$. A prime multiple of $3$ must be $3$ itself, and $p + 10$ and $p + 20$ are both bigger than $3$, so $p = 3$. Indeed $3$, $13$, and $23$ are all prime, so there is $1$ such prime.",
+     "working": "Look at remainders on division by $3$: since $10$ leaves remainder $1$ and $20$ leaves remainder $2$, the numbers $p$, $p + 10$, and $p + 20$ leave three different remainders, so one of them is a multiple of $3$. A prime multiple of $3$ must be $3$ itself, and $p + 10$ and $p + 20$ are both bigger than $3$, so $p = 3$. Indeed, $3$, $13$, and $23$ are all prime, so there is $1$ such prime.",
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: Primes and remainders",
@@ -257,7 +257,7 @@
       "25"
      ],
      "correctAnswer": "19",
-     "working": "Two odd digits add to an even number and one digit is at most $9$, so the number has three digits. Write each digit as $2k + 1$ where $k$ is from $0$ to $4$; the digit sum condition makes the three values of $k$ add to $6$. Ignoring the cap of $4$ there are $\\binom{8}{2} = 28$ choices. A value of $k$ that is $5$ or $6$ can happen for $3$ choices of digit and $3$ ways to share the rest, giving $9$ bad choices. So there are $28 - 9 = 19$ numbers.",
+     "working": "One digit is at most $9$, and two odd digits add to an even number, so the number must have three digits. Write each digit as $2k + 1$, where $k$ is from $0$ to $4$. The digit sum condition gives $2(k₁ + k₂ + k₃) + 3 = 15$, so $k₁ + k₂ + k₃ = 6$. Ignoring the cap of $4$, stars and bars gives $\\binom{6 + 3 - 1}{2} = \\binom{8}{2} = 28$ choices. Now subtract the choices where one value of $k$ is $5$ or $6$: for a fixed digit position, $k = 5$ leaves a total of $1$ for the other two values, which can be split in $2$ ways, and $k = 6$ leaves a total of $0$, which can be split in $1$ way. That is $3$ bad choices for each of the $3$ positions, and two positions cannot both be bad because $5 + 5$ already exceeds $6$. So there are $28 - 3 \\times 3 = 19$ numbers.",
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting and Probability: Digit counting",
@@ -299,7 +299,7 @@
       "81"
      ],
      "correctAnswer": "47",
-     "working": "Squaring $x + \\frac{1}{x} = 3$ gives $x² + 2 + \\frac{1}{x²} = 9$, so $x² + \\frac{1}{x²} = 7$. Squaring again gives $x⁴ + 2 + \\frac{1}{x⁴} = 49$, so $x⁴ + \\frac{1}{x⁴} = 47$.",
+     "working": "Since $x$ is not $0$, squaring gives $(x + \\frac{1}{x})² = x² + 2 \\cdot x \\cdot \\frac{1}{x} + \\frac{1}{x²} = x² + 2 + \\frac{1}{x²}$. The left side is $3² = 9$, so $x² + \\frac{1}{x²} = 7$. Squaring this result in the same way, the middle term is again $2 \\cdot x² \\cdot \\frac{1}{x²} = 2$, so $x⁴ + 2 + \\frac{1}{x⁴} = 7² = 49$. Therefore $x⁴ + \\frac{1}{x⁴} = 47$.",
      "diagram": "",
      "workingDiagram": "",
      "topic": "Algebra: Squaring expressions",
@@ -452,7 +452,7 @@
       "84"
      ],
      "correctAnswer": "66",
-     "working": "For a row of $n$ squares with neighboring colors different, let $dₙ$ count rows whose ends differ and $sₙ$ count rows whose ends match. The first square has $3$ choices and each later square has $2$, so $dₙ + sₙ = 3 \\times 2ⁿ⁻¹$. Also $sₙ = d_{n-1}$, because to end on the first color the shorter row must end on a different color. Starting from $d₂ = 6$ and $s₂ = 0$, the pairs $(sₙ, dₙ)$ for $n = 3, 4, 5, 6$ are $(6, 6)$, $(6, 18)$, $(18, 30)$, and $(30, 66)$. So there are $66$ colorings.",
+     "working": "For a row of $n$ squares with neighboring colors different, let $dₙ$ count rows whose ends differ and $sₙ$ count rows whose ends match. Add one square to a row of length $n - 1$. If the shorter row ends on a color different from its first color, the new square can match the first color, giving matching ends, or use the third color, giving different ends. If the shorter row already has matching ends, both allowed colors for the new square differ from the first color, giving different ends. So $sₙ = d_{n-1}$ and $dₙ = d_{n-1} + 2s_{n-1}$. For $n = 2$, the first square has $3$ choices and the second has $2$, and the ends must differ, so $(s₂, d₂) = (0, 6)$. Applying the two rules step by step gives $(s₃, d₃) = (6, 6)$, $(s₄, d₄) = (6, 18)$, $(s₅, d₅) = (18, 30)$, and $(s₆, d₆) = (30, 66)$. So there are $66$ colorings.",
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting and Probability: Recurrence counting",
@@ -486,7 +486,7 @@
       "264"
      ],
      "correctAnswer": "864",
-     "working": "Use $1000 = 8 \\times 125$. The power $2²⁰²⁶$ is a multiple of $8$. For division by $125$, powers of $2$ repeat their remainders every $100$ steps because $2¹⁰⁰$ leaves remainder $1$, so $2²⁰²⁶$ leaves the same remainder as $2²⁶ = (2⁷)³ \\times 2⁵$. Since $2⁷ = 128$ leaves remainder $3$, this is $27 \\times 32 = 864$, which leaves remainder $114$ on division by $125$. The numbers below $1000$ leaving remainder $114$ on division by $125$ are $114, 239, 364, 489, 614, 739, 864, 989$, and the only multiple of $8$ among them is $864$. So the remainder is $864$.",
+     "working": "Use $1000 = 8 \\times 125$. Since the exponent $2026$ is at least $3$, the power $2²⁰²⁶$ is a multiple of $8$. For division by $125$, Euler's theorem applies because $2$ and $125$ share no common factor, and $\\varphi(125) = 100$, since a whole number shares a common factor with $125$ exactly when it is a multiple of $5$, and $100$ of the numbers from $1$ to $125$ are not multiples of $5$. So $2¹⁰⁰$ leaves remainder $1$ on division by $125$. Since $2026 = 20 \\times 100 + 26$, the power $2²⁰²⁶$ leaves the same remainder as $2²⁶ = (2⁷)³ \\times 2⁵$. Now $2⁷ = 128$ leaves remainder $3$, so this remainder matches $3³ \\times 32 = 864$, which leaves remainder $114$ on division by $125$. The numbers below $1000$ leaving remainder $114$ on division by $125$ are $114, 239, 364, 489, 614, 739, 864, 989$. Their remainders on division by $8$ are $2, 7, 4, 1, 6, 3, 0, 5$ in the same order, so the only multiple of $8$ among them is $864$. Therefore the remainder on division by $1000$ is $864$.",
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: Remainders of powers",
@@ -503,7 +503,7 @@
       "50"
      ],
      "correctAnswer": "112",
-     "working": "The sum is $\\frac{n(n + 1)(2n + 1)}{6}$, so we need $n(n + 1)(2n + 1)$ divisible by $1200 = 16 \\times 3 \\times 25$. One of $n$, $n + 1$, and $2n + 1$ is always divisible by $3$, so the real conditions come from $16$ and $25$. Since $2n + 1$ is odd, the factor $16$ must divide $n$ or $n + 1$, so $n$ leaves remainder $0$ or $15$ on division by $16$. The three factors share no common factor with each other, so $25$ must divide one of them, meaning $n$ leaves remainder $0$, $24$, or $12$ on division by $25$. Checking $15, 16, 31, 32, 47, 48, 63, 64, 79, 80, 95, 96, 111, 112$ in order, the first with an allowed remainder on division by $25$ is $112$, where $2n + 1 = 225$. So the smallest such $n$ is $112$.",
+     "working": "The sum is $\\frac{n(n + 1)(2n + 1)}{6}$, so we need $n(n + 1)(2n + 1)$ divisible by $1200 = 16 \\times 3 \\times 25$. One of the three factors is always divisible by $3$: if $n$ leaves remainder $0$, $1$, or $2$ on division by $3$, then $n$, $2n + 1$, or $n + 1$ respectively is divisible by $3$. So the conditions to force are divisibility by $16$ and by $25$, which then combine with the factor $3$ because $16$, $3$, and $25$ share no common factors with each other. Since $2n + 1$ is odd and exactly one of $n$ and $n + 1$ is even, all four factors of $2$ must lie in that even number, so $16$ divides $n$ or $n + 1$ and $n$ leaves remainder $0$ or $15$ on division by $16$. The three factors are pairwise coprime: a common divisor of $n$ and $n + 1$ divides their difference $1$, a common divisor of $n$ and $2n + 1$ divides $(2n + 1) - 2n = 1$, and a common divisor of $n + 1$ and $2n + 1$ divides $2(n + 1) - (2n + 1) = 1$. So the factor $25$ cannot be split between them and must divide one factor completely. That gives $n$ leaving remainder $0$, $24$, or $12$ on division by $25$, where the last case comes from $2n + 1$ being a multiple of $25$, so $2n$ leaves remainder $24$ and $n$ leaves remainder $12$. The positive values of $n$ up to $112$ leaving remainder $0$ or $15$ on division by $16$ are $15, 16, 31, 32, 47, 48, 63, 64, 79, 80, 95, 96, 111, 112$, and their remainders on division by $25$ are $15, 16, 6, 7, 22, 23, 13, 14, 4, 5, 20, 21, 11, 12$ in the same order. The first allowed remainder is the last one, at $n = 112$. Checking it, $112$ is divisible by $16$ and $2 \\times 112 + 1 = 225$ is divisible by both $3$ and $25$, so the smallest such $n$ is $112$.",
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: Divisibility of sums",

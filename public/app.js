@@ -1345,7 +1345,7 @@ function mathifySegment(seg) {
       const exp = powM[2].startsWith('{') ? powM[2] : '{' + powM[2] + '}';
       out += '$' + powM[1] + '^' + exp + '$'; i += powM[0].length; continue;
     }
-    const rootFracM = /^(\d*)\s*(√|∛)\s*(\d+(?:\.\d+)?|[A-Za-z])\s*\/\s*(\d+(?:\.\d+)?)/.exec(seg.slice(i));
+    const rootFracM = /^(\d*)\s*(√|∛)\s*(\d+(?:\.\d+)?|[A-Za-z])\/(\d+(?:\.\d+)?)/.exec(seg.slice(i));
     if (rootFracM && !/[A-Za-z0-9]/.test(seg[i - 1] || '')) {
       const index = rootFracM[2] === '∛' ? '[3]' : '';
       out += '$\\frac{' + rootFracM[1] + '\\sqrt' + index + '{' + rootFracM[3] + '}}{' + rootFracM[4] + '}$';
@@ -1355,8 +1355,16 @@ function mathifySegment(seg) {
       const root = readRootAt(seg, i);
       if (root) { out += '$' + root.latex + '$'; i = root.end; continue; }
     }
-    const fracM = /^(\d+)\s*\/\s*(\d+)\b/.exec(seg.slice(i));
-    if (fracM && !/[A-Za-z0-9.]/.test(seg[i - 1] || '')) {
+    /* Only an unspaced digit/digit is a fraction. A spaced slash is
+       prose or a division step ("the grid is 7 8 5 / 3 4 1",
+       "36 / 2 + 1 = 19", "12 x 9 / 2 = 54") and stays as written.
+       A slash chain is a date or version ("12/18/2026", "2027/02"),
+       never a fraction, so a neighbouring slash or a leading-zero
+       part also blocks the conversion. */
+    const fracM = /^(\d+)\/(\d+)\b/.exec(seg.slice(i));
+    if (fracM && !/[A-Za-z0-9./]/.test(seg[i - 1] || '')
+      && seg[i + fracM[0].length] !== '/'
+      && !/^0\d/.test(fracM[1]) && !/^0\d/.test(fracM[2])) {
       out += '$\\frac{' + fracM[1] + '}{' + fracM[2] + '}$'; i += fracM[0].length; continue;
     }
     out += c;
@@ -1449,7 +1457,17 @@ function mathifyHtml(text, allowHtml) {
       const newline = raw.indexOf('\n', i + 1);
       if (close !== -1 && (newline === -1 || close < newline)) {
         flushPlain();
-        const math = '$' + latexifyRadicand(raw.slice(i + 1, close)) + '$';
+        /* A comma or semicolon orphaned at the end of the math
+           ("$0,1,2,$ or $3$") belongs to the sentence, not the
+           expression: move it outside the delimiters so it renders
+           in the text font with normal spacing. */
+        let inner = raw.slice(i + 1, close);
+        let trailing = '';
+        if (/[,;]$/.test(inner) && !/\\(?:text|mathrm)\{[^}]*[,;]$/.test(inner)) {
+          trailing = inner.slice(-1);
+          inner = inner.slice(0, -1);
+        }
+        const math = '$' + latexifyRadicand(inner) + '$' + trailing;
         out += allowHtml ? math : esc(math);
         i = close + 1;
         continue;
@@ -1544,21 +1562,35 @@ function diagramLabelLatex(raw) {
   const mathWords = ['side', 'height', 'area', 'angle', 'diagonal', 'focus', 'coin', 'cut', 'fold', 'line', 'center', 'legs', 'square', 'hexagon', 'central', 'shaded', 'minus', 'degrees', 'degree', 'pi', 'root', 'over', 'radius', 'base', 'width', 'length', 'east', 'north', 'apart', 'hands', 'on', 'the', 'is', 'and', 'by', 'per', 'cm', 'mm', 'km', 'm'];
   const words = s.match(/[A-Za-z]+/g) || [];
   const prose = words.filter((w) => w.length >= 3 && mathWords.indexOf(w.toLowerCase()) === -1 && !/^[A-Z]+$/.test(w));
-  const hasMath = /[0-9=√°π²³×÷<>′]|\b(?:angle|side|height|area|diagonal|focus|radius)\b/i.test(s)
-    || /^[A-Za-z]$/.test(s) || /\b[A-Z]{2,4}\b/.test(s);
+  const hasMath = /[0-9=√°π²³×÷<>′∠△]|\b(?:angle|side|height|area|diagonal|focus|radius)\b/i.test(s)
+    || /^[A-Za-z]$/.test(s) || /\b[A-Z]{2,4}\b/.test(s) || /^[A-Za-z]\/[A-Za-z0-9]$/.test(s);
   if (!hasMath || prose.length >= 3) return null;
   if (s.length > 28 && words.length >= 5 && !/[=√°²³<>]/.test(s)) return null;
   let out = s.replace(/&/g, '\\&').replace(/\$/g, '\\$').replace(/#/g, '\\#').replace(/%/g, '\\%');
+  /* Literal braces ("the {7/3} star") must stay visible, a clock
+     time must not get relation spacing around its colon, and an
+     ellipsis is \ldots, not three full stops. */
+  out = out.replace(/\{/g, '\\{').replace(/\}/g, '\\}');
+  out = out.replace(/\b(\d{1,2}:\d{2})\b/g, '\\text{$1}');
+  out = out.replace(/\.\.\.|…/g, '\\ldots ');
+  out = out.replace(/\broot\s+(\d+(?:\.\d+)?|[A-Za-z])\b/gi, '\\sqrt{$1}');
   out = out.replace(/√\(([^()]*)\)/g, (m, inner) => '\\sqrt{' + inner + '}');
   out = out.replace(/√([0-9]+(?:\.[0-9]+)?|[A-Za-z])/g, '\\sqrt{$1}');
   out = out.replace(/∛([0-9]+(?:\.[0-9]+)?|[A-Za-z])/g, '\\sqrt[3]{$1}');
   out = out.replace(/(\d+)\s*\/\s*(\d+)/g, '\\frac{$1}{$2}');
+  out = out.replace(/(?<![A-Za-z0-9])([A-Za-z])\/(\d+|[A-Za-z])(?![A-Za-z0-9])/g, '\\frac{$1}{$2}');
+  out = out.replace(/(?<![A-Za-z0-9])(\d+)\/([A-Za-z])(?![A-Za-z0-9])/g, '\\frac{$1}{$2}');
   const sup = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
   out = out.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (run) => '^{' + Array.from(run).map((c) => sup[c]).join('') + '}');
   out = out.replace(/°/g, '^\\circ').replace(/\bdegrees?\b/gi, '^\\circ');
-  out = out.replace(/π/g, '\\pi').replace(/\bpi\b/gi, '\\pi');
-  out = out.replace(/×/g, '\\times').replace(/÷/g, '\\div').replace(/[·∙]/g, '\\cdot');
-  out = out.replace(/≤/g, '\\le').replace(/≥/g, '\\ge').replace(/≠/g, '\\ne').replace(/△/g, '\\triangle');
+  /* One pass for both spellings: replacing π first and then the
+     word pi re-matches the "pi" inside the new \pi and doubles the
+     backslash ("25\\pi"), which KaTeX renders as a line break. */
+  out = out.replace(/π|(?<![A-Za-z])pi(?![A-Za-z])/gi, '\\pi');
+  out = out.replace(/×/g, '\\times ').replace(/÷/g, '\\div ').replace(/[·∙]/g, '\\cdot ');
+  out = out.replace(/≤/g, '\\le ').replace(/≥/g, '\\ge ').replace(/≠/g, '\\ne ');
+  out = out.replace(/△\s*/g, '\\triangle ').replace(/∠\s*/g, '\\angle ');
+  out = out.replace(/(\d)(st|nd|rd|th)\b/g, '$1\\text{$2}');
   out = out.replace(/′/g, "'").replace(/−/g, '-');
   out = out.replace(/\bangle\s+/gi, '\\angle ');
   out = out.replace(/\bminus\b/gi, '-');
@@ -1566,10 +1598,13 @@ function diagramLabelLatex(raw) {
   out = out.replace(/(\\[a-zA-Z]+)|([A-Za-z]+)/g, (m, cmd, word) => {
     if (cmd) return cmd;
     if (/^[A-Z]+$/.test(word) || word.length === 1) return word;
-    if (/^(?:ab|xy|rs|st|cm|mm|km)$/.test(word)) return word;
+    if (/^(?:ab|xy|rs|st|nd|rd|th|cm|mm|km|ft|in)$/.test(word)) return word;
     return '\\text{' + word + '}';
   });
   out = out.replace(/\\text\{([^}]*)\} /g, '\\text{$1 }').replace(/(?<!\\) \\text\{/g, '\\ \\text{');
+  /* Collapse any doubled command backslash left by older stored
+     labels so KaTeX never sees a line-break command. */
+  out = out.replace(/\\\\(?=[a-zA-Z])/g, '\\');
   return out;
 }
 
@@ -1587,7 +1622,9 @@ function renderDiagramMath(root) {
   const NS = 'http://www.w3.org/2000/svg';
   texts.forEach((el) => {
     if (el.dataset.latexDone) return;
-    const latex = el.getAttribute('data-latex') || diagramLabelLatex(el.textContent);
+    const stored = el.getAttribute('data-latex');
+    const latex = (stored ? stored.replace(/\\\\(?=[a-zA-Z])/g, '\\') : null)
+      || diagramLabelLatex(el.textContent);
     if (!latex) { el.dataset.latexDone = 'plain'; return; }
     const x = parseFloat(el.getAttribute('x'));
     const y = parseFloat(el.getAttribute('y'));
