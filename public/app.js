@@ -58,6 +58,329 @@ const saveState = {
 };
 
 
+
+/* ---------- Full screen test mode (mock tests and real contest) ----------
+   Starting or resuming a test requests full screen from the click
+   itself, because browsers only allow the request during a user
+   gesture. The timer bar is sticky in CSS, so it stays visible while
+   scrolling in full screen and in the fallback focus mode. iPhone
+   Safari cannot put an ordinary page element into full screen, so
+   unsupported or denied requests fall back to focus mode: site header
+   and footer hidden, timer pinned, test fully usable. Exiting full
+   screen during an active test shows a warning every time; contest
+   exits are also logged as anti-cheat flags for organizer review.
+   Finishing does not auto-exit: the result screen explains how to
+   exit (press and hold Esc, or the platform equivalent) and offers an
+   Exit full screen button. */
+const fullscreenTest = {
+  kind: null,
+  pendingKind: null,
+  finishedKind: null,
+  active: false,
+  entered: false,
+  exitCount: 0,
+  intentionalExit: false,
+  fallback: false,
+  requestPending: false,
+  transitionUntil: 0,
+};
+
+function fullscreenElementNow() {
+  return document.fullscreenElement || document.webkitFullscreenElement || null;
+}
+
+function fullscreenRequestMethod() {
+  const el = document.documentElement;
+  if (!el) return null;
+  if (document.fullscreenEnabled === false && document.webkitFullscreenEnabled === false) return null;
+  return el.requestFullscreen || el.webkitRequestFullscreen || null;
+}
+
+function fullscreenSupported() {
+  return !!fullscreenRequestMethod();
+}
+
+function fullscreenIds(kind) {
+  return kind === 'mock'
+    ? {
+      panel: 'portal-mock-test', status: 'mock-fullscreen-status', button: 'mock-fullscreen-btn',
+      warning: 'mock-fullscreen-warning', warningText: 'mock-fullscreen-warning-text',
+      returnButton: 'mock-fullscreen-return-btn', continueButton: 'mock-fullscreen-continue-btn',
+      exitNote: 'mock-result-fullscreen-exit', exitText: 'mock-result-fullscreen-exit-text',
+      exitButton: 'mock-result-exit-fullscreen-btn',
+    }
+    : {
+      panel: 'portal-test', status: 'test-fullscreen-status', button: 'test-fullscreen-btn',
+      warning: 'test-fullscreen-warning', warningText: 'test-fullscreen-warning-text',
+      returnButton: 'test-fullscreen-return-btn', continueButton: 'test-fullscreen-continue-btn',
+      exitNote: 'result-fullscreen-exit', exitText: 'result-fullscreen-exit-text',
+      exitButton: 'result-exit-fullscreen-btn',
+    };
+}
+
+function fullscreenExitInstructions() {
+  if (fullscreenElementNow()) {
+    return 'To exit full screen, press and hold Esc. On a Mac, you can also move your pointer to the top of the screen and click the green button. On Android, swipe down from the top or use Back. You can also tap Exit full screen.';
+  }
+  if (!fullscreenSupported()) {
+    return 'Full screen is not available in this browser, so the test used focus mode with the timer pinned at the top. There is nothing to exit.';
+  }
+  return 'You are already out of full screen, so there is nothing to exit.';
+}
+
+function updateFullscreenExitNotes() {
+  ['contest', 'mock'].forEach((kind) => {
+    const ids = fullscreenIds(kind);
+    const note = document.getElementById(ids.exitNote);
+    if (!note) return;
+    const show = fullscreenTest.finishedKind === kind && !fullscreenTest.active;
+    note.classList.toggle('hidden', !show);
+    if (!show) return;
+    const text = document.getElementById(ids.exitText);
+    if (text) text.textContent = fullscreenExitInstructions();
+    const btn = document.getElementById(ids.exitButton);
+    if (btn) btn.classList.toggle('hidden', !fullscreenElementNow());
+  });
+}
+
+function updateFullscreenUI() {
+  ['contest', 'mock'].forEach((kind) => {
+    const ids = fullscreenIds(kind);
+    const status = document.getElementById(ids.status);
+    const btn = document.getElementById(ids.button);
+    if (!status || !btn) return;
+    const isCurrent = fullscreenTest.active && fullscreenTest.kind === kind;
+    const inFullscreen = !!fullscreenElementNow();
+    status.classList.remove('warning');
+    if (!isCurrent) {
+      status.textContent = 'Full screen starts with the test';
+      btn.textContent = 'Enter full screen';
+      btn.classList.remove('hidden');
+      return;
+    }
+    if (inFullscreen) {
+      status.textContent = 'Full screen on. Exiting shows a warning.';
+      btn.classList.add('hidden');
+    } else if (!fullscreenSupported()) {
+      status.textContent = 'Full screen is not available in this browser. Focus mode is on and the timer stays pinned.';
+      btn.classList.add('hidden');
+    } else if (fullscreenTest.exitCount > 0) {
+      status.textContent = 'Warning: exited full screen ' + fullscreenTest.exitCount
+        + (fullscreenTest.exitCount === 1 ? ' time' : ' times') + '. Timer still running.';
+      status.classList.add('warning');
+      btn.textContent = 'Return to full screen';
+      btn.classList.remove('hidden');
+    } else if (fullscreenTest.fallback) {
+      status.textContent = 'Full screen did not open. Tap Enter full screen, or keep working with the timer pinned.';
+      btn.textContent = 'Enter full screen';
+      btn.classList.remove('hidden');
+    } else {
+      status.textContent = 'Opening full screen. The timer stays pinned at the top.';
+      btn.textContent = 'Enter full screen';
+      btn.classList.remove('hidden');
+    }
+  });
+  updateFullscreenExitNotes();
+}
+
+function hideFullscreenWarning(kind) {
+  const warning = document.getElementById(fullscreenIds(kind).warning);
+  if (warning) warning.classList.add('hidden');
+}
+
+function showFullscreenWarning(kind) {
+  const ids = fullscreenIds(kind);
+  const warning = document.getElementById(ids.warning);
+  if (!warning) return;
+  const text = document.getElementById(ids.warningText);
+  if (text) {
+    text.textContent = kind === 'contest'
+      ? 'This exit was recorded for organizer review (exit ' + fullscreenTest.exitCount + '). Your timer is still running. Return to full screen now.'
+      : 'Stay in full screen for the whole mock test (exit ' + fullscreenTest.exitCount + '). Your timer is still running. Return to full screen now.';
+  }
+  warning.classList.remove('hidden');
+  const returnBtn = document.getElementById(ids.returnButton);
+  if (returnBtn) returnBtn.focus();
+}
+
+function requestTestFullscreen(kind) {
+  if (fullscreenElementNow()) {
+    fullscreenTest.entered = true;
+    fullscreenTest.fallback = false;
+    updateFullscreenUI();
+    return Promise.resolve(true);
+  }
+  const method = fullscreenRequestMethod();
+  if (!method) {
+    fullscreenTest.fallback = true;
+    updateFullscreenUI();
+    return Promise.resolve(false);
+  }
+  if (fullscreenTest.requestPending) return Promise.resolve(false);
+  fullscreenTest.requestPending = true;
+  let result;
+  try {
+    result = method.call(document.documentElement);
+  } catch (e) {
+    fullscreenTest.requestPending = false;
+    fullscreenTest.fallback = true;
+    updateFullscreenUI();
+    return Promise.resolve(false);
+  }
+  const done = (ok) => {
+    fullscreenTest.requestPending = false;
+    if (ok || fullscreenElementNow()) {
+      fullscreenTest.entered = true;
+      fullscreenTest.fallback = false;
+      hideFullscreenWarning(kind);
+    } else {
+      fullscreenTest.fallback = true;
+    }
+    updateFullscreenUI();
+    return !!(ok || fullscreenElementNow());
+  };
+  if (result && typeof result.then === 'function') {
+    return result.then(() => done(true), () => done(false));
+  }
+  /* Older Safari returns undefined; the change event confirms entry. */
+  return Promise.resolve(done(!!fullscreenElementNow()));
+}
+
+function exitTestFullscreen() {
+  if (!fullscreenElementNow()) { updateFullscreenUI(); return Promise.resolve(true); }
+  fullscreenTest.intentionalExit = true;
+  let result;
+  try {
+    if (document.exitFullscreen) result = document.exitFullscreen();
+    else if (document.webkitExitFullscreen) result = document.webkitExitFullscreen();
+  } catch (e) { result = null; }
+  const done = () => { updateFullscreenUI(); return true; };
+  if (result && typeof result.then === 'function') return result.then(done, done);
+  return Promise.resolve(done());
+}
+
+/* Called synchronously from the Start, Resume, Take test, and Retake
+   clicks, before any await, so the browser still counts the click as
+   the gesture that allows full screen. */
+function primeTestFullscreen(kind) {
+  if (!document.getElementById(fullscreenIds(kind).panel)) return;
+  fullscreenTest.pendingKind = kind;
+  fullscreenTest.intentionalExit = false;
+  if (!fullscreenTest.active || fullscreenTest.kind !== kind) fullscreenTest.exitCount = 0;
+  requestTestFullscreen(kind);
+}
+
+function cancelPendingTestFullscreen(kind) {
+  if (fullscreenTest.pendingKind !== kind) return;
+  fullscreenTest.pendingKind = null;
+  if (!fullscreenTest.active && fullscreenElementNow()) exitTestFullscreen();
+  updateFullscreenUI();
+}
+
+function activateTestFullscreen(kind) {
+  const sameRun = fullscreenTest.active && fullscreenTest.kind === kind;
+  if (!sameRun) {
+    fullscreenTest.exitCount = fullscreenTest.pendingKind === kind ? fullscreenTest.exitCount : 0;
+    fullscreenTest.entered = !!fullscreenElementNow();
+    fullscreenTest.fallback = !fullscreenSupported();
+  }
+  fullscreenTest.kind = kind;
+  fullscreenTest.pendingKind = null;
+  fullscreenTest.finishedKind = null;
+  fullscreenTest.active = true;
+  fullscreenTest.intentionalExit = false;
+  if (document.body) document.body.classList.add('test-focus-mode');
+  hideFullscreenWarning(kind);
+  updateFullscreenUI();
+  if (!fullscreenElementNow() && !fullscreenTest.requestPending) requestTestFullscreen(kind);
+}
+
+function finishTestFullscreen(kind) {
+  fullscreenTest.active = false;
+  fullscreenTest.pendingKind = null;
+  fullscreenTest.finishedKind = kind;
+  fullscreenTest.intentionalExit = false;
+  if (document.body) document.body.classList.remove('test-focus-mode');
+  hideFullscreenWarning('contest');
+  hideFullscreenWarning('mock');
+  updateFullscreenUI();
+}
+
+function stopTestFullscreen(exitNow) {
+  fullscreenTest.active = false;
+  fullscreenTest.pendingKind = null;
+  fullscreenTest.finishedKind = null;
+  if (document.body) document.body.classList.remove('test-focus-mode');
+  hideFullscreenWarning('contest');
+  hideFullscreenWarning('mock');
+  if (exitNow && fullscreenElementNow()) exitTestFullscreen();
+  else updateFullscreenUI();
+}
+
+function fullscreenTestSubmitted(kind) {
+  return kind === 'mock' ? !!state.mockSubmitted : !!state.testSubmitted;
+}
+
+function onFullscreenChange() {
+  /* Entering or leaving full screen can blur the window for a moment.
+     That transition alone is not a separate focus-loss flag; a real
+     contest exit is already logged as fullscreen-exit below. */
+  fullscreenTest.transitionUntil = Date.now() + 1000;
+  const inFullscreen = !!fullscreenElementNow();
+  if (inFullscreen) {
+    fullscreenTest.entered = true;
+    fullscreenTest.fallback = false;
+    fullscreenTest.intentionalExit = false;
+    if (fullscreenTest.kind) hideFullscreenWarning(fullscreenTest.kind);
+    updateFullscreenUI();
+    return;
+  }
+  const wasEntered = fullscreenTest.entered;
+  fullscreenTest.entered = false;
+  const kind = fullscreenTest.kind;
+  if (fullscreenTest.active && kind && wasEntered && !fullscreenTest.intentionalExit
+    && !fullscreenTestSubmitted(kind)) {
+    fullscreenTest.exitCount += 1;
+    showFullscreenWarning(kind);
+    if (kind === 'contest') {
+      logCheat('fullscreen-exit', 'Exited full screen during contest (exit ' + fullscreenTest.exitCount + ')');
+    }
+  }
+  fullscreenTest.intentionalExit = false;
+  updateFullscreenUI();
+}
+
+document.addEventListener('fullscreenchange', onFullscreenChange);
+document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+document.addEventListener('fullscreenerror', () => {
+  fullscreenTest.requestPending = false;
+  fullscreenTest.fallback = true;
+  updateFullscreenUI();
+});
+document.addEventListener('webkitfullscreenerror', () => {
+  fullscreenTest.requestPending = false;
+  fullscreenTest.fallback = true;
+  updateFullscreenUI();
+});
+
+function wireFullscreenControls() {
+  ['contest', 'mock'].forEach((kind) => {
+    const ids = fullscreenIds(kind);
+    on(ids.button, 'click', () => requestTestFullscreen(kind));
+    on(ids.returnButton, 'click', () => {
+      requestTestFullscreen(kind).then((ok) => {
+        if (!ok && fullscreenTest.active && fullscreenTest.kind === kind) showFullscreenWarning(kind);
+      });
+    });
+    on(ids.continueButton, 'click', () => {
+      hideFullscreenWarning(kind);
+      updateFullscreenUI();
+    });
+    on(ids.exitButton, 'click', () => exitTestFullscreen());
+  });
+  updateFullscreenUI();
+}
+
 /* ---------- Scoring, choices, watermark, timing, and uploads ---------- */
 function choiceLabel(index) {
   return index < 26 ? String.fromCharCode(65 + index) : String(index + 1);
@@ -830,6 +1153,7 @@ function updateResumeButtons() {
 async function handleResumeTest() {
   const btn = $('#resume-test-btn');
   if (btn) { btn.disabled = true; btn.textContent = 'Resuming…'; }
+  primeTestFullscreen('contest');
   try {
     const { data } = await api('/api/test/start', { method: 'POST', body: JSON.stringify({}) });
     if (data && data.submitted) {
@@ -2104,6 +2428,7 @@ function goToSignIn() {
 }
 
 function portalShowLogin() {
+  stopTestFullscreen(true);
   const banner = $('#scratch-upload-banner');
   if (banner) banner.classList.add('hidden');
   $('#portal-login').classList.remove('hidden');
@@ -2117,6 +2442,7 @@ function portalShowLogin() {
 }
 
 function portalShowRules() {
+  stopTestFullscreen(true);
   $('#portal-login').classList.add('hidden');
   $('#portal-main').classList.remove('hidden');
   $('#portal-rules').classList.remove('hidden');
@@ -2230,6 +2556,7 @@ function updateStartButton() {
 
 function showResult(result) {
   result = result || {};
+  finishTestFullscreen('contest');
   stopProblemTiming('contest');
   stopTestTimer();
   stopTestHeartbeat();
@@ -2307,7 +2634,7 @@ async function loadMyFlags() {
       return;
     }
     myFlagsSection.innerHTML = '<h4 class="mt">Flags on your test</h4>'
-      + '<p class="muted small">A flag means the test noticed a tab switch, focus loss, copy, paste, or DevTools attempt. A flag does not take away prizes by itself. The organizer reviews every flag by hand, and you can appeal one here.</p>'
+      + '<p class="muted small">A flag means the test noticed a full screen exit, tab switch, focus loss, copy, paste, or DevTools attempt. A flag does not take away prizes by itself. The organizer reviews every flag by hand, and you can appeal one here.</p>'
       + flags.map((f) => myFlagCard(f)).join('');
     const host = resultPanel && !resultPanel.classList.contains('hidden') ? resultPanel : rulesPanel;
     if (host && myFlagsSection.parentElement !== host) host.appendChild(myFlagsSection);
@@ -2514,6 +2841,7 @@ async function handleStartTest() {
     return;
   }
   const btn = $('#start-test-btn');
+  primeTestFullscreen('contest');
   btn.disabled = true;
   btn.textContent = 'Starting…';
   try {
@@ -2534,6 +2862,7 @@ async function handleStartTest() {
       errBox.classList.add('show');
       btn.disabled = false;
       updateStartButton();
+      cancelPendingTestFullscreen('contest');
       return;
     }
     if (data.submitted) {
@@ -2545,6 +2874,7 @@ async function handleStartTest() {
       errBox.classList.add('show');
       btn.disabled = false;
       updateStartButton();
+      cancelPendingTestFullscreen('contest');
       return;
     }
     beginTest(data);
@@ -2553,6 +2883,7 @@ async function handleStartTest() {
     errBox.classList.add('show');
     btn.disabled = false;
     updateStartButton();
+    cancelPendingTestFullscreen('contest');
   }
 }
 
@@ -2605,7 +2936,8 @@ function beginTest(data) {
   setupScratchpad('contest');
   restoreScratchpad('contest');
   mergeBackupAfterStart('contest');
-  $('#portal-test').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  activateTestFullscreen('contest');
+  window.scrollTo(0, 0);
 }
 
 function startTestTimer() {
@@ -2802,7 +3134,7 @@ function attachAntiCheat() {
   detachAntiCheat();
   pageUnloading = false;
   const onVisibility = () => { if (document.hidden) scheduleCheat('tab-switch', 'Tab hidden during test'); };
-  const onBlur = () => scheduleCheat('focus-loss', 'Window lost focus during test');
+  const onBlur = () => { if (Date.now() >= fullscreenTest.transitionUntil) scheduleCheat('focus-loss', 'Window lost focus during test'); };
   const onCopy = (e) => { e.preventDefault(); logCheat('copy', 'Copy attempt blocked'); };
   const onPaste = (e) => { e.preventDefault(); logCheat('paste', 'Paste attempt blocked'); };
   const onContext = (e) => { e.preventDefault(); logCheat('copy', 'Right-click menu blocked'); };
@@ -3388,6 +3720,7 @@ async function startMockTest(id, opts) {
   }
   const expiredNote = $('#mock-expired-notice');
   if (expiredNote) expiredNote.classList.add('hidden');
+  primeTestFullscreen('mock');
   try {
     const { status, data } = await api('/api/mock-tests/' + encodeURIComponent(id) + '/start', { method: 'POST', body: JSON.stringify({}) });
     if (status === 403 && data && data.error === 'access-expired') {
@@ -3397,17 +3730,20 @@ async function startMockTest(id, opts) {
         expiredNote.innerHTML = TEST_SITE ? 'This mock test is free and unlocked on the test site. Please try again.' : 'Your access to this mock test ended' + (date ? ' on ' + esc(date) : '') + '. Buy it again to keep practicing. <a href="' + esc(buyUrl) + '">Buy again</a>';
         expiredNote.classList.remove('hidden');
       }
+      cancelPendingTestFullscreen('mock');
       portalShowRules();
       $('#portal-mocks').scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
     if (data && data.review) { showMockResult(data); return; }
     if (!data || !data.problems || !data.problems.length) {
+      cancelPendingTestFullscreen('mock');
       window.alert('The mock test could not be loaded. Please try again.');
       return;
     }
     beginMockTest(data, opts);
   } catch (e) {
+    cancelPendingTestFullscreen('mock');
     window.alert('Could not reach the server. Please try again.');
   }
 }
@@ -3464,7 +3800,8 @@ function beginMockTest(data, opts) {
   setupScratchpad('mock');
   restoreScratchpad('mock');
   mergeBackupAfterStart('mock');
-  $('#portal-mock-test').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  activateTestFullscreen('mock');
+  window.scrollTo(0, 0);
 }
 
 function startMockTimer() {
@@ -3674,6 +4011,7 @@ async function submitMockTest(auto) {
 
 function showMockResult(data) {
   data = data || {};
+  finishTestFullscreen('mock');
   stopProblemTiming('mock');
   stopMockTimer();
   stopMockHeartbeat();
@@ -4155,6 +4493,7 @@ function initSiteNav() {
 
 /* ---------- wire up ---------- */
 async function init() {
+  wireFullscreenControls();
   renderScoreStrategy();
   initSiteNav();
   // Registration draft

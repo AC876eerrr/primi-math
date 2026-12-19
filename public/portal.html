@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261218-fullscreen1">
 <!-- KaTeX 0.16.11, jsDelivr only. Renders $...$ LaTeX, including
      \sqrt{...} with the radical bar over the whole radicand, the
      same setup as the sample problems. Source stays visible if the
@@ -172,6 +172,7 @@
                     <li>Write your work on blank scratch paper. Prize contenders may be asked to upload photos or a PDF of that paper after submitting, so keep every page until results are posted.</li>
                     <li>Each question also has an on screen scratchpad, and that scratch work saves with the test.</li>
                     <li>The test submits automatically when the timer reaches zero.</li>
+                    <li>The test opens in full screen when your browser allows it, and the timer stays pinned at the top while you scroll. Exiting full screen during the contest shows a warning and is recorded for organizer review.</li>
                   </ul>
                   <div class="notice"><strong>If your page refreshes or your Wi-Fi drops:</strong> refreshing does NOT count as cheating. Sign back in and use the resume button to pick up where you left off. Your saved answers stay, and the 30 minute clock keeps running from when you started.</div>
                 </section>
@@ -191,9 +192,9 @@
                     <li><strong>No losing focus.</strong> Keep this window in front for the whole test.</li>
                     <li><strong>No copying or pasting.</strong></li>
                     <li><strong>No DevTools.</strong></li>
-                    <li>A tab switch or focus loss is flagged and reviewed by hand before it affects prizes, and the organizer is notified. You can appeal a flag.</li>
+                    <li>A tab switch, focus loss, or full screen exit is flagged and reviewed by hand before it affects prizes, and the organizer is notified. You can appeal a flag.</li>
                   </ul>
-                  <div class="notice lime"><strong>Before you start:</strong> close all other tabs, silence notifications, and use full screen. Keep this window in front for the whole test and do not click outside it.</div>
+                  <div class="notice lime"><strong>Before you start:</strong> close all other tabs and silence notifications. Starting the test opens full screen when your browser allows it. Keep this window in front for the whole test and do not click outside it. If you exit full screen, a warning appears and the exit is recorded for organizer review.</div>
                 </section>
 
                 <section class="portal-card" aria-labelledby="scratch-test-heading">
@@ -231,15 +232,29 @@
             <!-- Test -->
             <div id="portal-test" class="hidden">
               <div class="test-watermark" id="test-watermark" aria-hidden="true"></div>
-              <div class="notice red hidden" id="cheat-banner"><strong>Flagged for review: a tab switch or focus loss was recorded.</strong> Your score still counts. The organizer reviews every flag by hand before it affects prizes, and you can appeal a flag.</div>
-              <div class="test-topbar">
-                <div>
-                  <div class="test-timer-label">Time remaining</div>
-                  <div class="test-timer" id="test-timer">30:00</div>
+              <div class="notice red hidden" id="cheat-banner"><strong>Flagged for review: a tab switch, focus loss, or full screen exit was recorded.</strong> Your score still counts. The organizer reviews every flag by hand before it affects prizes, and you can appeal a flag.</div>
+              <div class="fullscreen-warning hidden" id="test-fullscreen-warning" role="alertdialog" aria-labelledby="test-fullscreen-warning-title" aria-describedby="test-fullscreen-warning-text">
+                <div class="fullscreen-warning-card">
+                  <h3 id="test-fullscreen-warning-title">Warning: you exited full screen</h3>
+                  <p id="test-fullscreen-warning-text">This exit was recorded for organizer review. Your timer is still running.</p>
+                  <div class="fullscreen-warning-actions">
+                    <button type="button" class="btn" id="test-fullscreen-return-btn">Return to full screen</button>
+                    <button type="button" class="btn ghost" id="test-fullscreen-continue-btn">Continue without full screen</button>
+                  </div>
                 </div>
-                <div style="text-align:right">
+              </div>
+              <div class="test-topbar" aria-label="Contest timer and full screen controls">
+                <div class="test-timer-block">
+                  <div class="test-timer-label">Time remaining</div>
+                  <div class="test-timer" id="test-timer" role="timer" aria-label="Time remaining">30:00</div>
+                </div>
+                <div class="test-fullscreen-controls">
+                  <span class="fullscreen-status" id="test-fullscreen-status" role="status">Full screen starts with the test</span>
+                  <button type="button" class="btn dark small" id="test-fullscreen-btn">Enter full screen</button>
+                </div>
+                <div class="test-answered-block">
                   <div class="test-timer-label">Answered</div>
-                  <div class="test-timer" id="test-answered" style="font-size:1.2rem">0 / 15</div>
+                  <div class="test-timer test-answered" id="test-answered">0 / 15</div>
                 </div>
               </div>
               <div class="nav-grid" id="question-nav" role="navigation" aria-label="Questions"></div>
@@ -289,11 +304,15 @@
             <div id="portal-result" class="hidden portal-section-card">
               <h3 id="result-heading">Test Submitted!</h3>
               <p>Thank you for taking the Primi Math contest. Your answers have been submitted.</p>
+              <div class="notice lime fullscreen-exit-note hidden" id="result-fullscreen-exit">
+                <strong>Test finished.</strong> <span id="result-fullscreen-exit-text">To exit full screen, press and hold Esc. On a Mac, you can also move your pointer to the top of the screen and click the green button. On Android, swipe down from the top or use Back.</span>
+                <button type="button" class="btn dark small" id="result-exit-fullscreen-btn">Exit full screen</button>
+              </div>
               <div class="result-score mt"><span id="result-score">0.00</span><small> points / 15</small></div>
               <p class="result-counts hidden" id="result-counts"></p>
               <p class="result-meta">Submission time: <strong id="result-time">0</strong></p>
               <div class="notice lime"><strong>Keep your scratch paper ready.</strong> Prize contenders have 15 minutes after submitting to upload their scratch paper. If the upload banner appears at the top of this portal, upload your pages before its countdown ends. Results and solutions will be posted on the Friday following the contest, within one week.</div>
-              <div class="notice red hidden" id="result-noprizes"><strong>Flagged for review: a tab switch or focus loss was recorded during your test, and the flag was reviewed by hand.</strong> Your score stands. If the flag was upheld, you are not eligible for prizes in this contest. You can appeal a flag from Flags on your test below.</div>
+              <div class="notice red hidden" id="result-noprizes"><strong>Flagged for review: a tab switch, focus loss, or full screen exit was recorded during your test, and the flag was reviewed by hand.</strong> Your score stands. If the flag was upheld, you are not eligible for prizes in this contest. You can appeal a flag from Flags on your test below.</div>
               <div class="notice lime hidden" id="result-ok"><strong>Your submission is complete.</strong> Watch this portal for the scratch paper upload banner if you are a prize contender.</div>
               <div id="result-report"></div>
               <div id="result-review"></div>
@@ -324,15 +343,29 @@
             <!-- Mock test -->
             <div id="portal-mock-test" class="hidden">
               <div class="test-watermark" id="mock-watermark" aria-hidden="true"></div>
-              <div class="notice lime"><strong>Practice mode.</strong> No prizes, but scoring matches the contest: correct +1 point, wrong -0.50 points, blank +0.25 points. Your score and the correct answers are shown when you submit.</div>
-              <div class="test-topbar">
-                <div>
-                  <div class="test-timer-label">Time remaining</div>
-                  <div class="test-timer" id="mock-timer">30:00</div>
+              <div class="notice lime"><strong>Practice mode.</strong> No prizes, but scoring matches the contest: correct +1 point, wrong -0.50 points, blank +0.25 points. The mock opens in full screen when your browser allows it, the timer stays pinned at the top, and exiting full screen shows a warning. Your score and the correct answers are shown when you submit.</div>
+              <div class="fullscreen-warning hidden" id="mock-fullscreen-warning" role="alertdialog" aria-labelledby="mock-fullscreen-warning-title" aria-describedby="mock-fullscreen-warning-text">
+                <div class="fullscreen-warning-card">
+                  <h3 id="mock-fullscreen-warning-title">Warning: you exited full screen</h3>
+                  <p id="mock-fullscreen-warning-text">Stay in full screen for the whole mock test. Your timer is still running.</p>
+                  <div class="fullscreen-warning-actions">
+                    <button type="button" class="btn" id="mock-fullscreen-return-btn">Return to full screen</button>
+                    <button type="button" class="btn ghost" id="mock-fullscreen-continue-btn">Continue without full screen</button>
+                  </div>
                 </div>
-                <div style="text-align:right">
+              </div>
+              <div class="test-topbar" aria-label="Mock test timer and full screen controls">
+                <div class="test-timer-block">
+                  <div class="test-timer-label">Time remaining</div>
+                  <div class="test-timer" id="mock-timer" role="timer" aria-label="Time remaining">30:00</div>
+                </div>
+                <div class="test-fullscreen-controls">
+                  <span class="fullscreen-status" id="mock-fullscreen-status" role="status">Full screen starts with the test</span>
+                  <button type="button" class="btn dark small" id="mock-fullscreen-btn">Enter full screen</button>
+                </div>
+                <div class="test-answered-block">
                   <div class="test-timer-label">Answered</div>
-                  <div class="test-timer" id="mock-answered" style="font-size:1.2rem">0 / 15</div>
+                  <div class="test-timer test-answered" id="mock-answered">0 / 15</div>
                 </div>
               </div>
               <div class="nav-grid" id="mock-nav" role="navigation" aria-label="Questions"></div>
@@ -384,6 +417,10 @@
               <div class="result-score mt"><span id="mock-result-score">0.00</span><small> points / 15</small></div>
               <p class="result-counts hidden" id="mock-result-counts"></p>
               <p class="result-meta">Submission time: <strong id="mock-result-time">0</strong> · Attempts on this test: <strong id="mock-result-attempts">0</strong></p>
+              <div class="notice lime fullscreen-exit-note hidden" id="mock-result-fullscreen-exit">
+                <strong>Test finished.</strong> <span id="mock-result-fullscreen-exit-text">To exit full screen, press and hold Esc. On a Mac, you can also move your pointer to the top of the screen and click the green button. On Android, swipe down from the top or use Back.</span>
+                <button type="button" class="btn dark small" id="mock-result-exit-fullscreen-btn">Exit full screen</button>
+              </div>
               <div id="mock-result-report"></div>
               <div id="mock-review"></div>
               <div class="test-nav mt">
@@ -409,6 +446,6 @@
   </footer>
 
 <script src="/password-toggle.js"></script>
-<script src="/app.js?v=20261218-currency2"></script>
+<script src="/app.js?v=20261218-fullscreen1"></script>
 </body>
 </html>

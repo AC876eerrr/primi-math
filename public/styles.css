@@ -327,13 +327,59 @@ section.block{padding:64px 0;border-bottom:1px solid var(--border)}
 .notice.lime{border-color:var(--lime);background:var(--lime-tint-2);color:var(--lime-tint-text)}
 .notice.red{border-color:var(--danger);background:var(--danger-bg);color:var(--danger-text)}
 .notice strong{font-weight:700}
+/* During a mock or the real contest the timer bar is sticky, so the
+   time is always visible without scrolling back up. Focus mode also
+   removes the site header and footer, including on browsers such as
+   iPhone Safari that cannot put a page element into full screen. */
+body.test-focus-mode .sticky-head,
+body.test-focus-mode footer,
+body.test-focus-mode .portal-head,
+body.test-focus-mode #xp-profile,
+body.test-focus-mode #portal .sec-head,
+body.test-focus-mode #portal .sec-sub{display:none !important}
+body.test-focus-mode #portal{padding-top:18px}
 .test-topbar{
+  position:sticky;top:max(8px,env(safe-area-inset-top));z-index:90;
   display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
-  border:1px solid var(--border);background:var(--panel-2);padding:12px 16px;margin-bottom:18px;
+  border:2px solid var(--lime);background:var(--panel-2);padding:12px 16px;margin-bottom:18px;
+  box-shadow:0 12px 32px rgba(0,0,0,.32);
 }
-.test-timer{font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;font-weight:800}
+.test-timer-block,.test-answered-block{flex:0 0 auto}
+.test-answered-block{text-align:right}
+.test-fullscreen-controls{
+  display:flex;align-items:center;justify-content:center;gap:10px;flex:1 1 260px;flex-wrap:wrap;text-align:center;
+}
+.fullscreen-status{color:var(--muted);font-size:.86rem;font-weight:700}
+.fullscreen-status.warning{color:var(--danger-text)}
+.test-timer{
+  font-family:"Bricolage Grotesque",sans-serif;font-size:1.9rem;line-height:1.05;font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+.test-timer.test-answered{font-size:1.2rem}
 .test-timer.low{color:var(--danger)}
 .test-timer-label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.fullscreen-warning{
+  position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;
+  background:rgba(0,0,0,.68);
+}
+.fullscreen-warning-card{
+  width:min(560px,100%);border:2px solid var(--danger);background:var(--panel);
+  color:var(--text);padding:26px;box-shadow:0 24px 70px rgba(0,0,0,.45);
+}
+.fullscreen-warning-card h3{color:var(--danger-text);font-size:1.45rem;margin-bottom:10px}
+.fullscreen-warning-card p{color:var(--muted);margin-bottom:18px}
+.fullscreen-warning-actions{display:flex;gap:10px;flex-wrap:wrap}
+.fullscreen-exit-note{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fullscreen-exit-note .btn{margin-left:auto}
+@media(max-width:639px){
+  .test-topbar{align-items:flex-start;padding:10px 12px}
+  .test-timer{font-size:1.65rem}
+  .test-fullscreen-controls{order:3;flex-basis:100%;justify-content:space-between;text-align:left}
+  .fullscreen-warning{padding:14px}
+  .fullscreen-warning-card{padding:20px}
+  .fullscreen-warning-actions .btn{flex:1 1 100%}
+  .fullscreen-exit-note .btn{margin-left:0}
+}
 .nav-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:22px}
 @media(min-width:640px){.nav-grid{grid-template-columns:repeat(15,1fr)}}
 .nav-btn{
