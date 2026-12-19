@@ -813,14 +813,17 @@ async function main() {
   // fixes the two wrong keys in the first seed (D1 Q15 answer 9,
   // D2 Q3 answer 6), and the one-time Dec 18, 2026 fix updates only
   // working/diagram columns on the eight audited rows (D1 Q7;
-  // D2 Q2, Q5, Q6, Q8, Q11, Q14, Q15). After those, SPECIAL is
-  // frozen insert-only again.
+  // D2 Q2, Q5, Q6, Q8, Q11, Q14, Q15), and the one-time Dec 18,
+  // 2026 Division 1 working rewrite updates only the working
+  // column on all 15 D1 rows (plain numbered steps, answers kept,
+  // Q15 stays 9). After those, SPECIAL is frozen insert-only again.
   let specialSeeded = false;
   async function seedSpecialMockIfNeeded() {
     if (specialSeeded) return;
     try {
       const corrections = [];
       const diagramWorkingUpdates = [];
+      const d1WorkingUpdates = [];
       for (const division of ['division-1', 'division-2']) {
         const file = path.join(MOCK_DIR, 'special', division + '.json');
         if (!fs.existsSync(file)) continue;
@@ -837,6 +840,9 @@ async function main() {
           if ((id === 'd1-special' && Number(prob.problemNumber) === 7) || (id === 'd2-special' && [2, 5, 6, 8, 11, 14, 15].includes(Number(prob.problemNumber)))) {
             diagramWorkingUpdates.push({ mockTestId: id, problemNumber: Number(prob.problemNumber), working: prob.working, diagram: prob.diagram || '', workingDiagram: prob.workingDiagram || '' });
           }
+          if (id === 'd1-special') {
+            d1WorkingUpdates.push({ mockTestId: id, problemNumber: Number(prob.problemNumber), working: prob.working });
+          }
         }
       }
       if (await db.applySpecialCorrection20261217(corrections)) {
@@ -844,6 +850,9 @@ async function main() {
       }
       if (await db.applySpecialDiagramWorking20261218(diagramWorkingUpdates)) {
         console.log('SPECIAL one-time diagram/working fix applied (Dec 18, 2026): working and diagrams only on D1 Q7 and D2 Q2, Q5, Q6, Q8, Q11, Q14, Q15. SPECIAL is frozen again.');
+      }
+      if (await db.applySpecialD1WorkingSteps20261218(d1WorkingUpdates)) {
+        console.log('SPECIAL one-time Division 1 working rewrite applied (Dec 18, 2026): working only on all 15 D1 rows, answers kept. SPECIAL is frozen again.');
       }
       specialSeeded = true;
     } catch (e) {
