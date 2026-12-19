@@ -1323,3 +1323,17 @@ body.anim-page main{animation:pageFade .22s ease-out}
 .sponsor-logo-small .sponsor-logo-icon{height:40px}
 .sponsor-logo-small .sponsor-logo-wordmark{height:27px}
 @media(max-width:520px){.special-mock-banner{margin:14px 14px 0;font-size:1rem}.special-mock-banner a{white-space:normal}.sponsor-logo-large{height:52px}.sponsor-logo-small{height:34px}.sponsor-logo-small .sponsor-logo-icon{height:34px}.sponsor-logo-small .sponsor-logo-wordmark{height:23px}}
+
+/* Dec 18 light aesthetic polish: same navy/lime theme, drill cards untouched. */
+::selection{background:var(--lime);color:var(--btn-ink)}
+body{background-image:radial-gradient(720px 360px at 12% -80px,color-mix(in srgb,var(--page-accent) 9%,transparent),transparent 68%),radial-gradient(640px 340px at 92% 0,color-mix(in srgb,var(--violet) 7%,transparent),transparent 70%)}
+.topbar{box-shadow:0 8px 30px rgba(0,0,0,.12)}
+.hero{background-image:linear-gradient(180deg,color-mix(in srgb,var(--page-accent) 5%,transparent),transparent 62%)}
+.count-box,.announcement,.chip{border-radius:14px}
+.count-box{box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.btn{border-radius:999px;box-shadow:0 8px 22px color-mix(in srgb,var(--lime) 22%,transparent);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px color-mix(in srgb,var(--lime) 28%,transparent)}
+.btn.ghost,.btn.dark{box-shadow:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--page-accent) 75%,transparent);outline-offset:3px}
+section h2{letter-spacing:-.02em}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}

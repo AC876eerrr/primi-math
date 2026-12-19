@@ -1319,6 +1319,46 @@ async function ensureReady() {
     } catch (e) {
       console.error('Official workings update skipped (site still boots):', e.message);
     }
+    // Dec 18, 2026: official diagram label fixes (labels fit inside
+    // their boxes or clear of borders, nothing clipped). One-time,
+    // marker-guarded, diagram-fields-only update for the six official
+    // problems that carry diagrams, copied from the validated file;
+    // prompts, options, answers, workings, hints, and topics are
+    // preserved. A failure leaves the marker unset so the next boot
+    // can retry; the site still boots.
+    try {
+      const diagramMarker = await getOne("SELECT value FROM settings WHERE key = 'official_diagram_labels_20261218'");
+      if (!diagramMarker) {
+        const febFile = path.join(__dirname, 'data', 'problems-2027-02.json');
+        if (fs.existsSync(febFile)) {
+          const febData = JSON.parse(fs.readFileSync(febFile, 'utf8'));
+          if (febData.contestDate !== '2027-02-20') throw new Error('Official diagram contestDate must be 2027-02-20.');
+          const targets = [
+            ['division-1', 5], ['division-1', 6], ['division-1', 11],
+            ['division-2', 4], ['division-2', 8], ['division-2', 10],
+          ];
+          const updates = targets.map(([division, problemNumber]) => {
+            const prob = (febData.divisions[division].problems || [])
+              .find((p) => Number(p.problemNumber) === problemNumber);
+            if (!prob || typeof prob.diagram !== 'string' || !prob.diagram.trim()
+              || typeof prob.workingDiagram !== 'string' || !prob.workingDiagram.trim()) {
+              throw new Error('Official diagram missing for ' + division + ' problem ' + problemNumber + '.');
+            }
+            return { division, problemNumber, diagram: prob.diagram, workingDiagram: prob.workingDiagram };
+          });
+          for (const u of updates) {
+            await client.execute({
+              sql: 'UPDATE problems SET diagram = ?, working_diagram = ? WHERE division = ? AND problem_number = ?',
+              args: [u.diagram, u.workingDiagram, u.division, u.problemNumber],
+            });
+          }
+          await client.execute({ sql: "INSERT OR IGNORE INTO settings (key, value) VALUES ('official_diagram_labels_20261218', ?)", args: [new Date().toISOString()] });
+          console.log('Fixed official February 2027 diagram labels (6 problems, diagram fields only).');
+        }
+      }
+    } catch (e) {
+      console.error('Official diagram label update skipped (site still boots):', e.message);
+    }
     // --- Dec 3, 2026 migration: per-question answer times for score reports ---
     // Sessions store only a TOTAL elapsed time, so a report cannot say
     // how long a student spent on each question. From now on the
