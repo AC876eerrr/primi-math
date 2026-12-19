@@ -1337,3 +1337,36 @@ body{background-image:radial-gradient(720px 360px at 12% -80px,color-mix(in srgb
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--page-accent) 75%,transparent);outline-offset:3px}
 section h2{letter-spacing:-.02em}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+
+/* Dec 18 front page no-overlap pass: no words on top of words.
+   Floating primes live only in the wide side margins (JS places them
+   there and only at >=1200px); below that the layer is hidden so a
+   prime can never sit on the eyebrow, headline, lede, or prizes. */
+@media(max-width:1199px){.float-layer{display:none}}
+.float-symbol{pointer-events:none;z-index:0}
+.hero-inner{z-index:2}
+/* Prime spiral dots fade out behind the hero text instead of
+   showing through the words; the spiral still shows at the edges. */
+.hero-bg::after{background:radial-gradient(ellipse 64% 60% at center,color-mix(in srgb,var(--bg) 94%,transparent) 0%,color-mix(in srgb,var(--bg) 82%,transparent) 58%,transparent 84%)}
+/* Section titles: clear line box so the title never touches the
+   paragraph under it. */
+.sec-title{line-height:1.18;margin-bottom:16px}
+.sec-head{margin-bottom:4px}
+.eyebrow{line-height:1.6}
+.hero h1{line-height:1.12}
+.typed-wrap{padding:0 8px;overflow-wrap:break-word}
+.hero-chips{padding:0 4px}
+.hero-chip{max-width:100%;text-align:center}
+@media(max-width:480px){
+  .hero-chip{white-space:normal;line-height:1.35}
+  .eyebrow{letter-spacing:.16em}
+  .chip{white-space:normal;text-align:center;line-height:1.35}
+  .special-mock-banner a{white-space:normal}
+}
+.sponsor-logo-lockup{max-width:100%;box-sizing:border-box}
+.sponsor-logo{max-width:100%}
+.drill-level-seal{white-space:nowrap}
+/* Entrance animations move less, so words never pass over words. */
+.reveal-armed{transform:translateY(8px)}
+.podium-armed .hero-prize{transform:translateY(10px) scaleY(.97)}
+.hero-prize-note{margin-top:18px}

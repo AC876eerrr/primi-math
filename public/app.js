@@ -43,6 +43,7 @@ const state = {
   mockTestIndex: 0,
   mockTimerId: null,
   mockSubmitted: false,
+  trickSubmitted: false,
   orgProblems: [],
   orgProblemsDivision: 'division-1',
   scratchUpload: null,
@@ -60,7 +61,7 @@ const saveState = {
 
 
 
-/* ---------- Full screen test mode (mock tests and real contest) ----------
+/* ---------- Full screen test mode (contest, mocks, Trick) ----------
    Starting or resuming a test requests full screen from the click
    itself, because browsers only allow the request during a user
    gesture. The timer bar is sticky in CSS, so it stays visible while
@@ -70,6 +71,10 @@ const saveState = {
    and footer hidden, timer pinned, test fully usable. Exiting full
    screen during an active test shows a warning every time; contest
    exits are also logged as anti-cheat flags for organizer review.
+   Trick of the Week uses the same mode during its timed 90 second
+   set, and also warns when the window loses focus or the tab is
+   hidden, so leaving the page mid-set is never silent. The Trick
+   page itself adds a leave-page prompt while a set is running.
    Finishing does not auto-exit: the result screen explains how to
    exit (press and hold Esc, or the platform equivalent) and offers an
    Exit full screen button. */
@@ -80,6 +85,7 @@ const fullscreenTest = {
   active: false,
   entered: false,
   exitCount: 0,
+  focusLossCount: 0,
   intentionalExit: false,
   fallback: false,
   optional: false,
@@ -102,22 +108,37 @@ function fullscreenSupported() {
   return !!fullscreenRequestMethod();
 }
 
+const FULLSCREEN_KINDS = ['contest', 'mock', 'trick'];
+
 function fullscreenIds(kind) {
-  return kind === 'mock'
-    ? {
+  if (kind === 'mock') {
+    return {
       panel: 'portal-mock-test', status: 'mock-fullscreen-status', button: 'mock-fullscreen-btn',
-      warning: 'mock-fullscreen-warning', warningText: 'mock-fullscreen-warning-text',
+      warning: 'mock-fullscreen-warning', warningTitle: 'mock-fullscreen-warning-title',
+      warningText: 'mock-fullscreen-warning-text',
       returnButton: 'mock-fullscreen-return-btn', continueButton: 'mock-fullscreen-continue-btn',
       exitNote: 'mock-result-fullscreen-exit', exitText: 'mock-result-fullscreen-exit-text',
       exitButton: 'mock-result-exit-fullscreen-btn',
-    }
-    : {
-      panel: 'portal-test', status: 'test-fullscreen-status', button: 'test-fullscreen-btn',
-      warning: 'test-fullscreen-warning', warningText: 'test-fullscreen-warning-text',
-      returnButton: 'test-fullscreen-return-btn', continueButton: 'test-fullscreen-continue-btn',
-      exitNote: 'result-fullscreen-exit', exitText: 'result-fullscreen-exit-text',
-      exitButton: 'result-exit-fullscreen-btn',
     };
+  }
+  if (kind === 'trick') {
+    return {
+      panel: 'trick-practice', status: 'trick-fullscreen-status', button: 'trick-fullscreen-btn',
+      warning: 'trick-fullscreen-warning', warningTitle: 'trick-fullscreen-warning-title',
+      warningText: 'trick-fullscreen-warning-text',
+      returnButton: 'trick-fullscreen-return-btn', continueButton: 'trick-fullscreen-continue-btn',
+      exitNote: 'trick-result-fullscreen-exit', exitText: 'trick-result-fullscreen-exit-text',
+      exitButton: 'trick-result-exit-fullscreen-btn',
+    };
+  }
+  return {
+    panel: 'portal-test', status: 'test-fullscreen-status', button: 'test-fullscreen-btn',
+    warning: 'test-fullscreen-warning', warningTitle: 'test-fullscreen-warning-title',
+    warningText: 'test-fullscreen-warning-text',
+    returnButton: 'test-fullscreen-return-btn', continueButton: 'test-fullscreen-continue-btn',
+    exitNote: 'result-fullscreen-exit', exitText: 'result-fullscreen-exit-text',
+    exitButton: 'result-exit-fullscreen-btn',
+  };
 }
 
 function fullscreenExitInstructions() {
@@ -131,7 +152,7 @@ function fullscreenExitInstructions() {
 }
 
 function updateFullscreenExitNotes() {
-  ['contest', 'mock'].forEach((kind) => {
+  FULLSCREEN_KINDS.forEach((kind) => {
     const ids = fullscreenIds(kind);
     const note = document.getElementById(ids.exitNote);
     if (!note) return;
@@ -146,7 +167,7 @@ function updateFullscreenExitNotes() {
 }
 
 function updateFullscreenUI() {
-  ['contest', 'mock'].forEach((kind) => {
+  FULLSCREEN_KINDS.forEach((kind) => {
     const ids = fullscreenIds(kind);
     const status = document.getElementById(ids.status);
     const btn = document.getElementById(ids.button);
@@ -155,15 +176,30 @@ function updateFullscreenUI() {
     const inFullscreen = !!fullscreenElementNow();
     status.classList.remove('warning');
     if (!isCurrent) {
-      status.textContent = 'Full screen starts with the test';
+      status.textContent = kind === 'trick' ? 'Full screen starts with the set' : 'Full screen starts with the test';
       btn.textContent = 'Enter full screen';
       btn.classList.remove('hidden');
       return;
     }
     if (inFullscreen) {
-      status.textContent = fullscreenTest.optional
-        ? 'Full screen on. Exiting is fine in untimed practice.'
-        : 'Full screen on. Exiting shows a warning.';
+      if (!fullscreenTest.optional
+        && (fullscreenTest.exitCount > 0 || fullscreenTest.focusLossCount > 0)) {
+        const warnings = [];
+        if (fullscreenTest.exitCount > 0) {
+          warnings.push('exited full screen ' + fullscreenTest.exitCount
+            + (fullscreenTest.exitCount === 1 ? ' time' : ' times'));
+        }
+        if (fullscreenTest.focusLossCount > 0) {
+          warnings.push('left the page ' + fullscreenTest.focusLossCount
+            + (fullscreenTest.focusLossCount === 1 ? ' time' : ' times'));
+        }
+        status.textContent = 'Full screen on. Warning: ' + warnings.join(', ') + '. Timer still running.';
+        status.classList.add('warning');
+      } else {
+        status.textContent = fullscreenTest.optional
+          ? 'Full screen on. Exiting is fine in untimed practice.'
+          : 'Full screen on. Exiting shows a warning.';
+      }
       btn.classList.add('hidden');
     } else if (fullscreenTest.optional) {
       status.textContent = 'Untimed practice. Full screen is optional and elapsed time stays pinned.';
@@ -172,9 +208,17 @@ function updateFullscreenUI() {
     } else if (!fullscreenSupported()) {
       status.textContent = 'Full screen is not available in this browser. Focus mode is on and the timer stays pinned.';
       btn.classList.add('hidden');
-    } else if (fullscreenTest.exitCount > 0) {
-      status.textContent = 'Warning: exited full screen ' + fullscreenTest.exitCount
-        + (fullscreenTest.exitCount === 1 ? ' time' : ' times') + '. Timer still running.';
+    } else if (fullscreenTest.exitCount > 0 || fullscreenTest.focusLossCount > 0) {
+      const warnings = [];
+      if (fullscreenTest.exitCount > 0) {
+        warnings.push('exited full screen ' + fullscreenTest.exitCount
+          + (fullscreenTest.exitCount === 1 ? ' time' : ' times'));
+      }
+      if (fullscreenTest.focusLossCount > 0) {
+        warnings.push('left the page ' + fullscreenTest.focusLossCount
+          + (fullscreenTest.focusLossCount === 1 ? ' time' : ' times'));
+      }
+      status.textContent = 'Warning: ' + warnings.join(', ') + '. Timer still running.';
       status.classList.add('warning');
       btn.textContent = 'Return to full screen';
       btn.classList.remove('hidden');
@@ -200,16 +244,74 @@ function showFullscreenWarning(kind) {
   const ids = fullscreenIds(kind);
   const warning = document.getElementById(ids.warning);
   if (!warning) return;
+  const title = document.getElementById(ids.warningTitle);
+  if (title) title.textContent = 'Warning: you exited full screen';
   const text = document.getElementById(ids.warningText);
   if (text) {
-    text.textContent = kind === 'contest'
-      ? 'This exit was recorded for organizer review (exit ' + fullscreenTest.exitCount + '). Your timer is still running. Return to full screen now.'
-      : 'Stay in full screen for the whole timed mock test (exit ' + fullscreenTest.exitCount + '). Your timer is still running. Return to full screen now.';
+    if (kind === 'contest') {
+      text.textContent = 'This exit was recorded for organizer review (exit ' + fullscreenTest.exitCount + '). Your timer is still running. Return to full screen now.';
+    } else if (kind === 'trick') {
+      text.textContent = 'Stay in full screen and on this page for the whole timed Trick set (exit ' + fullscreenTest.exitCount + '). Your timer is still running. Return to full screen now.';
+    } else {
+      text.textContent = 'Stay in full screen for the whole timed mock test (exit ' + fullscreenTest.exitCount + '). Your timer is still running. Return to full screen now.';
+    }
   }
   warning.classList.remove('hidden');
   const returnBtn = document.getElementById(ids.returnButton);
   if (returnBtn) returnBtn.focus();
 }
+
+/* Trick of the Week focus loss: switching tab or app, or clicking
+   away from the window, warns the same way a full screen exit does.
+   The count is shown on the warning and in the sticky timer bar. */
+function showFocusLossWarning(kind) {
+  const ids = fullscreenIds(kind);
+  const warning = document.getElementById(ids.warning);
+  if (!warning) return;
+  const title = document.getElementById(ids.warningTitle);
+  if (title) title.textContent = 'Warning: you left the page';
+  const text = document.getElementById(ids.warningText);
+  if (text) {
+    text.textContent = 'Stay on this page in full screen for the whole timed Trick set (warning '
+      + fullscreenTest.focusLossCount + '). Your timer kept running while you were away. '
+      + 'Return to full screen and finish the set here.';
+  }
+  warning.classList.remove('hidden');
+  const returnBtn = document.getElementById(ids.returnButton);
+  if (returnBtn) returnBtn.focus();
+}
+
+function trickFocusLossActive() {
+  return fullscreenTest.active && fullscreenTest.kind === 'trick'
+    && !fullscreenTest.optional && !fullscreenTestSubmitted('trick');
+}
+
+function noteTrickFocusLoss() {
+  if (!trickFocusLossActive()) return;
+  const ids = fullscreenIds('trick');
+  const warning = document.getElementById(ids.warning);
+  /* A full screen exit warning already covers this departure; do not
+     count the same moment twice. */
+  if (warning && !warning.classList.contains('hidden')) return;
+  fullscreenTest.focusLossCount += 1;
+  showFocusLossWarning('trick');
+  updateFullscreenUI();
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) noteTrickFocusLoss();
+});
+window.addEventListener('blur', () => {
+  if (!trickFocusLossActive()) return;
+  /* Entering or leaving full screen can blur the window for a moment.
+     Wait briefly and only warn if focus is really still gone, so the
+     transition itself is not counted as leaving the page. */
+  setTimeout(() => {
+    if (Date.now() < fullscreenTest.transitionUntil) return;
+    if (!document.hidden && document.hasFocus && document.hasFocus()) return;
+    noteTrickFocusLoss();
+  }, 400);
+});
 
 function requestTestFullscreen(kind) {
   if (fullscreenElementNow()) {
@@ -275,7 +377,10 @@ function primeTestFullscreen(kind) {
   fullscreenTest.optional = false;
   fullscreenTest.pendingKind = kind;
   fullscreenTest.intentionalExit = false;
-  if (!fullscreenTest.active || fullscreenTest.kind !== kind) fullscreenTest.exitCount = 0;
+  if (!fullscreenTest.active || fullscreenTest.kind !== kind) {
+    fullscreenTest.exitCount = 0;
+    fullscreenTest.focusLossCount = 0;
+  }
   requestTestFullscreen(kind);
 }
 
@@ -291,7 +396,10 @@ function activateTestFullscreen(kind, opts) {
   const sameRun = fullscreenTest.active && fullscreenTest.kind === kind && fullscreenTest.optional === optional;
   fullscreenTest.optional = optional;
   if (!sameRun) {
-    fullscreenTest.exitCount = fullscreenTest.pendingKind === kind ? fullscreenTest.exitCount : 0;
+    if (fullscreenTest.pendingKind !== kind) {
+      fullscreenTest.exitCount = 0;
+      fullscreenTest.focusLossCount = 0;
+    }
     fullscreenTest.entered = !!fullscreenElementNow();
     fullscreenTest.fallback = !fullscreenSupported();
   }
@@ -313,8 +421,7 @@ function finishTestFullscreen(kind) {
   fullscreenTest.finishedKind = kind;
   fullscreenTest.intentionalExit = false;
   if (document.body) document.body.classList.remove('test-focus-mode');
-  hideFullscreenWarning('contest');
-  hideFullscreenWarning('mock');
+  FULLSCREEN_KINDS.forEach(hideFullscreenWarning);
   updateFullscreenUI();
 }
 
@@ -324,14 +431,15 @@ function stopTestFullscreen(exitNow) {
   fullscreenTest.pendingKind = null;
   fullscreenTest.finishedKind = null;
   if (document.body) document.body.classList.remove('test-focus-mode');
-  hideFullscreenWarning('contest');
-  hideFullscreenWarning('mock');
+  FULLSCREEN_KINDS.forEach(hideFullscreenWarning);
   if (exitNow && fullscreenElementNow()) exitTestFullscreen();
   else updateFullscreenUI();
 }
 
 function fullscreenTestSubmitted(kind) {
-  return kind === 'mock' ? !!state.mockSubmitted : !!state.testSubmitted;
+  if (kind === 'mock') return !!state.mockSubmitted;
+  if (kind === 'trick') return !!state.trickSubmitted;
+  return !!state.testSubmitted;
 }
 
 function onFullscreenChange() {
@@ -377,7 +485,7 @@ document.addEventListener('webkitfullscreenerror', () => {
 });
 
 function wireFullscreenControls() {
-  ['contest', 'mock'].forEach((kind) => {
+  FULLSCREEN_KINDS.forEach((kind) => {
     const ids = fullscreenIds(kind);
     on(ids.button, 'click', () => requestTestFullscreen(kind));
     on(ids.returnButton, 'click', () => {
@@ -393,6 +501,22 @@ function wireFullscreenControls() {
   });
   updateFullscreenUI();
 }
+
+/* The Trick of the Week page runs its own inline script, so it drives
+   this shared full screen mode through a small public handle. Prime
+   must be called synchronously from the Start click, activate once
+   the set has loaded, finish when the result shows. */
+window.PrimiFullscreen = {
+  prime: primeTestFullscreen,
+  activate: activateTestFullscreen,
+  finish: finishTestFullscreen,
+  cancelPending: cancelPendingTestFullscreen,
+  stop: stopTestFullscreen,
+  request: requestTestFullscreen,
+  exit: exitTestFullscreen,
+  refresh: updateFullscreenUI,
+  setTrickSubmitted: (value) => { state.trickSubmitted = !!value; },
+};
 
 /* ---------- Scoring, choices, watermark, timing, and uploads ---------- */
 function choiceLabel(index) {
@@ -3437,6 +3561,16 @@ function shopCardHtml(p, loggedIn) {
   } else {
     action = '<button type="button" class="btn small" data-shop-buy="' + esc(p.id) + '">' + (TEST_SITE ? 'Use free on test site' : 'Buy: ' + price) + '</button>';
   }
+  const DRILL_RANGES = {
+    'drill-amc8-number-theory-v2': 'Easy Q1-3 · Medium Q4-29 · Hard Q30-50',
+    'drill-amc8-counting-probability': 'Easy Q1-2 · Medium Q3-15 · Hard Q16-50',
+    'drill-amc8-algebra': 'Easy Q1-7 · Medium Q8-38 · Hard Q39-50',
+    'drill-amc8-geometry-v2': 'Easy Q1-10 · Medium Q11-35 · Hard Q36-50',
+    'drill-amc10-number-theory': 'Easy Q1-10 · Medium Q11-40 · Hard Q41-50',
+    'drill-amc10-counting-probability': 'Easy Q1-7 · Medium Q8-32 · Hard Q33-50',
+    'drill-amc10-algebra': 'Easy Q1-11 · Medium Q12-40 · Hard Q41-50',
+    'drill-amc10-geometry-v2': 'Easy Q1-14 · Medium Q15-43 · Hard Q44-50'
+  };
   const isBundle = p.category === 'drill-bundle';
   const subject = isBundle ? ['bundle', 'All 4 subjects', '4'] : p.id.includes('number-theory') ? ['number-theory', 'Number Theory', 'p'] : p.id.includes('counting-probability') ? ['counting-probability', 'Counting and Probability', 'C'] : p.id.includes('geometry') ? ['geometry', 'Geometry', '△'] : ['algebra', 'Algebra', 'x'];
   const levelClass = p.level === 'AMC 10' ? 'drill-level-amc10' : 'drill-level-amc8';
@@ -3444,7 +3578,7 @@ function shopCardHtml(p, loggedIn) {
     + '<div class="drill-art" aria-hidden="true"><span class="drill-symbol">' + subject[2] + '</span><span class="drill-level-seal">' + esc(p.level || 'Drill') + (isBundle ? ' bundle' : '') + '</span></div>'
     + '<div class="drill-card-body"><span class="drill-subject">' + subject[1] + '</span><h3>' + esc(p.title) + '</h3>'
     + '<p class="drill-topics">' + esc(p.description || '') + '</p>'
-    + '<div class="drill-facts"><span class="drill-fact">' + (p.level === 'AMC 10' ? 'Division 2, grades 7 to 8' : 'Division 1, grades 4 to 6') + '</span><span class="drill-fact">' + (isBundle ? '4 packs · 200 problems' : '50 problems') + '</span><span class="drill-fact">Easy to hard</span><span class="drill-fact">Solutions included</span></div>'
+    + '<div class="drill-facts"><span class="drill-fact">' + (p.level === 'AMC 10' ? 'Division 2, grades 7 to 8' : 'Division 1, grades 4 to 6') + '</span><span class="drill-fact">' + (isBundle ? '4 packs · 200 problems' : '50 problems') + '</span><span class="drill-fact">' + (DRILL_RANGES[p.id] || 'Easy to hard') + '</span><span class="drill-fact">Solutions included</span></div>'
     + (p.owned ? '<div class="drill-owned">' + (TEST_SITE ? 'Free and unlocked on this test site.' : isBundle ? 'You own this bundle.' : 'You own this pack.') + '</div>' : '')
     + '<div class="mock-price">' + price + '</div>'
     + '<div class="mock-action">' + action + '</div></div></article>';
@@ -5048,7 +5182,7 @@ function potwBuildCard(problem, loggedIn) {
   submitRow.appendChild(submitBtn);
   const signin = document.createElement('p');
   signin.className = 'muted small potw-signin';
-  signin.hidden = loggedIn;
+  signin.hidden = loggedIn || TEST_SITE;
   signin.innerHTML = 'Sign in to answer. <a href="/portal.html">Go to the testing portal to sign in</a>, then come back here.';
   submitRow.appendChild(signin);
   card.appendChild(submitRow);
@@ -5110,12 +5244,14 @@ function potwRenderProblem(data) {
   const holder = $('#potw-problems');
   if (!holder) return;
   holder.innerHTML = '';
-  const loggedIn = ('totalXp' in data);
+  const loggedIn = TEST_SITE || ('totalXp' in data);
   const problems = (data.problems && data.problems.length ? data.problems : []).filter((p) => p.prompt && (p.options || []).length);
   if (!problems.length) {
     holder.innerHTML = loggedIn
       ? '<p class="muted">The next problem arrives Monday.</p>'
-      : '<p class="muted">Sign in to see this week&rsquo;s problem. <a href="/portal.html">Go to the testing portal to sign in</a>, then come back here.</p>';
+      : (TEST_SITE
+        ? '<p class="muted">Problem of the Week is open on this test site. Please refresh the page.</p>'
+        : '<p class="muted">Sign in to see this week&rsquo;s problem. <a href="/portal.html">Go to the testing portal to sign in</a>, then come back here.</p>');
     return;
   }
   problems.forEach((problem) => {
@@ -5141,7 +5277,7 @@ async function potwSubmit(problemId) {
       body: JSON.stringify({ answer: st.selected, problemId }),
     });
     if (status === 401) {
-      if (err) err.textContent = 'Sign in to answer. Go to the testing portal to sign in, then come back here.';
+      if (err) err.textContent = TEST_SITE ? 'Please refresh the page and try again. No sign in is needed on this test site.' : 'Sign in to answer. Go to the testing portal to sign in, then come back here.';
       if (btn) btn.disabled = false;
       return;
     }
@@ -5393,12 +5529,14 @@ document.addEventListener('DOMContentLoaded', initPotw);
       timer = setTimeout(function () { deleting = true; tick(); }, 1600);
     }
 
-    /* Floating prime numbers in hero only */
+    /* Floating prime numbers in hero only, wide screens only and
+       only in the side margins, so a prime never overlaps a word.
+       CSS also hides the layer below 1200px if the window shrinks. */
     var hero = document.querySelector('.hero');
-    if (hero && !reduced && !calm) {
+    if (hero && !reduced && !calm && window.innerWidth >= 1200) {
       var symbols = ['2', '3', '5', '7', '11', '13', '17', '19', '23', '29', '31', '37', '41', '43'];
       var colors = ['var(--subject-algebra)', 'var(--subject-geometry)', 'var(--subject-number-theory)', 'var(--subject-counting)', 'var(--division-1)'];
-      var cap = window.innerWidth < 640 ? 8 : 14;
+      var cap = 12;
       var layer = document.createElement('div');
       layer.className = 'float-layer';
       layer.setAttribute('aria-hidden', 'true');
@@ -5406,9 +5544,10 @@ document.addEventListener('DOMContentLoaded', initPotw);
         var sp = document.createElement('span');
         sp.className = 'float-symbol';
         sp.textContent = symbols[i % symbols.length];
-        sp.style.left = (4 + (i * 67) % 92) + '%';
-        sp.style.top = (6 + (i * 41) % 82) + '%';
-        sp.style.fontSize = (18 + (i * 11) % 24) + 'px';
+        if (i % 2 === 0) sp.style.left = (1.2 + (i * 1.7) % 5.5) + '%';
+        else sp.style.right = (1.2 + (i * 1.9) % 5.5) + '%';
+        sp.style.top = (7 + (i * 29) % 84) + '%';
+        sp.style.fontSize = (18 + (i * 7) % 15) + 'px';
         sp.style.color = colors[i % colors.length];
         sp.style.animationDuration = (7 + (i % 5) * 1.7) + 's';
         sp.style.animationDelay = (-i * 1.3) + 's';
