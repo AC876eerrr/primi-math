@@ -614,10 +614,11 @@ function applyAnswers(saved, incoming) {
   }
   return saved;
 }
-function cleanProblemTimes(input, existingJson, startedAt) {
+function cleanProblemTimes(input, existingJson, startedAt, capSeconds) {
   const out = parseAnswersJson(existingJson);
   if (!input || typeof input !== 'object' || Array.isArray(input)) return out;
-  const maxSeconds = Math.max(0, Math.min(TEST_SECONDS, Math.floor((Date.now() - Date.parse(startedAt || '')) / 1000) + 5));
+  const cap = capSeconds == null ? TEST_SECONDS : capSeconds;
+  const maxSeconds = Math.max(0, Math.min(cap, Math.floor((Date.now() - Date.parse(startedAt || '')) / 1000) + 5));
   for (const [k, v] of Object.entries(input)) {
     const n = Number(k); const sec = Number(v);
     if (!Number.isInteger(n) || n < 1 || n > 15 || !Number.isFinite(sec)) continue;
@@ -2166,7 +2167,8 @@ async function main() {
   );
 
   // ---------- mock tests (paid practice; separate from the contest) ----------
-  // A mock test is 15 multiple-choice problems in 30 minutes, same format
+  // A mock test is 15 multiple-choice problems, timed at 30 minutes or
+  // untimed by the student's choice before a fresh attempt, same format
   // as the contest, but practice: no test-day lock, no anti-cheat, no
   // prizes, and the correct answers (with workings) are shown afterwards.
   // Purchases are $2.99 per test via Stripe Payment Links (see
@@ -2210,16 +2212,22 @@ async function main() {
     });
   }
 
+  function mockTimingMode(sess) {
+    return sess && sess.timing_mode === 'untimed' ? 'untimed' : 'timed';
+  }
+  function mockSessionExpired(sess) {
+    return mockTimingMode(sess) === 'timed' && Date.parse(sess.ends_at) <= Date.now();
+  }
   async function autoSubmitMock(sess, mockTestId) {
     const answers = parseAnswersJson(sess.answers_json);
     const problems = await db.getMockProblems(mockTestId, sess.version || db.getCurrentMockVersion());
     const detail = scoreBreakdown(answers, problems);
     const score = detail.score;
     const startedMs = Date.parse(sess.started_at);
-    const elapsed = Math.min(
-      TEST_SECONDS,
-      Math.max(0, Math.floor((Date.now() - startedMs) / 1000))
-    );
+    const actualElapsed = Math.max(0, Math.floor((Date.now() - startedMs) / 1000));
+    const elapsed = mockTimingMode(sess) === 'untimed'
+      ? actualElapsed
+      : Math.min(TEST_SECONDS, actualElapsed);
     return db.submitMockSession(sess.id, JSON.stringify(answers), score, elapsed, detail);
   }
 
@@ -2235,6 +2243,9 @@ async function main() {
       total: 15,
       ...scoreDetail(sess),
       elapsedSeconds: sess.elapsed_seconds,
+      timingMode: mockTimingMode(sess),
+      timed: mockTimingMode(sess) === 'timed',
+      timeLimitSeconds: mockTimingMode(sess) === 'timed' ? TEST_SECONDS : null,
       review: buildMockReview(mockProblems, answers, scratch),
       // The detailed score report offer for this mock attempt, included
       // free with the mock test (null until submitted; see
@@ -2435,11 +2446,13 @@ async function main() {
           attempts: attempts.length,
           lastScore: latest ? latest.score : null,
           lastElapsedSeconds: latest ? latest.elapsedSeconds : null,
+          lastTimingMode: latest ? (latest.timingMode === 'untimed' ? 'untimed' : 'timed') : null,
           history: await Promise.all(attempts.map(async (a) => ({
             id: a.id,
             submittedAt: a.submittedAt,
             score: a.score,
             elapsedSeconds: a.elapsedSeconds,
+            timingMode: a.timingMode === 'untimed' ? 'untimed' : 'timed',
             version: a.version || v,
             // The report for this attempt is included with the mock
             // test: owned means owning the test, never a purchase.
@@ -2599,8 +2612,9 @@ async function main() {
           buyUrl: '/#mock-tests',
         });
       }
+      const requestedTimingMode = req.body && req.body.timingMode === 'untimed' ? 'untimed' : 'timed';
       let sess = await db.findMockSession(req.user.username, id, true);
-      if (sess && Date.parse(sess.ends_at) <= Date.now()) {
+      if (sess && mockSessionExpired(sess)) {
         sess = await autoSubmitMock(sess, id);
         const problems = await db.getMockProblems(id, sess.version);
         return res.json(mockResultPayload(sess, problems, await reportOfferForMock(req.user, sess), await db.getScratchForSession('mock', sess.id)));
@@ -2608,17 +2622,29 @@ async function main() {
       if (!sess) {
         const now = new Date();
         const sessionVersion = isSpecial ? db.SPECIAL_MOCK_VERSION : (TEST_SITE_MODE ? db.getCurrentMockVersion() : (purchase ? purchase.version : db.getCurrentMockVersion()));
+        // ends_at stays non-null for the existing schema. Untimed rows
+        // store a far-future sentinel, but every expiry check and API
+        // response below keys off timing_mode, so it never counts down
+        // or auto-submits.
+        const endsAt = requestedTimingMode === 'untimed'
+          ? new Date(now.getTime() + 10 * 365 * 24 * 60 * 60 * 1000)
+          : new Date(now.getTime() + TEST_SECONDS * 1000);
         sess = await db.createMockSession(
           req.user.id,
           req.user.username,
           id,
           now.toISOString(),
-          new Date(now.getTime() + TEST_SECONDS * 1000).toISOString(),
-          sessionVersion
+          endsAt.toISOString(),
+          sessionVersion,
+          requestedTimingMode
         );
       }
       const problems = await db.getMockProblems(id, sess.version);
-      const remainingSeconds = Math.max(0, Math.floor((Date.parse(sess.ends_at) - Date.now()) / 1000));
+      const timingMode = mockTimingMode(sess);
+      const remainingSeconds = timingMode === 'timed'
+        ? Math.max(0, Math.floor((Date.parse(sess.ends_at) - Date.now()) / 1000))
+        : null;
+      const elapsedSeconds = Math.max(0, Math.floor((Date.now() - Date.parse(sess.started_at)) / 1000));
       res.json({
         ok: true,
         mockTestId: id,
@@ -2628,8 +2654,12 @@ async function main() {
         sessionId: sess.id,
         problems: publicMockProblems(problems),
         startedAt: sess.started_at,
-        endsAt: sess.ends_at,
+        endsAt: timingMode === 'timed' ? sess.ends_at : null,
         remainingSeconds,
+        elapsedSeconds,
+        timingMode,
+        timed: timingMode === 'timed',
+        timeLimitSeconds: timingMode === 'timed' ? TEST_SECONDS : null,
         // Server clock at response time (see /api/test/start).
         serverNow: new Date().toISOString(),
         answers: parseAnswersJson(sess.answers_json),
@@ -2657,11 +2687,11 @@ async function main() {
       applyAnswers(saved, incoming);
       const savedFlags = parseAnswersJson(sess.flags_json);
       Object.assign(savedFlags, cleanFlags(req.body && req.body.flags));
-      if (Date.parse(sess.ends_at) <= Date.now()) {
+      if (mockSessionExpired(sess)) {
         await db.updateMockSessionAnswersAndFlags(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags));
         const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
         await db.updateMockSessionAnswerTimes(sess.id, JSON.stringify(times));
-        await db.updateMockSessionProblemTiming(sess.id, JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at)));
+        await db.updateMockSessionProblemTiming(sess.id, JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at, mockTimingMode(sess) === 'untimed' ? Infinity : TEST_SECONDS)));
         const done = await autoSubmitMock({ ...sess, answers_json: JSON.stringify(saved) }, id);
         const problems = await db.getMockProblems(id, sess.version);
         return res.json(mockResultPayload(done, problems, await reportOfferForMock(req.user, done), await db.getScratchForSession('mock', done.id)));
@@ -2669,7 +2699,7 @@ async function main() {
       await db.updateMockSessionAnswersAndFlags(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags));
       const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
       await db.updateMockSessionAnswerTimes(sess.id, JSON.stringify(times));
-        await db.updateMockSessionProblemTiming(sess.id, JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at)));
+        await db.updateMockSessionProblemTiming(sess.id, JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at, mockTimingMode(sess) === 'untimed' ? Infinity : TEST_SECONDS)));
       res.json({ ok: true, saved: true, serverNow: new Date().toISOString() });
     })
   );
@@ -2701,7 +2731,7 @@ async function main() {
       applyAnswers(saved, incoming);
       const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
       await db.updateMockSessionAnswerTimes(sess.id, JSON.stringify(times));
-        await db.updateMockSessionProblemTiming(sess.id, JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at)));
+        await db.updateMockSessionProblemTiming(sess.id, JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at, mockTimingMode(sess) === 'untimed' ? Infinity : TEST_SECONDS)));
       const done = await autoSubmitMock({ ...sess, answers_json: JSON.stringify(saved) }, id);
       const problems = await db.getMockProblems(id, sess.version);
       res.json(mockResultPayload(done, problems, await reportOfferForMock(req.user, done), await db.getScratchForSession('mock', done.id)));
@@ -2750,6 +2780,7 @@ async function main() {
           submittedAt: sess.submitted_at,
           score: sess.score,
           elapsedSeconds: sess.elapsed_seconds,
+          timingMode: mockTimingMode(sess),
         },
         problems: problems.map((p) => ({
           number: p.problemNumber,

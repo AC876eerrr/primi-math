@@ -52,9 +52,9 @@ assert.strictEqual((portal.match(/class="test-topbar"/g) || []).length, 2, 'cont
 // for contest start, contest resume, and mock start or retake.
 includes(app, "primeTestFullscreen('contest');\n  btn.disabled = true;", 'contest start primes fullscreen from click');
 includes(app, "primeTestFullscreen('contest');\n  try {", 'contest resume primes fullscreen from click');
-includes(app, "primeTestFullscreen('mock');\n  try {", 'mock start primes fullscreen from click');
+includes(app, "primeTestFullscreen('mock');\n  }\n  try {", 'timed mock start primes fullscreen from click');
 includes(app, "activateTestFullscreen('contest');", 'contest activates fullscreen mode');
-includes(app, "activateTestFullscreen('mock');", 'mock activates fullscreen mode');
+includes(app, "activateTestFullscreen('mock', { optional: timingMode === 'untimed' });", 'mock activates fullscreen mode, optional when untimed');
 includes(app, "finishTestFullscreen('contest');", 'contest result shows exit instructions');
 includes(app, "finishTestFullscreen('mock');", 'mock result shows exit instructions');
 
@@ -86,7 +86,7 @@ includes(privacy, 'we log full screen exits, tab switches, window focus loss', '
 includes(portal, 'Exiting full screen during the contest shows a warning and is recorded for organizer review.', 'portal rules mention exit warning');
 
 // Cache bust so phones pick up the new portal code at once.
-includes(portal, '/app.js?v=20261218-fullscreen1', 'portal app cache bust');
-includes(portal, '/styles.css?v=20261218-fullscreen1', 'portal styles cache bust');
+includes(portal, '/app.js?v=20261218-untimed1', 'portal app cache bust');
+includes(portal, '/styles.css?v=20261218-untimed1', 'portal styles cache bust');
 
 console.log('fullscreen checks passed');

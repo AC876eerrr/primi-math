@@ -251,7 +251,7 @@ h1 i{color:var(--teal)}
       + '<div class="meta">'
       + '<span class="chip">' + esc(d.studentName) + (d.grade ? ' · Grade ' + d.grade : '') + '</span>'
       + (dateLabel ? '<span class="chip">' + esc(dateLabel) + '</span>' : '')
-      + '<span class="chip">' + d.total + ' problems · 30 minutes</span>'
+      + '<span class="chip">' + d.total + ' problems · ' + (d.timingMode === 'untimed' ? 'Untimed practice' : '30 minutes') + '</span>'
       + '<span class="chip">' + esc(d.divisionLabel || d.division) + '</span>'
       + '</div></div>'
       + '<div class="score-ring" aria-label="Score ' + d.score + ' out of ' + d.total + ', ' + pct + ' percent">'
@@ -262,7 +262,7 @@ h1 i{color:var(--teal)}
       + '<div class="stats">'
       + '<div class="stat"><label>Correct</label><b>' + d.correctCount + ' / ' + d.total + '</b><p>' + d.answeredCount + ' answered</p></div>'
       + '<div class="stat"><label>Wrong / Blank</label><b>' + d.wrongCount + ' / ' + d.blankCount + '</b><p>Wrong -0.50, blank +0.25</p></div>'
-      + '<div class="stat"><label>Time Used</label><b>' + fmtMMSS(d.elapsedSeconds) + '</b><p>of 30:00</p></div>'
+      + '<div class="stat"><label>Time Used</label><b>' + fmtMMSS(d.elapsedSeconds) + '</b><p>' + (d.timingMode === 'untimed' ? 'untimed, elapsed time' : 'of 30:00') + '</p></div>'
       + '<div class="stat"><label>Points</label><b>' + d.score + ' / ' + d.total + '</b><p>' + d.percent + '% of available points</p></div>'
       + '</div>'
       + '<div class="verdict"><b>Diagnosis:</b> ' + esc(d.verdict) + '</div>'
@@ -322,7 +322,7 @@ h1 i{color:var(--teal)}
         + '<div class="evidence" style="margin:0"><b>Fastest:</b> Q' + t.fastest.number + ': ' + fmtMMSS(t.fastest.seconds) + '.<br><b>Average:</b> ' + fmtMMSS(t.averageSeconds) + ' per question.</div>'
         + '<div class="evidence" style="margin:0">'
         + (t.stall ? '<b>Longest stall:</b> Q' + t.stall.number + ': ' + fmtMMSS(t.stall.seconds) + ' (missed).<br>' : '<b>Longest:</b> Q' + t.longest.number + ': ' + fmtMMSS(t.longest.seconds) + '.<br>')
-        + (t.rushed.length ? '<b>Most rushed:</b> ' + t.rushed.map(function (q) { return 'Q' + q.number + ': ' + fmtMMSS(q.seconds); }).join(', ') + ' (missed). Skip-and-return would likely have saved a point here.' : 'No rushed misses at the end.')
+        + (t.rushed.length ? '<b>Quick misses:</b> ' + t.rushed.map(function (q) { return 'Q' + q.number + ': ' + fmtMMSS(q.seconds); }).join(', ') + ' (missed).' + (d.timingMode === 'untimed' ? ' In untimed practice, slowing down on these is the fix.' : ' Skip-and-return would likely have saved a point here.') : 'No quick misses at the end.')
         + '</div></div>';
     } else {
       html += '<p style="font-size:13px;color:var(--muted);margin-top:12px">Per-question times were not recorded for this attempt, so only the total time is shown. New attempts record the time of each answer.</p>';

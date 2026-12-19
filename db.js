@@ -326,6 +326,7 @@ const SCHEMA = [
     version TEXT NOT NULL DEFAULT '2026-12',
     started_at TEXT NOT NULL,
     ends_at TEXT NOT NULL,
+    timing_mode TEXT NOT NULL DEFAULT 'timed',
     submitted_at TEXT,
     answers_json TEXT NOT NULL DEFAULT '{}',
     answer_times_json TEXT NOT NULL DEFAULT '{}',
@@ -1347,6 +1348,7 @@ async function ensureReady() {
         ['correct_count', 'INTEGER NOT NULL DEFAULT 0'], ['wrong_count', 'INTEGER NOT NULL DEFAULT 0'],
         ['blank_count', 'INTEGER NOT NULL DEFAULT 0'], ['answered_count', 'INTEGER NOT NULL DEFAULT 0'],
         ['problem_timing_json', "TEXT NOT NULL DEFAULT '{}'"],
+        ['timing_mode', "TEXT NOT NULL DEFAULT 'timed'"],
       ]],
     ]) {
       const existing = await tableColumns(table);
@@ -2442,11 +2444,12 @@ async function findMockSession(username, mockTestId, onlyInProgress) {
 async function findMockSessionById(id) {
   return (await getOne('SELECT * FROM mock_sessions WHERE id = ?', [id])) || null;
 }
-async function createMockSession(signupId, username, mockTestId, startedAt, endsAt, version) {
+async function createMockSession(signupId, username, mockTestId, startedAt, endsAt, version, timingMode) {
   const v = version || getCurrentMockVersion();
+  const mode = timingMode === 'untimed' ? 'untimed' : 'timed';
   const info = await run(
-    'INSERT INTO mock_sessions (signup_id, username, mock_test_id, version, started_at, ends_at) VALUES (?, ?, ?, ?, ?, ?)',
-    [signupId || null, username, mockTestId, v, startedAt, endsAt]
+    'INSERT INTO mock_sessions (signup_id, username, mock_test_id, version, started_at, ends_at, timing_mode) VALUES (?, ?, ?, ?, ?, ?, ?)',
+    [signupId || null, username, mockTestId, v, startedAt, endsAt, mode]
   );
   return findMockSessionById(Number(info.lastInsertRowid));
 }
@@ -2470,12 +2473,12 @@ async function submitMockSession(sessionId, answersJson, score, elapsedSeconds, 
 async function getMockAttempts(username, mockTestId, version) {
   if (version) {
     return getAll(
-      "SELECT id, version, submitted_at AS submittedAt, score, elapsed_seconds AS elapsedSeconds FROM mock_sessions WHERE username = ? AND mock_test_id = ? AND version = ? AND submitted_at IS NOT NULL ORDER BY id DESC",
+      "SELECT id, version, submitted_at AS submittedAt, score, elapsed_seconds AS elapsedSeconds, timing_mode AS timingMode FROM mock_sessions WHERE username = ? AND mock_test_id = ? AND version = ? AND submitted_at IS NOT NULL ORDER BY id DESC",
       [username, mockTestId, version]
     );
   }
   return getAll(
-    "SELECT id, version, submitted_at AS submittedAt, score, elapsed_seconds AS elapsedSeconds FROM mock_sessions WHERE username = ? AND mock_test_id = ? AND submitted_at IS NOT NULL ORDER BY id DESC",
+    "SELECT id, version, submitted_at AS submittedAt, score, elapsed_seconds AS elapsedSeconds, timing_mode AS timingMode FROM mock_sessions WHERE username = ? AND mock_test_id = ? AND submitted_at IS NOT NULL ORDER BY id DESC",
     [username, mockTestId]
   );
 }
