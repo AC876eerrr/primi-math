@@ -258,7 +258,7 @@
       "672"
      ],
      "correctAnswer": "555",
-     "working": "For each $b$, the number of choices for $a\\le b$ relatively prime to $b$ is $\\varphi(b)$, with $\\varphi(1)=1$. Since $\\sum_{b=1}^{30}\\varphi(b)=278$, symmetry gives $2\\cdot278-1=555$ ordered pairs, subtracting the double-counted pair $(1,1)$ once.",
+     "working": "For each $b$, count the choices of $a$ with $1 \\le a \\le b$ and $\\gcd(a, b) = 1$. That count is $\\varphi(b)$, with $\\varphi(1) = 1$ counting the pair $(1, 1)$. The values of $\\varphi(b)$ for $b = 1$ to $10$ are $1, 1, 2, 2, 4, 2, 6, 4, 6, 4$, adding to $32$. For $b = 11$ to $20$ they are $10, 4, 12, 6, 8, 8, 16, 6, 18, 8$, adding to $96$. For $b = 21$ to $30$ they are $12, 10, 22, 8, 20, 12, 18, 12, 28, 8$, adding to $150$. So $\\sum_{b=1}^{30} \\varphi(b) = 32 + 96 + 150 = 278$, which counts the coprime pairs with $a \\le b$. Removing the single diagonal pair $(1, 1)$ leaves $277$ pairs with $a < b$, and symmetry gives another $277$ pairs with $a > b$. Hence the number of ordered pairs is $277 + 277 + 1 = 555$.",
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: coprime pairs and Euler's totient",
