@@ -2036,6 +2036,45 @@ async function applySpecialDiagramWorking20261218(updates) {
   ]);
   return true;
 }
+// One-time Dec 18, 2026 Division 1 working rewrite (Anderson
+// approved working fixes, answers kept): all 15 Division 1 SPECIAL
+// workings were rewritten as plain short numbered steps for grades
+// 4 to 6. This updates ONLY the working column of the 15
+// already-seeded d1-special rows from the JSON, once, guarded by a
+// new settings marker. Prompts, options, correct answers (Q15 stays
+// 9), hints, topics, and diagrams are not touched. After it runs,
+// SPECIAL is insert-only frozen again.
+const SPECIAL_D1_WORKING_STEPS_20261218_KEY = 'special_d1_working_steps_2026_12_18';
+const SPECIAL_D1_WORKING_STEPS_20261218_ROWS = Array.from({ length: 15 }, (_, i) => ({
+  mockTestId: 'd1-special',
+  problemNumber: i + 1,
+}));
+async function applySpecialD1WorkingSteps20261218(updates) {
+  if (await getSetting(SPECIAL_D1_WORKING_STEPS_20261218_KEY)) return false;
+  const byKey = new Map((updates || []).map((u) => [u.mockTestId + ':' + u.problemNumber, u]));
+  const rows = SPECIAL_D1_WORKING_STEPS_20261218_ROWS.map((r) => byKey.get(r.mockTestId + ':' + r.problemNumber));
+  if (rows.some((r) => !r || !r.working)) return false;
+  for (const r of rows) {
+    const existing = await getOne(
+      'SELECT mock_test_id FROM mock_problems WHERE version = ? AND mock_test_id = ? AND problem_number = ?',
+      [SPECIAL_MOCK_VERSION, r.mockTestId, r.problemNumber]
+    );
+    if (!existing) return false; // not seeded yet; retry next boot, no marker
+  }
+  await batch([
+    ...rows.map((r) => ({
+      sql: `UPDATE mock_problems
+            SET working = ?
+            WHERE version = ? AND mock_test_id = ? AND problem_number = ?`,
+      args: [r.working, SPECIAL_MOCK_VERSION, r.mockTestId, r.problemNumber],
+    })),
+    {
+      sql: 'INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)',
+      args: [SPECIAL_D1_WORKING_STEPS_20261218_KEY, 'applied'],
+    },
+  ]);
+  return true;
+}
 // Grant the one SPECIAL free mock for the student's own division.
 // Idempotent: the unique (username, mock_test_id, version) row means a
 // second grant records nothing. Called at signup, and lazily for
@@ -3156,6 +3195,7 @@ module.exports = {
   insertSpecialMockProblem,
   applySpecialCorrection20261217,
   applySpecialDiagramWorking20261218,
+  applySpecialD1WorkingSteps20261218,
   grantSpecialMock,
   GRANT_CURRENT_MOCK_VERSION_TO_ALL_OWNERS,
   versionLabel,
