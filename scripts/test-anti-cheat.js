@@ -14,12 +14,15 @@ assert.equal(schedule.resultsFriday('2027-09-11'), '2027-09-17');
 // Scoring.
 const problems = Array.from({ length: 15 }, (_, i) => ({ problemNumber: i + 1, correctAnswer: 'A' }));
 assert.deepEqual(scoring.scoreAnswers({}, problems), { score: 15, points: 15, correct: 0, wrong: 0, blank: 15, answered: 0, total: 150, maxScore: 150, questionCount: 15 });
-assert.equal(scoring.scoreAnswers({ 1: 'A', 2: 'B' }, problems).score, 13);
+assert.equal(scoring.scoreAnswers({ 1: 'A', 2: 'B' }, problems).score, 15.5); // +5 -2.5 + 13 blank
 assert.equal(scoring.scoreAnswers(Object.fromEntries(problems.map((p) => [p.problemNumber, 'A'])), problems).score, 150);
 assert.equal(scoring.scoreAnswers(Object.fromEntries(problems.map((p) => [p.problemNumber, 'B'])), problems).score, -75);
-assert.equal(scoring.expectedGuessValue(1 / 5, 5), -3);
+assert.equal(scoring.expectedGuessValue(1 / 5, 5), -1);
 assert.equal(scoring.expectedGuessValue(1 / 5, 10), -2);
-assert.equal(scoring.expectedGuessValue(1 / 5, 15), -1);
+assert.equal(scoring.expectedGuessValue(1 / 5, 15), -3);
+assert.equal(scoring.pointsFor(2, 'wrong'), -2.5);
+assert.equal(scoring.pointsFor(7, 'wrong'), -5);
+assert.equal(scoring.pointsFor(12, 'wrong'), -7.5);
 assert.equal(scoring.compareRank({ score: 100, elapsedSeconds: 900 }, { score: 100, elapsedSeconds: 1200 }) < 0, true);
 assert.equal(scoring.compareRank({ score: 100, elapsedSeconds: 900 }, { score: 100, elapsedSeconds: 900 }), 0);
 console.log('anti-cheat pure tests passed');
