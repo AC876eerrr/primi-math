@@ -6033,35 +6033,160 @@ document.addEventListener('DOMContentLoaded', initPotw);
         '<span class="snow-globe-base" aria-hidden="true"><span>Primi Math</span></span>' +
         '<span class="snow-globe-caption">Tap to shake</span>';
       var dome = globe.querySelector('.snow-globe-dome');
-      for (var fi = 0; fi < 34; fi++) {
-        var flake = el('span', 'snow-globe-snow', fi % 5 === 0 ? '★' : '❄');
-        flake.setAttribute('aria-hidden', 'true');
-        flake.style.left = (7 + ((fi * 37) % 86)) + '%';
-        flake.style.top = (8 + ((fi * 53) % 76)) + '%';
-        flake.style.fontSize = (7 + (fi % 4) * 2) + 'px';
-        flake.style.setProperty('--swirl-x', (((fi * 29) % 71) - 35) + 'px');
-        flake.style.setProperty('--swirl-y', (((fi * 43) % 61) - 38) + 'px');
-        flake.style.setProperty('--swirl-r', (((fi * 67) % 300) - 150) + 'deg');
-        flake.style.animationDelay = ((fi % 9) * 0.07) + 's';
-        dome.appendChild(flake);
+      /* Persistent snow physics: flakes start settled on the
+         ground, keep position and velocity between shakes, and
+         settle wherever they land. Coordinates are percentages
+         of the dome so phone and desktop share one simulation. */
+      var snowFlakes = [];
+      function snowGroundY(x) {
+        var edge = Math.min(1, Math.abs(x - 50) / 50);
+        return 80.5 + edge * edge * 5.5;
       }
+      function renderSnow() {
+        var size = dome.clientWidth || 176;
+        snowFlakes.forEach(function (f) {
+          f.node.style.transform = 'translate(-50%,-50%) translate(' +
+            (f.x / 100 * size).toFixed(1) + 'px,' + (f.y / 100 * size).toFixed(1) +
+            'px) rotate(' + f.rot.toFixed(1) + 'deg)';
+        });
+        var settled = snowFlakes.filter(function (f) { return f.settled; }).length;
+        globe.dataset.snowSettled = String(settled);
+        globe.dataset.snowState = settled === snowFlakes.length ? 'settled' : 'moving';
+      }
+      for (var fi = 0; fi < 54; fi++) {
+        var flakeNode = el('span', 'snow-globe-snow', fi % 6 === 0 ? '★' : '❄');
+        flakeNode.setAttribute('aria-hidden', 'true');
+        var flakeSize = 7 + Math.random() * 7;
+        flakeNode.style.fontSize = flakeSize.toFixed(1) + 'px';
+        flakeNode.style.opacity = (0.72 + Math.random() * 0.28).toFixed(2);
+        dome.appendChild(flakeNode);
+        var startX = 18 + Math.random() * 64;
+        var depth = Math.random() * 4.6;
+        snowFlakes.push({
+          node: flakeNode,
+          x: startX,
+          y: snowGroundY(startX) - depth,
+          vx: 0, vy: 0,
+          size: flakeSize,
+          radius: flakeSize / 3.4,
+          depth: depth,
+          rot: Math.random() * 360,
+          vr: 0,
+          swayPhase: Math.random() * Math.PI * 2,
+          swayFreq: 1.4 + Math.random() * 2.2,
+          swayAmp: 2.2 + Math.random() * 4.2,
+          terminal: 8.5 + Math.random() * 8.5,
+          lift: 0.72 + Math.random() * 0.62,
+          settled: true
+        });
+      }
+      renderSnow();
+
+      var snowRaf = 0;
+      var snowLastFrame = 0;
       var shakeTimer = 0;
-      var lastShakeAt = 0;
-      function shakeGlobe() {
+      function stepSnow(now) {
+        snowRaf = 0;
+        if (document.hidden || reduced || isCalmNow()) { snowLastFrame = 0; return; }
+        var dt = snowLastFrame ? Math.min(0.033, (now - snowLastFrame) / 1000) : 0.016;
+        snowLastFrame = now;
+        var moving = false;
+        snowFlakes.forEach(function (f) {
+          if (f.settled) return;
+          moving = true;
+          var sway = Math.sin(now / 1000 * f.swayFreq + f.swayPhase) * f.swayAmp;
+          f.vx += sway * dt;
+          f.vy += 58 * dt;
+          var drag = Math.exp(-1.55 * dt);
+          f.vx *= drag;
+          if (f.vy > f.terminal) f.vy = f.terminal + (f.vy - f.terminal) * Math.exp(-3.2 * dt);
+          f.x += f.vx * dt;
+          f.y += f.vy * dt;
+          f.rot += f.vr * dt;
+          f.vr *= Math.exp(-1.1 * dt);
+          /* Soft dome wall collision. */
+          var dx = f.x - 50;
+          var dy = f.y - 50;
+          var dist = Math.sqrt(dx * dx + dy * dy) || 0.001;
+          var maxDist = 47.5 - f.radius;
+          if (dist > maxDist) {
+            var nx = dx / dist;
+            var ny = dy / dist;
+            f.x = 50 + nx * maxDist;
+            f.y = 50 + ny * maxDist;
+            var outward = f.vx * nx + f.vy * ny;
+            if (outward > 0) {
+              f.vx -= 1.45 * outward * nx;
+              f.vy -= 1.45 * outward * ny;
+              f.vx *= 0.72;
+              f.vy *= 0.72;
+            }
+          }
+          /* Ground collision: bounce lightly, then settle in place. */
+          var floor = snowGroundY(f.x) - f.depth;
+          if (f.y >= floor) {
+            f.y = floor;
+            if (Math.abs(f.vy) < 7 && Math.abs(f.vx) < 9) {
+              f.vx = 0; f.vy = 0; f.vr = 0; f.settled = true;
+            } else {
+              f.vy = -Math.abs(f.vy) * 0.16;
+              f.vx *= 0.58;
+              f.vr *= 0.5;
+            }
+          }
+        });
+        renderSnow();
+        if (moving && snowFlakes.some(function (f) { return !f.settled; })) {
+          snowRaf = window.requestAnimationFrame(stepSnow);
+        } else {
+          snowLastFrame = 0;
+          renderSnow();
+        }
+      }
+      function startSnow() {
+        if (!snowRaf && !reduced && !document.hidden && !isCalmNow()) {
+          snowLastFrame = 0;
+          snowRaf = window.requestAnimationFrame(stepSnow);
+        }
+      }
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && snowFlakes.some(function (f) { return !f.settled; })) startSnow();
+      });
+      window.addEventListener('resize', renderSnow);
+
+      function shakeGlobe(strength, dirX, dirY) {
         if (reduced || isCalmNow()) return;
-        var now = Date.now();
-        if (now - lastShakeAt < 900) return;
-        lastShakeAt = now;
+        strength = Math.max(0.16, Math.min(1.65, strength || 1));
+        dirX = Math.max(-1, Math.min(1, dirX || 0));
+        dirY = Math.max(-1, Math.min(1, dirY || 0));
+        var swirlSign = dirX < -0.12 ? -1 : 1;
+        snowFlakes.forEach(function (f) {
+          var chance = 0.34 + strength * 0.48;
+          if (f.settled && Math.random() > chance) return;
+          f.settled = false;
+          var tangentX = -(f.y - 56) / 50;
+          var tangentY = (f.x - 50) / 50;
+          f.vx += (dirX * (20 + Math.random() * 34) +
+            tangentX * swirlSign * (13 + Math.random() * 25) +
+            (Math.random() - 0.5) * 22) * strength * f.lift;
+          f.vy -= ((46 + Math.random() * 72) * f.lift +
+            Math.abs(dirY) * (12 + Math.random() * 22)) * strength;
+          f.vr += (Math.random() - 0.5) * 260 * strength;
+        });
+        globe.style.setProperty('--globe-shake-deg', (1.4 + strength * 2.2).toFixed(2) + 'deg');
         globe.classList.remove('shaking');
         void globe.offsetWidth;
         globe.classList.add('shaking');
         clearTimeout(shakeTimer);
-        shakeTimer = setTimeout(function () { globe.classList.remove('shaking'); }, 1900);
+        shakeTimer = setTimeout(function () { globe.classList.remove('shaking'); }, 620);
+        renderSnow();
+        startSnow();
       }
       var caption = globe.querySelector('.snow-globe-caption');
       var motionReady = false;
       var motionAsked = false;
       var lastMotion = null;
+      var lastImpulseAt = 0;
       function onDeviceMotion(event) {
         if (reduced || isCalmNow() || document.hidden) {
           if (isCalmNow()) window.removeEventListener('devicemotion', onDeviceMotion);
@@ -6076,7 +6201,11 @@ document.addEventListener('DOMContentLoaded', initPotw);
           var dz = current.z - lastMotion.z;
           var delta = Math.sqrt(dx * dx + dy * dy + dz * dz);
           var magnitude = Math.sqrt(current.x * current.x + current.y * current.y + current.z * current.z);
-          if (delta > 20 && magnitude > 24) shakeGlobe();
+          if (delta > 6.5 && magnitude > 12.5 && current.t - lastImpulseAt > 135) {
+            lastImpulseAt = current.t;
+            var strength = Math.max(0.2, Math.min(1.65, (delta - 5) / 24));
+            shakeGlobe(strength, dx / Math.max(delta, 1), dy / Math.max(delta, 1));
+          }
         }
         lastMotion = current;
       }
@@ -6112,8 +6241,10 @@ document.addEventListener('DOMContentLoaded', initPotw);
         caption.textContent = 'Tap or shake your device';
         enableDeviceShake();
       }
-      globe.addEventListener('click', function () {
-        shakeGlobe();
+      globe.addEventListener('click', function (event) {
+        var rect = globe.getBoundingClientRect();
+        var offset = rect.width ? ((event.clientX - rect.left) / rect.width - 0.5) * 2 : 0;
+        shakeGlobe(1.12, offset * 0.55, -0.35);
         enableDeviceShake();
       });
       stage.appendChild(globe);
