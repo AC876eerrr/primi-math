@@ -1,6 +1,7 @@
-// test-fullscreen.js: regression checks for full screen mock and
-// contest mode, the sticky timer, exit warnings, end-of-test exit
-// instructions, and the unsupported-browser fallback.
+// test-fullscreen.js: regression checks for full screen contest,
+// mock, and Trick of the Week mode, the sticky timer, exit and
+// focus-loss warnings, end-of-test exit instructions, and the
+// unsupported-browser fallback.
 // Usage: node scripts/test-fullscreen.js
 const assert = require('assert');
 const fs = require('fs');
@@ -12,6 +13,7 @@ const portal = fs.readFileSync(path.join(root, 'public/portal.html'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'public/styles.css'), 'utf8');
 const faq = fs.readFileSync(path.join(root, 'public/faq.html'), 'utf8');
 const privacy = fs.readFileSync(path.join(root, 'public/privacy.html'), 'utf8');
+const trick = fs.readFileSync(path.join(root, 'public/trick-of-the-week.html'), 'utf8');
 
 function includes(haystack, needle, label) {
   assert.ok(haystack.includes(needle), label + ': missing ' + needle);
@@ -88,5 +90,40 @@ includes(portal, 'Exiting full screen during the contest shows a warning and is 
 // Cache bust so phones pick up the new portal code at once.
 includes(portal, '/app.js?v=20261218-random1', 'portal app cache bust');
 includes(portal, '/styles.css?v=20261218-d1steps1', 'portal styles cache bust');
+
+// Trick of the Week: same full screen focus mode during the timed
+// 90 second set, sticky timer on the right, exit and focus-loss
+// warnings, a leave-page prompt, and result exit instructions.
+[
+  'id="trick-fullscreen-warning"', 'id="trick-fullscreen-warning-title"',
+  'id="trick-fullscreen-return-btn"', 'id="trick-fullscreen-continue-btn"',
+  'id="trick-fullscreen-status"', 'id="trick-fullscreen-btn"',
+  'id="trick-result-fullscreen-exit"', 'id="trick-result-exit-fullscreen-btn"',
+  'Stay in full screen and on this page',
+  'exiting full screen, switching tab or app, or leaving the page shows a warning',
+  "fs().prime('trick')", "fs().activate('trick')", "fs().finish('trick')",
+  "fs().cancelPending('trick')", 'fs().setTrickSubmitted(true)',
+  "window.addEventListener('beforeunload'",
+  'body.test-focus-mode .trick-lesson',
+  '.trick-top{position:sticky;top:max(8px,env(safe-area-inset-top));z-index:90',
+  '.trick-timer{order:2;margin-left:auto;text-align:right}',
+  '/app.js?v=20261218-trickfocus1',
+].forEach((needle) => includes(trick, needle, 'trick fullscreen markup'));
+[
+  "const FULLSCREEN_KINDS = ['contest', 'mock', 'trick'];",
+  'window.PrimiFullscreen = {',
+  'function showFocusLossWarning(kind)',
+  'Warning: you left the page',
+  'fullscreenTest.focusLossCount += 1;',
+  "document.addEventListener('visibilitychange'",
+  "window.addEventListener('blur'",
+  "if (kind === 'trick') return !!state.trickSubmitted;",
+  'Stay in full screen and on this page for the whole timed Trick set',
+].forEach((needle) => includes(app, needle, 'trick fullscreen wiring'));
+// Focus loss warns only for an active, unsubmitted Trick set, and a
+// full screen exit warning already on screen is not double counted.
+includes(app, "fullscreenTest.kind === 'trick'", 'focus loss scoped to trick');
+includes(app, "!fullscreenTestSubmitted('trick')", 'no focus warning after trick submit');
+includes(app, "if (warning && !warning.classList.contains('hidden')) return;", 'no double count with exit warning');
 
 console.log('fullscreen checks passed');

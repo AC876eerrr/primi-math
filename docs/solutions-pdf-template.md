@@ -46,7 +46,7 @@ Example shape only: `primi-math-solutions-2027-02-20.pdf`. Link the PDF from the
 ## Cover page
 
 ```text
-PRIMI MATH
+PRIMI MATH™
 
 Official Solutions
 
@@ -57,6 +57,8 @@ Division 1 (grades 4 to 6) and Division 2 (grades 7 to 8)
 Correct: +1 point. Wrong: -0.50 points. Blank: +0.25 points. Maximum score: 15.
 
 Two is the only even prime, that's why it's odd.
+
+© 2026 Primi Math™. All rights reserved.
 ```
 
 Cover layout:
@@ -179,3 +181,8 @@ Contest day is Saturday. Publication day is the Friday after contest day.
 * [ ] The word triannual is used for the contest schedule, with the correct next date.
 * [ ] Links to the Journal breakdown and the results page work in the exported PDF.
 * [ ] The guide reads correctly in grayscale print.
+
+
+## Copyright and trademark
+
+Every page footer and the cover carry: © 2026 Primi Math™. All rights reserved. Use ™, never ®, unless the mark is registered.

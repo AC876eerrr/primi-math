@@ -512,6 +512,7 @@ function testSiteHtml(html) {
     [/Register free to claim yours/g, 'Open testing portal'],
     [/Register, free entry/g, 'Open testing portal'],
     [/Register free/g, 'Open testing portal'],
+    [/Sign in to see this week&rsquo;s problem for your division\./g, 'On this test site, both division problems are open below. No sign up, registration, or sign in needed.'],
     // Trick of the Week is published early on the test site only.
     // Live keeps the Saturday, January 2, 2027 start.
     [/A new trick every Saturday at 10:00 AM CT, starting Saturday, January 2, 2027\./g, 'Test site: Trick of the Week is open now. Play all 10 practice sets anytime.'],
@@ -2874,12 +2875,28 @@ async function main() {
     return view;
   }
 
+  // Test site only: if the current week has no POTW rows in the test
+  // database, fall back to the latest seeded week so Problem of the
+  // Week is never gone for a test guest (Anderson, Dec 18, 2026).
+  // Live always uses the real current week.
+  async function potwEffectiveWeekStart() {
+    const weekStart = schedule.weekStart(schedule.today());
+    if (!TEST_SITE_MODE) return weekStart;
+    const both = await Promise.all(['division-1', 'division-2'].map((d) => db.getPotwProblemForWeek(weekStart, d)));
+    if (both.every(Boolean)) return weekStart;
+    return (await db.getLatestPotwWeekStart(weekStart)) || weekStart;
+  }
+
   app.get(
     '/api/potw',
     ah(async (req, res) => {
-      const weekStart = schedule.weekStart(schedule.today());
-      const deadline = chicagoMidnightIso(addDaysStr(weekStart, 7));
-      const user = await currentUser(req);
+      const currentWeekStart = schedule.weekStart(schedule.today());
+      const weekStart = await potwEffectiveWeekStart();
+      // Deadline stays the current week's close, so a test fallback
+      // week never shows an answers-close date already in the past.
+      const deadline = chicagoMidnightIso(addDaysStr(currentWeekStart, 7));
+      let user = await currentUser(req);
+      if (TEST_SITE_MODE && !user) user = await ensureTestGuest(req, req.session.testGuestDivision || 'division-2');
       const out = { ok: true, weekStart, deadline, prompt: null, options: [], problems: [] };
       // Public sponsor credit for this week, shown signed in or out.
       // Only the display name is exposed, never the claim email.
@@ -2919,7 +2936,7 @@ async function main() {
     '/api/potw/submit',
     requireLogin,
     ah(async (req, res) => {
-      const weekStart = schedule.weekStart(schedule.today());
+      const weekStart = await potwEffectiveWeekStart();
       const division = req.user.division || db.divisionForGrade(req.user.grade);
       // The client sends the problem id it rendered; it must be this
       // week's problem for the student's own division, so a student

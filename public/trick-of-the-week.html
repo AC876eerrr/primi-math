@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=20261218-trickfocus1">
 <style>
 .trick-example{border:1px solid var(--border);border-radius:14px;padding:16px;margin:12px 0;background:var(--panel)}
 .trick-practice{border:2px solid var(--border);border-radius:20px;padding:22px;margin:20px 0;background:var(--panel)}
@@ -109,6 +109,22 @@
 .trick-review li:not(.right){border-color:var(--coral)}
 @media(max-width:760px){.trick-rules{grid-template-columns:repeat(2,1fr)}.trick-lesson{padding:20px 16px}}
 @media(prefers-reduced-motion:reduce){.trick-set-btn{transition:none}.trick-set-btn:hover{transform:none}}
+/* Timed set focus mode: full screen where the browser allows it, and
+   everywhere the lesson, rules, header, and footer hide so only the
+   set is on screen. The timer bar sticks to the top with the timer
+   on the right, so the clock is always visible without scrolling. */
+body.test-focus-mode .trick-lesson,body.test-focus-mode .trick-rules,
+body.test-focus-mode #trick-of-the-week .sec-head,
+body.test-focus-mode #trick-of-the-week .sec-sub{display:none !important}
+body.test-focus-mode #trick-of-the-week{padding-top:18px}
+.trick-top{position:sticky;top:max(8px,env(safe-area-inset-top));z-index:90;
+  border:2px solid var(--lime);background:var(--panel-2);padding:12px 14px;
+  box-shadow:0 12px 32px rgba(0,0,0,.32)}
+.trick-progress-label{order:1}
+.trick-timer{order:2;margin-left:auto;text-align:right}
+.trick-fullscreen-controls{order:3;flex-basis:100%}
+.trick-result-exit{margin:16px 0}
+@media(max-width:640px){.trick-top{padding:10px 12px}.trick-timer{font-size:1.35rem}}
 
 </style>
 <!-- KaTeX 0.16.11, jsDelivr only. Renders $...$ LaTeX, including
@@ -162,12 +178,23 @@
         <div class="sec-head"><h2 class="sec-title">Trick of the Week</h2></div>
         <div class="sec-body">
           <p class="sec-sub">A new trick every Saturday at 10:00 AM CT, starting Saturday, January 2, 2027. Build math speed and number sense for Primi Math and other timed competitions like AMC.</p>
-          <div class="trick-rules" aria-label="Practice rules"><div class="trick-rule">10 problems<small>short answer, one at a time</small></div><div class="trick-rule">90 seconds<small>beat the clock</small></div><div class="trick-rule">Numbers only<small>no commas or units</small></div><div class="trick-rule">8+ right = 5 XP<small>once per week, 10 sets to try</small></div></div>
+          <div class="trick-rules" aria-label="Practice rules"><div class="trick-rule">10 problems<small>short answer, one at a time</small></div><div class="trick-rule">90 seconds<small>full screen, stay on this page</small></div><div class="trick-rule">Numbers only<small>no commas or units</small></div><div class="trick-rule">8+ right = 5 XP<small>once per week, 10 sets to try</small></div></div>
           <div id="trick-content"><p class="muted">Loading this week&rsquo;s trick…</p></div>
         </div>
       </div>
     </section>
   </main>
+
+  <div class="fullscreen-warning hidden" id="trick-fullscreen-warning" role="alertdialog" aria-labelledby="trick-fullscreen-warning-title" aria-describedby="trick-fullscreen-warning-text">
+    <div class="fullscreen-warning-card">
+      <h3 id="trick-fullscreen-warning-title">Warning: you exited full screen</h3>
+      <p id="trick-fullscreen-warning-text">Stay in full screen and on this page for the whole timed Trick set. Your timer is still running.</p>
+      <div class="fullscreen-warning-actions">
+        <button type="button" class="btn" id="trick-fullscreen-return-btn">Return to full screen</button>
+        <button type="button" class="btn ghost" id="trick-fullscreen-continue-btn">Continue without full screen</button>
+      </div>
+    </div>
+  </div>
 
   <footer>
     <div class="wrap foot-inner">
@@ -189,6 +216,26 @@
 
   var state=null;
 
+  /* Shared full screen mode from app.js, same as mocks and the real
+     contest. Guarded so the set still runs if app.js fails to load:
+     the sticky timer and focus layout are in this page's CSS. */
+  function fs(){return window.PrimiFullscreen||null;}
+  function exitNoteHtml(){
+    return '<div class="notice lime fullscreen-exit-note trick-result-exit hidden" id="trick-result-fullscreen-exit">'
+      +'<strong>Set finished.</strong> <span id="trick-result-fullscreen-exit-text">To exit full screen, press and hold Esc. On a Mac, you can also move your pointer to the top of the screen and click the green button. On Android, swipe down from the top or use Back.</span>'
+      +'<button type="button" class="btn dark small" id="trick-result-exit-fullscreen-btn">Exit full screen</button></div>';
+  }
+  function wireExitNote(){
+    var b=document.getElementById('trick-result-exit-fullscreen-btn');
+    if(b&&fs())b.addEventListener('click',function(){fs().exit();});
+    if(fs())fs().finish('trick');
+  }
+  /* Leaving or reloading mid-set asks first. The timer keeps running
+     either way, and full screen or focus exits warn through app.js. */
+  window.addEventListener('beforeunload',function(ev){
+    if(state&&state.attemptId&&!state.submitted){ev.preventDefault();ev.returnValue='';}
+  });
+
   function render(d){
     if(!d.started){box.innerHTML='<p class="notice">The first trick, <strong>'+esc(d.title)+'</strong>, starts Saturday, January 2, 2027 at 10:00 AM CT. Come back then for the lesson and practice sets.</p>';return;}
     var h='<div class="trick-lesson"><span class="trick-kicker">This week\'s number sense trick</span><h3>'+esc(d.title)+'</h3><p>'+mf(d.intro)+'</p><p class="trick-when"><strong>Spot it:</strong> '+mf(d.when)+'</p><div class="trick-steps">';
@@ -208,10 +255,12 @@
   }
 
   function showPicker(d,selected){
+    if(fs())fs().stop(true);
     state={data:d,selected:selected||0};
     var el=document.getElementById('trick-practice');
     var h='<h3>Practice: pick a set</h3>';
     h+='<p><strong>10 problems, 90 seconds, one problem at a time.</strong> Short answer. Numerical answers only.</p>';
+    h+='<p>The set opens in <strong>full screen</strong> with the timer pinned at the top. Stay in full screen and on this page until you finish: exiting full screen, switching tab or app, or leaving the page shows a warning, and the timer keeps running.</p>';
     h+='<p>There are '+esc(d.setCount)+' different sets for this trick. Try one, then try another whenever you like. There is no limit on practice tries.</p>';
     if(d.signedIn&&d.attempts>0)h+='<p class="muted">Your tries so far: '+esc(d.attempts)+'. Best score: '+esc(d.bestCorrect)+' out of 10.</p>';
     h+='<p>'+xpLine(d)+'</p>';
@@ -230,18 +279,22 @@
   }
 
   function startSet(d,setIndex){
+    if(fs()){fs().setTrickSubmitted(false);fs().prime('trick');}
     var btn=document.getElementById('trick-start');
     if(btn){btn.disabled=true;btn.textContent='Getting your set ready…';}
     fetch('/api/trick-of-the-week/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({setIndex:setIndex})})
     .then(function(r){return r.json().then(function(j){return {status:r.status,j:j};});})
     .then(function(x){
-      if(!x.j.ok){showPicker(d,setIndex);var e=document.getElementById('trick-error');if(e)e.textContent=x.j.error||'Could not start. Please try again.';return;}
+      if(!x.j.ok){if(fs())fs().cancelPending('trick');showPicker(d,setIndex);var e=document.getElementById('trick-error');if(e)e.textContent=x.j.error||'Could not start. Please try again.';return;}
       state={data:d,attemptId:x.j.attemptId,setIndex:x.j.setIndex,problems:x.j.problems,answers:['','','','','','','','','',''],index:0,endsAt:Date.now()+x.j.timeLimitSeconds*1000,timeLimit:x.j.timeLimitSeconds,submitted:false,timer:null};
+      if(fs())fs().activate('trick');
+      var practice=document.getElementById('trick-practice');
+      if(practice)practice.scrollIntoView({block:'start'});
       showProblem();
       state.timer=setInterval(tick,100);
       tick();
     })
-    .catch(function(){showPicker(d,setIndex);var e=document.getElementById('trick-error');if(e)e.textContent='Something went wrong. Please try again.';});
+    .catch(function(){if(fs())fs().cancelPending('trick');showPicker(d,setIndex);var e=document.getElementById('trick-error');if(e)e.textContent='Something went wrong. Please try again.';});
   }
 
   function tick(){
@@ -264,7 +317,9 @@
     for(var k=0;k<10;k++){
       dots+='<button type="button" class="trick-dot'+(state.answers[k]!==''?' answered':'')+(k===i?' current':'')+'" data-dot="'+k+'" aria-label="Go to problem '+(k+1)+'">'+(k+1)+'</button>';
     }
-    var h='<div class="trick-top"><span class="trick-progress-label">Set '+(state.setIndex+1)+' · Problem '+(i+1)+' of 10</span><span class="trick-timer" id="trick-timer" aria-label="Time left">⏱ '+fmtTime((state.endsAt-Date.now())/1000)+'</span></div>';
+    var h='<div class="trick-top" aria-label="Trick timer and full screen controls"><span class="trick-progress-label">Set '+(state.setIndex+1)+' · Problem '+(i+1)+' of 10</span><span class="trick-timer" id="trick-timer" role="timer" aria-label="Time left">⏱ '+fmtTime((state.endsAt-Date.now())/1000)+'</span>'
+      +'<div class="test-fullscreen-controls trick-fullscreen-controls"><span class="fullscreen-status" id="trick-fullscreen-status" role="status">'+(fs()?'Full screen starts with the set':'Timer stays pinned at the top. Stay on this page.')+'</span>'
+      +'<button type="button" class="btn dark small'+(fs()?'':' hidden')+'" id="trick-fullscreen-btn">Enter full screen</button></div></div>';
     h+='<div class="trick-bar" aria-hidden="true"><div class="trick-bar-fill" style="width:'+((i)/10*100)+'%"></div></div>';
     h+='<div class="trick-dots">'+dots+'</div>';
     h+='<div class="trick-prompt-card"><div class="trick-prompt">'+mf(state.problems[i].prompt)+' = ?</div><p style="text-align:center;margin:0"><span class="trick-cheer" role="status">'+esc(CHEERS[i])+'</span></p></div>';
@@ -278,6 +333,9 @@
     h+='<p class="form-error" id="trick-error" role="alert"></p>';
     el.innerHTML=h;
     if(window.PrimiMathFormat)window.PrimiMathFormat.renderMathIn(el);
+    var fsBtn=document.getElementById('trick-fullscreen-btn');
+    if(fsBtn&&fs())fsBtn.addEventListener('click',function(){fs().request('trick');});
+    if(fs())fs().refresh();
     var input=document.getElementById('trick-answer');
     input.focus();
     input.select();
@@ -309,6 +367,7 @@
   function submitSet(auto){
     if(!state||state.submitted)return;
     state.submitted=true;
+    if(fs())fs().setTrickSubmitted(true);
     if(state.timer)clearInterval(state.timer);
     var el=document.getElementById('trick-practice');
     el.innerHTML='<p class="notice lime">'+(auto?'Time is up. Great effort. Checking your answers…':'Great work finishing the set. Checking your answers…')+'</p>';
@@ -317,12 +376,14 @@
     .then(function(x){
       if(x.j.ok)showResult(x.j);
       else{
-        el.innerHTML='<p class="notice red">'+esc(x.j.error||'Something went wrong.')+'</p><div class="trick-result-actions"><button type="button" class="btn trick-big-btn" id="trick-again">Try a fresh set</button></div>';
+        el.innerHTML='<p class="notice red">'+esc(x.j.error||'Something went wrong.')+'</p>'+exitNoteHtml()+'<div class="trick-result-actions"><button type="button" class="btn trick-big-btn" id="trick-again">Try a fresh set</button></div>';
+        wireExitNote();
         document.getElementById('trick-again').addEventListener('click',function(){showPicker(state.data,(state.setIndex+1)%state.data.setCount);});
       }
     })
     .catch(function(){
-      el.innerHTML='<p class="notice red">Something went wrong sending your answers. Please try a fresh set.</p><div class="trick-result-actions"><button type="button" class="btn trick-big-btn" id="trick-again">Try a fresh set</button></div>';
+      el.innerHTML='<p class="notice red">Something went wrong sending your answers. Please try a fresh set.</p>'+exitNoteHtml()+'<div class="trick-result-actions"><button type="button" class="btn trick-big-btn" id="trick-again">Try a fresh set</button></div>';
+      wireExitNote();
       document.getElementById('trick-again').addEventListener('click',function(){showPicker(state.data,(state.setIndex+1)%state.data.setCount);});
     });
   }
@@ -336,6 +397,7 @@
     var h='<h3>Set '+(r.setIndex+1)+' done</h3>';
     h+='<p class="notice lime">You got <strong>'+esc(r.correctCount)+' out of 10</strong> right in <strong>'+esc(fmtElapsed(r.elapsedSeconds))+'</strong>.</p>';
     h+='<p style="font-size:1.1rem;font-weight:700">'+esc(r.encouragement)+'</p>';
+    h+=exitNoteHtml();
     if(r.xpEarned>0)h+='<p class="notice lime">You earned <strong>5 XP</strong> for this trick. Nice work.</p>';
     else if(r.xpAlreadyEarned)h+='<p>You already earned your 5 XP for this trick, so this try was practice. Practice still makes you faster.</p>';
     else if(!d.signedIn)h+='<p>Sign in through the <a href="/portal.html">Testing portal</a> if you want to earn XP next time.</p>';
@@ -358,12 +420,13 @@
     document.getElementById('trick-next-set').addEventListener('click',function(){startSet(d,nextSet);});
     document.getElementById('trick-same-set').addEventListener('click',function(){startSet(d,r.setIndex);});
     document.getElementById('trick-pick').addEventListener('click',function(){showPicker(d,nextSet);});
+    wireExitNote();
     el.scrollIntoView({behavior:'smooth',block:'start'});
   }
 
   fetch('/api/trick-of-the-week').then(function(r){return r.json();}).then(render).catch(function(){box.innerHTML='<p class="notice red">Could not load the trick. Please refresh.</p>';});
 })();
 </script>
-<script src="/app.js?v=20261218-currency2"></script>
+<script src="/app.js?v=20261218-trickfocus1"></script>
 </body>
 </html>
