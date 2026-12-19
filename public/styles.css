@@ -966,7 +966,7 @@ a.level-card:hover{border-color:var(--lime-text)}
 .score-strategy-body p{margin-bottom:10px}
 .score-strategy-body strong{color:var(--text)}
 .score-strategy-points{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px;margin:12px 0;
 }
 .score-strategy-point{
   border:1px solid var(--border);background:var(--panel);
@@ -1005,7 +1005,7 @@ a.level-card:hover{border-color:var(--lime-text)}
 }
 @media(max-width:639px){
   .portal-card,.portal-section-card{padding:16px}
-  .score-strategy-points{grid-template-columns:1fr}
+  .score-strategy-points{grid-template-columns:repeat(2,1fr)}
   .upload-controls{align-items:stretch;flex-direction:column}
   .upload-controls .btn{width:100%}
   .test-watermark{gap:44px 48px;padding:32px}

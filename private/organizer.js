@@ -632,7 +632,7 @@ async function loadScratchRaffle() {
     scratchWrap.innerHTML = queue.length ? queue.map((r) => {
       const times = Object.entries(r.problemTimes || {}).map(([n, s]) => 'Q' + n + ' ' + s + 's').join(', ');
       const files = (r.files || []).map((f) => '<a href="/api/organizer/scratch/file/' + f.id + '">' + esc(f.fileName) + '</a> (' + esc(f.mimeType) + ', ' + Math.ceil((f.byteSize || 0) / 1024) + ' KB)').join('<br>');
-      return '<div class="settings-row"><p><strong>' + esc(r.studentName || r.username) + '</strong> @' + esc(r.username) + ' · Grade ' + esc(r.grade) + ' · Score ' + esc(r.score) + ' / 15 · Correct ' + esc(r.correctCount) + ', wrong ' + esc(r.wrongCount) + ', blank ' + esc(r.blankCount) + '</p>'
+      return '<div class="settings-row"><p><strong>' + esc(r.studentName || r.username) + '</strong> @' + esc(r.username) + ' · Grade ' + esc(r.grade) + ' · Score ' + esc(r.score) + ' / 150 · Correct ' + esc(r.correctCount) + ', wrong ' + esc(r.wrongCount) + ', blank ' + esc(r.blankCount) + '</p>'
         + '<p class="muted small">Scratch status: <strong>' + esc(r.scratchReviewStatus) + '</strong> · Uploads: ' + esc(r.uploadCount) + (r.scratchReviewNote ? ' · Note: ' + esc(r.scratchReviewNote) : '') + '</p>'
         + (times ? '<p class="muted small">Per-problem time: ' + esc(times) + '</p>' : '')
         + (files ? '<p>' + files + '</p>' : '<p class="muted small">No scratch work uploaded.</p>')
@@ -708,7 +708,7 @@ async function loadStandings() {
       wrap.innerHTML = '<p class="muted">No results yet, standings appear after the contest.</p>';
       return;
     }
-    wrap.innerHTML = '<p class="muted">Only the top 3 in each division are shown.</p>';
+    wrap.innerHTML = '<p class="muted">Only the top 3 in each division are shown. <strong>Ties are broken by time. If scores are tied, the student who finished faster ranks higher.</strong> An exact tie on score and time shares the place.</p>';
     divisions.forEach((div) => {
       const rows = (div.entries || []).slice().sort((a, b) => {
         if ((b.score || 0) !== (a.score || 0)) return (b.score || 0) - (a.score || 0);
@@ -727,7 +727,7 @@ async function loadStandings() {
           const secs = r.elapsedSeconds != null ? r.elapsedSeconds : (r.timeSeconds != null ? r.timeSeconds : (r.submissionTimeSeconds || 0));
           return '<tr><td>' + esc(r.place || r.rank || (i + 1)) + '</td>'
             + '<td>' + esc(r.studentName || r.name || r.username || '') + (r.school ? '<br><span class="muted small">' + esc(r.school) + '</span>' : '') + '</td>'
-            + '<td>' + esc(r.score != null ? r.score : 'Not scored') + ' / ' + esc(r.total || 15) + '</td>'
+            + '<td>' + esc(r.score != null ? r.score : 'Not scored') + ' / ' + esc(r.total || 150) + '</td>'
             + '<td>' + esc(fmtMMSS(secs)) + '</td>'
             + '<td>' + (dq ? '<span class="flag-noprizes">NO PRIZES</span>' : '<span class="flag-ok">Eligible</span>') + '</td>'
             + '<td>' + (r.signupId ? '<button type="button" class="btn dark small" data-cert-id="' + esc(r.signupId) + '">Certificate</button>' : 'Not available') + '</td></tr>';
@@ -780,7 +780,7 @@ async function loadResults() {
         + top3.map((r) => '<tr><td>' + esc(r.place) + '</td>'
           + '<td>' + esc(medal[r.place] || 'None') + '</td>'
           + '<td>' + esc(r.studentName || r.username || '') + '</td>'
-          + '<td>' + esc(r.score != null ? r.score : 'Not scored') + ' / ' + esc(r.total || 15) + '</td>'
+          + '<td>' + esc(r.score != null ? r.score : 'Not scored') + ' / ' + esc(r.total || 150) + '</td>'
           + '<td>' + esc(fmtMMSS(r.elapsedSeconds || 0)) + '</td>'
           + '<td>' + (r.gradeVerified ? '<span class="flag-ok">Grade verified</span>' + (r.proofNote ? ': ' + esc(r.proofNote) : '') : '<button type="button" class="btn dark small" data-verify-id="' + esc(r.signupId) + '">Mark grade-verified</button>') + (r.auditFlagged ? ' <span class="flag-noprizes">Audit flagged</span>' : '') + '</td></tr>').join('')
         + '</tbody></table></div>';
@@ -813,7 +813,7 @@ async function loadResults() {
         const lines = divisions.map((div) => {
           const top3 = div.top3 || [];
           return (div.label || div.division) + ': ' + (top3.length
-            ? top3.map((r) => (medal[r.place] || r.place) + ': ' + (r.studentName || r.username) + ' (' + r.score + '/15)').join(', ')
+            ? top3.map((r) => (medal[r.place] || r.place) + ': ' + (r.studentName || r.username) + ' (' + r.score + '/150)').join(', ')
             : 'no top 3 yet');
         }).join('\n');
         if (!window.confirm('Publish the results for this contest?\n\n' + lines + '\n\nThe gold, silver and bronze certificates will appear on those students\u2019 results pages.')) return;

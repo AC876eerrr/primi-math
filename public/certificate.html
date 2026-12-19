@@ -314,7 +314,7 @@ function render(data) {
     : 'for participating in the Primi Math triannual mathematics competition.';
   document.getElementById('cert-details').innerHTML =
     divLabel + ' (' + esc(gradesText) + ') &nbsp;·&nbsp; ' + esc(fmtLong(data.contestDate))
-    + ' &nbsp;·&nbsp; Score <strong>' + esc(data.score) + ' / ' + esc(data.total || 15) + '</strong>';
+    + ' &nbsp;·&nbsp; Score <strong>' + esc(data.score) + ' / ' + esc(data.total || 150) + '</strong>';
   const extra = document.getElementById('top3-extra');
   const flourish = document.getElementById('top3-flourish');
   if (isTop3) {

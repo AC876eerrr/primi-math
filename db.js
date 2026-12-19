@@ -1472,6 +1472,92 @@ async function ensureReady() {
       byte_size INTEGER NOT NULL, data_base64 TEXT NOT NULL,
       uploaded_at TEXT NOT NULL DEFAULT (datetime('now')))`);
     await client.execute('CREATE INDEX IF NOT EXISTS idx_scratch_uploads_session ON scratch_uploads(session_id)');
+    // --- Dec 19, 2026 migration: block scoring recompute ---
+    // Anderson changed scoring to correct +5 (Q1-5), +10 (Q6-10),
+    // +15 (Q11-15), blank +1, wrong -5, maximum 150. Stored scores
+    // from the old system are recomputed once from the stored answers
+    // against the stored correct answers, for contest and mock
+    // sessions (SPECIAL included, it lives in mock_sessions). Rows
+    // whose problem set is missing from the database are left alone
+    // and counted in the log. Old values are backed up first.
+    try {
+      const scoringMarker = await client.execute(
+        "SELECT value FROM settings WHERE key = 'scoring_blocks_20261219'"
+      );
+      if (!scoringMarker.rows.length) {
+        const scoring = require('./lib/scoring');
+        await client.execute(`CREATE TABLE IF NOT EXISTS scores_backup_before_blocks_20261219 (
+          kind TEXT NOT NULL, session_id INTEGER NOT NULL, score REAL,
+          correct_count INTEGER, wrong_count INTEGER, blank_count INTEGER,
+          answered_count INTEGER, PRIMARY KEY (kind, session_id))`);
+        await client.execute(`INSERT OR IGNORE INTO scores_backup_before_blocks_20261219
+          (kind, session_id, score, correct_count, wrong_count, blank_count, answered_count)
+          SELECT 'contest', id, score, correct_count, wrong_count, blank_count, answered_count
+          FROM test_sessions WHERE submitted_at IS NOT NULL`);
+        await client.execute(`INSERT OR IGNORE INTO scores_backup_before_blocks_20261219
+          (kind, session_id, score, correct_count, wrong_count, blank_count, answered_count)
+          SELECT 'mock', id, score, correct_count, wrong_count, blank_count, answered_count
+          FROM mock_sessions WHERE submitted_at IS NOT NULL`);
+        const parseAnswers = (raw) => {
+          try { const v = JSON.parse(raw || '{}'); return v && typeof v === 'object' ? v : {}; }
+          catch (_) { return {}; }
+        };
+        let recomputed = 0, skipped = 0;
+        const contestProblems = {};
+        for (const row of (await client.execute(
+          'SELECT division, problem_number AS problemNumber, correct_answer AS correctAnswer FROM problems'
+        )).rows) {
+          (contestProblems[row.division] = contestProblems[row.division] || []).push(row);
+        }
+        const contestSessions = (await client.execute(
+          `SELECT t.id, t.answers_json AS answersJson, u.division, u.grade
+           FROM test_sessions t JOIN users u ON u.id = t.signup_id
+           WHERE t.submitted_at IS NOT NULL`
+        )).rows;
+        for (const sess of contestSessions) {
+          const division = sess.division || divisionForGrade(sess.grade);
+          const problems = contestProblems[division] || [];
+          if (problems.length !== 15) { skipped++; continue; }
+          const d = scoring.scoreAnswers(parseAnswers(sess.answersJson), problems);
+          await client.execute({
+            sql: `UPDATE test_sessions SET score = ?, correct_count = ?, wrong_count = ?,
+                  blank_count = ?, answered_count = ? WHERE id = ?`,
+            args: [d.score, d.correct, d.wrong, d.blank, d.answered, sess.id],
+          });
+          recomputed++;
+        }
+        const mockProblems = {};
+        for (const row of (await client.execute(
+          `SELECT version, mock_test_id AS mockTestId, problem_number AS problemNumber,
+                  correct_answer AS correctAnswer FROM mock_problems`
+        )).rows) {
+          const key = row.version + '|' + row.mockTestId;
+          (mockProblems[key] = mockProblems[key] || []).push(row);
+        }
+        const mockSessions = (await client.execute(
+          `SELECT id, version, mock_test_id AS mockTestId, answers_json AS answersJson
+           FROM mock_sessions WHERE submitted_at IS NOT NULL`
+        )).rows;
+        for (const sess of mockSessions) {
+          const problems = mockProblems[sess.version + '|' + sess.mockTestId] || [];
+          if (problems.length !== 15) { skipped++; continue; }
+          const d = scoring.scoreAnswers(parseAnswers(sess.answersJson), problems);
+          await client.execute({
+            sql: `UPDATE mock_sessions SET score = ?, correct_count = ?, wrong_count = ?,
+                  blank_count = ?, answered_count = ? WHERE id = ?`,
+            args: [d.score, d.correct, d.wrong, d.blank, d.answered, sess.id],
+          });
+          recomputed++;
+        }
+        await client.execute({
+          sql: "INSERT OR IGNORE INTO settings (key, value) VALUES ('scoring_blocks_20261219', ?)",
+          args: [new Date().toISOString()],
+        });
+        console.log(`Block scoring migration: recomputed ${recomputed} stored scores, skipped ${skipped} without a full problem set.`);
+      }
+    } catch (e) {
+      console.error('Block scoring migration skipped (site still boots):', e.message);
+    }
     ready = true;
     console.log(`Database ready — ${backendLabel}`);
   } catch (e) {

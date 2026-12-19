@@ -525,7 +525,7 @@ function choiceLabel(index) {
 
 function formatPoints(score) {
   const n = Number(score);
-  return (isFinite(n) ? n : 0).toFixed(2);
+  return String(isFinite(n) ? n : 0);
 }
 
 function resultCounts(result) {
@@ -563,31 +563,31 @@ function renderResultCounts(elementId, result) {
 }
 
 function scoreStrategyHtml() {
-  return '<p>Each question has five choices, A to E. Your score is in points out of 15.</p>'
+  return '<p>Each question has five choices, A to E. Your score is in points out of 150.</p>'
     + '<div class="score-strategy-points">'
-    + '<div class="score-strategy-point"><strong>+1</strong>Correct</div>'
-    + '<div class="score-strategy-point"><strong>-0.50</strong>Wrong</div>'
-    + '<div class="score-strategy-point"><strong>+0.25</strong>Blank</div>'
+    + '<div class="score-strategy-point"><strong>+5</strong>Correct Q1-5</div>'
+    + '<div class="score-strategy-point"><strong>+10</strong>Correct Q6-10</div>'
+    + '<div class="score-strategy-point"><strong>+15</strong>Correct Q11-15</div>'
+    + '<div class="score-strategy-point"><strong>+1</strong>Blank</div>'
+    + '<div class="score-strategy-point"><strong>-5</strong>Wrong</div>'
     + '</div>'
-    + '<p>If your chance of being correct is <strong>p</strong>, answering has expected value '
-    + '<strong>p(+1) + (1 - p)(-0.50) = 1.5p - 0.50</strong>. Leaving it blank is worth exactly '
-    + '<strong>+0.25</strong>. So answering beats blank only when <strong>1.5p - 0.50 &gt; 0.25</strong>, '
-    + 'which means <strong>p &gt; 50%</strong>. At exactly <strong>50%</strong>, answering and blank both have '
-    + 'expected value <strong>+0.25</strong>, so they are equal. Below 50%, blank is better.</p>'
-    + '<p>A pure random guess among all 5 choices has expected value '
-    + '<strong>(1/5)(+1) + (4/5)(-0.50) = -0.20</strong>, which is much worse than the '
-    + '<strong>+0.25</strong> for blank. Eliminating choices helps, but not enough until you are better than 50% sure:</p>'
+    + '<p><strong>Ties are broken by time. If scores are tied, the student who finished faster ranks higher.</strong> An exact tie on score and time shares the place.</p>'
+    + '<p>A pure random guess among all 5 choices has expected value <strong>-3</strong> on questions 1 to 5, '
+    + '<strong>-2</strong> on questions 6 to 10, and <strong>-1</strong> on questions 11 to 15. '
+    + 'Leaving a question blank earns <strong>+1</strong> for sure, so blank beats a random guess in every block.</p>'
+    + '<p>Answering beats blank in expected value only when your chance of being correct is above '
+    + '<strong>60%</strong> on questions 1 to 5, above <strong>40%</strong> on questions 6 to 10, '
+    + 'and above <strong>30%</strong> on questions 11 to 15. Eliminating choices helps more in the later blocks:</p>'
     + '<div class="score-table-wrap"><table class="score-table"><thead><tr>'
-    + '<th>Choices left</th><th>Random chance</th><th>Guess expected value</th><th>Best choice</th>'
+    + '<th>Choices left</th><th>Q1-5 guess</th><th>Q6-10 guess</th><th>Q11-15 guess</th><th>Best choice</th>'
     + '</tr></thead><tbody>'
-    + '<tr><td>5</td><td>1/5, 20%</td><td>-0.20</td><td>Leave blank (+0.25)</td></tr>'
-    + '<tr><td>4</td><td>1/4, 25%</td><td>-0.125</td><td>Leave blank (+0.25)</td></tr>'
-    + '<tr><td>3</td><td>1/3, about 33.3%</td><td>0</td><td>Leave blank (+0.25)</td></tr>'
-    + '<tr><td>2</td><td>1/2, 50%</td><td>+0.25</td><td>Equal to blank</td></tr>'
-    + '<tr><td>1</td><td>100%</td><td>+1</td><td>Answer it</td></tr>'
+    + '<tr><td>5</td><td>-3</td><td>-2</td><td>-1</td><td>Leave blank (+1)</td></tr>'
+    + '<tr><td>4</td><td>-2.5</td><td>-1.25</td><td>0</td><td>Leave blank (+1)</td></tr>'
+    + '<tr><td>3</td><td>about -1.67</td><td>0</td><td>about +1.67</td><td>Answer only Q11-15</td></tr>'
+    + '<tr><td>2</td><td>0</td><td>+2.5</td><td>+5</td><td>Answer Q6-15, blank Q1-5</td></tr>'
+    + '<tr><td>1</td><td>+5</td><td>+10</td><td>+15</td><td>Answer it</td></tr>'
     + '</tbody></table></div>'
-    + '<p>Getting down to two equally likely choices only ties blank. Answer when your best choice is more likely than not to be correct. '
-    + 'Use <strong>Clear Selection (Leave Blank)</strong> to remove an answer and take the +0.25 blank points instead.</p>';
+    + '<p>Use <strong>Clear Selection (Leave Blank)</strong> to remove an answer and take the +1 blank point instead of risking -5.</p>';
 }
 
 function renderScoreStrategy() {
@@ -1193,7 +1193,7 @@ async function attemptSave(kind, seq) {
     // The server auto-submitted at expiry; show the result, do not retry.
     s.pending = false;
     if (isMock) showMockResult(res.data);
-    else showResult({ score: res.data.score, total: res.data.total || 15, elapsedSeconds: res.data.elapsedSeconds, prizeDisqualified: res.data.prizeDisqualified, report: res.data.report, counts: res.data.counts, correctCount: res.data.correctCount, wrongCount: res.data.wrongCount, blankCount: res.data.blankCount, scratchUpload: res.data.scratchUpload });
+    else showResult({ score: res.data.score, total: res.data.total || 150, elapsedSeconds: res.data.elapsedSeconds, prizeDisqualified: res.data.prizeDisqualified, report: res.data.report, counts: res.data.counts, correctCount: res.data.correctCount, wrongCount: res.data.wrongCount, blankCount: res.data.blankCount, scratchUpload: res.data.scratchUpload });
     return;
   }
   if (res && res.ok && res.data && res.data.ok) {
@@ -1294,7 +1294,7 @@ async function handleResumeTest() {
   try {
     const { data } = await api('/api/test/start', { method: 'POST', body: JSON.stringify({}) });
     if (data && data.submitted) {
-      showResult({ score: data.score, total: data.total || 15, elapsedSeconds: data.elapsedSeconds, prizeDisqualified: data.prizeDisqualified, report: data.report, counts: data.counts, correctCount: data.correctCount, wrongCount: data.wrongCount, blankCount: data.blankCount, scratchUpload: data.scratchUpload });
+      showResult({ score: data.score, total: data.total || 150, elapsedSeconds: data.elapsedSeconds, prizeDisqualified: data.prizeDisqualified, report: data.report, counts: data.counts, correctCount: data.correctCount, wrongCount: data.wrongCount, blankCount: data.blankCount, scratchUpload: data.scratchUpload });
       return;
     }
     if (data && data.problems && data.problems.length) { beginTest(data); return; }
@@ -2708,7 +2708,7 @@ function showResult(result) {
   $('#portal-main').classList.remove('hidden');
   $('#portal-login').classList.add('hidden');
   const score = result.score != null ? result.score : 0;
-  const total = result.total || 15;
+  const total = result.total || 150;
   const heading = $('#result-heading');
   if (heading) heading.textContent = 'Test Submitted!';
   $('#result-score').parentElement.innerHTML = '<span id="result-score">' + esc(formatPoints(score))
@@ -2901,7 +2901,7 @@ function enterPortal(student, test, scratchUpload) {
     }
   }
   if (test && (test.status === 'submitted' || test.status === 'complete' || test.score != null)) {
-    showResult({ score: test.score, total: test.total || 15, elapsedSeconds: test.elapsedSeconds, prizeDisqualified: test.prizeDisqualified, report: test.report, counts: test.counts, correctCount: test.correctCount, wrongCount: test.wrongCount, blankCount: test.blankCount, scratchUpload: scratchUpload !== undefined ? scratchUpload : test.scratchUpload });
+    showResult({ score: test.score, total: test.total || 150, elapsedSeconds: test.elapsedSeconds, prizeDisqualified: test.prizeDisqualified, report: test.report, counts: test.counts, correctCount: test.correctCount, wrongCount: test.wrongCount, blankCount: test.blankCount, scratchUpload: scratchUpload !== undefined ? scratchUpload : test.scratchUpload });
     return;
   }
   if (test && test.prizeDisqualified) state.disqualified = true;
@@ -3003,7 +3003,7 @@ async function handleStartTest() {
       return;
     }
     if (data.submitted) {
-      showResult({ score: data.score, total: data.total || 15, elapsedSeconds: data.elapsedSeconds, prizeDisqualified: data.prizeDisqualified, report: data.report, counts: data.counts, correctCount: data.correctCount, wrongCount: data.wrongCount, blankCount: data.blankCount, scratchUpload: data.scratchUpload });
+      showResult({ score: data.score, total: data.total || 150, elapsedSeconds: data.elapsedSeconds, prizeDisqualified: data.prizeDisqualified, report: data.report, counts: data.counts, correctCount: data.correctCount, wrongCount: data.wrongCount, blankCount: data.blankCount, scratchUpload: data.scratchUpload });
       return;
     }
     if (!data.problems || !data.problems.length) {
@@ -3158,8 +3158,8 @@ function renderQuestion() {
   const blankNote = document.createElement('p');
   blankNote.className = 'blank-answer-note';
   blankNote.textContent = state.test.answers[p.id] == null
-    ? 'This question is blank right now, worth +0.25 points.'
-    : 'Clearing this selection leaves the question blank for +0.25 points.';
+    ? 'This question is blank right now, worth +1 point.'
+    : 'Clearing this selection leaves the question blank for +1 point.';
   box.appendChild(blankNote);
   $('#prev-q-btn').disabled = state.testIndex === 0;
   $('#next-q-btn').disabled = state.testIndex === state.test.problems.length - 1;
@@ -3206,7 +3206,7 @@ async function submitTest(auto) {
     clearTestBackup('contest');
     showResult({
       score: data.score,
-      total: data.total || 15,
+      total: data.total || 150,
       elapsedSeconds: data.elapsedSeconds,
       prizeDisqualified: data.prizeDisqualified,
       report: data.report,
@@ -3696,7 +3696,7 @@ async function loadMyMocks() {
     tests.forEach((t) => {
       const row = document.createElement('div');
       row.className = 'mock-owned-row';
-      const last = t.lastScore != null ? ('Last score: <strong>' + formatPoints(t.lastScore) + ' points / 15</strong>') : 'Not taken yet';
+      const last = t.lastScore != null ? ('Last score: <strong>' + formatPoints(t.lastScore) + ' points / 150</strong>') : 'Not taken yet';
       const expiry = mockExpiryText(t, bundleExpiries);
       const vLabel = t.versionLabel ? esc(t.versionLabel) : '';
       const history = (t.history || []);
@@ -3714,7 +3714,7 @@ async function loadMyMocks() {
               const reportBtn = (a.reportKey && a.reportOwned)
                 ? ' <a class="btn small" href="/score-report.html?report=' + encodeURIComponent(a.reportKey) + '">Score report</a>'
                 : '';
-              return '<li class="attempt-row"><span>' + esc(when) + ' · <strong>' + formatPoints(a.score) + ' points / 15</strong> · ' + (a.timingMode === 'untimed' ? 'Untimed' : 'Timed') + ' · ' + fmtMMSS(a.elapsedSeconds || 0) + '</span>' + reviewBtn + reportBtn + '<div class="attempt-review" hidden></div></li>';
+              return '<li class="attempt-row"><span>' + esc(when) + ' · <strong>' + formatPoints(a.score) + ' points / 150</strong> · ' + (a.timingMode === 'untimed' ? 'Untimed' : 'Timed') + ' · ' + fmtMMSS(a.elapsedSeconds || 0) + '</span>' + reviewBtn + reportBtn + '<div class="attempt-review" hidden></div></li>';
             }).join('')
           + '</ul></details>'
         : '';
@@ -3775,7 +3775,7 @@ function reviewItemHtml(r) {
   // The result page sends a correct flag; the past-attempt endpoint sends
   // only yourAnswer and correctAnswer, so derive it when the flag is absent.
   const isCorrect = r.correct != null ? !!r.correct : (r.yourAnswer != null && r.yourAnswer === r.correctAnswer);
-  const verdict = isCorrect ? 'Correct' : (r.yourAnswer == null ? 'Blank (+0.25 points)' : 'Incorrect');
+  const verdict = isCorrect ? 'Correct' : (r.yourAnswer == null ? 'Blank (+1 point)' : 'Incorrect');
   const cls = 'review-item ' + (isCorrect ? 'correct' : (r.yourAnswer == null ? 'unanswered' : 'wrong'));
   const missedTag = isCorrect ? '' : ' <span class="review-tag missed">Missed</span>';
   const optsHtml = (r.options || []).map((o, i) => {
@@ -3819,7 +3819,7 @@ function renderAttemptReview(data) {
     const d = attempt.submittedAt ? new Date(String(attempt.submittedAt).replace(' ', 'T')) : null;
     const when = (d && !isNaN(d)) ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : esc(attempt.submittedAt || '');
     html += '<p class="muted small">Attempt on ' + esc(when)
-      + (attempt.score != null ? ' · Score <strong>' + formatPoints(attempt.score) + ' points / 15</strong>' : '')
+      + (attempt.score != null ? ' · Score <strong>' + formatPoints(attempt.score) + ' points / 150</strong>' : '')
       + (attempt.timingMode ? ' · ' + (attempt.timingMode === 'untimed' ? 'Untimed' : 'Timed') : '')
       + (attempt.elapsedSeconds != null ? ' · ' + fmtMMSS(attempt.elapsedSeconds) : '') + '</p>';
   }
@@ -4014,8 +4014,8 @@ function beginMockTest(data, opts) {
   const modeNotice = $('#mock-mode-notice');
   if (modeNotice) {
     modeNotice.innerHTML = timingMode === 'untimed'
-      ? '<strong>Untimed practice.</strong> No prizes and no countdown. Scoring matches the contest: correct +1 point, wrong -0.50 points, blank +0.25 points. Elapsed time counts up and stays pinned at the top. Full screen is optional. Your score and the correct answers are shown when you submit.'
-      : '<strong>Timed practice: 30 minutes.</strong> No prizes, but scoring matches the contest: correct +1 point, wrong -0.50 points, blank +0.25 points. The mock opens in full screen when your browser allows it, the countdown stays pinned at the top, and exiting full screen shows a warning. Your score and the correct answers are shown when you submit.';
+      ? '<strong>Untimed practice.</strong> No prizes and no countdown. Scoring matches the contest: correct +5 points on questions 1 to 5, +10 on questions 6 to 10, +15 on questions 11 to 15, blank +1 point, wrong -5 points, maximum 150. Elapsed time counts up and stays pinned at the top. Full screen is optional. Your score and the correct answers are shown when you submit.'
+      : '<strong>Timed practice: 30 minutes.</strong> No prizes, but scoring matches the contest: correct +5 points on questions 1 to 5, +10 on questions 6 to 10, +15 on questions 11 to 15, blank +1 point, wrong -5 points, maximum 150. The mock opens in full screen when your browser allows it, the countdown stays pinned at the top, and exiting full screen shows a warning. Your score and the correct answers are shown when you submit.';
   }
   if (timingMode === 'untimed' && fullscreenElementNow()) exitTestFullscreen();
   activateTestFullscreen('mock', { optional: timingMode === 'untimed' });
@@ -4182,8 +4182,8 @@ function renderMockQuestion() {
   const blankNote = document.createElement('p');
   blankNote.className = 'blank-answer-note';
   blankNote.textContent = state.mockTest.answers[p.id] == null
-    ? 'This question is blank right now, worth +0.25 points.'
-    : 'Clearing this selection leaves the question blank for +0.25 points.';
+    ? 'This question is blank right now, worth +1 point.'
+    : 'Clearing this selection leaves the question blank for +1 point.';
   box.appendChild(blankNote);
   $('#mock-prev-q-btn').disabled = state.mockTestIndex === 0;
   $('#mock-next-q-btn').disabled = state.mockTestIndex === state.mockTest.problems.length - 1;
@@ -4258,7 +4258,7 @@ function showMockResult(data) {
   $('#mock-result-title').textContent = 'Your mock test result' + (title ? ': ' + title : '');
   $('#mock-result-score').parentElement.innerHTML = '<span id="mock-result-score">'
     + esc(formatPoints(data.score != null ? data.score : 0))
-    + '</span><small> points / ' + esc(data.total || 15) + '</small>';
+    + '</span><small> points / ' + esc(data.total || 150) + '</small>';
   renderResultCounts('mock-result-counts', data);
   const resultMode = data.timingMode === 'untimed' || (state.mockTest && state.mockTest.timingMode === 'untimed') ? 'untimed' : 'timed';
   const modeEl = $('#mock-result-mode');
@@ -4288,7 +4288,7 @@ async function loadPublicStandings() {
     }
     const divisions = (data.divisions || []).filter((d) => d.entries && d.entries.length);
     if (!divisions.length) { wrap.innerHTML = '<p class="muted">No results yet.</p>'; return; }
-    wrap.innerHTML = '<p class="muted">Only the top 3 in each division are shown.</p>';
+    wrap.innerHTML = '<p class="muted">Only the top 3 in each division are shown. <strong>Ties are broken by time. If scores are tied, the student who finished faster ranks higher.</strong></p>';
     divisions.forEach((div) => {
       const h = document.createElement('h3');
       h.textContent = (div.label || div.division) + (div.grades ? ': Grades ' + div.grades[0] + ' to ' + div.grades[div.grades.length - 1] : '');
@@ -4300,7 +4300,7 @@ async function loadPublicStandings() {
         + div.entries.filter((r) => !r.place || r.place <= 3).map((r) => '<tr><td>' + esc(r.place) + '</td>'
           + '<td>@' + esc(r.username || '') + '</td>'
           + '<td>' + esc(r.grade) + '</td>'
-          + '<td>' + esc(r.score != null ? formatPoints(r.score) + ' points' : 'Not scored') + ' / 15</td></tr>').join('')
+          + '<td>' + esc(r.score != null ? formatPoints(r.score) + ' points' : 'Not scored') + ' / 150</td></tr>').join('')
         + '</tbody></table>';
       wrap.appendChild(scroll);
     });
