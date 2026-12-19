@@ -24,10 +24,10 @@
             "6"
           ],
           "correctAnswer": "3",
-          "working": "One 12-cent coin and three 1-cent coins uses 4 coins, but three 5-cent coins make $3\\times5=15$ cents with only 3 coins. Two coins can make at most $12+5=17$ or $12+1=13$ or $5+5=10$, never 15, so 3 is fewest.",
+          "working": "1. Three 5-cent coins make $5+5+5=15$ cents, so 3 coins works. 2. One coin is worth at most 12 cents, so 1 coin cannot make 15 cents. 3. Two coins can make 2, 6, 10, 13, 17, or 24 cents, never 15 cents. 4. Since 1 or 2 coins cannot work and 3 coins can, the fewest is 3.",
           "diagram": "",
           "topic": "Number Theory: Coin problems",
-          "hint": "Try using only one kind of coin."
+          "hint": "Try using coins that are all worth the same amount."
         },
         {
           "problemNumber": 2,
@@ -40,10 +40,10 @@
             "1000"
           ],
           "correctAnswer": "110",
-          "working": "The next palindrome with the same first digits is $16061$. The distance is $16061-15951=110$ miles.",
+          "working": "1. A palindrome beginning with 15 must end with 51, and 15951 already has the largest possible middle digit, 9. 2. So the next palindrome begins with 16, which means it must end with 61. 3. The smallest middle digit is 0, giving 16061. 4. The distance is $16061-15951=110$ miles.",
           "diagram": "",
           "topic": "Number Theory: Palindromes",
-          "hint": "Keep the first two digits and mirror them."
+          "hint": "The middle digit is already as large as it can be, so look at palindromes that start with the next two digits."
         },
         {
           "problemNumber": 3,
@@ -56,10 +56,10 @@
             "9"
           ],
           "correctAnswer": "6",
-          "working": "Solve $4a+7b=30$. Trying $b=2$ gives $4a=16$, so $a=4$. That is $4+2=6$ chests. No other value of $b$ leaves a multiple of 4.",
+          "working": "1. Try using 0, 1, 2, 3, or 4 chests of 7 gems; 5 such chests would already hold 35 gems, which is too many. 2. They leave 30, 23, 16, 9, or 2 gems for the 4-gem chests. 3. Only 16 can be split into full 4-gem chests, because $16=4\\times4$. 4. So there are 2 chests of 7 and 4 chests of 4, for $2+4=6$ chests in all.",
           "diagram": "",
           "topic": "Algebra: Diophantine equations",
-          "hint": "Try possible numbers of 7-gem chests."
+          "hint": "Try each possible number of big chests, and see what is left for the small chests."
         },
         {
           "problemNumber": 4,
@@ -72,10 +72,10 @@
             "92"
           ],
           "correctAnswer": "92",
-          "working": "The five players total $5\\times80=400$. Six people averaging 82 total $6\\times82=492$. The coach scored $492-400=92$.",
+          "working": "1. An average of 80 for 5 players means their total is $5\\times80=400$. 2. An average of 82 for 6 people means the new total is $6\\times82=492$. 3. The coach added the difference, $492-400=92$, so the coach scored 92.",
           "diagram": "",
           "topic": "Algebra: Averages",
-          "hint": "Turn each average into a total."
+          "hint": "First find the total score before the coach joins and the total score after."
         },
         {
           "problemNumber": 5,
@@ -88,10 +88,10 @@
             "21"
           ],
           "correctAnswer": "15",
-          "working": "Let the hundreds digit be $a\\ge1$. Put one unit in the hundreds place first; then distribute the remaining 4 among three digits. The count is $\\binom{4+3-1}{2}=\\binom62=15$.",
+          "working": "1. The hundreds digit can be 1, 2, 3, 4, or 5, because it cannot be 0 in a three-digit number and cannot be more than 5. 2. Once the hundreds and tens digits are chosen, the ones digit is forced, since all three digits must add to 5. 3. If the hundreds digit is 1, the tens digit can be 0, 1, 2, 3, or 4, giving 5 numbers. 4. Hundreds digits 2, 3, 4, and 5 give 4, 3, 2, and 1 numbers. 5. The total is $5+4+3+2+1=15$.",
           "diagram": "",
           "topic": "Counting and Probability: Stars and bars",
-          "hint": "Reserve 1 for the hundreds digit first."
+          "hint": "Pick the hundreds digit first, then see which tens digits can still work."
         },
         {
           "problemNumber": 6,
@@ -104,10 +104,10 @@
             "12"
           ],
           "correctAnswer": "8",
-          "working": "After $n$ hops the distance is $3+6+\\cdots+3n=\\frac{3n(n+1)}2$. For $n=7$ this is 84 feet, and for $n=8$ it is 108 feet, so the answer is 8.",
+          "working": "1. Keep a running total after each hop: 3, 9, 18, 30, 45, 63, 84, then 108 feet. 2. After 7 hops the total is 84 feet, which is not more than 100 feet. 3. The eighth hop is 24 feet, bringing the total to $84+24=108$ feet. 4. Since the total only grows, 8 hops is the first time it passes 100 feet.",
           "diagram": "",
           "topic": "Algebra: Arithmetic series",
-          "hint": "Add the hop lengths as a series."
+          "hint": "Keep a running total as you add each new hop."
         },
         {
           "problemNumber": 7,
@@ -120,10 +120,10 @@
             "55"
           ],
           "correctAnswer": "40",
-          "working": "The bottom contributes 10 and the left side contributes 10. The staircase steps across the top and right also total 10 horizontally and 10 vertically. The perimeter is $10+10+10+10=40$.",
+          "working": "1. The bottom edge is 10 units long, and the left edge is 10 units tall. 2. The flat parts of the steps add up to 10 units across, because together they cross the full width of the shape. 3. The upright parts of the steps add up to 10 units down, because together they drop the full height of the shape. 4. Add all four parts: $10+10+10+10=40$ unit lengths.",
           "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20264%22%20width%3D%22100%25%22%20style%3D%22max-width%3A360px%22%20role%3D%22img%22%3E%3Crect%20width%3D%22360%22%20height%3D%22264%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2280%22%20y%3D%22190%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%22190%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22120%22%20y%3D%22190%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22140%22%20y%3D%22190%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22160%22%20y%3D%22190%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22180%22%20y%3D%22190%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22200%22%20y%3D%22190%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22220%22%20y%3D%22190%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%22190%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22260%22%20y%3D%22190%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%2280%22%20y%3D%22170%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%22170%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22120%22%20y%3D%22170%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22140%22%20y%3D%22170%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22160%22%20y%3D%22170%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22180%22%20y%3D%22170%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22200%22%20y%3D%22170%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22220%22%20y%3D%22170%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%22170%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%2280%22%20y%3D%22150%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%22150%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22120%22%20y%3D%22150%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22140%22%20y%3D%22150%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22160%22%20y%3D%22150%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22180%22%20y%3D%22150%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22200%22%20y%3D%22150%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22220%22%20y%3D%22150%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%2280%22%20y%3D%22130%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%22130%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22120%22%20y%3D%22130%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22140%22%20y%3D%22130%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22160%22%20y%3D%22130%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22180%22%20y%3D%22130%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22200%22%20y%3D%22130%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%2280%22%20y%3D%22110%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%22110%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22120%22%20y%3D%22110%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22140%22%20y%3D%22110%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22160%22%20y%3D%22110%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22180%22%20y%3D%22110%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%2280%22%20y%3D%2290%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%2290%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22120%22%20y%3D%2290%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22140%22%20y%3D%2290%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22160%22%20y%3D%2290%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%2280%22%20y%3D%2270%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%2270%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22120%22%20y%3D%2270%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22140%22%20y%3D%2270%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%2280%22%20y%3D%2250%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%2250%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22120%22%20y%3D%2250%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%2280%22%20y%3D%2230%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%22100%22%20y%3D%2230%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Crect%20x%3D%2280%22%20y%3D%2210%22%20width%3D%2220%22%20height%3D%2220%22%20fill%3D%22%23dbeafe%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%221.5%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22240%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3Erows%20of%2010%2C%209%2C%20...%2C%201%20unit%20tiles%3C%2Ftext%3E%3C%2Fsvg%3E",
           "topic": "Geometry: Perimeter",
-          "hint": "Project the steps onto the sides of a 10 by 10 square.",
+          "hint": "Look at how far across and how far down the steps go in total.",
           "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 264\" width=\"100%\" style=\"max-width:360px\" role=\"img\"><rect width=\"360\" height=\"264\" fill=\"#ffffff\"/><rect x=\"80\" y=\"190\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"190\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"120\" y=\"190\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"140\" y=\"190\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"160\" y=\"190\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"180\" y=\"190\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"200\" y=\"190\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"220\" y=\"190\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"240\" y=\"190\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"260\" y=\"190\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"80\" y=\"170\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"170\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"120\" y=\"170\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"140\" y=\"170\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"160\" y=\"170\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"180\" y=\"170\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"200\" y=\"170\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"220\" y=\"170\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"240\" y=\"170\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"80\" y=\"150\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"150\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"120\" y=\"150\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"140\" y=\"150\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"160\" y=\"150\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"180\" y=\"150\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"200\" y=\"150\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"220\" y=\"150\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"80\" y=\"130\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"130\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"120\" y=\"130\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"140\" y=\"130\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"160\" y=\"130\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"180\" y=\"130\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"200\" y=\"130\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"80\" y=\"110\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"110\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"120\" y=\"110\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"140\" y=\"110\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"160\" y=\"110\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"180\" y=\"110\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"80\" y=\"90\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"90\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"120\" y=\"90\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"140\" y=\"90\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"160\" y=\"90\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"80\" y=\"70\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"70\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"120\" y=\"70\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"140\" y=\"70\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"80\" y=\"50\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"50\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"120\" y=\"50\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"80\" y=\"30\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"100\" y=\"30\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><rect x=\"80\" y=\"10\" width=\"20\" height=\"20\" fill=\"#dbeafe\" stroke=\"#1e3a5f\" stroke-width=\"1.5\"/><text x=\"180\" y=\"240\" text-anchor=\"middle\" font-size=\"15\" font-family=\"sans-serif\" fill=\"#1e3a5f\">rows of 10, 9, ..., 1 unit tiles</text></svg>"
         },
         {
@@ -137,10 +137,10 @@
             "60"
           ],
           "correctAnswer": "60",
-          "working": "In the ones place, 7 appears 30 times. In the tens place it appears in 70 to 79, 170 to 179, and 270 to 279, for 30 more. It never appears in the hundreds place. The total is $30+30=60$.",
+          "working": "1. Count one place at a time so no 7 is missed or counted twice. 2. In the ones place, 7 appears 10 times in each hundred, so it appears $10+10+10=30$ times. 3. In the tens place, it appears in 70 to 79, 170 to 179, and 270 to 279, which is another $10+10+10=30$ times. 4. The hundreds digit is only 1, 2, or 3, so it is never 7. 5. The total is $30+30=60$.",
           "diagram": "",
           "topic": "Counting and Probability: Digit counting",
-          "hint": "Count each place value separately."
+          "hint": "Count the 7s in the ones place, then count the 7s in the tens place."
         },
         {
           "problemNumber": 9,
@@ -153,10 +153,10 @@
             "25"
           ],
           "correctAnswer": "17",
-          "working": "Without the blocked point there are $\\binom{7}{3}=35$ paths. Paths through $(2,1)$ number $\\binom{3}{1}\\times\\binom{4}{2}=3\\times6=18$. The allowed paths are $35-18=17$.",
+          "working": "1. Write on each grid point how many ways the ant can reach it. Each point can only be reached from the point to its left or the point below it, so add those two counts. 2. Give the blocked point $(2,1)$ a count of 0, because the ant may not pass through it. 3. From the bottom row to the top row, the counts are 1, 1, 1, 1, 1; then 1, 2, 0, 1, 2; then 1, 3, 3, 4, 6; then 1, 4, 7, 11, 17. 4. The last count is at the finish $(4,3)$, so there are 17 paths.",
           "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20264%22%20width%3D%22100%25%22%20style%3D%22max-width%3A360px%22%20role%3D%22img%22%3E%3Crect%20width%3D%22360%22%20height%3D%22264%22%20fill%3D%22%23ffffff%22%2F%3E%3Cline%20x1%3D%2260%22%20y1%3D%2240%22%20x2%3D%2260%22%20y2%3D%22220%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%2240%22%20x2%3D%22120%22%20y2%3D%22220%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Cline%20x1%3D%22180%22%20y1%3D%2240%22%20x2%3D%22180%22%20y2%3D%22220%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Cline%20x1%3D%22240%22%20y1%3D%2240%22%20x2%3D%22240%22%20y2%3D%22220%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Cline%20x1%3D%22300%22%20y1%3D%2240%22%20x2%3D%22300%22%20y2%3D%22220%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Cline%20x1%3D%2260%22%20y1%3D%2240%22%20x2%3D%22300%22%20y2%3D%2240%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Cline%20x1%3D%2260%22%20y1%3D%22100%22%20x2%3D%22300%22%20y2%3D%22100%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Cline%20x1%3D%2260%22%20y1%3D%22160%22%20x2%3D%22300%22%20y2%3D%22160%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Cline%20x1%3D%2260%22%20y1%3D%22220%22%20x2%3D%22300%22%20y2%3D%22220%22%20stroke%3D%22%2394a3b8%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22220%22%20r%3D%227%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%2240%22%20r%3D%227%22%20fill%3D%22%23dc2626%22%2F%3E%3Cpath%20d%3D%22M180%20160%20l14%2014%20M194%20160%20l-14%2014%22%20stroke%3D%22%23dc2626%22%20stroke-width%3D%224%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22250%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3Estart%3C%2Ftext%3E%3Ctext%20x%3D%22300%22%20y%3D%2225%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3Efinish%3C%2Ftext%3E%3Ctext%20x%3D%22187%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3E%282%2C1%29%20blocked%3C%2Ftext%3E%3C%2Fsvg%3E",
           "topic": "Counting and Probability: Lattice paths",
-          "hint": "Subtract the paths through the blocked point.",
+          "hint": "Write the number of ways to reach each point, and mark the blocked point as unreachable.",
           "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 264\" width=\"100%\" style=\"max-width:360px\" role=\"img\"><rect width=\"360\" height=\"264\" fill=\"#ffffff\"/><line x1=\"60\" y1=\"40\" x2=\"60\" y2=\"220\" stroke=\"#94a3b8\"/><line x1=\"120\" y1=\"40\" x2=\"120\" y2=\"220\" stroke=\"#94a3b8\"/><line x1=\"180\" y1=\"40\" x2=\"180\" y2=\"220\" stroke=\"#94a3b8\"/><line x1=\"240\" y1=\"40\" x2=\"240\" y2=\"220\" stroke=\"#94a3b8\"/><line x1=\"300\" y1=\"40\" x2=\"300\" y2=\"220\" stroke=\"#94a3b8\"/><line x1=\"60\" y1=\"40\" x2=\"300\" y2=\"40\" stroke=\"#94a3b8\"/><line x1=\"60\" y1=\"100\" x2=\"300\" y2=\"100\" stroke=\"#94a3b8\"/><line x1=\"60\" y1=\"160\" x2=\"300\" y2=\"160\" stroke=\"#94a3b8\"/><line x1=\"60\" y1=\"220\" x2=\"300\" y2=\"220\" stroke=\"#94a3b8\"/><circle cx=\"60\" cy=\"220\" r=\"7\" fill=\"#16a34a\"/><circle cx=\"300\" cy=\"40\" r=\"7\" fill=\"#dc2626\"/><path d=\"M180 160 l14 14 M194 160 l-14 14\" stroke=\"#dc2626\" stroke-width=\"4\"/><text x=\"60\" y=\"250\" text-anchor=\"middle\" font-size=\"15\" font-family=\"sans-serif\" fill=\"#1e3a5f\">start</text><text x=\"300\" y=\"25\" text-anchor=\"middle\" font-size=\"15\" font-family=\"sans-serif\" fill=\"#1e3a5f\">finish</text><text x=\"187\" y=\"145\" text-anchor=\"middle\" font-size=\"15\" font-family=\"sans-serif\" fill=\"#1e3a5f\">(2,1) blocked</text></svg>"
         },
         {
@@ -170,10 +170,10 @@
             "17"
           ],
           "correctAnswer": "11",
-          "working": "The square products occur for $(1,1),(1,4),(2,2),(3,3),(4,1),(4,4),(5,5),(6,6)$: 8 of 36 outcomes. The probability is $\\frac{8}{36}=\\frac29$, so $m+n=2+9=11$.",
+          "working": "1. There are $6\\times6=36$ possible rolls, because each die has 6 faces. 2. The square products up to 36 are 1, 4, 9, 16, 25, and 36. 3. The rolls giving those products are $(1,1)$, $(1,4)$, $(4,1)$, $(2,2)$, $(3,3)$, $(4,4)$, $(5,5)$, and $(6,6)$, which is 8 rolls. 4. So the probability is $\\frac{8}{36}=\\frac29$ after dividing the top and bottom by 4. 5. Therefore $m+n=2+9=11$.",
           "diagram": "",
           "topic": "Counting and Probability: Dice probability",
-          "hint": "List pairs whose product is 1, 4, 9, 16, 25, or 36."
+          "hint": "First list the square numbers the two dice could multiply to make."
         },
         {
           "problemNumber": 11,
@@ -186,10 +186,10 @@
             "100"
           ],
           "correctAnswer": "58",
-          "working": "Each corner cut off is a right triangle with legs 3 and 7, area $\\frac{3\\times7}{2}=10.5$. Four triangles remove $42$ from the outer area $100$, leaving $100-42=58$.",
+          "working": "1. The big square has area $10\\times10=100$. 2. Each marked point splits a side into parts of 3 and 7, because $10-3=7$. 3. Each corner outside the tilted square is a triangle that is half of a 3 by 7 rectangle, so its area is $\\frac{3\\times7}{2}=10.5$. 4. The four corners have total area $4\\times10.5=42$. 5. Subtract them from the big square: $100-42=58$.",
           "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20264%22%20width%3D%22100%25%22%20style%3D%22max-width%3A360px%22%20role%3D%22img%22%3E%3Crect%20width%3D%22360%22%20height%3D%22264%22%20fill%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%2280%22%20y%3D%2232%22%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231e3a5f%22%20stroke-width%3D%222%22%2F%3E%3Cpolygon%20points%3D%22140%2C32%20280%2C92%20220%2C232%2080%2C172%22%20fill%3D%22%23fde68a%22%20fill-opacity%3D%22.75%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22255%22%20text-anchor%3D%22middle%22%20font-size%3D%2215%22%20font-family%3D%22sans-serif%22%20fill%3D%22%231e3a5f%22%3Eouter%20square%20side%2010%3B%20marks%203%20and%207%3C%2Ftext%3E%3C%2Fsvg%3E",
           "topic": "Geometry: Area by subtraction",
-          "hint": "Subtract the four corner triangles.",
+          "hint": "Look at the four triangles in the corners outside the tilted square.",
           "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 264\" width=\"100%\" style=\"max-width:360px\" role=\"img\"><rect width=\"360\" height=\"264\" fill=\"#ffffff\"/><rect x=\"80\" y=\"32\" width=\"200\" height=\"200\" fill=\"#eff6ff\" stroke=\"#1e3a5f\" stroke-width=\"2\"/><polygon points=\"140,32 280,92 220,232 80,172\" fill=\"#fde68a\" fill-opacity=\".75\" stroke=\"#b45309\" stroke-width=\"3\"/><text x=\"180\" y=\"255\" text-anchor=\"middle\" font-size=\"15\" font-family=\"sans-serif\" fill=\"#1e3a5f\">outer square side 10; marks 3 and 7</text></svg>"
         },
         {
@@ -203,10 +203,10 @@
             "119"
           ],
           "correctAnswer": "119",
-          "working": "The number is 1 less than a multiple of 2, of 3, and of 5, so it is 1 less than a multiple of $30$. Between 100 and 140, that gives $120-1=119$.",
+          "working": "1. Add 1 member in your head. The leftovers disappear, so this new number splits evenly into rows of 2, rows of 3, and rows of 5. 2. A number that splits evenly by 2, 3, and 5 is a multiple of 30. 3. The real number is between 100 and 140, so the new number is between 101 and 141. 4. The only multiple of 30 in that range is 120. 5. Take away the extra member: $120-1=119$ members.",
           "diagram": "",
           "topic": "Number Theory: Remainders",
-          "hint": "Look at one more than the number of members."
+          "hint": "Imagine adding one extra member, and look at what the leftovers become."
         },
         {
           "problemNumber": 13,
@@ -219,10 +219,10 @@
             "9"
           ],
           "correctAnswer": "6",
-          "working": "The top face is red exactly for the $5\\times5=25$ small cubes in the top layer. There are $5^3=125$ small cubes, so the probability is $\\frac{25}{125}=\\frac15$, and $m+n=1+5=6$.",
+          "working": "1. The big cube makes $5\\times5\\times5=125$ small cubes. 2. A small cube has a red top face only if it came from the top layer, because only that layer touched the painted top. 3. The top layer has $5\\times5=25$ small cubes. 4. So the probability is $\\frac{25}{125}=\\frac15$ after dividing the top and bottom by 25. 5. Therefore $m+n=1+5=6$.",
           "diagram": "",
           "topic": "Counting and Probability: Painted cube",
-          "hint": "Count the cubes in the top layer."
+          "hint": "Think about which layer a cube must come from for its top to be red."
         },
         {
           "problemNumber": 14,
@@ -235,10 +235,10 @@
             "89"
           ],
           "correctAnswer": "25",
-          "working": "Let $f(n)$ be the ways to reach step $n$. Then $f(0)=1,f(1)=1,f(2)=2,f(3)=3,f(4)=5$, and $f(5)=0$. Continuing, $f(6)=5,f(7)=5,f(8)=10,f(9)=15,f(10)=25$.",
+          "working": "1. Count the ways to reach each step in order. The last move onto a step is either 1 step or 2 steps, so add the counts for the two steps before it. 2. Step 1 has 1 way and step 2 has 2 ways ($1+1$ or one move of 2), so steps 3 and 4 have $2+1=3$ and $3+2=5$ ways. 3. Step 5 is not allowed, so its count is 0. 4. Keep adding the two counts before each step: step 6 has $0+5=5$ ways, step 7 has $5+0=5$, step 8 has $5+5=10$, step 9 has $10+5=15$, and step 10 has $15+10=25$. 5. So there are 25 ways to reach step 10.",
           "diagram": "",
           "topic": "Counting and Probability: Recurrence",
-          "hint": "Build the counts step by step, with step 5 equal to zero."
+          "hint": "Count the ways to land on each step in order, remembering the step you must skip."
         },
         {
           "problemNumber": 15,
@@ -251,10 +251,10 @@
             "10"
           ],
           "correctAnswer": "9",
-          "working": "A knight has two liar neighbors, so no two knights are adjacent. Every liar has at least one knight neighbor, since a liar cannot truthfully have two liar neighbors. Five knights works by alternating knight and liar around the circle. Four knights also works, for example with knights in spots 1, 4, 7, and 9: each knight has two liar neighbors, and every liar has a knight neighbor. No other number is possible, because the gaps of liars between consecutive knights are each 1 or 2, and those gaps plus the knights total 10. The possible numbers are 4 and 5, so their sum is $4+5=9$.",
+          "working": "1. A knight tells the truth, so both neighbors of a knight are liars. There is at least 1 liar between any two knights. 2. A liar lies, so a liar cannot really have two liar neighbors. Three liars in a row is impossible, so there are at most 2 liars between any two knights. 3. Each knight plus the liars after it makes a group of 2 or 3 people. With 10 people there are 4 or 5 knights, since 3 knights cover at most 9 people and 6 knights need at least 12. 4. Both work: 5 knights can alternate with liars, and 4 knights can stand as knight, liar, liar, knight, liar, liar, knight, liar, knight, liar around the circle. 5. The possible numbers are 4 and 5, so their sum is $4+5=9$.",
           "diagram": "",
           "topic": "Logic: Truth-tellers and liars",
-          "hint": "Try alternating, then try one place with two liars in a row."
+          "hint": "Start with a knight, and look at what its two neighbors must be."
         }
       ]
     }
