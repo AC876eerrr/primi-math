@@ -6049,6 +6049,224 @@ document.addEventListener('DOMContentLoaded', initPotw);
     }
   }
 
+  /* Bespoke enchantments for every non-Christmas holiday.
+     Shared stage, ribbon, badge accessory, prize symbol, demo
+     flurry, and hero trail, keyed by theme id. Christmas keeps
+     its own decorateChristmas path above. */
+  var ENCHANTMENTS = {
+    'new-year': { art:'fireworks', label:'Firework primes', accessory:'✦', ribbon:['2','3','5','7','11','13','17','19'], trail:['✦','★','2','3','5'] },
+    'new-years-eve': { art:'fireworks', label:'Firework primes', accessory:'✦', ribbon:['2','3','5','7','11','13','17','19'], trail:['✦','★','2','3','5'] },
+    'mlk-day': { art:'rays', label:'Light rays and gold stars', accessory:'★', ribbon:['★','✦','★','✦','★'], trail:[] },
+    'groundhog-day': { art:'groundhog', label:'Sun, shadow, and snow melt', accessory:'☀', ribbon:['❄','2','☀','3','❄','5'], trail:['❄','☀','✦'] },
+    'lunar-new-year': { art:'lanterns', label:'Lanterns, gold coins, and red envelopes', accessory:'福', ribbon:['2','福','3','5','福','7','11'], trail:['✦','福','●'] },
+    'valentines-day': { art:'hearts', label:'Heart primes and rose petals', accessory:'♥', ribbon:['2','♥','3','♡','5','♥','7'], trail:['♥','♡','✦'] },
+    'presidents-day': { art:'stars', label:'Stars and stripes primes', accessory:'★', ribbon:['★','2','★','3','★','5'], trail:['★','✦'] },
+    'pi-day': { art:'pi', label:'Pi rings and pie slices', accessory:'π', ribbon:['3','.','1','4','1','5','9','2','6'], trail:['π','○','✦'] },
+    'st-patricks-day': { art:'rainbow', label:'Rainbow, clovers, and gold coins', accessory:'☘', ribbon:['2','☘','3','●','5','☘','7'], trail:['☘','✦','●'] },
+    'first-day-spring': { art:'flowers', label:'Blooming primes and butterflies', accessory:'✿', ribbon:['✿','2','🦋','3','❀','5'], trail:['✿','❀','✦'] },
+    'easter': { art:'eggs', label:'Decorated eggs and spring flowers', accessory:'🥚', ribbon:['🥚','2','✿','3','🥚','5'], trail:['✿','🥚','✦'] },
+    'april-fools': { art:'fools', label:'Playful question mark primes', accessory:'?', ribbon:['?','2','!','3','?','5','!'], trail:['?','!','✦'] },
+    'earth-day': { art:'earth', label:'Earth, leaves, and waves', accessory:'🍃', ribbon:['🌎','2','🍃','3','♻','5'], trail:['🍃','✦','●'] },
+    'cinco-de-mayo': { art:'papel', label:'Papel picado prime banners', accessory:'✦', ribbon:['2','✦','3','🎉','5','✦','7'], trail:['✦','🎉','●'] },
+    'mothers-day': { art:'bouquet', label:'Bouquet of flower primes', accessory:'✿', ribbon:['✿','2','♥','3','❀','5'], trail:['✿','♥','❀'] },
+    'memorial-day': { art:'memorial', label:'Stars in calm remembrance', accessory:'★', ribbon:['★','✦','★','✦','★'], trail:[] },
+    'juneteenth': { art:'juneteenth', label:'Celebration rays and stars', accessory:'★', ribbon:['★','2','✦','3','★','5'], trail:['★','✦','●'] },
+    'fathers-day': { art:'trophy', label:'Trophy primes and stars', accessory:'🏆', ribbon:['🏆','2','★','3','🏆','5'], trail:['★','✦'] },
+    'first-day-summer': { art:'summer', label:'Sun rays, waves, and beach primes', accessory:'☀', ribbon:['☀','2','🌊','3','☀','5'], trail:['☀','✦','●'] },
+    'independence-day': { art:'fireworks', label:'Firework primes over the stars', accessory:'★', ribbon:['★','2','✦','3','★','5','7'], trail:['★','✦','2','3','5'] },
+    'labor-day': { art:'labor', label:'End of summer stars and gears', accessory:'⚙', ribbon:['★','2','⚙','3','★','5'], trail:['★','✦'] },
+    'patriot-day': { art:'patriot', label:'Calm stars and soft light', accessory:'★', ribbon:['★','✦','★'], trail:[] },
+    'mid-autumn': { art:'moon', label:'Full moon, lanterns, and mooncakes', accessory:'🌕', ribbon:['🌕','2','🏮','3','✦','5'], trail:['✦','★','●'] },
+    'first-day-fall': { art:'fall', label:'Falling leaves and acorn primes', accessory:'🍂', ribbon:['🍂','2','🍁','3','●','5'], trail:['🍂','🍁','✦'] },
+    'yom-kippur': { art:'calm-light', label:'Soft white and gold light', accessory:'✦', ribbon:['✦','★','✦'], trail:[] },
+    'diwali': { art:'diyas', label:'Rows of diya lamps and rangoli light', accessory:'🪔', ribbon:['🪔','2','✦','3','🪔','5'], trail:['✦','★','●'] },
+    'halloween': { art:'halloween', label:'Haunted moon, pumpkins, and ghost primes', accessory:'🎃', ribbon:['🎃','2','🦇','3','🌙','5','7'], trail:['🦇','✦','●'] },
+    'veterans-day': { art:'veterans', label:'Medal stars in calm gratitude', accessory:'★', ribbon:['★','✦','★','✦','★'], trail:[] },
+    'fibonacci-day': { art:'fibonacci', label:'Golden spiral and Fibonacci primes', accessory:'🌀', ribbon:['1','1','2','3','5','8','13','21'], trail:['✦','●','🌀'] },
+    'thanksgiving': { art:'harvest', label:'Harvest pumpkins, wheat, and leaves', accessory:'🍂', ribbon:['🍂','2','🎃','3','🌾','5'], trail:['🍂','✦','●'] },
+    'first-day-winter': { art:'winter', label:'Ice crystals, aurora, and frost', accessory:'❄', ribbon:['❄','2','✦','3','❄','5'], trail:['❄','✦','★'] },
+    'hanukkah': { art:'menorah', label:'Menorah candles and silver stars', accessory:'✦', ribbon:['✦','2','★','3','✦','5'], trail:['✦','★','●'] },
+    'kwanzaa': { art:'kinara', label:'Kinara candles and woven patterns', accessory:'🕯', ribbon:['🕯','2','★','3','✦','5'], trail:['✦','★','●'] }
+  };
+
+  function enchantStage(theme, cfg) {
+    var stage = el('div', 'holiday-enchant-stage enchant-' + cfg.art);
+    stage.setAttribute('aria-hidden', 'true');
+    var art = el('div', 'enchant-art');
+    var i, item;
+    if (cfg.art === 'menorah' || cfg.art === 'kinara') {
+      var lit = cfg.art === 'menorah' ? hanukkahNight() : 7;
+      var candles = el('div', 'enchant-candles');
+      for (i = 0; i < (cfg.art === 'menorah' ? 9 : 7); i++) {
+        item = el('span', 'enchant-candle' + (i < lit || (cfg.art === 'menorah' && i === 4) ? ' lit' : ''));
+        item.appendChild(el('i', 'enchant-flame'));
+        candles.appendChild(item);
+      }
+      art.appendChild(candles);
+      art.appendChild(el('div', 'enchant-candle-base'));
+    } else if (cfg.art === 'fibonacci') {
+      art.innerHTML = '<svg class="enchant-spiral" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 82h104V8H38v52h52V30H58v22h22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 82a74 74 0 0 1 74-74 52 52 0 0 1 30 52 32 32 0 0 1-32 32 20 20 0 0 1-22-20 12 12 0 0 1 12-12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
+    } else if (cfg.art === 'pi') {
+      art.appendChild(el('span', 'enchant-pi-giant', 'π'));
+      art.appendChild(el('span', 'enchant-pi-ring ring-a'));
+      art.appendChild(el('span', 'enchant-pi-ring ring-b'));
+      art.appendChild(el('span', 'enchant-pi-slice', '◐'));
+    } else if (cfg.art === 'earth') {
+      art.appendChild(el('span', 'enchant-earth-globe', '🌎'));
+      art.appendChild(el('span', 'enchant-earth-orbit'));
+      art.appendChild(el('span', 'enchant-earth-leaf', '🍃'));
+    } else if (cfg.art === 'groundhog') {
+      art.appendChild(el('span', 'enchant-groundhog-sun', '☀'));
+      art.appendChild(el('span', 'enchant-groundhog-shadow', '2'));
+      art.appendChild(el('span', 'enchant-groundhog-burrow'));
+      art.appendChild(el('span', 'enchant-groundhog-snow', '❄ ❄ ❄'));
+    } else {
+      var sets = {
+        fireworks:['✦','★','2','3','5','7','✦'], lanterns:['🏮','福','🏮','●','🏮','福','🏮'],
+        hearts:['♥','♡','♥','2','♥','♡','♥'], rays:['★','✦','★','✦','★'],
+        stars:['★','✦','★','2','★','✦','★'], rainbow:['☘','●','☘','2','☘','●','☘'],
+        flowers:['✿','🦋','❀','2','✿','🦋','❀'], eggs:['🥚','✿','🥚','🐣','🥚','✿','🥚'],
+        fools:['?','!','2','?','3','!','5'], papel:['✦','🎉','✦','2','✦','🎉','✦'],
+        bouquet:['✿','♥','❀','✿','♥','❀','✿'], memorial:['★','✦','★','✦','★'],
+        juneteenth:['★','✦','★','2','★','✦','★'], trophy:['🏆','★','🏆','2','🏆','★','🏆'],
+        summer:['☀','🌊','☀','2','🌊','☀','✦'], labor:['⚙','★','⚙','2','⚙','★','⚙'],
+        patriot:['★','✦','★'], moon:['🏮','🌕','🏮','✦','🏮'],
+        fall:['🍂','🍁','●','2','🍂','🍁','●'], 'calm-light':['✦','★','✦'],
+        diyas:['🪔','✦','🪔','✦','🪔','✦','🪔'], halloween:['🎃','🦇','🌙','👻','🎃','🦇','🎃'],
+        veterans:['★','✦','★','✦','★'], harvest:['🎃','🌾','🍂','2','🎃','🌾','🍂'],
+        winter:['❄','✦','❄','2','❄','✦','❄']
+      };
+      (sets[cfg.art] || theme.symbols).forEach(function (s, idx) {
+        art.appendChild(el('span', 'enchant-art-item enchant-art-' + idx, s));
+      });
+    }
+    stage.appendChild(art);
+    stage.appendChild(el('div', 'enchant-label', cfg.label));
+    return stage;
+  }
+
+  function hanukkahNight() {
+    var dateKey = previewDate || today;
+    var occ = active && active.start ? active : null;
+    if (!occ || previewId === 'hanukkah') return 4;
+    var diff = Math.round((parseKey(dateKey) - parseKey(occ.start)) / 86400000);
+    return Math.max(1, Math.min(8, diff + 1));
+  }
+
+  function enchantFlurry(demo, symbols) {
+    if (!demo || reduced || isCalmNow() || !symbols.length) return;
+    for (var i = 0; i < 24; i++) {
+      var bit = el('span', 'enchant-flurry-bit', symbols[i % symbols.length]);
+      bit.setAttribute('aria-hidden', 'true');
+      bit.style.left = (4 + Math.random() * 92) + '%';
+      bit.style.fontSize = (11 + Math.random() * 13) + 'px';
+      bit.style.animationDelay = (Math.random() * 0.35) + 's';
+      bit.style.setProperty('--drift', ((Math.random() - 0.5) * 56) + 'px');
+      demo.appendChild(bit);
+      setTimeout(function (node) { node.remove(); }, 2100, bit);
+    }
+  }
+
+  function decorateEnchantments(theme) {
+    var cfg = ENCHANTMENTS[theme.id];
+    if (!cfg || isCalmNow()) return;
+    document.body.classList.add('holiday-enchanted');
+
+    var heroInner = document.querySelector('.hero-inner');
+    var chips = document.querySelector('.hero-chips');
+    if (heroInner && chips && !heroInner.querySelector('.enchant-ribbon')) {
+      var ribbon = el('div', 'prime-ribbon enchant-ribbon');
+      ribbon.setAttribute('aria-hidden', 'true');
+      cfg.ribbon.forEach(function (n) { ribbon.appendChild(el('span', '', n)); });
+      chips.parentNode.insertBefore(ribbon, chips.nextSibling);
+    }
+    if (heroInner && !heroInner.querySelector('.holiday-enchant-stage')) {
+      heroInner.appendChild(enchantStage(theme, cfg));
+    }
+
+    var h1 = document.querySelector('.hero h1');
+    if (h1 && !h1.querySelector('.enchant-prime')) {
+      var first = h1.firstChild;
+      if (first && first.nodeType === 3 && /^Two\b/.test(first.textContent)) {
+        var wrap = el('span', 'enchant-prime', 'Two');
+        first.textContent = first.textContent.slice(3);
+        h1.insertBefore(wrap, first);
+        var acc = el('span', 'enchant-accessory', cfg.accessory);
+        acc.setAttribute('aria-hidden', 'true');
+        wrap.appendChild(acc);
+      }
+    }
+
+    function addAccessories() {
+      document.querySelectorAll('.drill-art').forEach(function (art) {
+        var symbol = art.querySelector('.drill-symbol');
+        if (symbol && ['p', 'C', 'x', '△'].indexOf(symbol.textContent.trim()) !== -1 && !art.querySelector(':scope > .enchant-accessory')) {
+          var a = el('span', 'enchant-accessory', cfg.accessory);
+          a.setAttribute('aria-hidden', 'true');
+          art.appendChild(a);
+        }
+      });
+      document.querySelectorAll('.stat-card').forEach(function (card) {
+        var num = card.querySelector('.stat-num');
+        if (num && num.textContent.trim() === '2' && !card.querySelector(':scope > .enchant-accessory')) {
+          var a = el('span', 'enchant-accessory', cfg.accessory);
+          a.setAttribute('aria-hidden', 'true');
+          card.appendChild(a);
+        }
+      });
+      document.querySelectorAll('.hero-prize').forEach(function (prize) {
+        if (!prize.querySelector(':scope > .enchant-prize-symbol')) {
+          var s = el('span', 'enchant-prize-symbol', cfg.accessory);
+          s.setAttribute('aria-hidden', 'true');
+          prize.appendChild(s);
+        }
+      });
+    }
+    addAccessories();
+    if ('MutationObserver' in window && !document.body.dataset.enchantObserver) {
+      document.body.dataset.enchantObserver = '1';
+      var timer = 0;
+      new MutationObserver(function () {
+        clearTimeout(timer);
+        timer = setTimeout(addAccessories, 80);
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+
+    var demo = document.getElementById('trick-demo');
+    if (demo && !demo.dataset.enchantReady && cfg.trail.length) {
+      demo.dataset.enchantReady = '1';
+      var replay = document.getElementById('trick-demo-replay');
+      if (replay) replay.addEventListener('click', function () { enchantFlurry(demo, cfg.trail); });
+      var result = demo.querySelector('.trick-demo-result');
+      if (result && 'MutationObserver' in window) {
+        var seen = false;
+        new MutationObserver(function () {
+          var shown = result.classList.contains('shown');
+          if (shown && !seen) enchantFlurry(demo, cfg.trail);
+          seen = shown;
+        }).observe(result, { attributes: true, attributeFilter: ['class'] });
+      }
+    }
+
+    var hero = document.querySelector('.hero');
+    if (hero && cfg.trail.length && !reduced && window.matchMedia && window.matchMedia('(pointer:fine)').matches && !hero.dataset.enchantTrailReady) {
+      hero.dataset.enchantTrailReady = '1';
+      var lastTrail = 0;
+      hero.addEventListener('pointermove', function (event) {
+        var now = performance.now();
+        if (now - lastTrail < 80 || isCalmNow()) return;
+        lastTrail = now;
+        var spark = el('span', 'festive-trail enchant-trail', cfg.trail[Math.floor(Math.random() * cfg.trail.length)]);
+        spark.setAttribute('aria-hidden', 'true');
+        spark.style.left = event.clientX + 'px';
+        spark.style.top = event.clientY + 'px';
+        spark.style.fontSize = (9 + Math.random() * 7) + 'px';
+        document.body.appendChild(spark);
+        setTimeout(function () { spark.remove(); }, 540);
+      }, { passive: true });
+    }
+  }
+
 
   function decorate(theme) {
     var scene = el('div', 'holiday-scene');
@@ -6327,6 +6545,7 @@ document.addEventListener('DOMContentLoaded', initPotw);
     vars.forEach(function (name, i) { document.body.style.setProperty(name, theme.colors[i]); });
     decorate(theme);
     decorateChristmas(theme);
+    decorateEnchantments(theme);
     document.documentElement.classList.add('holiday-ready');
     startCanvas(theme);
     if (theme.id === 'new-years-eve' || theme.id === 'new-year') makeNewYearCountdown(theme);
