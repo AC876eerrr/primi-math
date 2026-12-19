@@ -86,7 +86,7 @@ includes(privacy, 'we log full screen exits, tab switches, window focus loss', '
 includes(portal, 'Exiting full screen during the contest shows a warning and is recorded for organizer review.', 'portal rules mention exit warning');
 
 // Cache bust so phones pick up the new portal code at once.
-includes(portal, '/app.js?v=20261218-untimed1', 'portal app cache bust');
-includes(portal, '/styles.css?v=20261218-untimed1', 'portal styles cache bust');
+includes(portal, '/app.js?v=20261218-d1steps1', 'portal app cache bust');
+includes(portal, '/styles.css?v=20261218-d1steps1', 'portal styles cache bust');
 
 console.log('fullscreen checks passed');
