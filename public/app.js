@@ -5929,6 +5929,127 @@ document.addEventListener('DOMContentLoaded', initPotw);
     document.body.appendChild(panel);
   }
 
+  function isChristmasTheme(theme) {
+    return theme.id === 'christmas' || theme.id === 'winter-blend';
+  }
+
+  function addSantaHat(parent) {
+    if (!parent || parent.querySelector(':scope > .santa-hat')) return;
+    var hat = el('span', 'santa-hat');
+    hat.setAttribute('aria-hidden', 'true');
+    parent.appendChild(hat);
+  }
+
+  function snowGlobeFlurry(demo) {
+    if (!demo || reduced || isCalmNow()) return;
+    for (var i = 0; i < 26; i++) {
+      var flake = el('span', 'snow-globe-flake', i % 4 === 0 ? '★' : '❄');
+      flake.setAttribute('aria-hidden', 'true');
+      flake.style.left = (4 + Math.random() * 92) + '%';
+      flake.style.fontSize = (10 + Math.random() * 13) + 'px';
+      flake.style.animationDelay = (Math.random() * 0.35) + 's';
+      flake.style.setProperty('--drift', ((Math.random() - 0.5) * 56) + 'px');
+      demo.appendChild(flake);
+      setTimeout(function (node) { node.remove(); }, 2100, flake);
+    }
+  }
+
+  function decorateChristmas(theme) {
+    if (!isChristmasTheme(theme) || isCalmNow()) return;
+
+    var h1 = document.querySelector('.hero h1');
+    if (h1 && !h1.querySelector('.santa-prime')) {
+      var first = h1.firstChild;
+      if (first && first.nodeType === 3 && /^Two\b/.test(first.textContent)) {
+        var wrap = el('span', 'santa-prime', 'Two');
+        first.textContent = first.textContent.slice(3);
+        h1.insertBefore(wrap, first);
+        addSantaHat(wrap);
+      }
+    }
+    function addDrillHats() {
+      document.querySelectorAll('.drill-art').forEach(function (art) {
+        var symbol = art.querySelector('.drill-symbol');
+        if (symbol && ['p', 'C', 'x', '△'].indexOf(symbol.textContent.trim()) !== -1) addSantaHat(art);
+      });
+    }
+    addDrillHats();
+    if ('MutationObserver' in window && !document.body.dataset.santaHatObserver) {
+      document.body.dataset.santaHatObserver = '1';
+      var hatTimer = 0;
+      new MutationObserver(function () {
+        clearTimeout(hatTimer);
+        hatTimer = setTimeout(addDrillHats, 80);
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+    document.querySelectorAll('.stat-card').forEach(function (card) {
+      var num = card.querySelector('.stat-num');
+      if (num && num.textContent.trim() === '2') addSantaHat(card);
+    });
+
+    var heroInner = document.querySelector('.hero-inner');
+    var chips = document.querySelector('.hero-chips');
+    if (heroInner && chips && !heroInner.querySelector('.prime-ribbon')) {
+      var ribbon = el('div', 'prime-ribbon');
+      ribbon.setAttribute('aria-hidden', 'true');
+      [2, 3, 5, 7, 11, 13, 17, 19, 23, 29].forEach(function (n) {
+        ribbon.appendChild(el('span', '', String(n)));
+      });
+      chips.parentNode.insertBefore(ribbon, chips.nextSibling);
+    }
+    if (heroInner && !heroInner.querySelector('.pascal-tree')) {
+      var tree = el('div', 'pascal-tree');
+      tree.setAttribute('aria-hidden', 'true');
+      tree.appendChild(el('div', 'pascal-star', '★'));
+      [[1], [1, 1], [1, 2, 1], [1, 3, 3, 1], [1, 4, 6, 4, 1], [1, 5, 10, 10, 5, 1]].forEach(function (row) {
+        var rowEl = el('div', 'pascal-row');
+        row.forEach(function (n) {
+          var prime = [2, 3, 5].indexOf(n) !== -1;
+          rowEl.appendChild(el('span', 'pascal-num' + (prime ? ' prime-lit' : ''), String(n)));
+        });
+        tree.appendChild(rowEl);
+      });
+      tree.appendChild(el('div', 'pascal-trunk'));
+      tree.appendChild(el('div', 'pascal-label', "Pascal's Triangle tree"));
+      heroInner.appendChild(tree);
+    }
+
+    var demo = document.getElementById('trick-demo');
+    if (demo && !demo.dataset.snowGlobeReady) {
+      demo.dataset.snowGlobeReady = '1';
+      var replay = document.getElementById('trick-demo-replay');
+      if (replay) replay.addEventListener('click', function () { snowGlobeFlurry(demo); });
+      var result = demo.querySelector('.trick-demo-result');
+      if (result && 'MutationObserver' in window) {
+        var seen = false;
+        new MutationObserver(function () {
+          var shown = result.classList.contains('shown');
+          if (shown && !seen) snowGlobeFlurry(demo);
+          seen = shown;
+        }).observe(result, { attributes: true, attributeFilter: ['class'] });
+      }
+    }
+
+    var hero = document.querySelector('.hero');
+    if (hero && !reduced && window.matchMedia && window.matchMedia('(pointer:fine)').matches && !hero.dataset.festiveTrailReady) {
+      hero.dataset.festiveTrailReady = '1';
+      var lastTrail = 0;
+      hero.addEventListener('pointermove', function (event) {
+        var now = performance.now();
+        if (now - lastTrail < 70 || isCalmNow()) return;
+        lastTrail = now;
+        var spark = el('span', 'festive-trail', Math.random() < 0.55 ? '★' : '❄');
+        spark.setAttribute('aria-hidden', 'true');
+        spark.style.left = event.clientX + 'px';
+        spark.style.top = event.clientY + 'px';
+        spark.style.fontSize = (9 + Math.random() * 7) + 'px';
+        document.body.appendChild(spark);
+        setTimeout(function () { spark.remove(); }, 540);
+      }, { passive: true });
+    }
+  }
+
+
   function decorate(theme) {
     var scene = el('div', 'holiday-scene');
     scene.setAttribute('aria-hidden', 'true');
@@ -5963,7 +6084,7 @@ document.addEventListener('DOMContentLoaded', initPotw);
     }
     if (window.__primiHolidayToggle) banner.appendChild(window.__primiHolidayToggle);
     var main = document.querySelector('main');
-    if (main && main.parentNode) main.parentNode.insertBefore(banner, main);
+    if (main) main.insertBefore(banner, main.firstChild);
     else document.body.insertBefore(banner, document.body.firstChild);
 
     var heroInner = document.querySelector('.hero-inner');
@@ -6190,10 +6311,11 @@ document.addEventListener('DOMContentLoaded', initPotw);
   function apply() {
     if (!document.body) return;
     makePreviewPanel();
-    if (!active) return;
+    if (!active) { document.documentElement.classList.add('holiday-ready'); return; }
     makeToggle();
     if (!enabled) {
       document.body.classList.add('holiday-off');
+      document.documentElement.classList.add('holiday-ready');
       return;
     }
     var theme = active.theme;
@@ -6204,6 +6326,8 @@ document.addEventListener('DOMContentLoaded', initPotw);
     var vars = ['--h-bg','--h-panel','--h-accent','--h-accent-2','--h-accent-3','--h-glow'];
     vars.forEach(function (name, i) { document.body.style.setProperty(name, theme.colors[i]); });
     decorate(theme);
+    decorateChristmas(theme);
+    document.documentElement.classList.add('holiday-ready');
     startCanvas(theme);
     if (theme.id === 'new-years-eve' || theme.id === 'new-year') makeNewYearCountdown(theme);
     var observer = new MutationObserver(function () {
