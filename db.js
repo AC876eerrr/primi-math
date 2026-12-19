@@ -984,6 +984,53 @@ async function ensureReady() {
       console.error('POTW division migration skipped (site still boots):', e.message);
       try { await client.execute('PRAGMA foreign_keys = ON'); } catch (_) { /* best effort */ }
     }
+    // --- Dec 19, 2026 migration: Problem of the Week January launch ---
+    // Anderson moved the public launch to January so the problem
+    // that was current on Dec 14, 2026 can be the launch problem,
+    // with the already-seeded following weeks shifted by the same
+    // three weeks: Dec 14 -> Jan 4, Dec 21 -> Jan 11, Dec 28 ->
+    // Jan 18, and Jan 4 -> Jan 25. Moving the existing rows (rather
+    // than inserting copies) preserves organizer edits, stored
+    // answers, problem ids, and any submissions/XP already earned.
+    // Sponsor claims move with the week they sponsored. Updates run
+    // newest first so Jan 4 is vacated before Dec 14 moves into it.
+    // This runs before the Dec 18 seed-text migration below, so a
+    // database that has not applied that migration yet gets the
+    // corrected text written onto the shifted January rows. The
+    // marker makes it one-time; the test site reseeds any missing
+    // January rows below and previews the launch week early.
+    try {
+      const potwLaunchMarker = await getOne(
+        "SELECT value FROM settings WHERE key = 'potw_january_launch_20261219'"
+      );
+      if (!potwLaunchMarker) {
+        const potwLaunchMoves = [
+          ['2027-01-04', '2027-01-25'],
+          ['2026-12-28', '2027-01-18'],
+          ['2026-12-21', '2027-01-11'],
+          ['2026-12-14', '2027-01-04'],
+        ];
+        const statements = [];
+        for (const [fromWeek, toWeek] of potwLaunchMoves) {
+          statements.push({
+            sql: 'UPDATE potw_problems SET week_start = ? WHERE week_start = ?',
+            args: [toWeek, fromWeek],
+          });
+          statements.push({
+            sql: 'UPDATE potw_sponsors SET week_start = ? WHERE week_start = ?',
+            args: [toWeek, fromWeek],
+          });
+        }
+        statements.push({
+          sql: "INSERT OR IGNORE INTO settings (key, value) VALUES ('potw_january_launch_20261219', ?)",
+          args: [new Date().toISOString()],
+        });
+        await batch(statements);
+        console.log('Moved Problem of the Week launch to January 2027 (current week now Jan 4).');
+      }
+    } catch (e) {
+      console.error('POTW January launch migration skipped (site still boots):', e.message);
+    }
     // --- Dec 18, 2026 migration: corrected POTW seed text, Weeks 2-5 ---
     // The Week 2-5 seed scripts carry corrected prompt/solution text
     // (mirror wording, Vault of Eleven remainder steps, grid rows

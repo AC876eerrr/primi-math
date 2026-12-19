@@ -118,7 +118,12 @@ function today() {
   return todayOverride() || todayInChicago();
 }
 
-// ---- Problem of the Week (Dec 7, 2026) ----
+// ---- Problem of the Week ----
+// Anderson moved the public launch to January 2027 (Dec 19, 2026):
+// the problem that was current on Dec 14, 2026 becomes the launch
+// week, and the already-seeded following weeks shift with it. The
+// test site still previews the launch week before this date.
+const POTW_LAUNCH_WEEK_START = '2027-01-04';
 // The week starts Monday 00:00 Chicago time. weekStart returns the
 // YYYY-MM-DD date of the Monday of the week containing the given date:
 // a Date (read in America/Chicago), a YYYY-MM-DD Chicago date string,
@@ -157,5 +162,6 @@ module.exports = {
   contestStartState,
   chicagoWallToDate,
   resultsFriday,
+  POTW_LAUNCH_WEEK_START,
   weekStart,
 };
