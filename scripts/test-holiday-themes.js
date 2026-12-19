@@ -17,7 +17,7 @@ assert.ok(holiday.includes('new-year-big-number') && holiday.includes('Happy New
 assert.ok(css.includes('html.holiday-calm body') && css.includes('.holiday-canvas'), 'calm test screens hide canvas');
 assert.ok(early.includes("root.classList.add('holiday-on'") && early.includes('data-holiday-name'), 'early holiday before paint');
 assert.ok(early.includes('primi-holiday-theme') && early.includes('previewAllowed'), 'early toggle and preview rules');
-assert.ok(index.includes('/theme-init.js?v=20261219-holiday4') && index.includes('/styles.css?v=20261219-holiday4') && index.includes('/app.js?v=20261219-holiday4'), 'holiday cache busts');
+assert.ok(index.includes('/theme-init.js?v=20261219-holiday5') && index.includes('/styles.css?v=20261219-holiday5') && index.includes('/app.js?v=20261219-holiday5'), 'holiday cache busts');
 ['pascal-tree','prime-ribbon','santa-hat','snow-globe-flake','festive-trail','auroraShift','kochTurn'].forEach(name => assert.ok(app.includes(name) || css.includes(name), name));
 assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'), 'reduced motion');
 assert.ok(holiday.includes("localStorage.getItem(STORAGE_KEY)"), 'toggle persisted');
@@ -25,7 +25,7 @@ const enchantIds = ['new-year','new-years-eve','mlk-day','groundhog-day','lunar-
 enchantIds.forEach(id => assert.ok(holiday.includes("'" + id + "': { art:"), 'enchantment missing: ' + id));
 ['holiday-enchant-stage','enchant-ribbon','enchant-accessory','enchant-prize-symbol','enchant-flurry-bit','enchant-candles','enchant-spiral','enchant-pi-giant'].forEach(name => assert.ok(app.includes(name) || css.includes(name), name));
 assert.ok(!holiday.includes("'christmas': { art:"), 'christmas keeps its own path');
-assert.ok(holiday.includes('christmas-snow-globe') && holiday.includes('Shake the Primi Math snow globe') && css.includes('.snow-globe-dome') && css.includes('snowGlobeSwirl'), 'real snow globe');
+assert.ok(holiday.includes('christmas-snow-globe') && holiday.includes('Shake the Primi Math snow globe') && css.includes('.snow-globe-dome') && holiday.includes('Persistent snow physics') && holiday.includes('snowGroundY') && holiday.includes('requestAnimationFrame(stepSnow)'), 'persistent snow globe physics');
 assert.ok(holiday.includes("addSantaHat(symbol, 'santa-hat-drill')") && css.includes('.drill-symbol .santa-hat-drill'), 'drill hats anchored to symbol');
 assert.ok(css.includes('.stat-card>.santa-hat-stat') && css.includes('left:calc(50% - 1px)'), 'stat hat anchored to the 2');
 assert.ok(holiday.includes('DeviceMotionEvent.requestPermission') && holiday.includes("addEventListener('devicemotion'") && holiday.includes('Tap globe to enable shake'), 'device shake with iOS permission');
