@@ -2905,7 +2905,7 @@ function beginTest(data) {
   const sameSession = !!(backup && backup.sessionId === data.sessionId);
   state.test = {
     sessionId: data.sessionId,
-    problems: data.problems.slice().sort((a, b) => a.number - b.number),
+    problems: data.problems.slice(),
     endsAt: data.endsAt ? new Date(data.endsAt).getTime() : Date.now() + (data.remainingSeconds || 1800) * 1000,
     answers: data.answers || {},
   };
@@ -3677,7 +3677,7 @@ function reviewItemHtml(r) {
    GET /api/mock-tests/:id/attempts/:attemptId. Question order is kept;
    missed questions are marked in place and listed at the top. */
 function renderAttemptReview(data) {
-  const problems = (data.problems || []).slice().sort((a, b) => a.number - b.number);
+  const problems = (data.problems || []).slice();
   const missed = problems.filter((p) => p.yourAnswer !== p.correctAnswer).map((p) => p.number);
   let html = '';
   const attempt = data.attempt || {};
@@ -3830,7 +3830,7 @@ function beginMockTest(data, opts) {
     title: data.title,
     timingMode,
     startedAt: data.startedAt ? new Date(data.startedAt).getTime() : Date.now(),
-    problems: data.problems.slice().sort((a, b) => a.number - b.number),
+    problems: data.problems.slice(),
     endsAt: timingMode === 'timed'
       ? (data.endsAt ? new Date(data.endsAt).getTime() : Date.now() + (data.remainingSeconds || 1800) * 1000)
       : null,

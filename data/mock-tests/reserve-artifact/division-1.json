@@ -25,7 +25,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Algebra: heads and legs",
-          "hint": "Start by imagining that every animal is a starfish."
+          "hint": "Pretend all 13 animals are starfish, and count their arms."
         },
         {
           "problemNumber": 2,
@@ -42,7 +42,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Arithmetic: repeated jumps",
-          "hint": "Track how the number of frogs changes during one full minute."
+          "hint": "Work out how the frog count changes in one full minute."
         },
         {
           "problemNumber": 3,
@@ -59,7 +59,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Arithmetic: calendar days",
-          "hint": "Add the lengths of the months you pass through."
+          "hint": "Split the time from February 10 to May 10 into month-long jumps."
         },
         {
           "problemNumber": 4,
@@ -76,7 +76,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Algebra: sum and difference",
-          "hint": "First remove the extra 14 from the total."
+          "hint": "Take the extra 14 away from 50 first."
         },
         {
           "problemNumber": 5,
@@ -93,7 +93,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Geometry: fence posts around a square",
-          "hint": "Find the side length of the square first."
+          "hint": "First find a number that times itself to make 81."
         },
         {
           "problemNumber": 6,
@@ -110,7 +110,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Number Theory: divisibility by two numbers",
-          "hint": "Combine the two divisibility conditions into one."
+          "hint": "Numbers divisible by both 3 and 4 are multiples of 12."
         },
         {
           "problemNumber": 7,
@@ -127,7 +127,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Fractions: minutes of an hour",
-          "hint": "Write 12 minutes as a fraction of 60 minutes."
+          "hint": "Write 12 minutes out of 60 minutes as a fraction."
         },
         {
           "problemNumber": 8,
@@ -144,7 +144,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Arithmetic: money and division",
-          "hint": "Change the money into cents first."
+          "hint": "Change the money into cents only."
         },
         {
           "problemNumber": 9,
@@ -161,7 +161,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Arithmetic: square layers",
-          "hint": "Count the cubes in each square layer."
+          "hint": "Find how many cubes are in each square layer."
         },
         {
           "problemNumber": 10,
@@ -178,7 +178,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Geometry: rectangle sides from area",
-          "hint": "Look for two factors of 70 that differ by 3."
+          "hint": "Try pairs of numbers that multiply to 70."
         },
         {
           "problemNumber": 11,
@@ -195,7 +195,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Arithmetic: distance and time",
-          "hint": "Change 1.5 minutes into seconds."
+          "hint": "First change 1.5 minutes into seconds."
         },
         {
           "problemNumber": 12,
@@ -212,7 +212,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Counting & Probability: position in a line",
-          "hint": "Count the kids in front of Ana and behind her separately."
+          "hint": "Count how many kids stand in front of Ana."
         },
         {
           "problemNumber": 13,
@@ -229,7 +229,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Number Theory: consecutive numbers",
-          "hint": "Estimate the size of each number using a nearby square."
+          "hint": "23 times 23 is 529, so try numbers near 23."
         },
         {
           "problemNumber": 14,
@@ -246,7 +246,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Counting & Probability: distinct letters",
-          "hint": "Count each different letter in the word only once."
+          "hint": "In MATHCOUNTS, count a repeated letter only once."
         },
         {
           "problemNumber": 15,
@@ -263,7 +263,7 @@
           "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%20width%3D%22400%22%20height%3D%22300%22%20role%3D%22img%22%20aria-label%3D%22Triangle%20split%20by%20three%20lines%20from%20the%20top%20corner%20and%20one%20line%20across%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22white%22%2F%3E%3Cg%20stroke%3D%22black%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%3E%3Cline%20x1%3D%22200%22%20y1%3D%2220%22%20x2%3D%2240%22%20y2%3D%22280%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%2220%22%20x2%3D%22120%22%20y2%3D%22280%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%2220%22%20x2%3D%22200%22%20y2%3D%22280%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%2220%22%20x2%3D%22280%22%20y2%3D%22280%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%2220%22%20x2%3D%22360%22%20y2%3D%22280%22%2F%3E%3Cline%20x1%3D%2240%22%20y1%3D%22280%22%20x2%3D%22360%22%20y2%3D%22280%22%2F%3E%3Cline%20x1%3D%22120%22%20y1%3D%22150%22%20x2%3D%22280%22%20y2%3D%22150%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
           "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" width=\"400\" height=\"300\" role=\"img\" aria-label=\"Triangle split by three lines from the top corner and one line across\"><rect width=\"400\" height=\"300\" fill=\"white\"/><g stroke=\"black\" stroke-width=\"3\" stroke-linecap=\"round\"><line x1=\"200\" y1=\"20\" x2=\"40\" y2=\"280\"/><line x1=\"200\" y1=\"20\" x2=\"120\" y2=\"280\"/><line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"280\"/><line x1=\"200\" y1=\"20\" x2=\"280\" y2=\"280\"/><line x1=\"200\" y1=\"20\" x2=\"360\" y2=\"280\"/><line x1=\"40\" y1=\"280\" x2=\"360\" y2=\"280\"/><line x1=\"120\" y1=\"150\" x2=\"280\" y2=\"150\"/></g></svg>",
           "topic": "Geometry: counting triangles",
-          "hint": "Choose which two lines from the top corner form the sides."
+          "hint": "Look at the lines from the top corner; each triangle uses two of them."
         }
       ]
     },
@@ -286,7 +286,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Algebra: wheels and vehicles",
-          "hint": "Start by imagining that every vehicle is a bike."
+          "hint": "Pretend all 12 vehicles are bikes, and count their wheels."
         },
         {
           "problemNumber": 2,
@@ -303,7 +303,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Arithmetic: best value packs",
-          "hint": "Try combinations of packs that reach at least 18 bags."
+          "hint": "Try pack choices that give at least 18 bags, starting with one 10-pack."
         },
         {
           "problemNumber": 3,
@@ -320,7 +320,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Arithmetic: grouping terms in a sum",
-          "hint": "Group the terms three at a time."
+          "hint": "Put the numbers into groups of three."
         },
         {
           "problemNumber": 4,
@@ -337,7 +337,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Geometry: perimeter of an equilateral triangle",
-          "hint": "Share the perimeter equally among the sides."
+          "hint": "An equilateral triangle has 3 equal sides, so split 42 into 3 equal parts."
         },
         {
           "problemNumber": 5,
@@ -354,7 +354,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Algebra: undoing steps",
-          "hint": "Undo the steps in reverse order."
+          "hint": "Start at 50 and undo the last step first."
         },
         {
           "problemNumber": 6,
@@ -371,7 +371,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Number Theory: counting odd numbers",
-          "hint": "List the first and last odd numbers in the range."
+          "hint": "The odd numbers in the range start at 101 and end at 199."
         },
         {
           "problemNumber": 7,
@@ -388,7 +388,7 @@
           "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20390%20300%22%20width%3D%22390%22%20height%3D%22300%22%20role%3D%22img%22%20aria-label%3D%223%20by%203%20tic-tac-toe%20grid%22%3E%3Crect%20width%3D%22390%22%20height%3D%22300%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%2215%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%2215%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%2215%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22105%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%22105%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%22105%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22195%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%22195%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%22195%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E",
           "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 300\" width=\"390\" height=\"300\" role=\"img\" aria-label=\"3 by 3 tic-tac-toe grid\"><rect width=\"390\" height=\"300\" fill=\"white\"/><rect x=\"60\" y=\"15\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"150\" y=\"15\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"240\" y=\"15\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"60\" y=\"105\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"150\" y=\"105\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"240\" y=\"105\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"60\" y=\"195\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"150\" y=\"195\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"240\" y=\"195\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/></svg>",
           "topic": "Geometry: counting squares in a grid",
-          "hint": "Count squares of each possible size."
+          "hint": "Count the smallest squares first."
         },
         {
           "problemNumber": 8,
@@ -405,7 +405,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Algebra: catching up savings",
-          "hint": "Find how much Tim gains on Sara each week."
+          "hint": "Each week, see how much closer Tim gets to Sara."
         },
         {
           "problemNumber": 9,
@@ -422,7 +422,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Number Theory: digit sum of a power",
-          "hint": "Work out the power of two by doubling, then add its digits."
+          "hint": "Start with 1 and double it 15 times."
         },
         {
           "problemNumber": 10,
@@ -439,7 +439,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Fractions: scaling a recipe",
-          "hint": "Find the flour needed for one person."
+          "hint": "First find how much flour one person needs."
         },
         {
           "problemNumber": 11,
@@ -456,7 +456,7 @@
           "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%20width%3D%22400%22%20height%3D%22300%22%20role%3D%22img%22%20aria-label%3D%22Regular%20hexagon%20made%20of%20six%20equilateral%20triangles%22%3E%3Crect%20width%3D%22400%22%20height%3D%22300%22%20fill%3D%22white%22%2F%3E%3Cg%20stroke%3D%22black%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%3E%3Cpolygon%20points%3D%22200.0%2C20.0%20312.6%2C85.0%20312.6%2C215.0%20200.0%2C280.0%2087.4%2C215.0%2087.4%2C85.0%22%20fill%3D%22white%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%22150%22%20x2%3D%22200.0%22%20y2%3D%2220.0%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%22150%22%20x2%3D%22312.6%22%20y2%3D%2285.0%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%22150%22%20x2%3D%22312.6%22%20y2%3D%22215.0%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%22150%22%20x2%3D%22200.0%22%20y2%3D%22280.0%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%22150%22%20x2%3D%2287.4%22%20y2%3D%22215.0%22%2F%3E%3Cline%20x1%3D%22200%22%20y1%3D%22150%22%20x2%3D%2287.4%22%20y2%3D%2285.0%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
           "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" width=\"400\" height=\"300\" role=\"img\" aria-label=\"Regular hexagon made of six equilateral triangles\"><rect width=\"400\" height=\"300\" fill=\"white\"/><g stroke=\"black\" stroke-width=\"3\" stroke-linejoin=\"round\"><polygon points=\"200.0,20.0 312.6,85.0 312.6,215.0 200.0,280.0 87.4,215.0 87.4,85.0\" fill=\"white\"/><line x1=\"200\" y1=\"150\" x2=\"200.0\" y2=\"20.0\"/><line x1=\"200\" y1=\"150\" x2=\"312.6\" y2=\"85.0\"/><line x1=\"200\" y1=\"150\" x2=\"312.6\" y2=\"215.0\"/><line x1=\"200\" y1=\"150\" x2=\"200.0\" y2=\"280.0\"/><line x1=\"200\" y1=\"150\" x2=\"87.4\" y2=\"215.0\"/><line x1=\"200\" y1=\"150\" x2=\"87.4\" y2=\"85.0\"/></g></svg>",
           "topic": "Geometry: hexagon from triangles",
-          "hint": "Find one side of a triangle, then look at the outside edge."
+          "hint": "First find the length of one side of a triangle."
         },
         {
           "problemNumber": 12,
@@ -473,7 +473,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Number Theory: largest prime factor",
-          "hint": "Start by factoring out small primes."
+          "hint": "Try dividing 2026 by small prime numbers, starting with 2."
         },
         {
           "problemNumber": 13,
@@ -490,7 +490,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Fractions: fraction of a class",
-          "hint": "Find what fraction of the class chose burgers."
+          "hint": "First add the pizza and taco fractions."
         },
         {
           "problemNumber": 14,
@@ -507,7 +507,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Counting & Probability: dice difference",
-          "hint": "List the pairs whose numbers differ by 2."
+          "hint": "List ordered dice pairs that differ by 2, starting with (1, 3)."
         },
         {
           "problemNumber": 15,
@@ -524,7 +524,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Number Theory: multiples with overlap",
-          "hint": "Count multiples of 4, multiples of 6, and multiples of both."
+          "hint": "First count multiples of 4 and multiples of 6 separately."
         }
       ]
     },
@@ -547,7 +547,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Fractions: fractions of what is left",
-          "hint": "Work out how many bees remain after the first group leaves."
+          "hint": "First find how many bees stay after one-quarter leave."
         },
         {
           "problemNumber": 2,
@@ -564,7 +564,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Algebra: rope pieces",
-          "hint": "Name the shortest piece and write the others using it."
+          "hint": "Call the first piece 1 part, and describe the other pieces in parts."
         },
         {
           "problemNumber": 3,
@@ -581,7 +581,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Number Theory: sum of primes",
-          "hint": "Check each odd number in the range for small factors."
+          "hint": "Check the odd numbers from 81 to 99 for factors of 3, 5, or 7."
         },
         {
           "problemNumber": 4,
@@ -598,7 +598,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Arithmetic: elapsed time",
-          "hint": "Split the time at a whole hour that is easy to reach."
+          "hint": "First count the minutes from 10:50 to 12:50."
         },
         {
           "problemNumber": 5,
@@ -615,7 +615,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Geometry: volume of a box",
-          "hint": "Multiply the three side lengths."
+          "hint": "Count the cubes in the bottom layer first."
         },
         {
           "problemNumber": 6,
@@ -632,7 +632,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Counting & Probability: position in a race",
-          "hint": "Remember to count Zoe herself."
+          "hint": "Picture the 5 runners ahead of Zoe and the 7 runners behind her."
         },
         {
           "problemNumber": 7,
@@ -649,7 +649,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Number Theory: digit products",
-          "hint": "Find pairs of digits whose product is 12."
+          "hint": "Find two single digits that multiply to 12."
         },
         {
           "problemNumber": 8,
@@ -666,7 +666,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Geometry: rectangle sides from area",
-          "hint": "Write the length in terms of the width."
+          "hint": "Split the rectangle into 3 equal squares side by side."
         },
         {
           "problemNumber": 9,
@@ -683,7 +683,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Algebra: finding a number from an average",
-          "hint": "Turn the average into a total."
+          "hint": "First find the total of all four numbers."
         },
         {
           "problemNumber": 10,
@@ -700,7 +700,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Arithmetic: days in years",
-          "hint": "Write down the number of days in each year."
+          "hint": "Write down how many days each of the four years has."
         },
         {
           "problemNumber": 11,
@@ -717,7 +717,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Number Theory: divisibility by 9",
-          "hint": "Use the digit sum test for divisibility by 9."
+          "hint": "For divisibility by 9, look at the sum of the digits."
         },
         {
           "problemNumber": 12,
@@ -734,7 +734,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Geometry: pentagon angles",
-          "hint": "Recall the total of the inside angles of a pentagon."
+          "hint": "Split the pentagon into triangles from one corner."
         },
         {
           "problemNumber": 13,
@@ -751,7 +751,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Counting & Probability: triangle side lengths",
-          "hint": "Use the rule that two shorter sides must beat the longest side."
+          "hint": "For each longest stick, check if the two shorter sticks can reach past it."
         },
         {
           "problemNumber": 14,
@@ -768,7 +768,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Counting & Probability: repeated digits",
-          "hint": "Count the three-digit numbers with all digits equal."
+          "hint": "List the three-digit numbers whose digits are all the same."
         },
         {
           "problemNumber": 15,
@@ -785,7 +785,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Counting & Probability: making change",
-          "hint": "Split into cases based on whether a quarter is used."
+          "hint": "First split into cases with a quarter and cases without one."
         }
       ]
     },
@@ -808,7 +808,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Algebra: heads and legs",
-          "hint": "Start by imagining that every animal is a beetle."
+          "hint": "Pretend all 15 animals are beetles, and count their legs."
         },
         {
           "problemNumber": 2,
@@ -825,7 +825,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Arithmetic: elapsed time",
-          "hint": "Add the two movie lengths and the break."
+          "hint": "Change each movie length into minutes first."
         },
         {
           "problemNumber": 3,
@@ -842,7 +842,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Arithmetic: repeated halving",
-          "hint": "Apply the two steps one round at a time."
+          "hint": "Do just the first round: halve 500, then subtract 30."
         },
         {
           "problemNumber": 4,
@@ -859,7 +859,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Arithmetic: unit price in groups",
-          "hint": "Count how many groups of 3 are in 24."
+          "hint": "Count the groups of 3 gumballs in 24."
         },
         {
           "problemNumber": 5,
@@ -876,7 +876,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Geometry: sides of polygons",
-          "hint": "Count the sides of the heptagons and octagons separately."
+          "hint": "First count the sides on the 5 heptagons."
         },
         {
           "problemNumber": 6,
@@ -893,7 +893,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Number Theory: least common multiple",
-          "hint": "Look for the factors that must all be present."
+          "hint": "Look at multiples of 20, because the number must be divisible by 4 and by 5."
         },
         {
           "problemNumber": 7,
@@ -910,7 +910,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Number Theory: perfect squares",
-          "hint": "List squares starting from the smallest two-digit one."
+          "hint": "List square numbers starting with 16."
         },
         {
           "problemNumber": 8,
@@ -927,7 +927,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Geometry: largest area for a perimeter",
-          "hint": "Find what the length and width add to."
+          "hint": "First find what the length plus the width equals."
         },
         {
           "problemNumber": 9,
@@ -944,7 +944,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Algebra: repeated doubling",
-          "hint": "Work backward from day 10, halving each day."
+          "hint": "Go backward one day at a time from day 10, halving each time."
         },
         {
           "problemNumber": 10,
@@ -961,7 +961,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Geometry: angle sums",
-          "hint": "Recall the angle total for a triangle and for a square."
+          "hint": "First recall the angle total inside one triangle."
         },
         {
           "problemNumber": 11,
@@ -978,7 +978,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Fractions: ratios",
-          "hint": "Split the animals into equal ratio parts."
+          "hint": "The ratio 4 to 7 makes 11 equal parts in all."
         },
         {
           "problemNumber": 12,
@@ -995,7 +995,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Number Theory: remainders",
-          "hint": "List numbers that leave a remainder of 2 when divided by 7, then test each one with division by 5."
+          "hint": "List numbers near 100 that leave a remainder of 2 when divided by 7."
         },
         {
           "problemNumber": 13,
@@ -1012,7 +1012,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Geometry: painted cubes",
-          "hint": "Picture the unpainted block hidden inside."
+          "hint": "Peel off the outside layer in your mind and look at the block inside."
         },
         {
           "problemNumber": 14,
@@ -1029,7 +1029,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Counting & Probability: odd product",
-          "hint": "Think about when a product of two numbers is odd."
+          "hint": "A product is odd only if both spinner numbers are odd."
         },
         {
           "problemNumber": 15,
@@ -1046,7 +1046,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Counting & Probability: counting by digit sum",
-          "hint": "Fix the first digit, then count choices for the last two."
+          "hint": "Choose the first digit first, then see what the last two digits must add to."
         }
       ]
     },
@@ -1069,7 +1069,7 @@
           "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20390%20300%22%20width%3D%22390%22%20height%3D%22300%22%20role%3D%22img%22%20aria-label%3D%223%20by%203%20grid%20with%20corner%20and%20center%20squares%20shaded%22%3E%3Crect%20width%3D%22390%22%20height%3D%22300%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%2215%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%2215%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%2215%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22105%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%22105%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%22105%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22195%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22150%22%20y%3D%22195%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22white%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%22195%22%20width%3D%2290%22%20height%3D%2290%22%20fill%3D%22%23444444%22%20stroke%3D%22black%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E",
           "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 300\" width=\"390\" height=\"300\" role=\"img\" aria-label=\"3 by 3 grid with corner and center squares shaded\"><rect width=\"390\" height=\"300\" fill=\"white\"/><rect x=\"60\" y=\"15\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"150\" y=\"15\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"240\" y=\"15\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"60\" y=\"105\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"150\" y=\"105\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"240\" y=\"105\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"60\" y=\"195\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"150\" y=\"195\" width=\"90\" height=\"90\" fill=\"white\" stroke=\"black\" stroke-width=\"3\"/><rect x=\"240\" y=\"195\" width=\"90\" height=\"90\" fill=\"#444444\" stroke=\"black\" stroke-width=\"3\"/></svg>",
           "topic": "Geometry: shaded fraction",
-          "hint": "Count the shaded small squares out of all small squares."
+          "hint": "Count the shaded squares and the total number of small squares."
         },
         {
           "problemNumber": 2,
@@ -1086,7 +1086,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Arithmetic: repeated jumps and slides",
-          "hint": "Track the position after each full round, then check the forward walk."
+          "hint": "First find how far the robot moves in one full round."
         },
         {
           "problemNumber": 3,
@@ -1103,7 +1103,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Fractions: fractions of what is left",
-          "hint": "Find what fraction of the potions she keeps."
+          "hint": "After each gift, track the fraction she keeps, not the fraction she gives."
         },
         {
           "problemNumber": 4,
@@ -1120,7 +1120,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Number Theory: smallest number with a digit sum",
-          "hint": "Make the first digit as small as possible."
+          "hint": "To keep the number small, make the first digit as small as you can."
         },
         {
           "problemNumber": 5,
@@ -1137,7 +1137,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Arithmetic: hours to minutes",
-          "hint": "Multiply the hours by 60."
+          "hint": "Remember that each hour is 60 minutes."
         },
         {
           "problemNumber": 6,
@@ -1154,7 +1154,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Algebra: wins and losses ratio",
-          "hint": "Split the games into equal parts using the ratio."
+          "hint": "Think of the games as 3 parts wins and 1 part losses."
         },
         {
           "problemNumber": 7,
@@ -1171,7 +1171,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Geometry: area from a diagonal",
-          "hint": "Relate the area of a square to its diagonal."
+          "hint": "Draw both diagonals of the square; they cross at the center."
         },
         {
           "problemNumber": 8,
@@ -1188,7 +1188,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Number Theory: even multiples",
-          "hint": "Combine even with divisible by 3."
+          "hint": "Even multiples of 3 are multiples of 6."
         },
         {
           "problemNumber": 9,
@@ -1205,7 +1205,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Arithmetic: counting departures",
-          "hint": "Measure the time span in minutes."
+          "hint": "List the train times, adding 25 minutes each time."
         },
         {
           "problemNumber": 10,
@@ -1222,7 +1222,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Algebra: average height",
-          "hint": "Turn each average into a total height."
+          "hint": "Turn the five friends' average height into their total height."
         },
         {
           "problemNumber": 11,
@@ -1239,7 +1239,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Number Theory: counting multiples",
-          "hint": "Find the first and last three-digit multiples of 25."
+          "hint": "Start by finding the first and last three-digit multiples of 25."
         },
         {
           "problemNumber": 12,
@@ -1256,7 +1256,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Algebra: heads and legs",
-          "hint": "Let a letter stand for the number of dragons."
+          "hint": "Pretend each head comes with 2 legs, and count the legs."
         },
         {
           "problemNumber": 13,
@@ -1273,7 +1273,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Geometry: diagonals of a cube",
-          "hint": "Count face diagonals and space diagonals separately."
+          "hint": "Count the diagonals on the faces before the diagonals through the middle."
         },
         {
           "problemNumber": 14,
@@ -1290,7 +1290,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Counting & Probability: counting numbers with a digit",
-          "hint": "Count numbers with a 1 first, then add numbers with a 2 and no 1."
+          "hint": "First count the numbers from 1 to 50 that contain the digit 1."
         },
         {
           "problemNumber": 15,
@@ -1307,7 +1307,7 @@
           "diagram": "",
           "workingDiagram": "",
           "topic": "Number Theory: remainders and multiples",
-          "hint": "Notice how far each remainder is from a full share."
+          "hint": "Each remainder is 2 less than a full share, so look at the number of cookies plus 2."
         }
       ]
     }

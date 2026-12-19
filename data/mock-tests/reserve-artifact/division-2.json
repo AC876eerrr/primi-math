@@ -24,7 +24,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: multiplication principle with restricted digits",
-     "hint": "List the prime digits that can appear in each place."
+     "hint": "List the prime digits available for each place."
     },
     {
      "problemNumber": 2,
@@ -41,7 +41,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: prime factorization and exponents",
-     "hint": "Factor 648 into primes."
+     "hint": "Factor 648 into a power of 2 times a power of 3."
     },
     {
      "problemNumber": 3,
@@ -58,7 +58,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Geometry: interior and exterior angle sums of a polygon",
-     "hint": "Write the interior angle sum in terms of the number of sides."
+     "hint": "Let n be the number of sides and write the interior angle sum using n."
     },
     {
      "problemNumber": 4,
@@ -75,7 +75,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Arithmetic: buy-get-free pricing",
-     "hint": "Work out how many boxes must be paid for to receive ten boxes."
+     "hint": "Group the juice boxes in fours: three paid for and one free."
     },
     {
      "problemNumber": 5,
@@ -92,7 +92,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: simultaneous remainders",
-     "hint": "Find the first number satisfying both remainder conditions."
+     "hint": "The solutions repeat every 12, so find the first one."
     },
     {
      "problemNumber": 6,
@@ -109,7 +109,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: geometric probability with areas of circles",
-     "hint": "Compare the area of the favorable circle with the area of the whole circle."
+     "hint": "The favorable region is a circle of radius 1 inside a circle of radius 2, so compare their areas."
     },
     {
      "problemNumber": 7,
@@ -126,7 +126,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Algebra: reciprocal sums and products",
-     "hint": "Combine the two reciprocal fractions into one fraction."
+     "hint": "Write 1/x + 1/y with denominator xy."
     },
     {
      "problemNumber": 8,
@@ -143,7 +143,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Geometry: lattice points on a segment",
-     "hint": "Find the greatest common divisor of the coordinate changes."
+     "hint": "Compute gcd(48, 36) to find the spacing between lattice points."
     },
     {
      "problemNumber": 9,
@@ -160,7 +160,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: digit permutations and place value",
-     "hint": "Count how often each digit appears in each place."
+     "hint": "Track how often each digit appears in each place."
     },
     {
      "problemNumber": 10,
@@ -177,7 +177,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Geometry: Heron’s formula and altitudes",
-     "hint": "Find the area of the triangle first."
+     "hint": "Use Heron's formula to find the area before finding the altitude."
     },
     {
      "problemNumber": 11,
@@ -194,7 +194,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: expected value for two dice",
-     "hint": "Count the outcomes where the larger number equals each possible value."
+     "hint": "For each k, count the dice outcomes whose maximum is k."
     },
     {
      "problemNumber": 12,
@@ -211,7 +211,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: strings with no equal neighbors",
-     "hint": "Count the choices for the first letter, then for a later letter."
+     "hint": "After the first letter, each new letter must avoid the previous one."
     },
     {
      "problemNumber": 13,
@@ -228,7 +228,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: geometric sums modulo a prime",
-     "hint": "Group the powers of three in threes and reduce modulo 13."
+     "hint": "Notice that 3³ is congruent to 1 modulo 13, so group the exponents in threes."
     },
     {
      "problemNumber": 14,
@@ -245,7 +245,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: exponent of a prime in a factorial",
-     "hint": "Count the multiples of two, then the extra factors from multiples of four."
+     "hint": "Count the factors of 2 contributed by multiples of 2, 4, 8, 16, and 32."
     },
     {
      "problemNumber": 15,
@@ -262,7 +262,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: coprime pairs and Euler's totient",
-     "hint": "Count pairs on and below the diagonal using Euler's totient function."
+     "hint": "For each b, count a ≤ b coprime to b using φ(b)."
     }
    ]
   },
@@ -285,7 +285,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Algebra: evaluating a defined operation",
-     "hint": "Evaluate the operation inside the parentheses first."
+     "hint": "Evaluate 3 ★ 2 before using the result with 4."
     },
     {
      "problemNumber": 2,
@@ -302,7 +302,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Algebra: digit equations",
-     "hint": "Write the two-digit number using its tens and ones digits."
+     "hint": "Let the tens digit be a and the ones digit be b, and write the number as 10a + b."
     },
     {
      "problemNumber": 3,
@@ -319,7 +319,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Geometry: area of an isosceles right triangle",
-     "hint": "Use the Pythagorean theorem to relate the leg length to the hypotenuse."
+     "hint": "Let each leg have length s and apply the Pythagorean theorem to the hypotenuse."
     },
     {
      "problemNumber": 4,
@@ -336,7 +336,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Algebra: sum of an arithmetic sequence",
-     "hint": "Find the twentieth term first."
+     "hint": "Find the twentieth term using the common difference of 4."
     },
     {
      "problemNumber": 5,
@@ -353,7 +353,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Arithmetic: fractions of fractions",
-     "hint": "Find what fraction of the whole class each group with glasses forms."
+     "hint": "First express the girls with glasses as a fraction of the whole class."
     },
     {
      "problemNumber": 6,
@@ -370,7 +370,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: counting divisors by parity",
-     "hint": "Factor 120 and count all of its positive divisors first."
+     "hint": "Factor 120, requiring at least one factor of 2 for an even divisor."
     },
     {
      "problemNumber": 7,
@@ -387,7 +387,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Algebra: absolute value inequalities and integer sums",
-     "hint": "Rewrite the absolute value inequality as a range for x."
+     "hint": "Rewrite |x − 3| ≤ 5 as an interval for x."
     },
     {
      "problemNumber": 8,
@@ -404,7 +404,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Geometry: circle equations by completing the square",
-     "hint": "Complete the square in x and in y."
+     "hint": "Complete the square separately for the x terms and the y terms."
     },
     {
      "problemNumber": 9,
@@ -421,7 +421,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: arrangements with repeated letters",
-     "hint": "Count all orders of the letters, then adjust for the repeated letter."
+     "hint": "Temporarily treat the two S letters as different."
     },
     {
      "problemNumber": 10,
@@ -438,7 +438,7 @@
      "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20240%22%20width%3D%22320%22%20height%3D%22240%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22320%22%20height%3D%22240%22%20fill%3D%22%23ffffff%22%2F%3E%3Cline%20x1%3D%2270%22%20y1%3D%22200%22%20x2%3D%22190%22%20y2%3D%22200%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%20%2F%3E%3Cline%20x1%3D%2270%22%20y1%3D%22200%22%20x2%3D%2270%22%20y2%3D%2240%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%20%2F%3E%3Cline%20x1%3D%22190%22%20y1%3D%22200%22%20x2%3D%2270%22%20y2%3D%2240%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%20%2F%3E%3Cline%20x1%3D%2270%22%20y1%3D%22200%22%20x2%3D%22138.6%22%20y2%3D%22131.4%22%20stroke%3D%22%232563eb%22%20stroke-width%3D%222%22%20%2F%3E%3Cpolyline%20points%3D%2288%2C200%2088%2C182%2070%2C182%22%20fill%3D%22none%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22200%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ccircle%20cx%3D%22190%22%20cy%3D%22200%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2240%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ccircle%20cx%3D%22138.6%22%20cy%3D%22131.4%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20x%3D%22130%22%20y%3D%22222%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E6%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E8%3C%2Ftext%3E%3Ctext%20x%3D%22145%22%20y%3D%22105%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E10%3C%2Ftext%3E%3Ctext%20x%3D%22168%22%20y%3D%22178%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%232563eb%22%3Ebisector%3C%2Ftext%3E%3C%2Fsvg%3E",
      "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 240\" width=\"320\" height=\"240\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"240\" fill=\"#ffffff\"/><line x1=\"70\" y1=\"200\" x2=\"190\" y2=\"200\" stroke=\"#1f2937\" stroke-width=\"2\" /><line x1=\"70\" y1=\"200\" x2=\"70\" y2=\"40\" stroke=\"#1f2937\" stroke-width=\"2\" /><line x1=\"190\" y1=\"200\" x2=\"70\" y2=\"40\" stroke=\"#1f2937\" stroke-width=\"2\" /><line x1=\"70\" y1=\"200\" x2=\"138.6\" y2=\"131.4\" stroke=\"#2563eb\" stroke-width=\"2\" /><line x1=\"138.6\" y1=\"131.4\" x2=\"138.6\" y2=\"200\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"138.6\" y1=\"131.4\" x2=\"70\" y2=\"131.4\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><polyline points=\"88,200 88,182 70,182\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><circle cx=\"70\" cy=\"200\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"190\" cy=\"200\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"70\" cy=\"40\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"138.6\" cy=\"131.4\" r=\"3.5\" fill=\"#1f2937\"/><text x=\"130\" y=\"222\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#1f2937\">6</text><text x=\"52\" y=\"125\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#1f2937\">8</text><text x=\"90\" y=\"234\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#2563eb\">24/7</text><text x=\"32\" y=\"138\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#2563eb\">24/7</text></svg>",
      "topic": "Geometry: right angle bisector in a right triangle",
-     "hint": "Place the right angle at the origin with the legs on the axes."
+     "hint": "Put the right angle at the origin; the angle bisector is the line y = x."
     },
     {
      "problemNumber": 11,
@@ -455,7 +455,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: simultaneous remainders",
-     "hint": "List numbers satisfying the first two remainder conditions."
+     "hint": "List numbers satisfying the remainder conditions modulo 5 and modulo 7 first."
     },
     {
      "problemNumber": 12,
@@ -472,7 +472,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: equilateral triangles from cube corners",
-     "hint": "Count all choices of three corners first."
+     "hint": "Equilateral triangles here use face diagonals, so look at alternate cube corners."
     },
     {
      "problemNumber": 13,
@@ -489,7 +489,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: polynomial divisibility",
-     "hint": "Divide n² + 4 by n + 2 and inspect the remainder."
+     "hint": "Divide n² + 4 by n + 2 and examine the remainder."
     },
     {
      "problemNumber": 14,
@@ -506,7 +506,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: recurrence for stair climbing",
-     "hint": "Consider the size of the last move."
+     "hint": "Condition on the size of the final move: 1, 2, or 3 steps."
     },
     {
      "problemNumber": 15,
@@ -523,7 +523,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: nondecreasing digit strings",
-     "hint": "Count by number of digits, allowing repeated digits."
+     "hint": "Count one-, two-, and three-digit numbers separately, allowing repeated digits."
     }
    ]
   },
@@ -546,7 +546,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: multiples with a given ones digit",
-     "hint": "Find the smallest three-digit multiple of seven ending in seven."
+     "hint": "Multiples of 7 ending in 7 repeat every 70, so find the first three-digit one."
     },
     {
      "problemNumber": 2,
@@ -563,7 +563,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Arithmetic: relative speed in opposite directions",
-     "hint": "Add the two speeds to get the rate at which the distance grows."
+     "hint": "Opposite directions mean the separation speed is the sum of the two speeds."
     },
     {
      "problemNumber": 3,
@@ -580,7 +580,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Geometry: space diagonal and volume of a cube",
-     "hint": "Relate the space diagonal to the side length."
+     "hint": "The space diagonal of a cube with side s is s√3."
     },
     {
      "problemNumber": 4,
@@ -597,7 +597,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Algebra: evaluating logarithms",
-     "hint": "Rewrite each logarithm equation as a power."
+     "hint": "Rewrite each logarithm equation in exponential form."
     },
     {
      "problemNumber": 5,
@@ -614,7 +614,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Arithmetic: mean of consecutive numbers",
-     "hint": "Identify the middle number from the mean."
+     "hint": "The mean of seven consecutive numbers is the middle number."
     },
     {
      "problemNumber": 6,
@@ -631,7 +631,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: probability with squares and cubes",
-     "hint": "List the two-digit perfect squares and perfect cubes."
+     "hint": "List the two-digit squares and cubes, watching for overlap."
     },
     {
      "problemNumber": 7,
@@ -648,7 +648,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Algebra: sum and product of quadratic roots",
-     "hint": "Use the sum of the roots together with their difference."
+     "hint": "Use the root sum of 10 and root difference of 4 to find the two roots."
     },
     {
      "problemNumber": 8,
@@ -665,7 +665,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Geometry: distance from a point to a line",
-     "hint": "Substitute the point into the left side of the line equation."
+     "hint": "Use the point-to-line distance formula for 3x + 4y − 50 = 0."
     },
     {
      "problemNumber": 9,
@@ -682,7 +682,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Geometry: interior angles of a regular polygon",
-     "hint": "Find one exterior angle from the interior angle."
+     "hint": "Each exterior angle is 180° minus the interior angle."
     },
     {
      "problemNumber": 10,
@@ -699,7 +699,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: pigeonhole principle",
-     "hint": "Imagine the worst case that avoids three socks of one color."
+     "hint": "Imagine the worst case: as many socks as possible without a third of one color."
     },
     {
      "problemNumber": 11,
@@ -716,7 +716,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: divisibility of a product of consecutive numbers",
-     "hint": "Factor the expression into three consecutive factors."
+     "hint": "Factor n³ − n as (n − 1)n(n + 1)."
     },
     {
      "problemNumber": 12,
@@ -733,7 +733,7 @@
      "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20240%22%20width%3D%22320%22%20height%3D%22240%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22320%22%20height%3D%22240%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M%2020%20190%20A%20140%20140%200%200%201%20300%20190%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2220%22%20y1%3D%22190%22%20x2%3D%22300%22%20y2%3D%22190%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%20%2F%3E%3Crect%20x%3D%2297.4%22%20y%3D%2264.8%22%20width%3D%22125.2%22%20height%3D%22125.2%22%20fill%3D%22%23fde68a%22%20fill-opacity%3D%220.55%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22190%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20x%3D%22160%22%20y%3D%22212%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3Ediameter%3C%2Ftext%3E%3Ctext%20x%3D%22160%22%20y%3D%22132%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3Es%3C%2Ftext%3E%3Ctext%20x%3D%22260%22%20y%3D%22138%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3Eradius%205%3C%2Ftext%3E%3C%2Fsvg%3E",
      "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 240\" width=\"320\" height=\"240\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"240\" fill=\"#ffffff\"/><path d=\"M 20 190 A 140 140 0 0 1 300 190\" fill=\"#eff6ff\" stroke=\"#1f2937\" stroke-width=\"2\"/><line x1=\"20\" y1=\"190\" x2=\"300\" y2=\"190\" stroke=\"#1f2937\" stroke-width=\"2\" /><rect x=\"97.4\" y=\"64.8\" width=\"125.2\" height=\"125.2\" fill=\"#fde68a\" fill-opacity=\"0.55\" stroke=\"#1f2937\" stroke-width=\"2\"/><line x1=\"160\" y1=\"190\" x2=\"222.6\" y2=\"64.8\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"160\" y1=\"190\" x2=\"222.6\" y2=\"190\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"160\" cy=\"190\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"222.6\" cy=\"64.8\" r=\"3.5\" fill=\"#1f2937\"/><text x=\"230\" y=\"124\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#2563eb\">5</text><text x=\"191\" y=\"224\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#2563eb\">s/2</text><text x=\"250\" y=\"152\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#1f2937\">s</text></svg>",
      "topic": "Geometry: square inscribed in a semicircle",
-     "hint": "Place the center of the diameter at the origin and locate a top corner."
+     "hint": "Let the side be s; a top corner is s/2 across and s up from the center."
     },
     {
      "problemNumber": 13,
@@ -750,7 +750,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: numbers with restricted distinct digits",
-     "hint": "Choose the first digit, the second distinct digit, and where it appears."
+     "hint": "Choose the two distinct digits, remembering that the first digit cannot be 0."
     },
     {
      "problemNumber": 14,
@@ -767,7 +767,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Probability: expected waiting time",
-     "hint": "After the first roll, use the expected wait for a geometric success."
+     "hint": "After the first roll, each roll ends the wait with probability 5/6."
     },
     {
      "problemNumber": 15,
@@ -784,7 +784,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Algebra: sums of powers modulo 1000",
-     "hint": "Split n(n + 1) into n² + n and use the standard sums."
+     "hint": "Expand n(n + 1) into n² + n before summing."
     }
    ]
   },
@@ -807,7 +807,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: primes with a given digit sum",
-     "hint": "List the two-digit numbers whose digits add to ten."
+     "hint": "Start from the largest two-digit number with digit sum 10 and test downward for primality."
     },
     {
      "problemNumber": 2,
@@ -824,7 +824,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Algebra: train length and speed equations",
-     "hint": "Write equations for passing the pole and passing the platform."
+     "hint": "Let L be the train length and v its speed; passing the pole gives L = 10v."
     },
     {
      "problemNumber": 3,
@@ -841,7 +841,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Arithmetic: averages and totals",
-     "hint": "Convert each average into a total."
+     "hint": "Convert the averages of all five numbers and of the first three into totals."
     },
     {
      "problemNumber": 4,
@@ -858,7 +858,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Algebra: sum and product of quadratic roots",
-     "hint": "Read the sum and product of the solutions from the coefficients."
+     "hint": "Read the root sum and root product from the coefficients of the quadratic."
     },
     {
      "problemNumber": 5,
@@ -875,7 +875,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Algebra: absolute value ranges",
-     "hint": "List the possible values of the absolute value first."
+     "hint": "List the integer values that |x| can take."
     },
     {
      "problemNumber": 6,
@@ -892,7 +892,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: probability for pairs with a given sum",
-     "hint": "Count all pairs of two different numbers first."
+     "hint": "List complementary pairs from 1 through 9."
     },
     {
      "problemNumber": 7,
@@ -909,7 +909,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: numbers with a given divisor count",
-     "hint": "Use prime factorization to describe numbers with four divisors."
+     "hint": "Exactly 4 divisors means the number has the form p³ or pq for distinct primes p and q."
     },
     {
      "problemNumber": 8,
@@ -926,7 +926,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Geometry: area of a right triangle from perimeter and hypotenuse",
-     "hint": "Find the sum of the legs from the perimeter."
+     "hint": "The perimeter and hypotenuse together give the sum of the legs."
     },
     {
      "problemNumber": 9,
@@ -943,7 +943,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Algebra: function composition",
-     "hint": "Evaluate the inner function in each composition first."
+     "hint": "Evaluate the inner functions f(2) and g(2) first."
     },
     {
      "problemNumber": 10,
@@ -960,7 +960,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: unlabeled team splits",
-     "hint": "Choose four people for one team, then adjust for double counting."
+     "hint": "Choose 4 people for a labeled team first; unlabeled teams cause a double count."
     },
     {
      "problemNumber": 11,
@@ -977,7 +977,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: listing and summing primes",
-     "hint": "List the primes less than fifty in order."
+     "hint": "List the primes below 50 in increasing order."
     },
     {
      "problemNumber": 12,
@@ -994,7 +994,7 @@
      "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20240%22%20width%3D%22320%22%20height%3D%22240%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22320%22%20height%3D%22240%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%2240%2C200%20280%2C200%20220%2C56%20100%2C56%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22160%22%20y%3D%2244%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E10%3C%2Ftext%3E%3Ctext%20x%3D%22160%22%20y%3D%22222%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E20%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22122%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E13%3C%2Ftext%3E%3Ctext%20x%3D%22268%22%20y%3D%22122%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E13%3C%2Ftext%3E%3C%2Fsvg%3E",
      "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 240\" width=\"320\" height=\"240\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"240\" fill=\"#ffffff\"/><polygon points=\"40,200 280,200 220,56 100,56\" fill=\"#eff6ff\" stroke=\"#1f2937\" stroke-width=\"2\"/><line x1=\"100\" y1=\"56\" x2=\"100\" y2=\"200\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"220\" y1=\"56\" x2=\"220\" y2=\"200\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"160\" y=\"44\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#1f2937\">10</text><text x=\"160\" y=\"222\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#1f2937\">20</text><text x=\"52\" y=\"122\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#1f2937\">13</text><text x=\"70\" y=\"218\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#2563eb\">5</text><text x=\"112\" y=\"132\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#2563eb\">h</text></svg>",
      "topic": "Geometry: area of an isosceles trapezoid",
-     "hint": "Drop perpendiculars from the ends of the shorter parallel side."
+     "hint": "Drop perpendiculars from the ends of the shorter parallel side to find the height."
     },
     {
      "problemNumber": 13,
@@ -1011,7 +1011,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: modular exponent cycles",
-     "hint": "Find a power of 3 that is congruent to 1 modulo 100."
+     "hint": "Look for the exponent cycle of 3 modulo 100."
     },
     {
      "problemNumber": 14,
@@ -1028,7 +1028,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Probability: subsets with no consecutive elements",
-     "hint": "Use gaps between chosen numbers to count the valid subsets."
+     "hint": "Write the chosen numbers in increasing order and subtract 0, 1, 2, 3, and 4 to remove the gaps."
     },
     {
      "problemNumber": 15,
@@ -1045,7 +1045,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: ordered triples with bounds",
-     "hint": "Count positive solutions first, then subtract those with a variable above 10."
+     "hint": "First ignore the upper bound of 10 and count positive solutions to x + y + z = 15."
     }
    ]
   },
@@ -1068,7 +1068,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Arithmetic: sum of numbers with restricted digits",
-     "hint": "Count the numbers and find their average."
+     "hint": "By symmetry, the average tens digit equals the average ones digit."
     },
     {
      "problemNumber": 2,
@@ -1085,7 +1085,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Geometry: rectangle sides in a ratio with a diagonal",
-     "hint": "Write the side lengths using a common multiplier."
+     "hint": "Write the side lengths as 3t and 4t using the ratio."
     },
     {
      "problemNumber": 3,
@@ -1102,7 +1102,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Algebra: exponential equations with a common base",
-     "hint": "Rewrite both sides as powers of three."
+     "hint": "Rewrite 81 as a power of 3 so the bases match."
     },
     {
      "problemNumber": 4,
@@ -1119,7 +1119,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: prime divisors of a factorial",
-     "hint": "List the primes that appear among the factors of the factorial."
+     "hint": "The prime divisors of 10! are the primes up to 10."
     },
     {
      "problemNumber": 5,
@@ -1136,7 +1136,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: probability for card pairs by product",
-     "hint": "Count all pairs of two different cards first."
+     "hint": "List card pairs by the smaller card and test whether the product exceeds 10."
     },
     {
      "problemNumber": 6,
@@ -1153,7 +1153,7 @@
      "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20240%22%20width%3D%22320%22%20height%3D%22240%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22320%22%20height%3D%22240%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22160%2C15%20255.3%2C180%2064.7%2C180%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22125%22%20r%3D%2255%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22160%22%20y1%3D%22125%22%20x2%3D%22160%22%20y2%3D%22180%22%20stroke%3D%22%232563eb%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%225%204%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22125%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20x%3D%22202%22%20y%3D%22148%22%20text-anchor%3D%22start%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E10%3C%2Ftext%3E%3C%2Fsvg%3E",
      "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 240\" width=\"320\" height=\"240\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"240\" fill=\"#ffffff\"/><polygon points=\"160,15 255.3,180 64.7,180\" fill=\"#eff6ff\" stroke=\"#1f2937\" stroke-width=\"2\"/><circle cx=\"160\" cy=\"125\" r=\"55\" fill=\"#ffffff\" stroke=\"#1f2937\" stroke-width=\"2\"/><line x1=\"160\" y1=\"15\" x2=\"160\" y2=\"180\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"160\" y1=\"125\" x2=\"255.3\" y2=\"180\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"160\" cy=\"125\" r=\"3.5\" fill=\"#1f2937\"/><text x=\"202\" y=\"148\" text-anchor=\"start\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#2563eb\">10</text><text x=\"160\" y=\"205\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#1f2937\">side s</text></svg>",
      "topic": "Geometry: inradius of an equilateral triangle",
-     "hint": "Relate the inradius to the side length of the triangle."
+     "hint": "The inradius of an equilateral triangle with side s is s√3/6."
     },
     {
      "problemNumber": 7,
@@ -1170,7 +1170,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Algebra: sum of coefficients of a polynomial",
-     "hint": "Choose a value of x that makes every power of x equal to one."
+     "hint": "Evaluate the polynomial at x equal to one."
     },
     {
      "problemNumber": 8,
@@ -1187,7 +1187,7 @@
      "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20240%22%20width%3D%22320%22%20height%3D%22240%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22320%22%20height%3D%22240%22%20fill%3D%22%23ffffff%22%2F%3E%3Cline%20x1%3D%2215%22%20y1%3D%22210%22%20x2%3D%22305%22%20y2%3D%22210%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%20%2F%3E%3Ccircle%20cx%3D%2265%22%20cy%3D%22170%22%20r%3D%2240%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%22120%22%20r%3D%2290%22%20fill%3D%22%23fef3c7%22%20fill-opacity%3D%220.6%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2265%22%20y1%3D%22170%22%20x2%3D%2265%22%20y2%3D%22210%22%20stroke%3D%22%232563eb%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%225%204%22%2F%3E%3Cline%20x1%3D%22185%22%20y1%3D%22120%22%20x2%3D%22185%22%20y2%3D%22210%22%20stroke%3D%22%232563eb%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%225%204%22%2F%3E%3Ccircle%20cx%3D%2265%22%20cy%3D%22210%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%22210%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%22195%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E4%3C%2Ftext%3E%3Ctext%20x%3D%22200%22%20y%3D%22170%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E9%3C%2Ftext%3E%3C%2Fsvg%3E",
      "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 240\" width=\"320\" height=\"240\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"240\" fill=\"#ffffff\"/><line x1=\"15\" y1=\"210\" x2=\"305\" y2=\"210\" stroke=\"#1f2937\" stroke-width=\"2\" /><circle cx=\"65\" cy=\"170\" r=\"40\" fill=\"#eff6ff\" stroke=\"#1f2937\" stroke-width=\"2\"/><circle cx=\"185\" cy=\"120\" r=\"90\" fill=\"#fef3c7\" fill-opacity=\"0.6\" stroke=\"#1f2937\" stroke-width=\"2\"/><line x1=\"65\" y1=\"170\" x2=\"185\" y2=\"120\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"65\" y1=\"170\" x2=\"185\" y2=\"170\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"185\" y1=\"120\" x2=\"185\" y2=\"170\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"65\" cy=\"170\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"185\" cy=\"120\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"65\" cy=\"210\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"185\" cy=\"210\" r=\"3.5\" fill=\"#1f2937\"/><text x=\"118\" y=\"128\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#2563eb\">13</text><text x=\"125\" y=\"226\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#2563eb\">distance</text><text x=\"200\" y=\"150\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#2563eb\">5</text></svg>",
      "topic": "Geometry: tangent circles on a line",
-     "hint": "Join the centers of the two circles."
+     "hint": "Join the centers and form a right triangle whose hypotenuse is the sum of the radii."
     },
     {
      "problemNumber": 9,
@@ -1204,7 +1204,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: positive solutions of a linear equation",
-     "hint": "Look at the equation modulo three to restrict y."
+     "hint": "Reduce the equation modulo 3 to restrict the possible values of y."
     },
     {
      "problemNumber": 10,
@@ -1221,7 +1221,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Algebra: sum of the first odd numbers",
-     "hint": "Recognize the pattern in sums of initial odd numbers."
+     "hint": "The sum of the first n odd numbers is n²."
     },
     {
      "problemNumber": 11,
@@ -1238,7 +1238,7 @@
      "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%20width%3D%22400%22%20height%3D%22300%22%20role%3D%22img%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22white%22%2F%3E%3Cstyle%3Etext%7Bfont-family%3AArial%2Csans-serif%3Bfont-size%3A16px%3Bfill%3A%23111827%7D.s%7Bstroke%3A%23111827%3Bstroke-width%3A2.5%3Bfill%3Anone%3Bstroke-linejoin%3Around%7D.f%7Bstroke%3A%23111827%3Bstroke-width%3A2.5%3Bfill%3A%23dbeafe%3Bstroke-linejoin%3Around%7D.d%7Bstroke%3A%23dc2626%3Bstroke-width%3A2.5%3Bfill%3Anone%3Bstroke-dasharray%3A7%205%7D.a%7Bstroke%3A%232563eb%3Bstroke-width%3A2.5%3Bfill%3Anone%7D.pt%7Bfill%3A%23dc2626%7D%3C%2Fstyle%3E%3Crect%20class%3D%22s%22%20x%3D%2280%22%20y%3D%2230%22%20width%3D%22240%22%20height%3D%22240%22%2F%3E%3Cpath%20class%3D%22f%22%20d%3D%22M80%20270%20A120%20120%200%200%201%20320%20270%20Z%22%2F%3E%3Cpath%20class%3D%22f%22%20d%3D%22M80%2030%20A120%20120%200%200%200%20320%2030%20Z%22%2F%3E%3Ctext%20x%3D%2262%22%20y%3D%22288%22%3EA%3C%2Ftext%3E%3Ctext%20x%3D%22326%22%20y%3D%22288%22%3EB%3C%2Ftext%3E%3Ctext%20x%3D%22326%22%20y%3D%2228%22%3EC%3C%2Ftext%3E%3Ctext%20x%3D%2258%22%20y%3D%2228%22%3ED%3C%2Ftext%3E%3Ctext%20x%3D%22200%22%20y%3D%22294%22%20text-anchor%3D%22middle%22%3E10%3C%2Ftext%3E%3C%2Fsvg%3E",
      "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 332\" width=\"400\" height=\"332\" role=\"img\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><rect class=\"s\" x=\"80\" y=\"30\" width=\"240\" height=\"240\" stroke=\"#111827\" stroke-width=\"2.5\" fill=\"none\" stroke-linejoin=\"round\"/><path class=\"f\" d=\"M80 270 A120 120 0 0 1 320 270 Z\" stroke=\"#111827\" stroke-width=\"2.5\" fill=\"#dbeafe\" stroke-linejoin=\"round\"/><path class=\"f\" d=\"M80 30 A120 120 0 0 0 320 30 Z\" stroke=\"#111827\" stroke-width=\"2.5\" fill=\"#dbeafe\" stroke-linejoin=\"round\"/><text x=\"62\" y=\"288\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">A</text><text x=\"326\" y=\"288\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">B</text><text x=\"326\" y=\"28\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">C</text><text x=\"58\" y=\"28\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">D</text><text x=\"200\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">10</text><text x=\"200\" y=\"322\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\" data-latex=\"\\text{uncovered }100-25\\pi\">uncovered 100 − 25π</text></svg>",
      "topic": "Geometry: area with semicircles",
-     "hint": "Combine the two semicircles into one full circle."
+     "hint": "The two semicircles combine to the area of one full circle."
     },
     {
      "problemNumber": 12,
@@ -1255,7 +1255,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: digit products",
-     "hint": "List factor triples of 36 using single digits, then permute."
+     "hint": "List unordered triples of single digits whose product is 36."
     },
     {
      "problemNumber": 13,
@@ -1272,7 +1272,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: modular cycles",
-     "hint": "Find the period of each power modulo 7 separately."
+     "hint": "Find the cycles of powers of 2 and powers of 3 modulo 7 separately."
     },
     {
      "problemNumber": 14,
@@ -1289,7 +1289,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: pair partitions",
-     "hint": "Arrange everyone, pair neighbors, then divide out unwanted orderings."
+     "hint": "Fix one person and choose that person's partner first."
     },
     {
      "problemNumber": 15,
@@ -1306,7 +1306,7 @@
      "diagram": "",
      "workingDiagram": "",
      "topic": "Algebra: sums of squares",
-     "hint": "Use the formula for the sum of the first squares."
+     "hint": "Use the formula n(n + 1)(2n + 1)/6 for the sum of the first n squares."
     }
    ]
   }

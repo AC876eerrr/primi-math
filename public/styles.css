@@ -345,7 +345,9 @@ body.test-focus-mode #portal{padding-top:18px}
   box-shadow:0 12px 32px rgba(0,0,0,.32);
 }
 .test-timer-block,.test-answered-block{flex:0 0 auto}
-.test-answered-block{text-align:right}
+.test-answered-block{text-align:left;order:1}
+.test-fullscreen-controls{order:2}
+.test-timer-block{text-align:right;order:3;margin-left:auto}
 .test-fullscreen-controls{
   display:flex;align-items:center;justify-content:center;gap:10px;flex:1 1 260px;flex-wrap:wrap;text-align:center;
 }
