@@ -23,12 +23,12 @@
      "working": "The prime digits are $2,3,5,7$, giving $4$ choices for each of the three places. Hence there are $4³=64$ such numbers.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting: Multiplication principle with restricted digits",
+     "topic": "Counting: multiplication principle with restricted digits",
      "hint": "List the prime digits that can appear in each place."
     },
     {
      "problemNumber": 2,
-     "prompt": "Whole numbers a and b satisfy 2ᵃ × 3ᵇ = 648. Find a + b.",
+     "prompt": "Whole numbers a and b satisfy 2ᵃ × 3ᵇ = 648. Find $a+b$.",
      "options": [
       "7",
       "5",
@@ -40,7 +40,7 @@
      "working": "Factor $648=8\\cdot 81=2³\\cdot 3⁴$, so $a=3$ and $b=4$. Therefore $a+b=3+4=7$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Number Theory: Prime factorization and exponents",
+     "topic": "Number Theory: prime factorization and exponents",
      "hint": "Factor 648 into primes."
     },
     {
@@ -57,7 +57,7 @@
      "working": "For an $n$-sided polygon the interior sum is $(n-2)180°$ and the exterior sum is $360°$. Thus $(n-2)180=4\\cdot 360$, so $n-2=8$ and $n=10$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Geometry: Interior and exterior angle sums of a polygon",
+     "topic": "Geometry: interior and exterior angle sums of a polygon",
      "hint": "Write the interior angle sum in terms of the number of sides."
     },
     {
@@ -74,7 +74,7 @@
      "working": "Paying for $8$ boxes earns $2$ free boxes, for $10$ boxes in all, while paying for $7$ earns only $9$ boxes. The cost is $8\\cdot 12=96$ dollars.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Arithmetic: Buy-get-free pricing",
+     "topic": "Arithmetic: buy-get-free pricing",
      "hint": "Work out how many boxes must be paid for to receive ten boxes."
     },
     {
@@ -91,12 +91,12 @@
      "working": "The numbers are $10,22,34,\\ldots,94$, spaced by $12$. Their count is $\\frac{94-10}{12}+1=8$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Number Theory: Simultaneous remainders",
+     "topic": "Number Theory: simultaneous remainders",
      "hint": "Find the first number satisfying both remainder conditions."
     },
     {
      "problemNumber": 6,
-     "prompt": "A dart lands at a random point inside a circle of radius 2. The probability that it is within 1 unit of the center is m/n in lowest terms. Find m + n.",
+     "prompt": "A dart lands at a random point inside a circle of radius 2. The probability that it is within 1 unit of the center is $\\frac{m}{n}$ in lowest terms. Find $m+n$.",
      "options": [
       "5",
       "3",
@@ -108,12 +108,12 @@
      "working": "The favorable region is a circle of radius $1$ inside a circle of radius $2$, so the probability is $\\frac{\\pi\\cdot 1²}{\\pi\\cdot 2²}=\\frac14$. Thus $m+n=1+4=5$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting: Geometric probability with areas of circles",
+     "topic": "Counting: geometric probability with areas of circles",
      "hint": "Compare the area of the favorable circle with the area of the whole circle."
     },
     {
      "problemNumber": 7,
-     "prompt": "If x + y = 10 and 1/x + 1/y = 5/12, find xy.",
+     "prompt": "If $x+y=10$ and $\\frac{1}{x}+\\frac{1}{y}=\\frac{5}{12}$, find $xy$.",
      "options": [
       "12",
       "20",
@@ -125,7 +125,7 @@
      "working": "Combine the fractions: $\\frac1x+\\frac1y=\\frac{x+y}{xy}=\\frac{10}{xy}=\\frac{5}{12}$. Cross multiplying gives $xy=24$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Algebra: Reciprocal sums and products",
+     "topic": "Algebra: reciprocal sums and products",
      "hint": "Combine the two reciprocal fractions into one fraction."
     },
     {
@@ -142,7 +142,7 @@
      "working": "The step from one lattice point to the next is $(4,3)$, since $\\gcd(48,36)=12$. There are $12$ steps and therefore $12+1=13$ points including both ends.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Geometry: Lattice points on a segment",
+     "topic": "Geometry: lattice points on a segment",
      "hint": "Find the greatest common divisor of the coordinate changes."
     },
     {
@@ -159,7 +159,7 @@
      "working": "Each digit appears twice in each place. The sum is $2(1+2+3)(100+10+1)=12\\cdot 111=1332$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting: Digit permutations and place value",
+     "topic": "Counting: digit permutations and place value",
      "hint": "Count how often each digit appears in each place."
     },
     {
@@ -181,7 +181,7 @@
     },
     {
      "problemNumber": 11,
-     "prompt": "Two dice are rolled. The expected value of the larger number showing (or the common number, if they match) is m/n in lowest terms. Find m + n.",
+     "prompt": "Two dice are rolled. The expected value of the larger number showing (or the common number, if they match) is $\\frac{m}{n}$ in lowest terms. Find $m+n$.",
      "options": [
       "161",
       "187",
@@ -193,7 +193,7 @@
      "working": "The larger number equals $k$ in $2k-1$ of the $36$ outcomes. The expected value is $\\frac{1+6+15+28+45+66}{36}=\\frac{161}{36}$, so $m+n=161+36=197$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting: Expected value for two dice",
+     "topic": "Counting: expected value for two dice",
      "hint": "Count the outcomes where the larger number equals each possible value."
     },
     {
@@ -210,12 +210,12 @@
      "working": "There are $4$ choices for the first letter and $3$ choices for each later letter, since it cannot match the letter before it. The count is $4\\cdot 3³=108$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting: Strings with no equal neighbors",
+     "topic": "Counting: strings with no equal neighbors",
      "hint": "Count the choices for the first letter, then for a later letter."
     },
     {
      "problemNumber": 13,
-     "prompt": "What is the remainder when 10¹⁰⁰ is divided by 7?",
+     "prompt": "What is the remainder when $1+3+3^2+\\cdots+3^{100}$ is divided by 13?",
      "options": [
       "1",
       "2",
@@ -224,11 +224,11 @@
       "4"
      ],
      "correctAnswer": "4",
-     "working": "Modulo $7$, powers of $10$ cycle $3,2,6,4,5,1$ with period $6$. Since $100$ leaves remainder $4$ upon division by $6$, the remainder is the fourth value, $4$.",
+     "working": "Modulo $13$, we have $3^3=27\\equiv1$, so each block $3^{3k}+3^{3k+1}+3^{3k+2}$ is congruent to $1+3+9=13\\equiv0$. There are $33$ such blocks using exponents $0$ through $98$, leaving $3^{99}+3^{100}\\equiv1+3=4$. The remainder is $4$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Number Theory: Modular cycles of powers",
-     "hint": "Find the cycle of remainders for powers of ten upon division by seven."
+     "topic": "Number Theory: geometric sums modulo a prime",
+     "hint": "Group the powers of three in threes and reduce modulo 13."
     },
     {
      "problemNumber": 14,
@@ -244,7 +244,7 @@
      "working": "Count factors of $2$ in $50!$: $\\left\\lfloor\\frac{50}{2}\\right\\rfloor+\\left\\lfloor\\frac{50}{4}\\right\\rfloor+\\left\\lfloor\\frac{50}{8}\\right\\rfloor+\\left\\lfloor\\frac{50}{16}\\right\\rfloor+\\left\\lfloor\\frac{50}{32}\\right\\rfloor=25+12+6+3+1=47$. Thus $n=47$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Number Theory: Exponent of a prime in a factorial",
+     "topic": "Number Theory: exponent of a prime in a factorial",
      "hint": "Count the multiples of two, then the extra factors from multiples of four."
     },
     {
@@ -284,7 +284,7 @@
      "working": "First $3\\star 2=3²-2=7$. Then $7\\star 4=7²-4=45$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Algebra: Evaluating a defined operation",
+     "topic": "Algebra: evaluating a defined operation",
      "hint": "Evaluate the operation inside the parentheses first."
     },
     {
@@ -301,7 +301,7 @@
      "working": "Write the number as $10a+b$. Then $10a+b=a+b+ab$, so $9a=ab$ and $b=9$, while $a$ can be $1$ through $9$. There are $9$ such numbers.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Algebra: Digit equations",
+     "topic": "Algebra: digit equations",
      "hint": "Write the two-digit number using its tens and ones digits."
     },
     {
@@ -318,7 +318,7 @@
      "working": "If each leg has length $s$, then $2s²=10²$, so $s²=50$. The area is $\\frac12 s²=25$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Geometry: Area of an isosceles right triangle",
+     "topic": "Geometry: area of an isosceles right triangle",
      "hint": "Use the Pythagorean theorem to relate the leg length to the hypotenuse."
     },
     {
@@ -335,12 +335,12 @@
      "working": "The twentieth term is $3+19\\cdot 4=79$. The sum is $\\frac{20}{2}(3+79)=10\\cdot 82=820$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Algebra: Sum of an arithmetic sequence",
+     "topic": "Algebra: sum of an arithmetic sequence",
      "hint": "Find the twentieth term first."
     },
     {
      "problemNumber": 5,
-     "prompt": "Two-thirds of a class are girls. One-quarter of the girls and one-half of the boys wear glasses. The fraction of the class wearing glasses is m/n in lowest terms. Find m + n.",
+     "prompt": "Two-thirds of a class are girls. One-quarter of the girls and one-half of the boys wear glasses. The fraction of the class wearing glasses is $\\frac{m}{n}$ in lowest terms. Find $m+n$.",
      "options": [
       "5",
       "4",
@@ -352,7 +352,7 @@
      "working": "Girls wearing glasses are $\\frac23\\cdot\\frac14=\\frac16$ of the class, and boys wearing glasses are $\\frac13\\cdot\\frac12=\\frac16$. The total is $\\frac13$, so $m+n=1+3=4$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Arithmetic: Fractions of fractions",
+     "topic": "Arithmetic: fractions of fractions",
      "hint": "Find what fraction of the whole class each group with glasses forms."
     },
     {
@@ -369,7 +369,7 @@
      "working": "Since $120=2³\\cdot 3\\cdot 5$, it has $4\\cdot 2\\cdot 2=16$ positive divisors. The odd divisors use no factor of $2$ and number $2\\cdot 2=4$, leaving $16-4=12$ even divisors.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Number Theory: Counting divisors by parity",
+     "topic": "Number Theory: counting divisors by parity",
      "hint": "Factor 120 and count all of its positive divisors first."
     },
     {
@@ -386,7 +386,7 @@
      "working": "The inequality gives $-2\\le x\\le 8$. These $11$ integers average $\\frac{-2+8}{2}=3$, so their sum is $11\\cdot 3=33$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Algebra: Absolute value inequalities and integer sums",
+     "topic": "Algebra: absolute value inequalities and integer sums",
      "hint": "Rewrite the absolute value inequality as a range for x."
     },
     {
@@ -403,7 +403,7 @@
      "working": "Completing the square gives $(x-3)²+(y+4)²=9+16=25$. The radius is $\\sqrt{25}=5$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Geometry: Circle equations by completing the square",
+     "topic": "Geometry: circle equations by completing the square",
      "hint": "Complete the square in x and in y."
     },
     {
@@ -420,12 +420,12 @@
      "working": "There are $5!$ orders of five letter positions, but swapping the two identical S letters does not create a new arrangement. The count is $\\frac{5!}{2!}=60$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting: Arrangements with repeated letters",
+     "topic": "Counting: arrangements with repeated letters",
      "hint": "Count all orders of the letters, then adjust for the repeated letter."
     },
     {
      "problemNumber": 10,
-     "prompt": "A right triangle has legs 6 and 8. The bisector of the right angle meets the longest side. The square of the bisector’s length is m/n in lowest terms. Find m + n.",
+     "prompt": "A right triangle has legs 6 and 8. The bisector of the right angle meets the longest side. The square of the bisector’s length is $\\frac{m}{n}$ in lowest terms. Find $m+n$.",
      "options": [
       "49",
       "1201",
@@ -435,9 +435,9 @@
      ],
      "correctAnswer": "1201",
      "working": "Place the right angle at the origin with legs on the axes, so the bisector is the line $y=x$. It meets the hypotenuse $\\frac{x}{6}+\\frac{y}{8}=1$ at $x=y=\\frac{24}{7}$, giving bisector length $\\frac{24\\sqrt{2}}{7}$. Its square is $\\frac{1152}{49}$, so $m+n=1152+49=1201$.",
-     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20240%22%20width%3D%22320%22%20height%3D%22240%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22320%22%20height%3D%22240%22%20fill%3D%22%23ffffff%22%2F%3E%3Cline%20x1%3D%2270%22%20y1%3D%22200%22%20x2%3D%22190%22%20y2%3D%22200%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%20%2F%3E%3Cline%20x1%3D%2270%22%20y1%3D%22200%22%20x2%3D%2270%22%20y2%3D%2240%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%20%2F%3E%3Cline%20x1%3D%22190%22%20y1%3D%22200%22%20x2%3D%2270%22%20y2%3D%2240%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%20%2F%3E%3Cline%20x1%3D%2270%22%20y1%3D%22200%22%20x2%3D%22138.6%22%20y2%3D%22131.4%22%20stroke%3D%22%232563eb%22%20stroke-width%3D%222%22%20%2F%3E%3Cpolyline%20points%3D%2288%2C200%2088%2C182%2070%2C182%22%20fill%3D%22none%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22200%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ccircle%20cx%3D%22190%22%20cy%3D%22200%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2240%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ccircle%20cx%3D%22138.6%22%20cy%3D%22131.4%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20x%3D%22130%22%20y%3D%22222%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E6%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E8%3C%2Ftext%3E%3Ctext%20x%3D%22145%22%20y%3D%22105%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E10%3C%2Ftext%3E%3Ctext%20x%3D%22112%22%20y%3D%22175%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%232563eb%22%3Ebisector%3C%2Ftext%3E%3C%2Fsvg%3E",
-     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 240\" width=\"320\" height=\"240\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"240\" fill=\"#ffffff\"/><line x1=\"70\" y1=\"200\" x2=\"190\" y2=\"200\" stroke=\"#1f2937\" stroke-width=\"2\" /><line x1=\"70\" y1=\"200\" x2=\"70\" y2=\"40\" stroke=\"#1f2937\" stroke-width=\"2\" /><line x1=\"190\" y1=\"200\" x2=\"70\" y2=\"40\" stroke=\"#1f2937\" stroke-width=\"2\" /><line x1=\"70\" y1=\"200\" x2=\"138.6\" y2=\"131.4\" stroke=\"#2563eb\" stroke-width=\"2\" /><line x1=\"138.6\" y1=\"131.4\" x2=\"138.6\" y2=\"200\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"138.6\" y1=\"131.4\" x2=\"70\" y2=\"131.4\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><polyline points=\"88,200 88,182 70,182\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><circle cx=\"70\" cy=\"200\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"190\" cy=\"200\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"70\" cy=\"40\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"138.6\" cy=\"131.4\" r=\"3.5\" fill=\"#1f2937\"/><text x=\"130\" y=\"222\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#1f2937\">6</text><text x=\"52\" y=\"125\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#1f2937\">8</text><text x=\"104\" y=\"218\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#2563eb\">24/7</text><text x=\"48\" y=\"138\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#2563eb\">24/7</text></svg>",
-     "topic": "Geometry: Right angle bisector in a right triangle",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20240%22%20width%3D%22320%22%20height%3D%22240%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22320%22%20height%3D%22240%22%20fill%3D%22%23ffffff%22%2F%3E%3Cline%20x1%3D%2270%22%20y1%3D%22200%22%20x2%3D%22190%22%20y2%3D%22200%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%20%2F%3E%3Cline%20x1%3D%2270%22%20y1%3D%22200%22%20x2%3D%2270%22%20y2%3D%2240%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%20%2F%3E%3Cline%20x1%3D%22190%22%20y1%3D%22200%22%20x2%3D%2270%22%20y2%3D%2240%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%20%2F%3E%3Cline%20x1%3D%2270%22%20y1%3D%22200%22%20x2%3D%22138.6%22%20y2%3D%22131.4%22%20stroke%3D%22%232563eb%22%20stroke-width%3D%222%22%20%2F%3E%3Cpolyline%20points%3D%2288%2C200%2088%2C182%2070%2C182%22%20fill%3D%22none%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22200%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ccircle%20cx%3D%22190%22%20cy%3D%22200%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2240%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ccircle%20cx%3D%22138.6%22%20cy%3D%22131.4%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20x%3D%22130%22%20y%3D%22222%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E6%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22125%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E8%3C%2Ftext%3E%3Ctext%20x%3D%22145%22%20y%3D%22105%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E10%3C%2Ftext%3E%3Ctext%20x%3D%22168%22%20y%3D%22178%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%232563eb%22%3Ebisector%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 240\" width=\"320\" height=\"240\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"240\" fill=\"#ffffff\"/><line x1=\"70\" y1=\"200\" x2=\"190\" y2=\"200\" stroke=\"#1f2937\" stroke-width=\"2\" /><line x1=\"70\" y1=\"200\" x2=\"70\" y2=\"40\" stroke=\"#1f2937\" stroke-width=\"2\" /><line x1=\"190\" y1=\"200\" x2=\"70\" y2=\"40\" stroke=\"#1f2937\" stroke-width=\"2\" /><line x1=\"70\" y1=\"200\" x2=\"138.6\" y2=\"131.4\" stroke=\"#2563eb\" stroke-width=\"2\" /><line x1=\"138.6\" y1=\"131.4\" x2=\"138.6\" y2=\"200\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"138.6\" y1=\"131.4\" x2=\"70\" y2=\"131.4\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><polyline points=\"88,200 88,182 70,182\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><circle cx=\"70\" cy=\"200\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"190\" cy=\"200\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"70\" cy=\"40\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"138.6\" cy=\"131.4\" r=\"3.5\" fill=\"#1f2937\"/><text x=\"130\" y=\"222\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#1f2937\">6</text><text x=\"52\" y=\"125\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#1f2937\">8</text><text x=\"90\" y=\"234\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#2563eb\">24/7</text><text x=\"32\" y=\"138\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#2563eb\">24/7</text></svg>",
+     "topic": "Geometry: right angle bisector in a right triangle",
      "hint": "Place the right angle at the origin with the legs on the axes."
     },
     {
@@ -454,12 +454,12 @@
      "working": "Numbers leaving remainders $3$ upon division by $5$ and $4$ upon division by $7$ are $18,53,88,123,158,\\ldots$. The first of these leaving remainder $5$ upon division by $9$ is $158$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Number Theory: Simultaneous remainders",
+     "topic": "Number Theory: simultaneous remainders",
      "hint": "List numbers satisfying the first two remainder conditions."
     },
     {
      "problemNumber": 12,
-     "prompt": "Three different corners of a cube are chosen at random. The probability that they form an equilateral triangle is m/n in lowest terms. Find m + n.",
+     "prompt": "Three different corners of a cube are chosen at random. The probability that they form an equilateral triangle is $\\frac{m}{n}$ in lowest terms. Find $m+n$.",
      "options": [
       "7",
       "9",
@@ -471,7 +471,7 @@
      "working": "There are $\\binom{8}{3}=56$ choices of three corners. Exactly $8$ choices form an equilateral triangle whose sides are face diagonals, namely the faces of the two regular tetrahedra formed by alternate corners, so the probability is $\\frac{8}{56}=\\frac17$ and $m+n=8$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting: Equilateral triangles from cube corners",
+     "topic": "Counting: equilateral triangles from cube corners",
      "hint": "Count all choices of three corners first."
     },
     {
@@ -502,7 +502,7 @@
       "311"
      ],
      "correctAnswer": "274",
-     "working": "If $a_n$ is the number of ways to climb $n$ steps, then $a_n=a_{n-1}+a_{n-2}+a_{n-3}$, with $a_0=1$. Computing upward gives $a_{10}=274$.",
+     "working": "If $a_n$ is the number of ways to climb $n$ steps, then $a_n=a_{n-1}+a_{n-2}+a_{n-3}$, with $a_0=1$, $a_1=1$, and $a_2=2$. Computing upward gives $a_3=4$, $a_4=7$, $a_5=13$, $a_6=24$, $a_7=44$, $a_8=81$, $a_9=149$, and $a_{10}=274$.",
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: recurrence for stair climbing",
@@ -545,12 +545,12 @@
      "working": "Multiples of $7$ ending in $7$ are spaced by $70$: $147,217,287,\\ldots,987$. Their count is $\\frac{987-147}{70}+1=13$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Number Theory: Multiples with a given ones digit",
+     "topic": "Number Theory: multiples with a given ones digit",
      "hint": "Find the smallest three-digit multiple of seven ending in seven."
     },
     {
      "problemNumber": 2,
-     "prompt": "Ann walks at 4 km/h and Bob at 6 km/h, starting from the same spot and heading in opposite directions. After how many minutes are they 3 km apart?",
+     "prompt": "Ann walks at 4 kilometers per hour and Bob at 6 kilometers per hour, starting from the same spot and heading in opposite directions. After how many minutes are they 3 km apart?",
      "options": [
       "12",
       "18",
@@ -559,10 +559,10 @@
       "30"
      ],
      "correctAnswer": "18",
-     "working": "They separate at $4+6=10$ km/h. To be $3$ km apart takes $\\frac{3}{10}$ hour, which is $\\frac{3}{10}\\cdot 60=18$ minutes.",
+     "working": "They separate at $4+6=10$ kilometers per hour. To be $3$ km apart takes $\\frac{3}{10}$ hour, which is $\\frac{3}{10}\\cdot60=18$ minutes.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Arithmetic: Relative speed in opposite directions",
+     "topic": "Arithmetic: relative speed in opposite directions",
      "hint": "Add the two speeds to get the rate at which the distance grows."
     },
     {
@@ -579,7 +579,7 @@
      "working": "If the side length is $s$, the space diagonal is $s\\sqrt{3}$. Thus $s\\sqrt{3}=6\\sqrt{3}$, so $s=6$ and the volume is $6³=216$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Geometry: Space diagonal and volume of a cube",
+     "topic": "Geometry: space diagonal and volume of a cube",
      "hint": "Relate the space diagonal to the side length."
     },
     {
@@ -596,7 +596,7 @@
      "working": "The logarithm equations give $x=2³=8$ and $y=3²=9$. Hence $x+y=8+9=17$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Algebra: Evaluating logarithms",
+     "topic": "Algebra: evaluating logarithms",
      "hint": "Rewrite each logarithm equation as a power."
     },
     {
@@ -613,12 +613,12 @@
      "working": "The mean of seven consecutive numbers is the middle number, so the numbers run from $17$ to $23$. The product of the ends is $17\\cdot 23=391$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Arithmetic: Mean of consecutive numbers",
+     "topic": "Arithmetic: mean of consecutive numbers",
      "hint": "Identify the middle number from the mean."
     },
     {
      "problemNumber": 6,
-     "prompt": "A two-digit number is chosen at random. The probability that it is a perfect square or a perfect cube is m/n in lowest terms. Find m + n.",
+     "prompt": "A two-digit number is chosen at random. The probability that it is a perfect square or a perfect cube is $\\frac{m}{n}$ in lowest terms. Find $m+n$.",
      "options": [
       "7",
       "97",
@@ -630,7 +630,7 @@
      "working": "There are $90$ two-digit numbers. The squares are $16,25,36,49,64,81$ and the cubes are $27,64$, giving $6+2-1=7$ favorable numbers. The probability is $\\frac{7}{90}$, so $m+n=97$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting: Probability with squares and cubes",
+     "topic": "Counting: probability with squares and cubes",
      "hint": "List the two-digit perfect squares and perfect cubes."
     },
     {
@@ -647,7 +647,7 @@
      "working": "The roots add to $10$ and differ by $4$, so they are $7$ and $3$. Their product is $k=7\\cdot 3=21$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Algebra: Sum and product of quadratic roots",
+     "topic": "Algebra: sum and product of quadratic roots",
      "hint": "Use the sum of the roots together with their difference."
     },
     {
@@ -664,7 +664,7 @@
      "working": "The distance is $\\frac{|3\\cdot 3+4\\cdot 4-50|}{\\sqrt{3²+4²}}=\\frac{25}{5}=5$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Geometry: Distance from a point to a line",
+     "topic": "Geometry: distance from a point to a line",
      "hint": "Substitute the point into the left side of the line equation."
     },
     {
@@ -681,7 +681,7 @@
      "working": "Each exterior angle is $180°-156°=24°$. Since exterior angles add to $360°$, the number of sides is $\\frac{360}{24}=15$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Geometry: Interior angles of a regular polygon",
+     "topic": "Geometry: interior angles of a regular polygon",
      "hint": "Find one exterior angle from the interior angle."
     },
     {
@@ -698,7 +698,7 @@
      "working": "In the worst case you take $2$ socks of each of the $5$ colors, for $10$ socks with no color appearing three times. The next sock forces a third of some color, so $11$ socks suffice and are necessary.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting: Pigeonhole principle",
+     "topic": "Counting: pigeonhole principle",
      "hint": "Imagine the worst case that avoids three socks of one color."
     },
     {
@@ -715,7 +715,7 @@
      "working": "Factor $n³-n=(n-1)n(n+1)$, a product of three consecutive numbers, always divisible by $3$. It is divisible by $8$ exactly when $n$ is odd or a multiple of $8$. There are $50$ odd values and $12$ multiples of $8$, for $62$ values in all.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Number Theory: Divisibility of a product of consecutive numbers",
+     "topic": "Number Theory: divisibility of a product of consecutive numbers",
      "hint": "Factor the expression into three consecutive factors."
     },
     {
@@ -730,9 +730,9 @@
      ],
      "correctAnswer": "20",
      "working": "If the square has side $s$, a top corner is $\\frac{s}{2}$ horizontally and $s$ vertically from the center of the diameter. Thus $\\left(\\frac{s}{2}\\right)²+s²=5²$, so $\\frac{5s²}{4}=25$ and the area $s²$ is $20$.",
-     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20240%22%20width%3D%22320%22%20height%3D%22240%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22320%22%20height%3D%22240%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M%2020%20190%20A%20140%20140%200%200%201%20300%20190%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2220%22%20y1%3D%22190%22%20x2%3D%22300%22%20y2%3D%22190%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%20%2F%3E%3Crect%20x%3D%2297.4%22%20y%3D%2264.8%22%20width%3D%22125.2%22%20height%3D%22125.2%22%20fill%3D%22%23fde68a%22%20fill-opacity%3D%220.55%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22190%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20x%3D%22160%22%20y%3D%22212%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3Ediameter%3C%2Ftext%3E%3Ctext%20x%3D%22160%22%20y%3D%22132%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3Es%3C%2Ftext%3E%3Ctext%20x%3D%22285%22%20y%3D%22178%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E5%3C%2Ftext%3E%3C%2Fsvg%3E",
-     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 240\" width=\"320\" height=\"240\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"240\" fill=\"#ffffff\"/><path d=\"M 20 190 A 140 140 0 0 1 300 190\" fill=\"#eff6ff\" stroke=\"#1f2937\" stroke-width=\"2\"/><line x1=\"20\" y1=\"190\" x2=\"300\" y2=\"190\" stroke=\"#1f2937\" stroke-width=\"2\" /><rect x=\"97.4\" y=\"64.8\" width=\"125.2\" height=\"125.2\" fill=\"#fde68a\" fill-opacity=\"0.55\" stroke=\"#1f2937\" stroke-width=\"2\"/><line x1=\"160\" y1=\"190\" x2=\"222.6\" y2=\"64.8\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"160\" y1=\"190\" x2=\"222.6\" y2=\"190\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"160\" cy=\"190\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"222.6\" cy=\"64.8\" r=\"3.5\" fill=\"#1f2937\"/><text x=\"205\" y=\"118\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#2563eb\">5</text><text x=\"191\" y=\"208\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#2563eb\">s/2</text><text x=\"240\" y=\"132\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#1f2937\">s</text></svg>",
-     "topic": "Geometry: Square inscribed in a semicircle",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20240%22%20width%3D%22320%22%20height%3D%22240%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22320%22%20height%3D%22240%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M%2020%20190%20A%20140%20140%200%200%201%20300%20190%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2220%22%20y1%3D%22190%22%20x2%3D%22300%22%20y2%3D%22190%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%20%2F%3E%3Crect%20x%3D%2297.4%22%20y%3D%2264.8%22%20width%3D%22125.2%22%20height%3D%22125.2%22%20fill%3D%22%23fde68a%22%20fill-opacity%3D%220.55%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22190%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20x%3D%22160%22%20y%3D%22212%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3Ediameter%3C%2Ftext%3E%3Ctext%20x%3D%22160%22%20y%3D%22132%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3Es%3C%2Ftext%3E%3Ctext%20x%3D%22260%22%20y%3D%22138%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3Eradius%205%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 240\" width=\"320\" height=\"240\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"240\" fill=\"#ffffff\"/><path d=\"M 20 190 A 140 140 0 0 1 300 190\" fill=\"#eff6ff\" stroke=\"#1f2937\" stroke-width=\"2\"/><line x1=\"20\" y1=\"190\" x2=\"300\" y2=\"190\" stroke=\"#1f2937\" stroke-width=\"2\" /><rect x=\"97.4\" y=\"64.8\" width=\"125.2\" height=\"125.2\" fill=\"#fde68a\" fill-opacity=\"0.55\" stroke=\"#1f2937\" stroke-width=\"2\"/><line x1=\"160\" y1=\"190\" x2=\"222.6\" y2=\"64.8\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"160\" y1=\"190\" x2=\"222.6\" y2=\"190\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"160\" cy=\"190\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"222.6\" cy=\"64.8\" r=\"3.5\" fill=\"#1f2937\"/><text x=\"230\" y=\"124\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#2563eb\">5</text><text x=\"191\" y=\"224\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#2563eb\">s/2</text><text x=\"250\" y=\"152\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#1f2937\">s</text></svg>",
+     "topic": "Geometry: square inscribed in a semicircle",
      "hint": "Place the center of the diameter at the origin and locate a top corner."
     },
     {
@@ -754,7 +754,7 @@
     },
     {
      "problemNumber": 14,
-     "prompt": "A fair six-sided die is rolled repeatedly until a roll differs from the first roll. Including the first and final rolls, the expected number of rolls is m/n in lowest terms. Find m + n.",
+     "prompt": "A fair six-sided die is rolled repeatedly until a roll differs from the first roll. Including the first and final rolls, the expected number of rolls is $\\frac{m}{n}$ in lowest terms. Find $m+n$.",
      "options": [
       "13",
       "15",
@@ -763,7 +763,7 @@
       "21"
      ],
      "correctAnswer": "16",
-     "working": "After the first roll, each new roll differs from it with probability $5/6$, so the expected number of additional rolls is $6/5$. Including the first roll gives $1+6/5=11/5$, and $m+n=16$.",
+     "working": "After the first roll, each new roll differs from it with probability $\\frac{5}{6}$, so the expected number of additional rolls is $\\frac{6}{5}$. Including the first roll gives $1+\\frac{6}{5}=\\frac{11}{5}$, and $m+n=16$.",
      "diagram": "",
      "workingDiagram": "",
      "topic": "Probability: expected waiting time",
@@ -806,7 +806,7 @@
      "working": "Two-digit numbers with digit sum $10$ that can be prime end in $1,3,7,$ or $9$: $19,37,73,91$. Of these $91=7\\cdot 13$ is not prime, so the largest prime is $73$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Number Theory: Primes with a given digit sum",
+     "topic": "Number Theory: primes with a given digit sum",
      "hint": "List the two-digit numbers whose digits add to ten."
     },
     {
@@ -823,7 +823,7 @@
      "working": "If the train has length $L$ and speed $v$, then $L=10v$ and $L+300=25v$. Subtracting gives $300=15v$, so $v=20$ and $L=10\\cdot 20=200$ meters.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Algebra: Train length and speed equations",
+     "topic": "Algebra: train length and speed equations",
      "hint": "Write equations for passing the pole and passing the platform."
     },
     {
@@ -840,7 +840,7 @@
      "working": "The five numbers add to $5\\cdot 30=150$, and the first three add to $3\\cdot 24=72$. The last two add to $78$, so their average is $\\frac{78}{2}=39$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Arithmetic: Averages and totals",
+     "topic": "Arithmetic: averages and totals",
      "hint": "Convert each average into a total."
     },
     {
@@ -857,7 +857,7 @@
      "working": "For $x²-13x+36=0$, the solutions add to $13$ and multiply to $36$. The requested product is $13\\cdot 36=468$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Algebra: Sum and product of quadratic roots",
+     "topic": "Algebra: sum and product of quadratic roots",
      "hint": "Read the sum and product of the solutions from the coefficients."
     },
     {
@@ -874,12 +874,12 @@
      "working": "The absolute value $|x|$ can be $4,5,6,$ or $7$. Each gives two integers, one positive and one negative, for $4\\cdot 2=8$ integers.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Algebra: Absolute value ranges",
+     "topic": "Algebra: absolute value ranges",
      "hint": "List the possible values of the absolute value first."
     },
     {
      "problemNumber": 6,
-     "prompt": "Two different numbers are chosen at random from 1 to 9. The probability that they add up to 10 is m/n in lowest terms. Find m + n.",
+     "prompt": "Two different numbers are chosen at random from 1 to 9. The probability that they add up to 10 is $\\frac{m}{n}$ in lowest terms. Find $m+n$.",
      "options": [
       "4",
       "9",
@@ -891,7 +891,7 @@
      "working": "There are $\\binom{9}{2}=36$ pairs. The favorable pairs are $(1,9),(2,8),(3,7),(4,6)$, so the probability is $\\frac{4}{36}=\\frac19$ and $m+n=10$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting: Probability for pairs with a given sum",
+     "topic": "Counting: probability for pairs with a given sum",
      "hint": "Count all pairs of two different numbers first."
     },
     {
@@ -905,10 +905,10 @@
       "32"
      ],
      "correctAnswer": "32",
-     "working": "A number has exactly $4$ divisors when it is $p³$ for a prime $p$ or $pq$ for distinct primes $p$ and $q$. The first form gives $8$ and $27$. Counting prime pairs with product less than $100$ gives $14+9+5+2=30$ numbers, for $32$ in all.",
+     "working": "A number has exactly $4$ divisors when it is $p^3$ for a prime $p$ or $pq$ for distinct primes $p$ and $q$. The first form gives $8$ and $27$. For the second form, counting by the smaller prime gives $14$ numbers with smaller prime $2$, then $9$, $5$, and $2$ for smaller primes $3$, $5$, and $7$, for $30$ numbers. The total is $32$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Number Theory: Numbers with a given divisor count",
+     "topic": "Number Theory: numbers with a given divisor count",
      "hint": "Use prime factorization to describe numbers with four divisors."
     },
     {
@@ -925,7 +925,7 @@
      "working": "If the legs are $a$ and $b$, then $a+b=30-13=17$ and $a²+b²=13²=169$. Thus $2ab=(a+b)²-(a²+b²)=289-169=120$, and the area is $\\frac{ab}{2}=30$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Geometry: Area of a right triangle from perimeter and hypotenuse",
+     "topic": "Geometry: area of a right triangle from perimeter and hypotenuse",
      "hint": "Find the sum of the legs from the perimeter."
     },
     {
@@ -942,7 +942,7 @@
      "working": "Compute $f(2)=7$, so $g(f(2))=7²=49$. Also $g(2)=4$, so $f(g(2))=2\\cdot 4+3=11$. The difference is $49-11=38$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Algebra: Function composition",
+     "topic": "Algebra: function composition",
      "hint": "Evaluate the inner function in each composition first."
     },
     {
@@ -959,7 +959,7 @@
      "working": "Choosing one team of $4$ can be done in $\\binom{8}{4}=70$ ways, but each split is counted twice because the teams have no names. The number of splits is $\\frac{70}{2}=35$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting: Unlabeled team splits",
+     "topic": "Counting: unlabeled team splits",
      "hint": "Choose four people for one team, then adjust for double counting."
     },
     {
@@ -976,7 +976,7 @@
      "working": "The primes less than $50$ are $2,3,5,7,11,13,17,19,23,29,31,37,41,43,47$. Adding them gives $328$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Number Theory: Listing and summing primes",
+     "topic": "Number Theory: listing and summing primes",
      "hint": "List the primes less than fifty in order."
     },
     {
@@ -993,7 +993,7 @@
      "working": "Drop perpendiculars from the ends of the shorter parallel side. Each cuts off a horizontal piece of length $\\frac{20-10}{2}=5$, so the height is $\\sqrt{13²-5²}=12$. The area is $\\frac{10+20}{2}\\cdot 12=180$.",
      "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20240%22%20width%3D%22320%22%20height%3D%22240%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22320%22%20height%3D%22240%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%2240%2C200%20280%2C200%20220%2C56%20100%2C56%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22160%22%20y%3D%2244%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E10%3C%2Ftext%3E%3Ctext%20x%3D%22160%22%20y%3D%22222%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E20%3C%2Ftext%3E%3Ctext%20x%3D%2252%22%20y%3D%22122%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E13%3C%2Ftext%3E%3Ctext%20x%3D%22268%22%20y%3D%22122%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E13%3C%2Ftext%3E%3C%2Fsvg%3E",
      "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 240\" width=\"320\" height=\"240\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"240\" fill=\"#ffffff\"/><polygon points=\"40,200 280,200 220,56 100,56\" fill=\"#eff6ff\" stroke=\"#1f2937\" stroke-width=\"2\"/><line x1=\"100\" y1=\"56\" x2=\"100\" y2=\"200\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"220\" y1=\"56\" x2=\"220\" y2=\"200\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"160\" y=\"44\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#1f2937\">10</text><text x=\"160\" y=\"222\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#1f2937\">20</text><text x=\"52\" y=\"122\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#1f2937\">13</text><text x=\"70\" y=\"218\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#2563eb\">5</text><text x=\"112\" y=\"132\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#2563eb\">h</text></svg>",
-     "topic": "Geometry: Area of an isosceles trapezoid",
+     "topic": "Geometry: area of an isosceles trapezoid",
      "hint": "Drop perpendiculars from the ends of the shorter parallel side."
     },
     {
@@ -1015,7 +1015,7 @@
     },
     {
      "problemNumber": 14,
-     "prompt": "Five numbers are chosen at random from {1, 2, ..., 10}. The probability that no two chosen numbers are consecutive is m/n in lowest terms. Find m + n.",
+     "prompt": "Five numbers are chosen at random from {1, 2, ..., 10}. The probability that no two chosen numbers are consecutive is $\\frac{m}{n}$ in lowest terms. Find $m+n$.",
      "options": [
       "31",
       "39",
@@ -1024,7 +1024,7 @@
       "58"
      ],
      "correctAnswer": "43",
-     "working": "The number of five-element subsets with no consecutive elements is $\\binom{6}{5}=6$. Out of $\\binom{10}{5}=252$ subsets, the probability is $6/252=1/42$, so $m+n=43$.",
+     "working": "The number of five-element subsets with no consecutive elements is $\\binom{6}{5}=6$. Out of $\\binom{10}{5}=252$ subsets, the probability is $\\frac{6}{252}=\\frac{1}{42}$, so $m+n=43$.",
      "diagram": "",
      "workingDiagram": "",
      "topic": "Probability: subsets with no consecutive elements",
@@ -1044,7 +1044,7 @@
      "working": "Without the upper bound, positive solutions to $x+y+z=15$ number $\\binom{14}{2}=91$ by stars and bars. Subtract solutions where one variable is at least 11: for a chosen variable, set $x'=x-10$, giving positive solutions to $x'+y+z=5$, which number $\\binom{4}{2}=6$. There are 3 choices for the large variable, and two variables cannot both be at least 11. Thus the count is $91-3\\cdot6=73$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting: Ordered triples with bounds",
+     "topic": "Counting: ordered triples with bounds",
      "hint": "Count positive solutions first, then subtract those with a variable above 10."
     }
    ]
@@ -1067,7 +1067,7 @@
      "working": "There are $5\\cdot 5=25$ such numbers. Their average is $55$, since the average tens digit and average ones digit are both $5$. The sum is $25\\cdot 55=1375$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Arithmetic: Sum of numbers with restricted digits",
+     "topic": "Arithmetic: sum of numbers with restricted digits",
      "hint": "Count the numbers and find their average."
     },
     {
@@ -1084,7 +1084,7 @@
      "working": "Write the sides as $3t$ and $4t$. The diagonal is $5t=25$, so $t=5$ and the sides are $15$ and $20$. The area is $15\\cdot 20=300$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Geometry: Rectangle sides in a ratio with a diagonal",
+     "topic": "Geometry: rectangle sides in a ratio with a diagonal",
      "hint": "Write the side lengths using a common multiplier."
     },
     {
@@ -1101,7 +1101,7 @@
      "working": "Since $81=3⁴$, the equation becomes $3ˣ=3⁴ˣ⁻¹²$. Equating exponents gives $x=4x-12$, so $x=4$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Algebra: Exponential equations with a common base",
+     "topic": "Algebra: exponential equations with a common base",
      "hint": "Rewrite both sides as powers of three."
     },
     {
@@ -1118,12 +1118,12 @@
      "working": "A prime divides $10!$ exactly when it is at most $10$. Those primes are $2,3,5,7$, for a count of $4$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Number Theory: Prime divisors of a factorial",
+     "topic": "Number Theory: prime divisors of a factorial",
      "hint": "List the primes that appear among the factors of the factorial."
     },
     {
      "problemNumber": 5,
-     "prompt": "Two different cards are drawn from cards numbered 1 to 6. The probability that their product is greater than 10 is m/n in lowest terms. Find m + n.",
+     "prompt": "Two different cards are drawn from cards numbered 1 to 6. The probability that their product is greater than 10 is $\\frac{m}{n}$ in lowest terms. Find $m+n$.",
      "options": [
       "7",
       "22",
@@ -1135,12 +1135,12 @@
      "working": "There are $\\binom{6}{2}=15$ pairs. The pairs with product greater than $10$ are $(2,6),(3,4),(3,5),(3,6),(4,5),(4,6),(5,6)$, seven in all. The probability is $\\frac{7}{15}$, so $m+n=22$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Counting: Probability for card pairs by product",
+     "topic": "Counting: probability for card pairs by product",
      "hint": "Count all pairs of two different cards first."
     },
     {
      "problemNumber": 6,
-     "prompt": "An equilateral triangle is drawn around a circle of radius 10, with all three sides touching the circle. Its perimeter is a√b, where b is not divisible by the square of any prime. Find a + b.",
+     "prompt": "An equilateral triangle is drawn around a circle of radius 10, with all three sides touching the circle. Its perimeter is a√b, where b is not divisible by the square of any prime. Find $a+b$.",
      "options": [
       "33",
       "43",
@@ -1150,9 +1150,9 @@
      ],
      "correctAnswer": "63",
      "working": "The circle radius is the inradius of the equilateral triangle. If the side length is $s$, then $\\frac{s\\sqrt{3}}{6}=10$, so $s=20\\sqrt{3}$ and the perimeter is $60\\sqrt{3}$. Thus $a+b=60+3=63$.",
-     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20240%22%20width%3D%22320%22%20height%3D%22240%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22320%22%20height%3D%22240%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22160%2C15%20255.3%2C180%2064.7%2C180%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22125%22%20r%3D%2255%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22160%22%20y1%3D%22125%22%20x2%3D%22160%22%20y2%3D%22180%22%20stroke%3D%22%232563eb%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%225%204%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22125%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20x%3D%22176%22%20y%3D%22158%22%20text-anchor%3D%22start%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E10%3C%2Ftext%3E%3C%2Fsvg%3E",
-     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 240\" width=\"320\" height=\"240\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"240\" fill=\"#ffffff\"/><polygon points=\"160,15 255.3,180 64.7,180\" fill=\"#eff6ff\" stroke=\"#1f2937\" stroke-width=\"2\"/><circle cx=\"160\" cy=\"125\" r=\"55\" fill=\"#ffffff\" stroke=\"#1f2937\" stroke-width=\"2\"/><line x1=\"160\" y1=\"15\" x2=\"160\" y2=\"180\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"160\" y1=\"125\" x2=\"255.3\" y2=\"180\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"160\" cy=\"125\" r=\"3.5\" fill=\"#1f2937\"/><text x=\"176\" y=\"158\" text-anchor=\"start\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#2563eb\">10</text><text x=\"160\" y=\"205\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#1f2937\">side s</text></svg>",
-     "topic": "Geometry: Inradius of an equilateral triangle",
+     "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20240%22%20width%3D%22320%22%20height%3D%22240%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22320%22%20height%3D%22240%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpolygon%20points%3D%22160%2C15%20255.3%2C180%2064.7%2C180%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22125%22%20r%3D%2255%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%22160%22%20y1%3D%22125%22%20x2%3D%22160%22%20y2%3D%22180%22%20stroke%3D%22%232563eb%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%225%204%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22125%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20x%3D%22202%22%20y%3D%22148%22%20text-anchor%3D%22start%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E10%3C%2Ftext%3E%3C%2Fsvg%3E",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 240\" width=\"320\" height=\"240\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"240\" fill=\"#ffffff\"/><polygon points=\"160,15 255.3,180 64.7,180\" fill=\"#eff6ff\" stroke=\"#1f2937\" stroke-width=\"2\"/><circle cx=\"160\" cy=\"125\" r=\"55\" fill=\"#ffffff\" stroke=\"#1f2937\" stroke-width=\"2\"/><line x1=\"160\" y1=\"15\" x2=\"160\" y2=\"180\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"160\" y1=\"125\" x2=\"255.3\" y2=\"180\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"160\" cy=\"125\" r=\"3.5\" fill=\"#1f2937\"/><text x=\"202\" y=\"148\" text-anchor=\"start\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#2563eb\">10</text><text x=\"160\" y=\"205\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#1f2937\">side s</text></svg>",
+     "topic": "Geometry: inradius of an equilateral triangle",
      "hint": "Relate the inradius to the side length of the triangle."
     },
     {
@@ -1169,7 +1169,7 @@
      "working": "The sum of the coefficients is the value at $x=1$. That value is $(2\\cdot 1-1)⁷=1⁷=1$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Algebra: Sum of coefficients of a polynomial",
+     "topic": "Algebra: sum of coefficients of a polynomial",
      "hint": "Choose a value of x that makes every power of x equal to one."
     },
     {
@@ -1185,8 +1185,8 @@
      "correctAnswer": "12",
      "working": "The centers are $4+9=13$ units apart and differ in height by $9-4=5$. By the Pythagorean theorem, their horizontal separation is $\\sqrt{13²-5²}=12$, which is also the distance between the touching points on the line.",
      "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%20240%22%20width%3D%22320%22%20height%3D%22240%22%20role%3D%22img%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22320%22%20height%3D%22240%22%20fill%3D%22%23ffffff%22%2F%3E%3Cline%20x1%3D%2215%22%20y1%3D%22210%22%20x2%3D%22305%22%20y2%3D%22210%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%20%2F%3E%3Ccircle%20cx%3D%2265%22%20cy%3D%22170%22%20r%3D%2240%22%20fill%3D%22%23eff6ff%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%22120%22%20r%3D%2290%22%20fill%3D%22%23fef3c7%22%20fill-opacity%3D%220.6%22%20stroke%3D%22%231f2937%22%20stroke-width%3D%222%22%2F%3E%3Cline%20x1%3D%2265%22%20y1%3D%22170%22%20x2%3D%2265%22%20y2%3D%22210%22%20stroke%3D%22%232563eb%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%225%204%22%2F%3E%3Cline%20x1%3D%22185%22%20y1%3D%22120%22%20x2%3D%22185%22%20y2%3D%22210%22%20stroke%3D%22%232563eb%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%225%204%22%2F%3E%3Ccircle%20cx%3D%2265%22%20cy%3D%22210%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ccircle%20cx%3D%22185%22%20cy%3D%22210%22%20r%3D%223.5%22%20fill%3D%22%231f2937%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%22195%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E4%3C%2Ftext%3E%3Ctext%20x%3D%22200%22%20y%3D%22170%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20fill%3D%22%231f2937%22%3E9%3C%2Ftext%3E%3C%2Fsvg%3E",
-     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 240\" width=\"320\" height=\"240\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"240\" fill=\"#ffffff\"/><line x1=\"15\" y1=\"210\" x2=\"305\" y2=\"210\" stroke=\"#1f2937\" stroke-width=\"2\" /><circle cx=\"65\" cy=\"170\" r=\"40\" fill=\"#eff6ff\" stroke=\"#1f2937\" stroke-width=\"2\"/><circle cx=\"185\" cy=\"120\" r=\"90\" fill=\"#fef3c7\" fill-opacity=\"0.6\" stroke=\"#1f2937\" stroke-width=\"2\"/><line x1=\"65\" y1=\"170\" x2=\"185\" y2=\"120\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"65\" y1=\"170\" x2=\"185\" y2=\"170\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"185\" y1=\"120\" x2=\"185\" y2=\"170\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"65\" cy=\"170\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"185\" cy=\"120\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"65\" cy=\"210\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"185\" cy=\"210\" r=\"3.5\" fill=\"#1f2937\"/><text x=\"118\" y=\"128\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#2563eb\">13</text><text x=\"125\" y=\"188\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#2563eb\">distance</text><text x=\"200\" y=\"150\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#2563eb\">5</text></svg>",
-     "topic": "Geometry: Tangent circles on a line",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 240\" width=\"320\" height=\"240\" role=\"img\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"240\" fill=\"#ffffff\"/><line x1=\"15\" y1=\"210\" x2=\"305\" y2=\"210\" stroke=\"#1f2937\" stroke-width=\"2\" /><circle cx=\"65\" cy=\"170\" r=\"40\" fill=\"#eff6ff\" stroke=\"#1f2937\" stroke-width=\"2\"/><circle cx=\"185\" cy=\"120\" r=\"90\" fill=\"#fef3c7\" fill-opacity=\"0.6\" stroke=\"#1f2937\" stroke-width=\"2\"/><line x1=\"65\" y1=\"170\" x2=\"185\" y2=\"120\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"65\" y1=\"170\" x2=\"185\" y2=\"170\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"185\" y1=\"120\" x2=\"185\" y2=\"170\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"65\" cy=\"170\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"185\" cy=\"120\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"65\" cy=\"210\" r=\"3.5\" fill=\"#1f2937\"/><circle cx=\"185\" cy=\"210\" r=\"3.5\" fill=\"#1f2937\"/><text x=\"118\" y=\"128\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#2563eb\">13</text><text x=\"125\" y=\"226\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" fill=\"#2563eb\">distance</text><text x=\"200\" y=\"150\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" fill=\"#2563eb\">5</text></svg>",
+     "topic": "Geometry: tangent circles on a line",
      "hint": "Join the centers of the two circles."
     },
     {
@@ -1203,7 +1203,7 @@
      "working": "Modulo $3$, the equation requires $y$ to leave remainder $2$ upon division by $3$. With $x$ and $y$ positive, $y$ can be $2,5,8,11,14,17$, giving $6$ pairs.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Number Theory: Positive solutions of a linear equation",
+     "topic": "Number Theory: positive solutions of a linear equation",
      "hint": "Look at the equation modulo three to restrict y."
     },
     {
@@ -1220,7 +1220,7 @@
      "working": "The sum of the first $n$ odd numbers is $n²$. Thus $n²=400$ and $n=20$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Algebra: Sum of the first odd numbers",
+     "topic": "Algebra: sum of the first odd numbers",
      "hint": "Recognize the pattern in sums of initial odd numbers."
     },
     {
@@ -1236,7 +1236,7 @@
      "correctAnswer": "21",
      "working": "The two semicircles together have the area of one circle of radius $5$, namely $25\\pi$. The uncovered area is $100-25\\pi\\approx21.46$, which rounds to $21$.",
      "diagram": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20300%22%20width%3D%22400%22%20height%3D%22300%22%20role%3D%22img%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22white%22%2F%3E%3Cstyle%3Etext%7Bfont-family%3AArial%2Csans-serif%3Bfont-size%3A16px%3Bfill%3A%23111827%7D.s%7Bstroke%3A%23111827%3Bstroke-width%3A2.5%3Bfill%3Anone%3Bstroke-linejoin%3Around%7D.f%7Bstroke%3A%23111827%3Bstroke-width%3A2.5%3Bfill%3A%23dbeafe%3Bstroke-linejoin%3Around%7D.d%7Bstroke%3A%23dc2626%3Bstroke-width%3A2.5%3Bfill%3Anone%3Bstroke-dasharray%3A7%205%7D.a%7Bstroke%3A%232563eb%3Bstroke-width%3A2.5%3Bfill%3Anone%7D.pt%7Bfill%3A%23dc2626%7D%3C%2Fstyle%3E%3Crect%20class%3D%22s%22%20x%3D%2280%22%20y%3D%2230%22%20width%3D%22240%22%20height%3D%22240%22%2F%3E%3Cpath%20class%3D%22f%22%20d%3D%22M80%20270%20A120%20120%200%200%201%20320%20270%20Z%22%2F%3E%3Cpath%20class%3D%22f%22%20d%3D%22M80%2030%20A120%20120%200%200%200%20320%2030%20Z%22%2F%3E%3Ctext%20x%3D%2262%22%20y%3D%22288%22%3EA%3C%2Ftext%3E%3Ctext%20x%3D%22326%22%20y%3D%22288%22%3EB%3C%2Ftext%3E%3Ctext%20x%3D%22326%22%20y%3D%2228%22%3EC%3C%2Ftext%3E%3Ctext%20x%3D%2258%22%20y%3D%2228%22%3ED%3C%2Ftext%3E%3Ctext%20x%3D%22200%22%20y%3D%22294%22%20text-anchor%3D%22middle%22%3E10%3C%2Ftext%3E%3C%2Fsvg%3E",
-     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" width=\"400\" height=\"300\" role=\"img\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><style>text{font-family:Arial,sans-serif;font-size:16px;fill:#111827}.s{stroke:#111827;stroke-width:2.5;fill:none;stroke-linejoin:round}.f{stroke:#111827;stroke-width:2.5;fill:#dbeafe;stroke-linejoin:round}.d{stroke:#dc2626;stroke-width:2.5;fill:none;stroke-dasharray:7 5}.a{stroke:#2563eb;stroke-width:2.5;fill:none}.pt{fill:#dc2626}</style><rect class=\"s\" x=\"80\" y=\"30\" width=\"240\" height=\"240\"/><path class=\"f\" d=\"M80 270 A120 120 0 0 1 320 270 Z\"/><path class=\"f\" d=\"M80 30 A120 120 0 0 0 320 30 Z\"/><text x=\"62\" y=\"288\">A</text><text x=\"326\" y=\"288\">B</text><text x=\"326\" y=\"28\">C</text><text x=\"58\" y=\"28\">D</text><text x=\"200\" y=\"294\" text-anchor=\"middle\">10</text><text x=\"200\" y=\"158\" text-anchor=\"middle\">uncovered 100 − 25π</text></svg>",
+     "workingDiagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 332\" width=\"400\" height=\"332\" role=\"img\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><rect class=\"s\" x=\"80\" y=\"30\" width=\"240\" height=\"240\" stroke=\"#111827\" stroke-width=\"2.5\" fill=\"none\" stroke-linejoin=\"round\"/><path class=\"f\" d=\"M80 270 A120 120 0 0 1 320 270 Z\" stroke=\"#111827\" stroke-width=\"2.5\" fill=\"#dbeafe\" stroke-linejoin=\"round\"/><path class=\"f\" d=\"M80 30 A120 120 0 0 0 320 30 Z\" stroke=\"#111827\" stroke-width=\"2.5\" fill=\"#dbeafe\" stroke-linejoin=\"round\"/><text x=\"62\" y=\"288\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">A</text><text x=\"326\" y=\"288\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">B</text><text x=\"326\" y=\"28\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">C</text><text x=\"58\" y=\"28\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">D</text><text x=\"200\" y=\"294\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\">10</text><text x=\"200\" y=\"322\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-size=\"16px\" fill=\"#111827\" data-latex=\"\\text{uncovered }100-25\\pi\">uncovered 100 − 25π</text></svg>",
      "topic": "Geometry: area with semicircles",
      "hint": "Combine the two semicircles into one full circle."
     },
@@ -1259,20 +1259,20 @@
     },
     {
      "problemNumber": 13,
-     "prompt": "What is the remainder when $2^{100}$ is divided by 7?",
+     "prompt": "What is the remainder when $2^{100}+3^{100}$ is divided by 7?",
      "options": [
       "3",
       "4",
-      "2",
+      "6",
       "5",
-      "7"
+      "1"
      ],
-     "correctAnswer": "2",
-     "working": "Powers of $2$ modulo $7$ cycle through $2,4,1$ with period $3$. Since $100$ leaves remainder $1$ upon division by $3$, $2^{100}\\equiv2\\pmod7$.",
+     "correctAnswer": "6",
+     "working": "Modulo $7$, powers of $2$ have period $3$, so $2^{100}\\equiv2^1=2$. Powers of $3$ have period $6$, so $3^{100}\\equiv3^4=81\\equiv4$. The sum is congruent to $2+4=6$, so the remainder is $6$.",
      "diagram": "",
      "workingDiagram": "",
      "topic": "Number Theory: modular cycles",
-     "hint": "Find the period of powers of 2 modulo 7."
+     "hint": "Find the period of each power modulo 7 separately."
     },
     {
      "problemNumber": 14,
@@ -1285,7 +1285,7 @@
       "1143"
      ],
      "correctAnswer": "945",
-     "working": "Line up the people in $10!$ orders and pair consecutive people. Divide by $2^5$ for order within pairs and by $5!$ for order of the pairs: $10!/(2^5\\cdot5!)=945$.",
+     "working": "Line up the people in $10!$ orders and pair consecutive people. Divide by $2^5$ for order within pairs and by $5!$ for order of the pairs: $\\frac{10!}{2^5\\cdot5!}=945$.",
      "diagram": "",
      "workingDiagram": "",
      "topic": "Counting: pair partitions",
@@ -1293,20 +1293,20 @@
     },
     {
      "problemNumber": 15,
-     "prompt": "Find $1+3+5+\\cdots+49$.",
+     "prompt": "Find $1^2+2^2+3^2+\\cdots+20^2$.",
      "options": [
-      "512",
-      "581",
-      "675",
-      "756",
-      "625"
+      "2470",
+      "2670",
+      "2770",
+      "2970",
+      "2870"
      ],
-     "correctAnswer": "625",
-     "working": "There are $25$ odd numbers from $1$ to $49$. The sum of the first $25$ positive odd numbers is $25^2=625$.",
+     "correctAnswer": "2870",
+     "working": "The sum of the first $n$ squares is $\\frac{n(n+1)(2n+1)}{6}$. With $n=20$, this is $\\frac{20\\cdot21\\cdot41}{6}=2870$.",
      "diagram": "",
      "workingDiagram": "",
-     "topic": "Algebra: sum of odd numbers",
-     "hint": "Count the terms and use the square pattern for odd-number sums."
+     "topic": "Algebra: sums of squares",
+     "hint": "Use the formula for the sum of the first squares."
     }
    ]
   }

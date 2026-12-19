@@ -2957,7 +2957,9 @@ async function main() {
   // approved original set. Sets 2-10 are generated from the remaining
   // prompts first, so repeats across sets are as rare as the math
   // allows (100 slots, 81 possible prompts). No repeats inside a set,
-  // and every answer is the exact product, verified in local tests.
+  // and no reversed pair inside a set either (38 x 32 and 32 x 38 are
+  // the same multiplication, so a set never contains both). Every
+  // answer is the exact product, verified in local tests.
   function buildAddTo10Sets(firstSet) {
     const used = new Set(firstSet.map((q) => q.prompt));
     const rest = [];
@@ -2980,13 +2982,14 @@ async function main() {
     for (let setIndex = 1; setIndex < TRICK_SET_COUNT; setIndex++) {
       const set = [];
       const inSet = new Set();
+      const pairKey = (prompt) => prompt.split(' \u00d7 ').map(Number).sort((x, y) => x - y).join('x');
       while (set.length < 10 && cursor < pool.length) {
         const q = pool[cursor++];
-        if (!inSet.has(q.prompt)) { set.push(q); inSet.add(q.prompt); }
+        if (!inSet.has(pairKey(q.prompt))) { set.push(q); inSet.add(pairKey(q.prompt)); }
       }
       while (set.length < 10) {
         const q = refill[refillCursor++ % refill.length];
-        if (!inSet.has(q.prompt)) { set.push(q); inSet.add(q.prompt); }
+        if (!inSet.has(pairKey(q.prompt))) { set.push(q); inSet.add(pairKey(q.prompt)); }
       }
       sets.push(set);
     }
