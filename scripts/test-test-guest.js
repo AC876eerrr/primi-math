@@ -69,6 +69,20 @@ async function runMode(testMode, port) {
     data = await res.json();
     assert.strictEqual(data.ok, true, 'guest can start contest: ' + JSON.stringify(data));
     assert.strictEqual(data.problems.length, 15);
+    // Problem of the Week must be present for a test guest with no
+    // account: both divisions, XP line, and a working submit.
+    res = await jar.fetch('http://localhost:' + port + '/problem-of-the-week.html');
+    assert.strictEqual(res.status, 200);
+    assert.ok((await res.text()).includes('Problem of the Week'), 'POTW page present on test site');
+    res = await jar.fetch('http://localhost:' + port + '/api/potw');
+    data = await res.json();
+    assert.strictEqual(data.ok, true);
+    assert.strictEqual(data.problems.length, 2, 'guest sees both POTW divisions: ' + JSON.stringify(data).slice(0, 300));
+    assert.strictEqual(typeof data.totalXp, 'number', 'guest POTW includes totalXp');
+    const potwId = data.problems[0].id;
+    res = await jar.fetch('http://localhost:' + port + '/api/potw/submit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ problemId: potwId, answer: 'A' }) });
+    data = await res.json();
+    assert.strictEqual(data.ok, true, 'guest can submit POTW: ' + JSON.stringify(data));
     res = await jar.fetch('http://localhost:' + port + '/api/organizer/me');
     assert.strictEqual(res.status, 401, 'guest does not get organizer access');
     res = await jar.fetch('http://localhost:' + port + '/register.html');
