@@ -34,7 +34,7 @@ includes(app, "startMockTest(backup.id, { resume: true });", 'resume keeps origi
 includes(app, "'Elapsed time'", 'untimed timer counts up');
 includes(app, 'fullscreenTest.optional', 'untimed fullscreen optional');
 includes(app, '!fullscreenTest.optional && !fullscreenTestSubmitted(kind)', 'no exit warning when untimed');
-includes(portal, '/app.js?v=20261219-holiday2', 'portal app cache bust');
+includes(portal, '/app.js?v=20261219-holiday3', 'portal app cache bust');
 includes(server, "mockTimingMode(sess) === 'timed' && Date.parse(sess.ends_at)", 'only timed mocks expire');
 
 async function waitFor(url) {

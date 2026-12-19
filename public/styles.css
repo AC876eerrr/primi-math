@@ -1740,3 +1740,161 @@ html[data-theme="light"]:is([data-holiday="christmas"],[data-holiday="winter-ble
 html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .hero-prize strong{color:#3A2600;text-shadow:0 1px 0 rgba(255,255,255,.55)}
 html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .hero-prize-second strong{color:#18283A}
 html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .hero-prize-third strong{color:#351B08}
+
+/* ===== Bespoke enchantments for every non-Christmas holiday =====
+   Shared stage, ribbon, accessories, caps, dividers, prize symbols.
+   Keyed by html[data-holiday] so first paint already carries the
+   palette and patterns. Decorations stay behind or above cards,
+   never over words. */
+.holiday-enchant-stage{position:relative;margin:22px auto 4px;max-width:560px;padding:18px 16px 12px;border-radius:24px;text-align:center;overflow:hidden;
+  background:radial-gradient(420px 180px at 50% -60px,var(--h-glow),transparent 70%),linear-gradient(160deg,color-mix(in srgb,var(--h-accent) 16%,var(--panel)),var(--panel) 62%);
+  border:2px solid color-mix(in srgb,var(--h-accent) 58%,transparent);
+  box-shadow:0 18px 42px rgba(0,0,0,.26),0 0 30px color-mix(in srgb,var(--h-glow) 70%,transparent)}
+.holiday-enchant-stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(circle at 8% 18%,var(--h-glow),transparent 26%),radial-gradient(circle at 92% 22%,color-mix(in srgb,var(--h-accent-2) 26%,transparent),transparent 28%)}
+.enchant-art{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,2.4vw,18px);min-height:74px}
+.enchant-art-item{font-size:clamp(30px,7vw,52px);line-height:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.28)) drop-shadow(0 0 14px var(--h-glow));animation:enchantBob 3.6s ease-in-out infinite alternate}
+.enchant-art-1,.enchant-art-4{animation-delay:-1.1s}.enchant-art-2,.enchant-art-5{animation-delay:-2s}.enchant-art-3,.enchant-art-6{animation-delay:-.6s}
+@keyframes enchantBob{from{transform:translateY(4px) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
+.enchant-label{position:relative;z-index:1;margin-top:10px;font-weight:900;color:var(--text);font-size:.98rem}
+html[data-theme="light"] .enchant-label{color:#1B2433}
+.enchant-ribbon span:nth-child(3n+1):hover{background:var(--h-accent);color:#141414;box-shadow:0 0 20px var(--h-accent)}
+.enchant-ribbon span:nth-child(3n+2):hover{background:var(--h-accent-2);color:#141414;box-shadow:0 0 20px var(--h-accent-2)}
+.enchant-ribbon span:nth-child(3n):hover{background:var(--h-accent-3);color:#141414;box-shadow:0 0 20px var(--h-accent-3)}
+.enchant-prime{position:relative;display:inline-block}
+.enchant-accessory{position:absolute;right:-.72em;top:-.52em;font-size:.42em;line-height:1;pointer-events:none;z-index:4;filter:drop-shadow(0 3px 7px rgba(0,0,0,.3)) drop-shadow(0 0 8px var(--h-glow));transform:rotate(10deg)}
+.drill-art .enchant-accessory{font-size:25px;right:6px;top:-13px}
+.stat-card{position:relative}
+.stat-card>.enchant-accessory{font-size:23px;right:12px;top:-11px}
+.hero-prize{position:relative}
+.enchant-prize-symbol{position:absolute;left:50%;top:-19px;transform:translateX(-50%);font-size:27px;line-height:1;z-index:4;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3)) drop-shadow(0 0 10px var(--h-glow))}
+html.holiday-on body .hero-prize strong{border:3px solid color-mix(in srgb,var(--h-accent) 72%,#fff);box-shadow:0 0 24px var(--h-glow),inset 0 -12px 22px rgba(0,0,0,.14)}
+.enchant-flurry-bit{position:absolute;top:-14px;color:var(--h-accent);text-shadow:0 0 9px var(--h-glow);pointer-events:none;z-index:2;animation:snowGlobeFall 1.5s ease-in forwards}
+.enchant-trail{color:var(--h-accent)}
+html.holiday-on body .trick-demo{position:relative;overflow:hidden}
+
+/* Card caps and patterned dividers for enchanted holidays. */
+html.holiday-on:not([data-holiday="christmas"]):not([data-holiday="winter-blend"]) body :is(.count-box,.stat-card){position:relative}
+html.holiday-on:not([data-holiday="christmas"]):not([data-holiday="winter-blend"]) body :is(.count-box,.stat-card)::before{
+  content:"";position:absolute;left:-3px;right:-3px;top:-6px;height:11px;opacity:.95;pointer-events:none;z-index:3;border-radius:999px 999px 8px 8px;
+  background:
+    radial-gradient(18px 10px at 12% 100%,var(--h-accent) 98%,transparent),
+    radial-gradient(24px 12px at 38% 100%,var(--h-accent-2) 98%,transparent),
+    radial-gradient(20px 10px at 66% 100%,var(--h-accent-3) 98%,transparent),
+    radial-gradient(16px 9px at 90% 100%,var(--h-accent) 98%,transparent),
+    linear-gradient(var(--h-accent),var(--h-accent));
+  background-size:auto,auto,auto,auto,100% 6px;background-repeat:no-repeat;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.24))}
+html.holiday-on:not([data-holiday="christmas"]):not([data-holiday="winter-blend"]) body .sec-title::after{
+  height:7px;background:repeating-linear-gradient(45deg,var(--h-accent) 0 12px,var(--h-accent-2) 12px 24px,var(--h-accent-3) 24px 36px);
+  box-shadow:0 0 16px var(--h-glow)}
+html.holiday-on:not([data-holiday="christmas"]):not([data-holiday="winter-blend"]) body .xp-bar-fill{
+  background:repeating-linear-gradient(45deg,var(--h-accent) 0 12px,var(--h-accent-2) 12px 24px,var(--h-accent-3) 24px 36px)}
+html.holiday-on body .holiday-banner{
+  background-image:radial-gradient(circle at 12px 50%,var(--h-glow) 0 7px,transparent 8px),radial-gradient(circle at calc(100% - 12px) 50%,var(--h-glow) 0 7px,transparent 8px),linear-gradient(90deg,color-mix(in srgb,var(--h-accent-2) 30%,var(--panel)),color-mix(in srgb,var(--h-accent) 24%,var(--panel)),color-mix(in srgb,var(--h-accent-3) 28%,var(--panel)))}
+
+/* Garland shapes per holiday family. */
+html:is([data-holiday="lunar-new-year"],[data-holiday="mid-autumn"]) body .holiday-light{width:11px;height:14px;border-radius:46% 46% 52% 52%}
+html:is([data-holiday="valentines-day"],[data-holiday="mothers-day"]) body .holiday-light{clip-path:path('M4 8C1 5 0 3 1.5 1.5 3 0 4 1 4 2c0-1 1-2 2.5-.5C8 3 7 5 4 8z');width:12px;height:12px}
+html:is([data-holiday="easter"],[data-holiday="first-day-spring"]) body .holiday-light{width:10px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+html:is([data-holiday="halloween"],[data-holiday="thanksgiving"],[data-holiday="first-day-fall"]) body .holiday-light{width:12px;height:10px;border-radius:48%}
+html:is([data-holiday="diwali"],[data-holiday="hanukkah"],[data-holiday="kwanzaa"]) body .holiday-light{clip-path:polygon(50% 0,66% 34%,100% 38%,72% 62%,82% 100%,50% 76%,18% 100%,28% 62%,0 38%,34% 34%);width:13px;height:13px}
+html:is([data-holiday="pi-day"],[data-holiday="fibonacci-day"],[data-holiday="earth-day"]) body .holiday-light{border-radius:50%;box-shadow:0 0 0 2px color-mix(in srgb,var(--h-accent) 55%,transparent),0 0 14px var(--h-glow)}
+
+/* Hero background motifs. */
+html.holiday-on body .hero{position:relative;overflow:hidden}
+html:is([data-holiday="pi-day"],[data-holiday="fibonacci-day"]) body .hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.34;
+  background:repeating-radial-gradient(circle at 8% 30%,transparent 0 42px,color-mix(in srgb,var(--h-accent) 42%,transparent) 43px 45px,transparent 46px 88px),repeating-radial-gradient(circle at 94% 66%,transparent 0 36px,color-mix(in srgb,var(--h-accent-2) 38%,transparent) 37px 39px,transparent 40px 76px)}
+html:is([data-holiday="st-patricks-day"],[data-holiday="first-day-spring"],[data-holiday="easter"]) body .hero::before{
+  content:"";position:absolute;left:-12%;right:-12%;top:-46%;height:78%;pointer-events:none;z-index:0;opacity:.42;border-radius:50%;
+  background:radial-gradient(closest-side,transparent 58%,rgba(255,92,92,.5) 59%,rgba(255,159,67,.5) 64%,rgba(255,209,102,.55) 69%,rgba(53,224,138,.5) 74%,rgba(56,189,248,.45) 79%,rgba(179,136,255,.4) 84%,transparent 86%)}
+html:is([data-holiday="halloween"]) body .hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background:radial-gradient(180px 180px at 88% 16%,rgba(255,243,196,.9),rgba(255,209,102,.28) 46%,transparent 70%),linear-gradient(180deg,transparent 58%,rgba(179,136,255,.20))}
+html:is([data-holiday="mid-autumn"],[data-holiday="diwali"],[data-holiday="hanukkah"],[data-holiday="new-year"],[data-holiday="new-years-eve"],[data-holiday="independence-day"]) body .hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background:radial-gradient(150px 150px at 90% 14%,var(--h-glow),transparent 70%),radial-gradient(circle at 12% 24%,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle at 28% 12%,#fff 0 1.3px,transparent 2px),radial-gradient(circle at 72% 30%,#fff 0 1.5px,transparent 2.2px),radial-gradient(circle at 84% 58%,#fff 0 1.2px,transparent 2px),radial-gradient(circle at 6% 66%,#fff 0 1.4px,transparent 2.1px)}
+html:is([data-holiday="earth-day"],[data-holiday="first-day-summer"]) body .hero::after{
+  content:"";position:absolute;left:-6%;right:-6%;bottom:-34px;height:92px;pointer-events:none;z-index:0;opacity:.42;
+  background:radial-gradient(90px 34px at 10% 30%,color-mix(in srgb,var(--h-accent-2) 62%,transparent),transparent 70%),radial-gradient(110px 40px at 38% 42%,color-mix(in srgb,var(--h-accent) 52%,transparent),transparent 72%),radial-gradient(100px 38px at 68% 30%,color-mix(in srgb,var(--h-accent-2) 56%,transparent),transparent 72%),radial-gradient(90px 34px at 94% 44%,color-mix(in srgb,var(--h-accent) 48%,transparent),transparent 72%)}
+html:is([data-holiday="cinco-de-mayo"],[data-holiday="juneteenth"],[data-holiday="kwanzaa"]) body .hero::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:54px;pointer-events:none;z-index:0;opacity:.9;
+  background:repeating-linear-gradient(90deg,var(--h-accent-2) 0 34px,var(--h-accent) 34px 68px,var(--h-accent-3) 68px 102px);
+  clip-path:polygon(0 0,100% 0,100% 52%,96% 100%,92% 52%,88% 100%,84% 52%,80% 100%,76% 52%,72% 100%,68% 52%,64% 100%,60% 52%,56% 100%,52% 52%,48% 100%,44% 52%,40% 100%,36% 52%,32% 100%,28% 52%,24% 100%,20% 52%,16% 100%,12% 52%,8% 100%,4% 52%,0 100%)}
+html:is([data-holiday="mlk-day"],[data-holiday="memorial-day"],[data-holiday="patriot-day"],[data-holiday="veterans-day"],[data-holiday="yom-kippur"]) body .hero::before{
+  content:"";position:absolute;inset:-20% -10% auto;height:82%;pointer-events:none;z-index:0;opacity:.34;
+  background:conic-gradient(from 180deg at 50% 0%,transparent 0deg,var(--h-glow) 14deg,transparent 28deg,var(--h-glow) 46deg,transparent 62deg,var(--h-glow) 82deg,transparent 98deg,var(--h-glow) 118deg,transparent 134deg,var(--h-glow) 154deg,transparent 180deg)}
+html:is([data-holiday="april-fools"]) body :is(.stat-card,.div-tile):nth-child(odd){transform:rotate(-1.1deg)}
+html:is([data-holiday="april-fools"]) body :is(.stat-card,.div-tile):nth-child(even){transform:rotate(1deg)}
+html:is([data-holiday="april-fools"]) body .btn:hover{animation:enchantWobble .45s ease-in-out}
+@keyframes enchantWobble{0%,100%{transform:rotate(0)}30%{transform:rotate(-2deg) scale(1.03)}65%{transform:rotate(2deg)}}
+
+/* Stage art specifics. */
+.enchant-lanterns .enchant-art-item,.enchant-moon .enchant-art-item{animation-name:enchantSway;transform-origin:50% -18px}
+@keyframes enchantSway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.enchant-pi-giant{font-size:clamp(74px,16vw,118px);font-weight:800;line-height:.9;color:var(--h-accent);text-shadow:0 0 28px var(--h-glow);animation:enchantSpin 18s linear infinite}
+@keyframes enchantSpin{to{transform:rotate(360deg)}}
+.enchant-pi-ring{position:absolute;border:3px solid color-mix(in srgb,var(--h-accent-2) 72%,transparent);border-radius:50%;pointer-events:none}
+.enchant-pi .enchant-art{position:relative}
+.enchant-pi-ring.ring-a{width:150px;height:150px;left:calc(50% - 75px);top:-34px}
+.enchant-pi-ring.ring-b{width:104px;height:104px;left:calc(50% - 52px);top:-12px;border-color:color-mix(in srgb,var(--h-accent-3) 72%,transparent)}
+.enchant-pi-slice{position:absolute;right:12%;top:8px;font-size:42px;color:var(--h-accent-2)}
+.enchant-earth-globe{font-size:clamp(66px,14vw,104px);line-height:1;animation:enchantSpin 26s linear infinite;filter:drop-shadow(0 0 22px var(--h-glow))}
+.enchant-earth .enchant-art{position:relative}
+.enchant-earth-orbit{position:absolute;width:190px;height:64px;left:calc(50% - 95px);top:26px;border:3px dashed color-mix(in srgb,var(--h-accent) 72%,transparent);border-radius:50%;transform:rotate(-14deg);pointer-events:none}
+.enchant-earth-leaf{font-size:40px}
+.enchant-groundhog-sun{font-size:64px;color:#FFD166;text-shadow:0 0 26px rgba(255,209,102,.8)}
+.enchant-groundhog-shadow{font-size:58px;font-weight:900;color:rgba(10,16,32,.72);transform:skewX(-24deg) scaleY(.55);text-shadow:18px 8px 0 rgba(10,16,32,.24)}
+.enchant-groundhog-burrow{width:110px;height:34px;border-radius:50% 50% 0 0;background:linear-gradient(#6B4423,#3E2714);box-shadow:inset 0 10px 0 rgba(255,255,255,.16)}
+.enchant-groundhog-snow{font-size:24px;color:#DFF6FF;letter-spacing:.3em}
+.enchant-spiral{width:min(300px,78vw);height:auto;color:var(--h-accent);filter:drop-shadow(0 0 16px var(--h-glow))}
+.enchant-candles{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,3.4vw,24px)}
+.enchant-candle{position:relative;width:15px;height:58px;border-radius:5px 5px 3px 3px;background:linear-gradient(90deg,#F8FAFC,#C9D4E3);box-shadow:0 8px 18px rgba(0,0,0,.28)}
+.enchant-candle:nth-child(odd){height:70px}
+.enchant-kinara .enchant-candle:nth-child(-n+3){background:linear-gradient(90deg,#FF8A8A,#C62828)}
+.enchant-kinara .enchant-candle:nth-child(4){background:linear-gradient(90deg,#374151,#050505)}
+.enchant-kinara .enchant-candle:nth-child(n+5){background:linear-gradient(90deg,#7EE787,#1E7A46)}
+.enchant-flame{position:absolute;left:50%;top:-19px;width:13px;height:19px;transform:translateX(-50%);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:#334155;opacity:.35}
+.enchant-candle.lit .enchant-flame{background:radial-gradient(circle at 50% 72%,#FFF7D6,#FFD166 48%,#FF8A00);opacity:1;box-shadow:0 0 18px #FFD166,0 0 34px rgba(255,209,102,.55);animation:holidayTwinkle .8s ease-in-out infinite alternate}
+.enchant-candle-base{width:min(360px,82vw);height:14px;margin:8px auto 0;border-radius:999px;background:linear-gradient(90deg,var(--h-accent-2),var(--h-accent),var(--h-accent-3));box-shadow:0 0 20px var(--h-glow)}
+.enchant-diyas .enchant-art-item,.enchant-halloween .enchant-art-item{filter:drop-shadow(0 0 18px var(--h-glow)) drop-shadow(0 8px 16px rgba(0,0,0,.34))}
+.enchant-hearts .enchant-art-item{color:var(--h-accent)}
+.enchant-rainbow .enchant-art{background:radial-gradient(closest-side,transparent 54%,rgba(255,92,92,.42) 56%,rgba(255,209,102,.46) 63%,rgba(53,224,138,.42) 70%,rgba(56,189,248,.38) 77%,transparent 80%);border-radius:50% 50% 0 0;padding-top:18px}
+.enchant-papel .enchant-art-item{background:color-mix(in srgb,var(--h-accent) 26%,var(--panel));border:2px dashed color-mix(in srgb,var(--h-accent) 66%,transparent);border-radius:8px 8px 16px 16px;padding:8px 7px}
+.enchant-papel .enchant-art-item:nth-child(even){background:color-mix(in srgb,var(--h-accent-2) 26%,var(--panel))}
+.enchant-moon .enchant-art-1{font-size:clamp(62px,13vw,96px);filter:drop-shadow(0 0 30px rgba(255,209,102,.75))}
+.enchant-summer .enchant-art-0,.enchant-summer .enchant-art-5{color:#FFD166;text-shadow:0 0 26px rgba(255,209,102,.85)}
+
+/* Light mode enchantments stay readable. */
+html[data-theme="light"].holiday-on body .holiday-enchant-stage{
+  background:radial-gradient(420px 180px at 50% -60px,var(--h-glow),transparent 70%),linear-gradient(160deg,color-mix(in srgb,var(--h-accent) 12%,#fff),#fff 64%);color:#1B2433}
+html[data-theme="light"].holiday-on body .enchant-groundhog-shadow{color:rgba(27,36,51,.62)}
+
+@media(max-width:640px){
+  .holiday-enchant-stage{margin-left:2px;margin-right:2px;padding:15px 10px 11px;border-radius:21px}
+  .enchant-art{gap:5px;min-height:62px}
+  .enchant-art-item{font-size:clamp(25px,8.4vw,38px)}
+  .drill-art .enchant-accessory{font-size:21px;right:3px;top:-10px}
+  .enchant-candle{width:12px;height:48px}.enchant-candle:nth-child(odd){height:58px}
+}
+@media(prefers-reduced-motion:reduce){
+  .enchant-art-item,.enchant-pi-giant,.enchant-earth-globe,.enchant-candle.lit .enchant-flame{animation:none!important}
+  .enchant-flurry-bit{display:none!important}
+  html:is([data-holiday="april-fools"]) body .btn:hover{animation:none!important}
+}
+html.holiday-calm body .enchant-flurry-bit,
+:is(body.holiday-calm,html.holiday-calm body) .holiday-enchant-stage,
+:is(body.holiday-calm,html.holiday-calm body) .enchant-ribbon,
+:is(body.holiday-calm,html.holiday-calm body) .enchant-accessory,
+:is(body.holiday-calm,html.holiday-calm body) .enchant-prize-symbol{display:none!important}
+:is(body.holiday-solemn,html.holiday-solemn body) .enchant-art-item{animation:none}
+/* Enchantment screenshot fixes: candle base below candles, Pi label
+   clear of rings, accessories inside clipped card art. */
+.enchant-menorah .enchant-art,.enchant-kinara .enchant-art{flex-direction:column;align-items:center;gap:0}
+.enchant-pi .enchant-art{min-height:122px;align-items:center}
+.enchant-pi .enchant-label{margin-top:4px}
+.drill-art .enchant-accessory{left:64px;right:auto;top:7px;font-size:23px}
+html.holiday-on body .hero-prize{overflow:visible}
+.enchant-prize-symbol{top:-15px}
+@media(max-width:640px){.drill-art .enchant-accessory{left:60px;top:5px;font-size:20px}}
