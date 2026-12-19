@@ -5933,9 +5933,9 @@ document.addEventListener('DOMContentLoaded', initPotw);
     return theme.id === 'christmas' || theme.id === 'winter-blend';
   }
 
-  function addSantaHat(parent) {
+  function addSantaHat(parent, extraClass) {
     if (!parent || parent.querySelector(':scope > .santa-hat')) return;
-    var hat = el('span', 'santa-hat');
+    var hat = el('span', 'santa-hat' + (extraClass ? ' ' + extraClass : ''));
     hat.setAttribute('aria-hidden', 'true');
     parent.appendChild(hat);
   }
@@ -5964,13 +5964,13 @@ document.addEventListener('DOMContentLoaded', initPotw);
         var wrap = el('span', 'santa-prime', 'Two');
         first.textContent = first.textContent.slice(3);
         h1.insertBefore(wrap, first);
-        addSantaHat(wrap);
+        addSantaHat(wrap, 'santa-hat-slogan');
       }
     }
     function addDrillHats() {
       document.querySelectorAll('.drill-art').forEach(function (art) {
         var symbol = art.querySelector('.drill-symbol');
-        if (symbol && ['p', 'C', 'x', '△'].indexOf(symbol.textContent.trim()) !== -1) addSantaHat(art);
+        if (symbol && ['p', 'C', 'x', '△'].indexOf(symbol.textContent.trim()) !== -1) addSantaHat(symbol, 'santa-hat-drill');
       });
     }
     addDrillHats();
@@ -5984,7 +5984,7 @@ document.addEventListener('DOMContentLoaded', initPotw);
     }
     document.querySelectorAll('.stat-card').forEach(function (card) {
       var num = card.querySelector('.stat-num');
-      if (num && num.textContent.trim() === '2') addSantaHat(card);
+      if (num && num.textContent.trim() === '2') addSantaHat(card, 'santa-hat-stat');
     });
 
     var heroInner = document.querySelector('.hero-inner');
@@ -6014,11 +6014,123 @@ document.addEventListener('DOMContentLoaded', initPotw);
       heroInner.appendChild(tree);
     }
 
+    if (heroInner && !heroInner.querySelector('.christmas-snow-globe')) {
+      var stage = el('div', 'christmas-hero-stage');
+      var globe = el('button', 'christmas-snow-globe');
+      globe.type = 'button';
+      globe.setAttribute('aria-label', 'Shake the Primi Math snow globe');
+      globe.innerHTML =
+        '<span class="snow-globe-dome" aria-hidden="true">' +
+          '<span class="snow-globe-sky"></span>' +
+          '<span class="snow-globe-tree"><span class="snow-globe-star">★</span>' +
+            '<span class="snow-globe-row">1</span><span class="snow-globe-row">1 1</span>' +
+            '<span class="snow-globe-row">1 <b>2</b> 1</span><span class="snow-globe-row">1 <b>3</b> <b>3</b> 1</span>' +
+          '</span>' +
+          '<span class="snow-globe-prime">2</span>' +
+          '<span class="snow-globe-ground"></span>' +
+          '<span class="snow-globe-glass"></span>' +
+        '</span>' +
+        '<span class="snow-globe-base" aria-hidden="true"><span>Primi Math</span></span>' +
+        '<span class="snow-globe-caption">Tap to shake</span>';
+      var dome = globe.querySelector('.snow-globe-dome');
+      for (var fi = 0; fi < 34; fi++) {
+        var flake = el('span', 'snow-globe-snow', fi % 5 === 0 ? '★' : '❄');
+        flake.setAttribute('aria-hidden', 'true');
+        flake.style.left = (7 + ((fi * 37) % 86)) + '%';
+        flake.style.top = (8 + ((fi * 53) % 76)) + '%';
+        flake.style.fontSize = (7 + (fi % 4) * 2) + 'px';
+        flake.style.setProperty('--swirl-x', (((fi * 29) % 71) - 35) + 'px');
+        flake.style.setProperty('--swirl-y', (((fi * 43) % 61) - 38) + 'px');
+        flake.style.setProperty('--swirl-r', (((fi * 67) % 300) - 150) + 'deg');
+        flake.style.animationDelay = ((fi % 9) * 0.07) + 's';
+        dome.appendChild(flake);
+      }
+      var shakeTimer = 0;
+      var lastShakeAt = 0;
+      function shakeGlobe() {
+        if (reduced || isCalmNow()) return;
+        var now = Date.now();
+        if (now - lastShakeAt < 900) return;
+        lastShakeAt = now;
+        globe.classList.remove('shaking');
+        void globe.offsetWidth;
+        globe.classList.add('shaking');
+        clearTimeout(shakeTimer);
+        shakeTimer = setTimeout(function () { globe.classList.remove('shaking'); }, 1900);
+      }
+      var caption = globe.querySelector('.snow-globe-caption');
+      var motionReady = false;
+      var motionAsked = false;
+      var lastMotion = null;
+      function onDeviceMotion(event) {
+        if (reduced || isCalmNow() || document.hidden) {
+          if (isCalmNow()) window.removeEventListener('devicemotion', onDeviceMotion);
+          return;
+        }
+        var a = event.accelerationIncludingGravity || event.acceleration;
+        if (!a || a.x == null) return;
+        var current = { x: a.x || 0, y: a.y || 0, z: a.z || 0, t: Date.now() };
+        if (lastMotion) {
+          var dx = current.x - lastMotion.x;
+          var dy = current.y - lastMotion.y;
+          var dz = current.z - lastMotion.z;
+          var delta = Math.sqrt(dx * dx + dy * dy + dz * dz);
+          var magnitude = Math.sqrt(current.x * current.x + current.y * current.y + current.z * current.z);
+          if (delta > 20 && magnitude > 24) shakeGlobe();
+        }
+        lastMotion = current;
+      }
+      function enableDeviceShake() {
+        if (motionReady || reduced || isCalmNow()) return;
+        if (!('DeviceMotionEvent' in window)) {
+          if (caption) caption.textContent = 'Tap to shake';
+          return;
+        }
+        if (typeof DeviceMotionEvent.requestPermission === 'function') {
+          if (motionAsked) return;
+          motionAsked = true;
+          DeviceMotionEvent.requestPermission().then(function (state) {
+            if (state === 'granted') {
+              motionReady = true;
+              window.addEventListener('devicemotion', onDeviceMotion);
+              if (caption) caption.textContent = 'Shake your device or tap';
+            } else if (caption) {
+              caption.textContent = 'Tap to shake';
+            }
+          }).catch(function () {
+            if (caption) caption.textContent = 'Tap to shake';
+          });
+          return;
+        }
+        motionReady = true;
+        window.addEventListener('devicemotion', onDeviceMotion);
+        if (caption) caption.textContent = 'Shake your device or tap';
+      }
+      if (caption && 'DeviceMotionEvent' in window && typeof DeviceMotionEvent.requestPermission === 'function') {
+        caption.textContent = 'Tap globe to enable shake';
+      } else if (caption && 'DeviceMotionEvent' in window && window.matchMedia && window.matchMedia('(pointer:coarse)').matches) {
+        caption.textContent = 'Tap or shake your device';
+        enableDeviceShake();
+      }
+      globe.addEventListener('click', function () {
+        shakeGlobe();
+        enableDeviceShake();
+      });
+      stage.appendChild(globe);
+      var existingTree = heroInner.querySelector('.pascal-tree');
+      if (existingTree) stage.appendChild(existingTree);
+      heroInner.appendChild(stage);
+    }
+
     var demo = document.getElementById('trick-demo');
     if (demo && !demo.dataset.snowGlobeReady) {
       demo.dataset.snowGlobeReady = '1';
       var replay = document.getElementById('trick-demo-replay');
-      if (replay) replay.addEventListener('click', function () { snowGlobeFlurry(demo); });
+      if (replay) replay.addEventListener('click', function () {
+        snowGlobeFlurry(demo);
+        var globeBtn = document.querySelector('.christmas-snow-globe');
+        if (globeBtn && !reduced) globeBtn.click();
+      });
       var result = demo.querySelector('.trick-demo-result');
       if (result && 'MutationObserver' in window) {
         var seen = false;
