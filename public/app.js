@@ -38,7 +38,8 @@ const state = {
   mockHeartbeatId: null,
   mockCatalog: null,
   myMocks: null,
-  mockTest: null,      // { mockTestId, title, problems, endsAt, answers }
+  mockTest: null,      // { mockTestId, title, problems, timingMode, startedAt, endsAt, answers }
+  pendingMockModeId: null,
   mockTestIndex: 0,
   mockTimerId: null,
   mockSubmitted: false,
@@ -81,6 +82,7 @@ const fullscreenTest = {
   exitCount: 0,
   intentionalExit: false,
   fallback: false,
+  optional: false,
   requestPending: false,
   transitionUntil: 0,
 };
@@ -159,8 +161,14 @@ function updateFullscreenUI() {
       return;
     }
     if (inFullscreen) {
-      status.textContent = 'Full screen on. Exiting shows a warning.';
+      status.textContent = fullscreenTest.optional
+        ? 'Full screen on. Exiting is fine in untimed practice.'
+        : 'Full screen on. Exiting shows a warning.';
       btn.classList.add('hidden');
+    } else if (fullscreenTest.optional) {
+      status.textContent = 'Untimed practice. Full screen is optional and elapsed time stays pinned.';
+      btn.textContent = 'Enter full screen';
+      btn.classList.toggle('hidden', !fullscreenSupported());
     } else if (!fullscreenSupported()) {
       status.textContent = 'Full screen is not available in this browser. Focus mode is on and the timer stays pinned.';
       btn.classList.add('hidden');
@@ -196,7 +204,7 @@ function showFullscreenWarning(kind) {
   if (text) {
     text.textContent = kind === 'contest'
       ? 'This exit was recorded for organizer review (exit ' + fullscreenTest.exitCount + '). Your timer is still running. Return to full screen now.'
-      : 'Stay in full screen for the whole mock test (exit ' + fullscreenTest.exitCount + '). Your timer is still running. Return to full screen now.';
+      : 'Stay in full screen for the whole timed mock test (exit ' + fullscreenTest.exitCount + '). Your timer is still running. Return to full screen now.';
   }
   warning.classList.remove('hidden');
   const returnBtn = document.getElementById(ids.returnButton);
@@ -264,6 +272,7 @@ function exitTestFullscreen() {
    the gesture that allows full screen. */
 function primeTestFullscreen(kind) {
   if (!document.getElementById(fullscreenIds(kind).panel)) return;
+  fullscreenTest.optional = false;
   fullscreenTest.pendingKind = kind;
   fullscreenTest.intentionalExit = false;
   if (!fullscreenTest.active || fullscreenTest.kind !== kind) fullscreenTest.exitCount = 0;
@@ -277,8 +286,10 @@ function cancelPendingTestFullscreen(kind) {
   updateFullscreenUI();
 }
 
-function activateTestFullscreen(kind) {
-  const sameRun = fullscreenTest.active && fullscreenTest.kind === kind;
+function activateTestFullscreen(kind, opts) {
+  const optional = !!(opts && opts.optional);
+  const sameRun = fullscreenTest.active && fullscreenTest.kind === kind && fullscreenTest.optional === optional;
+  fullscreenTest.optional = optional;
   if (!sameRun) {
     fullscreenTest.exitCount = fullscreenTest.pendingKind === kind ? fullscreenTest.exitCount : 0;
     fullscreenTest.entered = !!fullscreenElementNow();
@@ -292,11 +303,12 @@ function activateTestFullscreen(kind) {
   if (document.body) document.body.classList.add('test-focus-mode');
   hideFullscreenWarning(kind);
   updateFullscreenUI();
-  if (!fullscreenElementNow() && !fullscreenTest.requestPending) requestTestFullscreen(kind);
+  if (!optional && !fullscreenElementNow() && !fullscreenTest.requestPending) requestTestFullscreen(kind);
 }
 
 function finishTestFullscreen(kind) {
   fullscreenTest.active = false;
+  fullscreenTest.optional = false;
   fullscreenTest.pendingKind = null;
   fullscreenTest.finishedKind = kind;
   fullscreenTest.intentionalExit = false;
@@ -308,6 +320,7 @@ function finishTestFullscreen(kind) {
 
 function stopTestFullscreen(exitNow) {
   fullscreenTest.active = false;
+  fullscreenTest.optional = false;
   fullscreenTest.pendingKind = null;
   fullscreenTest.finishedKind = null;
   if (document.body) document.body.classList.remove('test-focus-mode');
@@ -339,7 +352,7 @@ function onFullscreenChange() {
   fullscreenTest.entered = false;
   const kind = fullscreenTest.kind;
   if (fullscreenTest.active && kind && wasEntered && !fullscreenTest.intentionalExit
-    && !fullscreenTestSubmitted(kind)) {
+    && !fullscreenTest.optional && !fullscreenTestSubmitted(kind)) {
     fullscreenTest.exitCount += 1;
     showFullscreenWarning(kind);
     if (kind === 'contest') {
@@ -946,7 +959,7 @@ function writeTestBackup(kind) {
     if (kind === 'mock') {
       if (!state.mockTest) return;
       window.localStorage.setItem(mockBackupKey(state.mockTest.mockTestId), JSON.stringify({
-        sessionId: state.mockTest.sessionId, answers: state.mockTest.answers,
+        sessionId: state.mockTest.sessionId, timingMode: state.mockTest.timingMode, answers: state.mockTest.answers,
         problemTimes: problemTimesPayload('mock'),
         questionIndex: state.mockTestIndex, flags: state.mockFlags, savedAt: new Date().toISOString(),
       }));
@@ -1122,7 +1135,7 @@ function latestMockBackup() {
       let parsed = null;
       try { parsed = JSON.parse(window.localStorage.getItem(key)); } catch (e) { parsed = null; }
       if (parsed && parsed.sessionId) {
-        const entry = { id: key.slice('ptm-mock-backup-'.length), savedAt: parsed.savedAt || '', sessionId: parsed.sessionId };
+        const entry = { id: key.slice('ptm-mock-backup-'.length), savedAt: parsed.savedAt || '', sessionId: parsed.sessionId, timingMode: parsed.timingMode === 'untimed' ? 'untimed' : 'timed' };
         if (!best || String(entry.savedAt) > String(best.savedAt)) best = entry;
       }
     }
@@ -1171,7 +1184,7 @@ async function handleResumeTest() {
 function handleResumeMockTest() {
   const backup = latestMockBackup();
   if (!backup) { portalShowRules(); return; }
-  startMockTest(backup.id);
+  startMockTest(backup.id, { resume: true });
 }
 
 /* ---------- Feature 2: flagging ---------- */
@@ -3235,7 +3248,7 @@ function mockCardHtml(t, loggedIn, bundleExpiries, topVersionMonth) {
   const divLabel = t.division === 'division-1' ? 'Division 1 · Grades 4 to 6' : t.division === 'division-2' ? 'Division 2 · Grades 7 to 8' : '';
   const expiry = ownedCurrent ? mockExpiryText(t, bundleExpiries) : '';
   return '<div class="div-tile mock-card" data-product-id="' + esc(t.id) + '"><span class="grade-tag">Mock test</span><h3>' + esc(t.title) + '</h3>'
-    + '<div class="mock-meta">15 problems · 30 minutes · Hints + topics included' + (divLabel ? ' · ' + esc(divLabel) : '') + (expiry ? ' · <span class="mock-expiry">' + esc(expiry) + '</span>' : '') + '</div>'
+    + '<div class="mock-meta">15 problems · Timed 30 minutes or untimed · Hints + topics included' + (divLabel ? ' · ' + esc(divLabel) : '') + (expiry ? ' · <span class="mock-expiry">' + esc(expiry) + '</span>' : '') + '</div>'
     + (olderNote ? '<div class="mock-meta">' + olderNote + '</div>' : '')
     + '<div class="mock-price">' + price + '</div>'
     + '<div class="mock-action">' + action + '</div></div>';
@@ -3263,7 +3276,7 @@ function bundleCardHtml(bundle, loggedIn, topVersionMonth) {
     action = '<button type="button" class="btn small" data-mock-buy="' + esc(bundle.id) + '">' + esc(buyLabel) + '</button>';
   }
   return '<div class="div-tile mock-card" data-product-id="' + esc(bundle.id) + '"><span class="grade-tag">Best value</span><h3>' + esc(bundle.title) + '</h3>'
-    + '<div class="mock-meta">All ' + (bundle.testCount || 10) + ' mock tests' + ' in this division' + ' · 15 problems · 30 minutes each</div>'
+    + '<div class="mock-meta">All ' + (bundle.testCount || 10) + ' mock tests' + ' in this division' + ' · 15 problems · Timed 30 minutes or untimed each</div>'
     + (olderNote ? '<div class="mock-meta">' + olderNote + '</div>' : '')
     + '<div class="mock-price">' + price + (TEST_SITE ? '' : ' <span class="muted small">($2.99 each separately)</span>') + '</div>'
     + '<div class="mock-action">' + action + '</div></div>';
@@ -3567,21 +3580,29 @@ async function loadMyMocks() {
               const reportBtn = (a.reportKey && a.reportOwned)
                 ? ' <a class="btn small" href="/score-report.html?report=' + encodeURIComponent(a.reportKey) + '">Score report</a>'
                 : '';
-              return '<li class="attempt-row"><span>' + esc(when) + ' · <strong>' + formatPoints(a.score) + ' points / 15</strong> · ' + fmtMMSS(a.elapsedSeconds || 0) + '</span>' + reviewBtn + reportBtn + '<div class="attempt-review" hidden></div></li>';
+              return '<li class="attempt-row"><span>' + esc(when) + ' · <strong>' + formatPoints(a.score) + ' points / 15</strong> · ' + (a.timingMode === 'untimed' ? 'Untimed' : 'Timed') + ' · ' + fmtMMSS(a.elapsedSeconds || 0) + '</span>' + reviewBtn + reportBtn + '<div class="attempt-review" hidden></div></li>';
             }).join('')
           + '</ul></details>'
         : '';
+      const inProgress = readTestBackup('mock', t.id);
       row.innerHTML = '<div><strong>' + esc(t.title) + '</strong><div class="muted small">' + last + ' · ' + t.attempts + ' attempt' + (t.attempts === 1 ? '' : 's') + (vLabel ? ' · ' + vLabel : '') + (expiry ? ' · <span class="mock-expiry">' + esc(expiry) + '</span>' : '') + '</div>' + histHtml + '</div>'
-        + '<button type="button" class="btn small" data-mock-start="' + esc(t.id) + '">' + (t.attempts ? 'Retake' : 'Take test') + '</button>';
+        + '<button type="button" class="btn small" data-mock-start="' + esc(t.id) + '"' + (inProgress ? ' data-mock-resume="1"' : '') + '>' + (inProgress ? 'Resume' : (t.attempts ? 'Retake' : 'Take test')) + '</button>';
       list.appendChild(row);
     });
-    $$('[data-mock-start]', list).forEach((btn) => btn.addEventListener('click', () => startMockTest(btn.getAttribute('data-mock-start'))));
+    $$('[data-mock-start]', list).forEach((btn) => btn.addEventListener('click', () => startMockTest(btn.getAttribute('data-mock-start'), btn.getAttribute('data-mock-resume') ? { resume: true } : undefined)));
     $$('.attempt-review-btn', list).forEach((btn) => btn.addEventListener('click', () => toggleAttemptReview(btn)));
     $$('[data-report-buy]', list).forEach((btn) => btn.addEventListener('click', () => handleReportBuy(btn.getAttribute('data-report-buy'), btn)));
   } catch (e) {
     list.innerHTML = '<p class="muted">Could not load your mock tests.</p>';
   }
   updateResumeButtons();
+  try {
+    const pendingId = window.sessionStorage.getItem('ptm-pending-mock-mode');
+    if (pendingId && document.getElementById('portal-mock-test')) {
+      window.sessionStorage.removeItem('ptm-pending-mock-mode');
+      showMockModeChoice(pendingId);
+    }
+  } catch (e) { /* ignore */ }
 }
 
 /* ----- mock attempt review (one question: prompt, options with your
@@ -3657,6 +3678,7 @@ function renderAttemptReview(data) {
     const when = (d && !isNaN(d)) ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : esc(attempt.submittedAt || '');
     html += '<p class="muted small">Attempt on ' + esc(when)
       + (attempt.score != null ? ' · Score <strong>' + formatPoints(attempt.score) + ' points / 15</strong>' : '')
+      + (attempt.timingMode ? ' · ' + (attempt.timingMode === 'untimed' ? 'Untimed' : 'Timed') : '')
       + (attempt.elapsedSeconds != null ? ' · ' + fmtMMSS(attempt.elapsedSeconds) : '') + '</p>';
   }
   if (!problems.length) return html + '<p class="muted small">No questions in this review.</p>';
@@ -3701,28 +3723,70 @@ async function toggleAttemptReview(btn) {
   }
 }
 
+/* ----- timed or untimed choice before a fresh mock attempt ----- */
+function showMockModeChoice(id) {
+  state.pendingMockModeId = id;
+  const title = mockTitleFor(id);
+  const titleEl = $('#mock-mode-test-title');
+  if (titleEl) titleEl.textContent = title || 'this mock test';
+  const choice = $('#mock-mode-choice');
+  if (choice) {
+    choice.classList.remove('hidden');
+    const timedBtn = $('#mock-mode-timed-btn');
+    if (timedBtn) timedBtn.focus();
+  }
+}
+function hideMockModeChoice() {
+  state.pendingMockModeId = null;
+  const choice = $('#mock-mode-choice');
+  if (choice) choice.classList.add('hidden');
+}
+function chooseMockMode(timingMode) {
+  const id = state.pendingMockModeId;
+  hideMockModeChoice();
+  if (id) startMockTest(id, { timingMode: timingMode === 'untimed' ? 'untimed' : 'timed' });
+}
+
 /* ----- mock test run (practice: no anti-cheat, answers shown after) ----- */
 function stopMockTimer() {
   if (state.mockTimerId) { clearInterval(state.mockTimerId); state.mockTimerId = null; }
 }
 
 async function startMockTest(id, opts) {
+  opts = opts || {};
   if (!state.portalStudent) {
     goToSignIn();
     return;
   }
   /* Mock cards also render on the Shop and Mock Tests pages, which have
      no test-taking markup. Send owned-test clicks to the portal, where
-     the test actually runs. */
+     the test actually runs, and open the timed or untimed choice there. */
   if (!document.getElementById('portal-mock-test')) {
+    try { window.sessionStorage.setItem('ptm-pending-mock-mode', String(id)); } catch (e) { /* ignore */ }
     window.location.href = '/portal.html';
+    return;
+  }
+  if (!opts.resume && opts.timingMode !== 'timed' && opts.timingMode !== 'untimed') {
+    showMockModeChoice(id);
     return;
   }
   const expiredNote = $('#mock-expired-notice');
   if (expiredNote) expiredNote.classList.add('hidden');
-  primeTestFullscreen('mock');
+  const backup = readTestBackup('mock', id);
+  const resumeUntimed = !!(opts.resume && backup && backup.timingMode === 'untimed');
+  if (opts.timingMode === 'untimed' || resumeUntimed) {
+    // Untimed full screen is optional: never auto-enter, and leave it
+    // if a finished timed attempt left the page in full screen.
+    fullscreenTest.optional = true;
+    if (fullscreenElementNow()) exitTestFullscreen();
+  } else {
+    primeTestFullscreen('mock');
+  }
   try {
-    const { status, data } = await api('/api/mock-tests/' + encodeURIComponent(id) + '/start', { method: 'POST', body: JSON.stringify({}) });
+    const { status, data } = await api('/api/mock-tests/' + encodeURIComponent(id) + '/start', {
+      method: 'POST',
+      body: JSON.stringify({ timingMode: opts.timingMode === 'untimed' ? 'untimed' : 'timed' }),
+    });
     if (status === 403 && data && data.error === 'access-expired') {
       const date = data.expiresAt ? fmtAccessDate(data.expiresAt) : '';
       const buyUrl = (data.buyUrl && String(data.buyUrl)) || '#mock-tests';
@@ -3751,12 +3815,17 @@ async function startMockTest(id, opts) {
 function beginMockTest(data, opts) {
   const backup = readTestBackup('mock', data.mockTestId);
   const sameSession = !!(backup && backup.sessionId === data.sessionId);
+  const timingMode = data.timingMode === 'untimed' ? 'untimed' : 'timed';
   state.mockTest = {
     mockTestId: data.mockTestId,
     sessionId: data.sessionId,
     title: data.title,
+    timingMode,
+    startedAt: data.startedAt ? new Date(data.startedAt).getTime() : Date.now(),
     problems: data.problems.slice().sort((a, b) => a.number - b.number),
-    endsAt: data.endsAt ? new Date(data.endsAt).getTime() : Date.now() + (data.remainingSeconds || 1800) * 1000,
+    endsAt: timingMode === 'timed'
+      ? (data.endsAt ? new Date(data.endsAt).getTime() : Date.now() + (data.remainingSeconds || 1800) * 1000)
+      : null,
     answers: data.answers || {},
   };
   // Flags: the server wins on conflict, the local backup fills keys the
@@ -3800,7 +3869,14 @@ function beginMockTest(data, opts) {
   setupScratchpad('mock');
   restoreScratchpad('mock');
   mergeBackupAfterStart('mock');
-  activateTestFullscreen('mock');
+  const modeNotice = $('#mock-mode-notice');
+  if (modeNotice) {
+    modeNotice.innerHTML = timingMode === 'untimed'
+      ? '<strong>Untimed practice.</strong> No prizes and no countdown. Scoring matches the contest: correct +1 point, wrong -0.50 points, blank +0.25 points. Elapsed time counts up and stays pinned at the top. Full screen is optional. Your score and the correct answers are shown when you submit.'
+      : '<strong>Timed practice: 30 minutes.</strong> No prizes, but scoring matches the contest: correct +1 point, wrong -0.50 points, blank +0.25 points. The mock opens in full screen when your browser allows it, the countdown stays pinned at the top, and exiting full screen shows a warning. Your score and the correct answers are shown when you submit.';
+  }
+  if (timingMode === 'untimed' && fullscreenElementNow()) exitTestFullscreen();
+  activateTestFullscreen('mock', { optional: timingMode === 'untimed' });
   window.scrollTo(0, 0);
 }
 
@@ -3808,9 +3884,21 @@ function startMockTimer() {
   stopMockTimer();
   function tick() {
     if (!state.mockTest || state.mockSubmitted) return;
+    const timer = $('#mock-timer');
+    const label = $('#mock-timer-label');
+    if (state.mockTest.timingMode === 'untimed') {
+      const elapsed = Math.max(0, Math.floor(((Date.now() + (state.clockOffset || 0)) - state.mockTest.startedAt) / 1000));
+      if (label) label.textContent = 'Elapsed time';
+      timer.textContent = fmtMMSS(elapsed);
+      timer.setAttribute('aria-label', 'Elapsed time, untimed practice');
+      timer.classList.remove('low');
+      return;
+    }
     const remaining = remainingSeconds(state.mockTest.endsAt);
-    $('#mock-timer').textContent = fmtMMSS(remaining);
-    $('#mock-timer').classList.toggle('low', remaining <= 300);
+    if (label) label.textContent = 'Time remaining';
+    timer.textContent = fmtMMSS(remaining);
+    timer.setAttribute('aria-label', 'Time remaining');
+    timer.classList.toggle('low', remaining <= 300);
     if (remaining <= 0) submitMockTest(true);
   }
   tick();
@@ -4030,6 +4118,9 @@ function showMockResult(data) {
     + esc(formatPoints(data.score != null ? data.score : 0))
     + '</span><small> points / ' + esc(data.total || 15) + '</small>';
   renderResultCounts('mock-result-counts', data);
+  const resultMode = data.timingMode === 'untimed' || (state.mockTest && state.mockTest.timingMode === 'untimed') ? 'untimed' : 'timed';
+  const modeEl = $('#mock-result-mode');
+  if (modeEl) modeEl.textContent = resultMode === 'untimed' ? 'Untimed' : 'Timed (30 minutes)';
   $('#mock-result-time').textContent = fmtMMSS(data.elapsedSeconds || 0);
   $('#mock-result-attempts').textContent = data.attempts != null ? data.attempts : '0';
   renderReportOffer($('#mock-result-report'), data.report);
@@ -4566,6 +4657,9 @@ async function init() {
   on('mock-retake-btn', 'click', () => {
     if (state.mockTest) startMockTest(state.mockTest.mockTestId);
   });
+  on('mock-mode-timed-btn', 'click', () => chooseMockMode('timed'));
+  on('mock-mode-untimed-btn', 'click', () => chooseMockMode('untimed'));
+  on('mock-mode-cancel-btn', 'click', hideMockModeChoice);
 
   // Organizer trigger: panel HTML/JS are served only after auth.
   on('primi-trigger', 'click', () => { window.location.href = '/organizer.html'; });
