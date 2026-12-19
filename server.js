@@ -32,6 +32,7 @@ const { solutionDiagram } = require('./lib/geometry-diagram');
 const totp = require('./lib/totp');
 const usernameModeration = require('./lib/username-moderation');
 const scoring = require('./lib/scoring');
+const randomization = require('./lib/randomization');
 const { createSessionStore } = require('./session-store');
 const { runRollover, advanceContest } = require('./scripts/rollover');
 const email = require('./lib/email');
@@ -824,6 +825,7 @@ async function main() {
       const corrections = [];
       const diagramWorkingUpdates = [];
       const d1WorkingUpdates = [];
+      const hintUpdates = [];
       for (const division of ['division-1', 'division-2']) {
         const file = path.join(MOCK_DIR, 'special', division + '.json');
         if (!fs.existsSync(file)) continue;
@@ -840,6 +842,7 @@ async function main() {
           if ((id === 'd1-special' && Number(prob.problemNumber) === 7) || (id === 'd2-special' && [2, 5, 6, 8, 11, 14, 15].includes(Number(prob.problemNumber)))) {
             diagramWorkingUpdates.push({ mockTestId: id, problemNumber: Number(prob.problemNumber), working: prob.working, diagram: prob.diagram || '', workingDiagram: prob.workingDiagram || '' });
           }
+          hintUpdates.push({ mockTestId: id, problemNumber: Number(prob.problemNumber), hint: prob.hint || '' });
           if (id === 'd1-special') {
             d1WorkingUpdates.push({ mockTestId: id, problemNumber: Number(prob.problemNumber), working: prob.working });
           }
@@ -854,6 +857,7 @@ async function main() {
       if (await db.applySpecialD1WorkingSteps20261218(d1WorkingUpdates)) {
         console.log('SPECIAL one-time Division 1 working rewrite applied (Dec 18, 2026): working only on all 15 D1 rows, answers kept. SPECIAL is frozen again.');
       }
+      if (await db.applySpecialHints20261218(hintUpdates)) console.log('SPECIAL one-time hint rewrite applied (Dec 18, 2026): hint only on all 30 rows.');
       specialSeeded = true;
     } catch (e) {
       console.error('SPECIAL mock seed skipped:', e.message);
@@ -1866,12 +1870,13 @@ async function main() {
   });
 
   // ---------- test ----------
-  function publicProblems(gradeProblems) {
-    return gradeProblems.map((p) => ({
-      id: p.problemNumber,
-      number: p.problemNumber,
+  function publicProblems(gradeProblems, orderJson) {
+    return randomization.orderedProblems(gradeProblems, orderJson).map((p) => ({
+      id: p.originalNumber,
+      number: p.displayNumber,
+      originalNumber: p.originalNumber,
       prompt: p.prompt,
-      options: JSON.parse(p.optionsJson),
+      options: p.options,
       diagram: p.diagram || '',
     }));
   }
@@ -1916,14 +1921,15 @@ async function main() {
         if (body.paperReady !== true || body.aloneAgreement !== true) {
           return res.status(400).json({ ok: false, error: 'pretest-checks-required', message: 'Check both boxes before starting: blank paper and pen or pencil ready, and working completely alone without devices, calculators, or help.' });
         }
-        sess = await db.createTestSession(req.user.id, now.toISOString(), new Date(now.getTime() + TEST_SECONDS * 1000).toISOString(), ipHash(req));
+        const orderProblems = await db.getProblemsByDivision(req.user.division || db.divisionForGrade(req.user.grade));
+        sess = await db.createTestSession(req.user.id, now.toISOString(), new Date(now.getTime() + TEST_SECONDS * 1000).toISOString(), ipHash(req), JSON.stringify(randomization.makeOrder(orderProblems)));
       }
       const divisionProblems = await db.getProblemsByDivision(req.user.division || db.divisionForGrade(req.user.grade));
       const remainingSeconds = Math.max(0, Math.floor((Date.parse(sess.ends_at) - Date.now()) / 1000));
       res.json({
         ok: true, sessionId: sess.id,
         division: req.user.division || db.divisionForGrade(req.user.grade),
-        problems: publicProblems(divisionProblems),
+        problems: publicProblems(divisionProblems, sess.order_json),
         startedAt: sess.started_at, endsAt: sess.ends_at,
         startWindow: { start: startState.start.toISOString(), end: startState.end.toISOString(), state: startState.state, label: '12:00 PM to 8:00 PM CT' },
         remainingSeconds, serverNow: now.toISOString(),
@@ -2160,16 +2166,17 @@ async function main() {
           score: sess.score,
           elapsedSeconds: sess.elapsed_seconds,
         },
-        problems: divisionProblems.map((p) => ({
-          number: p.problemNumber,
+        problems: randomization.orderedProblems(divisionProblems, sess.order_json).map((p) => ({
+          number: p.displayNumber,
+          originalNumber: p.originalNumber,
           prompt: p.prompt,
-          options: JSON.parse(p.optionsJson),
+          options: p.options,
           correctAnswer: p.correctAnswer,
           working: p.working || '',
           workingDiagram: solutionDiagram(p),
           diagram: p.diagram || '',
-          yourAnswer: answers[String(p.problemNumber)] || null,
-          scratch: scratch[String(p.problemNumber)] || null,
+          yourAnswer: answers[String(p.originalNumber)] || null,
+          scratch: scratch[String(p.originalNumber)] || null,
         })),
       });
     })
@@ -2186,26 +2193,28 @@ async function main() {
   // configures a link for a test (or the bundle), its Buy button reports
   // that payment setup is coming soon — never a fake charge and never a
   // fake "purchased" state.
-  function publicMockProblems(mockProblems) {
-    return mockProblems.map((p) => ({
-      id: p.problemNumber,
-      number: p.problemNumber,
+  function publicMockProblems(mockProblems, orderJson) {
+    return randomization.orderedProblems(mockProblems, orderJson).map((p) => ({
+      id: p.originalNumber,
+      number: p.displayNumber,
+      originalNumber: p.originalNumber,
       prompt: p.prompt,
-      options: JSON.parse(p.optionsJson),
+      options: p.options,
       diagram: p.diagram || '',
       topic: p.topic || '',
       hint: p.hint || '',
     }));
   }
 
-  function buildMockReview(mockProblems, answers, scratch) {
+  function buildMockReview(mockProblems, answers, scratch, orderJson) {
     const scratchByProblem = scratch || {};
-    return mockProblems.map((p) => {
-      const yourAnswer = answers[String(p.problemNumber)] || null;
+    return randomization.orderedProblems(mockProblems, orderJson).map((p) => {
+      const yourAnswer = answers[String(p.originalNumber)] || null;
       return {
-        number: p.problemNumber,
+        number: p.displayNumber,
+        originalNumber: p.originalNumber,
         prompt: p.prompt,
-        options: JSON.parse(p.optionsJson),
+        options: p.options,
         yourAnswer,
         correctAnswer: p.correctAnswer,
         working: p.working || '',
@@ -2216,7 +2225,7 @@ async function main() {
         correct: yourAnswer === p.correctAnswer,
         // The student's own scratch work for this question, saved
         // during the test (Dec 9, 2026, family review item A).
-        scratch: scratchByProblem[String(p.problemNumber)] || null,
+        scratch: scratchByProblem[String(p.originalNumber)] || null,
       };
     });
   }
@@ -2255,7 +2264,7 @@ async function main() {
       timingMode: mockTimingMode(sess),
       timed: mockTimingMode(sess) === 'timed',
       timeLimitSeconds: mockTimingMode(sess) === 'timed' ? TEST_SECONDS : null,
-      review: buildMockReview(mockProblems, answers, scratch),
+      review: buildMockReview(mockProblems, answers, scratch, sess.order_json),
       // The detailed score report offer for this mock attempt, included
       // free with the mock test (null until submitted; see
       // reportOfferForMock).
@@ -2638,6 +2647,7 @@ async function main() {
         const endsAt = requestedTimingMode === 'untimed'
           ? new Date(now.getTime() + 10 * 365 * 24 * 60 * 60 * 1000)
           : new Date(now.getTime() + TEST_SECONDS * 1000);
+        const orderProblems = await db.getMockProblems(id, sessionVersion);
         sess = await db.createMockSession(
           req.user.id,
           req.user.username,
@@ -2645,7 +2655,8 @@ async function main() {
           now.toISOString(),
           endsAt.toISOString(),
           sessionVersion,
-          requestedTimingMode
+          requestedTimingMode,
+          JSON.stringify(randomization.makeOrder(orderProblems))
         );
       }
       const problems = await db.getMockProblems(id, sess.version);
@@ -2661,7 +2672,7 @@ async function main() {
         versionLabel: db.versionLabel(sess.version),
         title: test.title,
         sessionId: sess.id,
-        problems: publicMockProblems(problems),
+        problems: publicMockProblems(problems, sess.order_json),
         startedAt: sess.started_at,
         endsAt: timingMode === 'timed' ? sess.ends_at : null,
         remainingSeconds,
@@ -2791,10 +2802,11 @@ async function main() {
           elapsedSeconds: sess.elapsed_seconds,
           timingMode: mockTimingMode(sess),
         },
-        problems: problems.map((p) => ({
-          number: p.problemNumber,
+        problems: randomization.orderedProblems(problems, sess.order_json).map((p) => ({
+          number: p.displayNumber,
+          originalNumber: p.originalNumber,
           prompt: p.prompt,
-          options: JSON.parse(p.optionsJson),
+          options: p.options,
           correctAnswer: p.correctAnswer,
           working: p.working || '',
           workingDiagram: solutionDiagram(p),
@@ -2802,10 +2814,10 @@ async function main() {
           topic: p.topic || '',
           hint: p.hint || '',
           // answers_json stores the option text the student chose.
-          yourAnswer: answers[String(p.problemNumber)] || null,
+          yourAnswer: answers[String(p.originalNumber)] || null,
           // The student's own scratch work for this question, saved
           // during the test (Dec 9, 2026, family review item A).
-          scratch: scratch[String(p.problemNumber)] || null,
+          scratch: scratch[String(p.originalNumber)] || null,
         })),
       });
     })

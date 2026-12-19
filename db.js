@@ -164,6 +164,7 @@ const SCHEMA = [
     blank_count INTEGER NOT NULL DEFAULT 0,
     answered_count INTEGER NOT NULL DEFAULT 0,
     problem_timing_json TEXT NOT NULL DEFAULT '{}',
+    order_json TEXT NOT NULL DEFAULT '{}',
     start_ip_hash TEXT NOT NULL DEFAULT '',
     submit_ip_hash TEXT NOT NULL DEFAULT '',
     scratch_deadline_at TEXT,
@@ -337,6 +338,7 @@ const SCHEMA = [
     blank_count INTEGER NOT NULL DEFAULT 0,
     answered_count INTEGER NOT NULL DEFAULT 0,
     problem_timing_json TEXT NOT NULL DEFAULT '{}',
+    order_json TEXT NOT NULL DEFAULT '{}',
     elapsed_seconds INTEGER,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   )`,
@@ -1340,14 +1342,14 @@ async function ensureReady() {
       ['test_sessions', [
         ['correct_count', 'INTEGER NOT NULL DEFAULT 0'], ['wrong_count', 'INTEGER NOT NULL DEFAULT 0'],
         ['blank_count', 'INTEGER NOT NULL DEFAULT 0'], ['answered_count', 'INTEGER NOT NULL DEFAULT 0'],
-        ['problem_timing_json', "TEXT NOT NULL DEFAULT '{}'"], ['start_ip_hash', "TEXT NOT NULL DEFAULT ''"],
+        ['problem_timing_json', "TEXT NOT NULL DEFAULT '{}'"], ['order_json', "TEXT NOT NULL DEFAULT '{}'"], ['start_ip_hash', "TEXT NOT NULL DEFAULT ''"],
         ['submit_ip_hash', "TEXT NOT NULL DEFAULT ''"], ['scratch_deadline_at', 'TEXT'],
         ['scratch_review_status', "TEXT NOT NULL DEFAULT 'none'"], ['scratch_review_note', "TEXT NOT NULL DEFAULT ''"],
       ]],
       ['mock_sessions', [
         ['correct_count', 'INTEGER NOT NULL DEFAULT 0'], ['wrong_count', 'INTEGER NOT NULL DEFAULT 0'],
         ['blank_count', 'INTEGER NOT NULL DEFAULT 0'], ['answered_count', 'INTEGER NOT NULL DEFAULT 0'],
-        ['problem_timing_json', "TEXT NOT NULL DEFAULT '{}'"],
+        ['problem_timing_json', "TEXT NOT NULL DEFAULT '{}'"], ['order_json', "TEXT NOT NULL DEFAULT '{}'"],
         ['timing_mode', "TEXT NOT NULL DEFAULT 'timed'"],
       ]],
     ]) {
@@ -1769,10 +1771,10 @@ async function deleteProblem(division, problemNumber) {
 async function findSessionBySignup(signupId) {
   return (await getOne('SELECT * FROM test_sessions WHERE signup_id = ?', [signupId])) || null;
 }
-async function createTestSession(signupId, startedAt, endsAt, startIpHash) {
+async function createTestSession(signupId, startedAt, endsAt, startIpHash, orderJson) {
   const info = await run(
-    'INSERT INTO test_sessions (signup_id, started_at, ends_at, start_ip_hash) VALUES (?, ?, ?, ?)',
-    [signupId, startedAt, endsAt, startIpHash || '']
+    'INSERT INTO test_sessions (signup_id, started_at, ends_at, start_ip_hash, order_json) VALUES (?, ?, ?, ?, ?)',
+    [signupId, startedAt, endsAt, startIpHash || '', orderJson || '{}']
   );
   return getOne('SELECT * FROM test_sessions WHERE id = ?', [Number(info.lastInsertRowid)]);
 }
@@ -2072,6 +2074,22 @@ async function applySpecialD1WorkingSteps20261218(updates) {
       sql: 'INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)',
       args: [SPECIAL_D1_WORKING_STEPS_20261218_KEY, 'applied'],
     },
+  ]);
+  return true;
+}
+// One-time Dec 18, 2026 SPECIAL hint rewrite: hint column only, all 30 rows.
+const SPECIAL_HINTS_20261218_KEY = 'special_hints_2026_12_18';
+async function applySpecialHints20261218(updates) {
+  if (await getSetting(SPECIAL_HINTS_20261218_KEY)) return false;
+  const rows = updates || [];
+  if (rows.length !== 30 || rows.some((r) => !r.hint)) return false;
+  for (const r of rows) {
+    const existing = await getOne('SELECT mock_test_id FROM mock_problems WHERE version = ? AND mock_test_id = ? AND problem_number = ?', [SPECIAL_MOCK_VERSION, r.mockTestId, r.problemNumber]);
+    if (!existing) return false;
+  }
+  await batch([
+    ...rows.map((r) => ({ sql: 'UPDATE mock_problems SET hint = ? WHERE version = ? AND mock_test_id = ? AND problem_number = ?', args: [r.hint, SPECIAL_MOCK_VERSION, r.mockTestId, r.problemNumber] })),
+    { sql: 'INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)', args: [SPECIAL_HINTS_20261218_KEY, 'applied'] },
   ]);
   return true;
 }
@@ -2483,12 +2501,12 @@ async function findMockSession(username, mockTestId, onlyInProgress) {
 async function findMockSessionById(id) {
   return (await getOne('SELECT * FROM mock_sessions WHERE id = ?', [id])) || null;
 }
-async function createMockSession(signupId, username, mockTestId, startedAt, endsAt, version, timingMode) {
+async function createMockSession(signupId, username, mockTestId, startedAt, endsAt, version, timingMode, orderJson) {
   const v = version || getCurrentMockVersion();
   const mode = timingMode === 'untimed' ? 'untimed' : 'timed';
   const info = await run(
-    'INSERT INTO mock_sessions (signup_id, username, mock_test_id, version, started_at, ends_at, timing_mode) VALUES (?, ?, ?, ?, ?, ?, ?)',
-    [signupId || null, username, mockTestId, v, startedAt, endsAt, mode]
+    'INSERT INTO mock_sessions (signup_id, username, mock_test_id, version, started_at, ends_at, timing_mode, order_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+    [signupId || null, username, mockTestId, v, startedAt, endsAt, mode, orderJson || '{}']
   );
   return findMockSessionById(Number(info.lastInsertRowid));
 }
@@ -3196,6 +3214,7 @@ module.exports = {
   applySpecialCorrection20261217,
   applySpecialDiagramWorking20261218,
   applySpecialD1WorkingSteps20261218,
+  applySpecialHints20261218,
   grantSpecialMock,
   GRANT_CURRENT_MOCK_VERSION_TO_ALL_OWNERS,
   versionLabel,
