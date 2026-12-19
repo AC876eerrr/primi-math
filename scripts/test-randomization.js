@@ -14,7 +14,7 @@ const css=fs.readFileSync(path.join(root,'public/styles.css'),'utf8');
 assert.ok(css.includes('.test-timer-block{text-align:right;order:3;margin-left:auto}'),'timer right side sticky panel');
 assert.ok(css.includes('.test-topbar{\n  position:sticky'),'sticky panel');
 const portal=fs.readFileSync(path.join(root,'public/portal.html'),'utf8');
-assert.ok(portal.includes('/app.js?v=20261219-holiday1'),'cache bust');
+assert.ok(portal.includes('/app.js?v=20261219-holiday2'),'cache bust');
 async function waitFor(url){for(let i=0;i<80;i++){try{const r=await fetch(url);if(r.ok)return;}catch(_){} await new Promise(r=>setTimeout(r,250));}throw new Error('no server');}
 function jar(){const m=new Map();return{async fetch(url,o={}){const h={...(o.headers||{})};if(m.size)h.cookie=[...m].map(([k,v])=>k+'='+v).join('; ');const r=await fetch(url,{...o,headers:h,redirect:'manual'});for(const line of (r.headers.getSetCookie?r.headers.getSetCookie():[])){const pair=line.split(';')[0],eq=pair.indexOf('=');if(eq>0)m.set(pair.slice(0,eq),pair.slice(eq+1));}return r;}};}
 (async()=>{
