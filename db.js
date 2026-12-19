@@ -1472,29 +1472,47 @@ async function ensureReady() {
       byte_size INTEGER NOT NULL, data_base64 TEXT NOT NULL,
       uploaded_at TEXT NOT NULL DEFAULT (datetime('now')))`);
     await client.execute('CREATE INDEX IF NOT EXISTS idx_scratch_uploads_session ON scratch_uploads(session_id)');
-    // --- Dec 19, 2026 migration: block scoring recompute ---
-    // Anderson changed scoring to correct +5 (Q1-5), +10 (Q6-10),
-    // +15 (Q11-15), blank +1, wrong -5, maximum 150. Stored scores
-    // from the old system are recomputed once from the stored answers
-    // against the stored correct answers, for contest and mock
-    // sessions (SPECIAL included, it lives in mock_sessions). Rows
-    // whose problem set is missing from the database are left alone
-    // and counted in the log. Old values are backed up first.
+    // --- Dec 19, 2026 migrations: scoring recomputes ---
+    // First Anderson changed scoring to correct +5 (Q1-5), +10
+    // (Q6-10), +15 (Q11-15), blank +1, maximum 150. Then he scaled
+    // the wrong penalty by block: -2.5 (Q1-5), -5 (Q6-10), and
+    // -7.5 (Q11-15). Each step recomputes stored scores once from
+    // the stored answers against the stored correct answers, for
+    // contest and mock sessions (SPECIAL included, it lives in
+    // mock_sessions). Rows whose problem set is missing from the
+    // database are left alone and counted in the log. Current
+    // values are backed up first, with a separate backup table and
+    // marker per step. A failure leaves that marker unset, and the
+    // INSERT OR IGNORE backup plus recompute-from-answers makes a
+    // retry safe.
     try {
-      const scoringMarker = await client.execute(
-        "SELECT value FROM settings WHERE key = 'scoring_blocks_20261219'"
-      );
+      const scoring = require('./lib/scoring');
+      for (const migration of [
+        {
+          key: 'scoring_blocks_20261219',
+          backupTable: 'scores_backup_before_blocks_20261219',
+          label: 'Block scoring',
+        },
+        {
+          key: 'scoring_scaled_wrong_20261219',
+          backupTable: 'scores_backup_before_scaled_wrong_20261219',
+          label: 'Scaled wrong scoring',
+        },
+      ]) {
+      const scoringMarker = await client.execute({
+        sql: 'SELECT value FROM settings WHERE key = ?',
+        args: [migration.key],
+      });
       if (!scoringMarker.rows.length) {
-        const scoring = require('./lib/scoring');
-        await client.execute(`CREATE TABLE IF NOT EXISTS scores_backup_before_blocks_20261219 (
+        await client.execute(`CREATE TABLE IF NOT EXISTS ${migration.backupTable} (
           kind TEXT NOT NULL, session_id INTEGER NOT NULL, score REAL,
           correct_count INTEGER, wrong_count INTEGER, blank_count INTEGER,
           answered_count INTEGER, PRIMARY KEY (kind, session_id))`);
-        await client.execute(`INSERT OR IGNORE INTO scores_backup_before_blocks_20261219
+        await client.execute(`INSERT OR IGNORE INTO ${migration.backupTable}
           (kind, session_id, score, correct_count, wrong_count, blank_count, answered_count)
           SELECT 'contest', id, score, correct_count, wrong_count, blank_count, answered_count
           FROM test_sessions WHERE submitted_at IS NOT NULL`);
-        await client.execute(`INSERT OR IGNORE INTO scores_backup_before_blocks_20261219
+        await client.execute(`INSERT OR IGNORE INTO ${migration.backupTable}
           (kind, session_id, score, correct_count, wrong_count, blank_count, answered_count)
           SELECT 'mock', id, score, correct_count, wrong_count, blank_count, answered_count
           FROM mock_sessions WHERE submitted_at IS NOT NULL`);
@@ -1550,13 +1568,14 @@ async function ensureReady() {
           recomputed++;
         }
         await client.execute({
-          sql: "INSERT OR IGNORE INTO settings (key, value) VALUES ('scoring_blocks_20261219', ?)",
-          args: [new Date().toISOString()],
+          sql: 'INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)',
+          args: [migration.key, new Date().toISOString()],
         });
-        console.log(`Block scoring migration: recomputed ${recomputed} stored scores, skipped ${skipped} without a full problem set.`);
+        console.log(`${migration.label} migration: recomputed ${recomputed} stored scores, skipped ${skipped} without a full problem set.`);
+      }
       }
     } catch (e) {
-      console.error('Block scoring migration skipped (site still boots):', e.message);
+      console.error('Scoring migration skipped (site still boots):', e.message);
     }
     ready = true;
     console.log(`Database ready — ${backendLabel}`);

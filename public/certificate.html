@@ -253,6 +253,11 @@ function esc(s) {
   }[c]));
 }
 
+function formatPoints(score) {
+  const n = Number(score);
+  return Number.isFinite(n) ? String(parseFloat(n.toFixed(2))) : '0';
+}
+
 function fmtLong(dateStr) {
   if (!dateStr) return '';
   const parts = String(dateStr).split('-').map(Number);
@@ -314,7 +319,7 @@ function render(data) {
     : 'for participating in the Primi Math triannual mathematics competition.';
   document.getElementById('cert-details').innerHTML =
     divLabel + ' (' + esc(gradesText) + ') &nbsp;·&nbsp; ' + esc(fmtLong(data.contestDate))
-    + ' &nbsp;·&nbsp; Score <strong>' + esc(data.score) + ' / ' + esc(data.total || 150) + '</strong>';
+    + ' &nbsp;·&nbsp; Score <strong>' + esc(formatPoints(data.score)) + ' / ' + esc(data.total || 150) + '</strong>';
   const extra = document.getElementById('top3-extra');
   const flourish = document.getElementById('top3-flourish');
   if (isTop3) {
