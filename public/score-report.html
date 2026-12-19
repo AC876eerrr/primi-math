@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8"/>
-<script src="/theme-init.js?v=20261219-scoring1"></script>
+<script src="/theme-init.js?v=20261219-scoring2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <title>Detailed Score Report | Primi Math</title>
@@ -178,7 +178,7 @@ html[data-theme="light"]:is([data-holiday="christmas"],[data-holiday="winter-ble
 <div class="wrap" id="wrap">
   <div class="state" id="state"><h2>Loading your report…</h2><p>Generating the analysis from your submitted answers.</p></div>
 </div>
-<script src="/app.js?v=20261219-scoring1"></script>
+<script src="/app.js?v=20261219-scoring2"></script>
 <script>
 (function () {
   var params = new URLSearchParams(window.location.search);
@@ -189,6 +189,10 @@ html[data-theme="light"]:is([data-holiday="christmas"],[data-holiday="winter-ble
     return String(s == null ? '' : s).replace(/[&<>\"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
+  }
+  function formatPoints(score) {
+    var n = Number(score);
+    return isFinite(n) ? String(parseFloat(n.toFixed(2))) : '0';
   }
   function fmtMMSS(s) {
     s = Math.max(0, Math.round(s || 0));
@@ -259,7 +263,7 @@ html[data-theme="light"]:is([data-holiday="christmas"],[data-holiday="winter-ble
     html += '<div class="report-bar"><div><b>Primi Math</b> &nbsp;·&nbsp; <span>Detailed Score Report</span></div><span class="pill">' + pillText + '</span></div>';
     html += '<section class="hero"><div class="hero-top"><div>'
       + '<div class="eyebrow">' + esc(d.testLabel) + ' · ' + esc(d.divisionLabel || d.division) + '</div>'
-      + '<h1>' + esc(firstName) + '<br><i>scored ' + d.score + ' out of ' + d.total + '.</i></h1>'
+      + '<h1>' + esc(firstName) + '<br><i>scored ' + formatPoints(d.score) + ' out of ' + d.total + '.</i></h1>'
       + '<p class="sub">' + esc(d.verdict) + '</p>'
       + '<div class="meta">'
       + '<span class="chip">' + esc(d.studentName) + (d.grade ? ' · Grade ' + d.grade : '') + '</span>'
@@ -267,16 +271,16 @@ html[data-theme="light"]:is([data-holiday="christmas"],[data-holiday="winter-ble
       + '<span class="chip">' + (d.totalQuestions || 15) + ' problems · ' + (d.timingMode === 'untimed' ? 'Untimed practice' : '30 minutes') + '</span>'
       + '<span class="chip">' + esc(d.divisionLabel || d.division) + '</span>'
       + '</div></div>'
-      + '<div class="score-ring" aria-label="Score ' + d.score + ' out of ' + d.total + ', ' + pct + ' percent">'
+      + '<div class="score-ring" aria-label="Score ' + formatPoints(d.score) + ' out of ' + d.total + ', ' + pct + ' percent">'
       + '<svg width="168" height="168" viewBox="0 0 168 168"><circle cx="84" cy="84" r="72" fill="none" stroke="var(--line)" stroke-width="12"/>'
       + '<circle cx="84" cy="84" r="72" fill="none" style="stroke:var(--teal)" stroke-width="12" stroke-linecap="round" stroke-dasharray="452" stroke-dashoffset="' + ringOffset + '"/></svg>'
-      + '<div class="score-center"><strong>' + d.score + '/' + d.total + '</strong><small>' + pct + '% of points</small></div>'
+      + '<div class="score-center"><strong>' + formatPoints(d.score) + '/' + d.total + '</strong><small>' + pct + '% of points</small></div>'
       + '</div></div>'
       + '<div class="stats">'
       + '<div class="stat"><label>Correct</label><b>' + d.correctCount + ' / ' + d.total + '</b><p>' + d.answeredCount + ' answered</p></div>'
-      + '<div class="stat"><label>Wrong / Blank</label><b>' + d.wrongCount + ' / ' + d.blankCount + '</b><p>Wrong -5, blank +1</p></div>'
+      + '<div class="stat"><label>Wrong / Blank</label><b>' + d.wrongCount + ' / ' + d.blankCount + '</b><p>Wrong -2.5 / -5 / -7.5 by block, blank +1</p></div>'
       + '<div class="stat"><label>Time Used</label><b>' + fmtMMSS(d.elapsedSeconds) + '</b><p>' + (d.timingMode === 'untimed' ? 'untimed, elapsed time' : 'of 30:00') + '</p></div>'
-      + '<div class="stat"><label>Points</label><b>' + d.score + ' / ' + d.total + '</b><p>' + d.percent + '% of available points</p></div>'
+      + '<div class="stat"><label>Points</label><b>' + formatPoints(d.score) + ' / ' + d.total + '</b><p>' + d.percent + '% of available points</p></div>'
       + '</div>'
       + '<div class="verdict"><b>Diagnosis:</b> ' + esc(d.verdict) + '</div>'
       + '</section>';
@@ -315,7 +319,7 @@ html[data-theme="light"]:is([data-holiday="christmas"],[data-holiday="winter-ble
     // Topic breakdown
     html += '<section class="card section"><div class="section-head"><div><h2>Topic-by-topic breakdown</h2><p>Score in each topic. Tap any topic for the detail behind the bar.</p></div></div><div id="topics">';
     d.topics.forEach(function (t, i) {
-      html += '<div class="topic' + (i === 0 ? ' open' : '') + '"><div class="topic-head"><b>' + esc(t.name) + '</b><span class="topic-score">' + t.correct + ' / ' + t.total + ' correct · ' + (t.points != null ? t.points + ' / ' + t.possiblePoints + ' points · ' : '') + t.percent + '%</span></div>'
+      html += '<div class="topic' + (i === 0 ? ' open' : '') + '"><div class="topic-head"><b>' + esc(t.name) + '</b><span class="topic-score">' + t.correct + ' / ' + t.total + ' correct · ' + (t.points != null ? formatPoints(t.points) + ' / ' + t.possiblePoints + ' points · ' : '') + t.percent + '%</span></div>'
         + '<div class="bar-track"><div class="bar-fill" data-w="' + t.percent + '" style="background:' + esc(t.color) + ';width:' + t.percent + '%"></div>'
         + '</div><div class="bar-meta"><span>' + esc(firstName) + ': ' + t.percent + '%</span></div>'
         + '<div class="topic-detail">' + esc(t.detail) + ' Questions: ' + t.numbers.map(function (n) { return 'Q' + n; }).join(', ') + '.</div></div>';

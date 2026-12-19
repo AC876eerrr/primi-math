@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<script src="/theme-init.js?v=20261219-scoring1"></script>
+<script src="/theme-init.js?v=20261219-scoring2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Primi Math Testing Portal</title>
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261219-scoring1">
+<link rel="stylesheet" href="/styles.css?v=20261219-scoring2">
 <!-- KaTeX 0.16.11, jsDelivr only. Renders $...$ LaTeX, including
      \sqrt{...} with the radical bar over the whole radicand, the
      same setup as the sample problems. Source stays visible if the
@@ -292,7 +292,7 @@
                 <button type="button" class="btn block" id="submit-test-btn">Submit test</button>
                 <p class="muted small" style="text-align:center;margin-top:14px">© 2026 Primi Math™. All rights reserved.</p>
                 <div class="confirm-box hidden" id="submit-confirm">
-                  <p><strong>Submit your test now?</strong> You cannot change answers after submitting. Blank questions earn +1 point each, wrong answers earn -5 points, and correct answers earn +5, +10, or +15 points by question block, for a maximum of 150. Ties are broken by time, so the student who finished faster ranks higher. Prize contenders will have 15 minutes after submitting to upload their scratch paper, so keep your paper ready.</p>
+                  <p><strong>Submit your test now?</strong> You cannot change answers after submitting. Blank questions earn +1 point each, wrong answers earn -2.5, -5, or -7.5 points by question block, and correct answers earn +5, +10, or +15 points by question block, for a maximum of 150. Ties are broken by time, so the student who finished faster ranks higher. Prize contenders will have 15 minutes after submitting to upload their scratch paper, so keep your paper ready.</p>
                   <div class="confirm-actions">
                     <button type="button" class="btn" id="confirm-submit-btn">Yes, submit my test</button>
                     <button type="button" class="btn ghost" id="cancel-submit-btn">Keep working</button>
@@ -363,7 +363,7 @@
             <!-- Mock test -->
             <div id="portal-mock-test" class="hidden">
               <div class="test-watermark" id="mock-watermark" aria-hidden="true"></div>
-              <div class="notice lime" id="mock-mode-notice"><strong>Practice mode.</strong> No prizes, but scoring matches the contest: correct +5 points on questions 1 to 5, +10 on questions 6 to 10, +15 on questions 11 to 15, blank +1 point, wrong -5 points, maximum 150. The mock opens in full screen when your browser allows it, the timer stays pinned at the top, and exiting full screen shows a warning. Your score and the correct answers are shown when you submit.</div>
+              <div class="notice lime" id="mock-mode-notice"><strong>Practice mode.</strong> No prizes, but scoring matches the contest: correct +5 points on questions 1 to 5, +10 on questions 6 to 10, +15 on questions 11 to 15, blank +1 point, wrong -2.5 points on questions 1 to 5, -5 points on questions 6 to 10, and -7.5 points on questions 11 to 15, maximum 150. The mock opens in full screen when your browser allows it, the timer stays pinned at the top, and exiting full screen shows a warning. Your score and the correct answers are shown when you submit.</div>
               <div class="fullscreen-warning hidden" id="mock-fullscreen-warning" role="alertdialog" aria-labelledby="mock-fullscreen-warning-title" aria-describedby="mock-fullscreen-warning-text">
                 <div class="fullscreen-warning-card">
                   <h3 id="mock-fullscreen-warning-title">Warning: you exited full screen</h3>
@@ -423,7 +423,7 @@
                 <button type="button" class="btn block" id="mock-submit-test-btn">Submit mock test</button>
                 <p class="muted small" style="text-align:center;margin-top:14px">© 2026 Primi Math™. All rights reserved.</p>
                 <div class="confirm-box hidden" id="mock-submit-confirm">
-                  <p><strong>Submit your mock test now?</strong> You cannot change answers after submitting. Blank questions earn +1 point each, wrong answers earn -5 points, and correct answers earn +5, +10, or +15 points by question block, for a maximum of 150. Your score and the correct answers will be shown right away.</p>
+                  <p><strong>Submit your mock test now?</strong> You cannot change answers after submitting. Blank questions earn +1 point each, wrong answers earn -2.5, -5, or -7.5 points by question block, and correct answers earn +5, +10, or +15 points by question block, for a maximum of 150. Your score and the correct answers will be shown right away.</p>
                   <div class="confirm-actions">
                     <button type="button" class="btn" id="mock-confirm-submit-btn">Yes, submit my test</button>
                     <button type="button" class="btn ghost" id="mock-cancel-submit-btn">Keep working</button>
@@ -467,6 +467,6 @@
   </footer>
 
 <script src="/password-toggle.js"></script>
-<script src="/app.js?v=20261219-scoring1"></script>
+<script src="/app.js?v=20261219-scoring2"></script>
 </body>
 </html>

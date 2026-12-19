@@ -525,7 +525,7 @@ function choiceLabel(index) {
 
 function formatPoints(score) {
   const n = Number(score);
-  return String(isFinite(n) ? n : 0);
+  return isFinite(n) ? String(parseFloat(n.toFixed(2))) : '0';
 }
 
 function resultCounts(result) {
@@ -569,25 +569,27 @@ function scoreStrategyHtml() {
     + '<div class="score-strategy-point"><strong>+10</strong>Correct Q6-10</div>'
     + '<div class="score-strategy-point"><strong>+15</strong>Correct Q11-15</div>'
     + '<div class="score-strategy-point"><strong>+1</strong>Blank</div>'
-    + '<div class="score-strategy-point"><strong>-5</strong>Wrong</div>'
+    + '<div class="score-strategy-point"><strong>-2.5</strong>Wrong Q1-5</div>'
+    + '<div class="score-strategy-point"><strong>-5</strong>Wrong Q6-10</div>'
+    + '<div class="score-strategy-point"><strong>-7.5</strong>Wrong Q11-15</div>'
     + '</div>'
     + '<p><strong>Ties are broken by time. If scores are tied, the student who finished faster ranks higher.</strong> An exact tie on score and time shares the place.</p>'
-    + '<p>A pure random guess among all 5 choices has expected value <strong>-3</strong> on questions 1 to 5, '
-    + '<strong>-2</strong> on questions 6 to 10, and <strong>-1</strong> on questions 11 to 15. '
+    + '<p>A pure random guess among all 5 choices has expected value <strong>-1</strong> on questions 1 to 5, '
+    + '<strong>-2</strong> on questions 6 to 10, and <strong>-3</strong> on questions 11 to 15. '
     + 'Leaving a question blank earns <strong>+1</strong> for sure, so blank beats a random guess in every block.</p>'
     + '<p>Answering beats blank in expected value only when your chance of being correct is above '
-    + '<strong>60%</strong> on questions 1 to 5, above <strong>40%</strong> on questions 6 to 10, '
-    + 'and above <strong>30%</strong> on questions 11 to 15. Eliminating choices helps more in the later blocks:</p>'
+    + 'about <strong>47%</strong> on questions 1 to 5, above <strong>40%</strong> on questions 6 to 10, '
+    + 'and above about <strong>38%</strong> on questions 11 to 15. Eliminating choices changes the math:</p>'
     + '<div class="score-table-wrap"><table class="score-table"><thead><tr>'
     + '<th>Choices left</th><th>Q1-5 guess</th><th>Q6-10 guess</th><th>Q11-15 guess</th><th>Best choice</th>'
     + '</tr></thead><tbody>'
-    + '<tr><td>5</td><td>-3</td><td>-2</td><td>-1</td><td>Leave blank (+1)</td></tr>'
-    + '<tr><td>4</td><td>-2.5</td><td>-1.25</td><td>0</td><td>Leave blank (+1)</td></tr>'
-    + '<tr><td>3</td><td>about -1.67</td><td>0</td><td>about +1.67</td><td>Answer only Q11-15</td></tr>'
-    + '<tr><td>2</td><td>0</td><td>+2.5</td><td>+5</td><td>Answer Q6-15, blank Q1-5</td></tr>'
+    + '<tr><td>5</td><td>-1</td><td>-2</td><td>-3</td><td>Leave blank (+1)</td></tr>'
+    + '<tr><td>4</td><td>about -0.63</td><td>-1.25</td><td>about -1.88</td><td>Leave blank (+1)</td></tr>'
+    + '<tr><td>3</td><td>0</td><td>0</td><td>0</td><td>Leave blank (+1)</td></tr>'
+    + '<tr><td>2</td><td>+1.25</td><td>+2.5</td><td>+3.75</td><td>Answer it</td></tr>'
     + '<tr><td>1</td><td>+5</td><td>+10</td><td>+15</td><td>Answer it</td></tr>'
     + '</tbody></table></div>'
-    + '<p>Use <strong>Clear Selection (Leave Blank)</strong> to remove an answer and take the +1 blank point instead of risking -5.</p>';
+    + '<p>Use <strong>Clear Selection (Leave Blank)</strong> to remove an answer and take the +1 blank point instead of risking -2.5, -5, or -7.5 by question block.</p>';
 }
 
 function renderScoreStrategy() {
@@ -4014,8 +4016,8 @@ function beginMockTest(data, opts) {
   const modeNotice = $('#mock-mode-notice');
   if (modeNotice) {
     modeNotice.innerHTML = timingMode === 'untimed'
-      ? '<strong>Untimed practice.</strong> No prizes and no countdown. Scoring matches the contest: correct +5 points on questions 1 to 5, +10 on questions 6 to 10, +15 on questions 11 to 15, blank +1 point, wrong -5 points, maximum 150. Elapsed time counts up and stays pinned at the top. Full screen is optional. Your score and the correct answers are shown when you submit.'
-      : '<strong>Timed practice: 30 minutes.</strong> No prizes, but scoring matches the contest: correct +5 points on questions 1 to 5, +10 on questions 6 to 10, +15 on questions 11 to 15, blank +1 point, wrong -5 points, maximum 150. The mock opens in full screen when your browser allows it, the countdown stays pinned at the top, and exiting full screen shows a warning. Your score and the correct answers are shown when you submit.';
+      ? '<strong>Untimed practice.</strong> No prizes and no countdown. Scoring matches the contest: correct +5 points on questions 1 to 5, +10 on questions 6 to 10, +15 on questions 11 to 15, blank +1 point, wrong -2.5 points on questions 1 to 5, -5 points on questions 6 to 10, and -7.5 points on questions 11 to 15, maximum 150. Elapsed time counts up and stays pinned at the top. Full screen is optional. Your score and the correct answers are shown when you submit.'
+      : '<strong>Timed practice: 30 minutes.</strong> No prizes, but scoring matches the contest: correct +5 points on questions 1 to 5, +10 on questions 6 to 10, +15 on questions 11 to 15, blank +1 point, wrong -2.5 points on questions 1 to 5, -5 points on questions 6 to 10, and -7.5 points on questions 11 to 15, maximum 150. The mock opens in full screen when your browser allows it, the countdown stays pinned at the top, and exiting full screen shows a warning. Your score and the correct answers are shown when you submit.';
   }
   if (timingMode === 'untimed' && fullscreenElementNow()) exitTestFullscreen();
   activateTestFullscreen('mock', { optional: timingMode === 'untimed' });
