@@ -54,7 +54,7 @@ Official Solutions
 Division 1 (grades 4 to 6) and Division 2 (grades 7 to 8)
 
 15 problems. 30 minutes. 5 choices per problem.
-Correct: +1 point. Wrong: -0.50 points. Blank: +0.25 points. Maximum score: 15.
+Correct: +5 points on questions 1 to 5, +10 points on questions 6 to 10, +15 points on questions 11 to 15. Blank: +1 point. Wrong: -5 points. Maximum score: 150. Ties are broken by time. If scores are tied, the student who finished faster ranks higher. An exact tie on score and time shares the place.
 
 Two is the only even prime, that's why it's odd.
 
@@ -73,7 +73,7 @@ Cover layout:
 
 Include these short blocks:
 
-1. **How scoring worked.** Restate the scoring line from the cover. Add the guessing note: a random guess among 5 choices has an expected value of -0.20 points, blank earns +0.25 points, and answering beats blank in expected value only when the student is more than 50% confident in the chosen answer.
+1. **How scoring worked.** Restate the scoring line from the cover. Add the guessing note: a random guess among 5 choices has an expected value of -3 points on questions 1 to 5, -2 points on questions 6 to 10, and -1 point on questions 11 to 15, blank earns +1 point, and answering beats blank in expected value only above 60% confidence on questions 1 to 5, above 40% on questions 6 to 10, and above 30% on questions 11 to 15. Ties are broken by time: if scores are tied, the student who finished faster ranks higher.
 2. **How to review.** Try each problem again before reading the solution. Cover the answer pill. Read the trap note even when the answer was right.
 3. **Official results.** State that standings show only the top 3 in each division, prizes are final after review, and the Hardest Problem Breakdown is in the Journal with a link or short URL.
 
@@ -174,7 +174,7 @@ Contest day is Saturday. Publication day is the Friday after contest day.
 
 * [ ] Every answer in the key matches the verified contest answer.
 * [ ] Choice order matches the contest exactly for all 30 problems.
-* [ ] Scoring line reads: correct +1, wrong -0.50, blank +0.25, maximum 15.
+* [ ] Scoring line reads: correct +5 on questions 1 to 5, +10 on questions 6 to 10, +15 on questions 11 to 15, blank +1, wrong -5, maximum 150, ties broken by time.
 * [ ] No student names, usernames, student IDs, or scratch work images appear anywhere.
 * [ ] Percent correct figures come from final data, or the block is removed.
 * [ ] No em dashes or en dashes anywhere in the guide.

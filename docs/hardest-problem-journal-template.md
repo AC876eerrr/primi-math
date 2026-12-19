@@ -146,7 +146,7 @@ Contest day is Saturday. Publication day is the Friday after contest day.
 * [ ] No student names, usernames, student IDs, or scratch work appear anywhere.
 * [ ] The variant problem is new and its answer was verified by a fresh solve.
 * [ ] No em dashes or en dashes anywhere in the article.
-* [ ] Scoring, if mentioned, reads: correct +1, wrong -0.50, blank +0.25, maximum 15.
+* [ ] Scoring, if mentioned, reads: correct +5 on questions 1 to 5, +10 on questions 6 to 10, +15 on questions 11 to 15, blank +1, wrong -5, maximum 150, ties broken by time.
 * [ ] Next contest date and the 12:00 PM to 8:00 PM CT start window are correct.
 * [ ] Article reads correctly in light mode, dark mode, and at phone width.
 * [ ] The template file itself stays unpublished and out of the sitemap.
