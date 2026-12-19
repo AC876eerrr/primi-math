@@ -807,15 +807,19 @@ async function main() {
   // SPECIAL free mock test: one permanent version per division,
   // seeded INSERT ONLY from data/mock-tests/special/. It is never
   // refreshed, replaced, or deleted when the paid catalog rolls over.
-  // Sole exception: the one-time Dec 17, 2026 correction below fixes
-  // the two wrong keys in the first seed (D1 Q15 answer 9, D2 Q3
-  // answer 6), guarded by a settings marker so it can never run
-  // twice. After that, SPECIAL is frozen insert-only again.
+  // Sole exceptions, each guarded by a settings marker so it can
+  // never run twice: the one-time Dec 17, 2026 correction below
+  // fixes the two wrong keys in the first seed (D1 Q15 answer 9,
+  // D2 Q3 answer 6), and the one-time Dec 18, 2026 fix updates only
+  // working/diagram columns on the eight audited rows (D1 Q7;
+  // D2 Q2, Q5, Q6, Q8, Q11, Q14, Q15). After those, SPECIAL is
+  // frozen insert-only again.
   let specialSeeded = false;
   async function seedSpecialMockIfNeeded() {
     if (specialSeeded) return;
     try {
       const corrections = [];
+      const diagramWorkingUpdates = [];
       for (const division of ['division-1', 'division-2']) {
         const file = path.join(MOCK_DIR, 'special', division + '.json');
         if (!fs.existsSync(file)) continue;
@@ -829,10 +833,16 @@ async function main() {
           if ((id === 'd1-special' && Number(prob.problemNumber) === 15) || (id === 'd2-special' && Number(prob.problemNumber) === 3)) {
             corrections.push({ mockTestId: id, problemNumber: Number(prob.problemNumber), prompt: prob.prompt, options: prob.options, correctAnswer: prob.correctAnswer, working: prob.working, diagram: prob.diagram || '', hint: prob.hint || '', topic: prob.topic || '', workingDiagram: prob.workingDiagram || '' });
           }
+          if ((id === 'd1-special' && Number(prob.problemNumber) === 7) || (id === 'd2-special' && [2, 5, 6, 8, 11, 14, 15].includes(Number(prob.problemNumber)))) {
+            diagramWorkingUpdates.push({ mockTestId: id, problemNumber: Number(prob.problemNumber), working: prob.working, diagram: prob.diagram || '', workingDiagram: prob.workingDiagram || '' });
+          }
         }
       }
       if (await db.applySpecialCorrection20261217(corrections)) {
         console.log('SPECIAL one-time correction applied: D1 Q15 answer 9, D2 Q3 answer 6. SPECIAL is frozen again.');
+      }
+      if (await db.applySpecialDiagramWorking20261218(diagramWorkingUpdates)) {
+        console.log('SPECIAL one-time diagram/working fix applied (Dec 18, 2026): working and diagrams only on D1 Q7 and D2 Q2, Q5, Q6, Q8, Q11, Q14, Q15. SPECIAL is frozen again.');
       }
       specialSeeded = true;
     } catch (e) {
