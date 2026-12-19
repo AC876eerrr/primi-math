@@ -1,4 +1,4 @@
-// seed-potw-week-3.js — seed the week of Dec 21, 2026 Problem of the
+// seed-potw-week-3.js — seed the week of Jan 11, 2027 Problem of the
 // Week problems, one per division.
 //
 // Anderson's approved problems, chosen Dec 13, 2026 for Week 3.
@@ -12,7 +12,7 @@
 //
 // Rotation needs no code change: GET /api/potw looks up the Monday
 // week_start for today in America/Chicago, so these rows go live on
-// Monday Dec 21, 2026 and Week 2 (Dec 14) is untouched.
+// Monday Jan 11, 2027, after the Jan 4 launch week.
 //
 // This script seeds STAGING ONLY by default: it prints the two
 // problems and writes nothing unless you pass --yes, and it refuses
@@ -28,8 +28,8 @@
 // division)): re-running it changes nothing.
 const db = require('../db');
 
-// Week of Monday Dec 21, 2026.
-const WEEK_START = '2026-12-21';
+// Week of Monday Jan 11, 2027.
+const WEEK_START = '2027-01-11';
 
 // Division 1: The Product Grid. Anderson's problem (grades 4 to 6).
 // The grid is shown as a KaTeX array: row products on the right,

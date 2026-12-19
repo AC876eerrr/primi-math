@@ -2877,13 +2877,23 @@ async function main() {
     return view;
   }
 
-  // Test site only: if the current week has no POTW rows in the test
-  // database, fall back to the latest seeded week so Problem of the
-  // Week is never gone for a test guest (Anderson, Dec 18, 2026).
-  // Live always uses the real current week.
+  // Problem of the Week public launch (Anderson, Dec 19, 2026): the
+  // problem that was current on Dec 14, 2026 relaunches as the
+  // Monday Jan 4, 2027 launch week, and the seeded following weeks
+  // shift to Jan 11, Jan 18, and Jan 25. Live shows no problem
+  // before launch, so none of those problems repeat in December.
+  // The test site keeps the problem open by previewing the launch
+  // week early, and after launch falls back to the latest seeded
+  // week if the current week has no rows in the test database, so
+  // Problem of the Week is never gone for a test guest.
+  const POTW_LAUNCH_WEEK_START = schedule.POTW_LAUNCH_WEEK_START;
+  function potwHasLaunched(currentWeekStart) {
+    return TEST_SITE_MODE || currentWeekStart >= POTW_LAUNCH_WEEK_START;
+  }
   async function potwEffectiveWeekStart() {
     const weekStart = schedule.weekStart(schedule.today());
     if (!TEST_SITE_MODE) return weekStart;
+    if (weekStart < POTW_LAUNCH_WEEK_START) return POTW_LAUNCH_WEEK_START;
     const both = await Promise.all(['division-1', 'division-2'].map((d) => db.getPotwProblemForWeek(weekStart, d)));
     if (both.every(Boolean)) return weekStart;
     return (await db.getLatestPotwWeekStart(weekStart)) || weekStart;
@@ -2894,16 +2904,37 @@ async function main() {
     ah(async (req, res) => {
       const currentWeekStart = schedule.weekStart(schedule.today());
       const weekStart = await potwEffectiveWeekStart();
+      const started = potwHasLaunched(currentWeekStart);
       // Deadline stays the current week's close, so a test fallback
       // week never shows an answers-close date already in the past.
-      const deadline = chicagoMidnightIso(addDaysStr(currentWeekStart, 7));
+      // Before launch (and on the test preview) it is the launch
+      // week's close instead.
+      const deadlineWeekStart = started && weekStart <= currentWeekStart ? currentWeekStart : POTW_LAUNCH_WEEK_START;
+      const deadline = chicagoMidnightIso(addDaysStr(deadlineWeekStart, 7));
       let user = await currentUser(req);
       if (TEST_SITE_MODE && !user) user = await ensureTestGuest(req, req.session.testGuestDivision || 'division-2');
-      const out = { ok: true, weekStart, deadline, prompt: null, options: [], problems: [] };
+      const out = {
+        ok: true,
+        started,
+        launchWeekStart: POTW_LAUNCH_WEEK_START,
+        weekStart,
+        deadline,
+        prompt: null,
+        options: [],
+        problems: [],
+      };
       // Public sponsor credit for this week, shown signed in or out.
       // Only the display name is exposed, never the claim email.
-      const potwSponsor = await db.findPaidPotwSponsorClaim(weekStart);
+      // Nothing is credited as "this week" before the live launch.
+      const potwSponsor = started ? await db.findPaidPotwSponsorClaim(weekStart) : null;
       out.sponsorName = potwSponsor ? potwSponsor.display_name : '';
+      if (!started) {
+        if (user) {
+          out.totalXp = (await db.getUserPotwXp(user.username)).totalXp;
+          out.division = user.division || db.divisionForGrade(user.grade);
+        }
+        return res.json(out);
+      }
       if (TEST_SITE_MODE) {
         if (user) out.totalXp = (await db.getUserPotwXp(user.username)).totalXp;
         out.division = user ? (user.division || db.divisionForGrade(user.grade)) : '';
@@ -2938,6 +2969,10 @@ async function main() {
     '/api/potw/submit',
     requireLogin,
     ah(async (req, res) => {
+      const currentWeekStart = schedule.weekStart(schedule.today());
+      if (!potwHasLaunched(currentWeekStart)) {
+        return fail(res, 404, 'Problem of the Week starts Monday, January 4, 2027.');
+      }
       const weekStart = await potwEffectiveWeekStart();
       const division = req.user.division || db.divisionForGrade(req.user.grade);
       // The client sends the problem id it rendered; it must be this
@@ -3559,11 +3594,13 @@ async function main() {
   // ---------- sponsor the Problem of the Week ($50 per week) ----------
   // One sponsorship covers both divisions for one Monday week. The
   // public list shows the current week and the next seven Mondays
-  // with Available, Claim pending, or Sponsored by name. Problem
-  // text is never shown here, so sponsors cannot see a problem
-  // before its week. Claim flow mirrors sponsor a problem above.
+  // with Available, Claim pending, or Sponsored by name, starting
+  // no earlier than the Jan 4, 2027 launch week. Problem text is
+  // never shown here, so sponsors cannot see a problem before its
+  // week. Claim flow mirrors sponsor a problem above.
   function potwSponsorWeekStarts() {
-    const first = schedule.weekStart(schedule.today());
+    const current = schedule.weekStart(schedule.today());
+    const first = current < POTW_LAUNCH_WEEK_START ? POTW_LAUNCH_WEEK_START : current;
     return Array.from({ length: 8 }, (_, i) => addDaysStr(first, i * 7));
   }
 
@@ -3600,7 +3637,7 @@ async function main() {
       const displayName = String(body.displayName || '').replace(/\s+/g, ' ').trim();
       const email = String(body.email || '').trim().toLowerCase();
       if (!potwSponsorWeekStarts().includes(weekStart)) {
-        return fail(res, 400, 'Choose one of the listed weeks, starting with this Monday.');
+        return fail(res, 400, 'Choose one of the listed weeks.');
       }
       if (displayName.length < 2 || displayName.length > 60) {
         return fail(res, 400, 'Enter the sponsor name exactly as it should appear, up to 60 characters.');

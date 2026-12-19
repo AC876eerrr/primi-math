@@ -1,4 +1,4 @@
-// seed-potw-week-4.js: seed the week of Dec 28, 2026 Problem of the
+// seed-potw-week-4.js: seed the week of Jan 18, 2027 Problem of the
 // Week problems, one per division.
 //
 // Anderson's approved problems, chosen Dec 13, 2026 for Week 4.
@@ -11,7 +11,7 @@
 //
 // Rotation needs no code change: GET /api/potw looks up the Monday
 // week_start for today in America/Chicago, so these rows go live on
-// Monday Dec 28, 2026 and earlier weeks are untouched.
+// Monday Jan 18, 2027 and earlier launch weeks are untouched.
 //
 // This script seeds STAGING ONLY by default: it prints the two
 // problems and writes nothing unless you pass --yes, and it refuses
@@ -27,8 +27,8 @@
 // division)): re-running it changes nothing.
 const db = require('../db');
 
-// Week of Monday Dec 28, 2026.
-const WEEK_START = '2026-12-28';
+// Week of Monday Jan 18, 2027.
+const WEEK_START = '2027-01-18';
 
 // Division 1: The Number Wall. Anderson's problem (grades 4 to 6).
 // The wall is shown as a KaTeX array, bricks offset row by row.

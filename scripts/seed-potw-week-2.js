@@ -1,4 +1,4 @@
-// seed-potw-week-2.js — seed the week of Dec 14, 2026 Problem of the
+// seed-potw-week-2.js — seed the launch week of Jan 4, 2027 Problem of the
 // Week problems, one per division.
 //
 // Anderson's OWN problems, approved Dec 9, 2026 ("Yep these are
@@ -25,8 +25,8 @@
 // division)): re-running it changes nothing.
 const db = require('../db');
 
-// Week of Monday Dec 14, 2026.
-const WEEK_START = '2026-12-14';
+// Launch week of Monday Jan 4, 2027. Anderson moved this current problem to the January launch on Dec 19, 2026.
+const WEEK_START = '2027-01-04';
 
 // Division 1: The Laser Maze. Anderson's problem (grades 4-6).
 // The maze picture is part of the problem: it must show on the page.

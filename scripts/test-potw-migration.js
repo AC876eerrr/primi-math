@@ -1,13 +1,16 @@
 // test-potw-migration.js — regression test for the Dec 18, 2026
-// one-time POTW Week 2-5 seed-text migration in db.js.
+// one-time POTW Week 2-5 seed-text migration and the Dec 19, 2026
+// January-launch shift in db.js.
 //
-// A throwaway database is pre-filled with stale Week 2-5 rows whose
-// stored correct_answer deliberately differs from the seed files.
-// Booting (db.ensureReady) must copy the corrected title, image,
-// prompt, options and solution from scripts/seed-potw-week-*.js,
-// preserve every stored answer, insert any missing row, and set the
-// one-time marker. A second boot must then leave a later organizer
-// edit untouched.
+// A throwaway database is pre-filled with stale Week 2-5 rows on
+// their old December/Jan 4 dates, whose stored correct_answer
+// deliberately differs from the seed files. Booting
+// (db.ensureReady) must move them to Jan 4, Jan 11, Jan 18, and
+// Jan 25, 2027, copy the corrected title, image, prompt, options
+// and solution from scripts/seed-potw-week-*.js, preserve every
+// stored answer, insert any missing row, move sponsor claims with
+// their weeks, and set both one-time markers. A second boot must
+// then leave a later organizer edit untouched.
 //
 // Usage: node scripts/test-potw-migration.js
 const assert = require('assert');
@@ -18,6 +21,13 @@ const { spawnSync } = require('child_process');
 
 const root = path.join(__dirname, '..');
 const MARKER = 'potw_seed_text_20261218';
+const LAUNCH_MARKER = 'potw_january_launch_20261219';
+const OLD_WEEK_BY_LAUNCH_WEEK = {
+  '2027-01-04': '2026-12-14',
+  '2027-01-11': '2026-12-21',
+  '2027-01-18': '2026-12-28',
+  '2027-01-25': '2027-01-04',
+};
 const seedProblems = [2, 3, 4, 5].flatMap(
   (week) => require(path.join(root, 'scripts', 'seed-potw-week-' + week)).PROBLEMS
 );
@@ -62,18 +72,38 @@ async function main() {
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
       UNIQUE (week_start, division)
     )`);
+    await client.execute(`CREATE TABLE potw_sponsors (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      week_start TEXT NOT NULL,
+      display_name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending',
+      stripe_session_id TEXT,
+      needs_attention INTEGER NOT NULL DEFAULT 0,
+      attention_note TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      paid_at TEXT,
+      paid_order INTEGER
+    )`);
+    for (const oldWeek of Object.values(OLD_WEEK_BY_LAUNCH_WEEK)) {
+      await client.execute({
+        sql: "INSERT INTO potw_sponsors (week_start, display_name, email, status) VALUES (?, 'Launch Sponsor', 'sponsor@example.com', 'paid')",
+        args: [oldWeek],
+      });
+    }
     const storedAnswers = new Map();
     for (const p of seedProblems.slice(0, -1)) {
       const flipped = p.correctAnswer === 'A' ? 'B' : 'A';
       storedAnswers.set(p.weekStart + '|' + p.division, flipped);
       await client.execute({
         sql: 'INSERT INTO potw_problems (week_start, division, title, image, prompt, options_json, correct_answer, solution) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-        args: [p.weekStart, p.division, 'Stale title', '/stale.png', 'Stale prompt ?? / old text', '["1","2"]', flipped, 'Stale solution'],
+        args: [OLD_WEEK_BY_LAUNCH_WEEK[p.weekStart], p.division, 'Stale title', '/stale.png', 'Stale prompt ?? / old text', '["1","2"]', flipped, 'Stale solution'],
       });
     }
     client.close();
 
     const firstBoot = boot(dbPath);
+    assert.match(firstBoot, /Moved Problem of the Week launch to January 2027/);
     assert.match(firstBoot, /Updated POTW Weeks 2-5 to the corrected seed text/);
 
     const check = createClient({ url: 'file:' + dbPath });
@@ -83,6 +113,21 @@ async function main() {
         args: [MARKER],
       });
       assert.equal(marker.rows.length, 1, 'one-time marker was not set');
+      const launchMarker = await check.execute({
+        sql: 'SELECT value FROM settings WHERE key = ?',
+        args: [LAUNCH_MARKER],
+      });
+      assert.equal(launchMarker.rows.length, 1, 'January launch marker was not set');
+      const oldRows = await check.execute(
+        "SELECT week_start FROM potw_problems WHERE week_start IN ('2026-12-14', '2026-12-21', '2026-12-28')"
+      );
+      assert.equal(oldRows.rows.length, 0, 'December POTW rows must move to January');
+      const sponsorWeeks = await check.execute('SELECT week_start FROM potw_sponsors ORDER BY week_start');
+      assert.deepEqual(
+        sponsorWeeks.rows.map((row) => row.week_start),
+        ['2027-01-04', '2027-01-11', '2027-01-18', '2027-01-25'],
+        'sponsor claims must move with their weeks'
+      );
       for (const p of seedProblems) {
         const rows = await check.execute({
           sql: 'SELECT * FROM potw_problems WHERE week_start = ? AND division = ?',
@@ -127,7 +172,7 @@ async function main() {
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
-  console.log('POTW Week 2-5 migration tests passed (text updated, answers preserved, marker one-time).');
+  console.log('POTW migration tests passed (January launch shift, text updated, answers preserved, markers one-time).');
 }
 
 main().catch((e) => {
