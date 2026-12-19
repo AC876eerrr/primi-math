@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8"/>
-<script src="/theme-init.js"></script>
+<script src="/theme-init.js?v=20261219-holiday2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
 <title>Detailed Score Report | Primi Math</title>
@@ -152,6 +152,19 @@ h1 i{color:var(--teal)}
 .state h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:28px;margin:0 0 8px}
 .state p{color:var(--muted);margin:0 0 16px}
 .state a{font-weight:700}
+/* Early holiday theme from theme-init.js, before app.js runs. */
+html.holiday-on{--bg:var(--h-bg);--surface:var(--h-panel);--surface2:var(--h-panel);--line:var(--h-accent);--lime:var(--h-accent);--lime-text:var(--h-accent)}
+html[data-theme="light"].holiday-on{--bg:#F7FCFF;--surface:#FFFFFF;--surface2:#EAF6FF;--ink:#17324A;--muted:#46657C;--lime-text:#0B6B3A}
+html[data-theme="dark"]:is([data-holiday="christmas"],[data-holiday="winter-blend"]){--bg:#06121F;--surface:#0D2130;--surface2:#0A1B29}
+html[data-theme="light"]:is([data-holiday="christmas"],[data-holiday="winter-blend"]){--bg:#EAF6FF;--surface:#F7FCFF;--surface2:#E3F2FC}
+.holiday-scene,.holiday-canvas{position:fixed;inset:0;pointer-events:none}
+.holiday-scene{z-index:0}.holiday-canvas{z-index:1}
+.holiday-scene-symbol{position:absolute;opacity:.13;font-weight:800}
+.holiday-banner{position:relative;z-index:2;max-width:1120px;margin:16px auto 0;padding:13px 20px;text-align:center;font-weight:750;color:var(--ink);background:var(--surface);border:2px solid var(--h-accent);border-radius:999px;box-shadow:0 0 28px var(--h-glow)}
+.holiday-toggle{margin-left:12px;border:1px solid var(--h-accent);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:800}
+.holiday-toggle-floating{position:fixed;right:12px;bottom:12px;z-index:70}
+.holiday-footer-scene{text-align:center;padding:18px;letter-spacing:.35em}
+@media(prefers-reduced-motion:reduce){.holiday-canvas{display:none!important}}
 </style>
 <!-- KaTeX 0.16.11, jsDelivr only. Renders $...$ LaTeX, including
      \sqrt{...} with the radical bar over the whole radicand, the
@@ -165,7 +178,7 @@ h1 i{color:var(--teal)}
 <div class="wrap" id="wrap">
   <div class="state" id="state"><h2>Loading your report…</h2><p>Generating the analysis from your submitted answers.</p></div>
 </div>
-<script src="/app.js?v=20261219-holiday1"></script>
+<script src="/app.js?v=20261219-holiday2"></script>
 <script>
 (function () {
   var params = new URLSearchParams(window.location.search);
