@@ -1898,3 +1898,53 @@ html.holiday-calm body .enchant-flurry-bit,
 html.holiday-on body .hero-prize{overflow:visible}
 .enchant-prize-symbol{top:-15px}
 @media(max-width:640px){.drill-art .enchant-accessory{left:60px;top:5px;font-size:20px}}
+
+/* Christmas fix Dec 19: hats anchored to the decorated element,
+   plus a real shakeable snow globe in the hero. */
+.santa-hat{transform-origin:50% 100%}
+.santa-prime .santa-hat-slogan{width:.58em;height:.48em;right:-.16em;top:-.30em;transform:rotate(14deg)}
+.drill-symbol{position:relative;overflow:visible}
+.drill-symbol .santa-hat-drill{width:37px;height:30px;right:-14px;left:auto;top:-16px;transform:rotate(15deg)}
+.stat-card>.santa-hat-stat{width:31px;height:25px;left:calc(50% - 1px);right:auto;top:0;transform:rotate(13deg)}
+.enchant-prime .enchant-accessory{right:-.38em;top:-.40em}
+.stat-card>.enchant-accessory{left:calc(50% + 3px);right:auto;top:1px}
+html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .hero-prize::before{top:-18px;height:22px}
+html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .hero-prize::after{top:1px}
+.christmas-hero-stage{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:18px;margin:24px auto 4px}
+.christmas-hero-stage .pascal-tree{margin:0}
+.christmas-snow-globe{appearance:none;border:0;background:transparent;cursor:pointer;padding:0;width:196px;text-align:center;color:var(--text);font:inherit}
+.snow-globe-dome{position:relative;display:block;width:176px;height:176px;margin:0 auto;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 32% 22%,rgba(255,255,255,.42),rgba(190,230,255,.14) 42%,rgba(10,40,70,.34) 78%),linear-gradient(180deg,#123A5E,#0B6E7E 72%,#DFF6FF);
+  border:3px solid rgba(220,245,255,.9);
+  box-shadow:inset -18px -22px 38px rgba(6,30,55,.38),inset 14px 16px 30px rgba(255,255,255,.24),0 18px 38px rgba(0,0,0,.30),0 0 30px rgba(142,216,255,.34)}
+html[data-theme="light"] .snow-globe-dome{background:radial-gradient(circle at 32% 22%,rgba(255,255,255,.72),rgba(190,230,255,.28) 44%,rgba(120,190,230,.34) 80%),linear-gradient(180deg,#7FC4E8,#BFE8F7 68%,#FFFFFF);border-color:#FFFFFF}
+.snow-globe-sky{position:absolute;inset:0;background:radial-gradient(circle at 24% 20%,rgba(255,255,255,.9) 0 1.6px,transparent 2.6px),radial-gradient(circle at 74% 16%,rgba(255,255,255,.85) 0 1.4px,transparent 2.4px),radial-gradient(circle at 86% 42%,rgba(255,255,255,.8) 0 1.3px,transparent 2.2px)}
+.snow-globe-tree{position:absolute;left:50%;bottom:34px;transform:translateX(-58%);display:flex;flex-direction:column;align-items:center;gap:2px;color:#EFFFF5;font-weight:900;font-size:13px;line-height:1.15;text-shadow:0 1px 5px rgba(0,0,0,.4)}
+.snow-globe-tree::before{content:"";position:absolute;left:50%;top:12px;transform:translateX(-50%);width:0;height:0;border-left:43px solid transparent;border-right:43px solid transparent;border-bottom:82px solid rgba(18,122,72,.88);z-index:-1;filter:drop-shadow(0 5px 8px rgba(0,0,0,.28))}
+.snow-globe-star{color:#FFD166;font-size:19px;text-shadow:0 0 13px rgba(255,209,102,.95)}
+.snow-globe-row b{color:#FFD166}
+.snow-globe-prime{position:absolute;right:27px;bottom:39px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;font-family:"Bricolage Grotesque",sans-serif;font-size:24px;font-weight:900;color:#3A2600;background:radial-gradient(circle at 34% 28%,#FFF3C4,#FFD166 58%,#F59E0B);box-shadow:0 0 18px rgba(255,209,102,.72)}
+.snow-globe-ground{position:absolute;left:-8%;right:-8%;bottom:-24px;height:58px;border-radius:50%;background:radial-gradient(ellipse at 50% 0,#FFFFFF,#DFF3FF 62%,#BFE3F5);box-shadow:0 -3px 14px rgba(255,255,255,.55)}
+.snow-globe-glass{position:absolute;left:20px;top:15px;width:48px;height:82px;border-radius:50%;transform:rotate(24deg);background:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,255,255,.05));filter:blur(1px);pointer-events:none}
+.snow-globe-snow{position:absolute;color:#fff;line-height:1;opacity:.92;text-shadow:0 0 7px rgba(190,230,255,.95);pointer-events:none;z-index:3}
+.christmas-snow-globe.shaking .snow-globe-dome{animation:snowGlobeShake .55s ease-in-out 2}
+.christmas-snow-globe.shaking .snow-globe-snow{animation:snowGlobeSwirl 1.75s ease-out both}
+@keyframes snowGlobeShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3.2deg) translateX(-3px)}70%{transform:rotate(3.2deg) translateX(3px)}}
+@keyframes snowGlobeSwirl{0%{transform:translate(0,0) rotate(0);opacity:1}38%{transform:translate(var(--swirl-x),var(--swirl-y)) rotate(var(--swirl-r));opacity:1}100%{transform:translate(calc(var(--swirl-x) * .25),18px) rotate(calc(var(--swirl-r) * .4));opacity:.92}}
+.snow-globe-base{display:grid;place-items:center;width:150px;height:38px;margin:-13px auto 0;position:relative;z-index:2;color:#FFF3C4;font-weight:900;letter-spacing:.02em;
+  background:linear-gradient(180deg,#B91C1C,#7F1D1D);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);box-shadow:0 12px 24px rgba(0,0,0,.28)}
+.snow-globe-base span{transform:translateY(3px)}
+.snow-globe-caption{display:block;margin-top:7px;font-size:.88rem;font-weight:800;color:var(--muted)}
+html[data-theme="light"] .snow-globe-caption{color:#33566E}
+.christmas-snow-globe:focus-visible{outline:3px solid #FFD166;outline-offset:5px;border-radius:24px}
+@media(max-width:640px){
+  .christmas-hero-stage{gap:14px}
+  .christmas-snow-globe{width:178px}
+  .snow-globe-dome{width:160px;height:160px}
+  .drill-symbol .santa-hat-drill{width:34px;height:28px;right:-12px;top:-15px}
+}
+@media(prefers-reduced-motion:reduce){
+  .christmas-snow-globe.shaking .snow-globe-dome,.christmas-snow-globe.shaking .snow-globe-snow{animation:none!important}
+}
+:is(body.holiday-calm,html.holiday-calm body) .christmas-hero-stage,
+:is(body.holiday-calm,html.holiday-calm body) .christmas-snow-globe{display:none!important}
