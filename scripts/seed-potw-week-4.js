@@ -40,7 +40,7 @@ const POTW_WEEK_4_D1 = {
   prompt:
     'In this wall, every brick shows the sum of the two bricks right underneath it. ' +
     'A few bricks are already filled in. Work out the rest.\n\n' +
-    '$$\\begin{array}{ccccccc} & & & 44 & & & \\\\ & & 20 & & ?? & & \\\\ & ?? & & 11 & & ?? & \\\\ 2 & & ?? & & ?? & & ?? \\end{array}$$\n\n' +
+    '$$\\begin{array}{ccccccc} & & & 44 & & & \\\\ & & 20 & & \\square & & \\\\ & \\square & & 11 & & \\square & \\\\ 2 & & \\square & & \\square & & \\square \\end{array}$$\n\n' +
     'When the wall is done, read the bottom row from left to right as a 4-digit number. What is that number?',
   options: ['2794', '4279', '2749', '2947', '7249'],
   correctAnswer: 'C',
@@ -48,7 +48,7 @@ const POTW_WEEK_4_D1 = {
     '<b>Answer: (C) 2749</b>',
     'Top two rows: the top brick is 20 plus the brick to its right, so that brick is $44 - 20 = 24$.',
     'Second row from the bottom: 20 is the left brick plus 11, so the left brick is $20 - 11 = 9$. And 24 is 11 plus the right brick, so the right brick is $24 - 11 = 13$.',
-    'Bottom row: $9 = 2 + ?$, so the second brick is 7. Then $11 = 7 + ?$, so the third brick is 4. Then $13 = 4 + ?$, so the last brick is 9.',
+    'Bottom row: $9 = 2 + \\square$, so the second brick is 7. Then $11 = 7 + \\square$, so the third brick is 4. Then $13 = 4 + \\square$, so the last brick is 9.',
     'The bottom row reads 2, 7, 4, 9, which makes 2749.',
   ].join('\n\n'),
 };

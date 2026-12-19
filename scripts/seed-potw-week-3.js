@@ -53,7 +53,7 @@ const POTW_WEEK_3_D1 = {
     'The top row has to use 5, 7 and 8. The first column has to use 3, 7 and 9. They share only the 7, so 7 is in the top-left corner. The second column uses 2, 4 and 8, so 8 goes in the top middle and 5 goes in the top right.',
     'The middle row multiplies to 12, so it is either 1, 3, 4 or 1, 2, 6. Its first box has to be 3 or 9, because those are what is left of column 1. That means the row is 1, 3, 4, filled in as 3, 4, 1.',
     'What is left of each column goes in the bottom row: 9, 2, 6. Check: $9 \\times 2 \\times 6 = 108$, and $5 \\times 1 \\times 6 = 30$.',
-    'The grid is 7 8 5 / 3 4 1 / 9 2 6, so the diagonal is 7, 4, 6, which reads as 746.',
+    'The rows of the grid are 7 8 5, then 3 4 1, then 9 2 6, so the diagonal is 7, 4, 6, which reads as 746.',
   ].join('\n\n'),
 };
 

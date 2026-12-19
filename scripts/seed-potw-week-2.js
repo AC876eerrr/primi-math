@@ -41,7 +41,7 @@ const POTW_WEEK_2_D1 = {
     '2. It moves in a straight line and goes right through empty squares.\n' +
     '3. When it hits a mirror, it bounces and turns a corner.\n' +
     '4. It keeps going until it leaves the grid through one of the numbered doors.\n\n' +
-    'How a mirror bounces a laser: a / mirror turns a beam going right up, and a \\ mirror turns a beam going right down. A beam coming from any direction turns a corner the same way, like a ball bouncing off a wall.\n\n' +
+    'How a mirror bounces a laser: a mirror slanted like / turns a beam going right up, and a mirror slanted like \\ turns a beam going right down. A beam coming from any direction turns a corner the same way, like a ball bouncing off a wall.\n\n' +
     'Which door number does the laser come out of?',
   options: ['6', '9', '11', '17', '19'],
   correctAnswer: 'D',
@@ -72,7 +72,8 @@ const POTW_WEEK_2_D2 = {
   solution: [
     '<b>Answer: (C) 17</b>',
     'Key insight: for a number with digits a b c d e, the remainder after dividing by 11 is a - b + c - d + e, brought into the range 0 to 10 by adding or subtracting 11 if needed. The digits 1 to 5 add to 15, so a - b + c - d + e = 15 - 2(b + d). Each remainder therefore tells you the sum of the 2nd and 4th digits.',
-    'The completed grid is: row 1: 4 2 3 1 5; row 2: 3 4 5 2 1; row 3: 5 1 2 4 3; row 4: 1 5 4 3 2; row 5: 2 3 1 5 4.',
+    'So in each row the 2nd and 4th digits must add to 3, 6, 5, 8 and 8, in that order. In each column the 2nd and 4th digits must add to 4, 9, 9, 5 and 3. Those sums, together with using 1 to 5 once in every row and column, force exactly one grid.',
+    'The completed grid is: row 1: 4 2 3 1 5; row 2: 3 4 5 2 1; row 3: 5 1 2 4 3; row 4: 1 5 4 3 2; row 5: 2 3 1 5 4. Its row remainders are 9, 3, 5, 10 and 10, and its column remainders are 7, 8, 8, 5 and 9, matching every boxed number.',
     'The diagonal digits are 4, 4, 2, 3 and 4, and 4 + 4 + 2 + 3 + 4 = 17.',
     'Think further: no arrangement of 1 to 5 is ever divisible by 11. Can you explain why?',
   ].join('\n\n'),
