@@ -30,7 +30,7 @@ function cookieJar() {
 }
 async function runMode(testMode, port) {
   const dbPath = path.join(os.tmpdir(), 'primi-guest-' + port + '-' + Date.now() + '.db');
-  const env = { ...process.env, DB_PATH: dbPath, PORT: String(port), BASE_URL: 'http://localhost:' + port, ORGANIZER_PASSWORD: 'org-pass' };
+  const env = { ...process.env, DB_PATH: dbPath, PORT: String(port), BASE_URL: 'http://localhost:' + port, ORGANIZER_PASSWORD: 'org-pass', CONTEST_DATE_OVERRIDE: '2026-12-19' };
   if (testMode) { env.TEST_SITE_MODE = '1'; env.TEST_SITE_PASSWORD = 'gate-pass'; }
   else { delete env.TEST_SITE_MODE; delete env.TEST_SITE_PASSWORD; }
   const child = spawn(process.execPath, ['server.js'], { cwd: path.join(__dirname, '..'), env, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -45,6 +45,17 @@ async function runMode(testMode, port) {
       assert.strictEqual(me.status, 401, 'live still requires login');
       const guest = await jar.fetch('http://localhost:' + port + '/api/test-guest/division', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ division: 'division-1' }) });
       assert.strictEqual(guest.status, 404, 'live has no test guest endpoint');
+      // Before the Jan 4, 2027 launch, live POTW shows no problem,
+      // so the shifted December problems do not repeat early.
+      let res = await jar.fetch('http://localhost:' + port + '/api/potw');
+      let data = await res.json();
+      assert.strictEqual(data.started, false, 'live POTW not started before January');
+      assert.strictEqual(data.launchWeekStart, '2027-01-04');
+      assert.strictEqual(data.problems.length, 0, 'live POTW hidden before launch');
+      assert.strictEqual(data.prompt, null, 'live POTW prompt hidden before launch');
+      res = await jar.fetch('http://localhost:' + port + '/api/potw-sponsors');
+      data = await res.json();
+      assert.strictEqual(data.weeks[0].weekStart, '2027-01-04', 'sponsor weeks start at launch');
       return;
     }
     let res = await jar.fetch('http://localhost:' + port + '/portal.html');
@@ -77,6 +88,8 @@ async function runMode(testMode, port) {
     res = await jar.fetch('http://localhost:' + port + '/api/potw');
     data = await res.json();
     assert.strictEqual(data.ok, true);
+    assert.strictEqual(data.started, true, 'test site keeps POTW open before launch');
+    assert.strictEqual(data.weekStart, '2027-01-04', 'test site previews the launch week');
     assert.strictEqual(data.problems.length, 2, 'guest sees both POTW divisions: ' + JSON.stringify(data).slice(0, 300));
     assert.strictEqual(typeof data.totalXp, 'number', 'guest POTW includes totalXp');
     const potwId = data.problems[0].id;
