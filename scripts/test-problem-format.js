@@ -30,7 +30,7 @@ if (!app.includes("ignoredClasses: ['currency-dollar']")) throw new Error('KaTeX
 const ctx = { window: {}, console };
 vm.createContext(ctx);
 vm.runInContext(app.slice(app.indexOf('function esc('), app.indexOf('async function api(')), ctx);
-const { mathifyHtml } = ctx;
+const { mathifyHtml, formatProblemHtml } = ctx;
 const CUR = '<span class="currency-dollar">$</span>';
 function expectHtml(input, expected) {
   const got = mathifyHtml(input);
@@ -55,7 +55,22 @@ expectHtml('$7.40$ dollars is 740 cents.', `${CUR}7.40 dollars is 740 cents.`);
 expectHtml('There are $12 \\times 15 = 180$ seats.', 'There are $12 \\times 15 = 180$ seats.');
 expectHtml('By Vieta, $a³+b³=(a+b)³-3ab(a+b)=280$.',
   'By Vieta, $a^{3}+b^{3}=(a+b)^{3}-3ab(a+b)=280$.');
-expectHtml('The exponent can be $0,1,2,$ or $3$.', 'The exponent can be $0,1,2,$ or $3$.');
+// Comma orphaned inside math moves out to the sentence.
+expectHtml('The exponent can be $0,1,2,$ or $3$.', 'The exponent can be $0,1,2$, or $3$.');
+expectHtml('Ends in $1,3,7,$ or $9$: done.', 'Ends in $1,3,7$, or $9$: done.');
+expectHtml('Values $x=1,$ $y=2,$ and $z=3$.', 'Values $x=1$, $y=2$, and $z=3$.');
+expectHtml('Cost is $1,000, $2,000, and $3,000.',
+  `Cost is ${CUR}1,000, ${CUR}2,000, and ${CUR}3,000.`);
+// Prose digit/digit: a spaced slash is a separator or a division
+// step, and a slash chain is a date or version. Neither is a
+// fraction. An unspaced digit/digit still is.
+expectHtml('The grid is 7 8 5 / 3 4 1 / 9 2 6.', 'The grid is 7 8 5 / 3 4 1 / 9 2 6.');
+expectHtml('Flowers: 36 / 2 + 1 = 19.', 'Flowers: 36 / 2 + 1 = 19.');
+expectHtml('The triangle has area 12 x 9 / 2 = 54.', 'The triangle has area 12 x 9 / 2 = 54.');
+expectHtml('On 12/18/2026, 1/2 of them left.', 'On 12/18/2026, $\\frac{1}{2}$ of them left.');
+expectHtml('Version 2027/02 set.', 'Version 2027/02 set.');
+expectHtml('1 1/2 hours and a 1/2-cup measure.', '1 $\\frac{1}{2}$ hours and a $\\frac{1}{2}$-cup measure.');
+expectHtml('2√13 / 2 = √13', '2$\\sqrt{13}$ / 2 = $\\sqrt{13}$');
 expectHtml('Write the number as $10a+b$. Then $2ab=120$.',
   'Write the number as $10a+b$. Then $2ab=120$.');
 expectHtml('What is 3^2027 + 7^2027?', 'What is $3^{2027}$ + $7^{2027}$?');
@@ -64,6 +79,62 @@ expectHtml('In the number 5_2, missing digit.', 'In the number 5_2, missing digi
 expectHtml('Let p_s and F_{k+2} and 26_b.', 'Let $p_{s}$ and $F_{k+2}$ and $26_{b}$.');
 expectHtml('She spends 3/8 of $96, leaving $60.',
   `She spends $\\frac{3}{8}$ of ${CUR}96, leaving ${CUR}60.`);
+
+// Diagram labels: the client converter (public/app.js) and the
+// server converter (lib/geometry-diagram.js) must agree, and neither
+// may emit a doubled command backslash (the old π then pi passes
+// turned "25π" into "25\\pi", a KaTeX line break).
+const { diagramLabelLatex } = ctx;
+const geometry = require(path.join(root, 'lib', 'geometry-diagram'));
+function expectLabel(input, expected) {
+  for (const [name, fn] of [['app', diagramLabelLatex], ['lib', geometry.labelToLatex]]) {
+    const got = fn(input);
+    if (got !== expected) {
+      throw new Error(`${name} label ${JSON.stringify(input)}\n got: ${got}\nwant: ${expected}`);
+    }
+    if (got && /\\\\[a-zA-Z]/.test(got)) throw new Error(`${name} label ${input} has a doubled backslash: ${got}`);
+  }
+}
+expectLabel('25π', '25\\pi');
+expectLabel('area = π × 7²', '\\text{area }= \\pi \\times  7^{2}');
+expectLabel('shaded: 16 minus 4 pi', '\\text{shaded}: 16 - 4 \\pi');
+expectLabel('△ABC', '\\triangle ABC');
+expectLabel('∠ABC', '\\angle ABC');
+expectLabel('the {7/3} star', '\\text{the }\\{\\frac{7}{3}\\}\\ \\text{star}');
+expectLabel('3:00', '\\text{3:00}');
+expectLabel('s/2', '\\frac{s}{2}');
+expectLabel('a/b', '\\frac{a}{b}');
+expectLabel('side root 2', '\\text{side }\\sqrt{2}');
+expectLabel('1st, 2nd and 3rd', '1\\text{st}, 2\\text{nd }\\text{and }3\\text{rd}');
+expectLabel('12 cm', '12\\ \\text{cm}');
+expectLabel('60°', '60^\\circ');
+expectLabel('length is twice the width', null);
+expectLabel('start', null);
+// A stored label with the old doubled backslash is normalized.
+const annotated = geometry.annotateDiagramLatex(
+  '<svg><text x="1" y="2" data-latex="25\\\\pi">25π</text></svg>'
+);
+if (!annotated.includes('data-latex="25\\pi"')) {
+  throw new Error('annotateDiagramLatex did not collapse a doubled backslash: ' + annotated);
+}
+
+// POTW Weeks 2-5 seed text (the text the db.js one-time migration
+// copies into potw_problems) must render clean: paired dollars, no
+// leftover ?? placeholders, no slash-separated grid rows turned
+// into fractions.
+for (const week of [2, 3, 4, 5]) {
+  const { PROBLEMS } = require(path.join(root, 'scripts', 'seed-potw-week-' + week));
+  for (const p of PROBLEMS) {
+    for (const s of [p.prompt, p.solution, ...p.options]) {
+      const html = formatProblemHtml(s, true);
+      const noCurr = html.replace(/<span class="currency-dollar">\$<\/span>/g, '');
+      if (((noCurr.match(/\$/g) || []).length) % 2) {
+        throw new Error(`POTW week ${week} ${p.division} has unpaired dollars: ${s}`);
+      }
+      if (html.includes('??')) throw new Error(`POTW week ${week} ${p.division} still has ??: ${s}`);
+    }
+  }
+}
 
 // Rendered audit of every prompt, choice, hint, and working in data/:
 // after removing protected currency spans, dollar signs must pair up
