@@ -5698,3 +5698,522 @@ document.addEventListener('DOMContentLoaded', initPotw);
     }
   });
 })();
+
+/* ---------- Holiday theme system (approved Dec 19, 2026) ----------
+   One shared engine for every page that loads app.js. Dates are
+   Central Time. Test site and localhost can preview any holiday with
+   ?holidayPreview=<id> or ?holidayDate=YYYY-MM-DD; the live site
+   ignores preview parameters. Decorations sit behind content or at
+   the edges, never over words. Active contest, mock, and timed
+   Trick screens switch to calm mode automatically. */
+(function initHolidayThemes() {
+  var STORAGE_KEY = 'primi-holiday-theme';
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isLocal = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+  var previewAllowed = TEST_SITE || isLocal || /primi-math-test/.test(window.location.hostname);
+  var params = new URLSearchParams(window.location.search);
+  var previewId = previewAllowed ? params.get('holidayPreview') : null;
+  var previewDate = previewAllowed ? params.get('holidayDate') : null;
+  var previewMode = previewAllowed ? params.get('holidayMode') : null;
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function key(y, m, d) { return y + '-' + pad(m) + '-' + pad(d); }
+  function parseKey(k) { var p = k.split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); }
+  function addDays(k, n) {
+    var d = new Date(parseKey(k) + n * 86400000);
+    return key(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
+  }
+  function centralToday() {
+    var parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(new Date());
+    var o = {};
+    parts.forEach(function (p) { o[p.type] = p.value; });
+    return o.year + '-' + o.month + '-' + o.day;
+  }
+  function nthWeekday(year, month, weekday, n) {
+    var first = new Date(Date.UTC(year, month - 1, 1));
+    var delta = (weekday - first.getUTCDay() + 7) % 7;
+    return key(year, month, 1 + delta + (n - 1) * 7);
+  }
+  function lastWeekday(year, month, weekday) {
+    var last = new Date(Date.UTC(year, month, 0));
+    var delta = (last.getUTCDay() - weekday + 7) % 7;
+    return key(year, month, last.getUTCDate() - delta);
+  }
+
+  var TABLE = {
+    'lunar-new-year': { 2026: '2026-02-17', 2027: '2027-02-06', 2028: '2028-01-26' },
+    easter: { 2026: '2026-04-05', 2027: '2027-03-28', 2028: '2028-04-16' },
+    'mid-autumn': { 2026: '2026-09-25', 2027: '2027-09-15', 2028: '2028-10-03' },
+    diwali: { 2026: '2026-11-08', 2027: '2027-10-29', 2028: '2028-10-17' },
+    hanukkah: {
+      2026: ['2026-12-04', '2026-12-12'],
+      2027: ['2027-12-24', '2028-01-01'],
+      2028: ['2028-12-12', '2028-12-20']
+    }
+  };
+
+  /* colors: deep background, panel, main accent, second accent,
+     third accent, soft glow. Symbols are edge and particle art. */
+  var THEMES = [
+    { id:'new-year', name:'New Year', level:1, date:function(y){return key(y,1,1);}, before:0, after:1, greeting:'Happy New Year from Primi Math', symbols:['✦','2','3','5','7','★'], particle:'fireworks', colors:['#050816','#101735','#FFD166','#C0C8FF','#FF6B9D','rgba(255,209,102,.28)'] },
+    { id:'mlk-day', name:'Martin Luther King Jr. Day', level:2, solemn:true, date:function(y){return nthWeekday(y,1,1,3);}, greeting:'Honoring Dr. Martin Luther King Jr.', symbols:['✦','★'], particle:'none', colors:['#0A1020','#141E33','#E8C468','#F5F0DC','#7FB3FF','rgba(232,196,104,.18)'] },
+    { id:'groundhog-day', name:'Groundhog Day', level:2, date:function(y){return key(y,2,2);}, greeting:'Will the groundhog see a prime shadow?', symbols:['❄','☀','2','3'], particle:'snow', colors:['#0B1626','#16263D','#8ED8FF','#FFD166','#FFFFFF','rgba(142,216,255,.22)'] },
+    { id:'lunar-new-year', name:'Lunar New Year', level:1, table:'lunar-new-year', before:2, after:2, greeting:'Happy Lunar New Year', symbols:['🏮','✦','福','2','3','5'], particle:'lanterns', colors:['#24060A','#3A0D14','#FFD166','#FF4D4D','#FF9F68','rgba(255,77,77,.30)'] },
+    { id:'valentines-day', name:"Valentine's Day", level:1, date:function(y){return key(y,2,14);}, before:3, after:1, greeting:'Primes make the perfect pair', symbols:['♥','♡','2','3','5','7'], particle:'hearts', colors:['#220713','#38101F','#FF5C8A','#FFB3C7','#FFD166','rgba(255,92,138,.30)'] },
+    { id:'presidents-day', name:"Presidents' Day", level:2, date:function(y){return nthWeekday(y,2,1,3);}, greeting:"Happy Presidents' Day", symbols:['★','✦','2','3'], particle:'stars', colors:['#081226','#12213F','#FF6B6B','#FFFFFF','#5B8CFF','rgba(91,140,255,.24)'] },
+    { id:'pi-day', name:'Pi Day', level:1, date:function(y){return key(y,3,14);}, before:2, after:1, greeting:'Happy Pi Day: 3.1415926535', symbols:['π','3.14','○','2','3','5'], particle:'pi', colors:['#071A1C','#0E2E30','#2DD4BF','#FFD166','#FF8FAB','rgba(45,212,191,.30)'] },
+    { id:'st-patricks-day', name:"St. Patrick's Day", level:1, date:function(y){return key(y,3,17);}, before:3, after:1, greeting:'Lucky primes and golden answers', symbols:['☘','♣','✦','2','3','5'], particle:'clovers', colors:['#041A10','#0B2E1D','#35E08A','#FFD166','#8FF5C0','rgba(53,224,138,.30)'] },
+    { id:'first-day-spring', name:'First Day of Spring', level:2, date:function(y){return key(y,3,20);}, before:0, after:2, greeting:'Spring is here, primes are blooming', symbols:['✿','❀','🦋','2','3'], particle:'petals', colors:['#0B1D16','#173326','#7EE787','#FFB7D5','#FFD166','rgba(126,231,135,.26)'] },
+    { id:'easter', name:'Easter', level:1, table:'easter', before:3, after:1, greeting:'Happy Easter and happy problem solving', symbols:['🥚','✿','🐣','2','3','5'], particle:'petals', colors:['#191426','#2A2140','#FFB7D5','#A7F3D0','#FFD166','rgba(255,183,213,.30)'] },
+    { id:'april-fools', name:"April Fools' Day", level:2, date:function(y){return key(y,4,1);}, greeting:'No trick problems today, only playful primes', symbols:['?','!','2','3','5'], particle:'confetti', colors:['#160B2E','#26124A','#B388FF','#FFD166','#4DE3FF','rgba(179,136,255,.28)'] },
+    { id:'earth-day', name:'Earth Day', level:2, date:function(y){return key(y,4,22);}, greeting:'Happy Earth Day', symbols:['🌎','🍃','✦','2','3'], particle:'leaves', colors:['#061A1A','#0D2E2A','#35E0B0','#5B8CFF','#B7F36D','rgba(53,224,176,.26)'] },
+    { id:'cinco-de-mayo', name:'Cinco de Mayo', level:1, date:function(y){return key(y,5,5);}, before:2, after:1, greeting:'Happy Cinco de Mayo', symbols:['✦','🎉','2','3','5','7'], particle:'confetti', colors:['#1D0714','#33102A','#FF5C8A','#FFD166','#35E0B0','rgba(255,92,138,.30)'] },
+    { id:'mothers-day', name:"Mother's Day", level:2, date:function(y){return nthWeekday(y,5,0,2);}, greeting:"Happy Mother's Day", symbols:['✿','♥','❀','2','3'], particle:'petals', colors:['#21101E','#351A32','#FF9EC7','#FFD166','#C4B5FD','rgba(255,158,199,.28)'] },
+    { id:'memorial-day', name:'Memorial Day', level:2, solemn:true, date:function(y){return lastWeekday(y,5,1);}, greeting:'Remembering and honoring those who served', symbols:['★','✦'], particle:'none', colors:['#081226','#12213F','#E8C468','#FFFFFF','#FF6B6B','rgba(91,140,255,.18)'] },
+    { id:'juneteenth', name:'Juneteenth', level:2, date:function(y){return key(y,6,19);}, greeting:'Happy Juneteenth', symbols:['★','✦','2','3','5'], particle:'confetti', colors:['#120A0A','#241414','#FFD166','#35E08A','#FF5C5C','rgba(255,209,102,.26)'] },
+    { id:'fathers-day', name:"Father's Day", level:2, date:function(y){return nthWeekday(y,6,0,3);}, greeting:"Happy Father's Day", symbols:['★','🏆','2','3','5'], particle:'stars', colors:['#071626','#102A42','#38BDF8','#FFD166','#7EE787','rgba(56,189,248,.26)'] },
+    { id:'first-day-summer', name:'First Day of Summer', level:2, date:function(y){return key(y,6,21);}, before:0, after:2, greeting:'Summer starts with sunshine and primes', symbols:['☀','🌊','✦','2','3'], particle:'bubbles', colors:['#062033','#0B3550','#FFD166','#38BDF8','#FF8FAB','rgba(255,209,102,.28)'] },
+    { id:'independence-day', name:'Independence Day', level:1, date:function(y){return key(y,7,4);}, before:3, after:0, greeting:'Happy Fourth of July', symbols:['★','✦','2','3','5','7'], particle:'fireworks', colors:['#050B24','#101C46','#FF5C5C','#FFFFFF','#5B8CFF','rgba(91,140,255,.34)'] },
+    { id:'labor-day', name:'Labor Day', level:2, date:function(y){return nthWeekday(y,9,1,1);}, greeting:'Happy Labor Day', symbols:['★','✦','2','3'], particle:'stars', colors:['#0A1428','#172744','#FF8FAB','#FFFFFF','#5B8CFF','rgba(91,140,255,.24)'] },
+    { id:'patriot-day', name:'Patriot Day', level:2, solemn:true, date:function(y){return key(y,9,11);}, before:0, after:0, greeting:'We remember September 11', symbols:['★'], particle:'none', colors:['#0A1020','#151F33','#C9D4E3','#FFFFFF','#7FB3FF','rgba(201,212,227,.14)'] },
+    { id:'mid-autumn', name:'Mid-Autumn Festival', level:1, table:'mid-autumn', before:2, after:1, greeting:'Happy Mid-Autumn Festival', symbols:['🌕','🏮','✦','2','3','5'], particle:'lanterns', colors:['#070D2B','#141B4D','#FFD166','#FF9F68','#C0C8FF','rgba(255,209,102,.32)'] },
+    { id:'first-day-fall', name:'First Day of Fall', level:2, date:function(y){return key(y,9,22);}, before:0, after:2, greeting:'Fall leaves and fresh problems', symbols:['🍂','🍁','✦','2','3'], particle:'leaves', colors:['#1E1006','#33200F','#FF9F43','#FFD166','#E4572E','rgba(255,159,67,.28)'] },
+    { id:'yom-kippur', name:'Yom Kippur', level:2, solemn:true, date:function(y){return y===2027?'2027-10-11':key(y,10,11);}, before:0, after:0, greeting:'Wishing you an easy fast', symbols:['✦'], particle:'none', colors:['#0B1220','#182238','#C9D4E3','#FFFFFF','#E8C468','rgba(201,212,227,.14)'] },
+    { id:'diwali', name:'Diwali', level:1, table:'diwali', before:2, after:1, greeting:'Happy Diwali, festival of lights', symbols:['🪔','✦','★','2','3','5'], particle:'sparkles', colors:['#160726','#2A0F45','#FFD166','#FF5C8A','#B388FF','rgba(255,209,102,.34)'] },
+    { id:'halloween', name:'Halloween', level:1, date:function(y){return key(y,10,31);}, before:6, after:0, greeting:'Happy Halloween, haunted primes are out', symbols:['🎃','🦇','🌙','2','3','5','7'], particle:'halloween', colors:['#12051F','#24103D','#FF8A00','#B388FF','#B7F36D','rgba(255,138,0,.34)'] },
+    { id:'veterans-day', name:'Veterans Day', level:2, solemn:true, date:function(y){return key(y,11,11);}, greeting:'Thank you to our veterans', symbols:['★','✦'], particle:'none', colors:['#081226','#12213F','#E8C468','#FFFFFF','#FF6B6B','rgba(91,140,255,.18)'] },
+    { id:'fibonacci-day', name:'Fibonacci Day', level:3, date:function(y){return key(y,11,23);}, before:0, after:0, greeting:'1, 1, 2, 3, 5, 8, 13', symbols:['🌀','1','2','3','5','8'], particle:'sparkles', colors:['#171106','#2B1E0B','#FFD166','#B7F36D','#FF9F68','rgba(255,209,102,.26)'] },
+    { id:'thanksgiving', name:'Thanksgiving', level:1, date:function(y){return nthWeekday(y,11,4,4);}, thanksgivingWindow:true, greeting:'Happy Thanksgiving from Primi Math', symbols:['🦃','🍂','🎃','2','3','5'], particle:'leaves', colors:['#1E1006','#38200E','#FF9F43','#FFD166','#C7512C','rgba(255,159,67,.34)'] },
+    { id:'first-day-winter', name:'First Day of Winter', level:2, date:function(y){return key(y,12,21);}, before:0, after:2, greeting:'Winter is here, snowflake primes and all', symbols:['❄','✦','2','3','5'], particle:'snow', colors:['#071426','#10263F','#8ED8FF','#FFFFFF','#C0C8FF','rgba(142,216,255,.28)'] },
+    { id:'hanukkah', name:'Hanukkah', level:1, rangeTable:'hanukkah', greeting:'Happy Hanukkah', symbols:['🕎','✦','★','2','3','5'], particle:'sparkles', colors:['#06122E','#102452','#8ED8FF','#FFD166','#FFFFFF','rgba(142,216,255,.34)'] },
+    { id:'christmas', name:'Christmas', level:1, date:function(y){return key(y,12,25);}, windowStart:function(y){return key(y,12,18);}, windowEnd:function(y){return key(y,12,26);}, greeting:'Merry Christmas from Primi Math', symbols:['🎄','❄','★','🔔','2','3','5'], particle:'snow', colors:['#061A12','#0E2E20','#FFD166','#FF5C5C','#35E08A','rgba(53,224,138,.34)'] },
+    { id:'kwanzaa', name:'Kwanzaa', level:2, range:function(y){return [key(y,12,26), key(y+1,1,1)];}, greeting:'Happy Kwanzaa', symbols:['🕯','★','✦','2','3'], particle:'sparkles', colors:['#120A0A','#241414','#FFD166','#35E08A','#FF5C5C','rgba(255,209,102,.28)'] },
+    { id:'new-years-eve', name:"New Year's Eve", level:1, date:function(y){return key(y,12,31);}, before:0, after:0, greeting:'Counting down to midnight Central Time', symbols:['✦','★','2','3','5','7'], particle:'fireworks', colors:['#050816','#101735','#FFD166','#C0C8FF','#FF6B9D','rgba(255,209,102,.36)'] }
+  ];
+
+  function occurrence(theme, year) {
+    var start, end;
+    if (theme.rangeTable) {
+      var r = TABLE[theme.rangeTable][year];
+      if (!r) return null;
+      start = r[0]; end = r[1];
+    } else if (theme.range) {
+      var rr = theme.range(year); start = rr[0]; end = rr[1];
+    } else {
+      var d = theme.table ? TABLE[theme.table][year] : theme.date(year);
+      if (!d) return null;
+      if (theme.windowStart) { start = theme.windowStart(year); end = theme.windowEnd(year); }
+      else if (theme.thanksgivingWindow) { start = addDays(d, -3); end = addDays(d, 3); }
+      else {
+        var before = theme.before != null ? theme.before : (theme.level === 1 ? 3 : theme.level === 2 ? 1 : 0);
+        var after = theme.after != null ? theme.after : (theme.level === 1 ? 1 : theme.level === 2 ? 1 : 0);
+        start = addDays(d, -before); end = addDays(d, after);
+      }
+    }
+    return { theme: theme, start: start, end: end, year: year };
+  }
+
+  function activeFor(dateKey) {
+    var year = Number(dateKey.slice(0, 4));
+    var hits = [];
+    THEMES.forEach(function (theme) {
+      [year - 1, year, year + 1].forEach(function (y) {
+        var occ = occurrence(theme, y);
+        if (occ && dateKey >= occ.start && dateKey <= occ.end) hits.push(occ);
+      });
+    });
+    if (!hits.length) return null;
+    var ids = hits.map(function (h) { return h.theme.id; });
+    function pick(id) { return hits.filter(function (h) { return h.theme.id === id; })[0]; }
+    var winter = ['christmas', 'hanukkah', 'kwanzaa'].filter(function (id) { return ids.indexOf(id) !== -1; });
+    if (ids.indexOf('new-years-eve') !== -1) return pick('new-years-eve');
+    if (winter.length > 1 && ids.indexOf('new-year') === -1) {
+      var names = winter.map(function (id) { return pick(id).theme.name; });
+      return {
+        theme: {
+          id: 'winter-blend', name: names.join(' and '), level: 1,
+          greeting: 'Celebrating ' + names.join(' and '),
+          symbols: ['🎄','🕎','🕯','❄','★','2','3','5'], particle: 'snow',
+          colors: ['#071426','#12283F','#FFD166','#FF5C5C','#35E08A','rgba(255,209,102,.34)']
+        },
+        start: dateKey, end: dateKey, year: year, blend: winter
+      };
+    }
+    hits.sort(function (a, b) {
+      var as = a.theme.solemn ? 0 : 1, bs = b.theme.solemn ? 0 : 1;
+      if (as !== bs) return as - bs;
+      if (a.theme.level !== b.theme.level) return a.theme.level - b.theme.level;
+      return (parseKey(a.end) - parseKey(a.start)) - (parseKey(b.end) - parseKey(b.start));
+    });
+    return hits[0];
+  }
+
+  function themeById(id) {
+    if (id === 'winter-blend') {
+      return { theme: { id:'winter-blend', name:'Christmas and Hanukkah and Kwanzaa', level:1, greeting:'Celebrating Christmas and Hanukkah and Kwanzaa', symbols:['🎄','🕎','🕯','❄','★','2','3'], particle:'snow', colors:['#071426','#12283F','#FFD166','#FF5C5C','#35E08A','rgba(255,209,102,.34)'] }, start: centralToday(), end: centralToday(), year: Number(centralToday().slice(0,4)) };
+    }
+    var theme = THEMES.filter(function (t) { return t.id === id; })[0];
+    if (!theme) return null;
+    var y = Number(centralToday().slice(0, 4));
+    return occurrence(theme, y) || occurrence(theme, y + 1) || { theme: theme, start: centralToday(), end: centralToday(), year: y };
+  }
+
+  var today = centralToday();
+  var active = null;
+  if (previewId) active = themeById(previewId);
+  else if (previewDate && /^\d{4}-\d{2}-\d{2}$/.test(previewDate)) active = activeFor(previewDate);
+  else active = activeFor(today);
+
+  var enabled = true;
+  try { enabled = window.localStorage.getItem(STORAGE_KEY) !== 'off'; } catch (e) {}
+  var contestDay = CONTEST_DATES.indexOf(previewDate || today) !== -1 && !previewId;
+  var organizer = document.body && document.body.dataset.page === 'organizer';
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  var canvas = null, ctx = null, particles = [], rockets = [], raf = 0, lastLaunch = 0;
+  var countdownTimer = 0, simulatedRemaining = null, midnightShown = false;
+
+  function isCalmNow() {
+    return organizer || contestDay || document.body.classList.contains('test-focus-mode');
+  }
+
+  function makeToggle() {
+    var btn = el('button', 'holiday-toggle', enabled ? 'Holiday theme: On' : 'Holiday theme: Off');
+    btn.type = 'button';
+    btn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+    btn.addEventListener('click', function () {
+      enabled = !enabled;
+      try { window.localStorage.setItem(STORAGE_KEY, enabled ? 'on' : 'off'); } catch (e) {}
+      window.location.reload();
+    });
+    window.__primiHolidayToggle = btn;
+    if (!enabled) { btn.classList.add('holiday-toggle-floating'); document.body.appendChild(btn); }
+  }
+
+  function makePreviewPanel() {
+    if (!previewAllowed) return;
+    var panel = el('details', 'holiday-preview-panel'); var summary = el('summary', '', 'Holiday preview'); panel.appendChild(summary);
+    panel.setAttribute('aria-label', 'Holiday theme preview, test site only');
+    var label = el('label', '', 'Theme ');
+    var select = document.createElement('select');
+    select.innerHTML = '<option value="">Today</option>' + THEMES.map(function (t) {
+      return '<option value="' + t.id + '"' + (previewId === t.id ? ' selected' : '') + '>' + t.name + '</option>';
+    }).join('') + '<option value="winter-blend"' + (previewId === 'winter-blend' ? ' selected' : '') + '>Winter blend</option>';
+    select.addEventListener('change', function () {
+      var url = new URL(window.location.href);
+      url.searchParams.delete('holidayDate'); url.searchParams.delete('holidayMode');
+      if (select.value) url.searchParams.set('holidayPreview', select.value);
+      else url.searchParams.delete('holidayPreview');
+      window.location.href = url.toString();
+    });
+    label.appendChild(select);
+    panel.appendChild(label);
+    [['Final minute', 'final-minute'], ['Midnight', 'midnight']].forEach(function (pair) {
+      var b = el('button', '', pair[0]); b.type = 'button';
+      b.addEventListener('click', function () {
+        var url = new URL(window.location.href);
+        url.searchParams.set('holidayPreview', pair[1] === 'midnight' ? 'new-year' : 'new-years-eve');
+        url.searchParams.set('holidayMode', pair[1]);
+        window.location.href = url.toString();
+      });
+      panel.appendChild(b);
+    });
+    document.body.appendChild(panel);
+  }
+
+  function decorate(theme) {
+    var scene = el('div', 'holiday-scene');
+    scene.setAttribute('aria-hidden', 'true');
+    theme.symbols.slice(0, 6).forEach(function (s, i) {
+      var sp = el('span', 'holiday-scene-symbol holiday-scene-' + i, s);
+      scene.appendChild(sp);
+    });
+    document.body.insertBefore(scene, document.body.firstChild);
+
+    var garland = el('div', 'holiday-garland');
+    garland.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 36; i++) garland.appendChild(el('span', 'holiday-light'));
+    var topbar = document.querySelector('.topbar');
+    if (topbar) topbar.appendChild(garland);
+
+    var wordmark = document.querySelector('.wordmark');
+    if (wordmark && !wordmark.querySelector('.holiday-badge')) {
+      var badge = el('span', 'holiday-badge', theme.symbols[0]);
+      badge.setAttribute('aria-hidden', 'true');
+      wordmark.appendChild(badge);
+    }
+
+    var banner = el('div', 'holiday-banner');
+    banner.setAttribute('role', 'note');
+    var strong = el('strong', '', theme.name + ': ');
+    banner.appendChild(strong);
+    banner.appendChild(document.createTextNode(theme.greeting + '.'));
+    if (theme.id === 'new-years-eve' || theme.id === 'new-year') {
+      var mini = el('span', 'holiday-mini-countdown', '');
+      mini.id = 'holiday-mini-countdown';
+      banner.appendChild(mini);
+    }
+    if (window.__primiHolidayToggle) banner.appendChild(window.__primiHolidayToggle);
+    var main = document.querySelector('main');
+    if (main && main.parentNode) main.parentNode.insertBefore(banner, main);
+    else document.body.insertBefore(banner, document.body.firstChild);
+
+    var heroInner = document.querySelector('.hero-inner');
+    if (heroInner) {
+      var chip = el('div', 'holiday-hero-chip', theme.symbols[0] + ' ' + theme.greeting + ' ' + theme.symbols[0]);
+      heroInner.insertBefore(chip, heroInner.firstChild);
+    }
+    var footer = document.querySelector('footer');
+    if (footer) {
+      var foot = el('div', 'holiday-footer-scene', theme.symbols.join('  '));
+      foot.setAttribute('aria-hidden', 'true');
+      footer.insertBefore(foot, footer.firstChild);
+    }
+  }
+
+  function resizeCanvas() {
+    if (!canvas) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function spawnParticle(theme, burst) {
+    var colors = theme.colors.slice(2, 5);
+    var type = theme.particle;
+    return {
+      x: (Math.random() < 0.92 ? (Math.random() < 0.5 ? Math.random() * window.innerWidth * 0.16 : window.innerWidth * (0.84 + Math.random() * 0.16)) : window.innerWidth * (0.2 + Math.random() * 0.6)),
+      y: burst ? window.innerHeight * (0.25 + Math.random() * 0.45) : -30 - Math.random() * window.innerHeight * 0.35,
+      vx: (Math.random() - 0.5) * (burst ? 2.4 : 0.55),
+      vy: burst ? (Math.random() - 0.7) * 2.2 : 0.35 + Math.random() * 0.95,
+      size: 13 + Math.random() * 20,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.025,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      symbol: theme.symbols[Math.floor(Math.random() * theme.symbols.length)],
+      type: type,
+      alpha: 0.28 + Math.random() * 0.42
+    };
+  }
+
+  function launchFirework(theme, power) {
+    rockets.push({
+      x: window.innerWidth * (0.08 + Math.random() * 0.84),
+      y: window.innerHeight + 10,
+      vy: -(window.innerHeight * (0.011 + Math.random() * 0.005)) * (power || 1),
+      targetY: window.innerHeight * (0.12 + Math.random() * 0.38),
+      color: theme.colors[2 + Math.floor(Math.random() * 3)],
+      theme: theme
+    });
+  }
+
+  function explode(rocket) {
+    var count = reduced ? 0 : 54;
+    for (var i = 0; i < count; i++) {
+      var a = (i / count) * Math.PI * 2;
+      var speed = 1.2 + Math.random() * 3.4;
+      particles.push({
+        x: rocket.x, y: rocket.y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed,
+        size: 11 + Math.random() * 13, rot: a, vr: 0.02, color: rocket.color,
+        symbol: ['✦','★','2','3','5','7'][i % 6], type: 'burst', alpha: 1, life: 70 + Math.random() * 35
+      });
+    }
+  }
+
+  function drawParticles(theme, intensity) {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    var now = performance.now();
+    if (theme.particle === 'fireworks' && now - lastLaunch > (intensity > 2 ? 260 : intensity > 1 ? 650 : 1500)) {
+      launchFirework(theme, intensity > 1 ? 1.12 : 1);
+      lastLaunch = now;
+    }
+    rockets = rockets.filter(function (r) {
+      r.y += r.vy;
+      ctx.globalAlpha = 0.95; ctx.fillStyle = r.color;
+      ctx.beginPath(); ctx.arc(r.x, r.y, 3, 0, Math.PI * 2); ctx.fill();
+      if (r.y <= r.targetY) { explode(r); return false; }
+      return true;
+    });
+    particles.forEach(function (p) {
+      p.x += p.vx + Math.sin((now / 900) + p.rot) * 0.18;
+      p.y += p.vy;
+      p.rot += p.vr;
+      if (p.type === 'burst') { p.vy += 0.035; p.alpha -= 0.012; }
+      if (p.y > window.innerHeight + 45 || p.alpha <= 0) Object.assign(p, spawnParticle(theme, false));
+      ctx.save();
+      ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.globalAlpha = Math.max(0, p.alpha);
+      ctx.fillStyle = p.color;
+      ctx.font = '800 ' + p.size + 'px "Bricolage Grotesque", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.shadowColor = p.color; ctx.shadowBlur = theme.level === 1 ? 12 : 5;
+      ctx.fillText(p.symbol, 0, 0);
+      ctx.restore();
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  function startCanvas(theme) {
+    if (reduced || theme.particle === 'none' || theme.solemn) return;
+    canvas = el('canvas', 'holiday-canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(canvas, document.body.firstChild);
+    ctx = canvas.getContext('2d');
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    var count = theme.level === 1 ? 74 : theme.level === 2 ? 38 : 22;
+    if (window.innerWidth < 640) count = Math.round(count * 0.62);
+    for (var i = 0; i < count; i++) {
+      var p = spawnParticle(theme, false);
+      p.y = Math.random() * window.innerHeight;
+      particles.push(p);
+    }
+    if (theme.particle === 'fireworks') { launchFirework(theme, 1); launchFirework(theme, 1); }
+    function frame() {
+      var calm = isCalmNow();
+      document.body.classList.toggle('holiday-calm', calm);
+      if (!calm && !document.hidden) drawParticles(theme, window.__primiHolidayIntensity || 1);
+      raf = requestAnimationFrame(frame);
+    }
+    frame();
+  }
+
+  function centralMidnightEpoch() {
+    var y = Number(centralToday().slice(0, 4));
+    /* Dec 31 to Jan 1 is always Central Standard Time, UTC minus 6. */
+    var target = Date.UTC(y + 1, 0, 1, 6, 0, 0);
+    if (Date.now() > target && centralToday().slice(5) === '01-01') target = Date.UTC(y, 0, 1, 6, 0, 0);
+    return target;
+  }
+
+  function remainingMs() {
+    if (previewMode === 'midnight') return 0;
+    if (simulatedRemaining != null) return Math.max(0, simulatedRemaining - (Date.now() - window.__primiHolidaySimStart));
+    return Math.max(0, centralMidnightEpoch() - Date.now());
+  }
+
+  function makeNewYearCountdown(theme) {
+    var heroInner = document.querySelector('.hero-inner');
+    var box = null;
+    if (heroInner) {
+      box = el('section', 'new-year-countdown');
+      box.setAttribute('aria-label', 'New Year countdown to midnight Central Time');
+      box.innerHTML =
+        '<div class="new-year-kicker">New Year countdown</div>' +
+        '<div class="new-year-title">Midnight Central Time</div>' +
+        '<div class="new-year-digits" aria-live="off">' +
+          '<div class="new-year-unit"><span id="ny-hours">00</span><small>Hours</small></div>' +
+          '<div class="new-year-colon">:</div>' +
+          '<div class="new-year-unit"><span id="ny-mins">00</span><small>Minutes</small></div>' +
+          '<div class="new-year-colon">:</div>' +
+          '<div class="new-year-unit"><span id="ny-secs">00</span><small>Seconds</small></div>' +
+        '</div>' +
+        '<div class="new-year-ring" aria-hidden="true"><span id="ny-ring-fill"></span></div>' +
+        '<p class="new-year-note" id="ny-note">Prime confetti is warming up.</p>';
+      var lede = heroInner.querySelector('.lede');
+      if (lede && lede.nextSibling) heroInner.insertBefore(box, lede.nextSibling);
+      else heroInner.appendChild(box);
+    }
+
+    if (previewMode === 'final-minute') {
+      simulatedRemaining = 65000;
+      window.__primiHolidaySimStart = Date.now();
+    } else if (previewId === 'new-years-eve' && centralToday().slice(5) !== '12-31') {
+      simulatedRemaining = (5 * 3600 + 23 * 60 + 45) * 1000;
+      window.__primiHolidaySimStart = Date.now();
+    }
+
+    var lastSecond = -1;
+    function setDigit(id, value) {
+      var n = document.getElementById(id);
+      if (!n) return;
+      var text = pad(value);
+      if (n.textContent !== text) {
+        n.textContent = text;
+        n.classList.remove('ny-roll'); void n.offsetWidth; n.classList.add('ny-roll');
+      }
+    }
+    function showMidnight() {
+      if (midnightShown || isCalmNow() || !enabled) return;
+      midnightShown = true;
+      window.__primiHolidayIntensity = 3;
+      var overlay = el('div', 'new-year-midnight');
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-label', 'Happy New Year celebration');
+      overlay.innerHTML = '<div class="new-year-midnight-card"><div class="new-year-midnight-primes" aria-hidden="true">2 3 5 7 11 13</div><h2>Happy New Year!</h2><p>Primes, fireworks, and a brand new year of problem solving.</p><button type="button" class="btn">Keep celebrating</button></div>';
+      overlay.querySelector('button').addEventListener('click', function () { overlay.remove(); });
+      document.body.appendChild(overlay);
+      if (!reduced) for (var i = 0; i < 7; i++) setTimeout(function () { launchFirework(theme, 1.2); }, i * 240);
+    }
+    function tick() {
+      var ms = remainingMs();
+      var total = Math.ceil(ms / 1000);
+      var h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
+      setDigit('ny-hours', h); setDigit('ny-mins', m); setDigit('ny-secs', s);
+      var mini = document.getElementById('holiday-mini-countdown');
+      if (mini) mini.textContent = ' ' + pad(h) + ':' + pad(m) + ':' + pad(s) + ' to midnight CT.';
+      var fill = document.getElementById('ny-ring-fill');
+      if (fill) fill.style.width = ((60 - s) / 60 * 100) + '%';
+      var note = document.getElementById('ny-note');
+      var intensity = total <= 60 ? 3 : total <= 3600 ? 2 : 1;
+      window.__primiHolidayIntensity = intensity;
+      document.body.classList.toggle('new-year-final-hour', total <= 3600 && total > 60);
+      document.body.classList.toggle('new-year-final-minute', total <= 60 && total > 10);
+      document.body.classList.toggle('new-year-final-ten', total <= 10 && total > 0);
+      if (note) note.textContent = total <= 10 ? 'Here it comes.' : total <= 60 ? 'Final minute. Feel the pulse.' : total <= 3600 ? 'Final hour. Fireworks are speeding up.' : 'Prime confetti is warming up.';
+      if (total <= 10 && total > 0 && total !== lastSecond && !reduced && !isCalmNow()) {
+        var big = el('div', 'new-year-big-number', String(total));
+        big.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(big);
+        setTimeout(function () { big.remove(); }, 920);
+        launchFirework(theme, 1.15);
+      }
+      if (total === 0) showMidnight();
+      lastSecond = total;
+    }
+    tick();
+    countdownTimer = setInterval(tick, 200);
+  }
+
+  function apply() {
+    if (!document.body) return;
+    makePreviewPanel();
+    if (!active) return;
+    makeToggle();
+    if (!enabled) {
+      document.body.classList.add('holiday-off');
+      return;
+    }
+    var theme = active.theme;
+    document.body.classList.add('holiday-on', 'holiday-level-' + theme.level);
+    if (theme.solemn) document.body.classList.add('holiday-solemn');
+    if (contestDay) document.body.classList.add('holiday-contest-day');
+    document.body.dataset.holiday = theme.id;
+    var vars = ['--h-bg','--h-panel','--h-accent','--h-accent-2','--h-accent-3','--h-glow'];
+    vars.forEach(function (name, i) { document.body.style.setProperty(name, theme.colors[i]); });
+    decorate(theme);
+    startCanvas(theme);
+    if (theme.id === 'new-years-eve' || theme.id === 'new-year') makeNewYearCountdown(theme);
+    var observer = new MutationObserver(function () {
+      document.body.classList.toggle('holiday-calm', isCalmNow());
+    });
+    observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    if (previewMode === 'calm') document.body.classList.add('test-focus-mode');
+    document.body.classList.toggle('holiday-calm', isCalmNow());
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+  else apply();
+})();

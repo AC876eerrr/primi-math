@@ -1370,3 +1370,175 @@ section h2{letter-spacing:-.02em}
 .reveal-armed{transform:translateY(8px)}
 .podium-armed .hero-prize{transform:translateY(10px) scaleY(.97)}
 .hero-prize-note{margin-top:18px}
+
+/* ===== Holiday theme system (approved Dec 19, 2026) =====
+   Shared variables are set by app.js from the active holiday.
+   Decorations live behind content or at the edges, never over words.
+   Active contest, mock, and timed Trick screens get holiday-calm:
+   palette and border only, no canvas, garland, scene, or countdown. */
+body.holiday-on{
+  --bg:var(--h-bg);
+  --panel:var(--h-panel);
+  --panel-2:color-mix(in srgb,var(--h-panel) 82%,#000);
+  --border:color-mix(in srgb,var(--h-accent) 42%,#26344D);
+  --lime:var(--h-accent);
+  --lime-dim:var(--h-accent-2);
+  --lime-strong:var(--h-accent);
+  --lime-hover:color-mix(in srgb,var(--h-accent) 78%,#fff);
+  --lime-soft:color-mix(in srgb,var(--h-accent) 16%,transparent);
+  --lime-tint:color-mix(in srgb,var(--h-accent) 18%,var(--h-panel));
+  --lime-tint-2:color-mix(in srgb,var(--h-accent) 12%,var(--h-panel));
+  --lime-tint-text:#FFF7D6;
+  --lime-text:var(--h-accent);
+  --page-accent:var(--h-accent);
+  --page-accent-text:var(--h-accent);
+  --topbar-bg:color-mix(in srgb,var(--h-bg) 90%,transparent);
+  background:
+    radial-gradient(900px 520px at 8% -120px,var(--h-glow),transparent 68%),
+    radial-gradient(820px 520px at 96% 4%,color-mix(in srgb,var(--h-accent-2) 24%,transparent),transparent 70%),
+    radial-gradient(760px 620px at 50% 112%,color-mix(in srgb,var(--h-accent-3) 18%,transparent),transparent 72%),
+    var(--h-bg);
+}
+body.holiday-on[data-theme="light"],html[data-theme="light"] body.holiday-on{
+  --bg:color-mix(in srgb,var(--h-accent) 10%,#FFFDF5);
+  --panel:#FFFFFF;
+  --panel-2:color-mix(in srgb,var(--h-accent) 9%,#FFFFFF);
+  --border:color-mix(in srgb,var(--h-accent) 45%,#D8DEE9);
+  --lime-text:color-mix(in srgb,var(--h-accent) 58%,#1B2433);
+  --page-accent-text:color-mix(in srgb,var(--h-accent) 58%,#1B2433);
+  --lime-tint-text:#243044;
+  --topbar-bg:rgba(255,253,245,.92);
+  background:
+    radial-gradient(900px 520px at 8% -120px,var(--h-glow),transparent 68%),
+    radial-gradient(820px 520px at 96% 4%,color-mix(in srgb,var(--h-accent-2) 20%,transparent),transparent 70%),
+    linear-gradient(180deg,#FFFDF5,color-mix(in srgb,var(--h-accent) 10%,#FFFDF5));
+}
+body.holiday-on main,body.holiday-on .sticky-head,body.holiday-on footer,body.holiday-on .holiday-banner{position:relative;z-index:2}
+.holiday-scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.holiday-scene::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 4% 18%,var(--h-glow),transparent 24%),
+  radial-gradient(circle at 96% 22%,color-mix(in srgb,var(--h-accent-2) 28%,transparent),transparent 26%),
+  radial-gradient(circle at 50% 108%,color-mix(in srgb,var(--h-accent-3) 24%,transparent),transparent 34%)}
+.holiday-scene-symbol{position:absolute;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;line-height:1;opacity:.15;filter:drop-shadow(0 0 18px var(--h-glow));animation:holidayDrift 9s ease-in-out infinite alternate}
+.holiday-scene-0{left:-18px;top:12%;font-size:clamp(72px,11vw,150px)}
+.holiday-scene-1{right:-12px;top:18%;font-size:clamp(64px,10vw,138px);animation-delay:-2s}
+.holiday-scene-2{left:1%;top:58%;font-size:clamp(52px,8vw,112px);animation-delay:-4s}
+.holiday-scene-3{right:1%;top:64%;font-size:clamp(52px,8vw,112px);animation-delay:-1s}
+.holiday-scene-4{left:4%;bottom:3%;font-size:clamp(42px,6vw,84px);animation-delay:-5s}
+.holiday-scene-5{right:4%;bottom:5%;font-size:clamp(42px,6vw,84px);animation-delay:-3s}
+@keyframes holidayDrift{from{transform:translateY(8px) rotate(-4deg)}to{transform:translateY(-14px) rotate(5deg)}}
+.holiday-canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
+body.holiday-on .topbar{position:relative;overflow:hidden;background:linear-gradient(90deg,color-mix(in srgb,var(--h-accent-2) 22%,var(--topbar-bg)),var(--topbar-bg),color-mix(in srgb,var(--h-accent-3) 20%,var(--topbar-bg)));border-bottom:2px solid color-mix(in srgb,var(--h-accent) 58%,transparent);box-shadow:0 10px 34px var(--h-glow)}
+body.holiday-on .site-nav{background:linear-gradient(90deg,color-mix(in srgb,var(--h-panel) 92%,transparent),color-mix(in srgb,var(--h-accent) 16%,var(--h-panel)),color-mix(in srgb,var(--h-panel) 92%,transparent));border-bottom:1px solid color-mix(in srgb,var(--h-accent) 45%,transparent)}
+body.holiday-on .nav-link.active{color:var(--h-accent);text-shadow:0 0 16px var(--h-glow)}
+.holiday-garland{position:absolute;left:0;right:0;bottom:2px;height:12px;display:flex;justify-content:space-between;padding:0 8px;pointer-events:none}
+.holiday-light{width:8px;height:8px;border-radius:50%;background:var(--h-accent);box-shadow:0 0 12px var(--h-accent),0 0 22px var(--h-glow);animation:holidayTwinkle 1.4s ease-in-out infinite alternate}
+.holiday-light:nth-child(3n+2){background:var(--h-accent-2);box-shadow:0 0 12px var(--h-accent-2),0 0 22px var(--h-glow);animation-delay:-.45s}
+.holiday-light:nth-child(3n){background:var(--h-accent-3);box-shadow:0 0 12px var(--h-accent-3),0 0 22px var(--h-glow);animation-delay:-.9s}
+@keyframes holidayTwinkle{from{opacity:.45;transform:scale(.82)}to{opacity:1;transform:scale(1.18)}}
+.holiday-badge{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-left:8px;border-radius:50%;vertical-align:middle;background:radial-gradient(circle at 35% 30%,#fff8,var(--h-accent) 58%,var(--h-accent-2));box-shadow:0 0 18px var(--h-glow);font-size:17px}
+.holiday-banner{max-width:1120px;margin:16px auto 0;padding:13px 20px;text-align:center;font-weight:750;line-height:1.45;color:var(--text);background:linear-gradient(90deg,color-mix(in srgb,var(--h-accent-2) 30%,var(--panel)),color-mix(in srgb,var(--h-accent) 24%,var(--panel)),color-mix(in srgb,var(--h-accent-3) 28%,var(--panel)));border:2px solid color-mix(in srgb,var(--h-accent) 68%,transparent);border-radius:999px;box-shadow:0 14px 36px rgba(0,0,0,.24),0 0 28px var(--h-glow)}
+.holiday-banner strong{color:var(--h-accent)}
+html[data-theme="light"] .holiday-banner strong{color:color-mix(in srgb,var(--h-accent) 55%,#1B2433)}
+.holiday-mini-countdown{font-variant-numeric:tabular-nums;font-weight:900;color:var(--h-accent)}
+.holiday-toggle{border:1px solid color-mix(in srgb,var(--h-accent,#C6F24E) 62%,transparent);background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--text);border-radius:999px;padding:7px 12px;font-weight:800;font-size:.86rem;white-space:nowrap}
+.holiday-toggle:hover{box-shadow:0 0 18px var(--h-glow,rgba(198,242,78,.25))}
+.holiday-toggle-floating{position:fixed;right:14px;bottom:14px;z-index:60}
+body.holiday-on .hero{background:
+  radial-gradient(720px 420px at 50% -80px,var(--h-glow),transparent 70%),
+  linear-gradient(180deg,color-mix(in srgb,var(--h-accent) 13%,transparent),transparent 68%)}
+body.holiday-on .hero-inner{position:relative;z-index:3}
+.holiday-hero-chip{display:inline-flex;max-width:100%;margin:0 auto 16px;padding:8px 16px;border-radius:999px;border:2px solid color-mix(in srgb,var(--h-accent) 72%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--h-accent-2) 28%,var(--panel)),color-mix(in srgb,var(--h-accent-3) 26%,var(--panel)));font-weight:900;line-height:1.35;box-shadow:0 12px 32px rgba(0,0,0,.24),0 0 26px var(--h-glow)}
+body.holiday-on .hero h1 .accent,body.holiday-on .accent{color:var(--h-accent);text-shadow:0 0 24px var(--h-glow)}
+body.holiday-on .eyebrow,body.holiday-on .sec-title{color:var(--text)}
+body.holiday-on .sec-title::after{content:"";display:block;height:5px;margin-top:8px;border-radius:999px;background:linear-gradient(90deg,var(--h-accent-2),var(--h-accent),var(--h-accent-3));box-shadow:0 0 18px var(--h-glow)}
+body.holiday-on .btn{background:linear-gradient(135deg,var(--h-accent),color-mix(in srgb,var(--h-accent) 62%,var(--h-accent-2)));color:#111827;box-shadow:0 12px 30px var(--h-glow)}
+body.holiday-on .btn.ghost{background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--text);border:2px solid color-mix(in srgb,var(--h-accent) 62%,transparent)}
+body.holiday-on .chip,body.holiday-on .hero-chip{border-color:color-mix(in srgb,var(--h-accent) 58%,transparent);box-shadow:0 8px 24px rgba(0,0,0,.18),0 0 18px var(--h-glow)}
+body.holiday-on .stat-card,body.holiday-on .div-tile,body.holiday-on .journal-card,body.holiday-on .potw-card,body.holiday-on .topic-subject,body.holiday-on .sponsor-strip-card,body.holiday-on .hero-prize,body.holiday-on .count-box,body.holiday-on .announcement,body.holiday-on .special-mock-banner,body.holiday-on .refresh-banner,body.holiday-on .card,body.holiday-on .panel,body.holiday-on .shop-card,body.holiday-on .mock-card,body.holiday-on details,body.holiday-on .faq-item{
+  border-color:color-mix(in srgb,var(--h-accent) 52%,var(--border));
+  background:linear-gradient(155deg,color-mix(in srgb,var(--h-accent) 11%,transparent),transparent 52%),linear-gradient(25deg,color-mix(in srgb,var(--h-accent-3) 8%,transparent),transparent 58%),var(--panel);
+  box-shadow:0 16px 38px rgba(0,0,0,.24),0 0 24px color-mix(in srgb,var(--h-glow) 58%,transparent)}
+body.holiday-on .drill-card{border-color:color-mix(in srgb,var(--h-accent) 48%,var(--border));box-shadow:0 16px 38px rgba(0,0,0,.24),0 0 22px color-mix(in srgb,var(--h-glow) 52%,transparent)}
+body.holiday-on .count-box .num,body.holiday-on .stat-num{color:var(--h-accent);text-shadow:0 0 18px var(--h-glow)}
+body.holiday-on footer{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--h-accent-2) 18%,var(--h-bg)));border-top:2px solid color-mix(in srgb,var(--h-accent) 48%,transparent)}
+.holiday-footer-scene{text-align:center;font-size:clamp(24px,4vw,42px);letter-spacing:.35em;line-height:1.3;padding:18px 12px 4px;opacity:.9;text-shadow:0 0 20px var(--h-glow);overflow:hidden;white-space:nowrap}
+body.holiday-level-2 .holiday-scene-symbol{opacity:.10}
+body.holiday-level-3 .holiday-scene-symbol{opacity:.08}
+body.holiday-solemn .holiday-garland,body.holiday-solemn .holiday-canvas{display:none}
+body.holiday-solemn .holiday-banner{border-radius:18px;box-shadow:none}
+body.holiday-calm .holiday-canvas,body.holiday-calm .holiday-scene,body.holiday-calm .holiday-garland,body.holiday-calm .holiday-footer-scene,body.holiday-calm .new-year-countdown,body.holiday-calm .holiday-preview-panel{display:none!important}
+body.holiday-calm .holiday-banner{margin-top:10px;border-radius:14px;box-shadow:none}
+body.test-focus-mode .holiday-toggle,body.test-focus-mode .holiday-banner{display:none!important}
+body.holiday-contest-day .holiday-scene-symbol{opacity:.06}
+body.holiday-off .holiday-scene,body.holiday-off .holiday-canvas{display:none}
+
+/* New Year countdown */
+.new-year-countdown{position:relative;max-width:760px;margin:24px auto 8px;padding:24px 20px 20px;border-radius:28px;border:2px solid color-mix(in srgb,var(--h-accent) 78%,transparent);background:radial-gradient(520px 240px at 50% -70px,var(--h-glow),transparent 70%),linear-gradient(155deg,color-mix(in srgb,var(--h-accent-2) 24%,var(--panel)),var(--panel));box-shadow:0 24px 64px rgba(0,0,0,.38),0 0 44px var(--h-glow);overflow:hidden}
+.new-year-countdown::before{content:"2 3 5 7 11 13 17 19";position:absolute;left:0;right:0;top:8px;text-align:center;font-weight:900;letter-spacing:.45em;color:color-mix(in srgb,var(--h-accent) 52%,transparent);font-size:.82rem;pointer-events:none}
+.new-year-kicker{margin-top:14px;text-transform:uppercase;letter-spacing:.22em;font-weight:900;color:var(--h-accent);font-size:.86rem}
+.new-year-title{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.55rem,4vw,2.5rem);font-weight:800;line-height:1.1;margin:4px 0 14px}
+.new-year-digits{display:flex;align-items:stretch;justify-content:center;gap:10px}
+.new-year-unit{min-width:118px;padding:14px 12px 10px;border-radius:22px;background:linear-gradient(180deg,#1B2347,#080D24);border:2px solid color-mix(in srgb,var(--h-accent) 72%,transparent);box-shadow:inset 0 1px 0 #fff5,0 16px 38px rgba(0,0,0,.36),0 0 30px var(--h-glow)}
+.new-year-unit span{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(3.2rem,10vw,6.4rem);font-weight:800;line-height:.95;font-variant-numeric:tabular-nums;color:#FFF3C4;text-shadow:0 0 18px var(--h-accent),0 0 42px var(--h-glow)}
+.new-year-unit small{display:block;margin-top:6px;text-transform:uppercase;letter-spacing:.18em;font-weight:900;color:#C0C8FF;font-size:.72rem}
+.new-year-colon{align-self:center;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(2.6rem,8vw,5rem);font-weight:800;color:var(--h-accent);text-shadow:0 0 24px var(--h-glow);animation:holidayTwinkle 1s ease-in-out infinite alternate}
+.ny-roll{animation:nyRoll .42s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes nyRoll{0%{transform:translateY(-16px) scale(.94);opacity:.35}100%{transform:none;opacity:1}}
+.new-year-ring{height:10px;margin:18px auto 10px;max-width:560px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+.new-year-ring span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--h-accent-2),var(--h-accent),var(--h-accent-3));box-shadow:0 0 18px var(--h-glow);transition:width .25s linear}
+.new-year-note{font-weight:800;color:var(--muted)}
+body.new-year-final-hour .new-year-countdown{box-shadow:0 28px 76px rgba(0,0,0,.44),0 0 64px var(--h-glow)}
+body.new-year-final-minute .new-year-countdown{animation:nyPulse 1s ease-in-out infinite}
+body.new-year-final-minute .new-year-unit span{color:#FFFFFF}
+@keyframes nyPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.018)}}
+.new-year-big-number{position:fixed;inset:0;z-index:9998;display:grid;place-items:center;pointer-events:none;font-family:"Bricolage Grotesque",sans-serif;font-size:min(62vw,520px);font-weight:800;line-height:1;color:#FFF3C4;text-shadow:0 0 34px var(--h-accent),0 0 90px var(--h-glow);animation:nyBig .92s ease-out both}
+@keyframes nyBig{0%{opacity:0;transform:scale(.72)}22%{opacity:1;transform:scale(1.04)}100%{opacity:0;transform:scale(1.16)}}
+.new-year-midnight{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:radial-gradient(720px 460px at 50% 38%,var(--h-glow),transparent 70%),rgba(3,6,18,.72);backdrop-filter:blur(3px)}
+.new-year-midnight-card{max-width:680px;width:100%;text-align:center;padding:38px 26px;border-radius:30px;border:2px solid var(--h-accent);background:linear-gradient(155deg,#141B45,#070B20);box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 70px var(--h-glow);color:#F7F3FF}
+.new-year-midnight-card h2{font-size:clamp(2.6rem,9vw,5.4rem);line-height:1;color:#FFF3C4;text-shadow:0 0 28px var(--h-accent),0 0 64px var(--h-glow);margin:10px 0}
+.new-year-midnight-card p{font-size:1.12rem;font-weight:700;color:#DCE3FF;margin:0 auto 22px;max-width:520px}
+.new-year-midnight-primes{font-weight:900;letter-spacing:.42em;color:var(--h-accent)}
+
+/* Test-only preview panel */
+.holiday-preview-panel{position:fixed;left:12px;bottom:12px;z-index:80;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:min(94vw,620px);padding:10px 12px;border-radius:16px;background:rgba(7,11,20,.94);color:#F3F4F6;border:1px solid #FFD166;box-shadow:0 16px 42px rgba(0,0,0,.42);font-size:.9rem;font-weight:800}
+.holiday-preview-panel select,.holiday-preview-panel button{font:inherit;border-radius:999px;border:1px solid #FFD166;background:#111827;color:#FFF3C4;padding:6px 10px;font-weight:800}
+body.test-focus-mode .holiday-preview-panel{display:none!important}
+
+@media(max-width:640px){
+  .holiday-banner{margin:12px 12px 0;border-radius:20px;padding:12px 14px}
+  .holiday-scene-symbol{opacity:.10}
+  .holiday-scene-0{left:-34px}.holiday-scene-1{right:-30px}.holiday-scene-2{left:-24px}.holiday-scene-3{right:-24px}
+  .holiday-toggle{font-size:.78rem;padding:6px 9px}
+  .new-year-countdown{padding:20px 12px 16px;border-radius:24px}
+  .new-year-digits{gap:6px}
+  .new-year-unit{min-width:0;flex:1;padding:12px 6px 9px;border-radius:18px}
+  .new-year-unit span{font-size:clamp(2.65rem,15vw,4.4rem)}
+  .new-year-colon{font-size:2.2rem}
+  .holiday-footer-scene{letter-spacing:.18em}
+}
+@media(prefers-reduced-motion:reduce){
+  .holiday-scene-symbol,.holiday-light,.new-year-colon,body.new-year-final-minute .new-year-countdown,.ny-roll,.new-year-big-number{animation:none!important}
+  .holiday-canvas{display:none!important}
+  .new-year-ring span{transition:none}
+}
+
+/* Holiday readability pass from phone screenshot check */
+body.holiday-on .refresh-banner,body.holiday-on .special-mock-banner{color:var(--text);background:linear-gradient(135deg,color-mix(in srgb,var(--h-accent-2) 34%,var(--h-panel)),color-mix(in srgb,var(--h-accent-3) 26%,var(--h-panel)))}
+html[data-theme="light"] body.holiday-on .refresh-banner,html[data-theme="light"] body.holiday-on .special-mock-banner{color:#1B2433;background:linear-gradient(135deg,color-mix(in srgb,var(--h-accent-2) 22%,#fff),color-mix(in srgb,var(--h-accent-3) 18%,#fff))}
+body.holiday-on .stat-card,body.holiday-on .div-tile,body.holiday-on .journal-card,body.holiday-on .potw-card,body.holiday-on .topic-subject,body.holiday-on .sponsor-strip-card,body.holiday-on .hero-prize,body.holiday-on .count-box,body.holiday-on .announcement,body.holiday-on .card,body.holiday-on .panel,body.holiday-on .shop-card,body.holiday-on .mock-card,body.holiday-on details,body.holiday-on .faq-item{background:linear-gradient(155deg,color-mix(in srgb,var(--h-accent) 13%,var(--h-panel)),var(--h-panel) 58%),var(--h-panel)}
+html[data-theme="light"] body.holiday-on .stat-card,html[data-theme="light"] body.holiday-on .div-tile,html[data-theme="light"] body.holiday-on .journal-card,html[data-theme="light"] body.holiday-on .potw-card,html[data-theme="light"] body.holiday-on .topic-subject,html[data-theme="light"] body.holiday-on .sponsor-strip-card,html[data-theme="light"] body.holiday-on .hero-prize,html[data-theme="light"] body.holiday-on .count-box,html[data-theme="light"] body.holiday-on .announcement,html[data-theme="light"] body.holiday-on .card,html[data-theme="light"] body.holiday-on .panel,html[data-theme="light"] body.holiday-on .shop-card,html[data-theme="light"] body.holiday-on .mock-card,html[data-theme="light"] body.holiday-on details,html[data-theme="light"] body.holiday-on .faq-item{background:linear-gradient(155deg,color-mix(in srgb,var(--h-accent) 10%,#fff),#fff 60%),#fff}
+.holiday-hero-chip{background:linear-gradient(90deg,color-mix(in srgb,var(--h-accent-2) 34%,var(--h-panel)),color-mix(in srgb,var(--h-accent-3) 30%,var(--h-panel)))}
+.holiday-toggle-floating{right:12px;bottom:12px;z-index:70;background:rgba(7,11,20,.92);color:#FFF7D6;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.holiday-preview-panel{left:10px;bottom:10px;max-width:min(72vw,430px);padding:8px 10px;font-size:.82rem;opacity:.96}
+.holiday-preview-panel select{max-width:150px}
+@media(max-width:640px){.holiday-preview-panel{max-width:62vw}.holiday-preview-panel label{font-size:.78rem}.holiday-toggle-floating{bottom:10px;right:10px;font-size:.78rem}}
+
+.holiday-banner .holiday-toggle{margin-left:12px;vertical-align:middle}
+.holiday-preview-panel summary{cursor:pointer;color:#FFF3C4}
+.holiday-preview-panel:not([open]){padding:7px 12px}
+@media(max-width:640px){.holiday-banner .holiday-toggle{display:inline-block;margin:8px auto 0}}
+
+body.holiday-on .hero-prize{color:var(--text)}
+body.holiday-on .hero-prize strong{color:var(--h-accent)}
+body.holiday-on .hero-prize-place,body.holiday-on .hero-prize span{color:var(--muted)}
