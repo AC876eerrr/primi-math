@@ -5357,8 +5357,8 @@ async function fillPortalPotw() {
 
 /* ----- XP profile, badges, themes and rewards -----
    Earn: registration 20 XP, Problem of the Week 10 XP, Trick 5 XP,
-   placement 150/100/50 XP. Spend: theme 15 XP, mock test 45 XP,
-   drill pack 75 XP. Full details live on /xp-shop.html. The portal
+   placement 150/100/50 XP. Spend: theme 15 XP, mock test 60 XP,
+   drill pack 120 XP. Full details live on /xp-shop.html. The portal
    shows only a compact balance and link. Redemption is by email to
    help@primimath.com and the organizer grants the reward. */
 let activeXpTheme = 'lime';
@@ -5448,14 +5448,14 @@ function renderXpProfile(data) {
     const grantedDrills = (data.grants || []).filter((g) => g.kind === 'drill');
     drillNote.textContent = grantedDrills.length
       ? 'You have redeemed ' + grantedDrills.length + ' drill pack' + (grantedDrills.length === 1 ? '' : 's') + ' with XP.'
-      : 'Drill pack: 75 XP for one individual pack. Email help@primimath.com with your username and the pack you want.';
+      : 'Drill pack: ' + (data.drillCost || 120) + ' XP for one individual pack. Email help@primimath.com with your username and the pack you want.';
   }
   const mockNote = $('#xp-mock-note');
   if (mockNote) {
     const granted = (data.grants || []).filter((g) => g.kind === 'mock');
     mockNote.textContent = granted.length
       ? 'You have redeemed ' + granted.length + ' mock test' + (granted.length === 1 ? '' : 's') + ' with XP. Each one lasts 1 month from the day it was granted.'
-      : 'Mock test: 45 XP. Email help@primimath.com with your username and the mock test you want.';
+      : 'Mock test: ' + (data.mockCost || 60) + ' XP. Email help@primimath.com with your username and the mock test you want.';
   }
 }
 
