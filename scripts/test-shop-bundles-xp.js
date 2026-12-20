@@ -19,6 +19,9 @@ const BUNDLES = [
 function staticChecks() {
   const server = read('server.js');
   const shop = read('public/shop.html');
+  const app = read('public/app.js');
+  const faq = read('public/faq.html');
+  const email = read('lib/email.js');
   const checklist = read('docs/bundle-stripe-checklist.md');
   for (const [id, cents] of BUNDLES) {
     assert(server.includes(`id: '${id}'`) && server.includes(`priceCents: ${cents}`), 'catalog ' + id);
@@ -29,6 +32,16 @@ function staticChecks() {
     assert(shop.includes(text) || server.includes(text), 'copy ' + text);
   }
   assert(shop.includes('id="panel-bundles"'), 'bundles tab panel');
+  // Pi Day: badge + 250 XP + 1 mystery box, same pattern as the
+  // other seasonal bundles. No puzzle pack anywhere in bundle copy.
+  assert(server.includes("includes: ['Pi Day badge', '250 XP', '1 mystery box']"), 'pi day includes');
+  assert(server.includes("grants: { xp: 250, mysteryBoxes: 1, cosmetics: ['seasonal-badge:pi-day'] }"), 'pi day grant');
+  assert(app.includes("['bundle-pi-day', 'Pi Day Bundle', '$9.99', ['Pi Day badge', '250 XP', '1 mystery box']]"), 'pi day fallback');
+  assert(faq.includes('Pi Day $9.99 (Pi Day badge, 250 XP, 1 mystery box)'), 'pi day faq');
+  assert(checklist.includes('Pi Day Bundle contents: Pi Day badge, 250 XP, and 1 mystery box'), 'pi day docs');
+  for (const src of [server, app, shop, faq, email]) {
+    assert(!src.includes('1 printable puzzle pack credit'), 'no pi puzzle pack copy');
+  }
 }
 
 async function waitFor(url) {
@@ -80,9 +93,17 @@ async function main() {
     'Test School', 'USA', 'TX', 'bundle_kid', await bcrypt.hash('pass1234', 4)
   );
   await db.registerForContest(user.id, '2027-02-20'); // 20 earned XP
-  // Pre-own animated username so Cosmetic Bundle duplicate refunds.
+  // Pre-own username color so Cosmetic Bundle duplicate refunds.
   await db.redeemXpCosmetic('bundle_kid',
-    { id: 'animated-username:rainbow-primes', category: 'animated-username', cost: 0 }, 'test');
+    { id: 'username-color:ocean', category: 'username-color', cost: 0 }, 'test');
+  // Legacy Pi Day buyer: unused puzzle credit from before Dec 20.
+  await db.recordBundlePurchaseRow('bundle_kid', 'bundle-pi-day', '2026', 'cs_test_legacy_pi');
+  await db.grantBundleCredit('bundle_kid', 'puzzle', 'cs_test_legacy_pi', 1);
+  // Fresh Pi Day buyer for the new mystery-box grant.
+  await db.createUser(
+    'Pi Kid', 6, 'division-1', 'parent2@example.com', '2015-01-01',
+    'Test School', 'USA', 'TX', 'pi_kid', await bcrypt.hash('pass1234', 4)
+  );
 
   const env = {
     ...process.env,
@@ -92,6 +113,11 @@ async function main() {
     SHOP_PAYMENT_LINKS_JSON: JSON.stringify({
       'bundle-starter': 'https://buy.stripe.com/test_starter',
       'bundle-prime-infinity': 'https://buy.stripe.com/test_infinity',
+      // Render live keys wired Dec 19, 2026 use -power spellings.
+      'bundle-algebra-power': 'https://buy.stripe.com/test_algebra_power',
+      'bundle-geometry-power': 'https://buy.stripe.com/test_geometry_power',
+      'bundle-number-theory-power': 'https://buy.stripe.com/test_number_theory_power',
+      'bundle-counting-power': 'https://buy.stripe.com/test_counting_power',
     }),
     EMAIL_CAPTURE_FILE: captureFile,
   };
@@ -115,6 +141,9 @@ async function main() {
     const byId = Object.fromEntries(r.data.bundles.map((b) => [b.id, b]));
     for (const [id, cents] of BUNDLES) assert.equal(byId[id].priceCents, cents, 'price ' + id);
     assert.equal(byId['bundle-starter'].paymentReady, true);
+    for (const id of ['bundle-algebra', 'bundle-geometry', 'bundle-number-theory', 'bundle-counting']) {
+      assert.equal(byId[id].paymentReady, true, '-power env key connects ' + id);
+    }
     assert.equal(byId['bundle-practice'].paymentReady, false, 'missing link coming soon');
     assert.equal(byId['bundle-prime-infinity'].chooseDivision, true);
     assert.equal(byId['bundle-prime-infinity'].chooseDrillLevel, true);
@@ -142,6 +171,12 @@ async function main() {
       'choices carried to Stripe');
     r = await jsonFetch(jar, base + '/api/bundles/bundle-starter/buy', { method: 'POST', body: '{}' });
     assert.ok(r.data.redirectUrl.includes('client_reference_id=bundle_kid'), 'username carried');
+    r = await jsonFetch(jar, base + '/api/bundles/bundle-algebra/buy', { method: 'POST', body: '{}' });
+    assert.equal(r.status, 200, 'canonical subject buy uses -power link');
+    assert.ok(r.data.redirectUrl.startsWith('https://buy.stripe.com/test_algebra_power?'), 'algebra power redirect');
+    r = await jsonFetch(jar, base + '/api/bundles/bundle-geometry-power/buy', { method: 'POST', body: '{}' });
+    assert.equal(r.status, 200, 'alias subject buy accepted');
+    assert.equal(r.data.bundleId, 'bundle-geometry', 'alias canonicalized');
 
     const stripe = require('stripe')('sk_test_webhook_verify_only');
     async function webhook(session) {
@@ -197,20 +232,34 @@ async function main() {
     await grant('bundle-champion', 3499);
     await grant('bundle-cosmetic', 1499);
     await grant('bundle-algebra', 1299);
+    // Live Stripe success URL carries the -power product key.
+    await grant('bundle-counting-power', 1299);
+    r = await jsonFetch(jar, base + '/api/bundles/bundle-counting-power/confirm', {
+      method: 'POST', body: JSON.stringify({ sessionId: 'cs_test_bundle-counting-power' }),
+    });
+    assert.equal(r.data.bundleId, 'bundle-counting', 'confirm alias canonicalized');
+    assert.equal(r.data.granted, true, 'confirm sees -power webhook grant');
     r = await jsonFetch(jar, base + '/api/bundles');
     assert.deepEqual(r.data.credits, { drill: 3, report: 1, puzzle: 0 },
       'practice 1 + champion 2 drill credits, 1 report credit');
+    // Legacy unused Pi Day puzzle credit converted to 1 mystery box.
+    assert.equal((r.data.convertedMysteryBoxes || []).length, 1, 'legacy pi credit converted');
+    assert.ok(r.data.convertedMysteryBoxes[0].itemId, 'converted mystery item');
+    r = await jsonFetch(jar, base + '/api/bundles');
+    assert.equal((r.data.convertedMysteryBoxes || []).length, 0, 'conversion happens once');
+    assert.equal(r.data.credits.puzzle, 0, 'legacy puzzle credit claimed');
     assert.equal(r.data.bundles.find((b) => b.id === 'bundle-champion').owned, true);
     const shop = await db.getShopPurchasesByUsername('bundle_kid');
     assert.ok(shop.some((x) => x.product_id === 'drill-amc8-algebra'),
       'algebra drill matches Division 1 AMC 8');
     r = await jsonFetch(jar, base + '/api/xp/profile');
     // 100 starter + 250 practice + 500 champion + 500 cosmetic
-    // + 120 duplicate animated username + mystery duplicate 0 or 20
+    // + 30 duplicate username color + mystery duplicate 0 or 20
     // + 150 algebra + 180 algebra mock shortfall (Champion already
-    // granted all 10) = 1800 or 1820 purchased XP.
-    assert.ok([1800, 1820].includes(r.data.purchasedXp), 'purchased XP total ' + r.data.purchasedXp);
-    assert.ok(r.data.cosmetics.items.some((c) => c.id === 'cursor-trail:prime-sparkles' && c.owned), 'cursor trail granted');
+    // granted all 10) + 150 counting + 180 counting mock shortfall
+    // = 2130 or 2150 purchased XP.
+    assert.ok([2040, 2060, 2080].includes(r.data.purchasedXp), 'purchased XP total ' + r.data.purchasedXp);
+    assert.ok(r.data.cosmetics.items.some((c) => c.id === 'avatar-frame:prime-ring' && c.owned), 'avatar frame granted');
 
     // Drill credit redeem: owned pack rejected, choice granted once.
     r = await jsonFetch(jar, base + '/api/bundles/credits/drill/redeem', {
@@ -240,9 +289,9 @@ async function main() {
       assert.ok(shop2.some((x) => x.product_id === id), 'infinity drill ' + id);
     }
     r = await jsonFetch(jar, base + '/api/xp/profile');
-    assert.ok(r.data.purchasedXp >= 1800 + 2500, 'infinity 2500 XP added');
+    assert.ok(r.data.purchasedXp >= 2040 + 2500, 'infinity 2500 XP added');
     for (const item of ['username-color:ocean', 'avatar-frame:prime-ring',
-      'profile-banner:prime-spiral', 'certificate-frame:gold-foil', 'prime-pet:pet-2']) {
+      'profile-banner:prime-spiral', 'certificate-frame:gold-foil']) {
       assert.ok(r.data.cosmetics.items.some((c) => c.id === item && c.owned), 'cosmetics pack ' + item);
     }
     // Invalid choice webhook grants nothing.
@@ -253,9 +302,28 @@ async function main() {
     });
     assert.equal(r.data.ignored, 'bundle-invalid-choice');
 
+    // New Pi Day grant: badge + 250 XP + 1 mystery box, no puzzle credit.
+    await grant('bundle-pi-day', 999, 'pi_kid');
+    const piJar = cookieJar();
+    r = await jsonFetch(piJar, base + '/api/portal/login', {
+      method: 'POST', body: JSON.stringify({ username: 'pi_kid', password: 'pass1234' }),
+    });
+    assert.equal(r.status, 200, 'pi kid login');
+    r = await jsonFetch(piJar, base + '/api/bundles');
+    const piBundle = r.data.bundles.find((b) => b.id === 'bundle-pi-day');
+    assert.deepEqual(piBundle.includes, ['Pi Day badge', '250 XP', '1 mystery box'], 'pi day shop includes');
+    assert.equal(piBundle.priceCents, 999, 'pi day price unchanged');
+    assert.equal(r.data.credits.puzzle, 0, 'new pi grant has no puzzle credit');
+    assert.equal((r.data.convertedMysteryBoxes || []).length, 0, 'new pi grant needs no conversion');
+    r = await jsonFetch(piJar, base + '/api/xp/profile');
+    assert.ok(r.data.cosmetics.items.some((c) => c.id === 'seasonal-badge:pi-day' && c.owned), 'pi badge granted');
+    assert.ok([250, 270].includes(r.data.purchasedXp), 'pi 250 XP plus possible mystery duplicate ' + r.data.purchasedXp);
+    assert.ok(r.data.cosmetics.items.some((c) => c.owned && c.mysteryOnly), 'pi mystery cosmetic granted');
+
     const mail = fs.readFileSync(captureFile, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse);
     assert.ok(mail.some((m) => /Starter Bundle/.test(m.subject)), 'parent bundle receipt');
-    assert.ok(mail.every((m) => m.to[0] === 'parent@example.com'), 'receipts to parent');
+    assert.ok(mail.every((m) => ['parent@example.com', 'parent2@example.com'].includes(m.to[0])), 'receipts to parent');
+    assert.ok(mail.some((m) => /Pi Day Bundle/.test(m.subject) && /1 mystery box/.test(m.text || '')), 'pi receipt lists mystery box');
     console.log('shop bundles tests passed');
   } catch (e) {
     console.error(log.slice(-3000));
