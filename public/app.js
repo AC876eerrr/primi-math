@@ -3410,6 +3410,121 @@ function bundleCardHtml(bundle, loggedIn, topVersionMonth) {
    failed API can never leave Loading on screen: the fallback stays
    with a retry button. */
 const catalogInFlight = {};
+
+/* ---------- checkout return / bfcache recovery ----------
+   Buy buttons disable while the buy API runs, then the page leaves
+   for Stripe. If the student presses Back, Safari/Chrome may restore
+   this exact page from the back-forward cache with the button still
+   disabled and the old JS state intact (the bundle/XP handlers used
+   to return on redirect without ever re-enabling). One shared attempt
+   guard prevents duplicate clicks, a sessionStorage marker survives
+   a non-bfcache return, and pageshow/focus/visibility reset stale
+   pending state and force-refresh signed-in catalogs so owned items
+   and bundle credits are current. Grants stay server-idempotent by
+   Stripe session / unique purchase rows; retrying only reopens
+   checkout, it never grants twice. */
+const CHECKOUT_PENDING_KEY = 'ptm-checkout-pending';
+const CHECKOUT_STALE_MS = 12000;
+let checkoutAttempt = null;
+
+function readCheckoutMarker() {
+  try {
+    const raw = window.sessionStorage.getItem(CHECKOUT_PENDING_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+function writeCheckoutMarker(attempt) {
+  try {
+    window.sessionStorage.setItem(CHECKOUT_PENDING_KEY, JSON.stringify({
+      key: attempt.key,
+      state: attempt.navigating ? 'navigating' : 'requesting',
+      at: Date.now(),
+    }));
+  } catch (e) { /* storage unavailable: pageshow still resets */ }
+}
+function clearCheckoutMarker() {
+  try { window.sessionStorage.removeItem(CHECKOUT_PENDING_KEY); } catch (e) { /* ignore */ }
+}
+function restoreCheckoutButtons() {
+  $$('[data-buy-pending]').forEach((btn) => {
+    btn.disabled = false;
+    btn.removeAttribute('aria-busy');
+    if (btn.dataset.buyOriginalLabel) btn.textContent = btn.dataset.buyOriginalLabel;
+    delete btn.dataset.buyPending;
+    delete btn.dataset.buyOriginalLabel;
+  });
+}
+function finishCheckoutAttempt(attempt) {
+  if (attempt && checkoutAttempt !== attempt) return false;
+  if (checkoutAttempt && checkoutAttempt.timer) clearTimeout(checkoutAttempt.timer);
+  checkoutAttempt = null;
+  clearCheckoutMarker();
+  restoreCheckoutButtons();
+  return true;
+}
+function beginCheckoutAttempt(key, btn) {
+  if (checkoutAttempt || !btn || btn.disabled) return null;
+  const attempt = {
+    key, btn, navigating: false, startedAt: Date.now(), timer: null,
+  };
+  checkoutAttempt = attempt;
+  btn.dataset.buyPending = '1';
+  btn.dataset.buyOriginalLabel = btn.textContent;
+  btn.disabled = true;
+  btn.setAttribute('aria-busy', 'true');
+  btn.textContent = 'Opening checkout…';
+  writeCheckoutMarker(attempt);
+  /* api() aborts at 10s; if anything still hangs past that, clear
+     the guard so the student can retry. The late response is then
+     ignored by checkoutAttemptCurrent checks in every handler. */
+  attempt.timer = setTimeout(() => {
+    if (checkoutAttempt === attempt && !attempt.navigating) finishCheckoutAttempt(attempt);
+  }, CHECKOUT_STALE_MS);
+  return attempt;
+}
+function checkoutAttemptCurrent(attempt) {
+  return !!attempt && checkoutAttempt === attempt;
+}
+function navigateToCheckout(attempt, url) {
+  if (!checkoutAttemptCurrent(attempt) || !url) return false;
+  attempt.navigating = true;
+  if (attempt.timer) clearTimeout(attempt.timer);
+  writeCheckoutMarker(attempt);
+  window.location.href = url;
+  return true;
+}
+function refreshShopAfterCheckout() {
+  if (!$('#bundle-grid') && !$('#xp-buy-deals') && !$('#shop-grid') && !$('#mock-shop-grid')) return;
+  loadMockShop(true);
+  loadShop(true);
+  loadXpDeals(true);
+  loadBundles(true);
+  if (state.portalStudent) loadXpProfile();
+}
+function resetCheckoutOnReturn(reason, event) {
+  const marker = readCheckoutMarker();
+  const hadPending = !!checkoutAttempt || !!marker
+    || !!document.querySelector('[data-buy-pending]');
+  if (reason === 'pageshow') {
+    /* Fresh load with a leftover marker, or bfcache restore: any
+       earlier attempt belongs to the previous page lifecycle. */
+    finishCheckoutAttempt(null);
+    if (hadPending || (event && event.persisted)) refreshShopAfterCheckout();
+    return;
+  }
+  const stale = marker && Date.now() - Number(marker.at || 0) > CHECKOUT_STALE_MS;
+  if ((checkoutAttempt && checkoutAttempt.navigating)
+    || (marker && marker.state === 'navigating') || stale) {
+    finishCheckoutAttempt(null);
+    refreshShopAfterCheckout();
+  }
+}
+window.addEventListener('pageshow', (event) => resetCheckoutOnReturn('pageshow', event));
+window.addEventListener('focus', () => resetCheckoutOnReturn('focus'));
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) resetCheckoutOnReturn('visible');
+});
+
 function catalogRetryHtml(kind, label) {
   return '<p class="muted catalog-retry-note">Live ' + label + ' could not refresh. '
     + '<button type="button" class="btn ghost small" data-catalog-retry="' + kind + '">Retry</button></p>';
@@ -3453,14 +3568,14 @@ function fallbackBundles() {
     ['bundle-starter', 'Starter Bundle', '$9.99', ['2 mock tests in your division (1 month access)', '100 XP', '1 theme color']],
     ['bundle-practice', 'Practice Bundle', '$19.99', ['5 mock tests in your division (1 month access)', '1 drill pack credit, your choice', '250 XP']],
     ['bundle-champion', 'Champion Bundle', '$34.99', ['All 10 mock tests in your division (6 months access)', '2 drill pack credits, your choice', '500 XP', '1 contest score report credit']],
-    ['bundle-cosmetic', 'Cosmetic Bundle', '$14.99', ['500 XP', '1 mystery box', 'Animated username', 'Cursor trail']],
+    ['bundle-cosmetic', 'Cosmetic Bundle', '$14.99', ['500 XP', '1 mystery box', 'Username color', 'Avatar frame']],
     ['bundle-algebra', 'Algebra Power Bundle', '$12.99', ['Algebra drill pack for your division (AMC 8 or AMC 10)', '3 mock tests in your division (1 month access)', '150 XP']],
     ['bundle-geometry', 'Geometry Power Bundle', '$12.99', ['Geometry drill pack for your division (AMC 8 or AMC 10)', '3 mock tests in your division (1 month access)', '150 XP']],
     ['bundle-number-theory', 'Number Theory Power Bundle', '$12.99', ['Number Theory drill pack for your division (AMC 8 or AMC 10)', '3 mock tests in your division (1 month access)', '150 XP']],
     ['bundle-counting', 'Counting Power Bundle', '$12.99', ['Counting & Probability drill pack for your division (AMC 8 or AMC 10)', '3 mock tests in your division (1 month access)', '150 XP']],
-    ['bundle-prime-infinity', 'Prime Infinity Bundle', '$99.99', ['All 10 mock tests in your chosen division (6 months access)', 'All 4 drill packs at your chosen level, AMC 8 or AMC 10', '2,500 XP', 'Cosmetics pack: username color, avatar frame, profile banner, certificate frame, prime pet, animated username, cursor trail', '5 mystery boxes']],
+    ['bundle-prime-infinity', 'Prime Infinity Bundle', '$99.99', ['All 10 mock tests in your chosen division (6 months access)', 'All 4 drill packs at your chosen level, AMC 8 or AMC 10', '2,500 XP', 'Cosmetics pack: username color, avatar frame, profile banner, certificate frame', '5 mystery boxes']],
     ['bundle-christmas', 'Christmas Bundle', '$12.99', ['Christmas hat', '250 XP', '1 mystery box']],
-    ['bundle-pi-day', 'Pi Day Bundle', '$9.99', ['Pi Day badge', '250 XP', '1 printable puzzle pack credit']],
+    ['bundle-pi-day', 'Pi Day Bundle', '$9.99', ['Pi Day badge', '250 XP', '1 mystery box']],
     ['bundle-new-year', 'New Year Bundle', '$14.99', ['New Year fireworks banner', '500 XP', '1 mystery box']],
   ];
   return { ok: true, signedIn: !!state.portalStudent, credits: {}, drillChoices: [],
@@ -3538,44 +3653,47 @@ async function loadMockShop(force) {
 
 async function handleMockBuy(id, btn) {
   const note = $('#mock-shop-note');
-  note.classList.add('hidden');
-  btn.disabled = true;
-  const old = btn.textContent;
-  btn.textContent = 'Opening checkout…';
+  const attempt = beginCheckoutAttempt('mock:' + id, btn);
+  if (!attempt) return;
+  if (note) note.classList.add('hidden');
   try {
     const { data } = await api('/api/mock-tests/' + encodeURIComponent(id) + '/buy', { method: 'POST', body: JSON.stringify({}) });
+    if (!checkoutAttemptCurrent(attempt)) return;
     if (data && data.owned) {
-      if (data.bundle) { await loadMockShop(); await loadMyMocks(); return; }
+      finishCheckoutAttempt(attempt);
+      if (data.bundle) { await loadMockShop(true); await loadMyMocks(); return; }
       startMockTest(id); return;
     }
-    if (data && data.redirectUrl) { window.location.href = data.redirectUrl; return; }
-    note.textContent = (data && data.error) || 'Payment setup is coming soon, mock test purchases are not open yet. Check back shortly.';
-    note.classList.remove('hidden');
+    if (data && data.redirectUrl) { navigateToCheckout(attempt, data.redirectUrl); return; }
+    if (note) {
+      note.textContent = (data && data.error) || 'Payment setup is coming soon, mock test purchases are not open yet. Check back shortly.';
+      note.classList.remove('hidden');
+    }
   } catch (e) {
-    note.textContent = 'Could not reach the server. Please try again.';
-    note.classList.remove('hidden');
+    if (checkoutAttemptCurrent(attempt) && note) {
+      note.textContent = 'Could not reach the server. Please try again.';
+      note.classList.remove('hidden');
+    }
   } finally {
-    btn.disabled = false;
-    btn.textContent = old;
+    if (!attempt.navigating) finishCheckoutAttempt(attempt);
   }
 }
 
 async function handleReportBuy(reportKey, btn) {
   var note = btn.parentElement ? btn.parentElement.querySelector('.report-note') : null;
-  btn.disabled = true;
-  var old = btn.textContent;
-  btn.textContent = 'Opening checkout…';
+  var attempt = beginCheckoutAttempt('report:' + reportKey, btn);
+  if (!attempt) return;
   try {
     var r = await api('/api/score-report/buy', { method: 'POST', body: JSON.stringify({ reportKey: reportKey }) });
+    if (!checkoutAttemptCurrent(attempt)) return;
     var data = r.data || {};
-    if (data && data.owned) { window.location.href = '/score-report.html?report=' + encodeURIComponent(reportKey); return; }
-    if (data && data.redirectUrl) { window.location.href = data.redirectUrl; return; }
+    if (data && data.owned) { navigateToCheckout(attempt, '/score-report.html?report=' + encodeURIComponent(reportKey)); return; }
+    if (data && data.redirectUrl) { navigateToCheckout(attempt, data.redirectUrl); return; }
     if (note) { note.textContent = (data && data.error) || 'Payment setup is coming soon, score reports are not open yet. Check back shortly.'; note.classList.remove('hidden'); }
   } catch (e) {
-    if (note) { note.textContent = 'Could not reach the server. Please try again.'; note.classList.remove('hidden'); }
+    if (checkoutAttemptCurrent(attempt) && note) { note.textContent = 'Could not reach the server. Please try again.'; note.classList.remove('hidden'); }
   } finally {
-    btn.disabled = false;
-    btn.textContent = old;
+    if (!attempt.navigating) finishCheckoutAttempt(attempt);
   }
 }
 
@@ -3718,22 +3836,25 @@ async function loadShop(force) {
 
 async function handleShopBuy(id, btn) {
   const note = $('#shop-note');
-  note.classList.add('hidden');
-  btn.disabled = true;
-  const old = btn.textContent;
-  btn.textContent = 'Opening checkout…';
+  const attempt = beginCheckoutAttempt('drill:' + id, btn);
+  if (!attempt) return;
+  if (note) note.classList.add('hidden');
   try {
     const { data } = await api('/api/shop/' + encodeURIComponent(id) + '/buy', { method: 'POST', body: JSON.stringify({}) });
-    if (data && data.owned) { await loadShop(); await loadMyShop(); return; }
-    if (data && data.redirectUrl) { window.location.href = data.redirectUrl; return; }
-    note.textContent = (data && data.error) || 'Payment setup is coming soon, shop purchases are not open yet. Check back shortly.';
-    note.classList.remove('hidden');
+    if (!checkoutAttemptCurrent(attempt)) return;
+    if (data && data.owned) { finishCheckoutAttempt(attempt); await loadShop(true); await loadMyShop(); return; }
+    if (data && data.redirectUrl) { navigateToCheckout(attempt, data.redirectUrl); return; }
+    if (note) {
+      note.textContent = (data && data.error) || 'Payment setup is coming soon, shop purchases are not open yet. Check back shortly.';
+      note.classList.remove('hidden');
+    }
   } catch (e) {
-    note.textContent = 'Could not reach the server. Please try again.';
-    note.classList.remove('hidden');
+    if (checkoutAttemptCurrent(attempt) && note) {
+      note.textContent = 'Could not reach the server. Please try again.';
+      note.classList.remove('hidden');
+    }
   } finally {
-    btn.disabled = false;
-    btn.textContent = old;
+    if (!attempt.navigating) finishCheckoutAttempt(attempt);
   }
 }
 
@@ -4548,7 +4669,8 @@ async function handleSponsorClaimSubmit(event) {
   if (displayName.length < 2) { showError('Enter the sponsor name exactly as it should appear.'); return; }
   if (!EMAIL_RE.test(email)) { showError('Enter a valid email address.'); return; }
   if (error) { error.textContent = ''; error.classList.remove('show'); }
-  if (submit) submit.disabled = true;
+  const attempt = submit ? beginCheckoutAttempt('sponsor-problem', submit) : null;
+  if (submit && !attempt) return;
   try {
     const { data } = await api('/api/problem-sponsors/claim', {
       method: 'POST',
@@ -4559,16 +4681,18 @@ async function handleSponsorClaimSubmit(event) {
         email,
       }),
     });
+    if (attempt && !checkoutAttemptCurrent(attempt)) return;
     if (!data || !data.ok || !data.redirectUrl) {
       showError((data && data.error) || 'Could not start that sponsorship. Please try again.');
       loadSponsorGrid();
       return;
     }
-    window.location.href = data.redirectUrl;
+    if (attempt) navigateToCheckout(attempt, data.redirectUrl);
+    else window.location.href = data.redirectUrl;
   } catch (e) {
-    showError('Could not start that sponsorship. Please try again.');
+    if (!attempt || checkoutAttemptCurrent(attempt)) showError('Could not start that sponsorship. Please try again.');
   } finally {
-    if (submit) submit.disabled = false;
+    if (attempt && !attempt.navigating) finishCheckoutAttempt(attempt);
   }
 }
 
@@ -4669,22 +4793,25 @@ async function handlePotwSponsorClaimSubmit(event) {
   if (displayName.length < 2) { showError('Enter the sponsor name exactly as it should appear.'); return; }
   if (!EMAIL_RE.test(email)) { showError('Enter a valid email address.'); return; }
   if (error) { error.textContent = ''; error.classList.remove('show'); }
-  if (submit) submit.disabled = true;
+  const attempt = submit ? beginCheckoutAttempt('sponsor-potw', submit) : null;
+  if (submit && !attempt) return;
   try {
     const { data } = await api('/api/potw-sponsors/claim', {
       method: 'POST',
       body: JSON.stringify({ weekStart: selectedPotwSponsorWeek, displayName, email }),
     });
+    if (attempt && !checkoutAttemptCurrent(attempt)) return;
     if (!data || !data.ok || !data.redirectUrl) {
       showError((data && data.error) || 'Could not start that sponsorship. Please try again.');
       loadPotwSponsorGrid();
       return;
     }
-    window.location.href = data.redirectUrl;
+    if (attempt) navigateToCheckout(attempt, data.redirectUrl);
+    else window.location.href = data.redirectUrl;
   } catch (e) {
-    showError('Could not start that sponsorship. Please try again.');
+    if (!attempt || checkoutAttemptCurrent(attempt)) showError('Could not start that sponsorship. Please try again.');
   } finally {
-    if (submit) submit.disabled = false;
+    if (attempt && !attempt.navigating) finishCheckoutAttempt(attempt);
   }
 }
 
@@ -4943,7 +5070,6 @@ async function init() {
   loadShop();
   loadXpDeals();
   loadBundles();
-  loadSupportersWall();
   await restorePortalSession();
   loadMockShop();
   loadShop();
@@ -4987,6 +5113,16 @@ function showShopTab(name, focus) {
     if (on && focus) tab.focus();
   });
 }
+function showXpGroup(name) {
+  $$('[data-xp-group]').forEach((btn) => {
+    const on = btn.dataset.xpGroup === name;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  $$('[data-xp-section]').forEach((section) => {
+    section.classList.toggle('hidden', section.dataset.xpSection !== name);
+  });
+}
 function initShopTabs() {
   if (!$$('[data-shop-tab]').length) return;
   if (!shopTabsBound) {
@@ -5002,6 +5138,8 @@ function initShopTabs() {
         history.replaceState(null, '', '#' + tab.dataset.shopTab);
         return;
       }
+      const xpBtn = e.target.closest('[data-xp-group]');
+      if (xpBtn) { showXpGroup(xpBtn.dataset.xpGroup); return; }
       const divBtn = e.target.closest('[data-mock-division]');
       if (divBtn) {
         mockDivisionFilter = divBtn.dataset.mockDivision;
@@ -5021,12 +5159,15 @@ function initShopTabs() {
     window.addEventListener('hashchange', () => {
       if (window.location.hash === '#drill-packs') showShopTab('drill-packs');
       else if (window.location.hash === '#bundles') showShopTab('bundles');
-      else if (window.location.hash === '#xp-shop') showShopTab('xp-shop');
+      else if (window.location.hash.startsWith('#xp-shop')) { showShopTab('xp-shop'); initShopTabs(); }
       else if (window.location.hash === '#mock-tests') showShopTab('mock-tests');
     });
   }
-  const start = window.location.hash === '#drill-packs' ? 'drill-packs' : (window.location.hash === '#bundles' ? 'bundles' : (window.location.hash === '#xp-shop' ? 'xp-shop' : 'mock-tests'));
+  const start = window.location.hash === '#drill-packs' ? 'drill-packs' : (window.location.hash === '#bundles' ? 'bundles' : (window.location.hash.startsWith('#xp-shop') ? 'xp-shop' : 'mock-tests'));
   showShopTab(start);
+  const xpGroupMatch = window.location.hash.match(/^#xp-shop-(earn|buy|redeem|cosmetics|seasonal|vote|flex|mystery|badges|supporters)$/);
+  const xpGroupAlias = { flex: 'vote', supporters: 'badges' };
+  showXpGroup(xpGroupMatch ? (xpGroupAlias[xpGroupMatch[1]] || xpGroupMatch[1]) : 'redeem');
   applyMockDivisionFilter();
 }
 /* Bind on our own DOMContentLoaded too, not only from init(): if any
@@ -5478,9 +5619,9 @@ async function fillPortalPotw() {
 /* ----- XP profile, badges, themes and rewards -----
    Earn: registration 20 XP, Problem of the Week 10 XP, Trick 5 XP,
    placement 180/120/60 XP. Spend: theme 15 XP, mock test 60 XP,
-   drill pack 120 XP. Full details live in the Shop XP tab (/shop.html#xp-shop). The portal
-   shows only a compact balance and link. Redemption is by email to
-   help@primimath.com and the organizer grants the reward. */
+   drill pack 120 XP. Full details live in the Shop XP tab (/shop.html#xp-shop).
+   Theme colors and cosmetics redeem self-serve; mocks and drills
+   redeem by email to help@primimath.com. */
 let activeXpTheme = 'lime';
 
 function applyXpTheme(themeId) {
@@ -5507,11 +5648,17 @@ function xpBadgeCardHtml(b) {
 }
 
 function xpThemeCardHtml(t) {
-  const label = t.active ? 'Active theme'
-    : t.unlocked ? 'Unlocked'
-    : (t.cost ? 'Costs ' + t.cost + ' XP' : 'Always yours');
-  const btn = (!t.active && t.unlocked)
-    ? ' <button type="button" class="btn dark small" data-xp-theme-use="' + esc(t.id) + '">Use this theme</button>' : '';
+  const label = t.active ? 'Equipped'
+    : t.unlocked ? 'Owned'
+    : (t.cost ? t.cost + ' XP' : 'Always yours');
+  let btn = '';
+  if (t.active && t.id !== 'lime') {
+    btn = ' <button type="button" class="btn ghost small" data-xp-theme-use="lime">Unequip</button>';
+  } else if (!t.active && t.unlocked) {
+    btn = ' <button type="button" class="btn dark small" data-xp-theme-use="' + esc(t.id) + '">Equip</button>';
+  } else if (!t.unlocked) {
+    btn = ' <button type="button" class="btn small" data-xp-theme-redeem="' + esc(t.id) + '">Redeem ' + t.cost + ' XP</button>';
+  }
   return '<div class="xp-theme-card' + (t.active ? ' active' : '') + '"><span class="xp-theme-swatch" style="background:' + esc(t.swatch) + '" aria-hidden="true"></span>'
     + '<div><strong>' + esc(t.name) + '</strong><div class="muted small">' + esc(t.description) + '</div>'
     + '<div class="muted small">' + esc(label) + '</div>' + btn + '</div></div>';
@@ -5577,13 +5724,6 @@ function renderPortalProfile(data) {
     const item = byId[equipped['profile-banner']];
     banner.dataset.banner = item ? item.choice : '';
   }
-  const pet = $('#portal-profile-pet');
-  if (pet) {
-    const item = byId[equipped['prime-pet']];
-    pet.classList.toggle('hidden', !item);
-    pet.textContent = item ? ('Prime pet ' + item.choice.replace('pet-', '')) : '';
-    pet.style.color = item ? item.color : '';
-  }
   if (usernameEl) {
     const animated = byId[equipped['animated-username']];
     usernameEl.dataset.animated = animated ? animated.choice : '';
@@ -5592,7 +5732,11 @@ function renderPortalProfile(data) {
   if (banner) {
     const birthday = byId[equipped['birthday-banner']];
     banner.dataset.birthday = birthday ? birthday.choice : '';
-    banner.textContent = birthday ? 'Birthday banner' : '';
+    const isFireworks = banner.dataset.banner === 'fireworks';
+    banner.innerHTML = (isFireworks
+      ? '<span class="xp-firework f1" aria-hidden="true"></span><span class="xp-firework f2" aria-hidden="true"></span><span class="xp-firework f3" aria-hidden="true"></span><span class="portal-banner-label">New Year fireworks</span>'
+      : '')
+      + (birthday ? '<span class="portal-banner-label birthday">Birthday banner</span>' : '');
   }
   const flex = $('#portal-profile-flex');
   if (flex) {
@@ -5603,7 +5747,7 @@ function renderPortalProfile(data) {
     if (hat) labels.push('Christmas hat');
     const supporter = byId[equipped['supporters-wall']];
     if (supporter) labels.push('Supporters wall');
-    flex.innerHTML = labels.map((x) => '<span class="portal-profile-pet">' + esc(x) + '</span>').join(' ');
+    flex.innerHTML = labels.map((x) => '<span class="portal-profile-chip">' + esc(x) + '</span>').join(' ');
   }
   applyXpCursorTrail(byId[equipped['cursor-trail']]);
   const meta = $('#portal-profile-meta');
@@ -5620,11 +5764,24 @@ function renderPortalProfile(data) {
       : 'Prime Infinity reached. All badges earned.';
   }
 }
-function renderXpCosmetics(data) {
-  const host = $('#xp-cosmetics');
+const XP_COSMETIC_GROUPS = {
+  core: ['username-color', 'avatar-frame', 'profile-banner', 'certificate-frame'],
+  seasonal: ['seasonal-badge', 'seasonal-hat'],
+  flex: ['animated-username', 'cursor-trail', 'supporters-wall', 'birthday-banner'],
+};
+function xpCosmeticGroup(c) {
+  if (c.id === 'profile-banner:fireworks') return 'seasonal';
+  if (XP_COSMETIC_GROUPS.seasonal.includes(c.category)) return 'seasonal';
+  if (XP_COSMETIC_GROUPS.flex.includes(c.category)) return 'flex';
+  return 'core';
+}
+function renderXpCosmetics(data, group) {
+  const host = $(group === 'seasonal' ? '#xp-seasonal' : group === 'flex' ? '#xp-retired' : '#xp-cosmetics');
   if (!host) return;
-  const items = ((data.cosmetics && data.cosmetics.items) || []).filter((c) => !c.mysteryOnly);
-  host.innerHTML = '<div class="xp-cosmetic-grid">' + items.map((c) => {
+  const items = ((data.cosmetics && data.cosmetics.items) || [])
+    .filter((c) => !c.mysteryOnly && (!c.retired || c.owned) && xpCosmeticGroup(c) === (group || 'core'));
+  if (!items.length) { host.innerHTML = ''; return; }
+  host.innerHTML = (group === 'flex' ? '<h4 class="mt">Your retired items</h4><p class="muted small">No longer for sale. Yours still equip anytime.</p>' : '') + '<div class="xp-cosmetic-grid">' + items.map((c) => {
     const action = c.equipped
       ? '<button type="button" class="btn ghost small" data-cosmetic-equip="' + esc(c.category) + '" data-cosmetic-item="">Unequip</button>'
       : c.owned
@@ -5637,7 +5794,9 @@ function renderXpCosmetics(data) {
       + (c.equipped ? ' · Equipped' : c.owned ? ' · Owned' : '')
       + (c.seasonLabel ? ' · ' + esc(c.seasonLabel) + (c.available === false ? ' · Coming soon' : c.testPreview ? ' · Test preview' : '') : '')
       + '</div>'
-      + '<div class="xp-cosmetic-preview" style="--cosmetic-color:' + esc(c.color) + '">' + esc(c.preview || (c.category === 'prime-pet' ? c.choice.replace('pet-', 'Pet ') : c.name)) + '</div>'
+      + (c.id === 'profile-banner:fireworks'
+        ? '<div class="xp-cosmetic-preview xp-fireworks-preview" role="img" aria-label="Animated New Year fireworks banner preview"><span class="xp-firework f1"></span><span class="xp-firework f2"></span><span class="xp-firework f3"></span><span>Fireworks</span></div>'
+        : '<div class="xp-cosmetic-preview" style="--cosmetic-color:' + esc(c.color) + '">' + esc(c.preview || c.name) + '</div>')
       + action + '</article>';
   }).join('') + '</div>';
   const msg = $('#xp-cosmetics-msg');
@@ -5675,7 +5834,7 @@ function renderXpMystery(data) {
       renderXpProfile(out);
       const r = out.mysteryResult || {};
       if (msg) msg.textContent = 'You won ' + (r.item ? r.item.name : 'a cosmetic') + ' (' + r.rarity + ').'
-        + (r.duplicate ? ' Duplicate, ' + r.xpRefunded + ' XP back.' : ' Equip it in Profile cosmetics and flex.');
+        + (r.duplicate ? ' Duplicate, ' + r.xpRefunded + ' XP back.' : ' Equip it in Cosmetics.');
     } else {
       if (msg) msg.textContent = (out && out.error) || 'Could not open the mystery box.';
       btn.disabled = false;
@@ -5685,12 +5844,18 @@ function renderXpMystery(data) {
 function renderXpThemeVote(data) {
   const host = $('#xp-theme-vote');
   if (!host) return;
-  const vote = data.themeVote || { cost: 30, options: [], counts: {}, mine: {} };
-  host.innerHTML = '<h4 class="mt">Vote next theme · ' + vote.cost + ' XP per vote</h4>'
+  const vote = data.themeVote || { cost: 5, options: [], counts: {}, mine: {}, votedToday: false };
+  host.innerHTML = '<h4 class="mt">Vote next theme · ' + vote.cost + ' XP · 1 vote a day</h4>'
+    + '<p class="muted small">' + (vote.votedToday
+      ? 'You voted today. Come back tomorrow (Central Time).'
+      : 'Pick one theme today. Resets at midnight Central Time.') + '</p>'
     + '<div class="xp-cosmetic-grid">' + (vote.options || []).map((o) =>
       '<article class="xp-cosmetic-card"><strong>' + esc(o.name) + '</strong>'
-      + '<div class="muted small">' + ((vote.counts || {})[o.id] || 0) + ' votes · Your votes: ' + ((vote.mine || {})[o.id] || 0) + '</div>'
-      + '<button type="button" class="btn small mt" data-theme-vote="' + esc(o.id) + '">Vote ' + vote.cost + ' XP</button></article>'
+      + '<div class="muted small">' + ((vote.counts || {})[o.id] || 0) + ' votes · Your votes: ' + ((vote.mine || {})[o.id] || 0)
+      + (vote.todayOptionId === o.id ? ' · Your vote today' : '') + '</div>'
+      + '<button type="button" class="btn small mt" data-theme-vote="' + esc(o.id) + '"'
+      + (vote.votedToday ? ' disabled' : '') + '>'
+      + (vote.todayOptionId === o.id ? 'Voted today' : 'Vote ' + vote.cost + ' XP') + '</button></article>'
     ).join('') + '</div>';
   const msg = $('#xp-theme-vote-msg');
   $$('[data-theme-vote]', host).forEach((btn) => btn.addEventListener('click', async () => {
@@ -5708,35 +5873,6 @@ function renderXpThemeVote(data) {
     }
   }));
 }
-function renderSupportersWall(data) {
-  const host = $('#xp-supporters-wall');
-  if (!host) return;
-  {
-    const rows = (data && data.supporters) || [];
-    host.innerHTML = rows.length
-      ? '<div class="xp-supporters-wall">' + rows.map((r) =>
-        '<span class="xp-supporter-chip">@' + esc(r.username) + ' · Grade ' + esc(r.grade) + '</span>').join('') + '</div>'
-      : '<p class="muted">No supporters yet. Redeem and equip the supporters wall name to be first.</p>';
-  }
-}
-async function loadSupportersWall(force) {
-  const host = $('#xp-supporters-wall');
-  if (!host) return;
-  if (catalogInFlight.supporters && !force) return catalogInFlight.supporters;
-  if (/Loading supporters/.test(host.textContent || '')) renderSupportersWall({ supporters: [] });
-  catalogInFlight.supporters = (async () => {
-    try {
-      const { data } = await api('/api/xp/supporters-wall', { timeoutMs: 6000 });
-      if (!data || !data.ok) throw new Error('supporters');
-      renderSupportersWall(data);
-    } catch (e) {
-      renderSupportersWall({ supporters: [] });
-      clearCatalogRetry(host); host.insertAdjacentHTML('beforeend', catalogRetryHtml('supporters', 'supporters'));
-      bindCatalogRetry(host, 'supporters', loadSupportersWall);
-    } finally { delete catalogInFlight.supporters; }
-  })();
-  return catalogInFlight.supporters;
-}
 function renderXpDeals(data) {
   const host = $('#xp-buy-deals');
   if (!host) return;
@@ -5750,12 +5886,19 @@ function renderXpDeals(data) {
     const msg = $('#xp-buy-msg');
     $$('[data-xp-buy]', host).forEach((btn) => btn.addEventListener('click', async () => {
       if (!state.portalStudent) { window.location.href = '/portal.html'; return; }
-      btn.disabled = true;
-      const { data: out } = await api('/api/xp/deals/' + encodeURIComponent(btn.dataset.xpBuy) + '/buy', { method: 'POST', body: JSON.stringify({}) });
-      if (out && out.ok && out.redirectUrl) { window.location.href = out.redirectUrl; return; }
-      if (out && out.ok && out.credited) { renderXpProfile(out.profile); if (msg) msg.textContent = 'XP added on the test site.'; }
-      else if (msg) msg.textContent = (out && out.error) || 'Coming soon.';
-      btn.disabled = false;
+      const attempt = beginCheckoutAttempt('xp:' + btn.dataset.xpBuy, btn);
+      if (!attempt) return;
+      try {
+        const { data: out } = await api('/api/xp/deals/' + encodeURIComponent(btn.dataset.xpBuy) + '/buy', { method: 'POST', body: JSON.stringify({}) });
+        if (!checkoutAttemptCurrent(attempt)) return;
+        if (out && out.ok && out.redirectUrl) { navigateToCheckout(attempt, out.redirectUrl); return; }
+        if (out && out.ok && out.credited) { renderXpProfile(out.profile); if (msg) msg.textContent = 'XP added on the test site.'; }
+        else if (msg) msg.textContent = (out && out.error) || 'Coming soon.';
+      } catch (e) {
+        if (checkoutAttemptCurrent(attempt) && msg) msg.textContent = 'Could not reach the server. Please try again.';
+      } finally {
+        if (!attempt.navigating) finishCheckoutAttempt(attempt);
+      }
     }));
   }
 }
@@ -5800,21 +5943,42 @@ function renderBundles(data) {
     }).join('');
     $$('[data-bundle-buy]', host).forEach((btn) => btn.addEventListener('click', async () => {
       if (!state.portalStudent) { window.location.href = '/portal.html'; return; }
-      btn.disabled = true;
+      const attempt = beginCheckoutAttempt('bundle:' + btn.dataset.bundleBuy, btn);
+      if (!attempt) return;
       const divSel = host.querySelector('[data-bundle-division="' + btn.dataset.bundleBuy + '"]');
       const lvlSel = host.querySelector('[data-bundle-level="' + btn.dataset.bundleBuy + '"]');
-      const { data: out } = await api('/api/bundles/' + encodeURIComponent(btn.dataset.bundleBuy) + '/buy', { method: 'POST', body: JSON.stringify({ division: divSel ? divSel.value : '', drillLevel: lvlSel ? lvlSel.value : '' }) });
-      if (out && out.ok && out.redirectUrl) { window.location.href = out.redirectUrl; return; }
-      if (out && out.ok && out.granted) { if (msg) msg.textContent = 'Bundle added on the test site.'; loadBundles(); if (out.profile) renderXpProfile(out.profile); }
-      else if (out && out.ok && out.owned) { if (msg) msg.textContent = 'You already own this bundle.'; }
-      else if (msg) msg.textContent = (out && out.error) || 'Coming soon.';
-      btn.disabled = false;
+      try {
+        const { data: out } = await api('/api/bundles/' + encodeURIComponent(btn.dataset.bundleBuy) + '/buy', { method: 'POST', body: JSON.stringify({ division: divSel ? divSel.value : '', drillLevel: lvlSel ? lvlSel.value : '' }) });
+        if (!checkoutAttemptCurrent(attempt)) return;
+        if (out && out.ok && out.redirectUrl) { navigateToCheckout(attempt, out.redirectUrl); return; }
+        if (out && out.ok && out.granted) {
+          if (msg) msg.textContent = 'Bundle added on the test site.';
+          finishCheckoutAttempt(attempt);
+          loadBundles(true);
+          if (out.profile) renderXpProfile(out.profile);
+        } else if (out && out.ok && out.owned) {
+          if (msg) msg.textContent = 'You already own this bundle.';
+          finishCheckoutAttempt(attempt);
+          loadBundles(true);
+        } else if (msg) msg.textContent = (out && out.error) || 'Coming soon.';
+      } catch (e) {
+        if (checkoutAttemptCurrent(attempt) && msg) msg.textContent = 'Could not reach the server. Please try again.';
+      } finally {
+        if (!attempt.navigating) finishCheckoutAttempt(attempt);
+      }
     }));
     const credits = data.credits || {};
+    const converted = data.convertedMysteryBoxes || [];
     const box = $('#bundle-credits');
-    if (box && data.signedIn && (credits.drill || credits.report || credits.puzzle)) {
+    if (box && data.signedIn && (credits.drill || credits.report || credits.puzzle || converted.length)) {
       box.classList.remove('hidden');
       let html = '<h3 class="mt">Your bundle credits</h3><ul class="compact-list">';
+      for (const m of converted) {
+        html += '<li><strong>Pi Day mystery box opened:</strong> ' + esc(m.itemName || m.itemId)
+          + ' (' + esc(m.rarity || '') + ')'
+          + (m.duplicate ? '. Duplicate, 20 XP back.' : '. Find it in XP Shop cosmetics.')
+          + '</li>';
+      }
       if (credits.drill) html += '<li><strong>' + credits.drill + ' drill pack credit' + (credits.drill === 1 ? '' : 's') + '</strong>: pick any individual pack below.</li>';
       if (credits.report) html += '<li><strong>' + credits.report + ' contest score report credit</strong>: it covers your next contest report automatically.</li>';
       if (credits.puzzle) html += '<li><strong>' + credits.puzzle + ' printable puzzle pack credit</strong>: redeem it for a printable sheet.</li>';
@@ -5828,15 +5992,24 @@ function renderBundles(data) {
       box.innerHTML = html;
       const drillBtn = $('#bundle-drill-redeem', box);
       if (drillBtn) drillBtn.addEventListener('click', async () => {
+        if (drillBtn.disabled) return;
         drillBtn.disabled = true;
-        const choice = $('#bundle-drill-choice', box);
-        const { data: out } = await api('/api/bundles/credits/drill/redeem', { method: 'POST', body: JSON.stringify({ productId: choice ? choice.value : '' }) });
-        if (msg) msg.textContent = out && out.ok ? ('Drill pack added: ' + out.title + '. Download it from the portal.') : ((out && out.error) || 'Could not redeem that credit.');
-        loadBundles(); loadShop();
+        try {
+          const choice = $('#bundle-drill-choice', box);
+          const { data: out } = await api('/api/bundles/credits/drill/redeem', { method: 'POST', body: JSON.stringify({ productId: choice ? choice.value : '' }) });
+          if (msg) msg.textContent = out && out.ok ? ('Drill pack added: ' + out.title + '. Download it from the portal.') : ((out && out.error) || 'Could not redeem that credit.');
+        } catch (e) {
+          if (msg) msg.textContent = 'Could not reach the server. Please try again.';
+        } finally {
+          drillBtn.disabled = false;
+          loadBundles(true); loadShop(true);
+        }
       });
       const puzzleBtn = $('#bundle-puzzle-redeem', box);
       if (puzzleBtn) puzzleBtn.addEventListener('click', async () => {
+        if (puzzleBtn.disabled) return;
         puzzleBtn.disabled = true;
+        try {
         const { data: out } = await api('/api/bundles/credits/puzzle/redeem', { method: 'POST', body: JSON.stringify({}) });
         const sheet = $('#bundle-puzzle-sheet');
         if (out && out.ok && sheet) {
@@ -5848,7 +6021,12 @@ function renderBundles(data) {
             + '<button type="button" class="btn small" onclick="window.print()">Print</button></section>';
           if (msg) msg.textContent = 'Printable puzzle pack ready below.';
         } else if (msg) msg.textContent = (out && out.error) || 'Could not redeem that credit.';
-        loadBundles();
+        } catch (e) {
+          if (msg) msg.textContent = 'Could not reach the server. Please try again.';
+        } finally {
+          puzzleBtn.disabled = false;
+          loadBundles(true);
+        }
       });
     } else if (box) box.classList.add('hidden');
   }
@@ -5904,7 +6082,9 @@ function renderXpProfile(data) {
   }
   const progress = $('#xp-badge-progress');
   if (progress) progress.innerHTML = '<h4 class="mt">Badge progress</h4>' + badgeProgressHtml(data);
-  renderXpCosmetics(data);
+  renderXpCosmetics(data, 'core');
+  renderXpCosmetics(data, 'seasonal');
+  renderXpCosmetics(data, 'flex');
   renderXpMystery(data);
   renderXpThemeVote(data);
   renderPortalProfile(data);
@@ -5923,6 +6103,21 @@ function renderXpProfile(data) {
         const { data: out } = await api('/api/xp/active-theme', { method: 'POST', body: JSON.stringify({ themeId: btn.getAttribute('data-xp-theme-use') }) });
         if (out && out.ok) { applyXpTheme(out.activeTheme); renderXpProfile(out); }
       } catch (e) { /* keep the current theme on failure */ }
+      btn.disabled = false;
+    }));
+    $$('[data-xp-theme-redeem]', themes).forEach((btn) => btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      const msg = $('#xp-theme-msg');
+      try {
+        const { data: out } = await api('/api/xp/themes/redeem', {
+          method: 'POST', body: JSON.stringify({ themeId: btn.getAttribute('data-xp-theme-redeem') }),
+        });
+        if (out && out.ok) {
+          applyXpTheme(out.activeTheme);
+          renderXpProfile(out);
+          if (msg) msg.textContent = out.alreadyOwned ? 'Already owned. Equipped.' : 'Theme redeemed and equipped.';
+        } else if (msg) msg.textContent = (out && out.error) || 'Could not redeem that theme.';
+      } catch (e) { if (msg) msg.textContent = 'Could not redeem that theme.'; }
       btn.disabled = false;
     }));
   }
@@ -5945,7 +6140,6 @@ function renderXpProfile(data) {
 async function loadXpProfile() {
   loadXpDeals();
   loadBundles();
-  loadSupportersWall();
   const host = $('#xp-profile') || $('#portal-profile-card');
   /* No profile section on this page: still apply the signed-in
      student's theme, so the portal and profile pages are not the only
