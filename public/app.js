@@ -6655,14 +6655,14 @@ document.addEventListener('DOMContentLoaded', initPotw);
         if (result) result.classList.remove('shown');
         if (tFill) tFill.classList.remove('filled');
         if (reduced && !explicit) {
-          dTyped.textContent = '34 × 36';
+          dTyped.textContent = '32 × 38';
           steps.forEach(function (s) { s.classList.add('shown'); });
           if (result) result.classList.add('shown');
-          if (answer) answer.textContent = '1224';
+          if (answer) answer.textContent = '1216';
           if (tFill) tFill.classList.add('filled');
           return;
         }
-        var full = '34 × 36', i = 0, nextAt = performance.now();
+        var full = '32 × 38', i = 0, nextAt = performance.now();
         dTyped.textContent = '';
         function typeStep(now) {
           if (run !== demoRun) return;
@@ -6679,7 +6679,7 @@ document.addEventListener('DOMContentLoaded', initPotw);
             timers.push(setTimeout(function () {
               if (run !== demoRun) return;
               if (result) result.classList.add('shown');
-              if (answer) countUp(answer, 1224, '');
+              if (answer) countUp(answer, 1216, '');
               if (tFill) tFill.classList.add('filled');
             }, 450 + steps.length * 550 + 250));
           }
