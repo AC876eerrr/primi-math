@@ -1073,6 +1073,8 @@ async function main() {
     ['sponsorship', '/sponsorship.html'],
     ['support-thanks', '/support-thanks.html'],
     ['terms', '/terms.html'],
+    ['xp-shop', '/xp-shop.html'],
+    ['scoring', '/scoring.html'],
     ['topics-division-2', '/topics-division-2.html'],
     ['topics-division-1', '/topics-division-1.html'],
     // Removed Dec 2026 POTW champion pages. The live POTW page is the
@@ -1111,7 +1113,7 @@ async function main() {
   // POST /api/stripe/webhook — Stripe calls this when a Payment Link
   // checkout completes. This is the normal place mock-test ownership
   // is granted. The one exception is the organizer XP grant
-  // (POST /api/organizer/xp-grant), which grants one free mock test
+  // (POST /api/organizer/xp-grant), which grants one mock test
   // after a student redeems 45 XP by email. The success page
   // (mock-success.html) only CHECKS ownership; it never records a purchase.
   // Mounted BEFORE express.json(): Stripe's signature check needs the
@@ -1848,8 +1850,11 @@ async function main() {
       const student = publicStudent(user);
       student.registeredForContest = TEST_SITE_MODE || await db.isRegisteredForContest(user.id, contestDate);
       student.parentEmailConfirmed = TEST_SITE_MODE || !!user.parent_email_confirmed;
-      const potw = await db.getUserPotwXp(user.username);
-      res.json({ ok: true, student, test: await testStatusFor(user), totalXp: potw.totalXp });
+      const xpProfile = await db.getXpProfile(user.username);
+      res.json({
+        ok: true, student, test: await testStatusFor(user),
+        totalXp: xpProfile.lifetimeXp, spendableXp: xpProfile.spendableXp,
+      });
     })
   );
 
@@ -1861,7 +1866,11 @@ async function main() {
     ah(async (req, res) => {
       const contestDate = await db.getContestKey();
       await db.registerForContest(req.user.id, contestDate);
-      res.json({ ok: true, registered: true, contestDate });
+      const xp = await db.getUserPotwXp(req.user.username);
+      res.json({
+        ok: true, registered: true, contestDate,
+        registrationXp: db.XP_REGISTRATION_AWARD, totalXp: xp.totalXp,
+      });
     })
   );
 
@@ -3321,14 +3330,19 @@ async function main() {
   );
 
   // ---------- XP badges, themes and rewards (Dec 9, 2026) ----------
-  // Earning: 10 XP per correct Problem of the Week answer and 5 XP
-  // for 8 or more correct Trick of the Week answers. Badges are earned on LIFETIME XP (50/100/250/500), so
-  // spending XP never loses a badge. A theme color costs 15 spendable
-  // XP; a free mock test costs 45 spendable XP; one drill pack costs
-  // 75 spendable XP. There is NO
-  // self-serve redeem: a student redeems by emailing
-  // help@primimath.com, and only the organizer grants the reward
-  // (POST /api/organizer/xp-grant below). There is no XP shop.
+  // Earning: 20 XP for registering for a contest (once per student
+  // per contest), 10 XP per correct Problem of the Week answer, 5 XP
+  // for 8 or more correct Trick of the Week answers, and placement
+  // XP of 150/100/50 for 1st/2nd/3rd in a division when results are
+  // published. Registration and placement awards live in the
+  // xp_awards ledger with unique keys, so they can never double.
+  // Badges are earned on LIFETIME XP (50/100/250/500), so spending
+  // XP never loses a badge. A theme color costs 15 spendable XP; a
+  // mock test costs 45 spendable XP; one drill pack costs 75
+  // spendable XP. There is NO self-serve redeem: a student redeems
+  // by emailing help@primimath.com, and only the organizer grants
+  // the reward (POST /api/organizer/xp-grant below). The public
+  // /xp-shop.html page explains earning, spending, and redemption.
   const XP_MOCK_COST = 45;
   const XP_THEME_COST = 15;
   const XP_DRILL_COST = 75;
@@ -3374,6 +3388,11 @@ async function main() {
       xpSpent: profile.xpSpent,
       spendableXp: profile.spendableXp,
       problemsCorrect: profile.problemsCorrect,
+      potwXp: profile.potwXp || 0,
+      trickXp: profile.trickXp || 0,
+      contestXp: profile.contestXp || 0,
+      registrationXp: db.XP_REGISTRATION_AWARD,
+      placementXp: db.XP_PLACEMENT_AWARDS,
       redeemCost: XP_MOCK_COST,
       themeCost: XP_THEME_COST,
       mockCost: XP_MOCK_COST,
@@ -3394,6 +3413,7 @@ async function main() {
     const profile = await db.getXpProfile(username);
     const out = xpProfileResponse(profile);
     out.grants = await db.getXpGrants(username);
+    out.awards = await db.getXpAwards(username);
     return out;
   }
 
@@ -3420,13 +3440,14 @@ async function main() {
       if (!TEST_SITE_MODE && themeId !== 'lime' && !profile.unlockedThemes.includes(themeId)) {
         return fail(res, 400, 'That theme is not unlocked yet. Email help@primimath.com to redeem it for 15 XP.');
       }
-      res.json(xpProfileResponse(await db.setActiveThemeForUser(req.user.username, themeId)));
+      await db.setActiveThemeForUser(req.user.username, themeId);
+      res.json(await xpProfileFor(req.user.username));
     })
   );
 
   // Organizer lookup: one student's XP balances, badges, unlocked
   // themes and grant history, plus the current mock catalog for the
-  // free mock test and drill pack grant pickers.
+  // mock test and drill pack grant pickers.
   app.get(
     '/api/organizer/xp-student',
     requireOrganizer,
@@ -3450,7 +3471,7 @@ async function main() {
   );
 
   // Organizer-only XP grant. This is the ONLY way a theme color, a
-  // free mock test, or a drill pack is unlocked with XP: the student
+  // mock test, or a drill pack is unlocked with XP: the student
   // emails help@primimath.com to redeem, and the organizer grants it
   // here. kind 'theme' costs 15 spendable XP; kind 'mock' costs 45
   // spendable XP; kind 'drill' costs 75 spendable XP for one individual
@@ -3488,8 +3509,8 @@ async function main() {
         const test = tests.find((t) => t.id === mockTestId);
         if (!test) return fail(res, 400, 'That mock test does not exist in the current set.');
         if (await db.ownsMockTestVersion(username, mockTestId, version)) return fail(res, 400, 'This student already owns that mock test.');
-        if (profile.spendableXp < XP_MOCK_COST) return fail(res, 400, 'This student has only ' + profile.spendableXp + ' spendable XP. A free mock test costs 45 XP.');
-        if (!(await db.spendXp(username, XP_MOCK_COST))) return fail(res, 400, 'This student does not have enough spendable XP for a free mock test.');
+        if (profile.spendableXp < XP_MOCK_COST) return fail(res, 400, 'This student has only ' + profile.spendableXp + ' spendable XP. A mock test costs 45 XP.');
+        if (!(await db.spendXp(username, XP_MOCK_COST))) return fail(res, 400, 'This student does not have enough spendable XP for a mock test.');
         // Same grant path as a paid purchase: a mock_purchases row, so
         // the test opens through the normal ownership and access path
         // and lasts 1 month from the grant, like a bought single test.
@@ -4907,8 +4928,22 @@ async function main() {
     requireOrganizer,
     ah(async (req, res) => {
       const published = (await db.getSetting('results_published')) === '1';
+      const contestDate = await db.getContestKey();
       const divisions = await top3PerDivision();
-      res.json({ ok: true, published, contestDate: await db.getContestKey(), divisions });
+      const awardRows = await db.getAll(
+        `SELECT user_id AS userId, division, place, xp_earned AS xpEarned
+         FROM xp_awards WHERE kind = 'contest-placement' AND contest_key = ?`,
+        [contestDate]
+      );
+      const awardByUser = new Map(awardRows.map((r) => [Number(r.userId), r]));
+      for (const d of divisions) {
+        for (const e of d.top3) {
+          const award = awardByUser.get(Number(e.signupId));
+          e.placementXp = db.XP_PLACEMENT_AWARDS[e.place] || 0;
+          e.placementXpAwarded = Boolean(award);
+        }
+      }
+      res.json({ ok: true, published, contestDate, divisions });
     })
   );
 
@@ -4944,9 +4979,15 @@ async function main() {
           unverified,
         });
       }
+      const contestDate = await db.getContestKey();
+      // Placement XP is awarded here, once per student per contest.
+      // The ledger unique keys make republishing a no-op, exact ties
+      // share the place XP, and the top 3 list already excludes
+      // prize-disqualified and scratch-ineligible students.
+      const xpAwards = await db.awardContestPlacementXp(contestDate, divisions);
       await db.setSetting('results_published', '1');
-      console.log(`Results published for contest ${await db.getContestKey()}`);
-      res.json({ ok: true, published: true, contestDate: await db.getContestKey(), divisions });
+      console.log(`Results published for contest ${contestDate}`);
+      res.json({ ok: true, published: true, contestDate, divisions, xpAwards });
     })
   );
 
