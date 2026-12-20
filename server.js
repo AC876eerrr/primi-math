@@ -629,8 +629,7 @@ function testSiteHtml(html) {
     [/Sign in to see this week&rsquo;s problem for your division\./g, 'On this test site, both division problems are open below. No sign up, registration, or sign in needed.'],
     // Trick of the Week is published early on the test site only.
     // Live keeps the Saturday, January 2, 2027 start.
-    [/A new trick every Saturday at 10:00 AM CT, starting Saturday, January 2, 2027\./g, 'Test site: all 61 Trick lessons and courses are open now. Play any practice set anytime.'],
-    [/61 tricks in 6 courses\. New trick Saturdays at 10:00 AM CT, starting January 2, 2027\./g, 'Test site: all 61 tricks in 6 courses, all open on this test site with no sign up needed.'],
+    [/A new trick every Saturday at 10:00 AM CT, starting Saturday, January 2, 2027\./g, 'Test site: this trick and all 10 sets are open now. Play any practice set anytime.'],
     [/Set 1 is free with no sign up\. Sets 2 to 10 are free with sign up\./g, 'Test site: all 10 sets are open. No sign up, registration, or sign in needed.'],
     [/with 10 different sets to try again\. Test site: all 10 sets are open\. No sign up, registration, or sign in needed\. Numerical answers only\./g, 'with 10 different sets to try again, all open on this test site with no sign up needed. Numerical answers only.'],
   ];
@@ -3319,29 +3318,21 @@ async function main() {
   const TRICK_SUBMIT_GRACE_MS = 5000;
   const TRICK_SET_COUNT = 10;
 
-  const TRICK_LIBRARY = JSON.parse(
-    fs.readFileSync(path.join(__dirname, 'data', 'trick-library.json'), 'utf8')
+  // Only the current public Trick of the Week is loaded and served.
+  // Future course material is private and is not in this deploy.
+  const TRICK = JSON.parse(
+    fs.readFileSync(path.join(__dirname, 'data', 'trick-of-the-week.json'), 'utf8')
   );
-  const TRICKS = TRICK_LIBRARY.lessons;
-  function trickReleaseAt(trick) {
-    return schedule.chicagoWallToDate(trick.weekStart, 10, 0);
-  }
-  function trickIsAvailable(trick, now) {
-    return TEST_SITE_MODE || (now || new Date()) >= trickReleaseAt(trick);
+  function trickReleaseAt() {
+    return schedule.chicagoWallToDate(TRICK.weekStart, 10, 0);
   }
   function currentTrick(now) {
     const at = now instanceof Date ? now : new Date();
-    if (TEST_SITE_MODE) return TRICKS[0];
-    const available = TRICKS.filter((t) => at >= trickReleaseAt(t));
-    return available.length ? available[available.length - 1] : null;
+    return TEST_SITE_MODE || at >= trickReleaseAt() ? TRICK : null;
   }
   function selectedTrick(req) {
     const weekStart = String((req.query && req.query.week) || (req.body && req.body.weekStart) || '');
-    if (weekStart) {
-      const picked = TRICKS.find((t) => t.weekStart === weekStart);
-      if (picked && trickIsAvailable(picked)) return picked;
-      if (TEST_SITE_MODE) return null;
-    }
+    if (weekStart && weekStart !== TRICK.weekStart) return null;
     return currentTrick();
   }
   function parseTrickAnswer(value) {
@@ -3396,60 +3387,17 @@ async function main() {
     if (correctCount >= 1) return 'You got started, and that counts. Look at the steps once more, then try a fresh set.';
     return 'Tough set, and that is okay. Read the steps slowly, then try again. You can do this.';
   }
-  app.get(
-    '/api/trick-library',
-    ah(async (req, res) => {
-      const now = new Date();
-      const current = currentTrick(now);
-      const byId = new Map(TRICKS.map((t) => [t.id, t]));
-      return res.json({
-        ok: true,
-        trickCount: TRICKS.length,
-        startsAt: TRICKS[0].weekStart,
-        endsAt: TRICKS[TRICKS.length - 1].weekStart,
-        currentWeek: current ? current.week : 0,
-        testSiteMode: TEST_SITE_MODE,
-        courses: TRICK_LIBRARY.courses.map((course) => ({
-          id: course.id,
-          title: course.title,
-          description: course.description,
-          lessonCount: course.lessonCount,
-          lessons: course.lessonIds.map((id) => {
-            const t = byId.get(id);
-            const available = trickIsAvailable(t, now);
-            const out = {
-              id: t.id, title: t.title, category: t.category, difficulty: t.difficulty,
-              week: t.week, weekStart: t.weekStart, available,
-              current: Boolean(current && current.id === t.id),
-            };
-            if (available) {
-              out.intro = t.intro;
-              out.when = t.when;
-              out.steps = t.steps;
-              out.examples = t.examples;
-            }
-            return out;
-          }),
-        })),
-        schedule: TRICKS.map((t) => ({
-          id: t.id, title: t.title, category: t.category, difficulty: t.difficulty,
-          courseId: t.courseId, week: t.week, weekStart: t.weekStart,
-          available: trickIsAvailable(t, now),
-          current: Boolean(current && current.id === t.id),
-        })),
-      });
-    })
-  );
+  app.get('/api/trick-library', (req, res) => fail(res, 404, 'Not found.'));
   app.get(
     '/api/trick-of-the-week',
     ah(async (req, res) => {
       const trick = selectedTrick(req);
       const user = await trickUser(req);
       if (!trick) {
-        return res.json({ ok: true, started: false, startsAt: schedule.chicagoWallToDate(TRICKS[0].weekStart, 10, 0).toISOString(), title: TRICKS[0].title, week: 1, totalWeeks: TRICKS.length, freeSetCount: 1, canPlayAllSets: trickCanPlayAllSets(user), signedIn: Boolean(user), testSiteMode: TEST_SITE_MODE });
+        return res.json({ ok: true, started: false, startsAt: trickReleaseAt().toISOString(), title: TRICK.title, freeSetCount: 1, canPlayAllSets: trickCanPlayAllSets(user), signedIn: Boolean(user), testSiteMode: TEST_SITE_MODE });
       }
       const out = {
-        ok: true, started: true, weekStart: trick.weekStart, week: trick.week, totalWeeks: TRICKS.length, title: trick.title, category: trick.category, difficulty: trick.difficulty, courseId: trick.courseId,
+        ok: true, started: true, weekStart: trick.weekStart, title: trick.title,
         intro: trick.intro, when: trick.when, steps: trick.steps, examples: trick.examples,
         setCount: trick.sets.length,
         timeLimitSeconds: TRICK_TIME_LIMIT_SECONDS,
@@ -3501,7 +3449,7 @@ async function main() {
     ah(async (req, res) => {
       const attemptId = String((req.body && req.body.attemptId) || '');
       const attempt = attemptId ? await db.getTrickAttempt(attemptId) : null;
-      const trick = attempt ? TRICKS.find((t) => t.weekStart === attempt.week_start) : null;
+      const trick = attempt && attempt.week_start === TRICK.weekStart ? TRICK : null;
       if (!attempt || !trick) {
         return fail(res, 400, 'Start a practice set first, then submit.');
       }
@@ -3536,7 +3484,7 @@ async function main() {
         : numeric.filter((a, i) => a !== null && a === parseTrickAnswer(set[i].answer)).length;
       let xpEarned = 0;
       let xpAlreadyEarned = false;
-      const isCurrentTrick = currentTrick() && currentTrick().weekStart === trick.weekStart;
+      const isCurrentTrick = Boolean(currentTrick());
       if (user && !timedOut && correctCount >= 8 && (TEST_SITE_MODE || isCurrentTrick)) {
         const claim = await db.getTrickSubmission(username, trick.weekStart);
         if (claim && claim.xp_earned > 0) {
