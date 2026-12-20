@@ -4,8 +4,9 @@
 // Products > Payment Links > Create payment link).
 //   cp data/shop-payment-links.example.json data/shop-payment-links.json
 //
-// Puzzle Books (Dec 20, 2026): 6 books at $14.99 each, ids puzzle-*.
-// Dad creates one $14.99 one-off guest-checkout link per book with
+// Puzzle Books (Dec 20, 2026): 6 books at $14.99 each, plus
+// Grades 3 to 5 and Grades 6 to 8 trilogies at $34.99 each.
+// Dad creates one one-off guest-checkout link per book or trilogy with
 // after-payment page https://primimath.com/shop-success.html?product=<id>
 // and adds them to SHOP_PAYMENT_LINKS_JSON. Until then puzzle book
 // Buy buttons show "Payment setup coming soon" and nothing charges.
@@ -77,5 +78,7 @@
   "puzzle-explorers-island": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "puzzle-detective-agency": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "puzzle-dragon-kingdom": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "puzzle-inventors-lab": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK"
+  "puzzle-inventors-lab": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "puzzle-grades-3-5-trilogy": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "puzzle-grades-6-8-trilogy": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK"
 }
