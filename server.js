@@ -1379,8 +1379,26 @@ async function main() {
         }
         const includedProductIds = shopBundleProductIds(product)
           .filter((id) => findShopProduct(id) && !findShopProduct(id).retired);
+        if (product.category === 'puzzle-book-bundle'
+          && (Number(session.amount_total) !== product.priceCents
+            || String(session.currency || '').toLowerCase() !== 'usd')) {
+          console.error('STRIPE WEBHOOK: puzzle trilogy amount mismatch —', {
+            product: product.id, amountTotal: session.amount_total || null,
+            currency: session.currency || null, expected: product.priceCents,
+          });
+          return res.json({ ok: true, received: true, ignored: 'puzzle-trilogy-amount-mismatch' });
+        }
+        const ownedBeforeGrant = includedProductIds.length
+          ? await shopOwnedIdsForUser(shopUser.username) : new Set();
         if (includedProductIds.length) {
           await db.recordShopBundlePurchase(shopUser.id, shopUser.username, product.id, includedProductIds, '');
+          if (product.category === 'puzzle-book-bundle' && session.id) {
+            const duplicateBooks = includedProductIds.filter((id) => ownedBeforeGrant.has(id));
+            if (duplicateBooks.length) {
+              await db.recordXpPurchase(shopUser, product.id + '-duplicate',
+                duplicateBooks.length * 120, session.id + ':puzzle-duplicate');
+            }
+          }
         } else {
           await db.recordShopPurchase(shopUser.id, shopUser.username, product.id, '');
         }
@@ -3705,19 +3723,43 @@ async function main() {
     ['birthday-banner', 'confetti-cake', 'Confetti cake birthday banner', '#F472B6', { cost: 50, preview: 'Birthday' , retired: true }],
     ['birthday-banner', 'prime-party', 'Prime party birthday banner', '#C6F24E', { cost: 50, preview: 'Birthday' , retired: true }],
     ['birthday-banner', 'golden-balloons', 'Golden balloons birthday banner', '#EAB308', { cost: 50, preview: 'Birthday' , retired: true }],
-    // Mystery box only pool. Direct redeem is blocked server-side.
+    // Mystery box only pool: 36 distinct cosmetics, 9 per rarity. Direct redeem is blocked server-side.
     ['username-color', 'sky-pop', 'Sky Pop username', '#7DD3FC', { cost: 75, rarity: 'common', mysteryOnly: true }],
     ['avatar-frame', 'star-spark', 'Star Spark frame', '#FDE68A', { cost: 75, rarity: 'common', mysteryOnly: true }],
     ['profile-banner', 'prime-dots', 'Prime Dots banner', '#A7F3D0', { cost: 75, rarity: 'common', mysteryOnly: true }],
+    ['username-color', 'lime-soda', 'Lime Soda username', '#A3E635', { cost: 75, rarity: 'common', mysteryOnly: true }],
+    ['avatar-frame', 'pi-ring', 'Pi Ring frame', '#38BDF8', { cost: 75, rarity: 'common', mysteryOnly: true }],
+    ['profile-banner', 'graph-paper', 'Graph Paper banner', '#93C5FD', { cost: 75, rarity: 'common', mysteryOnly: true }],
+    ['certificate-frame', 'mint-seal', 'Mint Seal competition certificate frame', '#2DD4BF', { cost: 75, rarity: 'common', mysteryOnly: true }],
+    ['username-color', 'coral-candy', 'Coral Candy username', '#FB7185', { cost: 75, rarity: 'common', mysteryOnly: true }],
+    ['avatar-frame', 'hex-hive', 'Hex Hive frame', '#FACC15', { cost: 75, rarity: 'common', mysteryOnly: true }],
     ['avatar-frame', 'comet-ring', 'Comet Ring frame', '#38BDF8', { cost: 75, rarity: 'rare', mysteryOnly: true }],
     ['profile-banner', 'nebula', 'Nebula banner', '#8B5CF6', { cost: 75, rarity: 'rare', mysteryOnly: true }],
     ['certificate-frame', 'silver-foil', 'Silver Foil competition certificate frame', '#C0C8D4', { cost: 75, rarity: 'rare', mysteryOnly: true }],
+    ['username-color', 'ultraviolet', 'Ultraviolet username', '#A78BFA', { cost: 75, rarity: 'rare', mysteryOnly: true }],
+    ['avatar-frame', 'eclipse', 'Eclipse frame', '#F8FAFC', { cost: 75, rarity: 'rare', mysteryOnly: true }],
+    ['profile-banner', 'twin-primes', 'Twin Primes banner', '#FDE68A', { cost: 75, rarity: 'rare', mysteryOnly: true }],
+    ['username-color', 'solar-flare', 'Solar Flare username', '#FDBA74', { cost: 75, rarity: 'rare', mysteryOnly: true }],
+    ['avatar-frame', 'crystal-orbit', 'Crystal Orbit frame', '#67E8F9', { cost: 75, rarity: 'rare', mysteryOnly: true }],
+    ['certificate-frame', 'bronze-laurel', 'Bronze Laurel competition certificate frame', '#CD7F32', { cost: 75, rarity: 'rare', mysteryOnly: true }],
     ['certificate-frame', 'rainbow-foil', 'Rainbow Foil competition certificate frame', '#F472B6', { cost: 75, rarity: 'epic', mysteryOnly: true }],
     ['profile-banner', 'golden-spiral', 'Golden Spiral banner', '#F59E0B', { cost: 75, rarity: 'epic', mysteryOnly: true }],
     ['avatar-frame', 'aurora-crown', 'Aurora Crown frame', '#A78BFA', { cost: 75, rarity: 'epic', mysteryOnly: true }],
+    ['username-color', 'galaxy-ink', 'Galaxy Ink username', '#818CF8', { cost: 75, rarity: 'epic', mysteryOnly: true }],
+    ['avatar-frame', 'dragon-scale', 'Dragon Scale frame', '#34D399', { cost: 75, rarity: 'epic', mysteryOnly: true }],
+    ['profile-banner', 'fractal-fern', 'Fractal Fern banner', '#4ADE80', { cost: 75, rarity: 'epic', mysteryOnly: true }],
+    ['certificate-frame', 'hologram', 'Hologram competition certificate frame', '#22D3EE', { cost: 75, rarity: 'epic', mysteryOnly: true }],
+    ['username-color', 'neon-prime', 'Neon Prime username', '#C6F24E', { cost: 75, rarity: 'epic', mysteryOnly: true }],
+    ['profile-banner', 'crystal-cave', 'Crystal Cave banner', '#67E8F9', { cost: 75, rarity: 'epic', mysteryOnly: true }],
     ['profile-banner', 'prime-infinity', 'Prime Infinity banner', '#FFFFFF', { cost: 75, rarity: 'legendary', mysteryOnly: true }],
     ['avatar-frame', 'infinity-crown', 'Infinity Crown frame', '#FACC15', { cost: 75, rarity: 'legendary', mysteryOnly: true }],
     ['username-color', 'infinity-gold', 'Infinity Gold username', '#FACC15', { cost: 75, rarity: 'legendary', mysteryOnly: true }],
+    ['certificate-frame', 'infinity-foil', 'Infinity Foil competition certificate frame', '#FACC15', { cost: 75, rarity: 'legendary', mysteryOnly: true }],
+    ['username-color', 'cosmic-prism', 'Cosmic Prism username', '#F0ABFC', { cost: 75, rarity: 'legendary', mysteryOnly: true }],
+    ['avatar-frame', 'celestial-halo', 'Celestial Halo frame', '#FEF3C7', { cost: 75, rarity: 'legendary', mysteryOnly: true }],
+    ['profile-banner', 'supernova', 'Supernova banner', '#FDBA74', { cost: 75, rarity: 'legendary', mysteryOnly: true }],
+    ['certificate-frame', 'dragon-gold', 'Dragon Gold competition certificate frame', '#F59E0B', { cost: 75, rarity: 'legendary', mysteryOnly: true }],
+    ['profile-banner', 'eternal-prime', 'Eternal Prime banner', '#C6F24E', { cost: 75, rarity: 'legendary', mysteryOnly: true }],
   ].map(([category, choice, name, color, options]) => {
     const cat = XP_COSMETIC_CATEGORIES.find((c) => c.id === category);
     const opts = options || {};
