@@ -2133,11 +2133,25 @@ if (typeof window !== 'undefined') {
 }
 
 async function api(path, options) {
-  const res = await fetch(path, Object.assign(
-    { headers: { 'Content-Type': 'application/json' } }, options || {}));
-  let data = null;
-  try { data = await res.json(); } catch (e) { data = null; }
-  return { status: res.status, ok: res.ok, data: data || {} };
+  const opts = Object.assign({}, options || {});
+  const timeoutMs = Number(opts.timeoutMs || 10000);
+  delete opts.timeoutMs;
+  let controller = null;
+  let timer = null;
+  if (typeof AbortController !== 'undefined' && timeoutMs > 0 && !opts.signal) {
+    controller = new AbortController();
+    opts.signal = controller.signal;
+    timer = setTimeout(() => controller.abort(), timeoutMs);
+  }
+  try {
+    const res = await fetch(path, Object.assign(
+      { headers: { 'Content-Type': 'application/json' } }, opts));
+    let data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    return { status: res.status, ok: res.ok, data: data || {} };
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }
 
 function parseYMD(s) {
@@ -3391,11 +3405,77 @@ function bundleCardHtml(bundle, loggedIn, topVersionMonth) {
     + '<div class="mock-action">' + action + '</div></div>';
 }
 
-async function loadMockShop() {
+/* Public shop catalogs render instantly from static fallback data,
+   then refresh from the API for ownership/payment state. A slow or
+   failed API can never leave Loading on screen: the fallback stays
+   with a retry button. */
+const catalogInFlight = {};
+function catalogRetryHtml(kind, label) {
+  return '<p class="muted catalog-retry-note">Live ' + label + ' could not refresh. '
+    + '<button type="button" class="btn ghost small" data-catalog-retry="' + kind + '">Retry</button></p>';
+}
+function clearCatalogRetry(host) { if (host) $$('.catalog-retry-note', host).forEach((n) => n.remove()); }
+function bindCatalogRetry(host, kind, loader) {
+  if (!host) return;
+  $$('[data-catalog-retry="' + kind + '"]', host).forEach((btn) =>
+    btn.addEventListener('click', () => loader(true)));
+}
+function fallbackMockCatalog() {
+  const tests = [];
+  [1, 2].forEach((n) => {
+    for (let i = 1; i <= 10; i++) tests.push({
+      id: 'd' + n + '-m' + i, division: 'division-' + n, testNumber: i,
+      title: 'Division ' + n + ' Mock Test ' + i, priceCents: TEST_SITE ? 0 : 299,
+      owned: !!TEST_SITE, ownedCurrent: !!TEST_SITE, paymentReady: !!TEST_SITE,
+    });
+  });
+  return { ok: true, tests, bundles: [1, 2].map((n) => ({
+    id: 'bundle-d' + n, division: 'division-' + n, testCount: 10,
+    title: 'Division ' + n + ' Bundle: all 10 mock tests',
+    priceCents: TEST_SITE ? 0 : 2500, owned: !!TEST_SITE,
+    ownedCurrent: !!TEST_SITE, paymentReady: !!TEST_SITE,
+  })) };
+}
+const FALLBACK_SHOP_PRODUCTS = [{"id":"drill-amc8-number-theory-v2","title":"AMC 8 Number Theory Drill","description":"Divisors, primes, remainders, digits, and bases. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-counting-probability","title":"AMC 8 Counting and Probability Drill","description":"Arrangements, paths, casework, complementary counting, and probability. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-algebra","title":"AMC 8 Algebra Drill","description":"Equations, averages, rates, percents, exponents, sequences, and clever manipulation. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-geometry-v2","title":"AMC 8 Geometry Drill","description":"Angles, area, the Pythagorean theorem, circles, similar triangles, coordinates, and 3D solids. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-bundle","title":"AMC 8 Drill Pack Bundle (All 4 Subjects)","description":"All four AMC 8 drill packs together: Number Theory, Counting and Probability, Algebra, and Geometry. 200 problems ranging from easy to hard. Worked solutions and answer keys included. $16.99 for all four, instead of $19.96 separately.","category":"drill-bundle","level":"AMC 8","priceCents":1699,"bundleProductIds":["drill-amc8-number-theory-v2","drill-amc8-counting-probability","drill-amc8-algebra","drill-amc8-geometry-v2"],"files":[{"key":"number-theory","label":"AMC 8 Number Theory Drill (PDF)"},{"key":"counting-probability","label":"AMC 8 Counting and Probability Drill (PDF)"},{"key":"algebra","label":"AMC 8 Algebra Drill (PDF)"},{"key":"geometry","label":"AMC 8 Geometry Drill (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-number-theory","title":"AMC 10 Number Theory Drill","description":"Divisor counting, modular arithmetic, orders, Diophantine equations, bases, and digit tricks. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-counting-probability","title":"AMC 10 Counting and Probability Drill","description":"Multinomials, stars and bars, recursion, inclusion-exclusion, symmetry, expected value, and geometric probability. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-algebra","title":"AMC 10 Algebra Drill","description":"Vieta's formulas, polynomials, functional equations, logs and exponents, sequences and series, floors, and clever symmetric manipulation. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-geometry-v2","title":"AMC 10 Geometry Drill","description":"Similar triangles, power of a point, Heron and Stewart, cyclic quadrilaterals, coordinates, 3D solids, and area chasing. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-bundle","title":"AMC 10 Drill Pack Bundle (All 4 Subjects)","description":"All four AMC 10 drill packs together: Number Theory, Counting and Probability, Algebra, and Geometry. 200 problems ranging from easy to hard. Worked solutions and answer keys included. $16.99 for all four, instead of $19.96 separately.","category":"drill-bundle","level":"AMC 10","priceCents":1699,"bundleProductIds":["drill-amc10-number-theory","drill-amc10-counting-probability","drill-amc10-algebra","drill-amc10-geometry-v2"],"files":[{"key":"number-theory","label":"AMC 10 Number Theory Drill (PDF)"},{"key":"counting-probability","label":"AMC 10 Counting and Probability Drill (PDF)"},{"key":"algebra","label":"AMC 10 Algebra Drill (PDF)"},{"key":"geometry","label":"AMC 10 Geometry Drill (PDF)"}],"owned":false,"paymentReady":false}];
+function fallbackShopCatalog() {
+  return { ok: true, products: FALLBACK_SHOP_PRODUCTS.map((p) => ({
+    ...p, priceCents: TEST_SITE ? 0 : p.priceCents,
+    owned: !!TEST_SITE, paymentReady: !!TEST_SITE,
+  })) };
+}
+function fallbackXpDeals() {
+  return { ok: true, signedIn: !!state.portalStudent, deals: [
+    [100, '$4.99'], [250, '$9.99'], [500, '$17.99'], [1000, '$29.99'], [2500, '$59.99'],
+  ].map(([xp, priceLabel]) => ({ id: 'xp-' + xp, xp, priceLabel: TEST_SITE ? 'Free on test site' : priceLabel, paymentReady: !!TEST_SITE })) };
+}
+function fallbackBundles() {
+  const rows = [
+    ['bundle-starter', 'Starter Bundle', '$9.99', ['2 mock tests in your division (1 month access)', '100 XP', '1 theme color']],
+    ['bundle-practice', 'Practice Bundle', '$19.99', ['5 mock tests in your division (1 month access)', '1 drill pack credit, your choice', '250 XP']],
+    ['bundle-champion', 'Champion Bundle', '$34.99', ['All 10 mock tests in your division (6 months access)', '2 drill pack credits, your choice', '500 XP', '1 contest score report credit']],
+    ['bundle-cosmetic', 'Cosmetic Bundle', '$14.99', ['500 XP', '1 mystery box', 'Animated username', 'Cursor trail']],
+    ['bundle-algebra', 'Algebra Power Bundle', '$12.99', ['Algebra drill pack for your division (AMC 8 or AMC 10)', '3 mock tests in your division (1 month access)', '150 XP']],
+    ['bundle-geometry', 'Geometry Power Bundle', '$12.99', ['Geometry drill pack for your division (AMC 8 or AMC 10)', '3 mock tests in your division (1 month access)', '150 XP']],
+    ['bundle-number-theory', 'Number Theory Power Bundle', '$12.99', ['Number Theory drill pack for your division (AMC 8 or AMC 10)', '3 mock tests in your division (1 month access)', '150 XP']],
+    ['bundle-counting', 'Counting Power Bundle', '$12.99', ['Counting & Probability drill pack for your division (AMC 8 or AMC 10)', '3 mock tests in your division (1 month access)', '150 XP']],
+    ['bundle-prime-infinity', 'Prime Infinity Bundle', '$99.99', ['All 10 mock tests in your chosen division (6 months access)', 'All 4 drill packs at your chosen level, AMC 8 or AMC 10', '2,500 XP', 'Cosmetics pack: username color, avatar frame, profile banner, certificate frame, prime pet, animated username, cursor trail', '5 mystery boxes']],
+    ['bundle-christmas', 'Christmas Bundle', '$12.99', ['Christmas hat', '250 XP', '1 mystery box']],
+    ['bundle-pi-day', 'Pi Day Bundle', '$9.99', ['Pi Day badge', '250 XP', '1 printable puzzle pack credit']],
+    ['bundle-new-year', 'New Year Bundle', '$14.99', ['New Year fireworks banner', '500 XP', '1 mystery box']],
+  ];
+  return { ok: true, signedIn: !!state.portalStudent, credits: {}, drillChoices: [],
+    bundles: rows.map(([id, name, priceLabel, includes]) => ({
+      id, name, includes, priceLabel: TEST_SITE ? 'Free on test site' : priceLabel,
+      available: true, seasonLabel: '', owned: false, paymentReady: !!TEST_SITE,
+      chooseDivision: id === 'bundle-prime-infinity',
+      chooseDrillLevel: id === 'bundle-prime-infinity',
+    })) };
+}
+
+function renderMockShop(data) {
   const grid = $('#mock-shop-grid');
   if (!grid) return;
-  try {
-    const { data } = await api('/api/mock-tests');
+  {
     state.mockCatalog = data;
     const tests = (data && data.tests) || [];
     if (!tests.length) {
@@ -3435,9 +3515,25 @@ async function loadMockShop() {
     $$('[data-mock-start]', grid).forEach((btn) => btn.addEventListener('click', () => startMockTest(btn.getAttribute('data-mock-start'))));
     $$('[data-mock-signin]', grid).forEach((btn) => btn.addEventListener('click', goToSignIn));
     applyMockDivisionFilter();
-  } catch (e) {
-    grid.innerHTML = '<p class="muted">Could not load the mock tests. Please refresh the page.</p>';
   }
+}
+async function loadMockShop(force) {
+  const grid = $('#mock-shop-grid');
+  if (!grid) return;
+  if (catalogInFlight.mocks && !force) return catalogInFlight.mocks;
+  if (!grid.querySelector('[data-product-id]')) renderMockShop(fallbackMockCatalog());
+  catalogInFlight.mocks = (async () => {
+    try {
+      const { data } = await api('/api/mock-tests', { timeoutMs: 6000 });
+      if (!data || !data.ok || !(data.tests || []).length) throw new Error('mocks');
+      renderMockShop(data);
+    } catch (e) {
+      if (!grid.querySelector('[data-product-id]')) renderMockShop(fallbackMockCatalog());
+      clearCatalogRetry(grid); grid.insertAdjacentHTML('afterbegin', catalogRetryHtml('mocks', 'mock tests'));
+      bindCatalogRetry(grid, 'mocks', loadMockShop);
+    } finally { delete catalogInFlight.mocks; }
+  })();
+  return catalogInFlight.mocks;
 }
 
 async function handleMockBuy(id, btn) {
@@ -3548,14 +3644,14 @@ function shopCardHtml(p, loggedIn) {
     action = '<button type="button" class="btn small" data-shop-buy="' + esc(p.id) + '">' + (TEST_SITE ? 'Use free on test site' : 'Buy: ' + price) + '</button>';
   }
   const DRILL_RANGES = {
-    'drill-amc8-number-theory-v2': 'Easy Q1-10 · Medium Q11-28 · Hard Q29-50',
+    'drill-amc8-number-theory-v2': 'Easy Q1-10 · Medium Q11-30 · Hard Q31-50',
     'drill-amc8-counting-probability': 'Easy Q1-10 · Medium Q11-25 · Hard Q26-50',
-    'drill-amc8-algebra': 'Easy Q1-7 · Medium Q8-38 · Hard Q39-50',
-    'drill-amc8-geometry-v2': 'Easy Q1-10 · Medium Q11-35 · Hard Q36-50',
-    'drill-amc10-number-theory': 'Easy Q1-10 · Medium Q11-40 · Hard Q41-50',
-    'drill-amc10-counting-probability': 'Easy Q1-7 · Medium Q8-32 · Hard Q33-50',
-    'drill-amc10-algebra': 'Easy Q1-11 · Medium Q12-40 · Hard Q41-50',
-    'drill-amc10-geometry-v2': 'Easy Q1-14 · Medium Q15-43 · Hard Q44-50'
+    'drill-amc8-algebra': 'Easy Q1-10 · Medium Q11-41 · Hard Q42-50',
+    'drill-amc8-geometry-v2': 'Easy Q1-10 · Medium Q11-36 · Hard Q37-50',
+    'drill-amc10-number-theory': 'Easy Q1-10 · Medium Q11-42 · Hard Q43-50',
+    'drill-amc10-counting-probability': 'Easy Q1-10 · Medium Q11-33 · Hard Q34-50',
+    'drill-amc10-algebra': 'Easy Q1-11 · Medium Q12-42 · Hard Q43-50',
+    'drill-amc10-geometry-v2': 'Easy Q1-14 · Medium Q15-41 · Hard Q42-50'
   };
   const isBundle = p.category === 'drill-bundle';
   const subject = isBundle ? ['bundle', 'All 4 subjects', '4'] : p.id.includes('number-theory') ? ['number-theory', 'Number Theory', 'p'] : p.id.includes('counting-probability') ? ['counting-probability', 'Counting and Probability', 'C'] : p.id.includes('geometry') ? ['geometry', 'Geometry', '△'] : ['algebra', 'Algebra', 'x'];
@@ -3570,11 +3666,10 @@ function shopCardHtml(p, loggedIn) {
     + '<div class="mock-action">' + action + '</div></div></article>';
 }
 
-async function loadShop() {
+function renderShop(data) {
   const grid = $('#shop-grid');
   if (!grid) return;
-  try {
-    const { data } = await api('/api/shop');
+  {
     state.shopCatalog = data;
     const products = (data && data.products) || [];
     if (!products.length) {
@@ -3600,9 +3695,25 @@ async function loadShop() {
     if (wantedPack) { const card = grid.querySelector('[data-product-id="' + CSS.escape(wantedPack) + '"]'); if (card) { card.style.outline = '3px solid var(--lime)'; card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
     $$('[data-shop-buy]', grid).forEach((btn) => btn.addEventListener('click', () => handleShopBuy(btn.getAttribute('data-shop-buy'), btn)));
     $$('[data-shop-signin]', grid).forEach((btn) => btn.addEventListener('click', goToSignIn));
-  } catch (e) {
-    grid.innerHTML = '<p class="muted">Could not load the shop. Please refresh the page.</p>';
   }
+}
+async function loadShop(force) {
+  const grid = $('#shop-grid');
+  if (!grid) return;
+  if (catalogInFlight.shop && !force) return catalogInFlight.shop;
+  if (!grid.querySelector('[data-product-id]')) renderShop(fallbackShopCatalog());
+  catalogInFlight.shop = (async () => {
+    try {
+      const { data } = await api('/api/shop', { timeoutMs: 6000 });
+      if (!data || !data.ok || !(data.products || []).length) throw new Error('shop');
+      renderShop(data);
+    } catch (e) {
+      if (!grid.querySelector('[data-product-id]')) renderShop(fallbackShopCatalog());
+      clearCatalogRetry(grid); grid.insertAdjacentHTML('afterbegin', catalogRetryHtml('shop', 'drill packs'));
+      bindCatalogRetry(grid, 'shop', loadShop);
+    } finally { delete catalogInFlight.shop; }
+  })();
+  return catalogInFlight.shop;
 }
 
 async function handleShopBuy(id, btn) {
@@ -4828,9 +4939,15 @@ async function init() {
      finish before they render. Before this fix the cards rendered
      first and the session check never ran on pages without portal
      markup, so a signed-in student always saw "Sign in to buy". */
+  loadMockShop();
+  loadShop();
+  loadXpDeals();
+  loadBundles();
+  loadSupportersWall();
   await restorePortalSession();
   loadMockShop();
   loadShop();
+  loadXpProfile();
   setupScratchpad('contest');
   setupScratchpad('mock');
 }
@@ -5591,31 +5708,44 @@ function renderXpThemeVote(data) {
     }
   }));
 }
-async function loadSupportersWall() {
+function renderSupportersWall(data) {
   const host = $('#xp-supporters-wall');
   if (!host) return;
-  try {
-    const { data } = await api('/api/xp/supporters-wall');
+  {
     const rows = (data && data.supporters) || [];
     host.innerHTML = rows.length
       ? '<div class="xp-supporters-wall">' + rows.map((r) =>
         '<span class="xp-supporter-chip">@' + esc(r.username) + ' · Grade ' + esc(r.grade) + '</span>').join('') + '</div>'
       : '<p class="muted">No supporters yet. Redeem and equip the supporters wall name to be first.</p>';
-  } catch (e) {
-    host.innerHTML = '<p class="muted">Supporters wall could not load. Please refresh.</p>';
   }
 }
-async function loadXpDeals() {
+async function loadSupportersWall(force) {
+  const host = $('#xp-supporters-wall');
+  if (!host) return;
+  if (catalogInFlight.supporters && !force) return catalogInFlight.supporters;
+  if (/Loading supporters/.test(host.textContent || '')) renderSupportersWall({ supporters: [] });
+  catalogInFlight.supporters = (async () => {
+    try {
+      const { data } = await api('/api/xp/supporters-wall', { timeoutMs: 6000 });
+      if (!data || !data.ok) throw new Error('supporters');
+      renderSupportersWall(data);
+    } catch (e) {
+      renderSupportersWall({ supporters: [] });
+      clearCatalogRetry(host); host.insertAdjacentHTML('beforeend', catalogRetryHtml('supporters', 'supporters'));
+      bindCatalogRetry(host, 'supporters', loadSupportersWall);
+    } finally { delete catalogInFlight.supporters; }
+  })();
+  return catalogInFlight.supporters;
+}
+function renderXpDeals(data) {
   const host = $('#xp-buy-deals');
   if (!host) return;
-  try {
-    const { data } = await api('/api/xp/deals');
-    if (!data || !data.ok) throw new Error('deals');
+  {
     host.innerHTML = (data.deals || []).map((d) => {
       const label = !data.signedIn ? 'Sign in to buy' : d.paymentReady ? 'Buy ' + d.xp + ' XP' : 'Coming soon';
       return '<article class="xp-deal-card"><strong>' + d.xp.toLocaleString() + ' XP</strong>'
         + '<div class="muted">' + esc(d.priceLabel) + '</div>'
-        + '<button type="button" class="btn small mt" data-xp-buy="' + esc(d.id) + '"' + (d.paymentReady ? '' : ' disabled') + '>' + label + '</button></article>';
+        + '<button type="button" class="btn small mt" data-xp-buy="' + esc(d.id) + '"' + (data.signedIn && !d.paymentReady ? ' disabled' : '') + '>' + label + '</button></article>';
     }).join('');
     const msg = $('#xp-buy-msg');
     $$('[data-xp-buy]', host).forEach((btn) => btn.addEventListener('click', async () => {
@@ -5627,17 +5757,31 @@ async function loadXpDeals() {
       else if (msg) msg.textContent = (out && out.error) || 'Coming soon.';
       btn.disabled = false;
     }));
-  } catch (e) {
-    host.innerHTML = '<p class="muted">XP deals could not load. Please refresh.</p>';
   }
 }
+async function loadXpDeals(force) {
+  const host = $('#xp-buy-deals');
+  if (!host) return;
+  if (catalogInFlight.deals && !force) return catalogInFlight.deals;
+  if (!host.querySelector('[data-xp-buy]')) renderXpDeals(fallbackXpDeals());
+  catalogInFlight.deals = (async () => {
+    try {
+      const { data } = await api('/api/xp/deals', { timeoutMs: 6000 });
+      if (!data || !data.ok || !(data.deals || []).length) throw new Error('deals');
+      renderXpDeals(data);
+    } catch (e) {
+      if (!host.querySelector('[data-xp-buy]')) renderXpDeals(fallbackXpDeals());
+      clearCatalogRetry(host); host.insertAdjacentHTML('afterbegin', catalogRetryHtml('deals', 'XP deals'));
+      bindCatalogRetry(host, 'deals', loadXpDeals);
+    } finally { delete catalogInFlight.deals; }
+  })();
+  return catalogInFlight.deals;
+}
 
-async function loadBundles() {
+function renderBundles(data) {
   const host = $('#bundle-grid');
   if (!host) return;
-  try {
-    const { data } = await api('/api/bundles');
-    if (!data || !data.ok) throw new Error('bundles');
+  {
     const msg = $('#bundle-msg');
     host.innerHTML = (data.bundles || []).map((b) => {
       let label;
@@ -5707,9 +5851,25 @@ async function loadBundles() {
         loadBundles();
       });
     } else if (box) box.classList.add('hidden');
-  } catch (e) {
-    host.innerHTML = '<p class="muted">Bundles could not load. Please refresh.</p>';
   }
+}
+async function loadBundles(force) {
+  const host = $('#bundle-grid');
+  if (!host) return;
+  if (catalogInFlight.bundles && !force) return catalogInFlight.bundles;
+  if (!host.querySelector('[data-bundle-buy]')) renderBundles(fallbackBundles());
+  catalogInFlight.bundles = (async () => {
+    try {
+      const { data } = await api('/api/bundles', { timeoutMs: 6000 });
+      if (!data || !data.ok || !(data.bundles || []).length) throw new Error('bundles');
+      renderBundles(data);
+    } catch (e) {
+      if (!host.querySelector('[data-bundle-buy]')) renderBundles(fallbackBundles());
+      clearCatalogRetry(host); host.insertAdjacentHTML('afterbegin', catalogRetryHtml('bundles', 'bundles'));
+      bindCatalogRetry(host, 'bundles', loadBundles);
+    } finally { delete catalogInFlight.bundles; }
+  })();
+  return catalogInFlight.bundles;
 }
 
 

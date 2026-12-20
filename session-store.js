@@ -11,23 +11,41 @@ function expiryOf(sess) {
 function createSessionStore(session, db) {
   class LibsqlSessionStore extends session.Store {
     get(sid, cb) {
+      // A slow session DB must not hang public pages/catalogs. After
+      // 1.5s this request proceeds as a guest; the stored session is
+      // untouched and the next request can still find it.
+      let done = false;
+      const finish = (err, sess) => { if (!done) { done = true; cb(err, sess); } };
+      const timer = setTimeout(() => finish(null, null), 1500);
+      if (timer.unref) timer.unref();
       db.getSession(sid).then(
         (sessJson) => {
-          if (!sessJson) return cb(null, null);
-          try {
-            cb(null, JSON.parse(sessJson));
-          } catch (e) {
-            cb(e);
-          }
+          clearTimeout(timer);
+          if (!sessJson) return finish(null, null);
+          try { finish(null, JSON.parse(sessJson)); } catch (e) { finish(null, null); }
         },
-        cb
+        () => { clearTimeout(timer); finish(null, null); }
       );
     }
     set(sid, sess, cb) {
-      db.setSession(sid, JSON.stringify(sess), expiryOf(sess)).then(() => cb(null), cb);
+      let done = false;
+      const finish = (err) => { if (!done) { done = true; cb(err || null); } };
+      const timer = setTimeout(() => finish(null), 3000);
+      if (timer.unref) timer.unref();
+      db.setSession(sid, JSON.stringify(sess), expiryOf(sess)).then(
+        () => { clearTimeout(timer); finish(null); },
+        (e) => { clearTimeout(timer); finish(e); }
+      );
     }
     touch(sid, sess, cb) {
-      db.touchSession(sid, expiryOf(sess)).then(() => cb(null), cb);
+      let done = false;
+      const finish = () => { if (!done) { done = true; cb(null); } };
+      const timer = setTimeout(finish, 1500);
+      if (timer.unref) timer.unref();
+      db.touchSession(sid, expiryOf(sess)).then(
+        () => { clearTimeout(timer); finish(); },
+        () => { clearTimeout(timer); finish(); }
+      );
     }
     destroy(sid, cb) {
       db.destroySession(sid).then(() => cb(null), cb);
