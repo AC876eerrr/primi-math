@@ -88,8 +88,8 @@ includes(privacy, 'we log full screen exits, tab switches, window focus loss', '
 includes(portal, 'Exiting full screen during the contest shows a warning and is recorded for organizer review.', 'portal rules mention exit warning');
 
 // Cache bust so phones pick up the new portal code at once.
-includes(portal, '/app.js?v=20261219-holidayart1', 'portal app cache bust');
-includes(portal, '/styles.css?v=20261219-holidayart1', 'portal styles cache bust');
+includes(portal, '/app.js?v=20261220-buyreturn1', 'portal app cache bust');
+includes(portal, '/styles.css?v=20261220-buyreturn1', 'portal styles cache bust');
 
 // Trick of the Week: same full screen focus mode during the timed
 // 90 second set, sticky timer on the right, exit and focus-loss
@@ -107,7 +107,7 @@ includes(portal, '/styles.css?v=20261219-holidayart1', 'portal styles cache bust
   'body.test-focus-mode .trick-lesson',
   '.trick-top{position:sticky;top:max(8px,env(safe-area-inset-top));z-index:90',
   '.trick-timer{order:2;margin-left:auto;text-align:right}',
-  '/app.js?v=20261219-holidayart1',
+  '/app.js?v=20261220-buyreturn1',
 ].forEach((needle) => includes(trick, needle, 'trick fullscreen markup'));
 [
   "const FULLSCREEN_KINDS = ['contest', 'mock', 'trick'];",

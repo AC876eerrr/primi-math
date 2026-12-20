@@ -33,7 +33,7 @@ function staticChecks() {
     'mock catalog does not seed per request');
   assert(sessionStore.includes('setTimeout(() => finish(null, null), 1500)'),
     'session get timeout');
-  assert(shop.includes('20261219-shopfast1'), 'cache bust');
+  assert(shop.includes('20261220-buyreturn1'), 'cache bust');
 }
 
 async function timedJson(url) {
