@@ -11,4 +11,17 @@ for(const x of ['aurora-crown','prime-spiral','constellation','fireworks'])asser
 console.log('cosmetic previews ok');
 for(const x of ['Username color','Avatar frame','Profile banner','Competition certificate frame','Seasonal','Equip one at a time','Equipping another replaces'])assert(app.includes(x),x);
 assert(server.includes("name: 'Competition certificate frame'"));
-assert(app.includes('Competition Certificate'));
+assert(app.includes('Competition<br>Certificate'),'mini certificate text on two lines');
+assert(app.includes('o.rarity.charAt(0).toUpperCase()'),'rarity labels capitalized');
+for(const x of ['.xp-mystery-rarity{padding:14px 16px}','.xp-mystery-item>span{max-width:100%;overflow-wrap:break-word'])assert(css.includes(x),x);
+
+const mystery=[...server.matchAll(/rarity: '(common|rare|epic|legendary)', mysteryOnly: true/g)];
+assert.equal(mystery.length,36,'36 mystery items');
+for(const rarity of ['common','rare','epic','legendary'])assert.equal(mystery.filter(m=>m[1]===rarity).length,9,rarity+' 9');
+const choices=[...server.matchAll(/\['(?:username-color|avatar-frame|profile-banner|certificate-frame)', '([^']+)', '[^']+', '#[0-9A-Fa-f]{6}', \{ cost: 75, rarity:/g)].map(m=>m[1]);
+assert.equal(new Set(choices).size,36,'unique mystery choices');
+for(const choice of choices)assert(css.includes(choice)||cert.includes(choice),'distinct art '+choice);
+assert(app.includes('xp-mystery-rarity')&&app.includes('possible cosmetics'),'compact grouped odds');
+assert(app.includes('(!c.mysteryOnly || c.owned)'),'owned mystery equipable in cosmetics');
+assert(app.includes('dataset.usernameEffect'),'equipped username effect');
+console.log('mystery pool 36 ok');

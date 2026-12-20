@@ -257,6 +257,36 @@
       "title": "AMC 10 Drill Pack Bundle (All 4 Subjects)"
     },
     {
+      "id": "puzzle-grades-3-5-trilogy",
+      "title": "Grades 3 to 5 Puzzle Trilogy (Books 1 to 3)",
+      "description": "All three books together: Carnival of Puzzles, Space Station Puzzles, Explorer's Island Puzzles. 60 original puzzles. Answers and full solutions at the back. Save $9.98 versus buying separately.",
+      "category": "puzzle-book-bundle",
+      "level": "Grades 3 to 5",
+      "priceCents": 3499,
+      "bundleProductIds": [
+        "puzzle-carnival",
+        "puzzle-space-station",
+        "puzzle-explorers-island"
+      ],
+      "files": [
+        {
+          "file": "primi-puzzle-carnival.pdf",
+          "key": "book-1",
+          "label": "Carnival of Puzzles (PDF)"
+        },
+        {
+          "file": "primi-puzzle-space-station.pdf",
+          "key": "book-2",
+          "label": "Space Station Puzzles (PDF)"
+        },
+        {
+          "file": "primi-puzzle-explorers-island.pdf",
+          "key": "book-3",
+          "label": "Explorer's Island Puzzles (PDF)"
+        }
+      ]
+    },
+    {
       "id": "puzzle-carnival",
       "title": "Carnival of Puzzles (Grades 3 to 5, Book 1)",
       "description": "Twenty brain-teasing rides at the Primi Fun Fair. 20 original puzzles with a story, a mission, and clear rules. Answers and full solutions at the back.",
@@ -298,6 +328,36 @@
           "file": "primi-puzzle-explorers-island.pdf",
           "key": "pack",
           "label": "Explorer's Island Puzzles (PDF)"
+        }
+      ]
+    },
+    {
+      "id": "puzzle-grades-6-8-trilogy",
+      "title": "Grades 6 to 8 Puzzle Trilogy (Books 1 to 3)",
+      "description": "All three books together: Detective Agency Puzzles, Dragon Kingdom Puzzles, Inventor's Lab Puzzles. 60 original puzzles. Answers and full solutions at the back. Save $9.98 versus buying separately.",
+      "category": "puzzle-book-bundle",
+      "level": "Grades 6 to 8",
+      "priceCents": 3499,
+      "bundleProductIds": [
+        "puzzle-detective-agency",
+        "puzzle-dragon-kingdom",
+        "puzzle-inventors-lab"
+      ],
+      "files": [
+        {
+          "file": "primi-puzzle-detective-agency.pdf",
+          "key": "book-1",
+          "label": "Detective Agency Puzzles (PDF)"
+        },
+        {
+          "file": "primi-puzzle-dragon-kingdom.pdf",
+          "key": "book-2",
+          "label": "Dragon Kingdom Puzzles (PDF)"
+        },
+        {
+          "file": "primi-puzzle-inventors-lab.pdf",
+          "key": "book-3",
+          "label": "Inventor's Lab Puzzles (PDF)"
         }
       ]
     },

@@ -32,7 +32,7 @@ function staticChecks() {
     'mock catalog does not seed per request');
   assert(sessionStore.includes("finish(new Error('Session lookup timed out')"),
     'slow session lookup never mints a new identity');
-  assert(shop.includes('20261220-puzzlebooks1'), 'cache bust');
+  assert(shop.includes('20261220-mystery36-2'), 'cache bust');
 }
 
 async function timedJson(url) {
@@ -69,7 +69,7 @@ async function main() {
     }
     assert(up, 'server starts: ' + logs.slice(-500));
     const checks = [
-      ['/api/shop', (d) => d.products.length === 17],
+      ['/api/shop', (d) => d.products.length === 19],
       ['/api/mock-tests', (d) => d.tests.length === 20 && d.bundles.length === 2],
       ['/api/xp/deals', (d) => d.deals.length === 5 && d.signedIn === false],
       ['/api/bundles', (d) => d.bundles.length === 12 && d.signedIn === false],

@@ -1,4 +1,4 @@
-// Puzzle Books: 6 books $14.99, Coming soon without Stripe links,
+// Puzzle Books: 6 books $14.99, 2 trilogies $34.99, Coming soon without Stripe links,
 // guest direct PDF blocked, download only after ownership.
 // Usage: node scripts/test-puzzle-books.js
 const assert = require('assert');
@@ -32,13 +32,21 @@ function staticChecks() {
   assert(shop.includes('data-shop-tab="puzzle-books"'), 'Puzzle Books tab');
   assert(shop.includes('id="panel-puzzle-books"'), 'Puzzle Books panel');
   assert(shop.includes('$14.99 each'), 'puzzle price copy');
-  assert(shop.includes('20261220-puzzlebooks1'), 'cache bust');
+  assert(shop.includes('20261220-mystery36-2'), 'cache bust');
   const app = read('public/app.js');
   for (const [id] of EXPECTED) assert(app.includes(id), 'fallback ' + id);
+  assert(app.includes('puzzle-grades-3-5-trilogy') && app.includes('puzzle-grades-6-8-trilogy'), 'fallback trilogies');
+  assert(app.includes('Duplicate owned book: 120 XP back'), 'duplicate value copy');
   assert(app.includes("p.category === 'puzzle-book'"), 'puzzle card render');
   assert(app.includes("'#puzzle-books'"), 'puzzle hash route');
   const example = read('data/shop-payment-links.example.json');
   for (const [id] of EXPECTED) assert(example.includes('"' + id + '"'), 'stripe key ' + id);
+  assert(example.includes('"puzzle-grades-3-5-trilogy"'), 'stripe key grades 3 to 5 trilogy');
+  assert(example.includes('"puzzle-grades-6-8-trilogy"'), 'stripe key grades 6 to 8 trilogy');
+  const server = read('server.js');
+  assert(server.includes('puzzle-trilogy-amount-mismatch'), 'trilogy amount check');
+  assert(server.includes('duplicateBooks.length * 120'), 'duplicate XP value');
+  assert(server.includes("session.id + ':puzzle-duplicate'"), 'duplicate XP idempotent by session');
 }
 async function main() {
   staticChecks();
@@ -61,6 +69,15 @@ async function main() {
     const data = await (await fetch('http://127.0.0.1:3252/api/shop')).json();
     const books = data.products.filter((p) => p.category === 'puzzle-book');
     assert.equal(books.length, 6, 'guest catalog 6 puzzle books');
+    const trilogies = data.products.filter((p) => p.category === 'puzzle-book-bundle');
+    assert.equal(trilogies.length, 2, 'guest catalog 2 puzzle trilogies');
+    for (const b of trilogies) {
+      assert.equal(b.priceCents, 3499, b.id + ' price');
+      assert.equal(b.paymentReady, false, b.id + ' coming soon without link');
+      assert.equal(b.owned, false, b.id + ' not owned as guest');
+      assert.equal(b.files.length, 3, b.id + ' 3 downloads');
+      assert.equal(b.bundleProductIds.length, 3, b.id + ' grants 3 books');
+    }
     for (const b of books) {
       assert.equal(b.priceCents, 1499, b.id + ' price');
       assert.equal(b.paymentReady, false, b.id + ' coming soon without link');
@@ -72,6 +89,8 @@ async function main() {
     }
     const dl = await fetch('http://127.0.0.1:3252/api/shop/puzzle-carnival/download');
     assert(dl.status === 401 || dl.status === 403, 'guest download blocked');
+    const tdl = await fetch('http://127.0.0.1:3252/api/shop/puzzle-grades-3-5-trilogy/download?file=book-1');
+    assert(tdl.status === 401 || tdl.status === 403, 'guest trilogy download blocked');
   } finally {
     child.kill();
   }

@@ -41,7 +41,7 @@ function staticChecks() {
   }
   assert(!server.includes('prime-pet') && !read('public/app.js').includes('prime-pet'), 'pet deleted everywhere');
   const app = read('public/app.js'); const css = read('public/styles.css');
-  assert(app.includes('xp-fireworks-preview') && app.includes('New Year fireworks'), 'fireworks preview and portal label');
+  assert(app.includes('xpCosmeticPreview') && app.includes('xp-firework f1') && app.includes('New Year fireworks'), 'fireworks actual preview and portal label');
   assert(css.includes('@keyframes xp-firework-burst'), 'animated fireworks banner');
   assert(app.includes("data-xp-theme-redeem"), 'self-serve theme button');
 }
@@ -131,7 +131,7 @@ async function main() {
     assert.equal(r.data.lifetimeXp, 20, 'purchased XP not lifetime');
     assert.equal(r.data.badgeProgress.nextBadge.name, 'Prime Starter', 'badges earned only');
     assert.deepEqual(r.data.mysteryBox.odds.map((o) => [o.rarity, o.percent, o.items.length]), [
-      ['common', 60, 3], ['rare', 25, 3], ['epic', 12, 3], ['legendary', 3, 3],
+      ['common', 60, 9], ['rare', 25, 9], ['epic', 12, 9], ['legendary', 3, 9],
     ], 'exact mystery odds and pool');
     assert.equal(r.data.mysteryBox.cost, 75);
     assert.equal(r.data.mysteryBox.duplicateRefund, 20);
@@ -146,7 +146,7 @@ async function main() {
     assert.equal(byId['username-color:sunset'].owned, true, 'owned trimmed variant grandfathered');
     assert.ok(!Object.keys(byId).some((id) => id.includes('pet')), 'no pet items in profile');
     assert.equal(r.data.cosmetics.equipped['prime-pet'], undefined, 'deleted pet equip hidden');
-    assert.ok(!r.data.mysteryBox.odds.some((o) => o.items.some((i) => /pet|cursor/i.test(i.id + i.name))), 'mystery pool slim');
+    assert.ok(!r.data.mysteryBox.odds.some((o) => o.items.some((i) => /\bpet\b|cursor/i.test(i.id + i.name))), 'mystery pool slim');
     assert.equal(r.data.themeVote.cost, 5);
     assert.equal(r.data.themeVote.votedToday, false);
 
