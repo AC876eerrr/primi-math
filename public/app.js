@@ -3316,6 +3316,7 @@ function detachAntiCheat() {
 
 /* ---------- mock tests (shop + practice) ---------- */
 function mockPriceLabel(cents) {
+  if (Number(cents || 0) === 0) return TEST_SITE ? 'Free on test site' : 'Free';
   return TEST_SITE ? 'Free on test site' : '$' + (Number(cents || 0) / 100).toFixed(2);
 }
 
@@ -3551,11 +3552,11 @@ function fallbackMockCatalog() {
     ownedCurrent: !!TEST_SITE, paymentReady: !!TEST_SITE,
   })) };
 }
-const FALLBACK_SHOP_PRODUCTS = [{"id":"drill-amc8-number-theory-v2","title":"AMC 8 Number Theory Drill","description":"Divisors, primes, remainders, digits, and bases. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-counting-probability","title":"AMC 8 Counting and Probability Drill","description":"Arrangements, paths, casework, complementary counting, and probability. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-algebra","title":"AMC 8 Algebra Drill","description":"Equations, averages, rates, percents, exponents, sequences, and clever manipulation. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-geometry-v2","title":"AMC 8 Geometry Drill","description":"Angles, area, the Pythagorean theorem, circles, similar triangles, coordinates, and 3D solids. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-bundle","title":"AMC 8 Drill Pack Bundle (All 4 Subjects)","description":"All four AMC 8 drill packs together: Number Theory, Counting and Probability, Algebra, and Geometry. 200 problems ranging from easy to hard. Worked solutions and answer keys included. $16.99 for all four, instead of $19.96 separately.","category":"drill-bundle","level":"AMC 8","priceCents":1699,"bundleProductIds":["drill-amc8-number-theory-v2","drill-amc8-counting-probability","drill-amc8-algebra","drill-amc8-geometry-v2"],"files":[{"key":"number-theory","label":"AMC 8 Number Theory Drill (PDF)"},{"key":"counting-probability","label":"AMC 8 Counting and Probability Drill (PDF)"},{"key":"algebra","label":"AMC 8 Algebra Drill (PDF)"},{"key":"geometry","label":"AMC 8 Geometry Drill (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-number-theory","title":"AMC 10 Number Theory Drill","description":"Divisor counting, modular arithmetic, orders, Diophantine equations, bases, and digit tricks. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-counting-probability","title":"AMC 10 Counting and Probability Drill","description":"Multinomials, stars and bars, recursion, inclusion-exclusion, symmetry, expected value, and geometric probability. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-algebra","title":"AMC 10 Algebra Drill","description":"Vieta's formulas, polynomials, functional equations, logs and exponents, sequences and series, floors, and clever symmetric manipulation. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-geometry-v2","title":"AMC 10 Geometry Drill","description":"Similar triangles, power of a point, Heron and Stewart, cyclic quadrilaterals, coordinates, 3D solids, and area chasing. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-bundle","title":"AMC 10 Drill Pack Bundle (All 4 Subjects)","description":"All four AMC 10 drill packs together: Number Theory, Counting and Probability, Algebra, and Geometry. 200 problems ranging from easy to hard. Worked solutions and answer keys included. $16.99 for all four, instead of $19.96 separately.","category":"drill-bundle","level":"AMC 10","priceCents":1699,"bundleProductIds":["drill-amc10-number-theory","drill-amc10-counting-probability","drill-amc10-algebra","drill-amc10-geometry-v2"],"files":[{"key":"number-theory","label":"AMC 10 Number Theory Drill (PDF)"},{"key":"counting-probability","label":"AMC 10 Counting and Probability Drill (PDF)"},{"key":"algebra","label":"AMC 10 Algebra Drill (PDF)"},{"key":"geometry","label":"AMC 10 Geometry Drill (PDF)"}],"owned":false,"paymentReady":false}];
+const FALLBACK_SHOP_PRODUCTS = [{"id":"free-challenge-sampler","title":"AMC 8 & AMC 10 Challenge Sampler","description":"40 original problems: 20 AMC 8 and 20 AMC 10, five per subject at each level. Hints, answer key, and worked solutions included.","category":"free-drill","level":"AMC 8 & AMC 10","freeSignup":true,"priceCents":0,"bundleProductIds":[],"files":[{"key":"pack","label":"Challenge Sampler (PDF)"}],"owned":false,"paymentReady":true},{"id":"drill-amc8-number-theory-v2","title":"AMC 8 Number Theory Drill","description":"Divisors, primes, remainders, digits, and bases. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-counting-probability","title":"AMC 8 Counting and Probability Drill","description":"Arrangements, paths, casework, complementary counting, and probability. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-algebra","title":"AMC 8 Algebra Drill","description":"Equations, averages, rates, percents, exponents, sequences, and clever manipulation. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-geometry-v2","title":"AMC 8 Geometry Drill","description":"Angles, area, the Pythagorean theorem, circles, similar triangles, coordinates, and 3D solids. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-bundle","title":"AMC 8 Drill Pack Bundle (All 4 Subjects)","description":"All four AMC 8 drill packs together: Number Theory, Counting and Probability, Algebra, and Geometry. 200 problems ranging from easy to hard. Worked solutions and answer keys included. $16.99 for all four, instead of $19.96 separately.","category":"drill-bundle","level":"AMC 8","priceCents":1699,"bundleProductIds":["drill-amc8-number-theory-v2","drill-amc8-counting-probability","drill-amc8-algebra","drill-amc8-geometry-v2"],"files":[{"key":"number-theory","label":"AMC 8 Number Theory Drill (PDF)"},{"key":"counting-probability","label":"AMC 8 Counting and Probability Drill (PDF)"},{"key":"algebra","label":"AMC 8 Algebra Drill (PDF)"},{"key":"geometry","label":"AMC 8 Geometry Drill (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-number-theory","title":"AMC 10 Number Theory Drill","description":"Divisor counting, modular arithmetic, orders, Diophantine equations, bases, and digit tricks. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-counting-probability","title":"AMC 10 Counting and Probability Drill","description":"Multinomials, stars and bars, recursion, inclusion-exclusion, symmetry, expected value, and geometric probability. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-algebra","title":"AMC 10 Algebra Drill","description":"Vieta's formulas, polynomials, functional equations, logs and exponents, sequences and series, floors, and clever symmetric manipulation. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-geometry-v2","title":"AMC 10 Geometry Drill","description":"Similar triangles, power of a point, Heron and Stewart, cyclic quadrilaterals, coordinates, 3D solids, and area chasing. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-bundle","title":"AMC 10 Drill Pack Bundle (All 4 Subjects)","description":"All four AMC 10 drill packs together: Number Theory, Counting and Probability, Algebra, and Geometry. 200 problems ranging from easy to hard. Worked solutions and answer keys included. $16.99 for all four, instead of $19.96 separately.","category":"drill-bundle","level":"AMC 10","priceCents":1699,"bundleProductIds":["drill-amc10-number-theory","drill-amc10-counting-probability","drill-amc10-algebra","drill-amc10-geometry-v2"],"files":[{"key":"number-theory","label":"AMC 10 Number Theory Drill (PDF)"},{"key":"counting-probability","label":"AMC 10 Counting and Probability Drill (PDF)"},{"key":"algebra","label":"AMC 10 Algebra Drill (PDF)"},{"key":"geometry","label":"AMC 10 Geometry Drill (PDF)"}],"owned":false,"paymentReady":false}];
 function fallbackShopCatalog() {
   return { ok: true, products: FALLBACK_SHOP_PRODUCTS.map((p) => ({
     ...p, priceCents: TEST_SITE ? 0 : p.priceCents,
-    owned: !!TEST_SITE, paymentReady: !!TEST_SITE,
+    owned: !!TEST_SITE, paymentReady: !!TEST_SITE || p.freeSignup === true,
   })) };
 }
 function fallbackXpDeals() {
@@ -3742,6 +3743,7 @@ function shopPriceLabel(cents) {
 }
 
 function shopTagLabel(p) {
+  if (p.category === 'free-drill') return 'Free with signup';
   if (p.category === 'drill-bundle') return p.level ? p.level + ' bundle' : 'Drill bundle';
   if (p.category === 'drill') return p.level ? p.level + ' drill' : 'Drill pack';
   if (p.category === 'logic') return 'Logic pack';
@@ -3755,7 +3757,9 @@ function shopCardHtml(p, loggedIn) {
   if (p.owned) {
     action = (p.files || []).map((f) => '<a class="btn small" href="/api/shop/' + esc(p.id) + '/download?file=' + esc(f.key) + '">Download: ' + esc(f.label) + '</a>').join(' ');
   } else if (!loggedIn) {
-    action = '<button type="button" class="btn ghost small" data-shop-signin="1">' + (TEST_SITE ? 'Sign in to use free' : 'Sign in to buy') + '</button>';
+    action = '<button type="button" class="btn ghost small" data-shop-signin="1">' + (TEST_SITE ? 'Sign in to use free' : p.freeSignup ? 'Sign in to claim free' : 'Sign in to buy') + '</button>';
+  } else if (p.freeSignup) {
+    action = '<button type="button" class="btn small" data-shop-claim="' + esc(p.id) + '">Claim free drill</button>';
   } else if (!p.paymentReady) {
     action = '<button type="button" class="btn dark small" disabled>Payment setup coming soon</button>';
   } else {
@@ -3772,14 +3776,14 @@ function shopCardHtml(p, loggedIn) {
     'drill-amc10-geometry-v2': 'Easy Q1-14 · Medium Q15-41 · Hard Q42-50'
   };
   const isBundle = p.category === 'drill-bundle';
-  const subject = isBundle ? ['bundle', 'All 4 subjects', '4'] : p.id.includes('number-theory') ? ['number-theory', 'Number Theory', 'p'] : p.id.includes('counting-probability') ? ['counting-probability', 'Counting and Probability', 'C'] : p.id.includes('geometry') ? ['geometry', 'Geometry', '△'] : ['algebra', 'Algebra', 'x'];
+  const subject = p.freeSignup ? ['bundle', 'All 4 subjects', '40'] : isBundle ? ['bundle', 'All 4 subjects', '4'] : p.id.includes('number-theory') ? ['number-theory', 'Number Theory', 'p'] : p.id.includes('counting-probability') ? ['counting-probability', 'Counting and Probability', 'C'] : p.id.includes('geometry') ? ['geometry', 'Geometry', '△'] : ['algebra', 'Algebra', 'x'];
   const levelClass = p.level === 'AMC 10' ? 'drill-level-amc10' : 'drill-level-amc8';
   return '<article class="div-tile mock-card drill-card drill-' + subject[0] + ' ' + levelClass + (isBundle ? ' drill-bundle-card' : '') + '" data-product-id="' + esc(p.id) + '">'
     + '<div class="drill-art" aria-hidden="true"><span class="drill-symbol">' + subject[2] + '</span><span class="drill-level-seal">' + esc(p.level || 'Drill') + (isBundle ? ' bundle' : '') + '</span></div>'
     + '<div class="drill-card-body"><span class="drill-subject">' + subject[1] + '</span><h3>' + esc(p.title) + '</h3>'
     + '<p class="drill-topics">' + esc(p.description || '') + '</p>'
-    + '<div class="drill-facts"><span class="drill-fact">' + (p.level === 'AMC 10' ? 'Division 2, grades 7 to 8' : 'Division 1, grades 4 to 6') + '</span><span class="drill-fact">' + (isBundle ? '4 packs · 200 problems' : '50 problems') + '</span><span class="drill-fact">' + (DRILL_RANGES[p.id] || 'Easy to hard') + '</span><span class="drill-fact">Solutions included</span></div>'
-    + (p.owned ? '<div class="drill-owned">' + (TEST_SITE ? 'Free and unlocked on this test site.' : isBundle ? 'You own this bundle.' : 'You own this pack.') + '</div>' : '')
+    + '<div class="drill-facts"><span class="drill-fact">' + (p.freeSignup ? 'AMC 8 + AMC 10' : p.level === 'AMC 10' ? 'Division 2, grades 7 to 8' : 'Division 1, grades 4 to 6') + '</span><span class="drill-fact">' + (p.freeSignup ? '40 problems' : isBundle ? '4 packs · 200 problems' : '50 problems') + '</span><span class="drill-fact">' + (p.freeSignup ? 'Warm-up to challenge' : DRILL_RANGES[p.id] || 'Easy to hard') + '</span><span class="drill-fact">' + (p.freeSignup ? 'Hints + solutions' : 'Solutions included') + '</span></div>'
+    + (p.owned ? '<div class="drill-owned">' + (TEST_SITE ? 'Free and unlocked on this test site.' : p.freeSignup ? 'Free drill claimed.' : isBundle ? 'You own this bundle.' : 'You own this pack.') + '</div>' : '')
     + '<div class="mock-price">' + price + '</div>'
     + '<div class="mock-action">' + action + '</div></div></article>';
 }
@@ -3797,6 +3801,7 @@ function renderShop(data) {
     const loggedIn = !!(state.portalStudent);
     grid.innerHTML = '';
     const groups = [
+      ['Free with signup', (p) => p.category === 'free-drill'],
       [TEST_SITE ? 'AMC 8 level drills for Division 1, grades 4 to 6 · Free on test site' : 'AMC 8 level drills for Division 1, grades 4 to 6 · $4.99 each, or all 4 for $16.99', (p) => (p.category === 'drill' || p.category === 'drill-bundle') && p.level === 'AMC 8'],
       [TEST_SITE ? 'AMC 10 level drills for Division 2, grades 7 to 8 · Free on test site' : 'AMC 10 level drills for Division 2, grades 7 to 8 · $4.99 each, or all 4 for $16.99', (p) => (p.category === 'drill' || p.category === 'drill-bundle') && p.level === 'AMC 10'],
       [TEST_SITE ? 'Posters · Free on test site' : 'Posters · $2.99 each', (p) => p.category === 'poster'],
@@ -3812,6 +3817,7 @@ function renderShop(data) {
     const wantedPack = new URLSearchParams(window.location.search).get('pack');
     if (wantedPack) { const card = grid.querySelector('[data-product-id="' + CSS.escape(wantedPack) + '"]'); if (card) { card.style.outline = '3px solid var(--lime)'; card.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
     $$('[data-shop-buy]', grid).forEach((btn) => btn.addEventListener('click', () => handleShopBuy(btn.getAttribute('data-shop-buy'), btn)));
+    $$('[data-shop-claim]', grid).forEach((btn) => btn.addEventListener('click', () => handleShopClaim(btn.getAttribute('data-shop-claim'), btn)));
     $$('[data-shop-signin]', grid).forEach((btn) => btn.addEventListener('click', goToSignIn));
   }
 }
@@ -3858,6 +3864,27 @@ async function handleShopBuy(id, btn) {
   }
 }
 
+
+async function handleShopClaim(id, btn) {
+  const note = $('#shop-note');
+  if (!btn || btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = 'Claiming…';
+  if (note) note.classList.add('hidden');
+  try {
+    const { data } = await api('/api/shop/' + encodeURIComponent(id) + '/claim', { method: 'POST', body: JSON.stringify({}) });
+    if (data && data.owned) { await loadShop(true); await loadMyShop(); return; }
+    throw new Error((data && data.error) || 'claim');
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = 'Claim free drill';
+    if (note) {
+      note.textContent = 'Could not claim the free drill. Please try again.';
+      note.classList.remove('hidden');
+    }
+  }
+}
+
 async function loadMyShop() {
   const list = $('#my-shop-list');
   const panel = $('#portal-shop');
@@ -3865,13 +3892,26 @@ async function loadMyShop() {
   if (!state.portalStudent) { panel.classList.add('hidden'); return; }
   panel.classList.remove('hidden');
   try {
-    const { data } = await api('/api/shop/mine');
+    const [{ data }, shopResult] = await Promise.all([
+      api('/api/shop/mine'),
+      api('/api/shop', { timeoutMs: 6000 }).catch(() => ({ data: null })),
+    ]);
     const products = (data && data.products) || [];
-    if (!products.length) {
+    const freeDrill = ((shopResult.data && shopResult.data.products) || []).find((p) => p.freeSignup);
+    list.innerHTML = '';
+    if (freeDrill && !products.some((p) => p.id === freeDrill.id)) {
+      const row = document.createElement('div');
+      row.className = 'mock-owned-row';
+      row.innerHTML = '<div><strong>' + esc(freeDrill.title) + '</strong><div class="muted small">Free with signup. 40 problems, hints, and worked solutions.</div></div>'
+        + '<div><button type="button" class="btn small" data-portal-shop-claim="' + esc(freeDrill.id) + '">Claim free drill</button></div>';
+      list.appendChild(row);
+      const btn = row.querySelector('[data-portal-shop-claim]');
+      if (btn) btn.addEventListener('click', () => handleShopClaim(freeDrill.id, btn));
+    }
+    if (!products.length && !freeDrill) {
       list.innerHTML = '<p class="muted">You have not bought anything from the shop yet.</p>';
       return;
     }
-    list.innerHTML = '';
     products.forEach((p) => {
       const row = document.createElement('div');
       row.className = 'mock-owned-row';
@@ -5647,7 +5687,21 @@ function xpBadgeCardHtml(b) {
     + '<div class="muted small">' + esc(line) + '</div></div></div>';
 }
 
-function xpThemeCardHtml(t) {
+function xpShortfall(cost, balance) {
+  return Math.max(0, (Number(cost) || 0) - (Number(balance) || 0));
+}
+function xpNeedMoreAttrs(cost, balance, what) {
+  const need = xpShortfall(cost, balance);
+  if (!need) return '';
+  const label = 'Need ' + need + ' more XP' + (what ? ' to redeem ' + what : '');
+  return ' disabled aria-disabled="true" aria-label="' + esc(label) + '" title="' + esc(label) + '"';
+}
+function xpRedeemLabel(cost, balance, label) {
+  const need = xpShortfall(cost, balance);
+  return need ? 'Need ' + need + ' more XP' : label;
+}
+
+function xpThemeCardHtml(t, balance) {
   const label = t.active ? 'Equipped'
     : t.unlocked ? 'Owned'
     : (t.cost ? t.cost + ' XP' : 'Always yours');
@@ -5657,7 +5711,9 @@ function xpThemeCardHtml(t) {
   } else if (!t.active && t.unlocked) {
     btn = ' <button type="button" class="btn dark small" data-xp-theme-use="' + esc(t.id) + '">Equip</button>';
   } else if (!t.unlocked) {
-    btn = ' <button type="button" class="btn small" data-xp-theme-redeem="' + esc(t.id) + '">Redeem ' + t.cost + ' XP</button>';
+    btn = ' <button type="button" class="btn small" data-xp-theme-redeem="' + esc(t.id) + '" data-xp-cost="' + t.cost + '"'
+      + xpNeedMoreAttrs(t.cost, balance, t.name + ' theme') + '>'
+      + esc(xpRedeemLabel(t.cost, balance, 'Redeem ' + t.cost + ' XP')) + '</button>';
   }
   return '<div class="xp-theme-card' + (t.active ? ' active' : '') + '"><span class="xp-theme-swatch" style="background:' + esc(t.swatch) + '" aria-hidden="true"></span>'
     + '<div><strong>' + esc(t.name) + '</strong><div class="muted small">' + esc(t.description) + '</div>'
@@ -5787,8 +5843,11 @@ function renderXpCosmetics(data, group) {
       : c.owned
         ? '<button type="button" class="btn dark small" data-cosmetic-equip="' + esc(c.category) + '" data-cosmetic-item="' + esc(c.id) + '">Equip</button>'
         : c.available === false
-          ? '<button type="button" class="btn small" disabled>Coming soon</button>'
-          : '<button type="button" class="btn small" data-cosmetic-redeem="' + esc(c.id) + '">Redeem ' + c.cost + ' XP</button>';
+          ? '<button type="button" class="btn small" disabled aria-disabled="true" aria-label="Coming soon">'
+            + esc(xpRedeemLabel(c.cost, data.spendableXp, 'Coming soon')) + '</button>'
+          : '<button type="button" class="btn small" data-cosmetic-redeem="' + esc(c.id) + '" data-xp-cost="' + c.cost + '"'
+            + xpNeedMoreAttrs(c.cost, data.spendableXp, c.name) + '>'
+            + esc(xpRedeemLabel(c.cost, data.spendableXp, 'Redeem ' + c.cost + ' XP')) + '</button>';
     return '<article class="xp-cosmetic-card' + (c.equipped ? ' equipped' : '') + '">'
       + '<strong>' + esc(c.name) + '</strong><div class="muted small">' + esc(c.categoryName) + ' · ' + c.cost + ' XP'
       + (c.equipped ? ' · Equipped' : c.owned ? ' · Owned' : '')
@@ -5804,7 +5863,7 @@ function renderXpCosmetics(data, group) {
     btn.disabled = true;
     const { data: out } = await api('/api/xp/cosmetics/redeem', { method: 'POST', body: JSON.stringify({ itemId: btn.dataset.cosmeticRedeem }) });
     if (out && out.ok) { renderXpProfile(out); if (msg) msg.textContent = out.alreadyOwned ? 'Already owned. No XP spent.' : 'Cosmetic redeemed. Equip it when ready.'; }
-    else { if (msg) msg.textContent = (out && out.error) || 'Could not redeem that cosmetic.'; btn.disabled = false; }
+    else { if (msg) msg.textContent = (out && out.error) || 'Could not redeem that cosmetic.'; loadXpProfile(); }
   }));
   $$('[data-cosmetic-equip]', host).forEach((btn) => btn.addEventListener('click', async () => {
     btn.disabled = true;
@@ -5821,7 +5880,9 @@ function renderXpMystery(data) {
     '<article class="xp-cosmetic-card rarity-' + esc(o.rarity) + '"><strong>' + esc(o.rarity) + ' · ' + o.percent + '%</strong>'
     + '<div class="muted small">' + (o.items || []).map((i) => esc(i.name)).join(', ') + '</div></article>'
   ).join('') + '</div>'
-    + '<p class="mt"><button type="button" class="btn" id="xp-mystery-open">Open mystery box · ' + box.cost + ' XP</button></p>'
+    + '<p class="mt"><button type="button" class="btn" id="xp-mystery-open" data-xp-cost="' + box.cost + '"'
+    + xpNeedMoreAttrs(box.cost, data.spendableXp, 'a mystery box') + '>'
+    + esc(xpRedeemLabel(box.cost, data.spendableXp, 'Open mystery box · ' + box.cost + ' XP')) + '</button></p>'
     + '<p class="muted small">Random cosmetic only. Duplicate gives ' + box.duplicateRefund + ' XP back.</p>';
   const btn = $('#xp-mystery-open', host);
   const msg = $('#xp-mystery-msg');
@@ -5837,7 +5898,7 @@ function renderXpMystery(data) {
         + (r.duplicate ? ' Duplicate, ' + r.xpRefunded + ' XP back.' : ' Equip it in Cosmetics.');
     } else {
       if (msg) msg.textContent = (out && out.error) || 'Could not open the mystery box.';
-      btn.disabled = false;
+      loadXpProfile();
     }
   });
 }
@@ -5853,9 +5914,11 @@ function renderXpThemeVote(data) {
       '<article class="xp-cosmetic-card"><strong>' + esc(o.name) + '</strong>'
       + '<div class="muted small">' + ((vote.counts || {})[o.id] || 0) + ' votes · Your votes: ' + ((vote.mine || {})[o.id] || 0)
       + (vote.todayOptionId === o.id ? ' · Your vote today' : '') + '</div>'
-      + '<button type="button" class="btn small mt" data-theme-vote="' + esc(o.id) + '"'
-      + (vote.votedToday ? ' disabled' : '') + '>'
-      + (vote.todayOptionId === o.id ? 'Voted today' : 'Vote ' + vote.cost + ' XP') + '</button></article>'
+      + '<button type="button" class="btn small mt" data-theme-vote="' + esc(o.id) + '" data-xp-cost="' + vote.cost + '"'
+      + (vote.votedToday ? ' disabled aria-disabled="true"' : xpNeedMoreAttrs(vote.cost, data.spendableXp, 'a theme vote')) + '>'
+      + esc(vote.todayOptionId === o.id ? 'Voted today'
+        : vote.votedToday ? 'Vote ' + vote.cost + ' XP'
+        : xpRedeemLabel(vote.cost, data.spendableXp, 'Vote ' + vote.cost + ' XP')) + '</button></article>'
     ).join('') + '</div>';
   const msg = $('#xp-theme-vote-msg');
   $$('[data-theme-vote]', host).forEach((btn) => btn.addEventListener('click', async () => {
@@ -5869,7 +5932,7 @@ function renderXpThemeVote(data) {
       if (msg) msg.textContent = 'Vote counted for ' + out.voteResult.option.name + '.';
     } else {
       if (msg) msg.textContent = (out && out.error) || 'Could not vote.';
-      btn.disabled = false;
+      loadXpProfile();
     }
   }));
 }
@@ -6096,7 +6159,7 @@ function renderXpProfile(data) {
   }
   const themes = $('#xp-themes');
   if (themes) {
-    themes.innerHTML = '<div class="xp-theme-grid">' + (data.themes || []).map(xpThemeCardHtml).join('') + '</div>';
+    themes.innerHTML = '<div class="xp-theme-grid">' + (data.themes || []).map((t) => xpThemeCardHtml(t, data.spendableXp)).join('') + '</div>';
     $$('[data-xp-theme-use]', themes).forEach((btn) => btn.addEventListener('click', async () => {
       btn.disabled = true;
       try {
@@ -6116,24 +6179,39 @@ function renderXpProfile(data) {
           applyXpTheme(out.activeTheme);
           renderXpProfile(out);
           if (msg) msg.textContent = out.alreadyOwned ? 'Already owned. Equipped.' : 'Theme redeemed and equipped.';
-        } else if (msg) msg.textContent = (out && out.error) || 'Could not redeem that theme.';
-      } catch (e) { if (msg) msg.textContent = 'Could not redeem that theme.'; }
-      btn.disabled = false;
+        } else { if (msg) msg.textContent = (out && out.error) || 'Could not redeem that theme.'; loadXpProfile(); }
+      } catch (e) { if (msg) msg.textContent = 'Could not redeem that theme.'; loadXpProfile(); }
     }));
   }
+  const xpEmailRedeemHtml = (cost, what, subject) => {
+    const need = xpShortfall(cost, data.spendableXp);
+    if (need) {
+      const label = 'Need ' + need + ' more XP to redeem ' + what;
+      return ' <button type="button" class="btn small" disabled aria-disabled="true" aria-label="' + esc(label)
+        + '" title="' + esc(label) + '">Need ' + need + ' more XP</button>';
+    }
+    return ' <a class="btn small" href="mailto:help@primimath.com?subject=' + encodeURIComponent(subject)
+      + '">Redeem ' + cost + ' XP by email</a>';
+  };
   const drillNote = $('#xp-drill-note');
   if (drillNote) {
     const grantedDrills = (data.grants || []).filter((g) => g.kind === 'drill');
-    drillNote.textContent = grantedDrills.length
-      ? 'You have redeemed ' + grantedDrills.length + ' drill pack' + (grantedDrills.length === 1 ? '' : 's') + ' with XP.'
-      : 'Drill pack: ' + (data.drillCost || 120) + ' XP for one individual pack. Email help@primimath.com with your username and the pack you want.';
+    const drillCost = data.drillCost || 120;
+    drillNote.innerHTML = (grantedDrills.length
+      ? 'You have redeemed ' + grantedDrills.length + ' drill pack' + (grantedDrills.length === 1 ? '' : 's') + ' with XP. '
+      : '')
+      + 'Drill pack: ' + drillCost + ' XP for one individual pack. Email help@primimath.com with your username and the pack you want.'
+      + xpEmailRedeemHtml(drillCost, 'a drill pack', 'XP drill pack redeem');
   }
   const mockNote = $('#xp-mock-note');
   if (mockNote) {
     const granted = (data.grants || []).filter((g) => g.kind === 'mock');
-    mockNote.textContent = granted.length
-      ? 'You have redeemed ' + granted.length + ' mock test' + (granted.length === 1 ? '' : 's') + ' with XP. Each one lasts 1 month from the day it was granted.'
-      : 'Mock test: ' + (data.mockCost || 60) + ' XP. Email help@primimath.com with your username and the mock test you want.';
+    const mockCost = data.mockCost || 60;
+    mockNote.innerHTML = (granted.length
+      ? 'You have redeemed ' + granted.length + ' mock test' + (granted.length === 1 ? '' : 's') + ' with XP. Each one lasts 1 month from the day it was granted. '
+      : '')
+      + 'Mock test: ' + mockCost + ' XP. Email help@primimath.com with your username and the mock test you want.'
+      + xpEmailRedeemHtml(mockCost, 'a mock test', 'XP mock test redeem');
   }
 }
 
