@@ -5771,7 +5771,10 @@ function renderPortalProfile(data) {
   }
   const avatar = $('#portal-profile-avatar');
   if (avatar) {
-    avatar.textContent = String(data.username || 'P').slice(0, 1).toUpperCase();
+    const hat = byId[equipped['seasonal-hat']];
+    avatar.innerHTML = '<span>' + esc(String(data.username || 'P').slice(0, 1).toUpperCase()) + '</span>'
+      + (hat ? xpSantaHatHtml() : '');
+    avatar.classList.toggle('has-santa-hat', !!hat);
     const frame = byId[equipped['avatar-frame']];
     avatar.dataset.frame = frame ? frame.choice : '';
   }
@@ -5789,28 +5792,24 @@ function renderPortalProfile(data) {
     const birthday = byId[equipped['birthday-banner']];
     banner.dataset.birthday = birthday ? birthday.choice : '';
     const isFireworks = banner.dataset.banner === 'fireworks';
-    banner.innerHTML = (isFireworks
-      ? '<span class="xp-firework f1" aria-hidden="true"></span><span class="xp-firework f2" aria-hidden="true"></span><span class="xp-firework f3" aria-hidden="true"></span><span class="portal-banner-label">New Year fireworks</span>'
-      : '')
-      + (birthday ? '<span class="portal-banner-label birthday">Birthday banner</span>' : '');
+    banner.innerHTML = isFireworks
+      ? '<span class="xp-firework f1" aria-hidden="true"></span><span class="xp-firework f2" aria-hidden="true"></span><span class="xp-firework f3" aria-hidden="true"></span>'
+      : '';
   }
   const flex = $('#portal-profile-flex');
   if (flex) {
     const labels = [];
     const pi = byId[equipped['seasonal-badge']];
-    if (pi) labels.push('π Pi Day badge');
-    const hat = byId[equipped['seasonal-hat']];
-    if (hat) labels.push('Christmas hat');
+    if (pi) labels.push('<span class="xp-pi-badge mini" role="img" aria-label="Pi Day badge" title="Pi Day badge"><b>π</b></span>');
     const supporter = byId[equipped['supporters-wall']];
-    if (supporter) labels.push('Supporters wall');
-    flex.innerHTML = labels.map((x) => '<span class="portal-profile-chip">' + esc(x) + '</span>').join(' ');
+    if (supporter) labels.push('<span class="portal-supporter-star" role="img" aria-label="Supporters wall" title="Supporters wall">★</span>');
+    flex.innerHTML = labels.join(' ');
   }
   applyXpCursorTrail(byId[equipped['cursor-trail']]);
   const meta = $('#portal-profile-meta');
   if (meta) {
     const names = Object.values(equipped).map((id) => byId[id] && byId[id].name).filter(Boolean);
-    meta.textContent = data.spendableXp + ' spendable XP. ' + data.lifetimeXp + ' earned XP. '
-      + (names.length ? 'Equipped: ' + names.join(', ') + '.' : 'No cosmetics equipped yet.');
+    meta.innerHTML = '<span class="portal-xp-pill"><strong>' + data.spendableXp + '</strong> XP to spend</span><span class="portal-xp-pill quiet"><strong>' + data.lifetimeXp + '</strong> earned XP</span>';
   }
   const progress = $('#portal-badge-progress');
   if (progress) {
@@ -5831,13 +5830,67 @@ function xpCosmeticGroup(c) {
   if (XP_COSMETIC_GROUPS.flex.includes(c.category)) return 'flex';
   return 'core';
 }
+
+function xpSantaHatHtml() {
+  return '<svg class="xp-santa-hat" viewBox="0 0 80 58" aria-hidden="true"><path d="M12 48 C18 20 38 6 58 12 C48 20 50 32 62 38 L68 48 Z" fill="#DC2626"/><path d="M10 46 Q40 38 70 46 L70 55 Q40 48 10 55 Z" fill="#fff"/><circle cx="62" cy="14" r="8" fill="#fff"/></svg>';
+}
+function xpCosmeticPreview(c, username) {
+  const color = esc(c.color || '#C6F24E');
+  const choice = esc(c.choice || '');
+  const label = esc(c.name || 'Cosmetic') + ' preview';
+  const open = '<div class="xp-cosmetic-preview preview-' + esc(c.category || '') + '" style="--cosmetic-color:' + color + '" role="img" aria-label="' + label + '">';
+  if (c.id === 'profile-banner:fireworks') return open + '<span class="xp-firework f1"></span><span class="xp-firework f2"></span><span class="xp-firework f3"></span></div>';
+  if (c.category === 'username-color' || c.category === 'animated-username') {
+    const animated = c.category === 'animated-username' ? ' xp-animated-username" data-animated="' + choice : '';
+    return open + '<span class="xp-preview-username' + animated + '" style="color:' + color + '">@' + esc(username || 'primekid') + '</span></div>';
+  }
+  if (c.category === 'avatar-frame') {
+    return open + '<span class="xp-preview-avatar-wrap"><span class="xp-preview-avatar" data-frame="' + choice + '" style="--cosmetic-color:' + color + '">P</span><i class="xp-frame-orbit"></i><i class="xp-frame-star s1"></i><i class="xp-frame-star s2"></i></span></div>';
+  }
+  if (c.category === 'profile-banner' || c.category === 'birthday-banner') {
+    return open + '<span class="xp-preview-banner portal-profile-banner" data-banner="' + choice + '" data-birthday="' + (c.category === 'birthday-banner' ? choice : '') + '"></span></div>';
+  }
+  if (c.category === 'certificate-frame') {
+    return open + '<span class="xp-preview-certificate" data-cert-frame="' + choice + '" style="--cosmetic-color:' + color + '"><small>PRIMI MATH</small><strong>Competition Certificate</strong><i></i><em>2</em></span></div>';
+  }
+  if (c.category === 'seasonal-badge') {
+    return open + '<span class="xp-pi-badge"><b>π</b><small>3.14</small></span></div>';
+  }
+  if (c.category === 'seasonal-hat') {
+    return open + '<span class="xp-preview-avatar-wrap hat"><span class="xp-preview-avatar">P</span>' + xpSantaHatHtml() + '</span></div>';
+  }
+  if (c.category === 'cursor-trail') {
+    return open + '<span class="xp-preview-trail" data-trail="' + choice + '"><i></i><i></i><i></i><i></i><b>2</b></span></div>';
+  }
+  if (c.category === 'supporters-wall') {
+    return open + '<span class="xp-preview-supporter"><small>SUPPORTERS</small><b>@' + esc(username || 'primekid') + '</b></span></div>';
+  }
+  return open + '<span class="xp-preview-avatar">2</span></div>';
+}
+/* Cosmetic mutations run one at a time. Clicking Equip on several
+   types quickly used to race: an earlier response could render after
+   a later one and make equipped items look gone. Profile loads also
+   wait for the queue and carry a sequence number, so a stale profile
+   fetch can never overwrite a newer equip. */
+let xpMutationQueue = Promise.resolve();
+let xpProfileSeq = 0;
+function queueXpMutation(fn) {
+  const run = xpMutationQueue.then(fn, fn);
+  xpMutationQueue = run.catch(() => {});
+  return run;
+}
+function renderXpMutationProfile(data) {
+  xpProfileSeq += 1;
+  renderXpProfile(data);
+}
+
 function renderXpCosmetics(data, group) {
   const host = $(group === 'seasonal' ? '#xp-seasonal' : group === 'flex' ? '#xp-retired' : '#xp-cosmetics');
   if (!host) return;
   const items = ((data.cosmetics && data.cosmetics.items) || [])
     .filter((c) => !c.mysteryOnly && (!c.retired || c.owned) && xpCosmeticGroup(c) === (group || 'core'));
   if (!items.length) { host.innerHTML = ''; return; }
-  host.innerHTML = (group === 'flex' ? '<h4 class="mt">Your retired items</h4><p class="muted small">No longer for sale. Yours still equip anytime.</p>' : '') + '<div class="xp-cosmetic-grid">' + items.map((c) => {
+  const card = (c) => {
     const action = c.equipped
       ? '<button type="button" class="btn ghost small" data-cosmetic-equip="' + esc(c.category) + '" data-cosmetic-item="">Unequip</button>'
       : c.owned
@@ -5848,28 +5901,77 @@ function renderXpCosmetics(data, group) {
           : '<button type="button" class="btn small" data-cosmetic-redeem="' + esc(c.id) + '" data-xp-cost="' + c.cost + '"'
             + xpNeedMoreAttrs(c.cost, data.spendableXp, c.name) + '>'
             + esc(xpRedeemLabel(c.cost, data.spendableXp, 'Redeem ' + c.cost + ' XP')) + '</button>';
+    const shortName = c.name
+      .replace(/ competition certificate frame$/i, '')
+      .replace(/ username$/i, '')
+      .replace(/ frame$/i, '')
+      .replace(/ banner$/i, '');
+    const status = c.equipped ? '<span class="xp-status-pill equipped">✓ Equipped</span>'
+      : c.owned ? '<span class="xp-status-pill">Owned</span>'
+      : '<span class="xp-status-pill price">' + c.cost + ' XP</span>';
+    const season = c.seasonLabel
+      ? '<div class="xp-cosmetic-season">' + esc(c.seasonLabel)
+        + (c.available === false ? ' · Coming soon' : '') + '</div>' : '';
     return '<article class="xp-cosmetic-card' + (c.equipped ? ' equipped' : '') + '">'
-      + '<strong>' + esc(c.name) + '</strong><div class="muted small">' + esc(c.categoryName) + ' · ' + c.cost + ' XP'
-      + (c.equipped ? ' · Equipped' : c.owned ? ' · Owned' : '')
-      + (c.seasonLabel ? ' · ' + esc(c.seasonLabel) + (c.available === false ? ' · Coming soon' : c.testPreview ? ' · Test preview' : '') : '')
-      + '</div>'
-      + (c.id === 'profile-banner:fireworks'
-        ? '<div class="xp-cosmetic-preview xp-fireworks-preview" role="img" aria-label="Animated New Year fireworks banner preview"><span class="xp-firework f1"></span><span class="xp-firework f2"></span><span class="xp-firework f3"></span><span>Fireworks</span></div>'
-        : '<div class="xp-cosmetic-preview" style="--cosmetic-color:' + esc(c.color) + '">' + esc(c.preview || c.name) + '</div>')
-      + action + '</article>';
-  }).join('') + '</div>';
+      + xpCosmeticPreview(c, data.username)
+      + '<div class="xp-cosmetic-body"><div class="xp-cosmetic-title"><strong>' + esc(shortName) + '</strong>' + status + '</div>'
+      + season + action + '</div></article>';
+  };
+  if (group === 'flex') {
+    host.innerHTML = '<h4 class="mt">Your retired items</h4><p class="muted small">No longer for sale. Yours still equip anytime. Equip one at a time for each type.</p>'
+      + '<div class="xp-cosmetic-grid">' + items.map(card).join('') + '</div>';
+  } else {
+    const defs = group === 'seasonal'
+      ? [['seasonal', 'Seasonal', 'Equip one at a time for each type. Equipping another replaces the current one.']]
+      : [
+        ['username-color', 'Username color', 'Equip one at a time. Equipping another replaces the current one.'],
+        ['avatar-frame', 'Avatar frame', 'Equip one at a time. Equipping another replaces the current one.'],
+        ['profile-banner', 'Profile banner', 'Equip one at a time. Equipping another replaces the current one.'],
+        ['certificate-frame', 'Competition certificate frame', 'For your competition certificate. Equip one at a time. Equipping another replaces the current one.'],
+      ];
+    host.innerHTML = defs.map(([key, title, note]) => {
+      const groupItems = group === 'seasonal' ? items : items.filter((c) => c.category === key);
+      if (!groupItems.length) return '';
+      return '<section class="xp-cosmetic-type" data-cosmetic-type="' + esc(key) + '"><div class="xp-cosmetic-type-head"><h4>' + esc(title) + '</h4><p class="muted small">' + esc(note) + '</p></div>'
+        + '<div class="xp-cosmetic-grid">' + groupItems.map(card).join('') + '</div></section>';
+    }).join('');
+  }
   const msg = $('#xp-cosmetics-msg');
-  $$('[data-cosmetic-redeem]', host).forEach((btn) => btn.addEventListener('click', async () => {
+  $$('[data-cosmetic-redeem]', host).forEach((btn) => btn.addEventListener('click', () => {
+    const itemId = btn.dataset.cosmeticRedeem;
     btn.disabled = true;
-    const { data: out } = await api('/api/xp/cosmetics/redeem', { method: 'POST', body: JSON.stringify({ itemId: btn.dataset.cosmeticRedeem }) });
-    if (out && out.ok) { renderXpProfile(out); if (msg) msg.textContent = out.alreadyOwned ? 'Already owned. No XP spent.' : 'Cosmetic redeemed. Equip it when ready.'; }
-    else { if (msg) msg.textContent = (out && out.error) || 'Could not redeem that cosmetic.'; loadXpProfile(); }
+    queueXpMutation(async () => {
+      try {
+        const { data: out } = await api('/api/xp/cosmetics/redeem', { method: 'POST', body: JSON.stringify({ itemId }) });
+        if (out && out.ok) { renderXpMutationProfile(out); if (msg) msg.textContent = out.alreadyOwned ? 'Already owned. No XP spent.' : 'Cosmetic redeemed. Equip it when ready.'; }
+        else { if (msg) msg.textContent = (out && out.error) || 'Could not redeem that cosmetic.'; loadXpProfile(); }
+      } catch (e) {
+        if (msg) msg.textContent = 'Could not redeem that cosmetic. Please try again.';
+        loadXpProfile();
+      }
+    });
   }));
-  $$('[data-cosmetic-equip]', host).forEach((btn) => btn.addEventListener('click', async () => {
+  $$('[data-cosmetic-equip]', host).forEach((btn) => btn.addEventListener('click', () => {
+    const category = btn.dataset.cosmeticEquip;
+    const itemId = btn.dataset.cosmeticItem;
     btn.disabled = true;
-    const { data: out } = await api('/api/xp/cosmetics/equip', { method: 'POST', body: JSON.stringify({ category: btn.dataset.cosmeticEquip, itemId: btn.dataset.cosmeticItem }) });
-    if (out && out.ok) { renderXpProfile(out); if (msg) msg.textContent = btn.dataset.cosmeticItem ? 'Equipped.' : 'Unequipped.'; }
-    else { if (msg) msg.textContent = (out && out.error) || 'Could not equip that cosmetic.'; btn.disabled = false; }
+    queueXpMutation(async () => {
+      try {
+        const { data: out } = await api('/api/xp/cosmetics/equip', { method: 'POST', body: JSON.stringify({ category, itemId }) });
+        const equippedNow = out && out.cosmetics && out.cosmetics.equipped
+          ? out.cosmetics.equipped[category] : undefined;
+        if (out && out.ok && (itemId ? equippedNow === itemId : !equippedNow)) {
+          renderXpMutationProfile(out);
+          if (msg) msg.textContent = itemId ? 'Equipped. It replaced the previous one for this type.' : 'Unequipped.';
+        } else {
+          if (msg) msg.textContent = (out && out.error) || 'Could not equip that cosmetic. Please try again.';
+          loadXpProfile();
+        }
+      } catch (e) {
+        if (msg) msg.textContent = 'Could not equip that cosmetic. Please try again.';
+        loadXpProfile();
+      }
+    });
   }));
 }
 function renderXpMystery(data) {
@@ -5878,7 +5980,7 @@ function renderXpMystery(data) {
   const box = data.mysteryBox || { cost: 75, duplicateRefund: 20, odds: [] };
   host.innerHTML = '<div class="xp-cosmetic-grid">' + (box.odds || []).map((o) =>
     '<article class="xp-cosmetic-card rarity-' + esc(o.rarity) + '"><strong>' + esc(o.rarity) + ' · ' + o.percent + '%</strong>'
-    + '<div class="muted small">' + (o.items || []).map((i) => esc(i.name)).join(', ') + '</div></article>'
+    + '<div class="xp-mystery-items">' + (o.items || []).map((i) => '<div class="xp-mystery-item">' + xpCosmeticPreview(i, data.username) + '<span>' + esc(i.name) + '</span></div>').join('') + '</div></article>'
   ).join('') + '</div>'
     + '<p class="mt"><button type="button" class="btn" id="xp-mystery-open" data-xp-cost="' + box.cost + '"'
     + xpNeedMoreAttrs(box.cost, data.spendableXp, 'a mystery box') + '>'
@@ -5894,8 +5996,9 @@ function renderXpMystery(data) {
     if (out && out.ok) {
       renderXpProfile(out);
       const r = out.mysteryResult || {};
-      if (msg) msg.textContent = 'You won ' + (r.item ? r.item.name : 'a cosmetic') + ' (' + r.rarity + ').'
-        + (r.duplicate ? ' Duplicate, ' + r.xpRefunded + ' XP back.' : ' Equip it in Cosmetics.');
+      if (msg) msg.innerHTML = '<strong>You won ' + esc(r.item ? r.item.name : 'a cosmetic') + ' (' + esc(r.rarity) + ').</strong>'
+        + (r.item ? xpCosmeticPreview(r.item, out.username) : '')
+        + esc(r.duplicate ? 'Duplicate, ' + r.xpRefunded + ' XP back.' : 'Equip it in Cosmetics.');
     } else {
       if (msg) msg.textContent = (out && out.error) || 'Could not open the mystery box.';
       loadXpProfile();
@@ -6224,8 +6327,11 @@ async function loadXpProfile() {
      places their theme shows. */
   if (!host) {
     if (state.portalStudent) {
+      const seq = ++xpProfileSeq;
       try {
+        await xpMutationQueue;
         const { data } = await api('/api/xp/profile');
+        if (seq !== xpProfileSeq) return;
         if (data && data.ok) {
           applyXpTheme(data.activeTheme);
           renderXpProfile(data);
@@ -6244,8 +6350,11 @@ async function loadXpProfile() {
     return;
   }
   if (host.id === 'xp-profile') host.classList.remove('hidden');
+  const seq = ++xpProfileSeq;
   try {
+    await xpMutationQueue;
     const { data } = await api('/api/xp/profile');
+    if (seq !== xpProfileSeq) return;
     if (!data || !data.ok) throw new Error('no profile');
     applyXpTheme(data.activeTheme);
     renderXpProfile(data);
