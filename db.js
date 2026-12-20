@@ -80,7 +80,7 @@ const SCHEMA = [
   // ---- XP earning ledger (Dec 19, 2026) ----
   // Server-authoritative, idempotent XP awards that are not tied to a
   // weekly submission: contest registration (20 XP once per student
-  // per contest) and contest placement (150/100/50 XP for 1st/2nd/3rd
+  // per contest) and contest placement (180/120/60 XP for 1st/2nd/3rd
   // per division, awarded once when the organizer publishes results).
   // award_key is the unique guard, so refresh, re-register, and
   // republish can never double-award. Lifetime and spendable XP add
@@ -498,7 +498,7 @@ const SCHEMA = [
 ];
 
 const XP_REGISTRATION_AWARD = 20;
-const XP_PLACEMENT_AWARDS = { 1: 150, 2: 100, 3: 50 };
+const XP_PLACEMENT_AWARDS = { 1: 180, 2: 120, 3: 60 };
 
 // ---- Problem of the Week, week 1 seed (Dec 7, 2026) ----
 // LaTeX backslashes are escaped here (\\frac) so the stored text holds
@@ -1772,8 +1772,8 @@ async function registerForContest(userId, contestKey) {
   }
   return isRegisteredForContest(userId, contestKey);
 }
-// Award placement XP once per student per contest: 1st 150 XP,
-// 2nd 100 XP, 3rd 50 XP, per division. Called by the organizer
+// Award placement XP once per student per contest: 1st 180 XP,
+// 2nd 120 XP, 3rd 60 XP, per division. Called by the organizer
 // publish-results flow with the computed top 3 per division. Exact
 // ties already share a place in that computation, so tied students
 // each get the full place XP. Prize-disqualified and otherwise
@@ -3223,7 +3223,7 @@ async function getUserPotwXp(username) {
     [username]
   );
   // Contest XP from the ledger: registration 20 XP per contest and
-  // placement 150/100/50 XP. Matched by username or user id so a
+  // placement 180/120/60 XP. Matched by username or user id so a
   // manual username correction cannot orphan earned XP.
   const user = await findUserByUsername(username);
   const contest = await getOne(
@@ -3298,7 +3298,7 @@ async function getTrickStats(username, weekStart) {
 // Lifetime XP is SUM(xp_earned) over potw_submissions, trick_submissions,
 // and the xp_awards ledger: 10 XP per correct Problem of the Week answer,
 // 5 XP for 8+ Trick answers, 20 XP for registering for a contest, and
-// 150/100/50 XP for 1st/2nd/3rd place in a division. Spendable
+// 180/120/60 XP for 1st/2nd/3rd place in a division. Spendable
 // XP is lifetime minus users.xp_spent. Badges are computed from
 // LIFETIME XP, never from the spendable balance, so spending XP on a
 // theme color or a mock test never loses a badge. Themes live on

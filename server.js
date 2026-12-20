@@ -1073,7 +1073,8 @@ async function main() {
     ['sponsorship', '/sponsorship.html'],
     ['support-thanks', '/support-thanks.html'],
     ['terms', '/terms.html'],
-    ['xp-shop', '/xp-shop.html'],
+    ['xp-shop', '/shop.html#xp-shop'],
+    ['xp-shop.html', '/shop.html#xp-shop'],
     ['scoring', '/scoring.html'],
     ['topics-division-2', '/topics-division-2.html'],
     ['topics-division-1', '/topics-division-1.html'],
@@ -3333,7 +3334,7 @@ async function main() {
   // Earning: 20 XP for registering for a contest (once per student
   // per contest), 10 XP per correct Problem of the Week answer, 5 XP
   // for 8 or more correct Trick of the Week answers, and placement
-  // XP of 150/100/50 for 1st/2nd/3rd in a division when results are
+  // XP of 180/120/60 for 1st/2nd/3rd in a division when results are
   // published. Registration and placement awards live in the
   // xp_awards ledger with unique keys, so they can never double.
   // Badges are earned on LIFETIME XP (50/100/250/500), so spending
@@ -3342,7 +3343,7 @@ async function main() {
   // spendable XP. There is NO self-serve redeem: a student redeems
   // by emailing help@primimath.com, and only the organizer grants
   // the reward (POST /api/organizer/xp-grant below). The public
-  // /xp-shop.html page explains earning, spending, and redemption.
+  // Shop XP tab explains earning, spending, and redemption.
   const XP_MOCK_COST = 60;
   const XP_THEME_COST = 15;
   const XP_DRILL_COST = 120;
