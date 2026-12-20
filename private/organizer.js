@@ -798,14 +798,14 @@ async function loadResults() {
           + '<td>' + esc(medal[r.place] || 'None') + '</td>'
           + '<td>' + esc(r.studentName || r.username || '') + '</td>'
           + '<td>' + esc(r.score != null ? formatPoints(r.score) : 'Not scored') + ' / ' + esc(r.total || 150) + '</td>'
-          + '<td>' + esc(r.placementXp || (r.place === 1 ? 150 : r.place === 2 ? 100 : 50)) + ' XP' + (r.placementXpAwarded ? ' awarded' : '') + '</td>'
+          + '<td>' + esc(r.placementXp || (r.place === 1 ? 180 : r.place === 2 ? 120 : 60)) + ' XP' + (r.placementXpAwarded ? ' awarded' : '') + '</td>'
           + '<td>' + esc(fmtMMSS(r.elapsedSeconds || 0)) + '</td>'
           + '<td>' + (r.gradeVerified ? '<span class="flag-ok">Grade verified</span>' + (r.proofNote ? ': ' + esc(r.proofNote) : '') : '<button type="button" class="btn dark small" data-verify-id="' + esc(r.signupId) + '">Mark grade-verified</button>') + (r.auditFlagged ? ' <span class="flag-noprizes">Audit flagged</span>' : '') + '</td></tr>').join('')
         + '</tbody></table></div>';
     });
     html += '<p class="muted small">Students whose flag was upheld, marked NO PRIZES in the Standings tab, can never receive a gold, silver or bronze certificate; they are not listed above.</p>';
     html += '<button type="button" class="btn" id="publish-results-btn">' + (published ? 'Republish and award placement XP' : 'Publish results and award placement XP') + '</button> <span class="muted small" id="publish-results-note"></span>';
-    html += '<p class="muted small">Placement XP: 1st 150 XP, 2nd 100 XP, 3rd 50 XP per division. Republishing never double-awards.</p>';
+    html += '<p class="muted small">Placement XP: 1st 180 XP, 2nd 120 XP, 3rd 60 XP per division. Republishing never double-awards.</p>';
     wrap.innerHTML = html;
     $$('[data-verify-id]', wrap).forEach((vBtn) => {
       vBtn.addEventListener('click', async () => {
@@ -833,7 +833,7 @@ async function loadResults() {
             ? top3.map((r) => (medal[r.place] || r.place) + ': ' + (r.studentName || r.username) + ' (' + formatPoints(r.score) + '/150)').join(', ')
             : 'no top 3 yet');
         }).join('\n');
-        if (!window.confirm('Publish the results for this contest?\n\n' + lines + '\n\nCertificates will appear and placement XP (150/100/50) will be awarded once per student.')) return;
+        if (!window.confirm('Publish the results for this contest?\n\n' + lines + '\n\nCertificates will appear and placement XP (180/120/60) will be awarded once per student.')) return;
         btn.disabled = true;
         const note = $('#publish-results-note');
         try {

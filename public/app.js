@@ -4902,10 +4902,11 @@ function initShopTabs() {
     });
     window.addEventListener('hashchange', () => {
       if (window.location.hash === '#drill-packs') showShopTab('drill-packs');
+      else if (window.location.hash === '#xp-shop') showShopTab('xp-shop');
       else if (window.location.hash === '#mock-tests') showShopTab('mock-tests');
     });
   }
-  const start = window.location.hash === '#drill-packs' ? 'drill-packs' : 'mock-tests';
+  const start = window.location.hash === '#drill-packs' ? 'drill-packs' : (window.location.hash === '#xp-shop' ? 'xp-shop' : 'mock-tests');
   showShopTab(start);
   applyMockDivisionFilter();
 }
@@ -5357,8 +5358,8 @@ async function fillPortalPotw() {
 
 /* ----- XP profile, badges, themes and rewards -----
    Earn: registration 20 XP, Problem of the Week 10 XP, Trick 5 XP,
-   placement 150/100/50 XP. Spend: theme 15 XP, mock test 60 XP,
-   drill pack 120 XP. Full details live on /xp-shop.html. The portal
+   placement 180/120/60 XP. Spend: theme 15 XP, mock test 60 XP,
+   drill pack 120 XP. Full details live in the Shop XP tab (/shop.html#xp-shop). The portal
    shows only a compact balance and link. Redemption is by email to
    help@primimath.com and the organizer grants the reward. */
 let activeXpTheme = 'lime';
@@ -5532,12 +5533,24 @@ document.addEventListener('DOMContentLoaded', initPotw);
     }
     requestAnimationFrame(frame);
   }
+  function safe(fn) { try { fn(); } catch (e) { /* one animation must not kill the rest */ } }
   onReady(function () {
     if (!reduced && !calm) document.body.classList.add('anim-page');
 
     /* Hero typing rotator, general phrases */
     var typed = document.getElementById('typed-phrase');
+    if (typed && reduced) {
+      var rPhrases = ['Free math contests for grades 4 to 8', '15 problems. 30 minutes. Pure speed.', 'New trick every Saturday', 'Problem of the Week every Monday'];
+      var rIndex = 0;
+      typed.dataset.typingStarted = 'reduced-rotate';
+      setInterval(function () {
+        if (document.hidden) return;
+        rIndex = (rIndex + 1) % rPhrases.length;
+        typed.textContent = rPhrases[rIndex];
+      }, 2800);
+    }
     if (typed && !reduced) {
+      typed.dataset.typingStarted = '1';
       var phrases = ['Free math contests for grades 4 to 8', '15 problems. 30 minutes. Pure speed.', 'New trick every Saturday', 'Problem of the Week every Monday'];
       var pi = 0, ci = phrases[0].length, deleting = false, timer = null;
       function tick() {
@@ -5555,9 +5568,10 @@ document.addEventListener('DOMContentLoaded', initPotw);
           timer = setTimeout(tick, 22);
         }
       }
-      timer = setTimeout(function () { deleting = true; tick(); }, 1600);
+      timer = setTimeout(function () { deleting = true; tick(); }, 900);
     }
 
+    safe(function () {
     /* Floating prime numbers in hero only, wide screens only and
        only in the side margins, so a prime never overlaps a word.
        CSS also hides the layer below 1200px if the window shrinks. */
@@ -5666,21 +5680,24 @@ document.addEventListener('DOMContentLoaded', initPotw);
       } else if (fill) fill.classList.add('filled');
     }
 
+    });
     /* Trick typing demo with replay */
     var demo = document.getElementById('trick-demo');
     if (demo) {
+      demo.classList.add('demo-armed');
       var dTyped = document.getElementById('trick-demo-typed');
       var steps = demo.querySelectorAll('[data-step]');
       var result = demo.querySelector('.trick-demo-result');
       var answer = document.getElementById('trick-demo-answer');
       var tFill = document.getElementById('trick-xp-fill');
       var timers = [];
-      function playDemo() {
+      function playDemo(explicit) {
+        demo.dataset.played = explicit ? 'replay' : 'auto';
         timers.forEach(clearTimeout); timers = [];
         steps.forEach(function (s) { s.classList.remove('shown'); });
         if (result) result.classList.remove('shown');
         if (tFill) tFill.classList.remove('filled');
-        if (reduced) {
+        if (reduced && !explicit) {
           dTyped.textContent = '34 × 36';
           steps.forEach(function (s) { s.classList.add('shown'); });
           if (result) result.classList.add('shown');
@@ -5708,12 +5725,22 @@ document.addEventListener('DOMContentLoaded', initPotw);
         typeStep();
       }
       var replay = document.getElementById('trick-demo-replay');
-      if (replay) replay.addEventListener('click', playDemo);
+      if (replay) replay.addEventListener('click', function () { playDemo(true); });
+      demo.addEventListener('click', function (e) { if (e.target === demo) playDemo(true); });
       if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (entries, obs) {
-          if (entries[0].isIntersecting) { playDemo(); obs.disconnect(); }
-        }, { threshold: 0.35 }).observe(demo);
-      } else playDemo();
+        var demoPlayed = false;
+        var demoObs = new IntersectionObserver(function (entries, obs) {
+          if (entries[0].isIntersecting && !demoPlayed) { demoPlayed = true; playDemo(false); obs.disconnect(); }
+        }, { threshold: 0.1, rootMargin: '80px 0px' });
+        demoObs.observe(demo);
+        /* Fallback if observer never fires (embedded webviews): if the
+           demo is already near the viewport shortly after load, play. */
+        setTimeout(function () {
+          if (demoPlayed) return;
+          var r = demo.getBoundingClientRect();
+          if (r.top < window.innerHeight + 80 && r.bottom > -80) { demoPlayed = true; playDemo(false); demoObs.disconnect(); }
+        }, 1200);
+      } else playDemo(false);
     }
   });
 })();
