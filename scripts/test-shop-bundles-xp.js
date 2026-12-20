@@ -92,6 +92,11 @@ async function main() {
     SHOP_PAYMENT_LINKS_JSON: JSON.stringify({
       'bundle-starter': 'https://buy.stripe.com/test_starter',
       'bundle-prime-infinity': 'https://buy.stripe.com/test_infinity',
+      // Render live keys wired Dec 19, 2026 use -power spellings.
+      'bundle-algebra-power': 'https://buy.stripe.com/test_algebra_power',
+      'bundle-geometry-power': 'https://buy.stripe.com/test_geometry_power',
+      'bundle-number-theory-power': 'https://buy.stripe.com/test_number_theory_power',
+      'bundle-counting-power': 'https://buy.stripe.com/test_counting_power',
     }),
     EMAIL_CAPTURE_FILE: captureFile,
   };
@@ -115,6 +120,9 @@ async function main() {
     const byId = Object.fromEntries(r.data.bundles.map((b) => [b.id, b]));
     for (const [id, cents] of BUNDLES) assert.equal(byId[id].priceCents, cents, 'price ' + id);
     assert.equal(byId['bundle-starter'].paymentReady, true);
+    for (const id of ['bundle-algebra', 'bundle-geometry', 'bundle-number-theory', 'bundle-counting']) {
+      assert.equal(byId[id].paymentReady, true, '-power env key connects ' + id);
+    }
     assert.equal(byId['bundle-practice'].paymentReady, false, 'missing link coming soon');
     assert.equal(byId['bundle-prime-infinity'].chooseDivision, true);
     assert.equal(byId['bundle-prime-infinity'].chooseDrillLevel, true);
@@ -142,6 +150,12 @@ async function main() {
       'choices carried to Stripe');
     r = await jsonFetch(jar, base + '/api/bundles/bundle-starter/buy', { method: 'POST', body: '{}' });
     assert.ok(r.data.redirectUrl.includes('client_reference_id=bundle_kid'), 'username carried');
+    r = await jsonFetch(jar, base + '/api/bundles/bundle-algebra/buy', { method: 'POST', body: '{}' });
+    assert.equal(r.status, 200, 'canonical subject buy uses -power link');
+    assert.ok(r.data.redirectUrl.startsWith('https://buy.stripe.com/test_algebra_power?'), 'algebra power redirect');
+    r = await jsonFetch(jar, base + '/api/bundles/bundle-geometry-power/buy', { method: 'POST', body: '{}' });
+    assert.equal(r.status, 200, 'alias subject buy accepted');
+    assert.equal(r.data.bundleId, 'bundle-geometry', 'alias canonicalized');
 
     const stripe = require('stripe')('sk_test_webhook_verify_only');
     async function webhook(session) {
@@ -197,6 +211,13 @@ async function main() {
     await grant('bundle-champion', 3499);
     await grant('bundle-cosmetic', 1499);
     await grant('bundle-algebra', 1299);
+    // Live Stripe success URL carries the -power product key.
+    await grant('bundle-counting-power', 1299);
+    r = await jsonFetch(jar, base + '/api/bundles/bundle-counting-power/confirm', {
+      method: 'POST', body: JSON.stringify({ sessionId: 'cs_test_bundle-counting-power' }),
+    });
+    assert.equal(r.data.bundleId, 'bundle-counting', 'confirm alias canonicalized');
+    assert.equal(r.data.granted, true, 'confirm sees -power webhook grant');
     r = await jsonFetch(jar, base + '/api/bundles');
     assert.deepEqual(r.data.credits, { drill: 3, report: 1, puzzle: 0 },
       'practice 1 + champion 2 drill credits, 1 report credit');
@@ -208,8 +229,9 @@ async function main() {
     // 100 starter + 250 practice + 500 champion + 500 cosmetic
     // + 120 duplicate animated username + mystery duplicate 0 or 20
     // + 150 algebra + 180 algebra mock shortfall (Champion already
-    // granted all 10) = 1800 or 1820 purchased XP.
-    assert.ok([1800, 1820].includes(r.data.purchasedXp), 'purchased XP total ' + r.data.purchasedXp);
+    // granted all 10) + 150 counting + 180 counting mock shortfall
+    // = 2130 or 2150 purchased XP.
+    assert.ok([2130, 2150].includes(r.data.purchasedXp), 'purchased XP total ' + r.data.purchasedXp);
     assert.ok(r.data.cosmetics.items.some((c) => c.id === 'cursor-trail:prime-sparkles' && c.owned), 'cursor trail granted');
 
     // Drill credit redeem: owned pack rejected, choice granted once.
@@ -240,7 +262,7 @@ async function main() {
       assert.ok(shop2.some((x) => x.product_id === id), 'infinity drill ' + id);
     }
     r = await jsonFetch(jar, base + '/api/xp/profile');
-    assert.ok(r.data.purchasedXp >= 1800 + 2500, 'infinity 2500 XP added');
+    assert.ok(r.data.purchasedXp >= 2130 + 2500, 'infinity 2500 XP added');
     for (const item of ['username-color:ocean', 'avatar-frame:prime-ring',
       'profile-banner:prime-spiral', 'certificate-frame:gold-foil', 'prime-pet:pet-2']) {
       assert.ok(r.data.cosmetics.items.some((c) => c.id === item && c.owned), 'cosmetics pack ' + item);

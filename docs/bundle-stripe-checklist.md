@@ -24,3 +24,4 @@ Add the 12 URLs to Render live `SHOP_PAYMENT_LINKS_JSON`, merging with the exist
 Until a link is added, that bundle shows Coming soon and cannot be bought. Seasonal bundles also show Coming soon outside their season: Christmas December 1 to December 31, Pi Day March 1 to March 31, New Year December 31 to January 31, Central Time.
 
 The webhook checks the exact USD amount before granting anything. A wrong-price link grants nothing. Main and subject bundles are one per student. Seasonal bundles are one per student per season. Purchased XP never changes contest score, placement, prizes, or badges.
+Subject Power aliases: Render live keys `bundle-algebra-power`, `bundle-geometry-power`, `bundle-number-theory-power`, and `bundle-counting-power` (and success URLs with those product keys) are accepted and canonicalized to the catalog ids above. Canonical keys win if both are present.

@@ -142,6 +142,22 @@ function reportLinkForUser(link, username, reportKey) {
 // so the buyer lands back here and can download their files.
 // Purchases are recorded ONLY by the Stripe webhook.
 const SHOP_PAYMENT_LINKS_FILE = path.join(__dirname, 'data', 'shop-payment-links.json');
+// Subject Power bundles were wired on Render Dec 19, 2026 under
+// -power keys (bundle-algebra-power) while the catalog ids are
+// bundle-algebra etc., and their Stripe success URLs carry the
+// -power product key too. Accept both spellings everywhere: env
+// lookup, buy/confirm endpoints, and the webhook. Canonical id
+// always wins if both keys are present.
+const SHOP_BUNDLE_ID_ALIASES = {
+  'bundle-algebra-power': 'bundle-algebra',
+  'bundle-geometry-power': 'bundle-geometry',
+  'bundle-number-theory-power': 'bundle-number-theory',
+  'bundle-counting-power': 'bundle-counting',
+};
+function canonicalShopBundleId(id) {
+  const key = String(id || '').trim();
+  return SHOP_BUNDLE_ID_ALIASES[key] || key;
+}
 function readShopLinks() {
   // Two sources, env var wins: on Render the links come from the
   // SHOP_PAYMENT_LINKS_JSON environment variable (the file is
@@ -157,9 +173,15 @@ function readShopLinks() {
     const raw = JSON.parse(rawText);
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
     const out = {};
-    for (const [k, v] of Object.entries(raw)) {
-      if (typeof v === 'string' && /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(v.trim())) {
-        out[k] = v.trim();
+    // Canonical keys first so an explicit canonical entry beats
+    // its -power alias regardless of JSON key order.
+    for (const pass of [0, 1]) {
+      for (const [k, v] of Object.entries(raw)) {
+        const canonical = canonicalShopBundleId(k);
+        if ((canonical === k) !== (pass === 0)) continue;
+        if (typeof v === 'string' && /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(v.trim())) {
+          if (!out[canonical]) out[canonical] = v.trim();
+        }
       }
     }
     return out;
@@ -257,7 +279,8 @@ const PRINTABLE_PUZZLES = [
   { q: 'A rectangle is twice as long as it is wide. Its perimeter is 36. What is its area?', a: '72 square units' },
 ];
 function findShopBundle(id) {
-  return SHOP_BUNDLES.find((b) => b.id === id) || null;
+  const canonical = canonicalShopBundleId(id);
+  return SHOP_BUNDLES.find((b) => b.id === canonical) || null;
 }
 
 // ---------- shop product catalog ----------
@@ -3553,9 +3576,9 @@ async function main() {
   // Badges are earned on LIFETIME XP (50/100/250/500), so spending
   // XP never loses a badge. A theme color costs 15 spendable XP; a
   // mock test costs 60 spendable XP; one drill pack costs 120
-  // spendable XP. There is NO self-serve redeem: a student redeems
-  // by emailing help@primimath.com, and only the organizer grants
-  // the reward (POST /api/organizer/xp-grant below). The public
+  // spendable XP. Theme colors and cosmetics redeem self-serve;
+  // mock tests and drill packs still redeem by emailing
+  // help@primimath.com for an organizer grant. The public
   // Shop XP tab explains earning, spending, and redemption.
   const XP_MOCK_COST = 60;
   const XP_THEME_COST = 15;
@@ -3629,6 +3652,13 @@ async function main() {
     }).formatToParts(now || new Date());
     const get = (type) => Number((parts.find((x) => x.type === type) || {}).value || 0);
     return { month: get('month'), day: get('day') };
+  }
+  function centralDateKey(now) {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit',
+    }).formatToParts(now || new Date());
+    const get = (type) => (parts.find((x) => x.type === type) || {}).value || '';
+    return get('year') + '-' + get('month') + '-' + get('day');
   }
   function xpSeasonState(season) {
     if (!season) return { available: true, seasonLabel: '' };
@@ -3711,7 +3741,7 @@ async function main() {
       { rarity: 'legendary', percent: 3 },
     ],
   };
-  const XP_THEME_VOTE_COST = 30;
+  const XP_THEME_VOTE_COST = 5;
   const XP_THEME_VOTE_OPTIONS = [
     { id: 'ocean-quest', name: 'Ocean Quest' },
     { id: 'space-primes', name: 'Space Primes' },
@@ -3779,7 +3809,7 @@ async function main() {
         equipped: (profile.cosmetics && profile.cosmetics.equipped) || {},
       },
       mysteryBox: xpMysteryBoxResponse(),
-      themeVote: { cost: XP_THEME_VOTE_COST, options: XP_THEME_VOTE_OPTIONS, counts: {}, mine: {} },
+      themeVote: { cost: XP_THEME_VOTE_COST, options: XP_THEME_VOTE_OPTIONS, counts: {}, mine: {}, voteDay: centralDateKey(), votedToday: false, todayOptionId: '' },
       badges: XP_BADGES.map((b) => ({
         id: b.id, name: b.name, threshold: b.threshold, tagline: b.tagline, svg: b.svg,
         earned: TEST_SITE_MODE || profile.lifetimeXp >= b.threshold,
@@ -3796,7 +3826,7 @@ async function main() {
     const out = xpProfileResponse(profile);
     out.grants = await db.getXpGrants(username);
     out.awards = await db.getXpAwards(username);
-    const voteCounts = await db.getXpThemeVoteCounts(username);
+    const voteCounts = await db.getXpThemeVoteCounts(username, centralDateKey());
     out.themeVote = { cost: XP_THEME_VOTE_COST, options: XP_THEME_VOTE_OPTIONS, ...voteCounts };
     return out;
   }
@@ -3810,9 +3840,8 @@ async function main() {
     })
   );
 
-  // Pick the active theme among themes the student already unlocked
-  // (or the default lime). This spends nothing and redeems nothing:
-  // unlocking a theme happens only through the organizer grant.
+  // Self-serve theme colors: redeem for 15 XP and equip right away,
+  // or equip/unequip an owned theme anytime. Lime is the default.
   app.post(
     '/api/xp/active-theme',
     requireLogin,
@@ -3822,10 +3851,31 @@ async function main() {
       if (!theme) return fail(res, 400, 'That theme does not exist.');
       const profile = await db.getXpProfile(req.user.username);
       if (!TEST_SITE_MODE && themeId !== 'lime' && !profile.unlockedThemes.includes(themeId)) {
-        return fail(res, 400, 'That theme is not unlocked yet. Email help@primimath.com to redeem it for 15 XP.');
+        return fail(res, 400, 'Redeem that theme color for 15 XP first.');
       }
       await db.setActiveThemeForUser(req.user.username, themeId);
       res.json(await xpProfileFor(req.user.username));
+    })
+  );
+
+  app.post(
+    '/api/xp/themes/redeem',
+    requireLogin,
+    ah(async (req, res) => {
+      const themeId = String((req.body && req.body.themeId) || '').trim();
+      const theme = XP_THEMES.find((t) => t.id === themeId);
+      if (!theme) return fail(res, 400, 'That theme does not exist.');
+      if (themeId === 'lime') {
+        await db.setActiveThemeForUser(req.user.username, 'lime');
+        return res.json({ ...(await xpProfileFor(req.user.username)), alreadyOwned: true });
+      }
+      const cost = TEST_SITE_MODE ? 0 : XP_THEME_COST;
+      const result = await db.redeemThemeForUser(req.user.username, themeId, cost);
+      if (!result.ok) {
+        return fail(res, 400, 'You have ' + result.profile.spendableXp + ' spendable XP. A theme color costs 15 XP.');
+      }
+      await db.setActiveThemeForUser(req.user.username, themeId);
+      res.json({ ...(await xpProfileFor(req.user.username)), alreadyOwned: result.alreadyOwned });
     })
   );
 
@@ -4034,6 +4084,11 @@ async function main() {
       const item = findXpCosmetic(itemId);
       if (!item) continue;
       const out = await db.redeemXpCosmetic(username, { ...item, cost: 0 }, 'bundle:' + bundle.id);
+      // A granted banner should show right away when that slot is
+      // empty, so the New Year fireworks banner visibly works.
+      if (!out.alreadyOwned && !(out.cosmetics.equipped || {})[item.category]) {
+        await db.equipXpCosmetic(username, item.category, item.id);
+      }
       summary.cosmetics.push(itemId);
       if (out.alreadyOwned) {
         await db.recordXpPurchase(user, bundle.id + '-cosmetic-duplicate', item.cost,
@@ -4203,8 +4258,10 @@ async function main() {
       const item = findXpCosmetic(String((req.body && req.body.itemId) || '').trim());
       if (!item) return fail(res, 404, 'That cosmetic does not exist.');
       if (item.mysteryOnly) return fail(res, 400, 'That cosmetic is mystery box only. Open a mystery box for a chance to win it.');
+      const ownedBefore = (await db.getXpCosmetics(req.user.username)).owned.includes(item.id);
       const season = xpSeasonState(item.season);
-      if (!season.available) return fail(res, 400, 'Coming soon. ' + item.name + ' is available ' + season.seasonLabel + '.');
+      // Owned seasonal items equip anytime; only buying is seasonal.
+      if (!ownedBefore && !season.available) return fail(res, 400, 'Coming soon. ' + item.name + ' is available ' + season.seasonLabel + '.');
       if (TEST_SITE_MODE) {
         const out = await db.redeemXpCosmetic(req.user.username, { ...item, cost: 0 }, 'test-site');
         return res.json({ ...(await xpProfileFor(req.user.username)), alreadyOwned: out.alreadyOwned });
@@ -4268,7 +4325,7 @@ async function main() {
       });
     })
   );
-  // Vote next theme: 30 XP per vote, cosmetic only.
+  // Vote next theme: 5 XP, once per student per Central Time day.
   app.post(
     '/api/xp/theme-vote',
     requireLogin,
@@ -4278,14 +4335,15 @@ async function main() {
       const requestId = String((req.body && req.body.requestId) || '').trim();
       if (!/^[A-Za-z0-9_-]{8,80}$/.test(requestId)) return fail(res, 400, 'Missing vote request id.');
       const cost = TEST_SITE_MODE ? 0 : XP_THEME_VOTE_COST;
-      const result = await db.castXpThemeVote(req.user.username, option.id, cost, requestId);
+      const result = await db.castXpThemeVote(req.user.username, option.id, cost, requestId, centralDateKey());
       if (!result.ok) {
+        if (result.dailyLimit) return fail(res, 400, 'You already voted today. Come back tomorrow (Central Time).');
         const profile = await db.getXpProfile(req.user.username);
-        return fail(res, 400, 'You have ' + profile.spendableXp + ' spendable XP. A theme vote costs 30 XP.');
+        return fail(res, 400, 'You have ' + profile.spendableXp + ' spendable XP. A theme vote costs 5 XP.');
       }
       res.json({
         ...(await xpProfileFor(req.user.username)),
-        voteResult: { option, alreadyVoted: result.alreadyVoted, xpSpent: result.xpSpent },
+        voteResult: { option, alreadyVoted: result.alreadyVoted, xpSpent: result.xpSpent, voteDay: result.voteDay },
       });
     })
   );

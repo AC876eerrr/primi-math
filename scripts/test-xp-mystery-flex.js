@@ -21,12 +21,12 @@ function staticChecks() {
     'New Year fireworks banner: 100 XP, December 31 to January 31',
     'Animated username: 120 XP', 'Cursor trail: 65 XP',
     'Supporters wall name: 200 XP', 'Birthday banner: 50 XP',
-    'Vote next theme: 30 XP per vote', 'No contest advantage',
+    'Vote next theme: 5 XP, 1 vote a day',
   ]) assert(shop.includes(text), 'shop copy ' + text);
   for (const text of ['Mystery box: 75 XP', 'Common 60%, Rare 25%, Epic 12%, Legendary 3%',
     'Pi Day badge 31 XP', 'Christmas hat 50 XP', 'fireworks banner 100 XP',
     'animated username 120 XP', 'cursor trail 65 XP', 'supporters wall 200 XP',
-    'vote next theme 30 XP', 'birthday banner 50 XP']) {
+    'vote next theme 5 XP, 1 vote a day', 'birthday banner 50 XP']) {
     assert(faq.includes(text), 'faq copy ' + text);
   }
   assert(server.includes("{ rarity: 'common', percent: 60 }"));
@@ -34,6 +34,15 @@ function staticChecks() {
   assert(server.includes("{ rarity: 'epic', percent: 12 }"));
   assert(server.includes("{ rarity: 'legendary', percent: 3 }"));
   assert(server.includes('duplicateRefund: 20'));
+  for (const group of ['earn','buy','redeem','cosmetics','seasonal','flex','mystery','badges','supporters']) {
+    assert(shop.includes('data-xp-group="' + group + '"'), 'xp group chip ' + group);
+    assert(shop.includes('data-xp-section="' + group + '"'), 'xp group section ' + group);
+  }
+  assert(!shop.includes('Pick a color to preview'), 'preview copy deleted');
+  const app = read('public/app.js'); const css = read('public/styles.css');
+  assert(app.includes('xp-fireworks-preview') && app.includes('New Year fireworks'), 'fireworks preview and portal label');
+  assert(css.includes('@keyframes xp-firework-burst'), 'animated fireworks banner');
+  assert(app.includes("data-xp-theme-redeem"), 'self-serve theme button');
 }
 
 async function waitFor(url) {
@@ -122,7 +131,8 @@ async function main() {
     assert.equal(byId['cursor-trail:prime-sparkles'].cost, 65);
     assert.equal(byId['supporters-wall:prime-supporter'].cost, 200);
     assert.equal(byId['birthday-banner:confetti-cake'].cost, 50);
-    assert.equal(r.data.themeVote.cost, 30);
+    assert.equal(r.data.themeVote.cost, 5);
+    assert.equal(r.data.themeVote.votedToday, false);
 
     // Seasonal lock: at least one seasonal item is out of season on any date.
     const locked = r.data.cosmetics.items.find((c) => c.season && c.available === false);
@@ -217,14 +227,57 @@ async function main() {
       method: 'POST', body: JSON.stringify({ optionId: 'space-primes', requestId: 'vote-test-1' }),
     });
     assert.equal(r.status, 200, 'theme vote');
-    assert.equal(r.data.spendableXp, beforeVote - 30);
+    assert.equal(r.data.spendableXp, beforeVote - 5);
     assert.equal(r.data.themeVote.counts['space-primes'], 1);
+    assert.equal(r.data.themeVote.votedToday, true);
+    r = await jsonFetch(jar, base + '/api/xp/theme-vote', {
+      method: 'POST', body: JSON.stringify({ optionId: 'ocean-quest', requestId: 'vote-test-2' }),
+    });
+    assert.equal(r.status, 400, 'second vote same CT day blocked');
+    assert.match(r.data.error, /already voted today/);
+    r = await jsonFetch(jar, base + '/api/xp/profile');
+    assert.equal(r.data.spendableXp, beforeVote - 5, 'daily blocked vote spends nothing');
+
+    // Self-serve theme color: redeem 15 XP, equip, unequip to lime.
+    const beforeTheme = r.data.spendableXp;
+    r = await jsonFetch(jar, base + '/api/xp/themes/redeem', {
+      method: 'POST', body: JSON.stringify({ themeId: 'ocean' }),
+    });
+    assert.equal(r.status, 200, 'self-serve theme redeem');
+    assert.equal(r.data.spendableXp, beforeTheme - 15, 'theme spends 15');
+    assert.equal(r.data.activeTheme, 'ocean', 'theme equipped on redeem');
+    assert.ok(r.data.themes.find((t) => t.id === 'ocean').unlocked, 'theme owned');
+    r = await jsonFetch(jar, base + '/api/xp/themes/redeem', {
+      method: 'POST', body: JSON.stringify({ themeId: 'ocean' }),
+    });
+    assert.equal(r.data.spendableXp, beforeTheme - 15, 'owned theme redeem spends nothing');
+    r = await jsonFetch(jar, base + '/api/xp/active-theme', {
+      method: 'POST', body: JSON.stringify({ themeId: 'lime' }),
+    });
+    assert.equal(r.data.activeTheme, 'lime', 'theme unequip to lime');
+    r = await jsonFetch(jar, base + '/api/xp/active-theme', {
+      method: 'POST', body: JSON.stringify({ themeId: 'ocean' }),
+    });
+    assert.equal(r.data.activeTheme, 'ocean', 'owned theme equip anytime');
+
+    // Owned fireworks banner equips anytime, even out of season.
+    r = await jsonFetch(org, base + '/api/organizer/xp-grant', {
+      method: 'POST',
+      body: JSON.stringify({ username: 'flex_kid', kind: 'cosmetic', cosmeticId: 'profile-banner:fireworks', note: 'test fireworks' }),
+    });
+    assert.equal(r.status, 200, 'grant fireworks banner');
+    r = await jsonFetch(jar, base + '/api/xp/cosmetics/equip', {
+      method: 'POST', body: JSON.stringify({ category: 'profile-banner', itemId: 'profile-banner:fireworks' }),
+    });
+    assert.equal(r.status, 200, 'equip owned fireworks anytime');
+    assert.equal(r.data.cosmetics.equipped['profile-banner'], 'profile-banner:fireworks');
+    assert.ok(r.data.cosmetics.items.find((c) => c.id === 'profile-banner:fireworks').owned);
     assert.equal(r.data.themeVote.mine['space-primes'], 1);
     r = await jsonFetch(jar, base + '/api/xp/theme-vote', {
       method: 'POST', body: JSON.stringify({ optionId: 'space-primes', requestId: 'vote-test-1' }),
     });
     assert.equal(r.data.voteResult.alreadyVoted, true);
-    assert.equal(r.data.spendableXp, beforeVote - 30, 'vote retry spends nothing');
+    assert.equal(r.data.spendableXp, beforeVote - 120, 'vote retry spends nothing after 5 XP vote and 15 XP theme');
     assert.equal(r.data.themeVote.counts['space-primes'], 1);
 
     // Insufficient XP: mystery, vote, and flex all blocked, nothing spent.

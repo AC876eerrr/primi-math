@@ -133,7 +133,8 @@ const SCHEMA = [
     UNIQUE(username, request_id)
   )`,
   `CREATE INDEX IF NOT EXISTS idx_xp_mystery_username ON xp_mystery_boxes(username)`,
-  // Vote-next-theme ballots. Each row is one paid 30 XP vote;
+  // Vote-next-theme ballots. Each row is one paid 5 XP vote, at most
+  // one per student per Central Time day (vote_day, unique below);
   // request_id makes a retry idempotent.
   `CREATE TABLE IF NOT EXISTS xp_theme_votes (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -141,6 +142,7 @@ const SCHEMA = [
     request_id TEXT NOT NULL,
     option_id TEXT NOT NULL,
     xp_spent INTEGER NOT NULL DEFAULT 0,
+    vote_day TEXT,
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     UNIQUE(username, request_id)
   )`,
@@ -1601,6 +1603,15 @@ async function ensureReady() {
         if (existing.length && !existing.includes(name)) await client.execute(`ALTER TABLE ${table} ADD COLUMN ${name} ${ddl}`);
       }
     }
+    // Dec 20, 2026: vote next theme is 5 XP, once per student per
+    // Central Time day. vote_day carries the CT date; the partial
+    // unique index is the server-side guard against a second vote.
+    const voteCols = await tableColumns('xp_theme_votes');
+    if (voteCols.length && !voteCols.includes('vote_day')) {
+      await client.execute('ALTER TABLE xp_theme_votes ADD COLUMN vote_day TEXT');
+    }
+    await client.execute(`CREATE UNIQUE INDEX IF NOT EXISTS idx_xp_theme_votes_daily
+      ON xp_theme_votes(username, vote_day) WHERE vote_day IS NOT NULL`);
     await client.execute(`CREATE TABLE IF NOT EXISTS scratch_uploads (
       id INTEGER PRIMARY KEY AUTOINCREMENT, session_id INTEGER NOT NULL, user_id INTEGER NOT NULL,
       username TEXT NOT NULL, file_name TEXT NOT NULL, mime_type TEXT NOT NULL,
@@ -3446,6 +3457,20 @@ async function unlockThemeForUser(username, themeId) {
   await run('UPDATE users SET unlocked_themes = ? WHERE username = ?', [JSON.stringify(next), username]);
   return getXpProfile(username);
 }
+// Self-serve theme color redeem: spend once, unlock, equip-ready.
+// Already unlocked spends nothing. Insufficient XP unlocks nothing.
+async function redeemThemeForUser(username, themeId, cost) {
+  const profile = await getXpProfile(username);
+  if (profile.unlockedThemes.includes(themeId)) {
+    return { ok: true, alreadyOwned: true, profile };
+  }
+  if (!(await spendXp(username, cost))) {
+    return { ok: false, insufficient: true, profile: await getXpProfile(username) };
+  }
+  await unlockThemeForUser(username, themeId);
+  await recordXpGrant(username, 'theme', themeId, cost, 'self-serve');
+  return { ok: true, alreadyOwned: false, profile: await getXpProfile(username) };
+}
 async function setActiveThemeForUser(username, themeId) {
   await run('UPDATE users SET active_theme = ? WHERE username = ?', [String(themeId || ''), username]);
   return getXpProfile(username);
@@ -3607,7 +3632,7 @@ async function openXpMysteryBox(username, item, rarity, cost, duplicateRefund, r
   return { ok: true, alreadyOpened: false, itemId: item.id, rarity, duplicate,
     xpSpent: cost, xpRefunded: refunded, cosmetics: await getXpCosmetics(username) };
 }
-async function getXpThemeVoteCounts(username) {
+async function getXpThemeVoteCounts(username, voteDay) {
   const rows = await getAll(
     `SELECT option_id AS optionId, COUNT(*) AS votes,
             SUM(CASE WHEN username = ? THEN 1 ELSE 0 END) AS myVotes
@@ -3616,28 +3641,45 @@ async function getXpThemeVoteCounts(username) {
   );
   const counts = {}; const mine = {};
   for (const r of rows) { counts[r.optionId] = Number(r.votes || 0); mine[r.optionId] = Number(r.myVotes || 0); }
-  return { counts, mine };
+  let today = null;
+  if (username && voteDay) {
+    today = await getOne(
+      'SELECT option_id AS optionId, xp_spent AS xpSpent, vote_day AS voteDay FROM xp_theme_votes WHERE username = ? AND vote_day = ?',
+      [username, voteDay]
+    );
+  }
+  return { counts, mine, voteDay: voteDay || '', votedToday: !!today,
+    todayOptionId: today ? today.optionId : '' };
 }
-async function castXpThemeVote(username, optionId, cost, requestId) {
+async function castXpThemeVote(username, optionId, cost, requestId, voteDay) {
   const reqId = String(requestId || '').trim();
+  const day = String(voteDay || '').trim();
   const existing = await getOne(
-    'SELECT option_id AS optionId, xp_spent AS xpSpent FROM xp_theme_votes WHERE username = ? AND request_id = ?',
+    'SELECT option_id AS optionId, xp_spent AS xpSpent, vote_day AS voteDay FROM xp_theme_votes WHERE username = ? AND request_id = ?',
     [username, reqId]
   );
-  if (existing) return { ok: true, alreadyVoted: true, optionId: existing.optionId, xpSpent: existing.xpSpent };
+  if (existing) return { ok: true, alreadyVoted: true, dailyLimit: existing.voteDay === day,
+    optionId: existing.optionId, xpSpent: existing.xpSpent, voteDay: existing.voteDay };
+  if (day) {
+    const today = await getOne(
+      'SELECT option_id AS optionId, xp_spent AS xpSpent FROM xp_theme_votes WHERE username = ? AND vote_day = ?',
+      [username, day]
+    );
+    if (today) return { ok: false, dailyLimit: true, optionId: today.optionId, xpSpent: 0, voteDay: day };
+  }
   const info = await run(
-    'INSERT OR IGNORE INTO xp_theme_votes (username, request_id, option_id, xp_spent) VALUES (?, ?, ?, ?)',
-    [username, reqId, optionId, cost]
+    'INSERT OR IGNORE INTO xp_theme_votes (username, request_id, option_id, xp_spent, vote_day) VALUES (?, ?, ?, ?, ?)',
+    [username, reqId, optionId, cost, day || null]
   );
   if (!Number((info && (info.rowsAffected ?? info.changes)) || 0)) {
-    return castXpThemeVote(username, optionId, cost, reqId);
+    return castXpThemeVote(username, optionId, cost, reqId, day);
   }
   if (!(await spendXp(username, cost))) {
     await run('DELETE FROM xp_theme_votes WHERE username = ? AND request_id = ?', [username, reqId]);
-    return { ok: false, insufficient: true };
+    return { ok: false, insufficient: true, voteDay: day };
   }
   await recordXpGrant(username, 'theme-vote', optionId, cost, 'Vote next theme');
-  return { ok: true, alreadyVoted: false, optionId, xpSpent: cost };
+  return { ok: true, alreadyVoted: false, optionId, xpSpent: cost, voteDay: day };
 }
 async function getSupportersWall() {
   return getAll(
@@ -4264,6 +4306,7 @@ module.exports = {
   getXpProfile,
   spendXp,
   unlockThemeForUser,
+  redeemThemeForUser,
   setActiveThemeForUser,
   recordXpGrant,
   getXpGrants,
