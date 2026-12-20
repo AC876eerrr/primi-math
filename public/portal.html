@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<script src="/theme-init.js?v=20261219-xpprices1"></script>
+<script src="/theme-init.js?v=20261219-xpshop1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Primi Math Testing Portal</title>
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261219-xpprices1">
+<link rel="stylesheet" href="/styles.css?v=20261219-xpshop1">
 <!-- KaTeX 0.16.11, jsDelivr only. Renders $...$ LaTeX, including
      \sqrt{...} with the radical bar over the whole radicand, the
      same setup as the sample problems. Source stays visible if the
@@ -122,20 +122,18 @@
 
             <div id="scratch-upload-banner" class="scratch-upload-banner hidden" role="status" aria-live="polite"></div>
 
-            <!-- XP and rewards -->
-            <div id="xp-profile" class="hidden portal-section-card">
-              <h3 class="mt">XP and rewards</h3>
-              <p class="muted small" id="xp-summary">Loading your XP…</p>
-              <div id="xp-badges"></div>
-              <h4 class="mt">Theme colors</h4>
-              <p class="muted small">One theme color costs 15 XP. Pick a color below to see it, then redeem the one you want. <strong>To redeem a theme color, email help@primimath.com.</strong> Tell us your username and the theme color you want. The organizer unlocks it for you and 15 XP comes off your spendable balance.</p>
-              <div id="xp-themes"></div>
-              <h4 class="mt">Free mock test</h4>
-              <p class="muted small">One free mock test costs 45 XP and lasts 1 month from the day it is granted, same as a bought single test. <strong>To redeem a free mock test for 45 XP, email help@primimath.com.</strong> Tell us your username and which mock test you want. The organizer grants it and 45 XP comes off your spendable balance.</p>
-              <p class="muted small" id="xp-mock-note"></p>
-              <h4 class="mt">Drill pack</h4>
-              <p class="muted small">One drill pack costs 75 XP. <strong>To redeem a drill pack for 75 XP, email help@primimath.com.</strong> Tell us your username and which drill pack you want. The organizer grants it and 75 XP comes off your spendable balance. XP redemption is for one individual drill pack, not a bundle.</p>
-              <p class="muted small" id="xp-drill-note"></p>
+            <!-- Compact XP and scoring links. Full details live on
+                 /xp-shop.html and /scoring.html. -->
+            <div class="portal-link-cards">
+              <a class="portal-link-card" href="/xp-shop.html">
+                <strong>XP Shop</strong>
+                <span id="portal-xp-balance">See your XP balance</span>
+                <span>Earn, spend, and redeem XP.</span>
+              </a>
+              <a class="portal-link-card" href="/scoring.html">
+                <strong>Scoring</strong>
+                <span>Points, blanks, wrong answers, and ties.</span>
+              </a>
             </div>
             <!-- Rules -->
             <div id="portal-rules">
@@ -163,46 +161,41 @@
               <div class="portal-rules-cards">
                 <section class="portal-card" aria-labelledby="contest-window-heading">
                   <h4 id="contest-window-heading">Contest start window</h4>
-                  <p><strong>You may start the contest between 12:00 PM and 8:00 PM CT on contest day.</strong> Once you start, you have 30 minutes. Please sign in early, finish the checklist below, and test your scratch paper upload before the start window opens.</p>
+                  <p><strong>Start 12:00 PM to 8:00 PM CT on contest day.</strong> Then 30 minutes. Sign in early and test your scratch upload first.</p>
                 </section>
 
                 <section class="portal-card rules" aria-labelledby="how-test-heading">
                   <h4 id="how-test-heading">How the test works</h4>
-                  <ul>
-                    <li>15 multiple choice questions, 30 minutes, with five choices labeled A to E on each question.</li>
-                    <li>Move freely between questions. Use Previous, Next, or the question navigator.</li>
-                    <li>Your answers autosave every time you pick an option. Use <strong>Clear Selection (Leave Blank)</strong> on a question if you want to remove your answer and leave that question blank.</li>
-                    <li>Write your work on blank scratch paper. Prize contenders may be asked to upload photos or a PDF of that paper after submitting, so keep every page until results are posted.</li>
-                    <li>Each question also has an on screen scratchpad, and that scratch work saves with the test.</li>
-                    <li>The test submits automatically when the timer reaches zero.</li>
-                    <li>The test opens in full screen when your browser allows it, and the timer stays pinned at the top while you scroll. Exiting full screen during the contest shows a warning and is recorded for organizer review.</li>
+                  <ul class="compact-list">
+                    <li>15 questions, 30 minutes, choices A to E.</li>
+                    <li>Answers autosave. <strong>Clear Selection</strong> leaves a question blank.</li>
+                    <li>Use scratch paper. Keep every page.</li>
+                    <li>Full screen opens when your browser allows it. Exits are recorded.</li>
+                    <li>Timer hits zero: test submits.</li>
                   </ul>
-                  <div class="notice"><strong>If your page refreshes or your Wi-Fi drops:</strong> refreshing does NOT count as cheating. Sign back in and use the resume button to pick up where you left off. Your saved answers stay, and the 30 minute clock keeps running from when you started.</div>
+                  <div class="notice"><strong>Refresh or Wi-Fi drop?</strong> Sign back in and resume. Answers stay saved. The clock keeps running.</div>
                 </section>
 
                 <section class="portal-card rules" aria-labelledby="scoring-heading">
-                  <h4 id="scoring-heading">Scoring and strategy</h4>
-                  <div class="score-strategy-body"></div>
-                  <p class="notice lime"><strong>Ties are broken by time. If scores are tied, the student who finished faster ranks higher.</strong> An exact tie on score and time shares the place.</p>
+                  <h4 id="scoring-heading">Scoring</h4>
+                  <p>Maximum 150. Blank earns +1. Faster finish wins a score tie.</p>
+                  <p><a class="btn ghost small" href="/scoring.html">Scoring page</a></p>
                 </section>
 
                 <section class="portal-card rules" aria-labelledby="fair-play-heading">
                   <h4 id="fair-play-heading">Fair play rules</h4>
-                  <ul>
-                    <li><strong>Work completely alone.</strong> No help from another person.</li>
-                    <li><strong>No calculators or other devices of any kind.</strong></li>
-                    <li><strong>No switching tabs or apps.</strong></li>
-                    <li><strong>No losing focus.</strong> Keep this window in front for the whole test.</li>
-                    <li><strong>No copying or pasting.</strong></li>
-                    <li><strong>No DevTools.</strong></li>
-                    <li>A tab switch, focus loss, or full screen exit is flagged and reviewed by hand before it affects prizes, and the organizer is notified. You can appeal a flag.</li>
+                  <ul class="compact-list">
+                    <li>Work alone. No help.</li>
+                    <li>No calculators or other devices.</li>
+                    <li>No tab switching, focus loss, copy, paste, or DevTools.</li>
+                    <li>Flags are reviewed by hand. You can appeal.</li>
                   </ul>
-                  <div class="notice lime"><strong>Before you start:</strong> close all other tabs and silence notifications. Starting the test opens full screen when your browser allows it. Keep this window in front for the whole test and do not click outside it. If you exit full screen, a warning appears and the exit is recorded for organizer review.</div>
+                  <div class="notice lime"><strong>Before you start:</strong> close other tabs and silence notifications.</div>
                 </section>
 
                 <section class="portal-card" aria-labelledby="scratch-test-heading">
                   <h4 id="scratch-test-heading">Test your scratch paper upload</h4>
-                  <p>Try this before contest day so you know your photos or PDF will work. Choose up to 6 images or 1 PDF. Each file must be 5 MB or smaller, and the total must be 12 MB or smaller. JPG, JPEG, PNG, HEIC, HEIF, and PDF files are accepted. HEIC photos from iPhones and iPads are accepted.</p>
+                  <p>Up to 6 images or 1 PDF. Each file 5 MB or smaller. Total 12 MB or smaller. JPG, PNG, HEIC, HEIF, and PDF work.</p>
                   <div class="upload-controls">
                     <label class="upload-file-label" for="scratch-test-files">Choose test files</label>
                     <input type="file" id="scratch-test-files" accept=".jpg,.jpeg,.png,.heic,.heif,.pdf" multiple>
@@ -295,7 +288,7 @@
                 <button type="button" class="btn block" id="submit-test-btn">Submit test</button>
                 <p class="muted small" style="text-align:center;margin-top:14px">© 2026 Primi Math™. All rights reserved.</p>
                 <div class="confirm-box hidden" id="submit-confirm">
-                  <p><strong>Submit your test now?</strong> You cannot change answers after submitting. Blank questions earn +1 point each, wrong answers earn -2.5, -5, or -7.5 points by question block, and correct answers earn +5, +10, or +15 points by question block, for a maximum of 150. Ties are broken by time, so the student who finished faster ranks higher. Prize contenders will have 15 minutes after submitting to upload their scratch paper, so keep your paper ready.</p>
+                  <p><strong>Submit now?</strong> Answers lock. Keep scratch paper ready: prize contenders upload within 15 minutes.</p>
                   <div class="confirm-actions">
                     <button type="button" class="btn" id="confirm-submit-btn">Yes, submit my test</button>
                     <button type="button" class="btn ghost" id="cancel-submit-btn">Keep working</button>
@@ -315,7 +308,7 @@
               <div class="result-score mt"><span id="result-score">0</span><small> points / 150</small></div>
               <p class="result-counts hidden" id="result-counts"></p>
               <p class="result-meta">Submission time: <strong id="result-time">0</strong></p>
-              <div class="notice lime"><strong>Keep your scratch paper ready.</strong> Prize contenders have 15 minutes after submitting to upload their scratch paper. If the upload banner appears at the top of this portal, upload your pages before its countdown ends. Results and solutions will be posted on the Friday following the contest, within one week.</div>
+              <div class="notice lime"><strong>Keep your scratch paper ready.</strong> Prize contenders upload within 15 minutes. Results post the Friday after contest day.</div>
               <div class="notice red hidden" id="result-noprizes"><strong>Flagged for review: a tab switch, focus loss, or full screen exit was recorded during your test, and the flag was reviewed by hand.</strong> Your score stands. If the flag was upheld, you are not eligible for prizes in this contest. You can appeal a flag from Flags on your test below.</div>
               <div class="notice lime hidden" id="result-ok"><strong>Your submission is complete.</strong> Watch this portal for the scratch paper upload banner if you are a prize contender.</div>
               <div id="result-report"></div>
@@ -331,7 +324,7 @@
             <div id="portal-mocks" class="hidden portal-section-card">
               <h3 class="mt">My mock tests</h3>
               <div class="notice red hidden" id="mock-expired-notice" role="alert"></div>
-              <p class="muted small">Practice tests you own. Before each fresh attempt, choose timed (30 minutes, contest style) or untimed (no countdown, elapsed time shown). Your score and the correct answers are shown after each attempt.</p>
+              <p class="muted small">Choose timed or untimed before each attempt.</p>
               <div id="my-mocks-list"><p class="muted">Loading your mock tests…</p></div>
               <p class="mt"><a href="/shop.html#mock-tests">Browse all 20 mock tests, $2.99 each, or $25 per division's 10 tests</a></p>
             </div>
@@ -366,7 +359,7 @@
             <!-- Mock test -->
             <div id="portal-mock-test" class="hidden">
               <div class="test-watermark" id="mock-watermark" aria-hidden="true"></div>
-              <div class="notice lime" id="mock-mode-notice"><strong>Practice mode.</strong> No prizes, but scoring matches the contest: correct +5 points on questions 1 to 5, +10 on questions 6 to 10, +15 on questions 11 to 15, blank +1 point, wrong -2.5 points on questions 1 to 5, -5 points on questions 6 to 10, and -7.5 points on questions 11 to 15, maximum 150. The mock opens in full screen when your browser allows it, the timer stays pinned at the top, and exiting full screen shows a warning. Your score and the correct answers are shown when you submit.</div>
+              <div class="notice lime" id="mock-mode-notice"><strong>Practice mode.</strong> Scoring matches the contest. <a href="/scoring.html">Scoring page</a></div>
               <div class="fullscreen-warning hidden" id="mock-fullscreen-warning" role="alertdialog" aria-labelledby="mock-fullscreen-warning-title" aria-describedby="mock-fullscreen-warning-text">
                 <div class="fullscreen-warning-card">
                   <h3 id="mock-fullscreen-warning-title">Warning: you exited full screen</h3>
@@ -426,7 +419,7 @@
                 <button type="button" class="btn block" id="mock-submit-test-btn">Submit mock test</button>
                 <p class="muted small" style="text-align:center;margin-top:14px">© 2026 Primi Math™. All rights reserved.</p>
                 <div class="confirm-box hidden" id="mock-submit-confirm">
-                  <p><strong>Submit your mock test now?</strong> You cannot change answers after submitting. Blank questions earn +1 point each, wrong answers earn -2.5, -5, or -7.5 points by question block, and correct answers earn +5, +10, or +15 points by question block, for a maximum of 150. Your score and the correct answers will be shown right away.</p>
+                  <p><strong>Submit now?</strong> Answers lock. Score and answers show right away.</p>
                   <div class="confirm-actions">
                     <button type="button" class="btn" id="mock-confirm-submit-btn">Yes, submit my test</button>
                     <button type="button" class="btn ghost" id="mock-cancel-submit-btn">Keep working</button>
@@ -469,7 +462,7 @@
     </div>
   </footer>
 
-<script src="/password-toggle.js"></script>
-<script src="/app.js?v=20261219-xpprices1"></script>
+<script src="/password-toggle.js?v=20261219-xpshop1"></script>
+<script src="/app.js?v=20261219-xpshop1"></script>
 </body>
 </html>

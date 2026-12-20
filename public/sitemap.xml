@@ -121,4 +121,14 @@
     <priority>0.7</priority>
   </url>
   <url><loc>https://primimath.com/trick-of-the-week.html</loc></url>
+  <url>
+    <loc>https://primimath.com/xp-shop.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://primimath.com/scoring.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

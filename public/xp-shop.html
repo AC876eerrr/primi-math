@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<script src="/theme-init.js?v=20261219-xpshop1"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Primi Math XP Shop</title>
+<meta name="description" content="Earn Primi Math XP by registering, solving weekly problems, and placing in a contest. Spend XP on theme colors, mock tests, and drill packs.">
+<link rel="canonical" href="https://primimath.com/xp-shop.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Primi Math">
+<meta property="og:title" content="Primi Math XP Shop">
+<meta property="og:description" content="Earn Primi Math XP by registering, solving weekly problems, and placing in a contest. Spend XP on theme colors, mock tests, and drill packs.">
+<meta property="og:url" content="https://primimath.com/xp-shop.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Primi Math XP Shop">
+<meta name="twitter:description" content="Earn Primi Math XP by registering, solving weekly problems, and placing in a contest. Spend XP on theme colors, mock tests, and drill packs.">
+<meta property="og:image" content="https://primimath.com/flyer.png">
+<meta name="twitter:image" content="https://primimath.com/flyer.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Primi Math XP Shop","url":"https://primimath.com/xp-shop.html","description":"Earn Primi Math XP by registering, solving weekly problems, and placing in a contest. Spend XP on theme colors, mock tests, and drill packs."}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20261219-xpshop1">
+</head>
+<body data-page="xp-shop">
+
+<div class="sticky-head">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="wordmark" href="/" style="color:var(--text);text-decoration:none">PRIMI <span class="accent">MATH</span>&trade;</a>
+    <div class="topbar-right">
+      <div class="chip" id="top-chip">Loading next contest&hellip;</div>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark mode">&#9728; Light</button>
+    </div>
+  </div>
+</header>
+<nav class="site-nav" aria-label="Site sections">
+  <div class="nav-inner">
+      <a class="nav-link" href="/">Home</a>
+      <div class="nav-group">
+        <a class="nav-link nav-group-link" href="/contest.html">Contest</a>
+        <button type="button" class="nav-group-btn" aria-label="Contest pages" aria-haspopup="true" aria-expanded="false" aria-controls="contest-menu"><span aria-hidden="true">▾</span></button>
+        <div class="nav-menu" id="contest-menu" aria-label="Contest pages">
+          <a class="nav-menu-link" href="/results.html">Results</a>
+          <a class="nav-menu-link" href="/faq.html">FAQ</a>
+          <a class="nav-menu-link" href="/prizes.html">Prizes</a>
+        </div>
+      </div>
+      <a class="nav-link" href="/practice.html">Practice</a>
+      <a class="nav-link" href="/shop.html">Shop</a>
+      <a class="nav-link" href="/problem-of-the-week.html">Problem of the Week</a>
+      <a class="nav-link" href="/trick-of-the-week.html">Trick of the Week</a>
+      <a class="nav-link" href="/journal.html">Journal</a>
+      <div class="nav-actions">
+        <a class="btn small" href="/register.html">Register</a>
+        <a class="btn ghost small" href="/portal.html">Testing portal</a>
+      </div>
+  </div>
+</nav>
+</div>
+
+<main>
+  <section class="block" id="xp-shop">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="sec-title">XP Shop</h2></div>
+      <div class="sec-body">
+        <p class="sec-sub">Earn XP. Spend XP. Keep your badges.</p>
+
+        <div class="portal-section-card" id="xp-shop-balance-card">
+          <h3 class="mt">Your XP</h3>
+          <p class="muted" id="xp-shop-status">Sign in to see your XP balance, badges, and theme colors.</p>
+          <p id="xp-shop-auth-actions">
+            <a class="btn" href="/portal.html">Sign in</a>
+            <a class="btn ghost" href="/register.html">Register free</a>
+          </p>
+        </div>
+
+        <div id="xp-profile" class="hidden portal-section-card">
+          <h3 class="mt">Balance and badges</h3>
+          <p class="muted small" id="xp-summary">Loading your XP&hellip;</p>
+          <div id="xp-awards-list"></div>
+          <div id="xp-badges"></div>
+          <h4 class="mt">Theme colors</h4>
+          <p class="muted small">Pick a color to preview it. Email <a href="mailto:help@primimath.com">help@primimath.com</a> to redeem one for 15 XP.</p>
+          <div id="xp-themes"></div>
+          <p class="muted small" id="xp-mock-note"></p>
+          <p class="muted small" id="xp-drill-note"></p>
+        </div>
+
+        <div class="compact-grid">
+          <section class="portal-section-card" aria-labelledby="xp-earn-heading">
+            <h3 class="mt" id="xp-earn-heading">Earn XP</h3>
+            <ul class="compact-list">
+              <li><strong>+20 XP</strong> Register for a contest. Once per contest.</li>
+              <li><strong>+10 XP</strong> Correct <a href="/problem-of-the-week.html">Problem of the Week</a> answer.</li>
+              <li><strong>+5 XP</strong> Get 8 or more right in <a href="/trick-of-the-week.html">Trick of the Week</a>. Once a week.</li>
+              <li><strong>+150 XP</strong> 1st place in your division.</li>
+              <li><strong>+100 XP</strong> 2nd place in your division.</li>
+              <li><strong>+50 XP</strong> 3rd place in your division.</li>
+            </ul>
+            <p class="muted small">Placement XP is added when official results are published. Exact ties share the place and the XP.</p>
+          </section>
+
+          <section class="portal-section-card" aria-labelledby="xp-spend-heading">
+            <h3 class="mt" id="xp-spend-heading">Spend XP</h3>
+            <ul class="compact-list">
+              <li><strong>15 XP</strong> One theme color.</li>
+              <li><strong>45 XP</strong> One mock test. Access lasts 1 month from the grant.</li>
+              <li><strong>75 XP</strong> One individual drill pack. Bundles do not count.</li>
+            </ul>
+            <p class="muted small">Spending XP never takes away a badge. Badges use lifetime XP.</p>
+          </section>
+        </div>
+
+        <section class="portal-section-card" aria-labelledby="xp-redeem-heading">
+          <h3 class="mt" id="xp-redeem-heading">Redeem XP</h3>
+          <ol class="compact-list">
+            <li>Email <a href="mailto:help@primimath.com">help@primimath.com</a>.</li>
+            <li>Include your username and the reward you want.</li>
+            <li>The organizer checks your balance and grants the reward.</li>
+            <li>The XP comes off your spendable balance.</li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-wordmark"><a href="/" style="color:var(--text);text-decoration:none">PRIMI <span class="accent">MATH</span>&trade;</a></div>
+    <p class="foot-contact">Questions? Contact us at <a href="mailto:help@primimath.com">help@primimath.com</a></p>
+    <p class="foot-contact"><a href="/xp-shop.html">XP Shop</a> &middot; <a href="/scoring.html">Scoring</a> &middot; <a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/faq.html">FAQ</a> &middot; <a href="/about-founder.html">About the Founder</a> &middot; <a href="/journal.html">Journal</a> &middot; <a href="/sponsorship.html">Sponsorship</a></p>
+    <p class="foot-contact">Primi Math is not affiliated with or endorsed by the MAA, which runs the AMC and AIME.</p>
+    <p class="foot-contact">&copy; 2026 Primi Math&trade;. All rights reserved.</p>
+  </div>
+</footer>
+<script src="/app.js?v=20261219-xpshop1"></script>
+</body>
+</html>

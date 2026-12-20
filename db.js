@@ -60,7 +60,7 @@ const SCHEMA = [
   )`,
   // ---- XP reward grants (Dec 9, 2026) ----
   // One row per organizer grant: a theme color (costs 15 spendable XP),
-  // a free mock test (costs 45 spendable XP), or one drill pack (costs
+  // a mock test (costs 45 spendable XP), or one drill pack (costs
   // 75 spendable XP, deducted from
   // users.xp_spent) or a badge reward (costs 0 XP; the note says what
   // was given). Students never grant themselves: redemption is by
@@ -77,6 +77,30 @@ const SCHEMA = [
     note TEXT NOT NULL DEFAULT '',
     granted_at TEXT NOT NULL DEFAULT (datetime('now'))
   )`,
+  // ---- XP earning ledger (Dec 19, 2026) ----
+  // Server-authoritative, idempotent XP awards that are not tied to a
+  // weekly submission: contest registration (20 XP once per student
+  // per contest) and contest placement (150/100/50 XP for 1st/2nd/3rd
+  // per division, awarded once when the organizer publishes results).
+  // award_key is the unique guard, so refresh, re-register, and
+  // republish can never double-award. Lifetime and spendable XP add
+  // SUM(xp_earned) from this table to the POTW and Trick sums.
+  `CREATE TABLE IF NOT EXISTS xp_awards (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    award_key TEXT UNIQUE NOT NULL,
+    user_id INTEGER,
+    username TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    contest_key TEXT NOT NULL DEFAULT '',
+    division TEXT NOT NULL DEFAULT '',
+    place INTEGER,
+    xp_earned INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_xp_awards_username ON xp_awards(username)`,
+  `CREATE INDEX IF NOT EXISTS idx_xp_awards_user ON xp_awards(user_id)`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS idx_xp_awards_once
+     ON xp_awards(kind, contest_key, user_id) WHERE user_id IS NOT NULL`,
   // ---- Per-month contest roster (Nov 30, 2026) ----
   // One row per user per contest (contest_key is the contest date,
   // e.g. '2027-02-20'). Registering for a contest creates a row here;
@@ -473,6 +497,9 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS idx_sessions_expired ON sessions(expired)`,
 ];
 
+const XP_REGISTRATION_AWARD = 20;
+const XP_PLACEMENT_AWARDS = { 1: 150, 2: 100, 3: 50 };
+
 // ---- Problem of the Week, week 1 seed (Dec 7, 2026) ----
 // LaTeX backslashes are escaped here (\\frac) so the stored text holds
 // single backslashes (\\frac in source -> \frac in the database).
@@ -578,6 +605,23 @@ async function ensureReady() {
     }
     for (const stmt of SCHEMA) {
       await client.execute(stmt);
+    }
+    // Registration XP backfill: every existing contest entry earns
+    // the one-time 20 XP for that contest. INSERT OR IGNORE on the
+    // unique award key makes this safe on every boot, covers the
+    // February 2027 registrants who signed up before this award
+    // existed, and never double-awards on refresh or republish.
+    try {
+      await client.execute(
+        `INSERT OR IGNORE INTO xp_awards
+           (award_key, user_id, username, kind, contest_key, division, place, xp_earned)
+         SELECT 'contest-registration:' || e.contest_key || ':' || e.user_id,
+                e.user_id, u.username, 'contest-registration', e.contest_key,
+                COALESCE(u.division, ''), NULL, ${XP_REGISTRATION_AWARD}
+         FROM contest_entries e JOIN users u ON u.id = e.user_id`
+      );
+    } catch (e) {
+      console.error('Registration XP backfill skipped (site still boots):', e.message);
     }
     // --- Dec 7, 2026: seed Problem of the Week, week 1 ---
     // INSERT OR IGNORE on the UNIQUE week_start: idempotent, the
@@ -1117,6 +1161,19 @@ async function ensureReady() {
       } catch (e) {
         console.error('Test-site POTW reseed skipped (site still boots):', e.message);
       }
+    }
+    // POTW puzzle-year seed (Dec 19, 2026): if
+    // data/potw-puzzle-year.json is present, insert its future weeks
+    // with INSERT OR IGNORE. Existing January rows, submissions, XP,
+    // and sponsor claims are never touched. A missing or unreadable
+    // file never blocks boot. See loadPotwPuzzleYearSeed below.
+    try {
+      const potwYear = await loadPotwPuzzleYearSeed();
+      if (potwYear.present && (potwYear.inserted || potwYear.skipped)) {
+        console.log('POTW puzzle-year seed: inserted ' + potwYear.inserted + ', skipped ' + potwYear.skipped + ' existing or invalid row(s).');
+      }
+    } catch (e) {
+      console.error('POTW puzzle-year seed skipped (site still boots):', e.message);
     }
     // --- Dec 3, 2026 migration: legacy 2026-11 mock catalog for pre-publish attempts ---
     // The Dec 2 live publish (Dec 2, 10:21 PM CST) replaced the December
@@ -1688,13 +1745,84 @@ async function findUserById(id) {
 async function findUserByUsername(username) {
   return (await getOne('SELECT * FROM users WHERE username = ?', [username])) || null;
 }
-// Register a user for a contest (idempotent — registering twice is a no-op).
+// Register a user for a contest (idempotent: registering twice is a
+// no-op). Registration also grants 20 XP once per student per
+// contest through the xp_awards ledger. The unique award key means
+// a refresh, a second click, or re-registering after removal can
+// never grant it twice for the same contest.
 async function registerForContest(userId, contestKey) {
   await run(
     'INSERT OR IGNORE INTO contest_entries (user_id, contest_key) VALUES (?, ?)',
     [userId, contestKey]
   );
+  const user = await findUserById(userId);
+  if (user) {
+    await run(
+      `INSERT OR IGNORE INTO xp_awards
+         (award_key, user_id, username, kind, contest_key, division, place, xp_earned)
+       VALUES (?, ?, ?, 'contest-registration', ?, ?, NULL, ?)`,
+      [
+        'contest-registration:' + contestKey + ':' + userId,
+        userId, user.username, contestKey,
+        user.division || divisionForGrade(user.grade), XP_REGISTRATION_AWARD,
+      ]
+    );
+  }
   return isRegisteredForContest(userId, contestKey);
+}
+// Award placement XP once per student per contest: 1st 150 XP,
+// 2nd 100 XP, 3rd 50 XP, per division. Called by the organizer
+// publish-results flow with the computed top 3 per division. Exact
+// ties already share a place in that computation, so tied students
+// each get the full place XP. Prize-disqualified and otherwise
+// prize-ineligible entries are excluded here too, as a second guard
+// behind the standings computation. Republishing is a no-op for
+// students who already have the award.
+async function awardContestPlacementXp(contestKey, divisions) {
+  const awarded = [];
+  const alreadyAwarded = [];
+  for (const div of divisions || []) {
+    const division = div.id || div.division || '';
+    const top3 = div.top3 || div.entries || [];
+    for (const entry of top3) {
+      const place = Number(entry.place);
+      const xp = XP_PLACEMENT_AWARDS[place];
+      const userId = Number(entry.signupId || entry.userId || entry.id || 0);
+      if (!xp || !userId) continue;
+      if (entry.prizeDisqualified) continue;
+      if (entry.prizeEligible === false) continue;
+      let username = String(entry.username || '');
+      if (!username) {
+        const user = await findUserById(userId);
+        username = user ? user.username : '';
+      }
+      if (!username) continue;
+      const info = await run(
+        `INSERT OR IGNORE INTO xp_awards
+           (award_key, user_id, username, kind, contest_key, division, place, xp_earned)
+         VALUES (?, ?, ?, 'contest-placement', ?, ?, ?, ?)`,
+        [
+          'contest-placement:' + contestKey + ':' + division + ':' + userId,
+          userId, username, contestKey, division, place, xp,
+        ]
+      );
+      const record = { username, division, place, xpEarned: xp };
+      if (Number((info && (info.rowsAffected ?? info.changes)) || 0) > 0) awarded.push(record);
+      else alreadyAwarded.push(record);
+    }
+  }
+  return { awarded, alreadyAwarded };
+}
+async function getXpAwards(username) {
+  const user = await findUserByUsername(username);
+  return getAll(
+    `SELECT id, kind, contest_key AS contestKey, division, place,
+            xp_earned AS xpEarned, created_at AS createdAt
+     FROM xp_awards
+     WHERE username = ? OR (? IS NOT NULL AND user_id = ?)
+     ORDER BY created_at ASC, id ASC`,
+    [username, user ? user.id : null, user ? user.id : null]
+  );
 }
 async function isRegisteredForContest(userId, contestKey) {
   const row = await getOne(
@@ -1777,6 +1905,8 @@ async function deleteUserAccount(userId) {
     { sql: 'DELETE FROM mock_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
     { sql: 'DELETE FROM report_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
     { sql: 'DELETE FROM shop_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
+    { sql: 'DELETE FROM xp_awards WHERE username = ? OR user_id = ?', args: [user.username, userId] },
+    { sql: 'DELETE FROM xp_grants WHERE username = ?', args: [user.username] },
     { sql: 'DELETE FROM potw_submissions WHERE username = ?', args: [user.username] },
     { sql: 'DELETE FROM trick_submissions WHERE username = ?', args: [user.username] },
     { sql: 'DELETE FROM trick_attempts WHERE username = ?', args: [user.username] },
@@ -2809,6 +2939,186 @@ async function deleteScratchForSession(kind, sessionId) {
 // prefers the row for the student's division and falls back to the
 // old undivided row (division '', week 1 only) when a week has no
 // division row yet.
+
+// ---- POTW puzzle-year seed loader (Dec 19, 2026) ----
+// Reads data/potw-puzzle-year.json when it is present and inserts
+// its weeks into potw_problems with INSERT OR IGNORE on the UNIQUE
+// (week_start, division) key. Existing rows are never updated, so
+// the January launch rows, their submissions and XP, and sponsor
+// claims all stay exactly as they are. A settings marker keyed by
+// the file content hash makes each exact file version run once; a
+// corrected or extended file has a new hash and seeds again, still
+// insert-only. A missing file is normal and never blocks boot.
+// Correct answers are stored server-side only in correct_answer;
+// the public POTW API never returns them before a student submits.
+// Accepted shapes: a top-level array, or an object with a problems,
+// weeks, rows, entries, or puzzles array. Each row is either a flat
+// problem ({ weekStart, division, title, image, prompt, options,
+// correctAnswer, solution }) or a week wrapper holding division-1
+// and division-2 problems. Common field aliases are accepted.
+function potwSeedDivision(value) {
+  const v = String(value == null ? '' : value).trim().toLowerCase().replace(/_/g, '-');
+  if (['division-1', 'division 1', 'div-1', 'd1', '1'].includes(v)) return 'division-1';
+  if (['division-2', 'division 2', 'div-2', 'd2', '2'].includes(v)) return 'division-2';
+  return '';
+}
+function potwSeedPick(obj, names) {
+  for (const name of names) {
+    if (obj && obj[name] !== undefined && obj[name] !== null && obj[name] !== '') return obj[name];
+  }
+  return '';
+}
+function potwSeedCollect(node, inherited, out) {
+  if (!node || typeof node !== 'object') return;
+  if (Array.isArray(node)) {
+    node.forEach((item) => potwSeedCollect(item, inherited, out));
+    return;
+  }
+  const weekStart = String(potwSeedPick(node, ['weekStart', 'week_start', 'week', 'monday', 'date']) || inherited.weekStart || '').trim();
+  const division = potwSeedDivision(potwSeedPick(node, ['division', 'div']) || inherited.division || '');
+  const prompt = potwSeedPick(node, ['prompt', 'question', 'problem', 'text']);
+  if (prompt) {
+    out.push({ ...node, weekStart, division });
+    return;
+  }
+  const containers = ['problems', 'weeks', 'rows', 'entries', 'puzzles'];
+  let descended = false;
+  for (const key of containers) {
+    if (Array.isArray(node[key])) {
+      descended = true;
+      potwSeedCollect(node[key], { weekStart, division }, out);
+    }
+  }
+  const divisionKeys = {
+    'division-1': ['division-1', 'division_1', 'division1', 'div1', 'd1'],
+    'division-2': ['division-2', 'division_2', 'division2', 'div2', 'd2'],
+  };
+  for (const [div, keys] of Object.entries(divisionKeys)) {
+    for (const key of keys) {
+      const child = node[key] || (node.divisions && node.divisions[key]);
+      if (child && typeof child === 'object') {
+        descended = true;
+        potwSeedCollect(child, { weekStart, division: div }, out);
+      }
+    }
+  }
+  if (!descended) {
+    // Object map shape: { "2027-02-01": { ... }, ... }
+    for (const [key, child] of Object.entries(node)) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(key) && child && typeof child === 'object') {
+        potwSeedCollect(child, { weekStart: key, division }, out);
+      }
+    }
+  }
+}
+function potwSeedNormalize(raw) {
+  const weekStart = String(raw.weekStart || '').trim();
+  const division = potwSeedDivision(raw.division);
+  const prompt = String(potwSeedPick(raw, ['prompt', 'question', 'problem', 'text']) || '').trim();
+  let options = potwSeedPick(raw, ['options', 'choices', 'answers']);
+  if (options && !Array.isArray(options) && typeof options === 'object') {
+    options = ['A', 'B', 'C', 'D', 'E'].map((letter) => options[letter] ?? options[letter.toLowerCase()]);
+  }
+  options = Array.isArray(options) ? options.map((o) => String(o == null ? '' : o)) : [];
+  let solution = potwSeedPick(raw, ['solution', 'explanation', 'working']);
+  if (Array.isArray(solution)) solution = solution.join('\n\n');
+  solution = String(solution || '').trim();
+  let answer = potwSeedPick(raw, ['correctAnswer', 'correct_answer', 'answerKey', 'answer_key', 'answer']);
+  // Puzzle-year shape: a single numeric answer and no options. The
+  // potw_problems schema and client are multiple choice, so generate
+  // four near-miss options around the answer. Options stay in
+  // ascending order and the correct position varies by a stable hash
+  // of week, division, and title, so the answer is not always in the
+  // middle. Only the letter is stored as correct_answer, server-side.
+  if ((options.length !== 5 || options.some((o) => o.trim() === ''))
+      && answer !== '' && Number.isFinite(Number(answer))) {
+    const n = Number(answer);
+    const titleForHash = String(potwSeedPick(raw, ['title', 'name']) || '');
+    let hash = 0;
+    const hashText = weekStart + '|' + division + '|' + titleForHash;
+    for (let i = 0; i < hashText.length; i++) hash = ((hash * 31) + hashText.charCodeAt(i)) >>> 0;
+    let pos = hash % 5;
+    if (n > 0 && n <= 4) pos = Math.min(pos, n - 1);
+    let step = n < 10 ? 1 : Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.abs(n))) - 1));
+    while (pos > 0 && n - pos * step <= 0 && step > 1) step = Math.max(1, Math.floor(step / 2));
+    if (pos > 0 && n - pos * step <= 0) pos = Math.max(0, Math.ceil(n / step) - 1);
+    options = [0, 1, 2, 3, 4].map((i) => String(n + (i - pos) * step));
+    answer = 'ABCDE'[pos];
+  }
+  const answerIndex = potwSeedPick(raw, ['correctIndex', 'correct_index', 'answerIndex', 'answer_index']);
+  let correctAnswer = '';
+  if (answerIndex !== '' && Number.isInteger(Number(answerIndex)) && Number(answerIndex) >= 0 && Number(answerIndex) <= 4) {
+    correctAnswer = 'ABCDE'[Number(answerIndex)];
+  } else if (typeof answer === 'string' && /^[A-Ea-e]$/.test(answer.trim())) {
+    correctAnswer = answer.trim().toUpperCase();
+  } else if (answer !== '' && options.map(String).includes(String(answer))) {
+    correctAnswer = 'ABCDE'[options.map(String).indexOf(String(answer))];
+  } else if (options.length === 5 && Number.isInteger(Number(answer)) && Number(answer) >= 1 && Number(answer) <= 5 && String(answer).trim() !== '') {
+    correctAnswer = 'ABCDE'[Number(answer) - 1];
+  }
+  const imageRaw = String(potwSeedPick(raw, ['image', 'imagePath', 'image_path', 'diagramPath']) || '').trim();
+  const image = imageRaw.startsWith('/') || /^https?:\/\//.test(imageRaw) ? imageRaw : '';
+  const title = String(potwSeedPick(raw, ['title', 'name']) || '').trim();
+  const weekDate = /^\d{4}-\d{2}-\d{2}$/.test(weekStart) ? new Date(weekStart + 'T00:00:00Z') : null;
+  const valid = Boolean(
+    weekDate && !Number.isNaN(weekDate.getTime()) && weekDate.getUTCDay() === 1
+    && division && prompt && solution && correctAnswer
+    && options.length === 5 && options.every((o) => o.trim() !== '')
+  );
+  if (!valid) return null;
+  return { weekStart, division, title, image, prompt, options, correctAnswer, solution };
+}
+async function loadPotwPuzzleYearSeed(filePath) {
+  const seedPath = filePath
+    || process.env.POTW_PUZZLE_YEAR_PATH
+    || path.join(__dirname, 'data', 'potw-puzzle-year.json');
+  let rawText;
+  try {
+    rawText = fs.readFileSync(seedPath, 'utf8');
+  } catch (e) {
+    if (e && e.code === 'ENOENT') return { present: false, inserted: 0, skipped: 0 };
+    return { present: true, inserted: 0, skipped: 0, error: e.message };
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(rawText);
+  } catch (e) {
+    return { present: true, inserted: 0, skipped: 0, error: 'Invalid JSON: ' + e.message };
+  }
+  const hash = require('crypto').createHash('sha256').update(rawText).digest('hex').slice(0, 24);
+  const markerKey = 'potw_puzzle_year_seed_' + hash;
+  const marker = await getOne('SELECT value FROM settings WHERE key = ?', [markerKey]);
+  if (marker) return { present: true, inserted: 0, skipped: 0, alreadySeeded: true, markerKey };
+  const candidates = [];
+  potwSeedCollect(parsed, {}, candidates);
+  const seen = new Set();
+  const rows = [];
+  let skipped = 0;
+  for (const candidate of candidates) {
+    const row = potwSeedNormalize(candidate);
+    if (!row) { skipped++; continue; }
+    const key = row.weekStart + '|' + row.division;
+    if (seen.has(key)) { skipped++; continue; }
+    seen.add(key);
+    rows.push(row);
+  }
+  const statements = rows.map((row) => ({
+    sql: 'INSERT OR IGNORE INTO potw_problems (week_start, division, title, image, prompt, options_json, correct_answer, solution) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+    args: [row.weekStart, row.division, row.title, row.image, row.prompt, JSON.stringify(row.options), row.correctAnswer, row.solution],
+  }));
+  statements.push({
+    sql: 'INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)',
+    args: [markerKey, new Date().toISOString()],
+  });
+  const results = await batch(statements);
+  let inserted = 0;
+  (results || []).slice(0, rows.length).forEach((r) => {
+    inserted += Number((r && (r.rowsAffected ?? r.changes)) || 0);
+  });
+  skipped += rows.length - inserted;
+  return { present: true, inserted, skipped, markerKey };
+}
+
 async function getPotwProblemForWeek(weekStart, division) {
   const div = division === 'division-1' || division === 'division-2' ? division : '';
   return (
@@ -2875,8 +3185,23 @@ async function getUserPotwXp(username) {
     'SELECT COALESCE(SUM(xp_earned), 0) AS trickXp FROM trick_submissions WHERE username = ?',
     [username]
   );
+  // Contest XP from the ledger: registration 20 XP per contest and
+  // placement 150/100/50 XP. Matched by username or user id so a
+  // manual username correction cannot orphan earned XP.
+  const user = await findUserByUsername(username);
+  const contest = await getOne(
+    `SELECT COALESCE(SUM(xp_earned), 0) AS contestXp FROM xp_awards
+     WHERE username = ? OR (? IS NOT NULL AND user_id = ?)`,
+    [username, user ? user.id : null, user ? user.id : null]
+  );
+  const potwXp = Number((row && row.totalXp) || 0);
+  const trickXp = Number((trick && trick.trickXp) || 0);
+  const contestXp = Number((contest && contest.contestXp) || 0);
   return {
-    totalXp: Number((row && row.totalXp) || 0) + Number((trick && trick.trickXp) || 0),
+    totalXp: potwXp + trickXp + contestXp,
+    potwXp,
+    trickXp,
+    contestXp,
     problemsCorrect: Number((row && row.problemsCorrect) || 0),
   };
 }
@@ -2932,12 +3257,14 @@ async function getTrickStats(username, weekStart) {
   };
 }
 
-// ---- XP accounting (Dec 9, 2026) ----
-// Lifetime XP is SUM(xp_earned) over potw_submissions plus trick_submissions:
-// 10 XP per correct Problem of the Week answer, 5 XP for 8+ Trick answers. Spendable
+// ---- XP accounting (Dec 9, 2026; contest awards Dec 19, 2026) ----
+// Lifetime XP is SUM(xp_earned) over potw_submissions, trick_submissions,
+// and the xp_awards ledger: 10 XP per correct Problem of the Week answer,
+// 5 XP for 8+ Trick answers, 20 XP for registering for a contest, and
+// 150/100/50 XP for 1st/2nd/3rd place in a division. Spendable
 // XP is lifetime minus users.xp_spent. Badges are computed from
 // LIFETIME XP, never from the spendable balance, so spending XP on a
-// theme color or a free mock test never loses a badge. Themes live on
+// theme color or a mock test never loses a badge. Themes live on
 // the user row: unlocked_themes is a JSON array of granted theme ids,
 // active_theme is the picked theme ('' means the default lime).
 function parseUnlockedThemes(raw) {
@@ -2960,6 +3287,9 @@ async function getXpProfile(username) {
     lifetimeXp: lifetime,
     xpSpent: spent,
     spendableXp: Math.max(0, lifetime - spent),
+    potwXp: Number(potw.potwXp || 0),
+    trickXp: Number(potw.trickXp || 0),
+    contestXp: Number(potw.contestXp || 0),
     unlockedThemes: unlocked,
     activeTheme: active,
     problemsCorrect: Number(potw.problemsCorrect || 0),
@@ -2976,6 +3306,7 @@ async function spendXp(username, amount) {
      WHERE username = ? AND xp_spent + ? <= (
        (SELECT COALESCE(SUM(xp_earned), 0) FROM potw_submissions WHERE username = users.username)
        + (SELECT COALESCE(SUM(xp_earned), 0) FROM trick_submissions WHERE username = users.username)
+       + (SELECT COALESCE(SUM(xp_earned), 0) FROM xp_awards WHERE username = users.username OR user_id = users.id)
      )`,
     [cost, username, cost]
   );
@@ -3404,6 +3735,11 @@ module.exports = {
   findUserById,
   findUserByUsername,
   registerForContest,
+  awardContestPlacementXp,
+  getXpAwards,
+  XP_REGISTRATION_AWARD,
+  XP_PLACEMENT_AWARDS,
+  loadPotwPuzzleYearSeed,
   isRegisteredForContest,
   getContestEntries,
   countEntriesByGrade,

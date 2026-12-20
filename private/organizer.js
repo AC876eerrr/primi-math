@@ -57,7 +57,7 @@ function loadOrganizerAll() {
 /* ----- Organizer XP rewards (Dec 9, 2026) -----
    Students redeem by emailing help@primimath.com. The organizer looks
    the student up here, checks the spendable balance, and grants a
-   theme color (15 XP), a free mock test (45 XP), or one drill pack
+   theme color (15 XP), a mock test (45 XP), or one drill pack
    (75 XP, deducted server-side)
    or records a badge reward grant (0 XP). This panel is the only
    grant path; there is no student-facing redeem. */
@@ -131,6 +131,9 @@ async function xpRewardsLookup() {
         + ((data.grants || []).length
           ? '<p class="muted small">Past grants: ' + data.grants.map((g) => esc(g.kind) + ' ' + esc(g.detail) + ' (' + g.xpSpent + ' XP, ' + esc(g.grantedAt || '') + (g.note ? ', ' + esc(g.note) : '') + ')').join('<br>') + '</p>'
           : '<p class="muted small">No grants on record yet.</p>');
+      result.innerHTML += (data.awards && data.awards.length)
+        ? '<p class="muted small">Contest XP awards: ' + data.awards.map((a) => '+' + a.xpEarned + ' XP ' + esc(a.kind) + ' ' + esc(a.contestKey) + (a.place ? ' place ' + a.place : '')).join('<br>') + '</p>'
+        : '<p class="muted small">No contest XP awards yet.</p>';
     }
     xpRewardsFillSelect('#xp-rewards-theme', (data.themes || []).filter((t) => t.id !== 'lime').map((t) => ({
       value: t.id, label: t.name + (t.unlocked ? ' (already unlocked)' : ' (' + t.cost + ' XP)'), disabled: t.unlocked,
@@ -772,7 +775,7 @@ async function loadResults() {
     const medal = { 1: 'Gold', 2: 'Silver', 3: 'Bronze' };
     let html = '';
     if (published) {
-      html += '<p class="notice lime"><strong>Results published.</strong> The gold, silver and bronze certificates are now visible on those students\u2019 results pages.</p>';
+      html += '<p class="notice lime"><strong>Results published.</strong> Certificates are visible. Use the button below to award any missing placement XP. It never double-awards.</p>';
     } else {
       html += '<p class="muted">Check the top 3 in each division below. Until you publish, every student sees only a participation certificate, no one sees a gold, silver or bronze certificate, and no one is told they are in the top 3. Publish only after the contest has ended and every student has finished. Top-3 certificates also need grade proof: mark each top-3 student grade-verified below (proof = a teacher email, or a report card / school ID sent by the parent) before publishing, the publish step refuses until all top-3 students are verified.</p>';
     }
@@ -790,19 +793,19 @@ async function loadResults() {
         html += '<p class="muted">No prize-eligible submissions in this division yet.</p>';
         return;
       }
-      html += '<div class="table-scroll"><table><thead><tr><th>Place</th><th>Certificate</th><th>Name</th><th>Score</th><th>Submission time</th><th>Grade proof</th></tr></thead><tbody>'
+      html += '<div class="table-scroll"><table><thead><tr><th>Place</th><th>Certificate</th><th>Name</th><th>Score</th><th>Placement XP</th><th>Submission time</th><th>Grade proof</th></tr></thead><tbody>'
         + top3.map((r) => '<tr><td>' + esc(r.place) + '</td>'
           + '<td>' + esc(medal[r.place] || 'None') + '</td>'
           + '<td>' + esc(r.studentName || r.username || '') + '</td>'
           + '<td>' + esc(r.score != null ? formatPoints(r.score) : 'Not scored') + ' / ' + esc(r.total || 150) + '</td>'
+          + '<td>' + esc(r.placementXp || (r.place === 1 ? 150 : r.place === 2 ? 100 : 50)) + ' XP' + (r.placementXpAwarded ? ' awarded' : '') + '</td>'
           + '<td>' + esc(fmtMMSS(r.elapsedSeconds || 0)) + '</td>'
           + '<td>' + (r.gradeVerified ? '<span class="flag-ok">Grade verified</span>' + (r.proofNote ? ': ' + esc(r.proofNote) : '') : '<button type="button" class="btn dark small" data-verify-id="' + esc(r.signupId) + '">Mark grade-verified</button>') + (r.auditFlagged ? ' <span class="flag-noprizes">Audit flagged</span>' : '') + '</td></tr>').join('')
         + '</tbody></table></div>';
     });
     html += '<p class="muted small">Students whose flag was upheld, marked NO PRIZES in the Standings tab, can never receive a gold, silver or bronze certificate; they are not listed above.</p>';
-    if (!published) {
-      html += '<button type="button" class="btn" id="publish-results-btn">Publish results</button> <span class="muted small" id="publish-results-note"></span>';
-    }
+    html += '<button type="button" class="btn" id="publish-results-btn">' + (published ? 'Republish and award placement XP' : 'Publish results and award placement XP') + '</button> <span class="muted small" id="publish-results-note"></span>';
+    html += '<p class="muted small">Placement XP: 1st 150 XP, 2nd 100 XP, 3rd 50 XP per division. Republishing never double-awards.</p>';
     wrap.innerHTML = html;
     $$('[data-verify-id]', wrap).forEach((vBtn) => {
       vBtn.addEventListener('click', async () => {
@@ -830,7 +833,7 @@ async function loadResults() {
             ? top3.map((r) => (medal[r.place] || r.place) + ': ' + (r.studentName || r.username) + ' (' + formatPoints(r.score) + '/150)').join(', ')
             : 'no top 3 yet');
         }).join('\n');
-        if (!window.confirm('Publish the results for this contest?\n\n' + lines + '\n\nThe gold, silver and bronze certificates will appear on those students\u2019 results pages.')) return;
+        if (!window.confirm('Publish the results for this contest?\n\n' + lines + '\n\nCertificates will appear and placement XP (150/100/50) will be awarded once per student.')) return;
         btn.disabled = true;
         const note = $('#publish-results-note');
         try {
