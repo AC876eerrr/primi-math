@@ -57,7 +57,8 @@ function loadOrganizerAll() {
 /* ----- Organizer XP rewards (Dec 9, 2026) -----
    Students redeem by emailing help@primimath.com. The organizer looks
    the student up here, checks the spendable balance, and grants a
-   theme color (20 XP) or a free mock test (100 XP, deducted server-side)
+   theme color (15 XP), a free mock test (45 XP), or one drill pack
+   (75 XP, deducted server-side)
    or records a badge reward grant (0 XP). This panel is the only
    grant path; there is no student-facing redeem. */
 let xpRewardsStudent = null;
@@ -75,9 +76,11 @@ function xpRewardsKindChanged() {
   const k = kind ? kind.value : 'theme';
   const themeRow = $('#xp-rewards-theme-row');
   const mockRow = $('#xp-rewards-mock-row');
+  const drillRow = $('#xp-rewards-drill-row');
   const badgeRow = $('#xp-rewards-badge-row');
   if (themeRow) themeRow.classList.toggle('hidden', k !== 'theme');
   if (mockRow) mockRow.classList.toggle('hidden', k !== 'mock');
+  if (drillRow) drillRow.classList.toggle('hidden', k !== 'drill');
   if (badgeRow) badgeRow.classList.toggle('hidden', k !== 'badge');
 }
 
@@ -133,8 +136,11 @@ async function xpRewardsLookup() {
       value: t.id, label: t.name + (t.unlocked ? ' (already unlocked)' : ' (' + t.cost + ' XP)'), disabled: t.unlocked,
     })), 'Pick a theme color');
     xpRewardsFillSelect('#xp-rewards-mock', (data.mockTests || []).map((t) => ({
-      value: t.id, label: t.title + ' (100 XP)',
+      value: t.id, label: t.title + ' (45 XP)',
     })), 'Pick a mock test');
+    xpRewardsFillSelect('#xp-rewards-drill', (data.drillPacks || []).map((p) => ({
+      value: p.id, label: p.title + (p.owned ? ' (already owned)' : ' (75 XP)'), disabled: p.owned,
+    })), 'Pick a drill pack');
     xpRewardsFillSelect('#xp-rewards-badge', (data.badges || []).map((b) => ({
       value: b.id, label: b.name + ' (' + b.threshold + ' XP)' + (b.earned ? '' : ' (not earned yet)'), disabled: !b.earned,
     })), 'Pick a badge');
@@ -153,6 +159,7 @@ async function xpRewardsGrant() {
   const body = { username: xpRewardsStudent.username, kind, note: $('#xp-rewards-note') ? $('#xp-rewards-note').value.trim() : '' };
   if (kind === 'theme') body.themeId = $('#xp-rewards-theme') ? $('#xp-rewards-theme').value : '';
   if (kind === 'mock') body.mockTestId = $('#xp-rewards-mock') ? $('#xp-rewards-mock').value : '';
+  if (kind === 'drill') body.drillPackId = $('#xp-rewards-drill') ? $('#xp-rewards-drill').value : '';
   if (kind === 'badge') body.badgeId = $('#xp-rewards-badge') ? $('#xp-rewards-badge').value : '';
   if (msg) msg.textContent = '';
   if (btn) btn.disabled = true;
@@ -164,9 +171,11 @@ async function xpRewardsGrant() {
     }
     if (msg) {
       msg.textContent = kind === 'mock' && data.grantedMockTest
-        ? 'Granted: ' + data.grantedMockTest.title + ' for 100 XP. Spendable XP is now ' + data.spendableXp + '.'
-        : kind === 'theme'
-          ? 'Granted theme color for 20 XP. Spendable XP is now ' + data.spendableXp + '.'
+        ? 'Granted: ' + data.grantedMockTest.title + ' for 45 XP. Spendable XP is now ' + data.spendableXp + '.'
+        : kind === 'drill' && data.grantedDrillPack
+          ? 'Granted: ' + data.grantedDrillPack.title + ' for 75 XP. Spendable XP is now ' + data.spendableXp + '.'
+          : kind === 'theme'
+            ? 'Granted theme color for 15 XP. Spendable XP is now ' + data.spendableXp + '.'
           : 'Badge reward recorded. Spendable XP is unchanged at ' + data.spendableXp + '.';
     }
     const noteEl = $('#xp-rewards-note');

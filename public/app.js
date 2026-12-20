@@ -5372,8 +5372,9 @@ async function fillPortalPotw() {
 /* ----- XP profile, badges, themes and rewards (Dec 9, 2026) -----
    Lifetime XP is earned only by correct Problem of the Week answers
    (10 XP each). Badges are earned on lifetime XP, so spending XP
-   never loses one. A theme color costs 20 spendable XP; a free mock
-   test costs 100 spendable XP. There is NO self-serve redeem button
+   never loses one. A theme color costs 15 spendable XP; a free mock
+   test costs 45 spendable XP; one drill pack costs 75 spendable XP.
+   There is NO self-serve redeem button
    and no student redeem endpoint: to redeem, the student emails
    help@primimath.com, and the organizer grants the reward from the
    organizer panel. That instruction is in bold wherever a reward is
@@ -5439,12 +5440,19 @@ function renderXpProfile(data) {
       btn.disabled = false;
     }));
   }
+  const drillNote = $('#xp-drill-note');
+  if (drillNote) {
+    const grantedDrills = (data.grants || []).filter((g) => g.kind === 'drill');
+    drillNote.textContent = grantedDrills.length
+      ? 'You have redeemed ' + grantedDrills.length + ' drill pack' + (grantedDrills.length === 1 ? '' : 's') + ' with XP.'
+      : 'No drill pack redeemed yet. One individual drill pack costs 75 XP.';
+  }
   const mockNote = $('#xp-mock-note');
   if (mockNote) {
     const granted = (data.grants || []).filter((g) => g.kind === 'mock');
     mockNote.textContent = granted.length
       ? 'You have redeemed ' + granted.length + ' free mock test' + (granted.length === 1 ? '' : 's') + ' with XP. Each one lasts 1 month from the day it was granted.'
-      : 'No free mock test redeemed yet. One costs 100 XP and lasts 1 month from the day it is granted.';
+      : 'No free mock test redeemed yet. One costs 45 XP and lasts 1 month from the day it is granted.';
   }
 }
 
