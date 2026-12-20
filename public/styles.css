@@ -2337,6 +2337,15 @@ html:is([data-holiday="first-day-spring"],[data-holiday="easter"],[data-holiday=
 .puzzle-trilogy{--drill:#B7E33C;--drill2:#2563EB}
 .puzzle-trilogy-card{outline:2px solid color-mix(in srgb,var(--lime) 65%,transparent)}
 .puzzle-prep{margin:8px 0 2px;padding-left:18px;font-size:.9rem;line-height:1.35}
+.puzzle-why{margin:18px 0 20px;padding:18px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(135deg,var(--lime-soft),transparent 55%),var(--panel)}
+.puzzle-why h3{margin:0 0 12px;font-size:1.15rem;line-height:1.25;color:var(--text)}
+.puzzle-why-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.puzzle-why-list li{padding:13px 14px;border:1px solid var(--border);border-radius:15px;background:var(--panel-2);color:var(--muted);line-height:1.45}
+.puzzle-why-list li::before{content:"";display:block;width:26px;height:5px;margin-bottom:10px;border-radius:99px;background:var(--lime)}
+.puzzle-why-list li:nth-child(2)::before{background:var(--violet)}
+.puzzle-why-list li:nth-child(3)::before{background:var(--teal)}
+.puzzle-why-list strong{color:var(--text)}
+@media(max-width:760px){.puzzle-why{padding:15px}.puzzle-why-list{grid-template-columns:1fr}.puzzle-why-list li{padding:12px 13px}}
 
 /* Christmas side snow (Dec 20, 2026): light falling columns at the
    page edges only, fading out before the content. Pure CSS

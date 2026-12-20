@@ -4937,11 +4937,13 @@ async function main() {
         const base = { n: pz.n, title: pz.title, difficulty: pz.difficulty, maxStars: pz.maxStars };
         if (!owned && pz.n !== 1) return { ...base, locked: true };
         return { ...base, story: pz.story, mission: pz.mission, rules: pz.rules,
-          diagramUrl: '/api/puzzle-books/' + encodeURIComponent(book.id) + '/diagram/' + pz.n,
-          diagramAlt: pz.diagramAlt, example: pz.example, question: pz.question, hint: pz.hint };
+          ...(pz.diagramImage ? { diagramUrl: '/api/puzzle-books/' + encodeURIComponent(book.id) + '/diagram/' + pz.n,
+            diagramAlt: pz.diagramAlt } : {}),
+          example: pz.example, question: pz.question, hint: pz.hint };
       }) } });
   }));
-  // Original diagram crops from Anderson's source PDFs. All 120 PNGs
+  // Diagram crops from Anderson's source PDFs, with decorative art
+  // cropped out where only the words/data are useful. Kept PNGs
   // are base64-embedded in one private data file outside public/, so
   // deployment needs one data file instead of 120 image uploads. The
   // endpoint decodes and serves the exact original PNG bytes only for
@@ -4966,7 +4968,7 @@ async function main() {
     const n = Number(req.params.n);
     if (!owned && n !== 1) return fail(res, 403, 'Buy this interactive puzzle book to unlock all 20 puzzles.');
     const pz = book.puzzles.find((x) => x.n === n);
-    const entry = pz && readPuzzleDiagrams()[book.id]
+    const entry = pz && pz.diagramImage && readPuzzleDiagrams()[book.id]
       ? readPuzzleDiagrams()[book.id][String(n)]
       : null;
     if (!pz || !entry || typeof entry.base64 !== 'string') {
