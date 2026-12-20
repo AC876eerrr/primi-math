@@ -2033,3 +2033,140 @@ html[data-theme="light"] .snow-globe-caption{color:#33566E}
 .xp-cursor-trail-dot.trail-confetti{background:#F472B6;color:#F472B6;border-radius:2px}
 @keyframes xp-trail-fade{to{opacity:0;transform:translateY(14px) scale(.35) rotate(45deg)}}
 @media(prefers-reduced-motion:reduce){.xp-animated-username{animation:none}.xp-cursor-trail-dot{display:none}}
+
+/* Typing performance pass Dec 19, 2026: keep motion, cut paint cost. */
+.typed-wrap{contain:layout style;transform:translateZ(0)}
+.trick-demo-line{contain:layout style}
+.float-symbol{will-change:auto}
+.snow-globe-snow{will-change:auto;text-shadow:0 1px 2px rgba(20,70,110,.35)}
+.holiday-canvas{contain:strict}
+@media(max-width:900px),(pointer:coarse){
+  .topbar,.site-nav,.hero-chip{backdrop-filter:none;-webkit-backdrop-filter:none}
+  html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .trick-demo{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .podium-armed.podium-in .hero-prize-first{animation:none}
+  .holiday-scene-symbol{filter:none}
+  .enchant-art-item{filter:none}
+  .enchant-accessory,.enchant-prize-symbol{filter:none}
+  .holiday-light{box-shadow:0 0 6px var(--h-accent)}
+  html:is([data-holiday="christmas"],[data-holiday="winter-blend"],[data-holiday="first-day-winter"]) body .hero::before{filter:blur(10px);opacity:.42}
+}
+
+/* ===== Holiday art level-up Dec 19: SVG stage scenes, full hero
+   backgrounds for every holiday, clean aligned card caps.
+   Christmas quality bar, typing performance preserved: patterns
+   are static gradients, only transform/opacity animate. ===== */
+.holiday-enchant-stage{padding:0 0 12px;max-width:620px;background:linear-gradient(165deg,color-mix(in srgb,var(--h-accent) 20%,var(--panel)),var(--panel) 66%);border:2px solid color-mix(in srgb,var(--h-accent) 66%,transparent);box-shadow:0 20px 46px rgba(0,0,0,.3),0 0 34px color-mix(in srgb,var(--h-glow) 80%,transparent),inset 0 0 0 1px rgba(255,255,255,.08)}
+.holiday-enchant-stage::before{display:none}
+.enchant-scene{display:block;width:100%;height:auto;aspect-ratio:560/190}
+.enchant-label{display:inline-block;margin-top:10px;padding:5px 16px;border-radius:999px;background:color-mix(in srgb,var(--h-accent) 22%,var(--panel));border:1.5px solid color-mix(in srgb,var(--h-accent) 62%,transparent);font-size:.95rem;letter-spacing:.01em}
+html[data-theme="light"].holiday-on body .holiday-enchant-stage{background:linear-gradient(165deg,color-mix(in srgb,var(--h-accent) 14%,#fff),#fff 68%)}
+html[data-theme="light"] .enchant-label{background:color-mix(in srgb,var(--h-accent) 16%,#fff);color:#1B2433}
+.enchant-accessory-svg{display:block;width:1em;height:1em}
+.enchant-accessory{filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.enchant-prize-symbol .enchant-accessory-svg{width:30px;height:30px}
+.drill-art .enchant-accessory{width:26px;height:26px}
+.stat-card>.enchant-accessory{width:24px;height:24px}
+.enchant-prime .enchant-accessory{width:.42em;height:.42em}
+@keyframes enchantLeafFall{0%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(14px) rotate(16deg)}100%{transform:translateY(0) rotate(-10deg)}}
+.enchant-fall-leaf{animation:enchantLeafFall 4.6s ease-in-out infinite alternate}
+.enchant-fall-leaf.d2{animation-delay:-1.2s}.enchant-fall-leaf.d3{animation-delay:-2.1s}
+.enchant-fall-leaf.d4{animation-delay:-.7s}.enchant-fall-leaf.d5{animation-delay:-3s}
+@media(prefers-reduced-motion:reduce){.enchant-fall-leaf{animation:none!important}}
+
+/* Clean aligned card caps: one inset patterned strip, no blobs. */
+html.holiday-on:not([data-holiday="christmas"]):not([data-holiday="winter-blend"]) body :is(.count-box,.stat-card)::before{
+  left:16px;right:16px;top:-4px;height:7px;border-radius:999px;opacity:1;filter:none;
+  background:repeating-linear-gradient(90deg,var(--h-accent) 0 18px,var(--h-accent-2) 18px 36px,var(--h-accent-3) 36px 54px);
+  box-shadow:0 2px 6px rgba(0,0,0,.22)}
+
+/* Full hero backgrounds, bespoke per holiday family. */
+html.holiday-on body .hero{background:
+  radial-gradient(720px 340px at 50% -90px,var(--h-glow),transparent 70%),
+  radial-gradient(520px 300px at 6% 22%,color-mix(in srgb,var(--h-accent-2) 20%,transparent),transparent 70%),
+  radial-gradient(520px 300px at 94% 18%,color-mix(in srgb,var(--h-accent-3) 18%,transparent),transparent 70%),
+  linear-gradient(180deg,color-mix(in srgb,var(--h-accent) 9%,transparent),transparent 62%)}
+html:is([data-holiday="first-day-fall"],[data-holiday="thanksgiving"]) body .hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.85;
+  background:
+    radial-gradient(560px 280px at 88% 6%,rgba(255,159,67,.34),transparent 70%),
+    radial-gradient(480px 260px at 8% 30%,rgba(228,87,46,.26),transparent 70%),
+    radial-gradient(circle at 12% 18%,rgba(255,209,102,.5) 0 3px,transparent 4px),
+    radial-gradient(circle at 30% 8%,rgba(228,87,46,.55) 0 3.5px,transparent 4.5px),
+    radial-gradient(circle at 66% 14%,rgba(255,159,67,.5) 0 3px,transparent 4px),
+    radial-gradient(circle at 84% 42%,rgba(199,81,44,.5) 0 3.5px,transparent 4.5px),
+    radial-gradient(circle at 5% 62%,rgba(255,159,67,.45) 0 3px,transparent 4px),
+    radial-gradient(circle at 94% 74%,rgba(255,209,102,.45) 0 3px,transparent 4px),
+    linear-gradient(180deg,transparent 76%,rgba(122,62,20,.4))}
+html:is([data-holiday="valentines-day"],[data-holiday="mothers-day"]) body .hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.8;
+  background:
+    radial-gradient(520px 280px at 12% 10%,rgba(255,92,138,.3),transparent 70%),
+    radial-gradient(520px 280px at 88% 14%,rgba(255,179,199,.26),transparent 70%),
+    radial-gradient(circle at 16% 30%,rgba(255,143,171,.55) 0 3.5px,transparent 4.5px),
+    radial-gradient(circle at 82% 34%,rgba(255,92,138,.5) 0 3px,transparent 4px),
+    radial-gradient(circle at 8% 70%,rgba(255,209,102,.45) 0 3px,transparent 4px),
+    radial-gradient(circle at 92% 72%,rgba(255,179,199,.5) 0 3.5px,transparent 4.5px),
+    repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,92,138,.06) 46px 58px)}
+html:is([data-holiday="lunar-new-year"],[data-holiday="mid-autumn"]) body .hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.9;
+  background:
+    radial-gradient(150px 150px at 90% 12%,rgba(255,209,102,.4),transparent 70%),
+    radial-gradient(90px 120px at 7% 20%,rgba(230,59,59,.42),transparent 72%),
+    radial-gradient(70px 96px at 16% 34%,rgba(255,138,61,.36),transparent 72%),
+    radial-gradient(90px 120px at 93% 30%,rgba(230,59,59,.38),transparent 72%),
+    radial-gradient(circle at 34% 12%,rgba(255,233,168,.8) 0 2px,transparent 3px),
+    radial-gradient(circle at 62% 8%,rgba(255,233,168,.7) 0 1.8px,transparent 2.8px),
+    radial-gradient(circle at 76% 44%,rgba(255,209,102,.6) 0 2.4px,transparent 3.4px)}
+html:is([data-holiday="diwali"],[data-holiday="hanukkah"],[data-holiday="kwanzaa"],[data-holiday="juneteenth"]) body .hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.9;
+  background:
+    radial-gradient(600px 300px at 50% -70px,var(--h-glow),transparent 72%),
+    radial-gradient(circle at 10% 24%,rgba(255,209,102,.75) 0 2.6px,transparent 3.8px),
+    radial-gradient(circle at 24% 10%,rgba(255,233,168,.7) 0 2px,transparent 3px),
+    radial-gradient(circle at 78% 12%,rgba(255,209,102,.75) 0 2.6px,transparent 3.8px),
+    radial-gradient(circle at 90% 38%,rgba(255,233,168,.65) 0 2px,transparent 3px),
+    radial-gradient(circle at 6% 66%,rgba(255,159,104,.55) 0 2.6px,transparent 3.8px),
+    radial-gradient(circle at 94% 70%,rgba(255,159,104,.55) 0 2.6px,transparent 3.8px),
+    linear-gradient(180deg,transparent 80%,color-mix(in srgb,var(--h-accent) 16%,transparent))}
+html:is([data-holiday="first-day-winter"],[data-holiday="groundhog-day"]) body .hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.9;
+  background:
+    radial-gradient(640px 300px at 50% -80px,rgba(142,216,255,.34),transparent 72%),
+    radial-gradient(circle at 10% 18%,rgba(255,255,255,.85) 0 2.6px,transparent 3.8px),
+    radial-gradient(circle at 28% 8%,rgba(223,246,255,.8) 0 2px,transparent 3px),
+    radial-gradient(circle at 72% 12%,rgba(255,255,255,.85) 0 2.6px,transparent 3.8px),
+    radial-gradient(circle at 88% 34%,rgba(223,246,255,.75) 0 2px,transparent 3px),
+    radial-gradient(circle at 6% 58%,rgba(255,255,255,.7) 0 2.4px,transparent 3.6px),
+    radial-gradient(circle at 94% 66%,rgba(255,255,255,.7) 0 2.4px,transparent 3.6px),
+    linear-gradient(180deg,transparent 78%,rgba(191,227,245,.3))}
+html:is([data-holiday="halloween"]) body .hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:120px;pointer-events:none;z-index:0;opacity:.55;
+  background:radial-gradient(180px 60px at 12% 100%,rgba(36,16,61,.95),transparent 72%),radial-gradient(220px 70px at 52% 108%,rgba(36,16,61,.95),transparent 74%),radial-gradient(180px 60px at 88% 100%,rgba(36,16,61,.95),transparent 72%)}
+html:is([data-holiday="april-fools"],[data-holiday="cinco-de-mayo"]) body .hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.75;
+  background:
+    radial-gradient(circle at 12% 20%,rgba(255,92,138,.6) 0 3.4px,transparent 4.6px),
+    radial-gradient(circle at 30% 9%,rgba(255,209,102,.65) 0 3px,transparent 4.2px),
+    radial-gradient(circle at 70% 11%,rgba(53,224,176,.6) 0 3.4px,transparent 4.6px),
+    radial-gradient(circle at 88% 28%,rgba(179,136,255,.6) 0 3px,transparent 4.2px),
+    radial-gradient(circle at 6% 64%,rgba(77,227,255,.55) 0 3px,transparent 4.2px),
+    radial-gradient(circle at 94% 68%,rgba(255,209,102,.55) 0 3.4px,transparent 4.6px)}
+html:is([data-holiday="presidents-day"],[data-holiday="labor-day"],[data-holiday="fathers-day"]) body .hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.8;
+  background:
+    radial-gradient(540px 280px at 50% -80px,rgba(91,140,255,.32),transparent 72%),
+    radial-gradient(circle at 12% 22%,rgba(255,255,255,.8) 0 2.4px,transparent 3.6px),
+    radial-gradient(circle at 86% 18%,rgba(255,255,255,.8) 0 2.4px,transparent 3.6px),
+    repeating-linear-gradient(115deg,transparent 0 54px,rgba(255,107,107,.07) 54px 68px,transparent 68px 122px,rgba(91,140,255,.08) 122px 136px)}
+html:is([data-holiday="first-day-spring"],[data-holiday="easter"],[data-holiday="st-patricks-day"]) body .hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:110px;pointer-events:none;z-index:0;opacity:.5;
+  background:radial-gradient(200px 62px at 14% 104%,rgba(53,224,138,.5),transparent 74%),radial-gradient(240px 70px at 54% 110%,rgba(126,231,135,.45),transparent 76%),radial-gradient(200px 62px at 88% 104%,rgba(53,224,138,.5),transparent 74%)}
+@media(max-width:640px){
+  .holiday-enchant-stage{margin-left:0;margin-right:0;border-radius:20px}
+  .enchant-label{font-size:.9rem;padding:4px 13px}
+}
+
+/* Candle flames read at phone size. */
+.enchant-candle .enchant-flame{width:16px;height:24px;top:-25px}
+.enchant-candle.lit .enchant-flame{box-shadow:0 0 22px #FFD166,0 0 40px rgba(255,209,102,.6)}
+.enchant-menorah .enchant-art,.enchant-kinara .enchant-art{padding-top:26px}
