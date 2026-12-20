@@ -188,7 +188,7 @@
 
     <div class="tab-panel hidden" id="tab-rewards">
       <h2>XP rewards</h2>
-      <p class="muted">Students redeem XP rewards by emailing help@primimath.com. Look the student up here, check their spendable XP, then grant the reward. A theme color costs 100 XP. A free mock test costs 100 XP and lasts 1 month from the grant, same as a bought single test. A badge reward grant costs 0 XP, because badges are earned on lifetime XP and spending never takes one away. Every grant is recorded and shown below.</p>
+      <p class="muted">Students redeem XP rewards by emailing help@primimath.com. Look the student up here, check their spendable XP, then grant the reward. A theme color costs 15 XP. A free mock test costs 45 XP and lasts 1 month from the grant, same as a bought single test. One individual drill pack costs 75 XP; bundles cannot be redeemed with XP. A badge reward grant costs 0 XP, because badges are earned on lifetime XP and spending never takes one away. Every grant is recorded and shown below.</p>
       <div class="field">
         <label for="xp-rewards-username">Student username</label>
         <input type="text" id="xp-rewards-username" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Student username">
@@ -199,8 +199,9 @@
         <div class="field">
           <label for="xp-rewards-kind">Reward</label>
           <select id="xp-rewards-kind">
-            <option value="theme">Theme color (100 XP)</option>
-            <option value="mock">Free mock test (100 XP)</option>
+            <option value="theme">Theme color (15 XP)</option>
+            <option value="mock">Free mock test (45 XP)</option>
+            <option value="drill">Drill pack (75 XP)</option>
             <option value="badge">Badge reward (0 XP)</option>
           </select>
         </div>
@@ -211,6 +212,10 @@
         <div class="field hidden" id="xp-rewards-mock-row">
           <label for="xp-rewards-mock">Mock test</label>
           <select id="xp-rewards-mock"></select>
+        </div>
+        <div class="field hidden" id="xp-rewards-drill-row">
+          <label for="xp-rewards-drill">Drill pack</label>
+          <select id="xp-rewards-drill"></select>
         </div>
         <div class="field hidden" id="xp-rewards-badge-row">
           <label for="xp-rewards-badge">Badge</label>
