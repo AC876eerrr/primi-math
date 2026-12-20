@@ -113,6 +113,10 @@
   .cert--silver .cert-rule{background:#A8B0BC}
   .cert--gold{outline-color:#D4AF37;outline-width:2px}
   .cert--gold .cert-rule{background:#D4AF37}
+  .cert-frame-gold-foil{border-color:#D4AF37;outline-color:#D4AF37;outline-width:3px;box-shadow:0 0 0 8px #FFF3C4,0 24px 60px rgba(0,0,0,.5)}
+  .cert-frame-violet-foil{border-color:#5B4BB4;outline-color:#9B7BFF;outline-width:3px;box-shadow:0 0 0 8px #EDE9FE,0 24px 60px rgba(0,0,0,.5)}
+  .cert-frame-teal-foil{border-color:#0B6E7E;outline-color:#2DD4BF;outline-width:3px;box-shadow:0 0 0 8px #CCFBF1,0 24px 60px rgba(0,0,0,.5)}
+  .cert-frame-prime-confetti{border-color:#0D1524;outline-color:#C6F24E;outline-width:3px;box-shadow:0 0 0 8px #F472B6,0 0 0 14px #38BDF8,0 24px 60px rgba(0,0,0,.5)}
   .medal{
     width:68px;height:68px;border-radius:50%;margin:0 auto 18px;
     display:flex;align-items:center;justify-content:center;
@@ -301,7 +305,7 @@ function render(data) {
   const word = isTop3 ? placeWord(data.place) : null;
 
   const certEl = document.getElementById('cert');
-  certEl.className = 'cert cert--' + tierName;
+  certEl.className = 'cert cert--' + tierName + (data.certificateFrame ? ' cert-frame-' + data.certificateFrame : '');
   document.getElementById('medal-slot').innerHTML = tier.medal
     ? '<div class="medal ' + esc(tierName) + '">' + esc(tier.medal) + '</div>'
     : '';
@@ -323,7 +327,7 @@ function render(data) {
   const extra = document.getElementById('top3-extra');
   const flourish = document.getElementById('top3-flourish');
   if (isTop3) {
-    const placeXp = data.place === 1 ? 150 : data.place === 2 ? 100 : 50;
+    const placeXp = data.place === 1 ? 180 : data.place === 2 ? 120 : 60;
     extra.textContent = 'A top-three finish in the ' + divLabel + '. Placement prize: ' + placeXp + ' XP.';
     extra.classList.remove('hidden');
     flourish.classList.remove('hidden');
@@ -333,7 +337,9 @@ function render(data) {
   }
   document.getElementById('cert-date-text').textContent = fmtLong(data.contestDate);
   document.getElementById('cert-note').textContent =
-    'Everyone: certificate for every participant and 20 XP for registration. Keep this certificate safe, download or print it before the next contest, when the site rolls over to a new competition.'
+    ((Array.isArray(data.certificateCosmetics) && data.certificateCosmetics.length)
+      ? 'Profile flex: ' + data.certificateCosmetics.join(', ') + '. ' : '')
+    + 'Everyone: certificate for every participant and 20 XP for registration. Keep this certificate safe, download or print it before the next contest, when the site rolls over to a new competition.'
     + (isTop3 ? ' Your place is final once contest day ends.' : '');
   loadSignature();
 }

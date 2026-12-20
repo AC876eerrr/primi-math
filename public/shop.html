@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<script src="/theme-init.js?v=20261219-homefix2"></script>
+<script src="/theme-init.js?v=20261219-xpmystery1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Primi Math Shop</title>
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261219-homefix2">
+<link rel="stylesheet" href="/styles.css?v=20261219-xpmystery1">
 </head>
 <body data-page="shop">
 
@@ -98,14 +98,18 @@
         <div id="shop-grid"><p class="muted">Loading drill packs…</p></div>
         </div>
         <div class="shop-panel hidden" role="tabpanel" id="panel-xp-shop" aria-labelledby="tab-xp-shop"><div id="xp-shop">
-        <p class="sec-sub">Earn XP. Spend XP. Keep your badges.</p>
+        <p class="sec-sub">Earn XP. Spend XP. Keep your badges. Cosmetics and purchased XP never change contest score, placement, prizes, or badges.</p>
         <div class="portal-section-card" id="xp-shop-balance-card"><h3 class="mt">Your XP</h3><p class="muted" id="xp-shop-status">Sign in to see your XP balance, badges, and theme colors.</p><p id="xp-shop-auth-actions"><a class="btn" href="/portal.html">Sign in</a> <a class="btn ghost" href="/register.html">Register free</a></p></div>
-        <div id="xp-profile" class="hidden portal-section-card"><h3 class="mt">Balance and badges</h3><p class="muted small" id="xp-summary">Loading your XP&hellip;</p><div id="xp-awards-list"></div><div id="xp-badges"></div><h4 class="mt">Theme colors</h4><p class="muted small">Pick a color to preview it. Email <a href="mailto:help@primimath.com">help@primimath.com</a> to redeem one for 15 XP.</p><div id="xp-themes"></div><p class="muted small" id="xp-mock-note"></p><p class="muted small" id="xp-drill-note"></p></div>
+        <section class="portal-section-card" aria-labelledby="xp-buy-heading"><h3 class="mt" id="xp-buy-heading">Buy XP</h3><ul class="compact-list"><li>Sign in first so XP credits the right student.</li><li>A parent can pay at Stripe checkout. Receipt goes to the parent email.</li><li>Purchased XP buys themes, mocks, drills, and cosmetics only.</li><li>Never contest score, placement, prizes, or badges. Badges use earned XP only.</li></ul><div id="xp-buy-deals" class="xp-deal-grid"><p class="muted">Loading XP deals…</p></div><p class="muted small" id="xp-buy-msg" role="status"></p></section>
+        <section class="portal-section-card" aria-labelledby="xp-mystery-heading"><h3 class="mt" id="xp-mystery-heading">Mystery box</h3><ul class="compact-list"><li><strong>75 XP</strong> for one random cosmetic only.</li><li>Odds: Common 60%, Rare 25%, Epic 12%, Legendary 3%.</li><li>Duplicate cosmetic gives <strong>20 XP back</strong>.</li><li>Never contest score, placement, prizes, or badges.</li></ul><div id="xp-mystery"><p class="muted">Sign in to open a mystery box.</p></div><p class="muted small" id="xp-mystery-msg" role="status"></p></section>
+        <section class="portal-section-card" aria-labelledby="xp-cosmetics-heading"><h3 class="mt" id="xp-cosmetics-heading">Profile cosmetics and flex</h3><ul class="compact-list"><li>Username color: 30 XP. Avatar frame: 45 XP. Profile banner: 60 XP.</li><li>Certificate frame: 75 XP. Prime pet badge: 90 XP.</li><li>Pi Day badge: 31 XP, March 1 to March 31.</li><li>Christmas hat: 50 XP, December 1 to December 31.</li><li>New Year fireworks banner: 100 XP, December 31 to January 31.</li><li>Animated username: 120 XP. Cursor trail: 65 XP.</li><li>Supporters wall name: 200 XP. Birthday banner: 50 XP.</li><li>Vote next theme: 30 XP per vote.</li><li>Self-serve redeem. Equip or unequip anytime. No contest advantage.</li></ul><div id="xp-cosmetics"><p class="muted">Sign in to redeem and equip cosmetics.</p></div><p class="muted small" id="xp-cosmetics-msg" role="status"></p><div id="xp-theme-vote"></div><p class="muted small" id="xp-theme-vote-msg" role="status"></p></section>
+        <section class="portal-section-card" aria-labelledby="xp-supporters-heading"><h3 class="mt" id="xp-supporters-heading">Supporters wall</h3><p class="muted small">Students who redeemed and equipped the 200 XP supporters wall name. Username and grade only.</p><div id="xp-supporters-wall"><p class="muted">Loading supporters…</p></div></section>
+        <div id="xp-profile" class="hidden portal-section-card"><h3 class="mt">Balance and badges</h3><p class="muted small" id="xp-summary">Loading your XP&hellip;</p><div id="xp-awards-list"></div><div id="xp-badge-progress"></div><div id="xp-badges"></div><h4 class="mt">Theme colors</h4><p class="muted small">Pick a color to preview it. Email <a href="mailto:help@primimath.com">help@primimath.com</a> to redeem one for 15 XP.</p><div id="xp-themes"></div><p class="muted small" id="xp-mock-note"></p><p class="muted small" id="xp-drill-note"></p></div>
         <div class="compact-grid">
           <section class="portal-section-card" aria-labelledby="xp-earn-heading"><h3 class="mt" id="xp-earn-heading">Earn XP</h3><ul class="compact-list"><li><strong>+20 XP</strong> Register for a contest. Once per contest.</li><li><strong>+10 XP</strong> Correct <a href="/problem-of-the-week.html">Problem of the Week</a> answer.</li><li><strong>+5 XP</strong> Get 8 or more right in <a href="/trick-of-the-week.html">Trick of the Week</a>. Once a week.</li><li><strong>+180 XP</strong> 1st place in your division.</li><li><strong>+120 XP</strong> 2nd place in your division.</li><li><strong>+60 XP</strong> 3rd place in your division.</li></ul><p class="muted small">Placement XP is added when official results are published. Exact ties share the place and the XP.</p></section>
-          <section class="portal-section-card" aria-labelledby="xp-spend-heading"><h3 class="mt" id="xp-spend-heading">Spend XP</h3><ul class="compact-list"><li><strong>15 XP</strong> One theme color.</li><li><strong>60 XP</strong> One mock test. Access lasts 1 month from the grant.</li><li><strong>120 XP</strong> One individual drill pack. Bundles do not count.</li></ul><p class="muted small">Spending XP never takes away a badge. Badges use lifetime XP.</p></section>
+          <section class="portal-section-card" aria-labelledby="xp-spend-heading"><h3 class="mt" id="xp-spend-heading">Spend XP</h3><ul class="compact-list"><li><strong>15 XP</strong> One theme color.</li><li><strong>60 XP</strong> One mock test. Access lasts 1 month from the grant.</li><li><strong>120 XP</strong> One individual drill pack. Bundles do not count.</li><li><strong>31 to 200 XP</strong> Seasonal items and profile flex.</li><li><strong>75 XP</strong> Mystery box, random cosmetic only.</li><li><strong>30 XP</strong> Vote next theme.</li></ul><p class="muted small">Spending XP never takes away a badge. Badges use lifetime earned XP only, up to Prime Infinity at 10,000 XP.</p></section>
         </div>
-        <section class="portal-section-card" aria-labelledby="xp-redeem-heading"><h3 class="mt" id="xp-redeem-heading">Redeem XP</h3><ol class="compact-list"><li>Email <a href="mailto:help@primimath.com">help@primimath.com</a>.</li><li>Include your username and the reward you want.</li><li>The organizer checks your balance and grants the reward.</li><li>The XP comes off your spendable balance.</li></ol></section>
+        <section class="portal-section-card" aria-labelledby="xp-redeem-heading"><h3 class="mt" id="xp-redeem-heading">Redeem XP</h3><ol class="compact-list"><li>Email <a href="mailto:help@primimath.com">help@primimath.com</a>.</li><li>Include your username and the reward you want.</li><li>Cosmetics redeem instantly below. The organizer grants themes, mocks, and drills.</li><li>The XP comes off your spendable balance.</li></ol></section>
         <section class="portal-section-card"><h3 class="mt">Contest prizes</h3><ul class="prize-bullets"><li><strong>1st:</strong> $50 Amazon gift card, 180 XP, $25 AoPS coupon, 6-month Brilliant Premium, gold certificate.</li><li><strong>2nd:</strong> $30 Amazon gift card, 120 XP, silver certificate.</li><li><strong>3rd:</strong> $20 Amazon gift card, 60 XP, bronze certificate.</li><li><strong>Raffle:</strong> Answer at least 3 questions. One winner gets one drill pack.</li><li><strong>Everyone:</strong> Certificate for every participant and 20 XP for registration.</li></ul></section>
         </div></div>
 
@@ -124,6 +128,6 @@
     </div>
   </footer>
 
-<script src="/app.js?v=20261219-homefix2"></script>
+<script src="/app.js?v=20261219-xpmystery1"></script>
 </body>
 </html>

@@ -129,7 +129,7 @@ html[data-xp-theme="mint"]{--lime:#2DD4BF;--lime-dim:#5EEAD4;--lime-strong:#2DD4
 html[data-theme="light"][data-xp-theme="mint"]{--lime:#0D9488;--lime-dim:#0F766E;--lime-strong:#0F766E;--lime-hover:#0D9488;--lime-soft:rgba(13,148,136,.12);--lime-tint:#CCFBF1;--lime-tint-2:#F0FDFD;--lime-tint-text:#115E59;--lime-text:#0F766E;--btn-ink:#FFFFFF}
 
 /* ---------- XP badges and themes (Dec 9, 2026) ---------- */
-.xp-badge-grid,.xp-theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}
+.xp-badge-grid,.xp-theme-grid,.xp-deal-grid,.xp-cosmetic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}
 .xp-badge-card,.xp-theme-card{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);border-radius:12px;padding:12px}
 .xp-badge-card.locked{opacity:.65}
 .xp-badge-card.locked .xp-badge-art{filter:grayscale(1)}
@@ -1984,3 +1984,52 @@ html[data-theme="light"] .snow-globe-caption{color:#33566E}
 
 .hero-prize-bullets{text-align:left;max-width:640px;margin:10px auto}
 @media(max-width:640px){.shop-tabs{flex-wrap:wrap;border-radius:22px}.shop-tab{flex:1 1 30%;font-size:.95rem;padding:11px 6px}}
+
+/* Buy XP, cosmetics, badge progress, portal profile */
+.xp-deal-card,.xp-cosmetic-card{border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--panel-2)}
+.xp-deal-card strong,.xp-cosmetic-card strong{display:block;font-size:1.15rem}
+.xp-cosmetic-card.equipped{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime)}
+.xp-cosmetic-preview{height:54px;border-radius:10px;margin:10px 0;display:flex;align-items:center;justify-content:center;font-weight:800;color:#0D1524;background:linear-gradient(135deg,var(--cosmetic-color,#C6F24E),var(--panel));overflow:hidden;text-align:center;padding:6px}
+.xp-progress{height:12px;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--panel-2);margin:8px 0}
+.xp-progress span{display:block;height:100%;background:var(--lime)}
+.portal-profile-card{border:1px solid var(--border);border-radius:16px;overflow:hidden;margin:18px 0;background:var(--panel-2)}
+.portal-profile-banner{height:74px;background:linear-gradient(120deg,var(--lime),#38BDF8,#9B7BFF);position:relative}
+.portal-profile-banner[data-banner="prime-spiral"]{background:radial-gradient(circle at 20% 50%,#C6F24E 0 8px,transparent 9px),radial-gradient(circle at 45% 35%,#38BDF8 0 6px,transparent 7px),radial-gradient(circle at 70% 60%,#F472B6 0 7px,transparent 8px),linear-gradient(120deg,#0D1524,#123524)}
+.portal-profile-banner[data-banner="aurora"]{background:linear-gradient(120deg,#052E2B,#2DD4BF,#38BDF8,#9B7BFF)}
+.portal-profile-banner[data-banner="constellation"]{background:radial-gradient(circle at 15% 30%,#fff 0 2px,transparent 3px),radial-gradient(circle at 38% 65%,#fff 0 2px,transparent 3px),radial-gradient(circle at 62% 25%,#fff 0 2px,transparent 3px),radial-gradient(circle at 85% 55%,#fff 0 2px,transparent 3px),linear-gradient(120deg,#070B14,#1E2A5A)}
+.portal-profile-banner[data-banner="confetti-primes"]{background:repeating-linear-gradient(45deg,#F472B6 0 10px,#C6F24E 10px 20px,#38BDF8 20px 30px,#E8C468 30px 40px)}
+.portal-profile-body{display:flex;gap:16px;align-items:center;padding:16px;flex-wrap:wrap}
+.portal-profile-avatar{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Bricolage Grotesque","Archivo",sans-serif;font-size:2rem;font-weight:800;background:var(--panel);border:4px solid var(--border)}
+.portal-profile-avatar[data-frame="prime-ring"]{border-color:#C6F24E;box-shadow:0 0 0 4px rgba(198,242,78,.25)}
+.portal-profile-avatar[data-frame="gold-laurel"]{border-color:#E8C468;box-shadow:0 0 0 4px rgba(232,196,104,.3)}
+.portal-profile-avatar[data-frame="violet-orbit"]{border-color:#9B7BFF;box-shadow:0 0 0 4px rgba(155,123,255,.3)}
+.portal-profile-avatar[data-frame="coral-wave"]{border-color:#FB7185;box-shadow:0 0 0 4px rgba(251,113,133,.3)}
+.portal-profile-pet{display:inline-block;margin-left:8px;border:1px solid var(--lime);border-radius:999px;padding:2px 9px;font-weight:700}
+
+/* Mystery box, seasonal items, profile flex */
+.xp-cosmetic-card.rarity-common{border-color:#94A3B8}
+.xp-cosmetic-card.rarity-rare{border-color:#38BDF8;box-shadow:0 0 0 1px rgba(56,189,248,.35)}
+.xp-cosmetic-card.rarity-epic{border-color:#A78BFA;box-shadow:0 0 0 1px rgba(167,139,250,.45)}
+.xp-cosmetic-card.rarity-legendary{border-color:#FACC15;box-shadow:0 0 18px rgba(250,204,21,.35)}
+.xp-supporters-wall{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.xp-supporter-chip{border:1px solid #E8C468;border-radius:999px;padding:6px 12px;font-weight:800;background:rgba(232,196,104,.12)}
+.portal-profile-banner[data-banner="fireworks"]{background:radial-gradient(circle at 18% 35%,#FACC15 0 3px,transparent 4px),radial-gradient(circle at 42% 65%,#F472B6 0 3px,transparent 4px),radial-gradient(circle at 68% 30%,#38BDF8 0 3px,transparent 4px),radial-gradient(circle at 86% 60%,#C6F24E 0 3px,transparent 4px),linear-gradient(120deg,#070B14,#312E81)}
+.portal-profile-banner[data-banner="prime-dots"]{background:radial-gradient(circle at 20% 50%,#C6F24E 0 7px,transparent 8px),radial-gradient(circle at 50% 35%,#38BDF8 0 6px,transparent 7px),radial-gradient(circle at 80% 60%,#F472B6 0 7px,transparent 8px),linear-gradient(120deg,#0D1524,#123524)}
+.portal-profile-banner[data-banner="nebula"]{background:linear-gradient(120deg,#1E1B4B,#7C3AED,#EC4899)}
+.portal-profile-banner[data-banner="golden-spiral"]{background:radial-gradient(circle at 50% 50%,transparent 0 12px,rgba(245,158,11,.8) 13px 15px,transparent 16px 26px,rgba(245,158,11,.55) 27px 29px,transparent 30px),linear-gradient(120deg,#111827,#451A03)}
+.portal-profile-banner[data-banner="prime-infinity"]{background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.95) 0 4px,transparent 5px),linear-gradient(120deg,#020617,#713F12,#020617)}
+.portal-profile-banner[data-birthday]{display:flex;align-items:center;justify-content:center;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.portal-profile-avatar[data-frame="star-spark"]{border-color:#FDE68A;box-shadow:0 0 0 4px rgba(253,230,138,.3)}
+.portal-profile-avatar[data-frame="comet-ring"]{border-color:#38BDF8;box-shadow:0 0 0 4px rgba(56,189,248,.35),8px -6px 18px rgba(56,189,248,.45)}
+.portal-profile-avatar[data-frame="infinity-crown"]{border-color:#FACC15;box-shadow:0 0 0 4px rgba(250,204,21,.4),0 0 24px rgba(250,204,21,.55)}
+.xp-animated-username{background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:xp-username-shine 2.6s linear infinite}
+.xp-animated-username[data-animated="rainbow-primes"]{background-image:linear-gradient(90deg,#F472B6,#FACC15,#C6F24E,#38BDF8,#A78BFA,#F472B6)}
+.xp-animated-username[data-animated="gold-shimmer"]{background-image:linear-gradient(90deg,#92400E,#FACC15,#FFF7CC,#F59E0B,#92400E)}
+.xp-animated-username[data-animated="prime-pulse"]{background-image:linear-gradient(90deg,#65A30D,#C6F24E,#ECFCCB,#22C55E,#65A30D)}
+@keyframes xp-username-shine{to{background-position:220% center}}
+.xp-cursor-trail-dot{position:fixed;z-index:9999;pointer-events:none;width:10px;height:10px;margin:-5px;border-radius:50%;background:#C6F24E;box-shadow:0 0 12px currentColor;animation:xp-trail-fade .65s ease-out forwards;font-size:11px;font-weight:900;color:#C6F24E}
+.xp-cursor-trail-dot.trail-prime-sparkles{background:transparent}
+.xp-cursor-trail-dot.trail-comet,.xp-cursor-trail-dot.trail-rainbow-comet{background:#38BDF8;color:#38BDF8}
+.xp-cursor-trail-dot.trail-confetti{background:#F472B6;color:#F472B6;border-radius:2px}
+@keyframes xp-trail-fade{to{opacity:0;transform:translateY(14px) scale(.35) rotate(45deg)}}
+@media(prefers-reduced-motion:reduce){.xp-animated-username{animation:none}.xp-cursor-trail-dot{display:none}}

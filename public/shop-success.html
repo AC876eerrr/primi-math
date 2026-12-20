@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="/theme-init.js?v=20261219-homefix2"></script>
+<script src="/theme-init.js?v=20261219-xpmystery1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Primi Math Shop Purchase</title>
 <meta name="robots" content="noindex, nofollow">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261219-homefix2">
+<link rel="stylesheet" href="/styles.css?v=20261219-xpmystery1">
 </head>
 <body>
 <div class="org-login" style="max-width:560px">
@@ -34,6 +34,7 @@
 (function () {
   var params = new URLSearchParams(window.location.search);
   var productId = params.get('product') || '';
+  var sessionId = params.get('session_id') || '';
   var errorBox = document.getElementById('success-error');
   var text = document.getElementById('success-text');
   var title = document.getElementById('success-title');
@@ -59,6 +60,12 @@
   var POLL_MS = 3000;
   var tries = 0;
 
+  function showXpReady() {
+    title.textContent = 'XP added!';
+    text.textContent = 'Your purchased XP is in your spendable balance. It never changes contest score, placement, prizes, or badges.';
+    document.getElementById('success-downloads').innerHTML = '<a class="btn block mt" href="/shop.html#xp-shop">Open XP Shop</a>';
+    document.getElementById('success-actions').classList.remove('hidden');
+  }
   function showReady(files) {
     text.textContent = 'Your files are ready to download.';
     var box = document.getElementById('success-downloads');
@@ -75,13 +82,17 @@
 
   function showStillProcessing() {
     title.textContent = 'Still processing';
-    text.textContent = 'Your payment is still being confirmed, check My shop downloads in a few minutes, or email help@primimath.com with your receipt if it does not appear.';
+    text.textContent = productId.indexOf('xp-') === 0 ? 'Your payment is still being confirmed. Check your XP balance in a few minutes, or email help@primimath.com with your receipt.' : 'Your payment is still being confirmed, check My shop downloads in a few minutes, or email help@primimath.com with your receipt if it does not appear.';
     document.getElementById('success-actions').classList.remove('hidden');
   }
 
   function checkOnce() {
     tries++;
-    fetch('/api/shop/' + encodeURIComponent(productId) + '/confirm', { method: 'POST' })
+    var isXp = productId.indexOf('xp-') === 0;
+    fetch(isXp ? '/api/xp/deals/' + encodeURIComponent(productId) + '/confirm' : '/api/shop/' + encodeURIComponent(productId) + '/confirm', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ sessionId: sessionId })
+    })
       .then(function (res) { return res.json().then(function (data) { return { status: res.status, data: data }; }); })
       .then(function (r) {
         if (r.status === 401 || (r.data && r.data.error && /log in/i.test(r.data.error))) {
@@ -95,6 +106,7 @@
           showError((r.data && r.data.error) || 'Your purchase could not be confirmed. Please email help@primimath.com with your receipt.');
           return;
         }
+        if (r.data.credited) { showXpReady(); return; }
         if (r.data.owned) {
           showReady(r.data.files);
           return;
@@ -123,6 +135,6 @@
 })();
 </script>
 <footer style="text-align:center;padding:28px 20px 36px;font-size:.9rem;opacity:.75"><p><a href="/shop.html#xp-shop">XP Shop</a> &middot; <a href="/scoring.html">Scoring</a></p><p>© 2026 Primi Math™. All rights reserved.</p></footer>
-<script src="/app.js?v=20261219-homefix2"></script>
+<script src="/app.js?v=20261219-xpmystery1"></script>
 </body>
 </html>
