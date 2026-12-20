@@ -191,6 +191,75 @@ function moneyLabel(cents) {
   return '$' + (cents / 100).toFixed(2);
 }
 
+// ---------- Shop bundles (Dec 19, 2026) ----------
+// Anderson approved 4 main bundles, 4 subject Power bundles, Prime Infinity, plus 3 seasonal bundles. Dad
+// creates one Stripe Payment Link per bundle in
+// SHOP_PAYMENT_LINKS_JSON under these exact keys, each charging
+// exactly priceCents USD and returning to
+// /shop-success.html?product=<id>&session_id={CHECKOUT_SESSION_ID}.
+// Sign-in is required before buying so grants land on the right
+// student. Main bundles are one per student and seasonal bundles
+// are one per student per season, so duplicate-item XP refunds can
+// never be farmed by buying the same bundle again. Missing link or
+// out-of-season means Coming soon and no charge can happen.
+const SHOP_BUNDLES = [
+  { id: 'bundle-starter', name: 'Starter Bundle', priceCents: 999, season: '',
+    includes: ['2 mock tests in your division (1 month access)', '100 XP', '1 theme color'],
+    grants: { mocks: 2, xp: 100, theme: 1 } },
+  { id: 'bundle-practice', name: 'Practice Bundle', priceCents: 1999, season: '',
+    includes: ['5 mock tests in your division (1 month access)', '1 drill pack credit, your choice', '250 XP'],
+    grants: { mocks: 5, drillCredits: 1, xp: 250 } },
+  { id: 'bundle-champion', name: 'Champion Bundle', priceCents: 3499, season: '',
+    includes: ['All 10 mock tests in your division (6 months access)', '2 drill pack credits, your choice', '500 XP', '1 contest score report credit'],
+    grants: { mockDivisionBundle: 1, drillCredits: 2, xp: 500, reportCredits: 1 } },
+  { id: 'bundle-cosmetic', name: 'Cosmetic Bundle', priceCents: 1499, season: '',
+    includes: ['500 XP', '1 mystery box', 'Animated username', 'Cursor trail'],
+    grants: { xp: 500, mysteryBoxes: 1, cosmetics: ['animated-username:rainbow-primes', 'cursor-trail:prime-sparkles'] } },
+  { id: 'bundle-algebra', name: 'Algebra Power Bundle', priceCents: 1299, season: '',
+    includes: ['Algebra drill pack for your division (AMC 8 or AMC 10)', '3 mock tests in your division (1 month access)', '150 XP'],
+    grants: { mocks: 3, xp: 150, subjectDrill: 'algebra' } },
+  { id: 'bundle-geometry', name: 'Geometry Power Bundle', priceCents: 1299, season: '',
+    includes: ['Geometry drill pack for your division (AMC 8 or AMC 10)', '3 mock tests in your division (1 month access)', '150 XP'],
+    grants: { mocks: 3, xp: 150, subjectDrill: 'geometry' } },
+  { id: 'bundle-number-theory', name: 'Number Theory Power Bundle', priceCents: 1299, season: '',
+    includes: ['Number Theory drill pack for your division (AMC 8 or AMC 10)', '3 mock tests in your division (1 month access)', '150 XP'],
+    grants: { mocks: 3, xp: 150, subjectDrill: 'number-theory' } },
+  { id: 'bundle-counting', name: 'Counting Power Bundle', priceCents: 1299, season: '',
+    includes: ['Counting & Probability drill pack for your division (AMC 8 or AMC 10)', '3 mock tests in your division (1 month access)', '150 XP'],
+    grants: { mocks: 3, xp: 150, subjectDrill: 'counting-probability' } },
+  { id: 'bundle-prime-infinity', name: 'Prime Infinity Bundle', priceCents: 9999, season: '',
+    includes: ['All 10 mock tests in your chosen division (6 months access)', 'All 4 drill packs at your chosen level, AMC 8 or AMC 10', '2,500 XP', 'Cosmetics pack: username color, avatar frame, profile banner, certificate frame, prime pet, animated username, cursor trail', '5 mystery boxes'],
+    grants: { mockDivisionBundle: 1, drillLevelBundle: 1, xp: 2500, mysteryBoxes: 5,
+      cosmetics: ['username-color:ocean', 'avatar-frame:prime-ring', 'profile-banner:prime-spiral',
+        'certificate-frame:gold-foil', 'prime-pet:pet-2', 'animated-username:rainbow-primes',
+        'cursor-trail:prime-sparkles'] },
+    chooseDivision: true, chooseDrillLevel: true },
+  { id: 'bundle-christmas', name: 'Christmas Bundle', priceCents: 1299, season: 'christmas',
+    includes: ['Christmas hat', '250 XP', '1 mystery box'],
+    grants: { xp: 250, mysteryBoxes: 1, cosmetics: ['seasonal-hat:christmas-hat'] } },
+  { id: 'bundle-pi-day', name: 'Pi Day Bundle', priceCents: 999, season: 'pi-day',
+    includes: ['Pi Day badge', '250 XP', '1 printable puzzle pack credit'],
+    grants: { xp: 250, puzzleCredits: 1, cosmetics: ['seasonal-badge:pi-day'] } },
+  { id: 'bundle-new-year', name: 'New Year Bundle', priceCents: 1499, season: 'fireworks',
+    includes: ['New Year fireworks banner', '500 XP', '1 mystery box'],
+    grants: { xp: 500, mysteryBoxes: 1, cosmetics: ['profile-banner:fireworks'] } },
+];
+const PRINTABLE_PUZZLES = [
+  { q: 'I am a prime number. My digits add to 10 and I am less than 50. I am the largest such prime. What am I?', a: '47' },
+  { q: 'A square garden has side 9 meters. A path 1 meter wide goes around the outside. What is the area of the path?', a: '40 square meters' },
+  { q: 'How many two-digit numbers have digits that multiply to 12?', a: '4 (26, 34, 43, 62)' },
+  { q: 'A rope is cut into 5 equal pieces. Each piece is then cut in half. How many pieces are there now?', a: '10' },
+  { q: 'The sum of three consecutive even numbers is 72. What is the largest?', a: '26' },
+  { q: 'A clock shows 3:00. What is the smaller angle between the hands?', a: '90 degrees' },
+  { q: 'How many triangles are in a square cut by both diagonals?', a: '8' },
+  { q: 'A baker packs 7 muffins per box. She bakes 100 muffins. How many full boxes, and how many left over?', a: '14 full boxes, 2 left over' },
+  { q: 'What is the next number: 2, 3, 5, 7, 11, 13, ?', a: '17' },
+  { q: 'A rectangle is twice as long as it is wide. Its perimeter is 36. What is its area?', a: '72 square units' },
+];
+function findShopBundle(id) {
+  return SHOP_BUNDLES.find((b) => b.id === id) || null;
+}
+
 // ---------- shop product catalog ----------
 // data/shop-products.json is the shop catalog: 8 drill packs and 2
 // all-subject drill bundles for sale, plus retired earlier editions,
@@ -1215,6 +1284,55 @@ async function main() {
           }
           console.log(`STRIPE WEBHOOK: XP deal ${xpDeal.id} ${credited.inserted ? 'credited' : 'already credited'} for ${xpUser.username} (session ${session.id}).`);
           return res.json({ ok: true, received: true, xpCredited: credited.inserted });
+        }
+        const shopBundle = productId ? findShopBundle(productId) : null;
+        if (shopBundle) {
+          const bundlePaymentStatus = String(session.payment_status || '').trim();
+          if (!shopUsername || !session.id) {
+            console.error('STRIPE WEBHOOK: bundle checkout without username/session —', { sessionId: session.id || null });
+            return res.json({ ok: true, received: true, ignored: 'missing-reference' });
+          }
+          if (bundlePaymentStatus && !['paid', 'no_payment_required'].includes(bundlePaymentStatus)) {
+            return res.json({ ok: true, received: true, ignored: 'bundle-not-paid' });
+          }
+          if (Number(session.amount_total) !== shopBundle.priceCents
+            || String(session.currency || '').toLowerCase() !== 'usd') {
+            console.error('STRIPE WEBHOOK: bundle checkout amount mismatch —', {
+              bundle: shopBundle.id, amountTotal: session.amount_total || null,
+              currency: session.currency || null, expected: shopBundle.priceCents,
+            });
+            return res.json({ ok: true, received: true, ignored: 'bundle-amount-mismatch' });
+          }
+          const refParts = shopUsername.split('|');
+          const bundleUsername = refParts[0].trim();
+          const bundleOptions = {
+            division: (refParts[1] || '').trim(),
+            drillLevel: (refParts[2] || '').trim().replace('AMC8', 'AMC 8').replace('AMC10', 'AMC 10'),
+          };
+          if (shopBundle.chooseDivision
+            && (!['division-1', 'division-2'].includes(bundleOptions.division)
+              || !['AMC 8', 'AMC 10'].includes(bundleOptions.drillLevel))) {
+            console.error('STRIPE WEBHOOK: bundle checkout with invalid choices —', { bundle: shopBundle.id });
+            return res.json({ ok: true, received: true, ignored: 'bundle-invalid-choice' });
+          }
+          const bundleUser = await db.findUserByUsername(bundleUsername);
+          if (!bundleUser) {
+            console.error('STRIPE WEBHOOK: bundle checkout for unknown username —', shopUsername);
+            return res.json({ ok: true, received: true, ignored: 'unknown-user' });
+          }
+          const granted = await grantShopBundle(bundleUser, shopBundle, session.id, bundleOptions);
+          if (granted.inserted && bundleUser.parent_email) {
+            await email.sendMail({
+              to: bundleUser.parent_email,
+              ...email.bundlePurchaseEmail({
+                studentName: bundleUser.student_name, username: bundleUser.username,
+                bundleName: shopBundle.name, priceLabel: moneyLabel(shopBundle.priceCents),
+                includes: shopBundle.includes,
+              }),
+            });
+          }
+          console.log(`STRIPE WEBHOOK: bundle ${shopBundle.id} ${granted.inserted ? 'granted' : 'already granted'} for ${bundleUser.username} (session ${session.id}).`);
+          return res.json({ ok: true, received: true, bundleGranted: granted.inserted });
         }
         const product = productId ? findShopProduct(productId) : null;
         if (!shopUsername || !product) {
@@ -3729,6 +3847,317 @@ async function main() {
     })
   );
 
+  // ---------- Shop bundles (Dec 19, 2026) ----------
+  // Grant every item in a bundle exactly once per payment. Every
+  // sub-grant is idempotent on its own (mock rows, XP session keys,
+  // credit source+seq, mystery request id, cosmetic ownership), so
+  // a webhook retry re-runs safely and grants nothing twice. Main
+  // bundles are one per student, seasonal one per season.
+  function bundleSeasonKey(bundle) {
+    if (!bundle.season) return '';
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Chicago', year: 'numeric', month: 'numeric',
+    }).formatToParts(new Date());
+    const get = (t) => Number((parts.find((x) => x.type === t) || {}).value || 0);
+    const year = get('year'); const month = get('month');
+    // New Year season starts Dec 31: that purchase belongs to the
+    // coming year, matching the January purchases after it.
+    if (bundle.season === 'fireworks' && month === 12) return String(year + 1);
+    return String(year);
+  }
+  async function grantShopBundle(user, bundle, stripeSessionId, options) {
+    const username = user.username;
+    const seasonKey = bundleSeasonKey(bundle);
+    const row = await db.recordBundlePurchaseRow(username, bundle.id, seasonKey, stripeSessionId);
+    if (!row.inserted) {
+      const existing = await db.getBundlePurchaseBySession(stripeSessionId);
+      if (existing && existing.grantsJson) {
+        // Webhook retry after a completed grant: nothing twice.
+        try { return { inserted: false, summary: JSON.parse(existing.grantsJson) }; } catch (_) {}
+      }
+      if (existing && existing.username !== username) return { inserted: false, summary: {} };
+    }
+    const g = bundle.grants || {};
+    const opts = options || {};
+    const division = ['division-1', 'division-2'].includes(opts.division)
+      ? opts.division : (user.division || db.divisionForGrade(user.grade));
+    const version = db.getCurrentMockVersion();
+    const summary = { mocks: [], xp: 0, duplicateXp: 0, credits: {}, cosmetics: [], mystery: null, theme: null };
+    // Purchased XP (spendable only, never badges).
+    if (g.xp) {
+      await db.recordXpPurchase(user, bundle.id, g.xp, 'bundle:' + stripeSessionId);
+      summary.xp += g.xp;
+    }
+    // Mock tests: next unowned tests in the student's own division,
+    // 1 month access each like a single purchase. If fewer unowned
+    // tests remain than the bundle promises, the shortfall converts
+    // to 60 XP per missing test (the XP price of one mock).
+    if (g.mocks) {
+      const tests = (await db.getAllMockTests(version))
+        .filter((t) => t.division === division && !db.isSpecialMockId(t.id))
+        .sort((a, b) => (a.testNumber || 0) - (b.testNumber || 0));
+      const priorPurchases = await db.getMockPurchasesByUsername(username);
+      const priorBundleMocks = priorPurchases
+        .filter((x) => x.stripe_payment_link === 'bundle:' + bundle.id
+          && tests.some((t) => t.id === x.mock_test_id))
+        .map((x) => x.mock_test_id);
+      summary.mocks.push(...priorBundleMocks.slice(0, g.mocks));
+      let granted = Math.min(priorBundleMocks.length, g.mocks);
+      for (const t of tests) {
+        if (granted >= g.mocks) break;
+        if (await db.ownsMockTestVersion(username, t.id, version)) continue;
+        await db.recordMockPurchase(user.id, username, t.id, 'bundle:' + bundle.id, version);
+        summary.mocks.push(t.id);
+        granted += 1;
+      }
+      const shortfall = g.mocks - granted;
+      if (shortfall > 0) {
+        await db.recordXpPurchase(user, bundle.id + '-mock-shortfall', shortfall * XP_MOCK_COST,
+          'bundle-mock-shortfall:' + stripeSessionId);
+        summary.duplicateXp += shortfall * XP_MOCK_COST;
+      }
+    }
+    // Champion: all 10 division mocks, 6 months access, through the
+    // normal division bundle row. Already-owned access refreshes to
+    // today so the 6 months restart instead of being lost.
+    if (g.mockDivisionBundle) {
+      const bundleId = db.bundleIdForDivision(division);
+      if (bundleId) {
+        await db.recordBundlePurchase(user.id, username, bundleId, 'bundle:' + bundle.id, version);
+        await db.refreshMockPurchase(username, bundleId, version);
+        const tests = (await db.getAllMockTests(version))
+          .filter((t) => t.division === division && !db.isSpecialMockId(t.id));
+        for (const t of tests) {
+          await db.refreshMockPurchase(username, t.id, version);
+          summary.mocks.push(t.id);
+        }
+      }
+    }
+    // Subject Power drill: the subject pack matching the student's
+    // division level (Division 1 = AMC 8, Division 2 = AMC 10).
+    // Already owned becomes a banked drill credit of choice instead.
+    if (g.subjectDrill) {
+      const level = division === 'division-1' ? 'AMC 8' : 'AMC 10';
+      const product = readShopProducts().find((x) => x.category === 'drill' && !x.retired
+        && x.level === level && x.id.includes(g.subjectDrill));
+      if (product && !(await shopOwnedIdsForUser(username)).has(product.id)) {
+        await db.recordShopPurchase(user.id, username, product.id, 'bundle:' + bundle.id);
+        summary.drillPack = product.id;
+      } else {
+        await db.grantBundleCredit(username, 'drill', stripeSessionId, 90);
+        summary.credits.drill = (summary.credits.drill || 0) + 1;
+      }
+    }
+    // Prime Infinity: all 4 drill packs at the chosen level through
+    // the normal drill bundle row. Packs already owned convert to
+    // banked drill credits of choice, one per owned pack.
+    if (g.drillLevelBundle) {
+      const level = opts.drillLevel === 'AMC 10' ? 'AMC 10' : 'AMC 8';
+      const packs = readShopProducts().filter((x) => x.category === 'drill' && !x.retired && x.level === level);
+      const ownedBefore = await shopOwnedIdsForUser(username);
+      const bundleProduct = readShopProducts().find((x) => x.category === 'drill-bundle' && x.level === level);
+      if (bundleProduct) {
+        await db.recordShopBundlePurchase(user.id, username, bundleProduct.id,
+          packs.map((x) => x.id), 'bundle:' + bundle.id);
+      } else {
+        for (const pack of packs) await db.recordShopPurchase(user.id, username, pack.id, 'bundle:' + bundle.id);
+      }
+      summary.drillPacks = packs.map((x) => x.id);
+      let seq = 50;
+      for (const pack of packs) {
+        if (row.inserted && ownedBefore.has(pack.id)) {
+          seq += 1;
+          await db.grantBundleCredit(username, 'drill', stripeSessionId, seq);
+          summary.credits.drill = (summary.credits.drill || 0) + 1;
+        }
+      }
+    }
+    // Banked credits: drill choice, contest score report, printable
+    // puzzle pack. Redeemed later from the Shop Bundles tab.
+    for (const [kind, count] of [['drill', g.drillCredits], ['report', g.reportCredits], ['puzzle', g.puzzleCredits]]) {
+      for (let i = 1; i <= (count || 0); i++) {
+        await db.grantBundleCredit(username, kind, stripeSessionId, i);
+        summary.credits[kind] = (summary.credits[kind] || 0) + 1;
+      }
+    }
+    // Theme color: next unowned theme unlocks; all unlocked converts
+    // to 15 XP, the theme price.
+    if (g.theme && row.inserted) {
+      const profile = await db.getXpProfile(username);
+      const next = XP_THEMES.find((t) => t.id !== 'lime' && !profile.unlockedThemes.includes(t.id));
+      if (next) {
+        await db.unlockThemeForUser(username, next.id);
+        summary.theme = next.id;
+      } else {
+        await db.recordXpPurchase(user, bundle.id + '-theme-duplicate', XP_THEME_COST,
+          'bundle-theme-duplicate:' + stripeSessionId);
+        summary.duplicateXp += XP_THEME_COST;
+      }
+    }
+    // Cosmetics: grant free; already owned refunds the item XP cost
+    // as purchased XP, once per payment.
+    for (const itemId of g.cosmetics || []) {
+      const item = findXpCosmetic(itemId);
+      if (!item) continue;
+      const out = await db.redeemXpCosmetic(username, { ...item, cost: 0 }, 'bundle:' + bundle.id);
+      summary.cosmetics.push(itemId);
+      if (out.alreadyOwned) {
+        await db.recordXpPurchase(user, bundle.id + '-cosmetic-duplicate', item.cost,
+          'bundle-cosmetic-duplicate:' + stripeSessionId + ':' + itemId);
+        summary.duplicateXp += item.cost;
+      }
+    }
+    // Mystery box: opened immediately, same odds and duplicate
+    // 20 XP back. Request id is the payment session, so a retry
+    // returns the same box.
+    for (let i = 1; i <= (g.mysteryBoxes || 0); i++) {
+      const roll = crypto.randomInt(10000);
+      let rarity = 'legendary';
+      if (roll < 6000) rarity = 'common';
+      else if (roll < 8500) rarity = 'rare';
+      else if (roll < 9700) rarity = 'epic';
+      const pool = xpMysteryPool().filter((c) => c.rarity === rarity);
+      const item = pool[crypto.randomInt(pool.length)];
+      // Cost 0 here: the bundle price already paid for the box. A
+      // duplicate still gives 20 XP back as purchased XP.
+      const out = await db.openXpMysteryBox(username, item, rarity, 0, 0,
+        'bundle-' + stripeSessionId + '-' + i);
+      if (out.duplicate) {
+        await db.recordXpPurchase(user, bundle.id + '-mystery-duplicate', XP_MYSTERY_BOX.duplicateRefund,
+          'bundle-mystery-duplicate:' + stripeSessionId + ':' + i);
+        summary.duplicateXp += XP_MYSTERY_BOX.duplicateRefund;
+      }
+      summary.mystery = { itemId: out.itemId, rarity: out.rarity, duplicate: out.duplicate };
+    }
+    if (row.inserted) {
+      await db.recordXpGrant(username, 'bundle', bundle.id, 0,
+        'Bundle granted: ' + bundle.name + (summary.duplicateXp ? ', duplicate value ' + summary.duplicateXp + ' XP back' : ''));
+    }
+    await db.setBundleGrants(stripeSessionId, JSON.stringify(summary));
+    return { inserted: row.inserted, summary };
+  }
+  function bundleResponse(bundle, user, owned, credits) {
+    const links = readShopLinks();
+    const season = xpSeasonState(bundle.season);
+    return {
+      id: bundle.id, name: bundle.name, season: bundle.season,
+      seasonLabel: season.seasonLabel, available: season.available,
+      includes: bundle.includes,
+      priceCents: TEST_SITE_MODE ? 0 : bundle.priceCents,
+      priceLabel: TEST_SITE_MODE ? 'Free on test site' : moneyLabel(bundle.priceCents),
+      paymentReady: TEST_SITE_MODE || Boolean(links[bundle.id]),
+      owned: !!owned,
+      chooseDivision: !!bundle.chooseDivision,
+      chooseDrillLevel: !!bundle.chooseDrillLevel,
+    };
+  }
+  app.get(
+    '/api/bundles',
+    ah(async (req, res) => {
+      const user = await currentUser(req);
+      const purchases = user ? await db.getBundlePurchases(user.username) : [];
+      const credits = user ? await db.getBundleCredits(user.username) : [];
+      const ownedKeys = new Set(purchases.map((x) => x.bundleId + ':' + x.seasonKey));
+      res.json({
+        ok: true,
+        signedIn: !!user,
+        username: user ? user.username : null,
+        division: user ? (user.division || db.divisionForGrade(user.grade)) : null,
+        bundles: SHOP_BUNDLES.map((b) => bundleResponse(b, user,
+          ownedKeys.has(b.id + ':' + bundleSeasonKey(b)))),
+        credits: {
+          drill: credits.filter((c) => c.kind === 'drill' && c.status === 'available').length,
+          report: credits.filter((c) => c.kind === 'report' && c.status === 'available').length,
+          puzzle: credits.filter((c) => c.kind === 'puzzle' && c.status === 'available').length,
+        },
+        drillChoices: user ? readShopProducts()
+          .filter((x) => x.category === 'drill' && !x.retired)
+          .map((x) => ({ id: x.id, title: x.title, level: x.level })) : [],
+      });
+    })
+  );
+  app.post(
+    '/api/bundles/:id/buy',
+    requireLogin,
+    ah(async (req, res) => {
+      const bundle = findShopBundle(String(req.params.id || ''));
+      if (!bundle) return fail(res, 404, 'Bundle not found.');
+      const season = xpSeasonState(bundle.season);
+      if (!season.available) {
+        return fail(res, 400, 'Coming soon. ' + bundle.name + ' is available ' + season.seasonLabel + '.');
+      }
+      if (await db.hasBundlePurchaseRow(req.user.username, bundle.id, bundleSeasonKey(bundle))) {
+        return res.json({ ok: true, owned: true, bundleId: bundle.id });
+      }
+      const choiceDivision = String((req.body && req.body.division) || '').trim();
+      const choiceLevel = String((req.body && req.body.drillLevel) || '').trim();
+      if (bundle.chooseDivision && !['division-1', 'division-2'].includes(choiceDivision)) {
+        return fail(res, 400, 'Choose Division 1 or Division 2 for your mock tests first.');
+      }
+      if (bundle.chooseDrillLevel && !['AMC 8', 'AMC 10'].includes(choiceLevel)) {
+        return fail(res, 400, 'Choose AMC 8 or AMC 10 for your drill packs first.');
+      }
+      const bundleOptions = { division: choiceDivision, drillLevel: choiceLevel };
+      if (TEST_SITE_MODE) {
+        const sessionId = 'test-bundle-' + crypto.randomBytes(12).toString('hex');
+        const granted = await grantShopBundle(req.user, bundle, sessionId, bundleOptions);
+        return res.json({ ok: true, bundleId: bundle.id, granted: true, freeTestSite: true,
+          summary: granted.summary, profile: await xpProfileFor(req.user.username) });
+      }
+      const link = readShopLinks()[bundle.id];
+      if (!link) return fail(res, 503, 'Coming soon. This bundle is not open yet.');
+      // Choices ride in client_reference_id for the webhook:
+      // username|division-1|AMC8. Plain bundles carry username only.
+      const reference = bundle.chooseDivision
+        ? req.user.username + '|' + choiceDivision + '|' + choiceLevel.replace(' ', '')
+        : req.user.username;
+      res.json({ ok: true, bundleId: bundle.id, redirectUrl: paymentLinkForUser(link, reference) });
+    })
+  );
+  app.post(
+    '/api/bundles/:id/confirm',
+    requireLogin,
+    ah(async (req, res) => {
+      const bundle = findShopBundle(String(req.params.id || ''));
+      if (!bundle) return fail(res, 404, 'Bundle not found.');
+      const sessionId = String((req.body && req.body.sessionId) || req.query.session_id || '').trim();
+      const granted = sessionId
+        ? await db.hasBundlePurchaseSession(req.user.username, sessionId)
+        : await db.hasBundlePurchaseRow(req.user.username, bundle.id, bundleSeasonKey(bundle));
+      res.json({ ok: true, bundleId: bundle.id, granted,
+        profile: granted ? await xpProfileFor(req.user.username) : null });
+    })
+  );
+  // Redeem a banked drill credit for one individual pack of choice.
+  app.post(
+    '/api/bundles/credits/drill/redeem',
+    requireLogin,
+    ah(async (req, res) => {
+      const productId = String((req.body && req.body.productId) || '').trim();
+      const product = readShopProducts().find((x) => x.id === productId && x.category === 'drill' && !x.retired);
+      if (!product) return fail(res, 404, 'That drill pack does not exist in the current shop.');
+      if ((await shopOwnedIdsForUser(req.user.username)).has(productId)) {
+        return fail(res, 400, 'You already own that drill pack. Pick a different pack for your credit.');
+      }
+      const out = await db.redeemBundleCredit(req.user.username, 'drill', productId);
+      if (!out.ok) return fail(res, 400, 'You have no drill pack credit to redeem.');
+      await db.recordShopPurchase(req.user.id, req.user.username, productId, 'bundle-credit');
+      res.json({ ok: true, productId, title: product.title });
+    })
+  );
+  // Redeem a printable puzzle credit: returns a printable puzzle
+  // sheet (original practice puzzles, answers at the end for
+  // parents). Never future Problem of the Week puzzles.
+  app.post(
+    '/api/bundles/credits/puzzle/redeem',
+    requireLogin,
+    ah(async (req, res) => {
+      const out = await db.redeemBundleCredit(req.user.username, 'puzzle', 'printable-puzzle-pack');
+      if (!out.ok) return fail(res, 400, 'You have no printable puzzle credit to redeem.');
+      res.json({ ok: true, puzzles: PRINTABLE_PUZZLES });
+    })
+  );
+
   // Self-serve cosmetic redeem and equip. Server catalog decides
   // item and cost; ownership is idempotent in db.redeemXpCosmetic.
   app.post(
@@ -4298,8 +4727,10 @@ async function main() {
       reportKey,
       kind: 'contest',
       priceCents: TEST_SITE_MODE ? 0 : REPORT_PRICE_CENTS,
-      owned: TEST_SITE_MODE || await db.hasReportPurchase(user.username, reportKey),
-      paymentReady: TEST_SITE_MODE || Boolean(readReportLinks().report),
+      owned: TEST_SITE_MODE || await db.hasReportPurchase(user.username, reportKey)
+        || (await db.countAvailableBundleCredits(user.username, 'report')) > 0,
+      paymentReady: TEST_SITE_MODE || Boolean(readReportLinks().report)
+        || (await db.countAvailableBundleCredits(user.username, 'report')) > 0,
     };
   }
 
@@ -4440,6 +4871,13 @@ async function main() {
       if (await db.hasReportPurchase(req.user.username, reportKey)) {
         return res.json({ ok: true, owned: true, reportKey });
       }
+      // Champion Bundle score report credit: redeem it for this
+      // contest report instead of paying again.
+      if (parsed.kind === 'contest'
+        && (await db.redeemBundleCredit(req.user.username, 'report', reportKey)).ok) {
+        await db.recordReportPurchase(req.user.id, req.user.username, reportKey, 'bundle-credit');
+        return res.json({ ok: true, owned: true, reportKey, bundleCredit: true });
+      }
       const link = readReportLinks().report;
       if (!link) {
         return fail(res, 503, 'Payment setup is coming soon, score reports are not open yet. Check back shortly.');
@@ -4489,11 +4927,16 @@ async function main() {
       if (!parsed) return fail(res, 404, 'Score report not found.');
       let report = null;
       if (parsed.kind === 'contest') {
-        if (!TEST_SITE_MODE && !(await db.hasReportPurchase(req.user.username, reportKey))) {
-          return fail(res, 403, 'This score report has not been purchased yet.');
-        }
         const sess = await db.findSessionBySignup(req.user.id);
         if (!sess || !sess.submitted_at) return fail(res, 404, 'Score report not found.');
+        if (!TEST_SITE_MODE && !(await db.hasReportPurchase(req.user.username, reportKey))) {
+          // Bundle report credit covers the next contest report.
+          if ((await db.redeemBundleCredit(req.user.username, 'report', reportKey)).ok) {
+            await db.recordReportPurchase(req.user.id, req.user.username, reportKey, 'bundle-credit');
+          } else {
+            return fail(res, 403, 'This score report has not been purchased yet.');
+          }
+        }
         report = await buildContestReport(req.user, sess);
       } else {
         const sess = await db.findMockSessionById(parsed.attemptId);
