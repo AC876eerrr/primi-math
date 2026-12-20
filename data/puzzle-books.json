@@ -3,7 +3,7 @@
     {
       "id": "puzzle-carnival",
       "title": "Carnival of Puzzles",
-      "level": "Grades 3 to 5",
+      "level": "Grades 4 to 6",
       "book": 1,
       "theme": "carnival",
       "welcome": "Welcome, puzzler! The Primi Fun Fair is open! Every ride, game and booth hides a puzzle. Follow the rules carefully, watch out for sneaky tricks, and see how many prizes you can win. HOW EACH PUZZLE WORKS 1. Read the story and your mission. 2. Follow the rules one at a time. The picture and the example show you how. 3. Write one number in the answer box. Then check the answers and solutions at the back of the book. Tip: use scrap paper, draw on the pictures, and take your time. Every puzzle has exactly one correct answer, and each one was checked by computer. PUZZLES IN THIS BOOK 1 The Ferris Wheel 11 Token Trading Post 2 The Prize Counter 12 The Cotton Candy Line 3 Bumper Car Bonanza 13 The Carnival Map 4 Ring Toss Champion 14 The Mirror Maze Floor 5 The Funhouse Mirror 15 The Spinning Floor 6 Roller Coaster Hilltops 16 The Pie-Eating Contest 7 Hook-a-Duck 17 The Grand Parade 8 Balloon Pop Chain 18 The Twinkle Lights 9 The Haunted House Tour 19 The Magic Show Seats 10 Spin to Win 20 Madame Zara's Number Trick",
@@ -311,8 +311,8 @@
           "hint": "First step: A bulb flashes at second ? when its number divides ? evenly.",
           "difficulty": "Legendary",
           "maxStars": 6,
-          "diagramImage": "puzzle-carnival/18.png",
-          "diagramAlt": "Original diagram for Puzzle 18: The Twinkle Lights"
+          "diagramImage": null,
+          "diagramAlt": ""
         },
         {
           "n": 19,
@@ -336,7 +336,7 @@
           "title": "Madame Zara's Number Trick",
           "story": "\"I can read your mind!\" says Madame Zara. \"Do my five steps, and I will tell you your answer before you say it.\"",
           "mission": "Discover the number Madame Zara always predicts.",
-          "rules": "1. Follow the five steps in the picture exactly, in order. 2. Try it with several different starting numbers. 3. Madame Zara says everyone ends with the same number, no matter what number they start with. 1. Think of any number. 2. Double it. 3. Add 12. 4. Cut it in half. 5. Take away the number you first thought of.",
+          "rules": "1. Follow the five steps shown exactly, in order. 2. Try it with several different starting numbers. 3. Madame Zara says everyone ends with the same number, no matter what number they start with. 1. Think of any number. 2. Double it. 3. Add 12. 4. Cut it in half. 5. Take away the number you first thought of.",
           "example": "Start with 4. Double: 8. Add 12: 20. Half: 10. Take away 4: the result is 6.",
           "question": "What number does everyone end up with?",
           "answerText": "6",
@@ -353,7 +353,7 @@
     {
       "id": "puzzle-space-station",
       "title": "Space Station Puzzles",
-      "level": "Grades 3 to 5",
+      "level": "Grades 4 to 6",
       "book": 2,
       "theme": "space",
       "welcome": "Welcome, puzzler! Welcome aboard Space Station Primi! Rockets, robots, aliens and secret codes are waiting for you. Follow each mission's rules step by step, and watch out for tricky twists along the way. HOW EACH PUZZLE WORKS 1. Read the story and your mission. 2. Follow the rules one at a time. The picture and the example show you how. 3. Write one number in the answer box. Then check the answers and solutions at the back of the book. Tip: use scrap paper, draw on the pictures, and take your time. Every puzzle has exactly one correct answer, and each one was checked by computer. PUZZLES IN THIS BOOK 1 Countdown to Liftoff 11 The Space Zoo 2 The Alien Supply Crates 12 The Planet Parade 3 Moon Base Supply Drop 13 Comet Patterns 4 Asteroid Alley 14 Launch Window 5 The Rover's Battery 15 The Robot Dance-Off 6 The Airlock Code 16 The Meteor Shield 7 Weigh-In on Other Worlds 17 The Growing Alien Word 8 Message from Deep Space 18 The Hollow Square Fleet 9 Bouncy Planet Jumps 19 The Plus-Shaped Cargo 10 The Robot Arm Crate Tube 20 The Teleporter Loop",
@@ -372,8 +372,8 @@
           "hint": "First step: The full countdown has ? numbers: ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ?.",
           "difficulty": "Easy",
           "maxStars": 3,
-          "diagramImage": "puzzle-space-station/01.png",
-          "diagramAlt": "Original diagram for Puzzle 1: Countdown to Liftoff"
+          "diagramImage": null,
+          "diagramAlt": ""
         },
         {
           "n": 2,
@@ -457,8 +457,8 @@
           "hint": "First step: The sequence: ? ? ? ? ? ? ? ?.",
           "difficulty": "Medium",
           "maxStars": 4,
-          "diagramImage": "puzzle-space-station/06.png",
-          "diagramAlt": "Original diagram for Puzzle 6: The Airlock Code"
+          "diagramImage": null,
+          "diagramAlt": ""
         },
         {
           "n": 7,
@@ -508,8 +508,8 @@
           "hint": "First step: Jump heights: ? ? ? ? ? ? ? ? feet.",
           "difficulty": "Medium",
           "maxStars": 4,
-          "diagramImage": "puzzle-space-station/09.png",
-          "diagramAlt": "Original diagram for Puzzle 9: Bouncy Planet Jumps"
+          "diagramImage": null,
+          "diagramAlt": ""
         },
         {
           "n": 10,
@@ -703,7 +703,7 @@
     {
       "id": "puzzle-explorers-island",
       "title": "Explorer's Island Puzzles",
-      "level": "Grades 3 to 5",
+      "level": "Grades 4 to 6",
       "book": 3,
       "theme": "island",
       "welcome": "Welcome, puzzler! Pack your backpack, explorer! This island is full of turtles, parrots, volcanoes and buried treasure, and every one of them comes with a puzzle. Follow the rules carefully and you will find your way. HOW EACH PUZZLE WORKS 1. Read the story and your mission. 2. Follow the rules one at a time. The picture and the example show you how. 3. Write one number in the answer box. Then check the answers and solutions at the back of the book. Tip: use scrap paper, draw on the pictures, and take your time. Every puzzle has exactly one correct answer, and each one was checked by computer. PUZZLES IN THIS BOOK 1 The Growing Coral Reef 11 Sandcastle Towers 2 The Fish Parade 12 The Tide Chart 3 The Vine-Swinging Monkey 13 The Explorer's Backpack 4 Battle of the Pirate Bay 14 The Leaping Frog 5 Island Hopping 15 The Ant Tunnels 6 The Carved Rocks 16 The Volcano Erupts! 7 Banana Sharing Circle 17 The Treasure Map Scale 8 The Turtle Race 18 The Coconut Pyramid 9 The Broken Ruler 19 The Lighthouse Riddle 10 The Counting Parrot 20 Sharing the Treasure",
@@ -1053,7 +1053,7 @@
     {
       "id": "puzzle-detective-agency",
       "title": "Detective Agency Puzzles",
-      "level": "Grades 6 to 8",
+      "level": "Grades 7 to 8",
       "book": 1,
       "theme": "detective",
       "welcome": "Welcome, puzzler! Welcome to the Primi Detective Agency. Every case in this book is solved with logic and math, not luck. Read each case carefully, look for the key insight, and prove your answer before you write it down. HOW EACH PUZZLE WORKS 1. Read the story and your mission. 2. Follow the rules one at a time. The picture and the example show you how. 3. Write one number in the answer box. Then check the answers and solutions at the back of the book. Tip: use scrap paper, draw on the pictures, and take your time. Every puzzle has exactly one correct answer, and each one was checked by computer. PUZZLES IN THIS BOOK 1 The Safe Cracker 11 The Locked Drawer 2 Who Was in the Library? 12 The Shadow Measurement 3 The Minefield Map 13 The Trapdoor Dice 4 The Cross-Number Clue Sheet 14 Twenty Questions, or Fewer? 5 The Counterfeit Serials 15 The Messy Evidence Stack 6 The Number Square Code 16 The Police District Map 7 The Window Grid Clue 17 The Ransom Note 8 The Escalator Escape 18 The Detective's Rounds 9 The Lightest Bag 19 The Getaway Car 10 The Overnight Flight 20 The Smudged Case Number",
@@ -1140,8 +1140,8 @@
           "hint": "First step: Aha: a ?-digit palindrome looks like ABBA, so the first two digits decide everything.",
           "difficulty": "Medium",
           "maxStars": 4,
-          "diagramImage": "puzzle-detective-agency/05.png",
-          "diagramAlt": "Original diagram for Puzzle 5: The Counterfeit Serials"
+          "diagramImage": null,
+          "diagramAlt": ""
         },
         {
           "n": 6,
@@ -1208,8 +1208,8 @@
           "hint": "First step: Aha: each weighing has ? possible results (left lighter, right lighter, balance), so it can split the bags into ? groups: left, right and off the scale.",
           "difficulty": "Hard",
           "maxStars": 5,
-          "diagramImage": "puzzle-detective-agency/09.png",
-          "diagramAlt": "Original diagram for Puzzle 9: The Lightest Bag"
+          "diagramImage": null,
+          "diagramAlt": ""
         },
         {
           "n": 10,
@@ -1242,8 +1242,8 @@
           "hint": "First step: The first digit is double the last: (? ?), (? ?), (? ?) or (? ?).",
           "difficulty": "Hard",
           "maxStars": 5,
-          "diagramImage": "puzzle-detective-agency/11.png",
-          "diagramAlt": "Original diagram for Puzzle 11: The Locked Drawer"
+          "diagramImage": null,
+          "diagramAlt": ""
         },
         {
           "n": 12,
@@ -1293,8 +1293,8 @@
           "hint": "First step: Each question can at best cut the possibilities in half.",
           "difficulty": "Legendary",
           "maxStars": 6,
-          "diagramImage": "puzzle-detective-agency/14.png",
-          "diagramAlt": "Original diagram for Puzzle 14: Twenty Questions, or Fewer?"
+          "diagramImage": null,
+          "diagramAlt": ""
         },
         {
           "n": 15,
@@ -1378,8 +1378,8 @@
           "hint": "First step: Aha: watch the gap, not the cars.",
           "difficulty": "Legendary",
           "maxStars": 6,
-          "diagramImage": "puzzle-detective-agency/19.png",
-          "diagramAlt": "Original diagram for Puzzle 19: The Getaway Car"
+          "diagramImage": null,
+          "diagramAlt": ""
         },
         {
           "n": 20,
@@ -1403,7 +1403,7 @@
     {
       "id": "puzzle-dragon-kingdom",
       "title": "Dragon Kingdom Puzzles",
-      "level": "Grades 6 to 8",
+      "level": "Grades 7 to 8",
       "book": 2,
       "theme": "dragon",
       "welcome": "Welcome, puzzler! Welcome to the Dragon Kingdom, where knights count, wizards measure and dragons guard their treasure with riddles. Each quest has a clever shortcut waiting to be found. Look for it before you start calculating! HOW EACH PUZZLE WORKS 1. Read the story and your mission. 2. Follow the rules one at a time. The picture and the example show you how. 3. Write one number in the answer box. Then check the answers and solutions at the back of the book. Tip: use scrap paper, draw on the pictures, and take your time. Every puzzle has exactly one correct answer, and each one was checked by computer. PUZZLES IN THIS BOOK 1 The Dragon Egg Pyramid 11 The Taxicab Kingdom 2 The Secret Tunnels 12 The Seven-Sided Shield 3 The Cannonball Pyramid 13 The Staircase Tower 4 The Knight's Quest 14 The Folding Dragon Die 5 The Dragon's Gem Count 15 The Magic Egg Nest 6 The Royal Seesaw 16 The Dragon's Coin Rows 7 Tiling the Great Hall 17 The Dragon's Peg Game 8 The Cube Fortress 18 The Dragon Population 9 The Wizard's Potion 19 The Royal Banners 10 The Council of Three 20 The Dragon's Final Riddle",
@@ -1490,8 +1490,8 @@
           "hint": "First step: Divisors usually come in pairs (like ? and ? for ?), so an odd number of divisors means the number is a perfect square.",
           "difficulty": "Hard",
           "maxStars": 5,
-          "diagramImage": "puzzle-dragon-kingdom/05.png",
-          "diagramAlt": "Original diagram for Puzzle 5: The Dragon's Gem Count"
+          "diagramImage": null,
+          "diagramAlt": ""
         },
         {
           "n": 6,
@@ -1677,8 +1677,8 @@
           "hint": "First step: The ways are: ? + ? + ? + ? + ? + ? + ? + ? + ?; ? + ? + ? + ? + ? + ?; ? + ? + ? + ? + ?; ? + ? + ?; ? + ?.",
           "difficulty": "Legendary",
           "maxStars": 6,
-          "diagramImage": "puzzle-dragon-kingdom/16.png",
-          "diagramAlt": "Original diagram for Puzzle 16: The Dragon's Coin Rows"
+          "diagramImage": null,
+          "diagramAlt": ""
         },
         {
           "n": 17,
@@ -1753,7 +1753,7 @@
     {
       "id": "puzzle-inventors-lab",
       "title": "Inventor's Lab Puzzles",
-      "level": "Grades 6 to 8",
+      "level": "Grades 7 to 8",
       "book": 3,
       "theme": "inventor",
       "welcome": "Welcome, puzzler! Welcome to the Primi Inventor's Lab! Robots need programming, potions need mixing and the time machine needs exact dates. Every experiment rewards careful thinking. Find the clever idea, and the numbers will follow. HOW EACH PUZZLE WORKS 1. Read the story and your mission. 2. Follow the rules one at a time. The picture and the example show you how. 3. Write one number in the answer box. Then check the answers and solutions at the back of the book. Tip: use scrap paper, draw on the pictures, and take your time. Every puzzle has exactly one correct answer, and each one was checked by computer. PUZZLES IN THIS BOOK 1 The Robot's Slide Panel 11 The Fading Fuel 2 The Time Machine Calendar 12 The Battery Collector 3 The Double Discount 13 The Can Recycler 4 The Robot's Report Card 14 The Folding Box 5 The Robot Race 15 The Missing Part Number 6 The Fuel Mixer 16 The Rolling Coin Gear 7 The Rising Water Test 17 The Spinner Experiment 8 The Light Bulb Circuit 18 The Square Builder Robot 9 The Five-Finger Robot 19 The Mystery Cube Sculpture 10 The Demo Day Auditorium 20 The Time Machine Trip",
@@ -1789,8 +1789,8 @@
           "hint": "First step: Multiples of ? from ? to ?: (? − ?) ÷ ? + ? = ?.",
           "difficulty": "Hard",
           "maxStars": 5,
-          "diagramImage": "puzzle-inventors-lab/02.png",
-          "diagramAlt": "Original diagram for Puzzle 2: The Time Machine Calendar"
+          "diagramImage": null,
+          "diagramAlt": ""
         },
         {
           "n": 3,
@@ -1806,8 +1806,8 @@
           "hint": "First step: After ?% off: $? × ? = $?.",
           "difficulty": "Hard",
           "maxStars": 5,
-          "diagramImage": "puzzle-inventors-lab/03.png",
-          "diagramAlt": "Original diagram for Puzzle 3: The Double Discount"
+          "diagramImage": null,
+          "diagramAlt": ""
         },
         {
           "n": 4,
@@ -2095,8 +2095,8 @@
           "hint": "First step: That is ? full years, ? through ?.",
           "difficulty": "Legendary",
           "maxStars": 6,
-          "diagramImage": "puzzle-inventors-lab/20.png",
-          "diagramAlt": "Original diagram for Puzzle 20: The Time Machine Trip"
+          "diagramImage": null,
+          "diagramAlt": ""
         }
       ]
     }

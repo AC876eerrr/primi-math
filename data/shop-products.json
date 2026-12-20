@@ -258,10 +258,10 @@
     },
     {
       "id": "puzzle-grades-3-5-trilogy",
-      "title": "Grades 3 to 5 Puzzle Trilogy (Books 1 to 3)",
+      "title": "Grades 4 to 6 Puzzle Trilogy (Books 1 to 3)",
       "description": "All three books together: Carnival of Puzzles, Space Station Puzzles, Explorer's Island Puzzles. 60 original puzzles. Play interactively on this site: story map, hints, stars, and full solutions. No download. Save $9.98 versus buying separately.",
       "category": "puzzle-book-bundle",
-      "level": "Grades 3 to 5",
+      "level": "Grades 4 to 6",
       "priceCents": 3499,
       "bundleProductIds": [
         "puzzle-carnival",
@@ -288,10 +288,10 @@
     },
     {
       "id": "puzzle-carnival",
-      "title": "Carnival of Puzzles (Grades 3 to 5, Book 1)",
+      "title": "Carnival of Puzzles (Grades 4 to 6, Book 1)",
       "description": "Twenty brain-teasing rides at the Primi Fun Fair. 20 original puzzles with a story, a mission, and clear rules. Play interactively on this site: story map, hints, stars, and full solutions. No download.",
       "category": "puzzle-book",
-      "level": "Grades 3 to 5",
+      "level": "Grades 4 to 6",
       "priceCents": 1499,
       "files": [
         {
@@ -303,10 +303,10 @@
     },
     {
       "id": "puzzle-space-station",
-      "title": "Space Station Puzzles (Grades 3 to 5, Book 2)",
+      "title": "Space Station Puzzles (Grades 4 to 6, Book 2)",
       "description": "Twenty missions for young astronauts. 20 original puzzles with a story, a mission, and clear rules. Play interactively on this site: story map, hints, stars, and full solutions. No download.",
       "category": "puzzle-book",
-      "level": "Grades 3 to 5",
+      "level": "Grades 4 to 6",
       "priceCents": 1499,
       "files": [
         {
@@ -318,10 +318,10 @@
     },
     {
       "id": "puzzle-explorers-island",
-      "title": "Explorer's Island Puzzles (Grades 3 to 5, Book 3)",
+      "title": "Explorer's Island Puzzles (Grades 4 to 6, Book 3)",
       "description": "Twenty adventures on a mystery island. 20 original puzzles with a story, a mission, and clear rules. Play interactively on this site: story map, hints, stars, and full solutions. No download.",
       "category": "puzzle-book",
-      "level": "Grades 3 to 5",
+      "level": "Grades 4 to 6",
       "priceCents": 1499,
       "files": [
         {
@@ -333,10 +333,10 @@
     },
     {
       "id": "puzzle-grades-6-8-trilogy",
-      "title": "Grades 6 to 8 Puzzle Trilogy (Books 1 to 3)",
+      "title": "Grades 7 to 8 Puzzle Trilogy (Books 1 to 3)",
       "description": "All three books together: Detective Agency Puzzles, Dragon Kingdom Puzzles, Inventor's Lab Puzzles. 60 original puzzles. Play interactively on this site: story map, hints, stars, and full solutions. No download. Save $9.98 versus buying separately.",
       "category": "puzzle-book-bundle",
-      "level": "Grades 6 to 8",
+      "level": "Grades 7 to 8",
       "priceCents": 3499,
       "bundleProductIds": [
         "puzzle-detective-agency",
@@ -363,10 +363,10 @@
     },
     {
       "id": "puzzle-detective-agency",
-      "title": "Detective Agency Puzzles (Grades 6 to 8, Book 1)",
+      "title": "Detective Agency Puzzles (Grades 7 to 8, Book 1)",
       "description": "Twenty cases for sharp young minds. 20 original puzzles solved with logic and math, not luck. Play interactively on this site: story map, hints, stars, and full solutions. No download.",
       "category": "puzzle-book",
-      "level": "Grades 6 to 8",
+      "level": "Grades 7 to 8",
       "priceCents": 1499,
       "files": [
         {
@@ -378,10 +378,10 @@
     },
     {
       "id": "puzzle-dragon-kingdom",
-      "title": "Dragon Kingdom Puzzles (Grades 6 to 8, Book 2)",
+      "title": "Dragon Kingdom Puzzles (Grades 7 to 8, Book 2)",
       "description": "Twenty quests for brave mathematicians. 20 original puzzles, each with a clever shortcut. Play interactively on this site: story map, hints, stars, and full solutions. No download.",
       "category": "puzzle-book",
-      "level": "Grades 6 to 8",
+      "level": "Grades 7 to 8",
       "priceCents": 1499,
       "files": [
         {
@@ -393,10 +393,10 @@
     },
     {
       "id": "puzzle-inventors-lab",
-      "title": "Inventor's Lab Puzzles (Grades 6 to 8, Book 3)",
+      "title": "Inventor's Lab Puzzles (Grades 7 to 8, Book 3)",
       "description": "Twenty experiments with robots, gears and time machines. 20 original puzzles that reward careful thinking. Play interactively on this site: story map, hints, stars, and full solutions. No download.",
       "category": "puzzle-book",
-      "level": "Grades 6 to 8",
+      "level": "Grades 7 to 8",
       "priceCents": 1499,
       "files": [
         {
