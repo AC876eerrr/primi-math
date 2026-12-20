@@ -1114,7 +1114,7 @@ async function main() {
   // checkout completes. This is the normal place mock-test ownership
   // is granted. The one exception is the organizer XP grant
   // (POST /api/organizer/xp-grant), which grants one mock test
-  // after a student redeems 45 XP by email. The success page
+  // after a student redeems 60 XP by email. The success page
   // (mock-success.html) only CHECKS ownership; it never records a purchase.
   // Mounted BEFORE express.json(): Stripe's signature check needs the
   // raw request body, and a parsed JSON object would fail verification.
@@ -2572,7 +2572,7 @@ async function main() {
   // a purchase — ownership is granted by the Stripe webhook
   // (POST /api/stripe/webhook) after Stripe confirms the payment, or
   // by the organizer XP grant (POST /api/organizer/xp-grant) after a
-  // student redeems 45 XP by email.
+  // student redeems 60 XP by email.
   // (Before Dec 1, 2026 this endpoint recorded the purchase on the
   // return from Stripe, which let anyone claim every mock test free
   // without paying just by visiting the success page.)
@@ -3338,14 +3338,14 @@ async function main() {
   // xp_awards ledger with unique keys, so they can never double.
   // Badges are earned on LIFETIME XP (50/100/250/500), so spending
   // XP never loses a badge. A theme color costs 15 spendable XP; a
-  // mock test costs 45 spendable XP; one drill pack costs 75
+  // mock test costs 60 spendable XP; one drill pack costs 120
   // spendable XP. There is NO self-serve redeem: a student redeems
   // by emailing help@primimath.com, and only the organizer grants
   // the reward (POST /api/organizer/xp-grant below). The public
   // /xp-shop.html page explains earning, spending, and redemption.
-  const XP_MOCK_COST = 45;
+  const XP_MOCK_COST = 60;
   const XP_THEME_COST = 15;
-  const XP_DRILL_COST = 75;
+  const XP_DRILL_COST = 120;
   const XP_BADGES = [
     {
       id: 'rising-star', name: 'Rising Star', threshold: 50,
@@ -3473,8 +3473,8 @@ async function main() {
   // Organizer-only XP grant. This is the ONLY way a theme color, a
   // mock test, or a drill pack is unlocked with XP: the student
   // emails help@primimath.com to redeem, and the organizer grants it
-  // here. kind 'theme' costs 15 spendable XP; kind 'mock' costs 45
-  // spendable XP; kind 'drill' costs 75 spendable XP for one individual
+  // here. kind 'theme' costs 15 spendable XP; kind 'mock' costs 60
+  // spendable XP; kind 'drill' costs 120 spendable XP for one individual
   // drill pack, never a bundle; kind 'badge'
   // records a badge reward grant and costs 0 XP (badges are never lost
   // by spending).
@@ -3509,7 +3509,7 @@ async function main() {
         const test = tests.find((t) => t.id === mockTestId);
         if (!test) return fail(res, 400, 'That mock test does not exist in the current set.');
         if (await db.ownsMockTestVersion(username, mockTestId, version)) return fail(res, 400, 'This student already owns that mock test.');
-        if (profile.spendableXp < XP_MOCK_COST) return fail(res, 400, 'This student has only ' + profile.spendableXp + ' spendable XP. A mock test costs 45 XP.');
+        if (profile.spendableXp < XP_MOCK_COST) return fail(res, 400, 'This student has only ' + profile.spendableXp + ' spendable XP. A mock test costs ' + XP_MOCK_COST + ' XP.');
         if (!(await db.spendXp(username, XP_MOCK_COST))) return fail(res, 400, 'This student does not have enough spendable XP for a mock test.');
         // Same grant path as a paid purchase: a mock_purchases row, so
         // the test opens through the normal ownership and access path
@@ -3525,7 +3525,7 @@ async function main() {
         const product = readShopProducts().find((p) => p.id === drillPackId && p.category === 'drill' && !p.retired);
         if (!product) return fail(res, 400, 'That drill pack does not exist in the current shop. Bundles cannot be redeemed with XP.');
         if ((await shopOwnedIdsForUser(username)).has(drillPackId)) return fail(res, 400, 'This student already owns that drill pack.');
-        if (profile.spendableXp < XP_DRILL_COST) return fail(res, 400, 'This student has only ' + profile.spendableXp + ' spendable XP. One drill pack costs 75 XP.');
+        if (profile.spendableXp < XP_DRILL_COST) return fail(res, 400, 'This student has only ' + profile.spendableXp + ' spendable XP. One drill pack costs ' + XP_DRILL_COST + ' XP.');
         if (!(await db.spendXp(username, XP_DRILL_COST))) return fail(res, 400, 'This student does not have enough spendable XP for a drill pack.');
         await db.recordShopPurchase(user.id, username, drillPackId, 'xp-reward');
         await db.recordXpGrant(username, 'drill', drillPackId, XP_DRILL_COST, note);

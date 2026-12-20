@@ -60,8 +60,8 @@ const SCHEMA = [
   )`,
   // ---- XP reward grants (Dec 9, 2026) ----
   // One row per organizer grant: a theme color (costs 15 spendable XP),
-  // a mock test (costs 45 spendable XP), or one drill pack (costs
-  // 75 spendable XP, deducted from
+  // a mock test (costs 60 spendable XP), or one drill pack (costs
+  // 120 spendable XP, deducted from
   // users.xp_spent) or a badge reward (costs 0 XP; the note says what
   // was given). Students never grant themselves: redemption is by
   // help@primimath.com and only the organizer grants here. The table
