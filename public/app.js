@@ -3510,6 +3510,7 @@ function reportOfferHtml(offer) {
   }
   return '<div class="report-offer"><strong>Get your detailed score report: ' + (TEST_SITE ? 'Free on test site' : '$4.99') + '</strong>'
     + '<p>Topic-by-topic strengths and weak spots, what caused each miss, and a 2-week practice plan, built from your answers. One report covers this test only.</p>'
+    + '<p class="muted small"><strong>All sales are final. No refunds.</strong> <a href="/terms.html#refund-policy">Refund policy</a></p>'
     + '<button type="button" class="btn" data-report-buy="' + esc(offer.reportKey) + '">Get your detailed score report: $4.99</button>'
     + '<p class="report-note hidden"></p></div>';
 }
@@ -4902,11 +4903,12 @@ function initShopTabs() {
     });
     window.addEventListener('hashchange', () => {
       if (window.location.hash === '#drill-packs') showShopTab('drill-packs');
+      else if (window.location.hash === '#bundles') showShopTab('bundles');
       else if (window.location.hash === '#xp-shop') showShopTab('xp-shop');
       else if (window.location.hash === '#mock-tests') showShopTab('mock-tests');
     });
   }
-  const start = window.location.hash === '#drill-packs' ? 'drill-packs' : (window.location.hash === '#xp-shop' ? 'xp-shop' : 'mock-tests');
+  const start = window.location.hash === '#drill-packs' ? 'drill-packs' : (window.location.hash === '#bundles' ? 'bundles' : (window.location.hash === '#xp-shop' ? 'xp-shop' : 'mock-tests'));
   showShopTab(start);
   applyMockDivisionFilter();
 }
@@ -5630,6 +5632,87 @@ async function loadXpDeals() {
   }
 }
 
+async function loadBundles() {
+  const host = $('#bundle-grid');
+  if (!host) return;
+  try {
+    const { data } = await api('/api/bundles');
+    if (!data || !data.ok) throw new Error('bundles');
+    const msg = $('#bundle-msg');
+    host.innerHTML = (data.bundles || []).map((b) => {
+      let label;
+      if (!data.signedIn) label = 'Sign in to buy';
+      else if (b.owned) label = 'You own this bundle';
+      else if (!b.available) label = 'Coming soon · ' + b.seasonLabel;
+      else if (!b.paymentReady) label = 'Coming soon';
+      else label = 'Buy bundle';
+      const disabled = b.owned || !b.available || !b.paymentReady;
+      return '<article class="xp-deal-card"><strong>' + esc(b.name) + '</strong>'
+        + '<div class="muted">' + esc(b.priceLabel) + (b.seasonLabel ? ' · ' + esc(b.seasonLabel) : '') + '</div>'
+        + '<ul class="compact-list">' + (b.includes || []).map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>'
+        + (b.chooseDivision ? '<label>Mock division <select data-bundle-division="' + esc(b.id) + '"><option value="division-1">Division 1, Grades 4 to 6</option><option value="division-2">Division 2, Grades 7 to 8</option></select></label>' : '')
+        + (b.chooseDrillLevel ? '<label>Drill level <select data-bundle-level="' + esc(b.id) + '"><option value="AMC 8">AMC 8</option><option value="AMC 10">AMC 10</option></select></label>' : '')
+        + '<button type="button" class="btn small mt" data-bundle-buy="' + esc(b.id) + '"' + (disabled && data.signedIn ? ' disabled' : '') + '>' + esc(label) + '</button></article>';
+    }).join('');
+    $$('[data-bundle-buy]', host).forEach((btn) => btn.addEventListener('click', async () => {
+      if (!state.portalStudent) { window.location.href = '/portal.html'; return; }
+      btn.disabled = true;
+      const divSel = host.querySelector('[data-bundle-division="' + btn.dataset.bundleBuy + '"]');
+      const lvlSel = host.querySelector('[data-bundle-level="' + btn.dataset.bundleBuy + '"]');
+      const { data: out } = await api('/api/bundles/' + encodeURIComponent(btn.dataset.bundleBuy) + '/buy', { method: 'POST', body: JSON.stringify({ division: divSel ? divSel.value : '', drillLevel: lvlSel ? lvlSel.value : '' }) });
+      if (out && out.ok && out.redirectUrl) { window.location.href = out.redirectUrl; return; }
+      if (out && out.ok && out.granted) { if (msg) msg.textContent = 'Bundle added on the test site.'; loadBundles(); if (out.profile) renderXpProfile(out.profile); }
+      else if (out && out.ok && out.owned) { if (msg) msg.textContent = 'You already own this bundle.'; }
+      else if (msg) msg.textContent = (out && out.error) || 'Coming soon.';
+      btn.disabled = false;
+    }));
+    const credits = data.credits || {};
+    const box = $('#bundle-credits');
+    if (box && data.signedIn && (credits.drill || credits.report || credits.puzzle)) {
+      box.classList.remove('hidden');
+      let html = '<h3 class="mt">Your bundle credits</h3><ul class="compact-list">';
+      if (credits.drill) html += '<li><strong>' + credits.drill + ' drill pack credit' + (credits.drill === 1 ? '' : 's') + '</strong>: pick any individual pack below.</li>';
+      if (credits.report) html += '<li><strong>' + credits.report + ' contest score report credit</strong>: it covers your next contest report automatically.</li>';
+      if (credits.puzzle) html += '<li><strong>' + credits.puzzle + ' printable puzzle pack credit</strong>: redeem it for a printable sheet.</li>';
+      html += '</ul>';
+      if (credits.drill) {
+        html += '<label>Drill pack <select id="bundle-drill-choice">'
+          + (data.drillChoices || []).map((d) => '<option value="' + esc(d.id) + '">' + esc(d.title) + '</option>').join('')
+          + '</select></label> <button type="button" class="btn small" id="bundle-drill-redeem">Use drill credit</button>';
+      }
+      if (credits.puzzle) html += ' <button type="button" class="btn small" id="bundle-puzzle-redeem">Use puzzle credit</button>';
+      box.innerHTML = html;
+      const drillBtn = $('#bundle-drill-redeem', box);
+      if (drillBtn) drillBtn.addEventListener('click', async () => {
+        drillBtn.disabled = true;
+        const choice = $('#bundle-drill-choice', box);
+        const { data: out } = await api('/api/bundles/credits/drill/redeem', { method: 'POST', body: JSON.stringify({ productId: choice ? choice.value : '' }) });
+        if (msg) msg.textContent = out && out.ok ? ('Drill pack added: ' + out.title + '. Download it from the portal.') : ((out && out.error) || 'Could not redeem that credit.');
+        loadBundles(); loadShop();
+      });
+      const puzzleBtn = $('#bundle-puzzle-redeem', box);
+      if (puzzleBtn) puzzleBtn.addEventListener('click', async () => {
+        puzzleBtn.disabled = true;
+        const { data: out } = await api('/api/bundles/credits/puzzle/redeem', { method: 'POST', body: JSON.stringify({}) });
+        const sheet = $('#bundle-puzzle-sheet');
+        if (out && out.ok && sheet) {
+          sheet.classList.remove('hidden');
+          sheet.innerHTML = '<section class="portal-section-card"><h3 class="mt">Printable puzzle pack</h3>'
+            + '<p class="muted small">Print this page. Answers are at the end for parents.</p><ol>'
+            + (out.puzzles || []).map((x) => '<li>' + esc(x.q) + '</li>').join('') + '</ol>'
+            + '<h4 class="mt">Answers</h4><ol>' + (out.puzzles || []).map((x) => '<li>' + esc(x.a) + '</li>').join('') + '</ol>'
+            + '<button type="button" class="btn small" onclick="window.print()">Print</button></section>';
+          if (msg) msg.textContent = 'Printable puzzle pack ready below.';
+        } else if (msg) msg.textContent = (out && out.error) || 'Could not redeem that credit.';
+        loadBundles();
+      });
+    } else if (box) box.classList.add('hidden');
+  } catch (e) {
+    host.innerHTML = '<p class="muted">Bundles could not load. Please refresh.</p>';
+  }
+}
+
+
 function renderXpProfile(data) {
   const summary = $('#xp-summary');
   if (summary) {
@@ -5701,6 +5784,7 @@ function renderXpProfile(data) {
 
 async function loadXpProfile() {
   loadXpDeals();
+  loadBundles();
   loadSupportersWall();
   const host = $('#xp-profile') || $('#portal-profile-card');
   /* No profile section on this page: still apply the signed-in
@@ -5765,12 +5849,13 @@ document.addEventListener('DOMContentLoaded', initPotw);
   }
   function countUp(el, target, prefix) {
     if (reduced) { el.textContent = prefix + target; return; }
-    var start = null;
+    var start = null, lastValue = null;
     function frame(ts) {
       if (!start) start = ts;
       var t = Math.min(1, (ts - start) / 900);
       var eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = prefix + Math.round(target * eased);
+      var value = prefix + Math.round(target * eased);
+      if (value !== lastValue) { lastValue = value; el.textContent = value; }
       if (t < 1) requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
@@ -5794,23 +5879,28 @@ document.addEventListener('DOMContentLoaded', initPotw);
     if (typed && !reduced) {
       typed.dataset.typingStarted = '1';
       var phrases = ['Free math contests for grades 4 to 8', '15 problems. 30 minutes. Pure speed.', 'New trick every Saturday', 'Problem of the Week every Monday'];
-      var pi = 0, ci = phrases[0].length, deleting = false, timer = null;
-      function tick() {
-        if (document.hidden) { timer = setTimeout(tick, 600); return; }
+      var pi = 0, ci = phrases[0].length, deleting = false;
+      var typedVisible = true, typedRaf = 0, nextTypedAt = performance.now() + 900, lastTypedText = typed.textContent;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) { typedVisible = entries[0].isIntersecting; }).observe(typed);
+      }
+      function typedFrame(now) {
+        typedRaf = requestAnimationFrame(typedFrame);
+        if (document.hidden || !typedVisible || now < nextTypedAt) return;
         var phrase = phrases[pi];
         if (!deleting) {
           ci++;
-          typed.textContent = phrase.slice(0, ci);
-          if (ci >= phrase.length) { deleting = true; timer = setTimeout(tick, 1600); return; }
-          timer = setTimeout(tick, 45);
+          if (ci >= phrase.length) { deleting = true; nextTypedAt = now + 1600; }
+          else nextTypedAt = now + 52;
         } else {
           ci--;
-          typed.textContent = phrase.slice(0, ci);
-          if (ci <= 0) { deleting = false; pi = (pi + 1) % phrases.length; timer = setTimeout(tick, 350); return; }
-          timer = setTimeout(tick, 22);
+          if (ci <= 0) { deleting = false; pi = (pi + 1) % phrases.length; phrase = phrases[pi]; nextTypedAt = now + 350; }
+          else nextTypedAt = now + 28;
         }
+        var nextText = phrase.slice(0, ci);
+        if (nextText !== lastTypedText) { lastTypedText = nextText; typed.textContent = nextText; }
       }
-      timer = setTimeout(function () { deleting = true; tick(); }, 900);
+      typedRaf = requestAnimationFrame(typedFrame);
     }
 
     safe(function () {
@@ -5821,7 +5911,7 @@ document.addEventListener('DOMContentLoaded', initPotw);
     if (hero && !reduced && !calm && window.innerWidth >= 1200) {
       var symbols = ['2', '3', '5', '7', '11', '13', '17', '19', '23', '29', '31', '37', '41', '43'];
       var colors = ['var(--subject-algebra)', 'var(--subject-geometry)', 'var(--subject-number-theory)', 'var(--subject-counting)', 'var(--division-1)'];
-      var cap = 12;
+      var cap = 8;
       var layer = document.createElement('div');
       layer.className = 'float-layer';
       layer.setAttribute('aria-hidden', 'true');
@@ -5932,8 +6022,9 @@ document.addEventListener('DOMContentLoaded', initPotw);
       var result = demo.querySelector('.trick-demo-result');
       var answer = document.getElementById('trick-demo-answer');
       var tFill = document.getElementById('trick-xp-fill');
-      var timers = [];
+      var timers = [], demoRun = 0;
       function playDemo(explicit) {
+        var run = ++demoRun;
         demo.dataset.played = explicit ? 'replay' : 'auto';
         timers.forEach(clearTimeout); timers = [];
         steps.forEach(function (s) { s.classList.remove('shown'); });
@@ -5947,24 +6038,29 @@ document.addEventListener('DOMContentLoaded', initPotw);
           if (tFill) tFill.classList.add('filled');
           return;
         }
-        var full = '34 × 36', i = 0;
+        var full = '34 × 36', i = 0, nextAt = performance.now();
         dTyped.textContent = '';
-        function typeStep() {
+        function typeStep(now) {
+          if (run !== demoRun) return;
+          if (document.hidden) { requestAnimationFrame(typeStep); return; }
+          if (now < nextAt) { requestAnimationFrame(typeStep); return; }
           i++;
           dTyped.textContent = full.slice(0, i);
-          if (i < full.length) timers.push(setTimeout(typeStep, 110));
+          nextAt = now + 110;
+          if (i < full.length) requestAnimationFrame(typeStep);
           else {
             steps.forEach(function (s, idx) {
-              timers.push(setTimeout(function () { s.classList.add('shown'); }, 450 + idx * 550));
+              timers.push(setTimeout(function () { if (run === demoRun) s.classList.add('shown'); }, 450 + idx * 550));
             });
             timers.push(setTimeout(function () {
+              if (run !== demoRun) return;
               if (result) result.classList.add('shown');
               if (answer) countUp(answer, 1224, '');
               if (tFill) tFill.classList.add('filled');
             }, 450 + steps.length * 550 + 250));
           }
         }
-        typeStep();
+        requestAnimationFrame(typeStep);
       }
       var replay = document.getElementById('trick-demo-replay');
       if (replay) replay.addEventListener('click', function () { playDemo(true); });
@@ -6051,7 +6147,7 @@ document.addEventListener('DOMContentLoaded', initPotw);
     { id:'lunar-new-year', name:'Lunar New Year', level:1, table:'lunar-new-year', before:2, after:2, greeting:'Happy Lunar New Year', symbols:['🏮','✦','福','2','3','5'], particle:'lanterns', colors:['#24060A','#3A0D14','#FFD166','#FF4D4D','#FF9F68','rgba(255,77,77,.30)'] },
     { id:'valentines-day', name:"Valentine's Day", level:1, date:function(y){return key(y,2,14);}, before:3, after:1, greeting:'Primes make the perfect pair', symbols:['♥','♡','2','3','5','7'], particle:'hearts', colors:['#220713','#38101F','#FF5C8A','#FFB3C7','#FFD166','rgba(255,92,138,.30)'] },
     { id:'presidents-day', name:"Presidents' Day", level:2, date:function(y){return nthWeekday(y,2,1,3);}, greeting:"Happy Presidents' Day", symbols:['★','✦','2','3'], particle:'stars', colors:['#081226','#12213F','#FF6B6B','#FFFFFF','#5B8CFF','rgba(91,140,255,.24)'] },
-    { id:'pi-day', name:'Pi Day', level:1, date:function(y){return key(y,3,14);}, before:2, after:1, greeting:'Happy Pi Day: 3.1415926535', symbols:['π','3.14','○','2','3','5'], particle:'pi', colors:['#071A1C','#0E2E30','#2DD4BF','#FFD166','#FF8FAB','rgba(45,212,191,.30)'] },
+    { id:'pi-day', name:'Pi Day', level:1, date:function(y){return key(y,3,14);}, before:2, after:1, greeting:'Happy Pi Day: 3.1415926535', symbols:['π','3.14','✦','2','3','5'], particle:'pi', colors:['#071A1C','#0E2E30','#2DD4BF','#FFD166','#FF8FAB','rgba(45,212,191,.30)'] },
     { id:'st-patricks-day', name:"St. Patrick's Day", level:1, date:function(y){return key(y,3,17);}, before:3, after:1, greeting:'Lucky primes and golden answers', symbols:['☘','♣','✦','2','3','5'], particle:'clovers', colors:['#041A10','#0B2E1D','#35E08A','#FFD166','#8FF5C0','rgba(53,224,138,.30)'] },
     { id:'first-day-spring', name:'First Day of Spring', level:2, date:function(y){return key(y,3,20);}, before:0, after:2, greeting:'Spring is here, primes are blooming', symbols:['✿','❀','🦋','2','3'], particle:'petals', colors:['#0B1D16','#173326','#7EE787','#FFB7D5','#FFD166','rgba(126,231,135,.26)'] },
     { id:'easter', name:'Easter', level:1, table:'easter', before:3, after:1, greeting:'Happy Easter and happy problem solving', symbols:['🥚','✿','🐣','2','3','5'], particle:'petals', colors:['#191426','#2A2140','#FFB7D5','#A7F3D0','#FFD166','rgba(255,183,213,.30)'] },
@@ -6230,7 +6326,7 @@ document.addEventListener('DOMContentLoaded', initPotw);
 
   function snowGlobeFlurry(demo) {
     if (!demo || reduced || isCalmNow()) return;
-    for (var i = 0; i < 26; i++) {
+    for (var i = 0; i < 14; i++) {
       var flake = el('span', 'snow-globe-flake', i % 4 === 0 ? '★' : '❄');
       flake.setAttribute('aria-hidden', 'true');
       flake.style.left = (4 + Math.random() * 92) + '%';
@@ -6265,9 +6361,15 @@ document.addEventListener('DOMContentLoaded', initPotw);
     if ('MutationObserver' in window && !document.body.dataset.santaHatObserver) {
       document.body.dataset.santaHatObserver = '1';
       var hatTimer = 0;
-      new MutationObserver(function () {
+      new MutationObserver(function (records) {
+        var relevant = records.some(function (r) {
+          return Array.prototype.some.call(r.addedNodes, function (n) {
+            return n.nodeType === 1 && (n.matches('.drill-art,.stat-card') || n.querySelector('.drill-art,.stat-card'));
+          });
+        });
+        if (!relevant) return;
         clearTimeout(hatTimer);
-        hatTimer = setTimeout(addDrillHats, 80);
+        hatTimer = setTimeout(addDrillHats, 120);
       }).observe(document.body, { childList: true, subtree: true });
     }
     document.querySelectorAll('.stat-card').forEach(function (card) {
@@ -6326,12 +6428,13 @@ document.addEventListener('DOMContentLoaded', initPotw);
          settle wherever they land. Coordinates are percentages
          of the dome so phone and desktop share one simulation. */
       var snowFlakes = [];
+      var snowDomeSize = window.innerWidth < 640 ? 160 : 176;
       function snowGroundY(x) {
         var edge = Math.min(1, Math.abs(x - 50) / 50);
         return 80.5 + edge * edge * 5.5;
       }
       function renderSnow() {
-        var size = dome.clientWidth || 176;
+        var size = snowDomeSize || 176;
         snowFlakes.forEach(function (f) {
           f.node.style.transform = 'translate(-50%,-50%) translate(' +
             (f.x / 100 * size).toFixed(1) + 'px,' + (f.y / 100 * size).toFixed(1) +
@@ -6341,7 +6444,7 @@ document.addEventListener('DOMContentLoaded', initPotw);
         globe.dataset.snowSettled = String(settled);
         globe.dataset.snowState = settled === snowFlakes.length ? 'settled' : 'moving';
       }
-      for (var fi = 0; fi < 54; fi++) {
+      for (var fi = 0; fi < (window.innerWidth < 640 ? 34 : 44); fi++) {
         var flakeNode = el('span', 'snow-globe-snow', fi % 6 === 0 ? '★' : '❄');
         flakeNode.setAttribute('aria-hidden', 'true');
         var flakeSize = 7 + Math.random() * 7;
@@ -6440,7 +6543,15 @@ document.addEventListener('DOMContentLoaded', initPotw);
       document.addEventListener('visibilitychange', function () {
         if (!document.hidden && snowFlakes.some(function (f) { return !f.settled; })) startSnow();
       });
-      window.addEventListener('resize', renderSnow);
+      var snowResizeRaf = 0;
+      window.addEventListener('resize', function () {
+        if (snowResizeRaf) return;
+        snowResizeRaf = requestAnimationFrame(function () {
+          snowResizeRaf = 0;
+          snowDomeSize = dome.clientWidth || snowDomeSize;
+          renderSnow();
+        });
+      });
 
       function shakeGlobe(strength, dirX, dirY) {
         if (reduced || isCalmNow()) return;
@@ -6567,7 +6678,7 @@ document.addEventListener('DOMContentLoaded', initPotw);
       var lastTrail = 0;
       hero.addEventListener('pointermove', function (event) {
         var now = performance.now();
-        if (now - lastTrail < 70 || isCalmNow()) return;
+        if (now - lastTrail < 120 || isCalmNow()) return;
         lastTrail = now;
         var spark = el('span', 'festive-trail', Math.random() < 0.55 ? '★' : '❄');
         spark.setAttribute('aria-hidden', 'true');
@@ -6585,93 +6696,383 @@ document.addEventListener('DOMContentLoaded', initPotw);
      flurry, and hero trail, keyed by theme id. Christmas keeps
      its own decorateChristmas path above. */
   var ENCHANTMENTS = {
-    'new-year': { art:'fireworks', label:'Firework primes', accessory:'✦', ribbon:['2','3','5','7','11','13','17','19'], trail:['✦','★','2','3','5'] },
-    'new-years-eve': { art:'fireworks', label:'Firework primes', accessory:'✦', ribbon:['2','3','5','7','11','13','17','19'], trail:['✦','★','2','3','5'] },
-    'mlk-day': { art:'rays', label:'Light rays and gold stars', accessory:'★', ribbon:['★','✦','★','✦','★'], trail:[] },
-    'groundhog-day': { art:'groundhog', label:'Sun, shadow, and snow melt', accessory:'☀', ribbon:['❄','2','☀','3','❄','5'], trail:['❄','☀','✦'] },
-    'lunar-new-year': { art:'lanterns', label:'Lanterns, gold coins, and red envelopes', accessory:'福', ribbon:['2','福','3','5','福','7','11'], trail:['✦','福','●'] },
-    'valentines-day': { art:'hearts', label:'Heart primes and rose petals', accessory:'♥', ribbon:['2','♥','3','♡','5','♥','7'], trail:['♥','♡','✦'] },
-    'presidents-day': { art:'stars', label:'Stars and stripes primes', accessory:'★', ribbon:['★','2','★','3','★','5'], trail:['★','✦'] },
-    'pi-day': { art:'pi', label:'Pi rings and pie slices', accessory:'π', ribbon:['3','.','1','4','1','5','9','2','6'], trail:['π','○','✦'] },
-    'st-patricks-day': { art:'rainbow', label:'Rainbow, clovers, and gold coins', accessory:'☘', ribbon:['2','☘','3','●','5','☘','7'], trail:['☘','✦','●'] },
-    'first-day-spring': { art:'flowers', label:'Blooming primes and butterflies', accessory:'✿', ribbon:['✿','2','🦋','3','❀','5'], trail:['✿','❀','✦'] },
-    'easter': { art:'eggs', label:'Decorated eggs and spring flowers', accessory:'🥚', ribbon:['🥚','2','✿','3','🥚','5'], trail:['✿','🥚','✦'] },
-    'april-fools': { art:'fools', label:'Playful question mark primes', accessory:'?', ribbon:['?','2','!','3','?','5','!'], trail:['?','!','✦'] },
-    'earth-day': { art:'earth', label:'Earth, leaves, and waves', accessory:'🍃', ribbon:['🌎','2','🍃','3','♻','5'], trail:['🍃','✦','●'] },
-    'cinco-de-mayo': { art:'papel', label:'Papel picado prime banners', accessory:'✦', ribbon:['2','✦','3','🎉','5','✦','7'], trail:['✦','🎉','●'] },
-    'mothers-day': { art:'bouquet', label:'Bouquet of flower primes', accessory:'✿', ribbon:['✿','2','♥','3','❀','5'], trail:['✿','♥','❀'] },
-    'memorial-day': { art:'memorial', label:'Stars in calm remembrance', accessory:'★', ribbon:['★','✦','★','✦','★'], trail:[] },
-    'juneteenth': { art:'juneteenth', label:'Celebration rays and stars', accessory:'★', ribbon:['★','2','✦','3','★','5'], trail:['★','✦','●'] },
-    'fathers-day': { art:'trophy', label:'Trophy primes and stars', accessory:'🏆', ribbon:['🏆','2','★','3','🏆','5'], trail:['★','✦'] },
-    'first-day-summer': { art:'summer', label:'Sun rays, waves, and beach primes', accessory:'☀', ribbon:['☀','2','🌊','3','☀','5'], trail:['☀','✦','●'] },
-    'independence-day': { art:'fireworks', label:'Firework primes over the stars', accessory:'★', ribbon:['★','2','✦','3','★','5','7'], trail:['★','✦','2','3','5'] },
-    'labor-day': { art:'labor', label:'End of summer stars and gears', accessory:'⚙', ribbon:['★','2','⚙','3','★','5'], trail:['★','✦'] },
-    'patriot-day': { art:'patriot', label:'Calm stars and soft light', accessory:'★', ribbon:['★','✦','★'], trail:[] },
-    'mid-autumn': { art:'moon', label:'Full moon, lanterns, and mooncakes', accessory:'🌕', ribbon:['🌕','2','🏮','3','✦','5'], trail:['✦','★','●'] },
-    'first-day-fall': { art:'fall', label:'Falling leaves and acorn primes', accessory:'🍂', ribbon:['🍂','2','🍁','3','●','5'], trail:['🍂','🍁','✦'] },
-    'yom-kippur': { art:'calm-light', label:'Soft white and gold light', accessory:'✦', ribbon:['✦','★','✦'], trail:[] },
-    'diwali': { art:'diyas', label:'Rows of diya lamps and rangoli light', accessory:'🪔', ribbon:['🪔','2','✦','3','🪔','5'], trail:['✦','★','●'] },
-    'halloween': { art:'halloween', label:'Haunted moon, pumpkins, and ghost primes', accessory:'🎃', ribbon:['🎃','2','🦇','3','🌙','5','7'], trail:['🦇','✦','●'] },
-    'veterans-day': { art:'veterans', label:'Medal stars in calm gratitude', accessory:'★', ribbon:['★','✦','★','✦','★'], trail:[] },
-    'fibonacci-day': { art:'fibonacci', label:'Golden spiral and Fibonacci primes', accessory:'🌀', ribbon:['1','1','2','3','5','8','13','21'], trail:['✦','●','🌀'] },
-    'thanksgiving': { art:'harvest', label:'Harvest pumpkins, wheat, and leaves', accessory:'🍂', ribbon:['🍂','2','🎃','3','🌾','5'], trail:['🍂','✦','●'] },
-    'first-day-winter': { art:'winter', label:'Ice crystals, aurora, and frost', accessory:'❄', ribbon:['❄','2','✦','3','❄','5'], trail:['❄','✦','★'] },
-    'hanukkah': { art:'menorah', label:'Menorah candles and silver stars', accessory:'✦', ribbon:['✦','2','★','3','✦','5'], trail:['✦','★','●'] },
-    'kwanzaa': { art:'kinara', label:'Kinara candles and woven patterns', accessory:'🕯', ribbon:['🕯','2','★','3','✦','5'], trail:['✦','★','●'] }
+    'new-year': { art:'fireworks', label:'Firework primes', accessory:'✦', ribbon:['2','3','5','7','11','13','17','19'], trail:['✦','★','♥'] },
+    'new-years-eve': { art:'fireworks', label:'Firework primes', accessory:'✦', ribbon:['2','3','5','7','11','13','17','19'], trail:['✦','★','♥'] },
+    'mlk-day': { art:'rays', label:'Gold stars', accessory:'★', ribbon:['★','✦','★','✦','★'], trail:[] },
+    'groundhog-day': { art:'groundhog', label:'Sun and shadow', accessory:'☀', ribbon:['❄','2','☀','3','❄','5'], trail:['✦','★','♥'] },
+    'lunar-new-year': { art:'lanterns', label:'Lantern primes', accessory:'福', ribbon:['2','福','3','5','福','7','11'], trail:['✦','★','♥'] },
+    'valentines-day': { art:'hearts', label:'Heart primes', accessory:'♥', ribbon:['2','♥','3','♡','5','♥','7'], trail:['✦','★','♥'] },
+    'presidents-day': { art:'stars', label:'Star primes', accessory:'★', ribbon:['★','2','★','3','★','5'], trail:['✦','★','♥'] },
+    'pi-day': { art:'pi', label:'Pi rings', accessory:'π', ribbon:['3','.','1','4','1','5','9','2','6'], trail:['✦','★','♥'] },
+    'st-patricks-day': { art:'rainbow', label:'Clover primes', accessory:'☘', ribbon:['2','☘','3','7','5','☘','7'], trail:['✦','★','♥'] },
+    'first-day-spring': { art:'flowers', label:'Blooming primes', accessory:'✿', ribbon:['✿','2','🦋','3','❀','5'], trail:['✦','★','♥'] },
+    'easter': { art:'eggs', label:'Egg primes', accessory:'🥚', ribbon:['🥚','2','✿','3','🥚','5'], trail:['✦','★','♥'] },
+    'april-fools': { art:'fools', label:'Playful primes', accessory:'?', ribbon:['?','2','!','3','?','5','!'], trail:['✦','★','♥'] },
+    'earth-day': { art:'earth', label:'Earth primes', accessory:'🍃', ribbon:['🌎','2','🍃','3','♻','5'], trail:['✦','★','♥'] },
+    'cinco-de-mayo': { art:'papel', label:'Banner primes', accessory:'✦', ribbon:['2','✦','3','🎉','5','✦','7'], trail:['✦','★','♥'] },
+    'mothers-day': { art:'bouquet', label:'Flower primes', accessory:'✿', ribbon:['✿','2','♥','3','❀','5'], trail:['✦','★','♥'] },
+    'memorial-day': { art:'memorial', label:'Calm stars', accessory:'★', ribbon:['★','✦','★','✦','★'], trail:[] },
+    'juneteenth': { art:'juneteenth', label:'Celebration stars', accessory:'★', ribbon:['★','2','✦','3','★','5'], trail:['✦','★','♥'] },
+    'fathers-day': { art:'trophy', label:'Trophy primes', accessory:'🏆', ribbon:['🏆','2','★','3','🏆','5'], trail:['✦','★','♥'] },
+    'first-day-summer': { art:'summer', label:'Beach primes', accessory:'☀', ribbon:['☀','2','🌊','3','☀','5'], trail:['✦','★','♥'] },
+    'independence-day': { art:'fireworks', label:'Firework primes', accessory:'★', ribbon:['★','2','✦','3','★','5','7'], trail:['✦','★','♥'] },
+    'labor-day': { art:'labor', label:'Gear primes', accessory:'⚙', ribbon:['★','2','⚙','3','★','5'], trail:['✦','★','♥'] },
+    'patriot-day': { art:'patriot', label:'Calm light', accessory:'★', ribbon:['★','✦','★'], trail:[] },
+    'mid-autumn': { art:'moon', label:'Moon primes', accessory:'🌕', ribbon:['🌕','2','🏮','3','✦','5'], trail:['✦','★','♥'] },
+    'first-day-fall': { art:'fall', label:'Acorn primes', accessory:'🍂', ribbon:['🍂','2','🍁','3','7','5'], trail:['✦','★','♥'] },
+    'yom-kippur': { art:'calm-light', label:'Soft light', accessory:'✦', ribbon:['✦','★','✦'], trail:[] },
+    'diwali': { art:'diyas', label:'Diya lights', accessory:'🪔', ribbon:['🪔','2','✦','3','🪔','5'], trail:['✦','★','♥'] },
+    'halloween': { art:'halloween', label:'Pumpkin primes', accessory:'🎃', ribbon:['🎃','2','🦇','3','🌙','5','7'], trail:['✦','★','♥'] },
+    'veterans-day': { art:'veterans', label:'Calm stars', accessory:'★', ribbon:['★','✦','★','✦','★'], trail:[] },
+    'fibonacci-day': { art:'fibonacci', label:'Golden spiral', accessory:'🌀', ribbon:['1','1','2','3','5','8','13','21'], trail:['✦','★','♥'] },
+    'thanksgiving': { art:'harvest', label:'Harvest primes', accessory:'🍂', ribbon:['🍂','2','🎃','3','🌾','5'], trail:['✦','★','♥'] },
+    'first-day-winter': { art:'winter', label:'Snowflake primes', accessory:'❄', ribbon:['❄','2','✦','3','❄','5'], trail:['✦','★','♥'] },
+    'hanukkah': { art:'menorah', label:'Menorah lights', accessory:'✦', ribbon:['✦','2','★','3','✦','5'], trail:['✦','★','♥'] },
+    'kwanzaa': { art:'kinara', label:'Kinara lights', accessory:'🕯', ribbon:['🕯','2','★','3','✦','5'], trail:['✦','★','♥'] }
   };
+
+  /* Inline SVG stage scenes: no emoji dependency, so no blank
+     circles on devices missing an emoji font. Every holiday gets
+     a drawn scene, prime 2 near center, ground line, short label. */
+  function svgScene(art) {
+    var A = 'var(--h-accent)', B = 'var(--h-accent-2)', C = 'var(--h-accent-3)';
+    function g(x, y, sc, rot, inner, cls) {
+      return '<g class="' + (cls || '') + '" transform="translate(' + x + ' ' + y + ') rotate(' + (rot || 0) + ') scale(' + (sc || 1) + ')">' + inner + '</g>';
+    }
+    function star(c, r) {
+      r = r || 16; var p = '';
+      for (var i = 0; i < 10; i++) { var rad = i % 2 ? r * 0.45 : r, a = Math.PI / 5 * i - Math.PI / 2; p += (i ? 'L' : 'M') + (Math.cos(a) * rad).toFixed(1) + ' ' + (Math.sin(a) * rad).toFixed(1); }
+      return '<path d="' + p + 'Z" fill="' + c + '"/>';
+    }
+    function spark(c, r) { r = r || 13; return '<path d="M0 ' + (-r) + ' Q' + (r * .18) + ' ' + (-r * .18) + ' ' + r + ' 0 Q' + (r * .18) + ' ' + (r * .18) + ' 0 ' + r + ' Q' + (-r * .18) + ' ' + (r * .18) + ' ' + (-r) + ' 0 Q' + (-r * .18) + ' ' + (-r * .18) + ' 0 ' + (-r) + 'Z" fill="' + c + '"/>'; }
+    function heart(c, r) { r = r || 18; return '<path d="M0 ' + (r * .85) + ' C' + (-r * 1.25) + ' ' + (r * .1) + ' ' + (-r * .95) + ' ' + (-r * .95) + ' 0 ' + (-r * .38) + ' C' + (r * .95) + ' ' + (-r * .95) + ' ' + (r * 1.25) + ' ' + (r * .1) + ' 0 ' + (r * .85) + 'Z" fill="' + c + '"/>'; }
+    function leaf(c, r) { r = r || 20; return '<path d="M0 ' + (-r) + ' C' + (r * .9) + ' ' + (-r * .55) + ' ' + (r * .8) + ' ' + (r * .55) + ' 0 ' + r + ' C' + (-r * .8) + ' ' + (r * .55) + ' ' + (-r * .9) + ' ' + (-r * .55) + ' 0 ' + (-r) + 'Z" fill="' + c + '"/><path d="M0 ' + (-r * .85) + ' L0 ' + (r * .95) + '" stroke="rgba(60,25,0,.45)" stroke-width="2.4" stroke-linecap="round"/>'; }
+    function acorn(n, c) {
+      return '<path d="M-17 -4 Q-17 24 0 32 Q17 24 17 -4Z" fill="' + c + '"/>' +
+        '<path d="M-20 -6 Q0 -22 20 -6 Q10 3 0 3 Q-10 3 -20 -6Z" fill="#6B4423"/>' +
+        '<path d="M0 -16 Q3 -24 9 -27" stroke="#6B4423" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+        '<text y="19" text-anchor="middle" font-size="19" font-weight="900" fill="#3A2005">' + n + '</text>';
+    }
+    function coin(n, c) { return '<circle r="19" fill="' + c + '" stroke="rgba(90,55,0,.55)" stroke-width="3"/><circle r="13.5" fill="none" stroke="rgba(90,55,0,.4)" stroke-width="2"/><text y="6.5" text-anchor="middle" font-size="17" font-weight="900" fill="#5A3700">' + n + '</text>'; }
+    function lantern(c, ch) {
+      return '<line x1="0" y1="-52" x2="0" y2="-30" stroke="rgba(255,230,180,.65)" stroke-width="2.5"/>' +
+        '<ellipse rx="24" ry="29" fill="' + c + '"/><ellipse rx="24" ry="29" fill="none" stroke="rgba(120,20,20,.5)" stroke-width="2.5"/>' +
+        '<path d="M-13 -26 Q-19 0 -13 26 M13 -26 Q19 0 13 26 M0 -29 L0 29" stroke="rgba(120,20,20,.4)" stroke-width="2" fill="none"/>' +
+        '<rect x="-10" y="-35" width="20" height="7" rx="2" fill="#8A5A00"/><rect x="-10" y="28" width="20" height="7" rx="2" fill="#8A5A00"/>' +
+        (ch ? '<text y="8" text-anchor="middle" font-size="21" font-weight="900" fill="#FFE9A8">' + ch + '</text>' : '') +
+        '<path d="M0 35 L-4 50 M0 35 L0 52 M0 35 L4 50" stroke="#FFD166" stroke-width="2.5" stroke-linecap="round"/>';
+    }
+    function egg(c, c2, n) {
+      return '<path d="M0 -30 C15 -30 21 -8 21 6 C21 23 12 31 0 31 C-12 31 -21 23 -21 6 C-21 -8 -15 -30 0 -30Z" fill="' + c + '"/>' +
+        '<path d="M-20 -2 Q-10 -10 0 -2 Q10 6 20 -2 L20 6 Q10 14 0 6 Q-10 -2 -20 6Z" fill="' + c2 + '"/>' +
+        '<circle cx="-8" cy="17" r="3.4" fill="' + c2 + '"/><circle cx="8" cy="17" r="3.4" fill="' + c2 + '"/>' +
+        (n ? '<text y="-12" text-anchor="middle" font-size="16" font-weight="900" fill="rgba(40,25,60,.75)">' + n + '</text>' : '');
+    }
+    function flower(c, c2) {
+      var p = '';
+      for (var i = 0; i < 6; i++) p += '<ellipse cx="0" cy="-15" rx="9" ry="15" fill="' + c + '" transform="rotate(' + (i * 60) + ')"/>';
+      return p + '<circle r="8.5" fill="' + c2 + '"/>';
+    }
+    function pumpkin(c, face) {
+      var s = '<ellipse rx="30" ry="24" fill="' + c + '"/><ellipse rx="18" ry="24" fill="none" stroke="rgba(110,45,0,.45)" stroke-width="2.5"/><ellipse rx="7" ry="24" fill="none" stroke="rgba(110,45,0,.35)" stroke-width="2"/>' +
+        '<path d="M-3 -23 Q-1 -34 7 -36 L9 -28 Q3 -26 3 -22Z" fill="#2E7D46"/>';
+      if (face) s += '<path d="M-16 -6 L-7 -6 L-11.5 3Z M16 -6 L7 -6 L11.5 3Z" fill="#2A1400"/><path d="M-15 11 Q-7 17 0 11 Q7 17 15 11 L11 19 Q0 24 -11 19Z" fill="#2A1400"/>';
+      return s;
+    }
+    function moon(c, r) { r = r || 30; return '<path d="M' + (r * .72) + ' ' + (-r) + ' A' + r + ' ' + r + ' 0 1 0 ' + (r * .72) + ' ' + r + ' A' + (r * .8) + ' ' + (r * .8) + ' 0 1 1 ' + (r * .72) + ' ' + (-r) + 'Z" fill="' + c + '"/>'; }
+    function fullMoon(r) {
+      return '<circle r="' + r + '" fill="#FFE9A8"/><circle cx="' + (-r * .35) + '" cy="' + (-r * .2) + '" r="' + (r * .16) + '" fill="#F2D488"/><circle cx="' + (r * .3) + '" cy="' + (r * .28) + '" r="' + (r * .12) + '" fill="#F2D488"/><circle cx="' + (r * .42) + '" cy="' + (-r * .38) + '" r="' + (r * .09) + '" fill="#F2D488"/>';
+    }
+    function sun(c, r) {
+      r = r || 24; var p = '';
+      for (var i = 0; i < 12; i++) { var a = Math.PI / 6 * i; p += '<line x1="' + (Math.cos(a) * (r + 5)).toFixed(1) + '" y1="' + (Math.sin(a) * (r + 5)).toFixed(1) + '" x2="' + (Math.cos(a) * (r + 15)).toFixed(1) + '" y2="' + (Math.sin(a) * (r + 15)).toFixed(1) + '" stroke="' + c + '" stroke-width="4.5" stroke-linecap="round"/>'; }
+      return p + '<circle r="' + r + '" fill="' + c + '"/><circle r="' + (r * .68) + '" fill="rgba(255,255,255,.35)"/>';
+    }
+    function burst(c, r) {
+      r = r || 34; var p = '';
+      for (var i = 0; i < 12; i++) { var a = Math.PI / 6 * i; p += '<line x1="' + (Math.cos(a) * 8).toFixed(1) + '" y1="' + (Math.sin(a) * 8).toFixed(1) + '" x2="' + (Math.cos(a) * r).toFixed(1) + '" y2="' + (Math.sin(a) * r).toFixed(1) + '" stroke="' + c + '" stroke-width="3.4" stroke-linecap="round"/><circle cx="' + (Math.cos(a) * (r + 6)).toFixed(1) + '" cy="' + (Math.sin(a) * (r + 6)).toFixed(1) + '" r="3.2" fill="' + c + '"/>'; }
+      return p + '<circle r="5" fill="#FFF7D6"/>';
+    }
+    function clover(c) {
+      return '<circle cx="-11" cy="-11" r="13" fill="' + c + '"/><circle cx="11" cy="-11" r="13" fill="' + c + '"/><circle cx="0" cy="3" r="13" fill="' + c + '"/>' +
+        '<path d="M0 12 Q-3 27 -12 34" stroke="' + c + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
+    }
+    function diya(c) {
+      return '<path d="M-30 4 Q0 26 30 4 L24 -4 L-24 -4Z" fill="#8A4A1F"/><path d="M-24 -4 Q0 5 24 -4" stroke="#C97A3D" stroke-width="3" fill="none"/>' +
+        '<path d="M0 -30 C9 -18 9 -8 0 -3 C-9 -8 -9 -18 0 -30Z" fill="' + c + '"/><circle cy="-11" r="4" fill="#FFF3C4"/>';
+    }
+    function trophy(c) {
+      return '<path d="M-22 -30 L22 -30 L19 2 Q17 18 0 18 Q-17 18 -19 2Z" fill="' + c + '"/>' +
+        '<path d="M-22 -24 Q-40 -22 -36 -8 Q-32 5 -18 3 M22 -24 Q40 -22 36 -8 Q32 5 18 3" fill="none" stroke="' + c + '" stroke-width="6"/>' +
+        '<rect x="-5" y="18" width="10" height="12" fill="' + c + '"/><rect x="-18" y="30" width="36" height="8" rx="3" fill="' + c + '"/>' +
+        '<text y="4" text-anchor="middle" font-size="22" font-weight="900" fill="#5A3700">2</text>';
+    }
+    function gear(c, n) {
+      var p = '';
+      for (var i = 0; i < 8; i++) p += '<rect x="-6" y="-34" width="12" height="15" rx="3" fill="' + c + '" transform="rotate(' + (i * 45) + ')"/>';
+      return p + '<circle r="25" fill="' + c + '"/><circle r="14" fill="rgba(10,18,36,.85)"/><text y="6" text-anchor="middle" font-size="16" font-weight="900" fill="#FFF7D6">' + (n || '') + '</text>';
+    }
+    function tree(c1, c2, c3, h) {
+      h = h || 1;
+      return '<path d="M-5 0 L-2.5 ' + (-52 * h) + ' L2.5 ' + (-52 * h) + ' L5 0Z" fill="#5A3A1E"/>' +
+        '<circle cx="0" cy="' + (-78 * h) + '" r="' + (34 * h) + '" fill="' + c1 + '"/>' +
+        '<circle cx="' + (-26 * h) + '" cy="' + (-58 * h) + '" r="' + (24 * h) + '" fill="' + c2 + '"/>' +
+        '<circle cx="' + (26 * h) + '" cy="' + (-58 * h) + '" r="' + (24 * h) + '" fill="' + c3 + '"/>' +
+        '<circle cx="' + (-12 * h) + '" cy="' + (-88 * h) + '" r="' + (7 * h) + '" fill="rgba(255,255,255,.28)"/>';
+    }
+    function hills(c1, c2) {
+      return '<path d="M0 158 Q120 128 280 150 T560 146 L560 190 L0 190Z" fill="' + c1 + '"/>' +
+        '<path d="M0 172 Q160 150 320 166 T560 162 L560 190 L0 190Z" fill="' + c2 + '"/>';
+    }
+    function prime2(x, y, r, c, tc) {
+      return g(x, y, 1, 0, '<circle r="' + r + '" fill="' + c + '"/><circle r="' + (r - 5) + '" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.5"/><text y="' + (r * .36) + '" text-anchor="middle" font-size="' + (r * 1.05) + '" font-weight="900" fill="' + (tc || '#241300') + '">2</text>');
+    }
+    function wave(c, w) { return '<path d="M' + (-w) + ' 0 Q' + (-w / 2) + ' -16 0 0 T' + w + ' 0" fill="none" stroke="' + c + '" stroke-width="6" stroke-linecap="round"/>'; }
+    function snowflake(c, r) {
+      r = r || 20; var p = '';
+      for (var i = 0; i < 6; i++) { var a = Math.PI / 3 * i; p += '<line x1="0" y1="0" x2="' + (Math.cos(a) * r).toFixed(1) + '" y2="' + (Math.sin(a) * r).toFixed(1) + '" stroke="' + c + '" stroke-width="3.4" stroke-linecap="round"/>'; }
+      return p + '<circle r="4" fill="' + c + '"/>';
+    }
+    function butterfly(c, c2) {
+      return '<ellipse cx="-15" cy="-9" rx="16" ry="10" fill="' + c + '" transform="rotate(-28 -15 -9)"/><ellipse cx="15" cy="-9" rx="16" ry="10" fill="' + c + '" transform="rotate(28 15 -9)"/>' +
+        '<ellipse cx="-12" cy="10" rx="12" ry="8" fill="' + c2 + '" transform="rotate(24 -12 10)"/><ellipse cx="12" cy="10" rx="12" ry="8" fill="' + c2 + '" transform="rotate(-24 12 10)"/>' +
+        '<rect x="-3" y="-17" width="6" height="34" rx="3" fill="#2B2140"/>';
+    }
+    function flag(c, n) {
+      return '<path d="M-24 -28 L24 -28 L24 22 Q12 12 0 22 Q-12 12 -24 22Z" fill="' + c + '"/>' +
+        '<circle cx="0" cy="-8" r="9" fill="rgba(255,255,255,.85)"/><path d="M-24 8 Q-12 0 0 8 Q12 16 24 8" stroke="rgba(255,255,255,.8)" stroke-width="3" fill="none"/>' +
+        (n ? '<text y="-3" text-anchor="middle" font-size="13" font-weight="900" fill="#333">' + n + '</text>' : '');
+    }
+    var sky = '<rect width="560" height="190" fill="url(#enchantSky)"/>';
+    var defs = '<defs><linearGradient id="enchantSky" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="' + B + '" stop-opacity=".34"/><stop offset=".55" stop-color="' + A + '" stop-opacity=".16"/><stop offset="1" stop-color="transparent"/></linearGradient></defs>';
+    var S = '';
+    switch (art) {
+      case 'fall':
+        S = g(468, 44, 1, 0, sun('#FFB347', 25)) + hills('#7A3E14', '#4A2408') +
+          g(84, 168, 1.15, 0, tree('#E4572E', '#FF9F43', '#C7512C')) +
+          g(478, 168, 1.0, 0, tree('#FF9F43', '#FFD166', '#E4572E')) +
+          g(168, 172, .72, 0, tree('#C7512C', '#E4572E', '#FF9F43')) +
+          g(392, 172, .66, 0, tree('#FFD166', '#FF9F43', '#C7512C')) +
+          prime2(280, 92, 34, '#FFD166') +
+          g(214, 146, 1, -8, acorn('3', '#D98E4A')) + g(346, 146, 1, 8, acorn('5', '#C97A3D')) +
+          g(120, 58, .8, 24, leaf('#E4572E'), 'enchant-fall-leaf') + g(196, 34, .65, -18, leaf('#FFD166'), 'enchant-fall-leaf d2') +
+          g(352, 40, .75, 30, leaf('#FF9F43'), 'enchant-fall-leaf d3') + g(428, 84, .6, -26, leaf('#C7512C'), 'enchant-fall-leaf d4') +
+          g(250, 52, .55, 12, leaf('#FF9F43'), 'enchant-fall-leaf d5') +
+          g(150, 178, .7, 70, leaf('#E4572E')) + g(420, 180, .7, -64, leaf('#FFD166'));
+        break;
+      case 'harvest':
+        S = g(84, 42, .9, 0, sun('#FFB347', 24)) + hills('#8A4A16', '#54300C') +
+          g(120, 140, 1.15, 0, pumpkin('#E8762B')) + g(440, 144, .95, 0, pumpkin('#C7512C')) +
+          prime2(280, 88, 34, '#FFD166') + g(206, 150, 1, -8, acorn('3', '#D98E4A')) + g(354, 150, 1, 8, acorn('5', '#C97A3D')) +
+          g(64, 108, .8, -14, leaf('#FF9F43')) + g(500, 100, .8, 18, leaf('#E4572E')) +
+          '<path d="M168 168 Q172 128 164 104 M392 168 Q388 128 396 104" stroke="#E8C468" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+          g(164, 98, .7, -20, leaf('#E8C468')) + g(396, 98, .7, 20, leaf('#E8C468'));
+        break;
+      case 'fireworks':
+        S = hills('#141B4D', '#0B1030') + g(110, 66, 1.25, 0, burst('#FF5C5C')) + g(280, 52, 1.5, 0, burst('#FFD166')) +
+          g(452, 70, 1.15, 0, burst('#5B8CFF')) + g(190, 112, .8, 0, burst('#FF6B9D')) + g(382, 116, .75, 0, burst('#35E0B0')) +
+          prime2(280, 138, 27, '#FFD166') + g(70, 30, .8, 0, spark('#FFF7D6')) + g(500, 26, .7, 0, spark('#FFF7D6'));
+        break;
+      case 'lanterns':
+        S = '<path d="M0 18 Q280 58 560 14" stroke="rgba(255,217,150,.55)" stroke-width="3" fill="none"/>' + hills('#3A0D14', '#24060A') +
+          g(86, 92, 1.05, -4, lantern('#E63B3B', '福')) + g(196, 108, .85, 3, lantern('#FF8A3D', '')) +
+          g(364, 108, .85, -3, lantern('#FF8A3D', '')) + g(474, 92, 1.05, 4, lantern('#E63B3B', '福')) +
+          prime2(280, 84, 32, '#FFD166') + g(140, 162, .85, 0, coin('3', '#FFD166')) + g(420, 162, .85, 0, coin('5', '#FFD166'));
+        break;
+      case 'moon':
+        S = g(280, 78, 1, 0, fullMoon(46)) + hills('#141B4D', '#0B1030') +
+          g(96, 104, .9, -4, lantern('#FF8A3D', '')) + g(464, 104, .9, 4, lantern('#FF8A3D', '')) +
+          prime2(280, 150, 25, '#FFD166') + g(170, 44, .8, 0, spark('#FFE9A8')) + g(396, 38, .9, 0, spark('#FFE9A8')) +
+          g(186, 158, .8, 0, coin('3', '#F2C14E')) + g(374, 158, .8, 0, coin('5', '#F2C14E'));
+        break;
+      case 'hearts':
+        S = hills('#4A1230', '#2E0A1E') + g(120, 86, 1.5, -8, heart('#FF5C8A')) + g(440, 86, 1.5, 8, heart('#FF8FAB')) +
+          g(200, 52, .95, 6, heart('#FFB3C7')) + g(362, 52, .95, -6, heart('#FF5C8A')) +
+          prime2(280, 96, 34, '#FFD166') + g(150, 152, .8, -14, heart('#FF8FAB')) + g(412, 152, .8, 14, heart('#FFB3C7')) +
+          g(70, 40, .7, 0, spark('#FFD1DE')) + g(492, 40, .7, 0, spark('#FFD1DE'));
+        break;
+      case 'bouquet':
+        S = hills('#3D1E3A', '#271228') + '<path d="M252 176 L280 96 L308 176Z" fill="#8A5AA8"/><path d="M252 176 L280 96 L308 176" fill="none" stroke="#C4B5FD" stroke-width="3"/>' +
+          g(212, 78, 1.25, 0, flower('#FF9EC7', '#FFD166')) + g(348, 78, 1.25, 0, flower('#C4B5FD', '#FFF3C4')) +
+          g(280, 58, 1.4, 0, flower('#FF5C8A', '#FFE9A8')) + g(150, 116, .9, 0, flower('#FFB7D5', '#FFD166')) +
+          g(412, 116, .9, 0, flower('#FF9EC7', '#FFF3C4')) + prime2(280, 140, 24, '#FFD166') +
+          g(96, 60, .8, -10, heart('#FF9EC7')) + g(466, 60, .8, 10, heart('#FF9EC7'));
+        break;
+      case 'flowers':
+        S = g(484, 42, .95, 0, sun('#FFD166', 24)) + hills('#1E4A2E', '#12331F') +
+          g(110, 118, 1.3, 0, flower('#FFB7D5', '#FFD166')) + g(452, 118, 1.3, 0, flower('#C4B5FD', '#FFF3C4')) +
+          g(196, 146, .95, 0, flower('#7EE787', '#FFF3C4')) + g(366, 146, .95, 0, flower('#FF9EC7', '#FFD166')) +
+          prime2(280, 88, 33, '#B7F36D', '#173A12') + g(168, 52, 1, -12, butterfly('#FF9EC7', '#C4B5FD')) +
+          g(398, 46, .85, 12, butterfly('#7DD3FC', '#FFB7D5'));
+        break;
+      case 'eggs':
+        S = g(84, 40, .9, 0, sun('#FFD166', 23)) + hills('#2E4A34', '#1B3324') +
+          g(116, 124, 1.25, -6, egg('#FFB7D5', '#FF5C8A', '3')) + g(444, 124, 1.25, 6, egg('#A7F3D0', '#2DD4BF', '5')) +
+          g(204, 144, .95, 4, egg('#C4B5FD', '#8B5CF6', '')) + g(358, 144, .95, -4, egg('#FDE68A', '#F59E0B', '')) +
+          prime2(280, 84, 33, '#FFD166') + g(160, 58, .85, 0, flower('#FFB7D5', '#FFD166')) + g(402, 58, .85, 0, flower('#A7F3D0', '#FFF3C4'));
+        break;
+      case 'rainbow':
+        S = '<path d="M70 168 A210 210 0 0 1 490 168" fill="none" stroke="#FF5C5C" stroke-width="17" opacity=".85"/>' +
+          '<path d="M92 168 A188 188 0 0 1 468 168" fill="none" stroke="#FF9F43" stroke-width="17" opacity=".85"/>' +
+          '<path d="M114 168 A166 166 0 0 1 446 168" fill="none" stroke="#FFD166" stroke-width="17" opacity=".9"/>' +
+          '<path d="M136 168 A144 144 0 0 1 424 168" fill="none" stroke="#35E08A" stroke-width="17" opacity=".85"/>' +
+          '<path d="M158 168 A122 122 0 0 1 402 168" fill="none" stroke="#38BDF8" stroke-width="17" opacity=".8"/>' +
+          hills('#0E3A24', '#082A1A') + g(96, 140, 1.15, -8, clover('#35E08A')) + g(464, 140, 1.15, 8, clover('#2FBF71')) +
+          prime2(280, 122, 31, '#FFD166') + g(196, 158, .85, 0, coin('3', '#FFD166')) + g(366, 158, .85, 0, coin('5', '#FFD166'));
+        break;
+      case 'pi':
+        S = '<circle cx="280" cy="92" r="76" fill="none" stroke="' + A + '" stroke-width="4" opacity=".75"/>' +
+          '<circle cx="280" cy="92" r="56" fill="none" stroke="' + B + '" stroke-width="3.5" opacity=".8"/>' +
+          '<circle cx="280" cy="92" r="38" fill="none" stroke="' + C + '" stroke-width="3" opacity=".85"/>' +
+          '<text x="280" y="126" text-anchor="middle" font-size="92" font-weight="900" fill="' + A + '">π</text>' +
+          '<text x="92" y="86" text-anchor="middle" font-size="30" font-weight="900" fill="' + B + '">3.14</text>' +
+          '<text x="470" y="86" text-anchor="middle" font-size="30" font-weight="900" fill="' + C + '">159</text>' +
+          g(110, 150, .8, 0, coin('2', '#FFD166')) + g(452, 150, .8, 0, coin('3', '#FFD166')) +
+          g(70, 36, .75, 0, spark('#BFF3EA')) + g(494, 36, .75, 0, spark('#BFF3EA'));
+        break;
+      case 'fibonacci':
+        S = '<path d="M60 168h440V22H300v118h132V58H352v58h52" fill="none" stroke="' + A + '" stroke-width="3" opacity=".55"/>' +
+          '<path d="M60 168a146 146 0 0 1 146-146 118 118 0 0 1 94 118 82 82 0 0 1-82 82 52 52 0 0 1-54-52 32 32 0 0 1 32-32" fill="none" stroke="' + A + '" stroke-width="6" stroke-linecap="round"/>' +
+          prime2(280, 96, 30, '#FFD166') + g(112, 62, .8, 0, coin('1', '#F2C14E')) + g(452, 62, .8, 0, coin('3', '#F2C14E')) +
+          g(452, 152, .8, 0, coin('5', '#F2C14E')) + g(112, 152, .8, 0, coin('8', '#F2C14E'));
+        break;
+      case 'earth':
+        S = '<circle cx="280" cy="92" r="58" fill="#2E7CD6"/>' +
+          '<path d="M238 58 Q262 40 284 54 Q272 76 246 76 Q230 70 238 58Z M292 96 Q322 88 332 108 Q318 132 292 124 Q280 108 292 96Z M240 112 Q258 106 264 120 Q252 136 238 128 Q232 118 240 112Z" fill="#35E08A"/>' +
+          '<ellipse cx="280" cy="92" rx="104" ry="34" fill="none" stroke="' + A + '" stroke-width="3" stroke-dasharray="7 8" transform="rotate(-14 280 92)"/>' +
+          prime2(392, 52, 22, '#B7F36D', '#173A12') + g(118, 66, 1.1, -24, leaf('#35E0B0')) + g(452, 130, .95, 28, leaf('#7EE787')) +
+          g(140, 150, 1, 0, wave('#38BDF8', 44)) + g(428, 162, 1, 0, wave('#38BDF8', 44));
+        break;
+      case 'summer':
+        S = g(110, 62, 1.25, 0, sun('#FFD166', 27)) + hills('#0E4A66', '#08334A') +
+          g(280, 128, 1.5, 0, wave('#38BDF8', 70)) + g(150, 158, 1.2, 0, wave('#7DD3FC', 56)) + g(420, 158, 1.2, 0, wave('#7DD3FC', 56)) +
+          prime2(392, 66, 31, '#FFD166') + g(492, 120, .9, 0, star('#FF8FAB', 20)) + g(66, 132, .8, 0, star('#FF8FAB', 18));
+        break;
+      case 'winter':
+        S = '<path d="M0 60 Q140 18 280 48 T560 34 L560 0 L0 0Z" fill="#35E0B0" opacity=".28"/>' +
+          '<path d="M0 84 Q160 40 320 70 T560 56 L560 0 L0 0Z" fill="#8B5CF6" opacity=".22"/>' +
+          hills('#DFF3FF', '#BFE3F5') + g(104, 78, 1.3, 0, snowflake('#DFF6FF', 26)) + g(456, 78, 1.3, 0, snowflake('#FFFFFF', 26)) +
+          g(196, 44, .85, 0, snowflake('#BFE9FF', 18)) + g(368, 44, .85, 0, snowflake('#BFE9FF', 18)) +
+          prime2(280, 104, 33, '#8ED8FF', '#0B2A44') + g(150, 156, .8, 0, snowflake('#FFFFFF', 15)) + g(414, 156, .8, 0, snowflake('#FFFFFF', 15));
+        break;
+      case 'groundhog':
+        S = g(112, 60, 1.2, 0, sun('#FFD166', 26)) + hills('#E8F4FF', '#C9E4F5') +
+          '<ellipse cx="360" cy="164" rx="104" ry="26" fill="#6B4423"/><ellipse cx="360" cy="158" rx="72" ry="18" fill="#3E2714"/>' +
+          '<ellipse cx="322" cy="126" rx="34" ry="28" fill="#8A5A33"/><circle cx="300" cy="104" r="19" fill="#A06A3B"/>' +
+          '<circle cx="294" cy="100" r="3.4" fill="#241300"/><ellipse cx="284" cy="110" rx="7" ry="5" fill="#5A3A1E"/>' +
+          '<path d="M348 140 Q420 132 470 156 Q400 166 348 156Z" fill="rgba(20,35,60,.4)"/>' +
+          prime2(196, 118, 28, '#FFD166') + g(468, 52, .9, 0, snowflake('#DFF6FF', 19));
+        break;
+      case 'halloween':
+        S = g(466, 56, 1.15, 0, moon('#FFE9A8', 34)) + hills('#24103D', '#160826') +
+          g(128, 132, 1.25, 0, pumpkin('#E8762B', true)) + g(438, 140, .95, 0, pumpkin('#C7512C', true)) +
+          prime2(280, 104, 32, '#B7F36D', '#1E3305') +
+          '<path d="M196 52 Q210 38 224 52 Q232 42 244 50 Q232 58 228 68 Q216 58 204 68 Q200 58 188 50 Q196 44 196 52Z" fill="#0D0618"/>' +
+          '<path d="M330 36 Q342 24 354 36 Q361 28 371 34 Q361 41 358 50 Q348 41 338 50 Q334 41 324 34 Q331 29 330 36Z" fill="#0D0618"/>' +
+          '<path d="M238 158 Q238 128 256 122 Q262 134 268 122 Q274 134 280 122 Q298 128 298 158 L288 148 L278 158 L268 148 L258 158 L248 148Z" fill="#F3F0FF" opacity=".92"/>' +
+          '<circle cx="262" cy="140" r="3.6" fill="#24103D"/><circle cx="278" cy="140" r="3.6" fill="#24103D"/>';
+        break;
+      case 'diyas':
+        S = hills('#2A0F45', '#1A0830') +
+          '<circle cx="280" cy="86" r="62" fill="none" stroke="' + B + '" stroke-width="3" stroke-dasharray="4 9" opacity=".8"/>' +
+          '<circle cx="280" cy="86" r="44" fill="none" stroke="' + A + '" stroke-width="3" opacity=".7"/>' +
+          prime2(280, 86, 30, '#FFD166') +
+          g(92, 140, 1.15, 0, diya('#FFD166')) + g(196, 158, .95, 0, diya('#FF9F68')) +
+          g(364, 158, .95, 0, diya('#FF9F68')) + g(468, 140, 1.15, 0, diya('#FFD166')) +
+          g(140, 54, .85, 0, spark('#FFE9A8')) + g(424, 54, .85, 0, spark('#FFE9A8'));
+        break;
+      case 'papel':
+        S = '<path d="M0 26 Q280 66 560 22" stroke="rgba(255,240,210,.6)" stroke-width="3" fill="none"/>' + hills('#33102A', '#20081A') +
+          g(84, 78, 1.05, -5, flag('#FF5C8A', '2')) + g(182, 96, 1.05, 3, flag('#FFD166', '3')) +
+          g(280, 102, 1.15, 0, flag('#35E0B0', '5')) + g(378, 96, 1.05, -3, flag('#38BDF8', '7')) +
+          g(476, 78, 1.05, 5, flag('#B388FF', '11')) + prime2(280, 162, 23, '#FFD166');
+        break;
+      case 'fools':
+        S = hills('#26124A', '#180B33') +
+          '<text x="118" y="118" text-anchor="middle" font-size="96" font-weight="900" fill="' + A + '" transform="rotate(-10 118 92)">?</text>' +
+          '<text x="446" y="118" text-anchor="middle" font-size="96" font-weight="900" fill="' + C + '" transform="rotate(10 446 92)">!</text>' +
+          prime2(280, 92, 35, '#FFD166') + g(196, 52, .85, 0, spark('#FFD1F2')) + g(368, 52, .85, 0, spark('#BFF3FF')) +
+          g(196, 156, .8, 0, coin('3', '#FFD166')) + g(368, 156, .8, 0, coin('5', '#FFD166'));
+        break;
+      case 'trophy':
+        S = hills('#102A42', '#0A1C2E') + g(280, 96, 1.55, 0, trophy('#FFD166')) +
+          g(112, 84, 1.15, 0, star('#38BDF8', 24)) + g(448, 84, 1.15, 0, star('#7EE787', 24)) +
+          g(176, 148, .8, 0, coin('3', '#FFD166')) + g(386, 148, .8, 0, coin('5', '#FFD166')) +
+          g(70, 36, .75, 0, spark('#D6F0FF')) + g(494, 36, .75, 0, spark('#D6F0FF'));
+        break;
+      case 'labor':
+        S = hills('#172744', '#0E1830') + g(150, 96, 1.3, 0, gear('#5B8CFF', '3')) + g(412, 96, 1.3, 0, gear('#FF8FAB', '5')) +
+          prime2(280, 88, 33, '#FFD166') + g(84, 42, .9, 0, star('#FFFFFF', 18)) + g(478, 42, .9, 0, star('#FFFFFF', 18));
+        break;
+      case 'stars':
+        S = '<path d="M0 150 L560 150 L560 190 L0 190Z" fill="#12213F"/><path d="M0 150 L560 150" stroke="#FF6B6B" stroke-width="7"/><path d="M0 166 L560 166" stroke="#FFFFFF" stroke-width="6" opacity=".85"/><path d="M0 181 L560 181" stroke="#5B8CFF" stroke-width="7"/>' +
+          g(118, 84, 1.5, 0, star('#FFD166', 27)) + g(442, 84, 1.5, 0, star('#FFFFFF', 27)) +
+          prime2(280, 86, 34, '#FF6B6B', '#FFFFFF') + g(200, 44, .8, 0, spark('#D6E6FF')) + g(364, 44, .8, 0, spark('#D6E6FF'));
+        break;
+      case 'juneteenth':
+        S = '<path d="M280 178 L60 30 L150 18Z M280 178 L410 18 L500 30Z M280 178 L236 8 L324 8Z" fill="' + A + '" opacity=".22"/>' + hills('#241414', '#160C0C') +
+          g(118, 92, 1.35, 0, star('#35E08A', 25)) + g(442, 92, 1.35, 0, star('#FF5C5C', 25)) +
+          prime2(280, 94, 34, '#FFD166') + g(196, 152, .8, 0, coin('3', '#FFD166')) + g(366, 152, .8, 0, coin('5', '#FFD166'));
+        break;
+      case 'rays': case 'memorial': case 'patriot': case 'veterans': case 'calm-light':
+        S = '<path d="M280 190 L40 0 L150 0Z M280 190 L230 0 L330 0Z M280 190 L410 0 L520 0Z" fill="' + A + '" opacity=".16"/>' + hills('rgba(20,30,55,.9)', 'rgba(12,18,36,.95)') +
+          g(140, 92, 1.25, 0, star(A, 24)) + g(420, 92, 1.25, 0, star(B, 24)) +
+          prime2(280, 94, 32, A, '#1B2433') + g(216, 48, .75, 0, spark('#FFF7D6')) + g(348, 48, .75, 0, spark('#FFF7D6'));
+        break;
+      default:
+        S = hills('rgba(20,30,55,.85)', 'rgba(12,18,36,.92)') + prime2(280, 92, 34, A, '#1B2433') +
+          g(130, 88, 1.2, 0, star(B, 24)) + g(430, 88, 1.2, 0, star(C, 24)) +
+          g(200, 150, .8, 0, coin('3', '#FFD166')) + g(362, 150, .8, 0, coin('5', '#FFD166'));
+    }
+    return '<svg class="enchant-scene" viewBox="0 0 560 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + defs + sky + S + '</svg>';
+  }
+
+  function accessoryIcon(art) {
+    var A = 'var(--h-accent)', B = 'var(--h-accent-2)';
+    var inner = '';
+    switch (art) {
+      case 'fall': case 'harvest': inner = '<path d="M12 2 C20 6 20 15 12 22 C4 15 4 6 12 2Z" fill="#FF9F43"/><path d="M12 4 L12 21" stroke="#7A3E14" stroke-width="1.8"/>'; break;
+      case 'hearts': case 'bouquet': inner = '<path d="M12 21 C2 14 3 4 8.5 4 C11 4 12 6 12 7.5 C12 6 13 4 15.5 4 C21 4 22 14 12 21Z" fill="#FF5C8A"/>'; break;
+      case 'lanterns': case 'moon': inner = '<ellipse cx="12" cy="12" rx="8" ry="10" fill="#E63B3B"/><rect x="8" y="0.5" width="8" height="3" fill="#8A5A00"/><rect x="8" y="20.5" width="8" height="3" fill="#8A5A00"/>'; break;
+      case 'eggs': inner = '<path d="M12 2 C17 2 19 9 19 14 C19 19 16 22 12 22 C8 22 5 19 5 14 C5 9 7 2 12 2Z" fill="#FFB7D5"/><path d="M5 12 Q8.5 9 12 12 Q15.5 15 19 12 L19 15 Q15.5 18 12 15 Q8.5 12 5 15Z" fill="#FF5C8A"/>'; break;
+      case 'flowers': inner = '<circle cx="12" cy="6" r="4.6" fill="#FFB7D5"/><circle cx="6" cy="12" r="4.6" fill="#FFB7D5"/><circle cx="18" cy="12" r="4.6" fill="#FFB7D5"/><circle cx="12" cy="17" r="4.6" fill="#FFB7D5"/><circle cx="12" cy="12" r="4" fill="#FFD166"/>'; break;
+      case 'rainbow': inner = '<circle cx="8" cy="8" r="5.4" fill="#35E08A"/><circle cx="16" cy="8" r="5.4" fill="#35E08A"/><circle cx="12" cy="14" r="5.4" fill="#2FBF71"/><path d="M12 18 Q10 22 6 23" stroke="#2FBF71" stroke-width="2.4" fill="none"/>'; break;
+      case 'pi': inner = '<text x="12" y="19" text-anchor="middle" font-size="20" font-weight="900" fill="' + A + '">π</text>'; break;
+      case 'earth': inner = '<circle cx="12" cy="12" r="10" fill="#2E7CD6"/><path d="M5 9 Q10 4 14 8 Q11 13 6 12Z M13 16 Q19 14 20 18 Q16 22 13 19Z" fill="#35E08A"/>'; break;
+      case 'halloween': inner = '<ellipse cx="12" cy="14" rx="10" ry="8.5" fill="#E8762B"/><path d="M11 6 Q12 2 16 1 L16.5 5 Q13 5.5 13 7Z" fill="#2E7D46"/><path d="M6 12 L9.5 12 L7.8 15.5Z M18 12 L14.5 12 L16.2 15.5Z" fill="#2A1400"/>'; break;
+      case 'diyas': inner = '<path d="M2 15 Q12 23 22 15 L19 12 L5 12Z" fill="#8A4A1F"/><path d="M12 2 C15.5 6.5 15.5 10 12 12 C8.5 10 8.5 6.5 12 2Z" fill="#FFD166"/>'; break;
+      case 'trophy': inner = '<path d="M6 3 L18 3 L17 12 Q16 17 12 17 Q8 17 7 12Z" fill="#FFD166"/><path d="M6 5 Q1.5 5.5 3 9.5 Q4 13 7.5 12 M18 5 Q22.5 5.5 21 9.5 Q20 13 16.5 12" fill="none" stroke="#FFD166" stroke-width="2.4"/><rect x="9" y="19" width="6" height="3.4" fill="#FFD166"/>'; break;
+      case 'labor': inner = '<circle cx="12" cy="12" r="6.5" fill="#5B8CFF"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5M4.2 4.2l3.5 3.5M16.3 16.3l3.5 3.5M19.8 4.2l-3.5 3.5M7.7 16.3l-3.5 3.5" stroke="#5B8CFF" stroke-width="3.2" stroke-linecap="round"/>'; break;
+      case 'winter': case 'groundhog': inner = '<path d="M12 1v22M2.5 6.5l19 11M21.5 6.5l-19 11" stroke="#BFE9FF" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="12" r="2.6" fill="#FFFFFF"/>'; break;
+      case 'summer': inner = '<circle cx="12" cy="12" r="6.5" fill="#FFD166"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M20 4l-3 3M7 17l-3 3" stroke="#FFD166" stroke-width="2.6" stroke-linecap="round"/>'; break;
+      case 'fools': inner = '<text x="12" y="20" text-anchor="middle" font-size="21" font-weight="900" fill="' + A + '">?</text>'; break;
+      case 'fibonacci': inner = '<path d="M3 21a9 9 0 0 1 9-9 7 7 0 0 1 7 7 5 5 0 0 1-5 5 3.5 3.5 0 0 1-3.5-3.5" fill="none" stroke="' + A + '" stroke-width="2.8" stroke-linecap="round"/>'; break;
+      case 'menorah': case 'kinara': inner = '<path d="M12 2 C15 6 15 9.5 12 11.5 C9 9.5 9 6 12 2Z" fill="#FFD166"/><rect x="10" y="12" width="4" height="9" rx="1.4" fill="#E8EEF7"/>'; break;
+      case 'papel': inner = '<path d="M4 3 L20 3 L20 19 Q16 15.5 12 19 Q8 15.5 4 19Z" fill="#FF5C8A"/><circle cx="12" cy="9.5" r="3.4" fill="#FFF3C4"/>'; break;
+      default: inner = '<path d="M12 1 L14.6 9.4 L23 9.7 L16.4 14.8 L18.7 23 L12 18.2 L5.3 23 L7.6 14.8 L1 9.7 L9.4 9.4Z" fill="' + A + '"/>';
+    }
+    return '<svg class="enchant-accessory-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + inner + '</svg>';
+  }
 
   function enchantStage(theme, cfg) {
     var stage = el('div', 'holiday-enchant-stage enchant-' + cfg.art);
     stage.setAttribute('aria-hidden', 'true');
-    var art = el('div', 'enchant-art');
-    var i, item;
     if (cfg.art === 'menorah' || cfg.art === 'kinara') {
+      var art = el('div', 'enchant-art');
       var lit = cfg.art === 'menorah' ? hanukkahNight() : 7;
       var candles = el('div', 'enchant-candles');
-      for (i = 0; i < (cfg.art === 'menorah' ? 9 : 7); i++) {
-        item = el('span', 'enchant-candle' + (i < lit || (cfg.art === 'menorah' && i === 4) ? ' lit' : ''));
+      for (var i = 0; i < (cfg.art === 'menorah' ? 9 : 7); i++) {
+        var item = el('span', 'enchant-candle' + (i < lit || (cfg.art === 'menorah' && i === 4) ? ' lit' : ''));
         item.appendChild(el('i', 'enchant-flame'));
         candles.appendChild(item);
       }
       art.appendChild(candles);
       art.appendChild(el('div', 'enchant-candle-base'));
-    } else if (cfg.art === 'fibonacci') {
-      art.innerHTML = '<svg class="enchant-spiral" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 82h104V8H38v52h52V30H58v22h22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 82a74 74 0 0 1 74-74 52 52 0 0 1 30 52 32 32 0 0 1-32 32 20 20 0 0 1-22-20 12 12 0 0 1 12-12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
-    } else if (cfg.art === 'pi') {
-      art.appendChild(el('span', 'enchant-pi-giant', 'π'));
-      art.appendChild(el('span', 'enchant-pi-ring ring-a'));
-      art.appendChild(el('span', 'enchant-pi-ring ring-b'));
-      art.appendChild(el('span', 'enchant-pi-slice', '◐'));
-    } else if (cfg.art === 'earth') {
-      art.appendChild(el('span', 'enchant-earth-globe', '🌎'));
-      art.appendChild(el('span', 'enchant-earth-orbit'));
-      art.appendChild(el('span', 'enchant-earth-leaf', '🍃'));
-    } else if (cfg.art === 'groundhog') {
-      art.appendChild(el('span', 'enchant-groundhog-sun', '☀'));
-      art.appendChild(el('span', 'enchant-groundhog-shadow', '2'));
-      art.appendChild(el('span', 'enchant-groundhog-burrow'));
-      art.appendChild(el('span', 'enchant-groundhog-snow', '❄ ❄ ❄'));
+      stage.appendChild(art);
     } else {
-      var sets = {
-        fireworks:['✦','★','2','3','5','7','✦'], lanterns:['🏮','福','🏮','●','🏮','福','🏮'],
-        hearts:['♥','♡','♥','2','♥','♡','♥'], rays:['★','✦','★','✦','★'],
-        stars:['★','✦','★','2','★','✦','★'], rainbow:['☘','●','☘','2','☘','●','☘'],
-        flowers:['✿','🦋','❀','2','✿','🦋','❀'], eggs:['🥚','✿','🥚','🐣','🥚','✿','🥚'],
-        fools:['?','!','2','?','3','!','5'], papel:['✦','🎉','✦','2','✦','🎉','✦'],
-        bouquet:['✿','♥','❀','✿','♥','❀','✿'], memorial:['★','✦','★','✦','★'],
-        juneteenth:['★','✦','★','2','★','✦','★'], trophy:['🏆','★','🏆','2','🏆','★','🏆'],
-        summer:['☀','🌊','☀','2','🌊','☀','✦'], labor:['⚙','★','⚙','2','⚙','★','⚙'],
-        patriot:['★','✦','★'], moon:['🏮','🌕','🏮','✦','🏮'],
-        fall:['🍂','🍁','●','2','🍂','🍁','●'], 'calm-light':['✦','★','✦'],
-        diyas:['🪔','✦','🪔','✦','🪔','✦','🪔'], halloween:['🎃','🦇','🌙','👻','🎃','🦇','🎃'],
-        veterans:['★','✦','★','✦','★'], harvest:['🎃','🌾','🍂','2','🎃','🌾','🍂'],
-        winter:['❄','✦','❄','2','❄','✦','❄']
-      };
-      (sets[cfg.art] || theme.symbols).forEach(function (s, idx) {
-        art.appendChild(el('span', 'enchant-art-item enchant-art-' + idx, s));
-      });
+      stage.innerHTML = svgScene(cfg.art);
     }
-    stage.appendChild(art);
     stage.appendChild(el('div', 'enchant-label', cfg.label));
     return stage;
   }
@@ -6686,7 +7087,7 @@ document.addEventListener('DOMContentLoaded', initPotw);
 
   function enchantFlurry(demo, symbols) {
     if (!demo || reduced || isCalmNow() || !symbols.length) return;
-    for (var i = 0; i < 24; i++) {
+    for (var i = 0; i < 14; i++) {
       var bit = el('span', 'enchant-flurry-bit', symbols[i % symbols.length]);
       bit.setAttribute('aria-hidden', 'true');
       bit.style.left = (4 + Math.random() * 92) + '%';
@@ -6722,7 +7123,7 @@ document.addEventListener('DOMContentLoaded', initPotw);
         var wrap = el('span', 'enchant-prime', 'Two');
         first.textContent = first.textContent.slice(3);
         h1.insertBefore(wrap, first);
-        var acc = el('span', 'enchant-accessory', cfg.accessory);
+        var acc = el('span', 'enchant-accessory'); acc.innerHTML = accessoryIcon(cfg.art);
         acc.setAttribute('aria-hidden', 'true');
         wrap.appendChild(acc);
       }
@@ -6732,7 +7133,7 @@ document.addEventListener('DOMContentLoaded', initPotw);
       document.querySelectorAll('.drill-art').forEach(function (art) {
         var symbol = art.querySelector('.drill-symbol');
         if (symbol && ['p', 'C', 'x', '△'].indexOf(symbol.textContent.trim()) !== -1 && !art.querySelector(':scope > .enchant-accessory')) {
-          var a = el('span', 'enchant-accessory', cfg.accessory);
+          var a = el('span', 'enchant-accessory'); a.innerHTML = accessoryIcon(cfg.art);
           a.setAttribute('aria-hidden', 'true');
           art.appendChild(a);
         }
@@ -6740,14 +7141,14 @@ document.addEventListener('DOMContentLoaded', initPotw);
       document.querySelectorAll('.stat-card').forEach(function (card) {
         var num = card.querySelector('.stat-num');
         if (num && num.textContent.trim() === '2' && !card.querySelector(':scope > .enchant-accessory')) {
-          var a = el('span', 'enchant-accessory', cfg.accessory);
+          var a = el('span', 'enchant-accessory'); a.innerHTML = accessoryIcon(cfg.art);
           a.setAttribute('aria-hidden', 'true');
           card.appendChild(a);
         }
       });
       document.querySelectorAll('.hero-prize').forEach(function (prize) {
         if (!prize.querySelector(':scope > .enchant-prize-symbol')) {
-          var s = el('span', 'enchant-prize-symbol', cfg.accessory);
+          var s = el('span', 'enchant-prize-symbol'); s.innerHTML = accessoryIcon(cfg.art);
           s.setAttribute('aria-hidden', 'true');
           prize.appendChild(s);
         }
@@ -6757,9 +7158,15 @@ document.addEventListener('DOMContentLoaded', initPotw);
     if ('MutationObserver' in window && !document.body.dataset.enchantObserver) {
       document.body.dataset.enchantObserver = '1';
       var timer = 0;
-      new MutationObserver(function () {
+      new MutationObserver(function (records) {
+        var relevant = records.some(function (r) {
+          return Array.prototype.some.call(r.addedNodes, function (n) {
+            return n.nodeType === 1 && (n.matches('.drill-art,.stat-card,.hero-prize') || n.querySelector('.drill-art,.stat-card,.hero-prize'));
+          });
+        });
+        if (!relevant) return;
         clearTimeout(timer);
-        timer = setTimeout(addAccessories, 80);
+        timer = setTimeout(addAccessories, 120);
       }).observe(document.body, { childList: true, subtree: true });
     }
 
@@ -6785,7 +7192,7 @@ document.addEventListener('DOMContentLoaded', initPotw);
       var lastTrail = 0;
       hero.addEventListener('pointermove', function (event) {
         var now = performance.now();
-        if (now - lastTrail < 80 || isCalmNow()) return;
+        if (now - lastTrail < 120 || isCalmNow()) return;
         lastTrail = now;
         var spark = el('span', 'festive-trail enchant-trail', cfg.trail[Math.floor(Math.random() * cfg.trail.length)]);
         spark.setAttribute('aria-hidden', 'true');
@@ -6799,24 +7206,28 @@ document.addEventListener('DOMContentLoaded', initPotw);
   }
 
 
+  function safeGlyph(sym) {
+    return /^[0-9.\u2605\u2726\u2665\u2661\u03c0\u798f\u2600\u2744\u2618\u2663?!.]$/.test(sym) ? sym : '✦';
+  }
+
   function decorate(theme) {
     var scene = el('div', 'holiday-scene');
     scene.setAttribute('aria-hidden', 'true');
     theme.symbols.slice(0, 6).forEach(function (s, i) {
-      var sp = el('span', 'holiday-scene-symbol holiday-scene-' + i, s);
+      var sp = el('span', 'holiday-scene-symbol holiday-scene-' + i, safeGlyph(s));
       scene.appendChild(sp);
     });
     document.body.insertBefore(scene, document.body.firstChild);
 
     var garland = el('div', 'holiday-garland');
     garland.setAttribute('aria-hidden', 'true');
-    for (var i = 0; i < 36; i++) garland.appendChild(el('span', 'holiday-light'));
+    for (var i = 0; i < 24; i++) garland.appendChild(el('span', 'holiday-light'));
     var topbar = document.querySelector('.topbar');
     if (topbar) topbar.appendChild(garland);
 
     var wordmark = document.querySelector('.wordmark');
     if (wordmark && !wordmark.querySelector('.holiday-badge')) {
-      var badge = el('span', 'holiday-badge', theme.symbols[0]);
+      var badge = el('span', 'holiday-badge', safeGlyph(theme.symbols[0]));
       badge.setAttribute('aria-hidden', 'true');
       wordmark.appendChild(badge);
     }
@@ -6838,12 +7249,12 @@ document.addEventListener('DOMContentLoaded', initPotw);
 
     var heroInner = document.querySelector('.hero-inner');
     if (heroInner) {
-      var chip = el('div', 'holiday-hero-chip', theme.symbols[0] + ' ' + theme.greeting + ' ' + theme.symbols[0]);
+      var chip = el('div', 'holiday-hero-chip', safeGlyph(theme.symbols[0]) + ' ' + theme.greeting + ' ' + safeGlyph(theme.symbols[0]));
       heroInner.insertBefore(chip, heroInner.firstChild);
     }
     var footer = document.querySelector('footer');
     if (footer) {
-      var foot = el('div', 'holiday-footer-scene', theme.symbols.join('  '));
+      var foot = el('div', 'holiday-footer-scene', theme.symbols.map(safeGlyph).join('  '));
       foot.setAttribute('aria-hidden', 'true');
       footer.insertBefore(foot, footer.firstChild);
     }
@@ -6851,7 +7262,7 @@ document.addEventListener('DOMContentLoaded', initPotw);
 
   function resizeCanvas() {
     if (!canvas) return;
-    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1 : 1.25);
     canvas.width = Math.floor(window.innerWidth * dpr);
     canvas.height = Math.floor(window.innerHeight * dpr);
     canvas.style.width = window.innerWidth + 'px';
@@ -6871,7 +7282,8 @@ document.addEventListener('DOMContentLoaded', initPotw);
       rot: Math.random() * Math.PI * 2,
       vr: (Math.random() - 0.5) * 0.025,
       color: colors[Math.floor(Math.random() * colors.length)],
-      symbol: theme.symbols[Math.floor(Math.random() * theme.symbols.length)],
+      symbol: safeGlyph(theme.symbols[Math.floor(Math.random() * theme.symbols.length)]),
+      font: '800 ' + Math.round(13 + Math.random() * 20) + 'px "Bricolage Grotesque", sans-serif',
       type: type,
       alpha: 0.28 + Math.random() * 0.42
     };
@@ -6889,14 +7301,14 @@ document.addEventListener('DOMContentLoaded', initPotw);
   }
 
   function explode(rocket) {
-    var count = reduced ? 0 : 54;
+    var count = reduced ? 0 : (window.innerWidth < 640 ? 20 : 30);
     for (var i = 0; i < count; i++) {
       var a = (i / count) * Math.PI * 2;
       var speed = 1.2 + Math.random() * 3.4;
       particles.push({
         x: rocket.x, y: rocket.y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed,
         size: 11 + Math.random() * 13, rot: a, vr: 0.02, color: rocket.color,
-        symbol: ['✦','★','2','3','5','7'][i % 6], type: 'burst', alpha: 1, life: 70 + Math.random() * 35
+        symbol: ['✦','★','2','3','5','7'][i % 6], font: '800 16px "Bricolage Grotesque", sans-serif', type: 'burst', alpha: 1, life: 70 + Math.random() * 35
       });
     }
   }
@@ -6926,9 +7338,8 @@ document.addEventListener('DOMContentLoaded', initPotw);
       ctx.translate(p.x, p.y); ctx.rotate(p.rot);
       ctx.globalAlpha = Math.max(0, p.alpha);
       ctx.fillStyle = p.color;
-      ctx.font = '800 ' + p.size + 'px "Bricolage Grotesque", sans-serif';
+      ctx.font = p.font || '800 18px "Bricolage Grotesque", sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.shadowColor = p.color; ctx.shadowBlur = theme.level === 1 ? 12 : 5;
       ctx.fillText(p.symbol, 0, 0);
       ctx.restore();
     });
@@ -6940,24 +7351,41 @@ document.addEventListener('DOMContentLoaded', initPotw);
     canvas = el('canvas', 'holiday-canvas');
     canvas.setAttribute('aria-hidden', 'true');
     document.body.insertBefore(canvas, document.body.firstChild);
-    ctx = canvas.getContext('2d');
+    ctx = canvas.getContext('2d', { alpha: true });
     resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-    var count = theme.level === 1 ? 74 : theme.level === 2 ? 38 : 22;
-    if (window.innerWidth < 640) count = Math.round(count * 0.62);
+    var resizeRaf = 0;
+    window.addEventListener('resize', function () {
+      if (resizeRaf) return;
+      resizeRaf = requestAnimationFrame(function () { resizeRaf = 0; resizeCanvas(); });
+    });
+    var mobile = window.innerWidth < 640;
+    var count = theme.level === 1 ? (mobile ? 20 : 36) : theme.level === 2 ? (mobile ? 12 : 22) : (mobile ? 8 : 14);
     for (var i = 0; i < count; i++) {
       var p = spawnParticle(theme, false);
       p.y = Math.random() * window.innerHeight;
       particles.push(p);
     }
-    if (theme.particle === 'fireworks') { launchFirework(theme, 1); launchFirework(theme, 1); }
-    function frame() {
+    if (theme.particle === 'fireworks') launchFirework(theme, 1);
+    var lastFrame = 0, resumeTimer = 0;
+    function scheduleResumeCheck() {
+      if (resumeTimer) return;
+      resumeTimer = setTimeout(function () { resumeTimer = 0; frame(performance.now()); }, 500);
+    }
+    function frame(now) {
+      raf = 0;
       var calm = isCalmNow();
       document.body.classList.toggle('holiday-calm', calm);
-      if (!calm && !document.hidden) drawParticles(theme, window.__primiHolidayIntensity || 1);
+      if (calm || document.hidden) { scheduleResumeCheck(); return; }
+      if (now - lastFrame >= 33) {
+        lastFrame = now;
+        drawParticles(theme, window.__primiHolidayIntensity || 1);
+      }
       raf = requestAnimationFrame(frame);
     }
-    frame();
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && !raf) frame(performance.now());
+    });
+    frame(performance.now());
   }
 
   function centralMidnightEpoch() {

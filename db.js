@@ -145,6 +145,37 @@ const SCHEMA = [
     UNIQUE(username, request_id)
   )`,
   `CREATE INDEX IF NOT EXISTS idx_xp_theme_votes_option ON xp_theme_votes(option_id)`,
+  // ---- Shop bundles (Dec 19, 2026) ----
+  // One row per paid bundle. Main bundles are one per student;
+  // seasonal bundles are one per student per season (season_key is
+  // the season year, '' for main bundles). stripe_session_id is the
+  // webhook idempotency guard. Bundle credits are banked choices:
+  // a drill pack credit, a contest score report credit, or a
+  // printable puzzle credit, redeemed later by the student.
+  `CREATE TABLE IF NOT EXISTS bundle_purchases (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL,
+    bundle_id TEXT NOT NULL,
+    season_key TEXT NOT NULL DEFAULT '',
+    stripe_session_id TEXT UNIQUE NOT NULL,
+    grants_json TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(username, bundle_id, season_key)
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_bundle_purchases_username ON bundle_purchases(username)`,
+  `CREATE TABLE IF NOT EXISTS bundle_credits (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    source_session TEXT NOT NULL,
+    seq INTEGER NOT NULL DEFAULT 1,
+    status TEXT NOT NULL DEFAULT 'available',
+    detail TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    redeemed_at TEXT,
+    UNIQUE(source_session, kind, seq)
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_bundle_credits_username ON bundle_credits(username, kind, status)`,
   // ---- Per-month contest roster (Nov 30, 2026) ----
   // One row per user per contest (contest_key is the contest date,
   // e.g. '2027-02-20'). Registering for a contest creates a row here;
@@ -1956,6 +1987,8 @@ async function deleteUserAccount(userId) {
     { sql: 'DELETE FROM xp_cosmetics WHERE username = ?', args: [user.username] },
     { sql: 'DELETE FROM xp_mystery_boxes WHERE username = ?', args: [user.username] },
     { sql: 'DELETE FROM xp_theme_votes WHERE username = ?', args: [user.username] },
+    { sql: 'DELETE FROM bundle_purchases WHERE username = ?', args: [user.username] },
+    { sql: 'DELETE FROM bundle_credits WHERE username = ?', args: [user.username] },
     { sql: 'DELETE FROM potw_submissions WHERE username = ?', args: [user.username] },
     { sql: 'DELETE FROM trick_submissions WHERE username = ?', args: [user.username] },
     { sql: 'DELETE FROM trick_attempts WHERE username = ?', args: [user.username] },
@@ -3615,6 +3648,94 @@ async function getSupportersWall() {
   );
 }
 
+
+// ---- Shop bundles (Dec 19, 2026) ----
+async function recordBundlePurchaseRow(username, bundleId, seasonKey, stripeSessionId) {
+  const info = await run(
+    `INSERT OR IGNORE INTO bundle_purchases (username, bundle_id, season_key, stripe_session_id)
+     VALUES (?, ?, ?, ?)`,
+    [username, bundleId, String(seasonKey || ''), String(stripeSessionId || '')]
+  );
+  return { inserted: Number((info && (info.rowsAffected ?? info.changes)) || 0) > 0 };
+}
+async function hasBundlePurchaseRow(username, bundleId, seasonKey) {
+  const row = await getOne(
+    'SELECT id FROM bundle_purchases WHERE username = ? AND bundle_id = ? AND season_key = ?',
+    [username, bundleId, String(seasonKey || '')]
+  );
+  return !!row;
+}
+async function hasBundlePurchaseSession(username, stripeSessionId) {
+  const row = await getOne(
+    'SELECT id FROM bundle_purchases WHERE username = ? AND stripe_session_id = ?',
+    [username, String(stripeSessionId || '')]
+  );
+  return !!row;
+}
+async function getBundlePurchaseBySession(stripeSessionId) {
+  return (await getOne(
+    `SELECT username, bundle_id AS bundleId, season_key AS seasonKey, grants_json AS grantsJson
+     FROM bundle_purchases WHERE stripe_session_id = ?`,
+    [String(stripeSessionId || '')]
+  )) || null;
+}
+async function setBundleGrants(stripeSessionId, grantsJson) {
+  await run('UPDATE bundle_purchases SET grants_json = ? WHERE stripe_session_id = ?',
+    [String(grantsJson || ''), String(stripeSessionId || '')]);
+}
+async function getBundlePurchases(username) {
+  return getAll(
+    `SELECT bundle_id AS bundleId, season_key AS seasonKey, created_at AS createdAt
+     FROM bundle_purchases WHERE username = ? ORDER BY created_at ASC, id ASC`,
+    [username]
+  );
+}
+async function grantBundleCredit(username, kind, sourceSession, seq) {
+  const info = await run(
+    `INSERT OR IGNORE INTO bundle_credits (username, kind, source_session, seq)
+     VALUES (?, ?, ?, ?)`,
+    [username, kind, String(sourceSession || ''), Number(seq) || 1]
+  );
+  return { inserted: Number((info && (info.rowsAffected ?? info.changes)) || 0) > 0 };
+}
+async function getBundleCredits(username) {
+  return getAll(
+    `SELECT id, kind, status, detail, created_at AS createdAt, redeemed_at AS redeemedAt
+     FROM bundle_credits WHERE username = ? ORDER BY created_at ASC, id ASC`,
+    [username]
+  );
+}
+async function countAvailableBundleCredits(username, kind) {
+  const row = await getOne(
+    "SELECT COUNT(*) AS n FROM bundle_credits WHERE username = ? AND kind = ? AND status = 'available'",
+    [username, kind]
+  );
+  return Number((row && row.n) || 0);
+}
+async function redeemBundleCredit(username, kind, detail) {
+  const row = await getOne(
+    `SELECT id FROM bundle_credits
+     WHERE username = ? AND kind = ? AND status = 'available'
+     ORDER BY created_at ASC, id ASC LIMIT 1`,
+    [username, kind]
+  );
+  if (!row) return { ok: false };
+  const info = await run(
+    `UPDATE bundle_credits SET status = 'redeemed', detail = ?, redeemed_at = datetime('now')
+     WHERE id = ? AND status = 'available'`,
+    [String(detail || ''), row.id]
+  );
+  return { ok: Number((info && (info.rowsAffected ?? info.changes)) || 0) > 0, id: row.id };
+}
+// Refresh a mock purchase date so a bundle grant extends access
+// (1 month single, 6 months division bundle) for tests already owned.
+async function refreshMockPurchase(username, mockTestId, version) {
+  await run(
+    "UPDATE mock_purchases SET purchased_at = datetime('now') WHERE username = ? AND mock_test_id = ? AND version = ?",
+    [username, mockTestId, version || getCurrentMockVersion()]
+  );
+}
+
 // ---- Detailed Score Report purchases (contest $4.99 per report; Dec 2026) ----
 // One purchase covers ONE test (one contest attempt or one mock
 // attempt). report_key is 'contest-2027-02-20' or
@@ -4155,6 +4276,17 @@ module.exports = {
   castXpThemeVote,
   getXpThemeVoteCounts,
   getSupportersWall,
+  recordBundlePurchaseRow,
+  hasBundlePurchaseRow,
+  hasBundlePurchaseSession,
+  getBundlePurchaseBySession,
+  setBundleGrants,
+  getBundlePurchases,
+  grantBundleCredit,
+  getBundleCredits,
+  countAvailableBundleCredits,
+  redeemBundleCredit,
+  refreshMockPurchase,
   recordDonation,
   getDonations,
   expireProblemSponsorClaims,

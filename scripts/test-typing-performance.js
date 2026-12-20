@@ -1,0 +1,13 @@
+const fs = require('fs');
+const assert = require('assert');
+const app = fs.readFileSync('public/app.js', 'utf8');
+const css = fs.readFileSync('public/styles.css', 'utf8');
+assert(app.includes('typedVisible') && app.includes('requestAnimationFrame(typedFrame)'), 'hero typing rAF/offscreen');
+assert(app.includes('now - lastFrame >= 33'), 'holiday canvas 30fps cap');
+assert(!app.includes('ctx.shadowBlur'), 'no per-particle canvas shadow blur');
+assert(app.includes('mobile ? 20 : 36'), 'reduced holiday particles');
+assert(app.includes("window.innerWidth < 640 ? 34 : 44"), 'reduced snow globe flakes');
+assert(css.includes('.typed-wrap{contain:layout style'), 'typing layout containment');
+assert(css.includes('@media(max-width:900px),(pointer:coarse)'), 'mobile paint reductions');
+assert(!css.includes('.float-symbol{position:absolute;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-variant-numeric:tabular-nums;opacity:.11;animation:floaty linear infinite;will-change:transform}') || css.includes('.float-symbol{will-change:auto}'), 'floating primes no permanent will-change');
+console.log('typing performance tests passed');

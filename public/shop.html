@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<script src="/theme-init.js?v=20261219-xpmystery1"></script>
+<script src="/theme-init.js?v=20261219-holidayart1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Primi Math Shop</title>
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261219-xpmystery1">
+<link rel="stylesheet" href="/styles.css?v=20261219-holidayart1">
 </head>
 <body data-page="shop">
 
@@ -71,11 +71,13 @@
           <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Shop section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
         </div>
         <div class="sec-body">
-        <p class="sec-sub">Mock tests, drill packs, and XP rewards.</p>
+        <p class="sec-sub">Mock tests, drill packs, bundles, and XP rewards.</p>
+        <div class="notice" role="note"><strong>All sales are final. No refunds for anything.</strong> This includes bundles, XP, mock tests, drill packs, and score reports. Digital access is delivered immediately after payment. Check the item, division, level, and signed-in account before paying. <a href="/terms.html#refund-policy">Refund policy</a></div>
 
         <div class="shop-tabs" role="tablist" aria-label="Shop sections">
           <button type="button" class="shop-tab active" role="tab" id="tab-mock-tests" aria-selected="true" aria-controls="panel-mock-tests" data-shop-tab="mock-tests">Mock Tests</button>
           <button type="button" class="shop-tab" role="tab" id="tab-drill-packs" aria-selected="false" aria-controls="panel-drill-packs" data-shop-tab="drill-packs" tabindex="-1">Drill Packs</button>
+          <button type="button" class="shop-tab" role="tab" id="tab-bundles" aria-selected="false" aria-controls="panel-bundles" data-shop-tab="bundles" tabindex="-1">Bundles</button>
           <button type="button" class="shop-tab" role="tab" id="tab-xp-shop" aria-selected="false" aria-controls="panel-xp-shop" data-shop-tab="xp-shop" tabindex="-1">XP Shop</button>
         </div>
 
@@ -97,10 +99,19 @@
         <div class="notice hidden" id="shop-note"></div>
         <div id="shop-grid"><p class="muted">Loading drill packs…</p></div>
         </div>
+        <div class="shop-panel hidden" role="tabpanel" id="panel-bundles" aria-labelledby="tab-bundles">
+        <p class="sec-sub">Bundle packs with variety: mocks, drills, XP, cosmetics, and credits.</p>
+        <ul class="compact-list"><li>Seller: Primi Math LLC.</li><li>Sign in first so everything credits the right student. A parent can pay at Stripe checkout.</li><li>Main and subject bundles: one per student. Seasonal bundles: one each season.</li><li>Mock tests go to your division. Single mocks last 1 month. Champion all 10 last 6 months.</li><li>Drill, score report, and printable puzzle credits wait below until you choose.</li><li>Already own a cosmetic or theme? Its XP value comes back as purchased XP.</li><li>Purchased XP never changes contest score, placement, prizes, or badges.</li></ul>
+        <div id="bundle-credits" class="portal-section-card hidden"></div>
+        <div id="bundle-grid" class="xp-deal-grid"><p class="muted">Loading bundles…</p></div>
+        <p class="muted small" id="bundle-msg" role="status"></p>
+        <div id="bundle-puzzle-sheet" class="hidden"></div>
+        </div>
+
         <div class="shop-panel hidden" role="tabpanel" id="panel-xp-shop" aria-labelledby="tab-xp-shop"><div id="xp-shop">
         <p class="sec-sub">Earn XP. Spend XP. Keep your badges. Cosmetics and purchased XP never change contest score, placement, prizes, or badges.</p>
         <div class="portal-section-card" id="xp-shop-balance-card"><h3 class="mt">Your XP</h3><p class="muted" id="xp-shop-status">Sign in to see your XP balance, badges, and theme colors.</p><p id="xp-shop-auth-actions"><a class="btn" href="/portal.html">Sign in</a> <a class="btn ghost" href="/register.html">Register free</a></p></div>
-        <section class="portal-section-card" aria-labelledby="xp-buy-heading"><h3 class="mt" id="xp-buy-heading">Buy XP</h3><ul class="compact-list"><li>Sign in first so XP credits the right student.</li><li>A parent can pay at Stripe checkout. Receipt goes to the parent email.</li><li>Purchased XP buys themes, mocks, drills, and cosmetics only.</li><li>Never contest score, placement, prizes, or badges. Badges use earned XP only.</li></ul><div id="xp-buy-deals" class="xp-deal-grid"><p class="muted">Loading XP deals…</p></div><p class="muted small" id="xp-buy-msg" role="status"></p></section>
+        <section class="portal-section-card" aria-labelledby="xp-buy-heading"><h3 class="mt" id="xp-buy-heading">Buy XP</h3><ul class="compact-list"><li>Seller: Primi Math LLC.</li><li>Sign in first so XP credits the right student.</li><li>A parent can pay at Stripe checkout. Receipt goes to the parent email.</li><li>Purchased XP buys themes, mocks, drills, and cosmetics only.</li><li>Never contest score, placement, prizes, or badges. Badges use earned XP only.</li></ul><div id="xp-buy-deals" class="xp-deal-grid"><p class="muted">Loading XP deals…</p></div><p class="muted small" id="xp-buy-msg" role="status"></p></section>
         <section class="portal-section-card" aria-labelledby="xp-mystery-heading"><h3 class="mt" id="xp-mystery-heading">Mystery box</h3><ul class="compact-list"><li><strong>75 XP</strong> for one random cosmetic only.</li><li>Odds: Common 60%, Rare 25%, Epic 12%, Legendary 3%.</li><li>Duplicate cosmetic gives <strong>20 XP back</strong>.</li><li>Never contest score, placement, prizes, or badges.</li></ul><div id="xp-mystery"><p class="muted">Sign in to open a mystery box.</p></div><p class="muted small" id="xp-mystery-msg" role="status"></p></section>
         <section class="portal-section-card" aria-labelledby="xp-cosmetics-heading"><h3 class="mt" id="xp-cosmetics-heading">Profile cosmetics and flex</h3><ul class="compact-list"><li>Username color: 30 XP. Avatar frame: 45 XP. Profile banner: 60 XP.</li><li>Certificate frame: 75 XP. Prime pet badge: 90 XP.</li><li>Pi Day badge: 31 XP, March 1 to March 31.</li><li>Christmas hat: 50 XP, December 1 to December 31.</li><li>New Year fireworks banner: 100 XP, December 31 to January 31.</li><li>Animated username: 120 XP. Cursor trail: 65 XP.</li><li>Supporters wall name: 200 XP. Birthday banner: 50 XP.</li><li>Vote next theme: 30 XP per vote.</li><li>Self-serve redeem. Equip or unequip anytime. No contest advantage.</li></ul><div id="xp-cosmetics"><p class="muted">Sign in to redeem and equip cosmetics.</p></div><p class="muted small" id="xp-cosmetics-msg" role="status"></p><div id="xp-theme-vote"></div><p class="muted small" id="xp-theme-vote-msg" role="status"></p></section>
         <section class="portal-section-card" aria-labelledby="xp-supporters-heading"><h3 class="mt" id="xp-supporters-heading">Supporters wall</h3><p class="muted small">Students who redeemed and equipped the 200 XP supporters wall name. Username and grade only.</p><div id="xp-supporters-wall"><p class="muted">Loading supporters…</p></div></section>
@@ -122,12 +133,12 @@
     <div class="wrap foot-inner">
       <div class="foot-wordmark"><a href="/">PRIMI <span class="accent">MATH</span>™</a></div>
       <p class="foot-contact">Questions? Contact us at <a href="mailto:help@primimath.com">help@primimath.com</a></p>
-<p class="foot-contact"><a href="/shop.html#xp-shop">XP Shop</a> &middot; <a href="/scoring.html">Scoring</a> &middot; <a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/faq.html">FAQ</a> &middot; <a href="/about-founder.html">About the Founder</a> &middot; <a href="/journal.html">Journal</a> &middot; <a href="/sponsorship.html">Sponsorship</a></p>
+<p class="foot-contact"><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/terms.html#refund-policy">Refund Policy</a> &middot; <a href="/faq.html">FAQ</a> &middot; <a href="/about-founder.html">About the Founder</a> &middot; <a href="/journal.html">Journal</a> &middot; <a href="/sponsorship.html">Sponsorship</a></p>
       <p class="foot-contact">Primi Math is not affiliated with or endorsed by the MAA, which runs the AMC and AIME.</p>
-      <p class="foot-contact">© 2026 Primi Math™. All rights reserved.</p>
+      <p class="foot-contact">© 2026 Primi Math LLC. All rights reserved.</p>
     </div>
   </footer>
 
-<script src="/app.js?v=20261219-xpmystery1"></script>
+<script src="/app.js?v=20261219-holidayart1"></script>
 </body>
 </html>
