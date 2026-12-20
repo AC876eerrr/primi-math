@@ -374,15 +374,15 @@ body.test-focus-mode #portal{padding-top:18px}
 .fullscreen-warning-card p{color:var(--muted);margin-bottom:18px}
 .fullscreen-warning-actions{display:flex;gap:10px;flex-wrap:wrap}
 .fullscreen-exit-note{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.mock-mode-warning{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.68)}
-.mock-mode-card{width:min(640px,100%);border:2px solid var(--lime);background:var(--panel);color:var(--text);padding:26px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.mock-mode-warning{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.68);overflow-y:auto}
+.mock-mode-card{width:min(640px,100%);max-width:calc(100vw - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;box-sizing:border-box;border:2px solid var(--lime);border-radius:20px;background:var(--panel);color:var(--text);padding:26px;box-shadow:0 24px 70px rgba(0,0,0,.45);overflow-wrap:break-word}
 .mock-mode-card h3{font-size:1.5rem;margin-bottom:10px}
 .mock-mode-card p{color:var(--muted);margin-bottom:18px}
-.mock-mode-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-.mock-mode-option{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;white-space:normal;line-height:1.4;padding:16px}
+.mock-mode-options{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:16px}
+.mock-mode-options .mock-mode-option{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;min-width:0;box-sizing:border-box;border-radius:18px;text-align:left;white-space:normal;line-height:1.45;padding:18px 20px;overflow-wrap:break-word}
 .mock-mode-option strong{font-size:1.05rem}
 .mock-mode-option span{font-weight:500}
-@media(max-width:639px){.mock-mode-warning{padding:14px}.mock-mode-options{grid-template-columns:1fr}}
+@media(max-width:760px){.mock-mode-warning{padding:14px}.mock-mode-card{max-width:calc(100vw - 28px);padding:20px}.mock-mode-options{grid-template-columns:minmax(0,1fr)}}
 .fullscreen-exit-note .btn{margin-left:auto}
 @media(max-width:639px){
   .test-topbar{align-items:flex-start;padding:10px 12px}

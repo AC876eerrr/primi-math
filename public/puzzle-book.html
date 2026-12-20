@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Puzzle Book | Primi Math</title>
+<meta name="description" content="Play Primi Math puzzle books interactively on the site. Story map, hints, stars, and prime rewards. No download.">
+<link rel="stylesheet" href="/styles.css?v=20261220-puzzleplay1">
+<style>
+.pb-wrap{max-width:980px;margin:0 auto;padding:18px 14px 70px}
+.pb-hero{border-radius:28px;padding:28px 22px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(135deg,#123c2b,#0b6b4f 55%,#7ac70c)}
+.pb-hero[data-theme=space]{background:linear-gradient(135deg,#101736,#3b2a7a 55%,#0ea5b7)}
+.pb-hero[data-theme=island]{background:linear-gradient(135deg,#075985,#0d9488 55%,#84cc16)}
+.pb-hero[data-theme=detective]{background:linear-gradient(135deg,#1f2937,#374151 55%,#b45309)}
+.pb-hero[data-theme=dragon]{background:linear-gradient(135deg,#450a0a,#991b1b 55%,#d97706)}
+.pb-hero[data-theme=inventor]{background:linear-gradient(135deg,#312e81,#6d28d9 55%,#db2777)}
+.pb-hero[data-theme=carnival]{background:linear-gradient(135deg,#831843,#db2777 50%,#f59e0b)}
+.pb-hero h1{margin:.2em 0;font-size:clamp(30px,6vw,52px);line-height:1.05}
+.pb-primes{font-size:28px;letter-spacing:.35em;opacity:.9}
+.pb-bar{height:18px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin-top:14px}
+.pb-fill{height:100%;background:#d9f99d;width:0;transition:width .5s}
+.pb-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pb-stat{background:rgba(255,255,255,.18);padding:8px 14px;border-radius:99px;font-weight:700}
+.pb-chapter{margin:26px 0 8px;font-size:22px}
+.pb-map{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.pb-node{border:3px solid var(--border,#334155);background:var(--card,#0f172a);color:inherit;border-radius:20px;padding:14px 8px;cursor:pointer;text-align:center;font:inherit}
+.pb-node:nth-child(even){transform:translateY(14px)}
+.pb-node .num{font-size:26px;font-weight:900;display:block}
+.pb-node .stars{color:#f59e0b;letter-spacing:2px;min-height:20px;display:block}
+.pb-node.done{border-color:#84cc16;background:rgba(132,204,22,.16)}
+.pb-node.locked{opacity:.45}
+.pb-node.current{outline:4px solid #facc15}
+.pb-card{margin-top:34px;border-radius:28px;padding:24px;background:var(--card,#111827);border:2px solid var(--border,#334155)}
+.pb-card h2{font-size:clamp(24px,4vw,36px);margin:.2em 0}
+.pb-mission{background:rgba(250,204,21,.16);border-left:6px solid #facc15;padding:12px 16px;border-radius:14px;font-weight:700}
+.pb-clues{background:#f8fafc;color:#111827;border-radius:16px;padding:16px;overflow-x:auto;font-family:ui-monospace,Menlo,monospace;font-size:15px;line-height:1.5;white-space:pre}
+.pb-example{background:rgba(14,165,183,.14);padding:12px 16px;border-radius:14px}
+.pb-q{font-size:20px;font-weight:800}
+.pb-answer{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pb-answer input{font-size:24px;padding:12px 16px;border-radius:14px;border:3px solid #84cc16;width:min(260px,70vw);text-align:center;font-weight:800}
+.pb-btn{font:inherit;font-weight:800;border:0;border-radius:99px;padding:13px 22px;cursor:pointer;background:#84cc16;color:#122b05}
+.pb-btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.pb-btn:disabled{opacity:.5}
+.pb-feedback{font-size:19px;font-weight:800;min-height:28px}
+.pb-solution{background:rgba(132,204,22,.14);padding:16px;border-radius:16px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:99}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+@media(max-width:640px){.pb-map{grid-template-columns:repeat(3,1fr)}.pb-node:nth-child(even){transform:none}.pb-card{padding:18px}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}.pb-fill{transition:none}}
+</style></head>
+<body>
+<main class="pb-wrap">
+<p><a href="/shop.html#puzzle-books">← Puzzle Books shop</a> · <a href="/portal.html">Portal</a></p>
+<section class="pb-hero" id="hero"><div class="pb-primes" aria-hidden="true">2 3 5 7 11 13</div>
+<p id="kicker">Interactive puzzle book · play on this site, no download</p><h1 id="title">Loading your adventure…</h1>
+<p id="subtitle"></p><div class="pb-bar"><div class="pb-fill" id="fill"></div></div>
+<div class="pb-stats"><span class="pb-stat" id="stat-solved">0 of 20 solved</span><span class="pb-stat" id="stat-stars">☆ 0 stars</span><span class="pb-stat" id="stat-prime">Prime reward: solve 2</span></div>
+</section>
+<div id="map"></div>
+<section class="pb-card" id="card"><p>Loading puzzle…</p></section>
+</main>
+<script>
+(function(){
+"use strict";
+var id=new URLSearchParams(location.search).get('book')||'puzzle-carnival';
+var book=null,current=1,tries=0,hintUsed=false,solutionUsed=false;
+var key='primi-puzzle-progress-'+id;
+var progress={}; try{progress=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function save(){try{localStorage.setItem(key,JSON.stringify(progress))}catch(e){}}
+function solvedCount(){return Object.keys(progress).filter(function(k){return progress[k]>0}).length}
+function starCount(){return Object.values(progress).reduce(function(a,b){return a+b},0)}
+function confetti(){var box=document.createElement('div');box.className='confetti';var colors=['#84cc16','#facc15','#38bdf8','#f472b6','#a78bfa'];
+for(var i=0;i<70;i++){var p=document.createElement('i');p.style.left=Math.random()*100+'vw';p.style.background=colors[i%5];p.style.animationDelay=(Math.random()*.5)+'s';p.style.transform='rotate('+(Math.random()*360)+'deg)';box.appendChild(p)}
+document.body.appendChild(box);setTimeout(function(){box.remove()},3200)}
+function renderStats(){var s=solvedCount();document.getElementById('fill').style.width=(s*5)+'%';
+document.getElementById('stat-solved').textContent=s+' of 20 solved';
+document.getElementById('stat-stars').textContent='★ '+starCount()+' stars';
+var primes=[2,3,5,7,11,13,17,19];var next=primes.find(function(p){return s<p});
+document.getElementById('stat-prime').textContent=s>=20?'Prime Champion! Book complete':next?('Prime reward at '+next+' solved'):'Almost there!';}
+function renderMap(){var chapters=['Chapter 1 · Warm-up wonders','Chapter 2 · Trickier trails','Chapter 3 · Brain boosters','Chapter 4 · Final boss puzzles'];
+var html='';for(var c=0;c<4;c++){html+='<h2 class="pb-chapter">'+chapters[c]+'</h2><div class="pb-map">';
+for(var i=c*5+1;i<=c*5+5;i++){var locked=!book.owned&&i>1;var stars=progress[i]?'★'.repeat(progress[i])+'☆'.repeat(3-progress[i]):'☆☆☆';
+html+='<button type="button" class="pb-node'+(progress[i]?' done':'')+(locked?' locked':'')+(i===current?' current':'')+'" data-n="'+i+'"><span class="num">'+(locked?'🔒':i)+'</span>'+esc(book.puzzles[i-1].title)+'<span class="stars">'+stars+'</span></button>'}
+html+='</div>'}document.getElementById('map').innerHTML=html;
+document.querySelectorAll('.pb-node').forEach(function(b){b.addEventListener('click',function(){openPuzzle(+b.dataset.n)})});renderStats()}
+function openPuzzle(n){current=n;tries=0;hintUsed=false;solutionUsed=false;renderMap();var p=book.puzzles[n-1];var card=document.getElementById('card');
+if(!book.owned&&n>1){card.innerHTML='<h2>🔒 Puzzle '+n+': '+esc(p.title)+'</h2><p>This puzzle is inside the full interactive book.</p><p><a class="pb-btn" href="/shop.html#puzzle-books" style="display:inline-block;text-decoration:none">Get the book in the shop</a></p><p>Or try <button class="pb-btn ghost" id="try1" type="button">Puzzle 1 free</button></p>';
+document.getElementById('try1').onclick=function(){openPuzzle(1)};card.scrollIntoView({behavior:'smooth'});return}
+card.innerHTML='<p>Puzzle '+n+' of 20'+(!book.owned?' · free preview':'')+'</p><h2>'+esc(p.title)+'</h2><p>'+esc(p.story)+'</p>'
++'<p class="pb-mission">Your mission: '+esc(p.mission)+'</p><h3>Rules</h3><p>'+esc(p.rules)+'</p>'
++(p.diagram?'<h3>Picture clues</h3><div class="pb-clues">'+esc(p.diagram)+'</div>':'')
++(p.example?'<div class="pb-example"><strong>Example:</strong> '+esc(p.example)+'</div>':'')
++'<p class="pb-q">'+esc(p.question)+'</p>'
++'<div class="pb-answer"><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer" placeholder="Your answer">'
++'<button class="pb-btn" id="check" type="button">Check answer</button>'
++'<button class="pb-btn ghost" id="hint" type="button">Hint</button>'
++'<button class="pb-btn ghost" id="reveal" type="button">Show solution</button></div>'
++'<p class="pb-feedback" id="feedback" role="status"></p><div id="extra"></div>'
++(n<20?'<p><button class="pb-btn ghost" id="next" type="button">Next puzzle →</button></p>':'');
+document.getElementById('check').onclick=check;
+document.getElementById('ans').addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+document.getElementById('hint').onclick=function(){hintUsed=true;document.getElementById('extra').innerHTML='<div class="pb-example"><strong>Hint:</strong> '+esc(p.hint)+'</div>'};
+document.getElementById('reveal').onclick=function(){solutionUsed=true;reveal()};
+var next=document.getElementById('next');if(next)next.onclick=function(){openPuzzle(n+1);document.getElementById('card').scrollIntoView({behavior:'smooth'})};
+}
+function post(path,body){return fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+function award(){var stars=solutionUsed?1:(hintUsed||tries>1)?2:3;if(!progress[current]||progress[current]<stars)progress[current]=stars;save();renderMap()}
+function check(){var v=document.getElementById('ans').value.trim();var fb=document.getElementById('feedback');
+if(!v){fb.textContent='Type your answer first.';return}tries++;
+post('/api/puzzle-books/'+encodeURIComponent(id)+'/check',{n:current,answer:v}).then(function(out){
+if(out.correct){fb.textContent='🎉 Correct! You earned prime power!';award();confetti();
+document.getElementById('extra').innerHTML='<div class="pb-solution"><strong>Solution:</strong> '+esc(out.solution)+'</div>'}
+else fb.textContent='Not quite. Try again, or tap Hint. You can do it!';
+}).catch(function(){fb.textContent='Could not check right now. Try again.'})}
+function reveal(){post('/api/puzzle-books/'+encodeURIComponent(id)+'/reveal',{n:current}).then(function(out){
+document.getElementById('extra').innerHTML='<div class="pb-solution"><strong>Answer: '+esc(out.answerText)+'</strong><br>'+esc(out.solution)+'</div>';
+document.getElementById('feedback').textContent='Study the solution, then try the next puzzle!';award()})}
+fetch('/api/puzzle-books/'+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(out){
+if(!out.ok)throw new Error(out.error||'not found');book=out.book;
+document.title=book.title+' | Primi Math';
+document.getElementById('hero').dataset.theme=book.theme;
+document.getElementById('title').textContent=book.title;
+document.getElementById('kicker').textContent=book.level+' · Book '+book.book+' · Interactive on this site · No download';
+document.getElementById('subtitle').textContent=book.owned?'Pick a stop on the story map and start solving!':'Free preview: play Puzzle 1. Buy the book to unlock all 20 puzzles.';
+var first=book.puzzles.find(function(p){return !progress[p.n]});openPuzzle(book.owned&&first?first.n:1);
+}).catch(function(){document.getElementById('card').innerHTML='<h2>Book not found</h2><p><a href="/shop.html#puzzle-books">Back to Puzzle Books</a></p>'});
+})();
+</script></body></html>

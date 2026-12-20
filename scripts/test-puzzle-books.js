@@ -32,7 +32,7 @@ function staticChecks() {
   assert(shop.includes('data-shop-tab="puzzle-books"'), 'Puzzle Books tab');
   assert(shop.includes('id="panel-puzzle-books"'), 'Puzzle Books panel');
   assert(shop.includes('$14.99 each'), 'puzzle price copy');
-  assert(shop.includes('20261220-mystery36-2'), 'cache bust');
+  assert(shop.includes('20261220-puzzleplay1'), 'cache bust');
   const app = read('public/app.js');
   for (const [id] of EXPECTED) assert(app.includes(id), 'fallback ' + id);
   assert(app.includes('puzzle-grades-3-5-trilogy') && app.includes('puzzle-grades-6-8-trilogy'), 'fallback trilogies');
@@ -75,7 +75,7 @@ async function main() {
       assert.equal(b.priceCents, 3499, b.id + ' price');
       assert.equal(b.paymentReady, false, b.id + ' coming soon without link');
       assert.equal(b.owned, false, b.id + ' not owned as guest');
-      assert.equal(b.files.length, 3, b.id + ' 3 downloads');
+      assert.equal(b.files.length, 3, b.id + ' 3 interactive books');
       assert.equal(b.bundleProductIds.length, 3, b.id + ' grants 3 books');
     }
     for (const b of books) {
@@ -87,6 +87,28 @@ async function main() {
       const r = await fetch('http://127.0.0.1:3252/shop-files/' + file);
       assert.equal(r.status, 403, file + ' guest direct blocked');
     }
+
+    // Interactive reader: guest preview Puzzle 1 only, answers server-side.
+    const dataBooks = JSON.parse(read('data/puzzle-books.json')).books;
+    assert.equal(dataBooks.length, 6, '6 interactive books data');
+    for (const bk of dataBooks) {
+      assert.equal(bk.puzzles.length, 20, bk.id + ' 20 puzzles');
+      for (const pz of bk.puzzles) assert(pz.title && pz.question && pz.hint && pz.answer && pz.solution, bk.id + ' puzzle ' + pz.n + ' complete');
+      const r = await fetch('http://127.0.0.1:3252/api/puzzle-books/' + bk.id);
+      const out = await r.json();
+      assert.equal(out.book.owned, false, bk.id + ' guest not owned');
+      assert.equal(out.book.puzzles.length, 20, bk.id + ' map titles');
+      assert(!JSON.stringify(out).includes('"answer"'), bk.id + ' no answers leaked');
+      const p1 = bk.puzzles[0];
+      const chk = await (await fetch('http://127.0.0.1:3252/api/puzzle-books/' + bk.id + '/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n: 1, answer: p1.answer }) })).json();
+      assert.equal(chk.correct, true, bk.id + ' puzzle 1 answer verifies');
+      const locked = await fetch('http://127.0.0.1:3252/api/puzzle-books/' + bk.id + '/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n: 2, answer: bk.puzzles[1].answer }) });
+      assert.equal(locked.status, 403, bk.id + ' puzzle 2 locked for guest');
+    }
+    const reader = read('public/puzzle-book.html');
+    for (const needle of ['story map', 'Check answer', 'Hint', 'Show solution', 'confetti', 'Prime reward', 'No download']) assert(reader.includes(needle), 'reader ' + needle);
+    assert(read('public/app.js').includes('Try Puzzle 1 free'), 'shop free preview');
+    assert(read('public/shop.html').includes('No download. Try Puzzle 1 free'), 'shop interactive copy');
     const dl = await fetch('http://127.0.0.1:3252/api/shop/puzzle-carnival/download');
     assert(dl.status === 401 || dl.status === 403, 'guest download blocked');
     const tdl = await fetch('http://127.0.0.1:3252/api/shop/puzzle-grades-3-5-trilogy/download?file=book-1');
