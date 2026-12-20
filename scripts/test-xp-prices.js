@@ -57,14 +57,20 @@ for (const page of ['public/index.html','public/prizes.html','public/faq.html','
 const app2 = read('public/app.js');
 assert(app2.includes("typed.dataset.typingStarted") && app2.includes('demo-armed') && app2.includes('threshold: 0.1'), 'typing and demo robust init');
 const exactPlacement = [
-  '1st:</strong> $50 Amazon gift card, 180 XP, $25 AoPS coupon, 6-month Brilliant Premium, gold certificate.',
-  '2nd:</strong> $30 Amazon gift card, 120 XP, silver certificate.',
-  '3rd:</strong> $20 Amazon gift card, 60 XP, bronze certificate.',
+  '1st:</strong> $50 Amazon gift card, 180 XP, $25 AoPS coupon, 6-month Brilliant Premium ($180 value), Gold certificate.',
+  '2nd:</strong> $30 Amazon gift card, 120 XP, Silver certificate.',
+  '3rd:</strong> $20 Amazon gift card, 60 XP, Bronze certificate.',
 ];
 for (const page of ['public/index.html','public/prizes.html','public/faq.html','public/contest.html','public/results.html','public/register.html','public/sponsorship.html','public/shop.html']) {
   for (const line of exactPlacement) assert(read(page).includes(line), 'exact placement prize in ' + page + ': ' + line);
 }
-for (const old of ['150 XP, $25 AoPS', '100 XP, silver certificate', '50 XP, bronze certificate', '150/100/50']) {
+for (const page of ['public/index.html','public/prizes.html','public/faq.html','public/contest.html','public/results.html','public/register.html','public/sponsorship.html','public/shop.html','public/terms.html']) {
+  const text = read(page);
+  assert(!text.includes('6-month Brilliant Premium,') && !text.includes('6-month Brilliant Premium</td>') && !text.includes('6-month Brilliant Premium for'), 'Brilliant $180 value everywhere in ' + page);
+  assert(!/\b(gold|silver|bronze) certificate/.test(text), 'Gold Silver Bronze capitalized in ' + page);
+}
+assert(read('public/index.html').includes('<div>(from our sponsors)</div></div>'), 'sponsor note at end of podium prize box');
+for (const old of ['150 XP, $25 AoPS', '100 XP, Silver certificate', '50 XP, Bronze certificate', '150/100/50']) {
   for (const [name, text] of [['shop', xpShop], ['organizer', organizer], ['app', app], ['faq', faq], ['server', server], ['db', db]]) {
     assert(!new RegExp('(^|[^0-9,])' + old.replace('/', '\\/')).test(text), 'old placement XP gone from ' + name + ': ' + old);
   }
