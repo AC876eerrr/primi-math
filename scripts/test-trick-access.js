@@ -80,11 +80,13 @@ async function runMode(testMode, port) {
       assert.strictEqual(res.status, 303, 'test gate login');
       let pageRes = await jar.fetch('http://localhost:' + port + '/');
       let pageText = await pageRes.text();
-      assert.ok(pageText.includes('all open on this test site with no sign up needed'), 'test homepage trick copy');
+      assert.ok(pageText.includes('Test site: this trick and all 10 sets are open now.'), 'test homepage trick copy');
+      assert.ok(!/61 tricks|6 courses|61-week|Trick courses/.test(pageText), 'test homepage exposes no course library');
       assert.ok(!pageText.includes('Sets 2 to 10 are free with sign up'), 'test homepage has no signup gate copy');
       pageRes = await jar.fetch('http://localhost:' + port + '/trick-of-the-week.html');
       pageText = await pageRes.text();
-      assert.ok(pageText.includes('Test site: all 10 sets are open. No sign up, registration, or sign in needed.'), 'test trick page copy');
+      assert.ok(pageText.includes('Test site: this trick and all 10 sets are open now.'), 'test trick page copy');
+      assert.ok(!/61 tricks|6 courses|61-week|Trick courses|api\/trick-library/.test(pageText), 'test trick page exposes no course library');
       let out = await json(jar, 'http://localhost:' + port + '/api/trick-of-the-week');
       assert.strictEqual(out.data.started, true);
       assert.strictEqual(out.data.testSiteMode, true);
@@ -97,8 +99,15 @@ async function runMode(testMode, port) {
       return;
     }
 
-    // Signed out live: Set 1 only.
-    let out = await json(jar, 'http://localhost:' + port + '/api/trick-of-the-week');
+    // Signed out live: Set 1 only. Future course material is private.
+    let out = await json(jar, 'http://localhost:' + port + '/api/trick-library');
+    assert.strictEqual(out.status, 404, 'course library API is not served');
+    out = await json(jar, 'http://localhost:' + port + '/api/trick-of-the-week?week=2027-01-09');
+    assert.strictEqual(out.data.started, false, 'future trick lesson is not served');
+    assert.ok(!out.data.examples && !out.data.steps, 'future lesson content is private');
+    out = await json(jar, 'http://localhost:' + port + '/api/trick-of-the-week/start', post({ setIndex: 0, weekStart: '2027-01-09' }));
+    assert.strictEqual(out.status, 404, 'future trick set cannot start');
+    out = await json(jar, 'http://localhost:' + port + '/api/trick-of-the-week');
     assert.strictEqual(out.data.started, true);
     assert.strictEqual(out.data.signedIn, false);
     assert.strictEqual(out.data.freeSetCount, 1);
@@ -161,6 +170,16 @@ async function runMode(testMode, port) {
     'Test site: all 10 sets are open. No sign up, registration, or sign in needed.',
   ]) assert.ok(page.includes(needle), 'trick page copy: ' + needle);
   assert.ok(home.includes('Set 1 is free with no sign up. Sets 2 to 10 are free with sign up.'), 'homepage copy');
+  assert.ok(home.includes('A new trick every Saturday at 10:00 AM CT, starting Saturday, January 2, 2027.'), 'homepage first trick copy');
+  for (const bad of ['61 tricks', '6 courses', '61-week', 'Trick courses', 'api/trick-library']) {
+    assert.ok(!page.includes(bad), 'trick page must not expose: ' + bad);
+    assert.ok(!home.includes(bad), 'homepage must not expose: ' + bad);
+  }
+  assert.ok(!fs.existsSync(path.join(root, 'data/trick-library.json')), 'full trick library data is not in deploy tree');
+  const firstTrick = JSON.parse(fs.readFileSync(path.join(root, 'data/trick-of-the-week.json'), 'utf8'));
+  assert.strictEqual(firstTrick.title, 'Add to 10 Ones Digit');
+  assert.strictEqual(firstTrick.weekStart, '2027-01-02');
+  assert.strictEqual(firstTrick.sets.length, 10);
   await runMode(false, 3221);
   await runMode(true, 3222);
   console.log('trick access checks passed');
