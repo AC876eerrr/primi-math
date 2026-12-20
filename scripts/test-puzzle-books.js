@@ -32,7 +32,7 @@ function staticChecks() {
   assert(shop.includes('data-shop-tab="puzzle-books"'), 'Puzzle Books tab');
   assert(shop.includes('id="panel-puzzle-books"'), 'Puzzle Books panel');
   assert(shop.includes('$14.99 each'), 'puzzle price copy');
-  assert(shop.includes('20261220-puzzleplay1'), 'cache bust');
+  assert(shop.includes('20261220-puzzlerules1'), 'cache bust');
   const app = read('public/app.js');
   for (const [id] of EXPECTED) assert(app.includes(id), 'fallback ' + id);
   assert(app.includes('puzzle-grades-3-5-trilogy') && app.includes('puzzle-grades-6-8-trilogy'), 'fallback trilogies');
@@ -43,10 +43,67 @@ function staticChecks() {
   for (const [id] of EXPECTED) assert(example.includes('"' + id + '"'), 'stripe key ' + id);
   assert(example.includes('"puzzle-grades-3-5-trilogy"'), 'stripe key grades 3 to 5 trilogy');
   assert(example.includes('"puzzle-grades-6-8-trilogy"'), 'stripe key grades 6 to 8 trilogy');
+  const interactive = JSON.parse(read('data/puzzle-books.json')).books;
+  const embeddedDiagrams = JSON.parse(read('data/puzzle-diagrams.json'));
+  assert.equal(embeddedDiagrams.format, 'png-base64', 'embedded diagram format');
+  const crypto = require('crypto');
+  const starMap = { Easy: 3, Medium: 4, Hard: 5, Legendary: 6 };
+  let diagramCount = 0;
+  for (const bk of interactive) {
+    assert.equal(bk.puzzles.length, 20, bk.id + ' interactive puzzles');
+    for (const pz of bk.puzzles) {
+      assert.equal(pz.maxStars, starMap[pz.difficulty], bk.id + ' puzzle ' + pz.n + ' difficulty stars');
+      assert(!('diagram' in pz), bk.id + ' puzzle ' + pz.n + ' no text diagram substitute');
+      assert.equal(pz.diagramImage, bk.id + '/' + String(pz.n).padStart(2, '0') + '.png', bk.id + ' puzzle ' + pz.n + ' original diagram mapping');
+      const entry = embeddedDiagrams.diagrams[bk.id][String(pz.n)];
+      assert(entry && typeof entry.base64 === 'string', bk.id + ' puzzle ' + pz.n + ' embedded diagram');
+      const img = Buffer.from(entry.base64, 'base64');
+      assert.equal(img.length, entry.bytes, bk.id + ' puzzle ' + pz.n + ' embedded byte count');
+      assert.equal(crypto.createHash('sha256').update(img).digest('hex'), entry.sha256,
+        bk.id + ' puzzle ' + pz.n + ' embedded sha256');
+      assert(img.length > 5000 && img[0] === 0x89 && img[1] === 0x50, bk.id + ' puzzle ' + pz.n + ' PNG diagram');
+      diagramCount++;
+    }
+  }
+  assert.equal(diagramCount, 120, '120 original diagrams');
+  assert(fs.statSync(path.join(root, 'data/puzzle-diagrams.json')).size < 5 * 1024 * 1024,
+    'one embedded diagram file under 5 MiB');
+  // Rule cards are display-only: Goal / Allowed moves / Win condition must
+  // reconstruct the exact mission, numbered rules, and question for all 120.
+  const readerHtml = read('public/puzzle-book.html');
+  const fnStart = readerHtml.indexOf('function shortLines');
+  const fnEnd = readerHtml.indexOf('function guideHtml');
+  assert(fnStart >= 0 && fnEnd > fnStart, 'reader rule-card functions');
+  const esc = (s) => String(s);
+  const { shortLines, parseRules } = new Function('esc', readerHtml.slice(fnStart, fnEnd) + ';return {shortLines,parseRules};')(esc);
+  const linesText = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  let ruleCardCount = 0;
+  for (const bk of interactive) {
+    for (const pz of bk.puzzles) {
+      assert.equal(linesText(shortLines(pz.mission)), pz.mission, bk.id + ' puzzle ' + pz.n + ' exact Goal');
+      assert.equal(linesText(shortLines(pz.question)), pz.question, bk.id + ' puzzle ' + pz.n + ' exact Win condition');
+      const rules = parseRules(pz.rules);
+      assert(rules.length >= 2 && rules.length <= 5, bk.id + ' puzzle ' + pz.n + ' numbered rule cards');
+      assert.deepEqual(rules.map((r) => r.n), rules.map((_, i) => i + 1), bk.id + ' puzzle ' + pz.n + ' rule numbering');
+      assert.equal(rules.map((r) => r.n + '. ' + linesText(shortLines(r.text))).join(' '), pz.rules,
+        bk.id + ' puzzle ' + pz.n + ' exact rules in cards');
+      ruleCardCount += rules.length;
+    }
+  }
+  assert.equal(ruleCardCount, 372, '372 top-level rule cards across 120 puzzles');
+  const madame = interactive[0].puzzles[19];
+  assert.equal(parseRules(madame.rules).length, 3, 'Madame Zara nested steps stay in rule 3');
+  assert(parseRules(madame.rules)[2].text.includes('1. Think of any number.'), 'Madame Zara nested step 1 preserved');
+  for (const needle of ['>Goal</h3>', '>Allowed moves</h3>', '>Win condition</h3>', 'pb-rule-card', 'pb-rule-num', 'Follow each numbered rule.']) {
+    assert(readerHtml.includes(needle), 'reader rule cards ' + needle);
+  }
+  assert(!readerHtml.includes('<h3>Rules</h3><p>'), 'no old rules paragraph');
   const server = read('server.js');
   assert(server.includes('puzzle-trilogy-amount-mismatch'), 'trilogy amount check');
   assert(server.includes('duplicateBooks.length * 120'), 'duplicate XP value');
   assert(server.includes("session.id + ':puzzle-duplicate'"), 'duplicate XP idempotent by session');
+  assert(server.includes("'puzzle-diagrams.json'"), 'server reads one embedded diagram file');
+  assert(!server.includes("'data', 'puzzle-diagrams'"), 'server does not need 120 diagram PNG uploads');
 }
 async function main() {
   staticChecks();
@@ -104,9 +161,23 @@ async function main() {
       assert.equal(chk.correct, true, bk.id + ' puzzle 1 answer verifies');
       const locked = await fetch('http://127.0.0.1:3252/api/puzzle-books/' + bk.id + '/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n: 2, answer: bk.puzzles[1].answer }) });
       assert.equal(locked.status, 403, bk.id + ' puzzle 2 locked for guest');
+      assert(out.book.puzzles[0].diagramUrl.endsWith('/diagram/1'), bk.id + ' puzzle 1 original diagram url');
+      assert.equal(out.book.puzzles[1].locked, true, bk.id + ' puzzle 2 locked payload');
+      assert(!('story' in out.book.puzzles[1]) && !('rules' in out.book.puzzles[1]) && !('diagramUrl' in out.book.puzzles[1]), bk.id + ' locked content hidden');
+      assert(out.book.puzzles.every((pz) => pz.difficulty && pz.maxStars >= 3 && pz.maxStars <= 6), bk.id + ' difficulty stars in payload');
+      const diagram = await fetch('http://127.0.0.1:3252/api/puzzle-books/' + bk.id + '/diagram/1');
+      assert.equal(diagram.status, 200, bk.id + ' puzzle 1 diagram served');
+      assert((diagram.headers.get('content-type') || '').includes('image/png'), bk.id + ' diagram png');
+      const expectedDiagram = Buffer.from(
+        JSON.parse(read('data/puzzle-diagrams.json')).diagrams[bk.id]['1'].base64, 'base64');
+      assert(Buffer.from(await diagram.arrayBuffer()).equals(expectedDiagram),
+        bk.id + ' diagram endpoint exact embedded PNG bytes');
+      const lockedDiagram = await fetch('http://127.0.0.1:3252/api/puzzle-books/' + bk.id + '/diagram/2');
+      assert.equal(lockedDiagram.status, 403, bk.id + ' puzzle 2 diagram locked');
     }
     const reader = read('public/puzzle-book.html');
-    for (const needle of ['story map', 'Check answer', 'Hint', 'Show solution', 'confetti', 'Prime reward', 'No download']) assert(reader.includes(needle), 'reader ' + needle);
+    for (const needle of ['story map', 'Check answer', 'Hint', 'Show solution', 'confetti', 'Prime reward', 'No download', 'Original diagram', 'diagramUrl', 'pb-difficulty', 'up to ', 'totalMaxStars', 'earnedStars', 'migrateLegacy']) assert(reader.includes(needle), 'reader ' + needle);
+    assert(!reader.includes('Picture clues') && !reader.includes('pb-clues'), 'no text picture-clue substitute');
     assert(read('public/app.js').includes('Try Puzzle 1 free'), 'shop free preview');
     assert(read('public/shop.html').includes('No download. Try Puzzle 1 free'), 'shop interactive copy');
     const dl = await fetch('http://127.0.0.1:3252/api/shop/puzzle-carnival/download');
