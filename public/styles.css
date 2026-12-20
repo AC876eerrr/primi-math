@@ -108,7 +108,7 @@ body[data-page="support-thanks"],html[data-page="support-thanks"]{
 .accent-top{border-top:3px solid var(--page-accent)}
 
 /* ---------- XP theme colors (Dec 9, 2026) ----------
-   A student who redeems 100 XP for a theme color picks it on the
+   A student who redeems 15 XP for a theme color picks it on the
    portal; the choice is stored per student and applied through
    html[data-xp-theme]. Each theme recolors the lime accent family
    only, so the navy brand and every page stay the same shape. The
@@ -648,7 +648,7 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 .nav-group.open .nav-group-btn span{transform:rotate(180deg)}
 .nav-group-btn:hover{color:var(--page-accent-text)}
 .nav-group-btn:focus-visible{outline:2px solid var(--page-accent);outline-offset:-2px}
-.nav-menu{position:absolute;top:100%;left:0;z-index:60;min-width:190px;max-width:calc(100vw - 24px);padding:6px;background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.28);visibility:hidden;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s,transform .15s,visibility .15s}
+.nav-menu{position:absolute;top:100%;left:0;z-index:90;min-width:190px;max-width:calc(100vw - 24px);padding:6px;background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.28);visibility:hidden;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s,transform .15s,visibility .15s}
 .nav-group.open .nav-menu,.nav-group:focus-within .nav-menu{visibility:visible;opacity:1;transform:none;pointer-events:auto}
 @media(hover:hover) and (pointer:fine){.nav-group:hover .nav-menu{visibility:visible;opacity:1;transform:none;pointer-events:auto}.nav-group:hover .nav-group-btn span{transform:rotate(180deg)}}
 .nav-menu-link{display:flex;align-items:center;min-height:44px;padding:10px 12px;border-radius:8px;color:var(--text);text-decoration:none;font-weight:700;font-size:.92rem}
@@ -804,9 +804,9 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
    with stepped heights so it reads as a podium at every width. */
 .hero-prize-strip{display:grid;grid-template-columns:.9fr 1.2fr 1fr;align-items:end;gap:14px;width:100%;max-width:820px;margin:0 auto 12px}
 .hero-prize{position:relative;overflow:hidden;border-radius:18px;padding:22px 12px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.55)}
-.hero-prize-first{order:2;min-height:200px;background:linear-gradient(145deg,#FFF3A6,#FFD84D 45%,#F5A623);border:3px solid #FFE873;color:#3A2600;box-shadow:0 18px 44px rgba(255,196,0,.38),inset 0 1px 0 #fff}
-.hero-prize-second{order:3;min-height:166px;background:linear-gradient(145deg,#FFFFFF,#DCE6F2 50%,#AFC0D4);border:3px solid #E8F1FA;color:#18283A}
-.hero-prize-third{order:1;min-height:148px;background:linear-gradient(145deg,#FFD7B0,#E99A5B 52%,#B96A32);border:3px solid #FFC08A;color:#351B08}
+.hero-prize-first{order:2;min-height:216px;background:linear-gradient(145deg,#FFF3A6,#FFD84D 45%,#F5A623);border:3px solid #FFE873;color:#3A2600;box-shadow:0 18px 44px rgba(255,196,0,.38),inset 0 1px 0 #fff}
+.hero-prize-second{order:3;min-height:180px;background:linear-gradient(145deg,#FFFFFF,#DCE6F2 50%,#AFC0D4);border:3px solid #E8F1FA;color:#18283A}
+.hero-prize-third{order:1;min-height:156px;background:linear-gradient(145deg,#FFD7B0,#E99A5B 52%,#B96A32);border:3px solid #FFC08A;color:#351B08}
 .hero-prize-place{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .hero-prize strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:3.2rem;font-weight:800;line-height:1;margin:8px 0 7px}
 .hero-prize-first strong{font-size:4.1rem}
@@ -826,7 +826,7 @@ th{color:var(--muted);font-size:.78rem;letter-spacing:.12em;text-transform:upper
 .sponsor-logo-small{height:28px;padding:5px 8px;gap:6px}
 .sponsor-logo-small .sponsor-logo-icon{height:28px}
 .sponsor-logo-small .sponsor-logo-wordmark{height:19px}
-@media(max-width:520px){.hero-prize-strip{gap:8px}.hero-prize{padding:14px 5px 12px;border-radius:14px}.hero-prize-first{min-height:162px}.hero-prize-second{min-height:140px}.hero-prize-third{min-height:128px}.hero-prize-place{font-size:.74rem}.hero-prize strong{font-size:2.05rem}.hero-prize-first strong{font-size:2.6rem}.hero-prize-third strong{font-size:1.85rem}.hero-prize span:last-child{font-size:.74rem}.hero-prize-heading{font-size:1.08rem}.hero-prize-note{font-size:1rem;padding:12px 14px}.sponsor-logo-large{height:44px;max-width:100%}}
+@media(max-width:520px){.hero-prize-strip{gap:8px}.hero-prize{padding:14px 5px 12px;border-radius:14px}.hero-prize-first{min-height:176px}.hero-prize-second{min-height:150px}.hero-prize-third{min-height:132px}.hero-prize-place{font-size:.74rem}.hero-prize strong{font-size:2.05rem}.hero-prize-first strong{font-size:2.6rem}.hero-prize-third strong{font-size:1.85rem}.hero-prize span:last-child{font-size:.74rem}.hero-prize-heading{font-size:1.08rem}.hero-prize-note{font-size:1rem;padding:12px 14px}.sponsor-logo-large{height:44px;max-width:100%}}
 .hero-gift-cards{font-size:1.05rem;margin:0}
 .hero-gift-cards strong{color:var(--lime-text)}
 .hero-sponsor-line{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center}
@@ -1415,7 +1415,10 @@ section h2{letter-spacing:-.02em}
     radial-gradient(820px 520px at 96% 4%,color-mix(in srgb,var(--h-accent-2) 20%,transparent),transparent 70%),
     linear-gradient(180deg,#FFFDF5,color-mix(in srgb,var(--h-accent) 10%,#FFFDF5));
 }
-:is(body.holiday-on,html.holiday-on body) main,:is(body.holiday-on,html.holiday-on body) .sticky-head,:is(body.holiday-on,html.holiday-on body) footer,:is(body.holiday-on,html.holiday-on body) .holiday-banner{position:relative;z-index:2}
+:is(body.holiday-on,html.holiday-on body) main,:is(body.holiday-on,html.holiday-on body) footer,:is(body.holiday-on,html.holiday-on body) .holiday-banner{position:relative;z-index:2}
+/* Header stays above holiday banners so the Contest dropdown
+   (Results, FAQ, Prizes) is never covered by the Christmas tab. */
+:is(body.holiday-on,html.holiday-on body) .sticky-head{position:sticky;top:0;z-index:80}
 .holiday-scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .holiday-scene::before{content:"";position:absolute;inset:0;background:
   radial-gradient(circle at 4% 18%,var(--h-glow),transparent 24%),
@@ -1698,9 +1701,19 @@ html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .hero-pri
   background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),rgba(255,255,255,.18) 34%,transparent 58%),linear-gradient(145deg,rgba(255,255,255,.28),transparent 55%);
   border:3px solid rgba(255,255,255,.72);box-shadow:inset 0 -14px 24px rgba(0,0,0,.16),0 12px 26px rgba(0,0,0,.22)}
 html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .hero-prize-first strong{width:124px;height:124px}
+html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .hero-prize-third strong{width:88px;height:88px}
+/* Christmas ornament circles add content height, so restate clear
+   podium steps here: gold tallest, silver middle, bronze shortest. */
+html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .hero-prize-first{min-height:268px}
+html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .hero-prize-second{min-height:234px}
+html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .hero-prize-third{min-height:208px}
 @media(max-width:520px){
-  html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .hero-prize strong{width:70px;height:70px}
+  html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .hero-prize strong{width:70px;height:70px;margin:8px auto 6px}
   html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .hero-prize-first strong{width:84px;height:84px}
+  html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .hero-prize-third strong{width:60px;height:60px}
+  html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .hero-prize-first{min-height:184px}
+  html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .hero-prize-second{min-height:160px}
+  html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .hero-prize-third{min-height:142px}
   .pascal-num{min-width:26px;font-size:.9rem}
 }
 
