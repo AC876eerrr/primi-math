@@ -323,7 +323,8 @@ function render(data) {
   const extra = document.getElementById('top3-extra');
   const flourish = document.getElementById('top3-flourish');
   if (isTop3) {
-    extra.textContent = 'A top-three finish in the ' + divLabel + '.';
+    const placeXp = data.place === 1 ? 150 : data.place === 2 ? 100 : 50;
+    extra.textContent = 'A top-three finish in the ' + divLabel + '. Placement prize: ' + placeXp + ' XP.';
     extra.classList.remove('hidden');
     flourish.classList.remove('hidden');
   } else {

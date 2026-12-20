@@ -920,6 +920,22 @@ a.level-card:hover{border-color:var(--lime-text)}
   padding:20px;margin-top:18px;
 }
 .portal-section-card > h3:first-child{margin-top:0}
+/* Compact copy: short bullets and link cards (Dec 19, 2026). */
+.compact-list{margin:8px 0 8px 20px;padding:0;color:var(--muted);line-height:1.55}
+.compact-list li{margin:5px 0}
+.compact-list strong{color:var(--text)}
+.compact-grid{display:grid;gap:16px;margin-top:18px}
+@media(min-width:820px){.compact-grid{grid-template-columns:1fr 1fr}}
+.compact-grid .portal-section-card{margin-top:0}
+.portal-link-cards{display:grid;gap:12px;margin-top:18px}
+@media(min-width:700px){.portal-link-cards{grid-template-columns:1fr 1fr}}
+.portal-link-card{display:block;border:1px solid var(--border);background:var(--panel-2);padding:16px 18px;color:var(--text);text-decoration:none}
+.portal-link-card strong{display:block;font-family:"Bricolage Grotesque","Archivo",sans-serif;font-size:1.12rem;color:var(--lime-text);margin-bottom:4px}
+.portal-link-card span{display:block;color:var(--muted);line-height:1.45}
+.portal-link-card:hover{border-color:var(--lime)}
+.prize-bullets{margin:8px 0 8px 20px;padding:0;color:var(--muted);line-height:1.55}
+.prize-bullets li{margin:5px 0}
+.prize-bullets strong{color:var(--text)}
 .portal-rules-cards{display:grid;gap:16px;margin-top:18px}
 .portal-card{
   border:1px solid var(--border);background:var(--panel-2);

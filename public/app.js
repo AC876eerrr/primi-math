@@ -563,33 +563,14 @@ function renderResultCounts(elementId, result) {
 }
 
 function scoreStrategyHtml() {
-  return '<p>Each question has five choices, A to E. Your score is in points out of 150.</p>'
-    + '<div class="score-strategy-points">'
-    + '<div class="score-strategy-point"><strong>+5</strong>Correct Q1-5</div>'
-    + '<div class="score-strategy-point"><strong>+10</strong>Correct Q6-10</div>'
-    + '<div class="score-strategy-point"><strong>+15</strong>Correct Q11-15</div>'
-    + '<div class="score-strategy-point"><strong>+1</strong>Blank</div>'
-    + '<div class="score-strategy-point"><strong>-2.5</strong>Wrong Q1-5</div>'
-    + '<div class="score-strategy-point"><strong>-5</strong>Wrong Q6-10</div>'
-    + '<div class="score-strategy-point"><strong>-7.5</strong>Wrong Q11-15</div>'
-    + '</div>'
-    + '<p><strong>Ties are broken by time. If scores are tied, the student who finished faster ranks higher.</strong> An exact tie on score and time shares the place.</p>'
-    + '<p>A pure random guess among all 5 choices has expected value <strong>-1</strong> on questions 1 to 5, '
-    + '<strong>-2</strong> on questions 6 to 10, and <strong>-3</strong> on questions 11 to 15. '
-    + 'Leaving a question blank earns <strong>+1</strong> for sure, so blank beats a random guess in every block.</p>'
-    + '<p>Answering beats blank in expected value only when your chance of being correct is above '
-    + 'about <strong>47%</strong> on questions 1 to 5, above <strong>40%</strong> on questions 6 to 10, '
-    + 'and above about <strong>38%</strong> on questions 11 to 15. Eliminating choices changes the math:</p>'
-    + '<div class="score-table-wrap"><table class="score-table"><thead><tr>'
-    + '<th>Choices left</th><th>Q1-5 guess</th><th>Q6-10 guess</th><th>Q11-15 guess</th><th>Best choice</th>'
-    + '</tr></thead><tbody>'
-    + '<tr><td>5</td><td>-1</td><td>-2</td><td>-3</td><td>Leave blank (+1)</td></tr>'
-    + '<tr><td>4</td><td>about -0.63</td><td>-1.25</td><td>about -1.88</td><td>Leave blank (+1)</td></tr>'
-    + '<tr><td>3</td><td>0</td><td>0</td><td>0</td><td>Leave blank (+1)</td></tr>'
-    + '<tr><td>2</td><td>+1.25</td><td>+2.5</td><td>+3.75</td><td>Answer it</td></tr>'
-    + '<tr><td>1</td><td>+5</td><td>+10</td><td>+15</td><td>Answer it</td></tr>'
-    + '</tbody></table></div>'
-    + '<p>Use <strong>Clear Selection (Leave Blank)</strong> to remove an answer and take the +1 blank point instead of risking -2.5, -5, or -7.5 by question block.</p>';
+  return '<ul class="compact-list">'
+    + '<li><strong>Q1-5:</strong> correct +5, wrong -2.5, blank +1.</li>'
+    + '<li><strong>Q6-10:</strong> correct +10, wrong -5, blank +1.</li>'
+    + '<li><strong>Q11-15:</strong> correct +15, wrong -7.5, blank +1.</li>'
+    + '<li><strong>Maximum:</strong> 150. Faster finish wins a score tie.</li>'
+    + '<li><strong>Guessing:</strong> blank beats a random guess. Down to 2 choices, answer it.</li>'
+    + '</ul>'
+    + '<p><a href="/scoring.html">Full scoring page</a></p>';
 }
 
 function renderScoreStrategy() {
@@ -2624,7 +2605,9 @@ async function handleRegisterContest() {
     const { data } = await api('/api/portal/register-contest', { method: 'POST', body: JSON.stringify({}) });
     if (data && data.ok) {
       if (state.portalStudent) state.portalStudent.registeredForContest = true;
-      note.textContent = 'You are registered for this contest.';
+      note.textContent = 'You are registered for this contest. You earned 20 XP.';
+      loadXpProfile();
+      fillPortalPotw();
       updatePortalNotices();
     } else {
       note.textContent = 'Could not register. Please try again.';
@@ -4290,7 +4273,7 @@ async function loadPublicStandings() {
     }
     const divisions = (data.divisions || []).filter((d) => d.entries && d.entries.length);
     if (!divisions.length) { wrap.innerHTML = '<p class="muted">No results yet.</p>'; return; }
-    wrap.innerHTML = '<p class="muted">Only the top 3 in each division are shown. <strong>Ties are broken by time. If scores are tied, the student who finished faster ranks higher.</strong></p>';
+    wrap.innerHTML = '<p class="muted">Top 3 per division. Faster finish wins a score tie.</p>';
     divisions.forEach((div) => {
       const h = document.createElement('h3');
       h.textContent = (div.label || div.division) + (div.grades ? ': Grades ' + div.grades[0] + ' to ' + div.grades[div.grades.length - 1] : '');
@@ -5364,22 +5347,20 @@ async function fillPortalPotw() {
   try {
     const { data } = await api('/api/portal/me');
     if (data && typeof data.totalXp === 'number') {
-      xpEl.textContent = 'Your XP: ' + data.totalXp;
+      const spendable = typeof data.spendableXp === 'number' ? data.spendableXp : data.totalXp;
+      xpEl.textContent = 'XP balance: ' + spendable + ' spendable (' + data.totalXp + ' lifetime)';
+      const balanceEl = $('#portal-xp-balance');
+      if (balanceEl) balanceEl.textContent = spendable + ' XP to spend';
     }
   } catch (e) { /* not signed in; leave the XP line blank */ }
 }
 
-/* ----- XP profile, badges, themes and rewards (Dec 9, 2026) -----
-   Lifetime XP is earned only by correct Problem of the Week answers
-   (10 XP each). Badges are earned on lifetime XP, so spending XP
-   never loses one. A theme color costs 15 spendable XP; a free mock
-   test costs 45 spendable XP; one drill pack costs 75 spendable XP.
-   There is NO self-serve redeem button
-   and no student redeem endpoint: to redeem, the student emails
-   help@primimath.com, and the organizer grants the reward from the
-   organizer panel. That instruction is in bold wherever a reward is
-   shown. The student can only pick the active theme among themes
-   already unlocked for them. */
+/* ----- XP profile, badges, themes and rewards -----
+   Earn: registration 20 XP, Problem of the Week 10 XP, Trick 5 XP,
+   placement 150/100/50 XP. Spend: theme 15 XP, mock test 45 XP,
+   drill pack 75 XP. Full details live on /xp-shop.html. The portal
+   shows only a compact balance and link. Redemption is by email to
+   help@primimath.com and the organizer grants the reward. */
 let activeXpTheme = 'lime';
 
 function applyXpTheme(themeId) {
@@ -5419,8 +5400,30 @@ function xpThemeCardHtml(t) {
 function renderXpProfile(data) {
   const summary = $('#xp-summary');
   if (summary) {
-    summary.textContent = 'Lifetime XP: ' + data.lifetimeXp + '. Spendable XP: ' + data.spendableXp
-      + ' (' + data.xpSpent + ' XP spent on rewards). ' + data.problemsCorrect + ' correct Problem of the Week answers so far. Spending XP never takes away a badge.';
+    summary.textContent = 'Spendable XP: ' + data.spendableXp + '. Lifetime XP: ' + data.lifetimeXp
+      + ' (' + data.xpSpent + ' XP spent). Contest XP: ' + (data.contestXp || 0)
+      + '. Problem of the Week XP: ' + (data.potwXp || 0) + '. Trick XP: ' + (data.trickXp || 0) + '.';
+  }
+  const shopStatus = $('#xp-shop-status');
+  if (shopStatus) {
+    shopStatus.textContent = 'You have ' + data.spendableXp + ' XP to spend (' + data.lifetimeXp + ' lifetime XP).';
+  }
+  const authActions = $('#xp-shop-auth-actions');
+  if (authActions) authActions.classList.add('hidden');
+  const portalBalance = $('#portal-xp-balance');
+  if (portalBalance) portalBalance.textContent = data.spendableXp + ' XP to spend';
+  const awardsList = $('#xp-awards-list');
+  if (awardsList) {
+    const awards = data.awards || [];
+    awardsList.innerHTML = awards.length
+      ? '<h4 class="mt">Contest XP earned</h4><ul class="compact-list">'
+        + awards.map((a) => '<li><strong>+' + esc(a.xpEarned) + ' XP</strong> '
+          + esc(a.kind === 'contest-placement'
+            ? ('Place ' + a.place + ' in ' + (a.division === 'division-1' ? 'Division 1' : 'Division 2') + ', ' + a.contestKey)
+            : ('Registered for ' + a.contestKey))
+          + '</li>').join('')
+        + '</ul>'
+      : '';
   }
   const badges = $('#xp-badges');
   if (badges) {
@@ -5445,14 +5448,14 @@ function renderXpProfile(data) {
     const grantedDrills = (data.grants || []).filter((g) => g.kind === 'drill');
     drillNote.textContent = grantedDrills.length
       ? 'You have redeemed ' + grantedDrills.length + ' drill pack' + (grantedDrills.length === 1 ? '' : 's') + ' with XP.'
-      : 'No drill pack redeemed yet. One individual drill pack costs 75 XP.';
+      : 'Drill pack: 75 XP for one individual pack. Email help@primimath.com with your username and the pack you want.';
   }
   const mockNote = $('#xp-mock-note');
   if (mockNote) {
     const granted = (data.grants || []).filter((g) => g.kind === 'mock');
     mockNote.textContent = granted.length
-      ? 'You have redeemed ' + granted.length + ' free mock test' + (granted.length === 1 ? '' : 's') + ' with XP. Each one lasts 1 month from the day it was granted.'
-      : 'No free mock test redeemed yet. One costs 45 XP and lasts 1 month from the day it is granted.';
+      ? 'You have redeemed ' + granted.length + ' mock test' + (granted.length === 1 ? '' : 's') + ' with XP. Each one lasts 1 month from the day it was granted.'
+      : 'Mock test: 45 XP. Email help@primimath.com with your username and the mock test you want.';
   }
 }
 
@@ -5465,13 +5468,19 @@ async function loadXpProfile() {
     if (state.portalStudent) {
       try {
         const { data } = await api('/api/xp/profile');
-        if (data && data.ok) applyXpTheme(data.activeTheme);
+        if (data && data.ok) {
+          applyXpTheme(data.activeTheme);
+          const portalBalance = $('#portal-xp-balance');
+          if (portalBalance) portalBalance.textContent = data.spendableXp + ' XP to spend';
+        }
       } catch (e) { /* theme stays default */ }
     }
     return;
   }
   if (!state.portalStudent) {
     host.classList.add('hidden');
+    const authActions = $('#xp-shop-auth-actions');
+    if (authActions) authActions.classList.remove('hidden');
     applyXpTheme('lime');
     return;
   }
