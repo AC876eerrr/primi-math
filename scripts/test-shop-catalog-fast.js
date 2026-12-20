@@ -1,5 +1,5 @@
 // Public shop catalogs: guest endpoints fast, static client fallback,
-// timeouts, retry, and guest XP/bundles/supporters loading.
+// timeouts, retry, and guest XP/bundles loading.
 // Usage: node scripts/test-shop-catalog-fast.js
 const assert = require('assert');
 const fs = require('fs');
@@ -22,7 +22,6 @@ function staticChecks() {
     "api('/api/shop', { timeoutMs: 6000 })",
     "api('/api/xp/deals', { timeoutMs: 6000 })",
     "api('/api/bundles', { timeoutMs: 6000 })",
-    "api('/api/xp/supporters-wall', { timeoutMs: 6000 })",
   ]) assert(app.includes(text), 'client ' + text);
   assert(app.indexOf('loadXpDeals();') < app.indexOf('await restorePortalSession();'),
     'guest catalogs start before session restore');
@@ -31,9 +30,9 @@ function staticChecks() {
   }
   assert(!server.includes("await seedMocksIfNeeded();\n      const version = db.getCurrentMockVersion();"),
     'mock catalog does not seed per request');
-  assert(sessionStore.includes('setTimeout(() => finish(null, null), 1500)'),
-    'session get timeout');
-  assert(shop.includes('20261219-shopfast1'), 'cache bust');
+  assert(sessionStore.includes("finish(new Error('Session lookup timed out')"),
+    'slow session lookup never mints a new identity');
+  assert(shop.includes('20261220-puzzlebooks1'), 'cache bust');
 }
 
 async function timedJson(url) {
@@ -70,7 +69,7 @@ async function main() {
     }
     assert(up, 'server starts: ' + logs.slice(-500));
     const checks = [
-      ['/api/shop', (d) => d.products.length === 10],
+      ['/api/shop', (d) => d.products.length === 17],
       ['/api/mock-tests', (d) => d.tests.length === 20 && d.bundles.length === 2],
       ['/api/xp/deals', (d) => d.deals.length === 5 && d.signedIn === false],
       ['/api/bundles', (d) => d.bundles.length === 12 && d.signedIn === false],
