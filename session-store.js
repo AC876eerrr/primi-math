@@ -8,15 +8,18 @@ function expiryOf(sess) {
   return Date.now() + maxAge;
 }
 
-function createSessionStore(session, db) {
+function createSessionStore(session, db, options = {}) {
+  const getTimeoutMs = Number(options.getTimeoutMs) > 0 ? Number(options.getTimeoutMs) : 8000;
   class LibsqlSessionStore extends session.Store {
     get(sid, cb) {
-      // A slow session DB must not hang public pages/catalogs. After
-      // 1.5s this request proceeds as a guest; the stored session is
-      // untouched and the next request can still find it.
+      // Never treat a slow session DB as a missing session. Doing so
+      // minted a fresh test guest and equipped cosmetics appeared to
+      // vanish. Wait for Turso cold starts; on a real timeout fail the
+      // request so the browser keeps its cookie and can retry as the
+      // same student instead of silently switching identity.
       let done = false;
       const finish = (err, sess) => { if (!done) { done = true; cb(err, sess); } };
-      const timer = setTimeout(() => finish(null, null), 1500);
+      const timer = setTimeout(() => finish(new Error('Session lookup timed out')), getTimeoutMs);
       if (timer.unref) timer.unref();
       db.getSession(sid).then(
         (sessJson) => {
@@ -24,7 +27,7 @@ function createSessionStore(session, db) {
           if (!sessJson) return finish(null, null);
           try { finish(null, JSON.parse(sessJson)); } catch (e) { finish(null, null); }
         },
-        () => { clearTimeout(timer); finish(null, null); }
+        (e) => { clearTimeout(timer); finish(e || new Error('Session lookup failed')); }
       );
     }
     set(sid, sess, cb) {

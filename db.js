@@ -3562,7 +3562,7 @@ async function equipXpCosmetic(username, category, itemId) {
   }
   await batch([
     { sql: 'UPDATE xp_cosmetics SET equipped = 0 WHERE username = ? AND category = ?', args: [username, category] },
-    ...(itemId ? [{ sql: 'UPDATE xp_cosmetics SET equipped = 1 WHERE username = ? AND item_id = ?', args: [username, itemId] }] : []),
+    ...(itemId ? [{ sql: 'UPDATE xp_cosmetics SET equipped = 1 WHERE username = ? AND item_id = ? AND category = ?', args: [username, itemId, category] }] : []),
   ]);
   return { ok: true, cosmetics: await getXpCosmetics(username) };
 }

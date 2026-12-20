@@ -250,7 +250,7 @@ const SHOP_BUNDLES = [
     includes: ['Counting & Probability drill pack for your division (AMC 8 or AMC 10)', '3 mock tests in your division (1 month access)', '150 XP'],
     grants: { mocks: 3, xp: 150, subjectDrill: 'counting-probability' } },
   { id: 'bundle-prime-infinity', name: 'Prime Infinity Bundle', priceCents: 9999, season: '',
-    includes: ['All 10 mock tests in your chosen division (6 months access)', 'All 4 drill packs at your chosen level, AMC 8 or AMC 10', '2,500 XP', 'Cosmetics pack: username color, avatar frame, profile banner, certificate frame', '5 mystery boxes'],
+    includes: ['All 10 mock tests in your chosen division (6 months access)', 'All 4 drill packs at your chosen level, AMC 8 or AMC 10', '2,500 XP', 'Cosmetics pack: username color, avatar frame, profile banner, competition certificate frame', '5 mystery boxes'],
     grants: { mockDivisionBundle: 1, drillLevelBundle: 1, xp: 2500, mysteryBoxes: 5,
       cosmetics: ['username-color:ocean', 'avatar-frame:prime-ring', 'profile-banner:prime-spiral',
         'certificate-frame:gold-foil'] },
@@ -3632,7 +3632,7 @@ async function main() {
     { id: 'username-color', name: 'Username color', cost: 30 },
     { id: 'avatar-frame', name: 'Avatar frame', cost: 45 },
     { id: 'profile-banner', name: 'Profile banner', cost: 60 },
-    { id: 'certificate-frame', name: 'Certificate frame', cost: 75 },
+    { id: 'certificate-frame', name: 'Competition certificate frame', cost: 75 },
     { id: 'seasonal-badge', name: 'Seasonal badge', cost: 31 },
     { id: 'seasonal-hat', name: 'Seasonal hat', cost: 50 },
     { id: 'animated-username', name: 'Animated username', cost: 120, retired: true },
@@ -3686,10 +3686,10 @@ async function main() {
     ['profile-banner', 'aurora', 'Aurora banner', '#2DD4BF'],
     ['profile-banner', 'constellation', 'Constellation banner', '#38BDF8'],
     ['profile-banner', 'confetti-primes', 'Confetti Primes banner', '#F472B6', { retired: true }],
-    ['certificate-frame', 'gold-foil', 'Gold Foil certificate frame', '#D4AF37'],
-    ['certificate-frame', 'violet-foil', 'Violet Foil certificate frame', '#7C5CFF'],
-    ['certificate-frame', 'teal-foil', 'Teal Foil certificate frame', '#0B6E7E'],
-    ['certificate-frame', 'prime-confetti', 'Prime Confetti certificate frame', '#C6F24E', { retired: true }],
+    ['certificate-frame', 'gold-foil', 'Gold Foil competition certificate frame', '#D4AF37'],
+    ['certificate-frame', 'violet-foil', 'Violet Foil competition certificate frame', '#7C5CFF'],
+    ['certificate-frame', 'teal-foil', 'Teal Foil competition certificate frame', '#0B6E7E'],
+    ['certificate-frame', 'prime-confetti', 'Prime Confetti competition certificate frame', '#C6F24E', { retired: true }],
     // Seasonal items Anderson chose Dec 19, 2026.
     ['seasonal-badge', 'pi-day', 'Pi Day badge', '#38BDF8', { cost: 31, season: 'pi-day', preview: 'π' }],
     ['seasonal-hat', 'christmas-hat', 'Christmas hat', '#DC2626', { cost: 50, season: 'christmas', preview: 'Christmas hat' }],
@@ -3711,8 +3711,8 @@ async function main() {
     ['profile-banner', 'prime-dots', 'Prime Dots banner', '#A7F3D0', { cost: 75, rarity: 'common', mysteryOnly: true }],
     ['avatar-frame', 'comet-ring', 'Comet Ring frame', '#38BDF8', { cost: 75, rarity: 'rare', mysteryOnly: true }],
     ['profile-banner', 'nebula', 'Nebula banner', '#8B5CF6', { cost: 75, rarity: 'rare', mysteryOnly: true }],
-    ['certificate-frame', 'silver-foil', 'Silver Foil certificate frame', '#C0C8D4', { cost: 75, rarity: 'rare', mysteryOnly: true }],
-    ['certificate-frame', 'rainbow-foil', 'Rainbow Foil certificate frame', '#F472B6', { cost: 75, rarity: 'epic', mysteryOnly: true }],
+    ['certificate-frame', 'silver-foil', 'Silver Foil competition certificate frame', '#C0C8D4', { cost: 75, rarity: 'rare', mysteryOnly: true }],
+    ['certificate-frame', 'rainbow-foil', 'Rainbow Foil competition certificate frame', '#F472B6', { cost: 75, rarity: 'epic', mysteryOnly: true }],
     ['profile-banner', 'golden-spiral', 'Golden Spiral banner', '#F59E0B', { cost: 75, rarity: 'epic', mysteryOnly: true }],
     ['avatar-frame', 'aurora-crown', 'Aurora Crown frame', '#A78BFA', { cost: 75, rarity: 'epic', mysteryOnly: true }],
     ['profile-banner', 'prime-infinity', 'Prime Infinity banner', '#FFFFFF', { cost: 75, rarity: 'legendary', mysteryOnly: true }],
@@ -3755,7 +3755,7 @@ async function main() {
       odds: XP_MYSTERY_BOX.odds.map((o) => ({
         ...o,
         items: xpMysteryPool().filter((c) => c.rarity === o.rarity)
-          .map((c) => ({ id: c.id, name: c.name, categoryName: c.categoryName })),
+          .map((c) => ({ id: c.id, name: c.name, category: c.category, categoryName: c.categoryName, choice: c.choice, color: c.color })),
       })),
     };
   }
@@ -4352,7 +4352,12 @@ async function main() {
       }
       const result = await db.equipXpCosmetic(req.user.username, category, itemId || null);
       if (!result.ok) return fail(res, 400, 'Redeem that cosmetic before equipping it.');
-      res.json(await xpProfileFor(req.user.username));
+      const profile = await xpProfileFor(req.user.username);
+      const equippedNow = profile.cosmetics.equipped[category];
+      if (itemId ? equippedNow !== itemId : equippedNow) {
+        return fail(res, 500, 'Equip did not save. Please try again.');
+      }
+      res.json(profile);
     })
   );
 
