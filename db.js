@@ -59,14 +59,15 @@ const SCHEMA = [
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   )`,
   // ---- XP reward grants (Dec 9, 2026) ----
-  // One row per organizer grant: a theme color (costs 20 spendable XP)
-  // or a free mock test (costs 100 spendable XP, deducted from
+  // One row per organizer grant: a theme color (costs 15 spendable XP),
+  // a free mock test (costs 45 spendable XP), or one drill pack (costs
+  // 75 spendable XP, deducted from
   // users.xp_spent) or a badge reward (costs 0 XP; the note says what
   // was given). Students never grant themselves: redemption is by
   // help@primimath.com and only the organizer grants here. The table
   // is the audit trail, so a grant can always be checked later.
-  // kind is 'theme', 'mock' or 'badge'; detail holds the theme id,
-  // mock test id or badge id.
+  // kind is 'theme', 'mock', 'drill' or 'badge'; detail holds the theme
+  // id, mock test id, drill pack id or badge id.
   `CREATE TABLE IF NOT EXISTS xp_grants (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT NOT NULL,
@@ -2973,7 +2974,8 @@ async function spendXp(username, amount) {
   const r = await run(
     `UPDATE users SET xp_spent = xp_spent + ?
      WHERE username = ? AND xp_spent + ? <= (
-       SELECT COALESCE(SUM(xp_earned), 0) FROM potw_submissions WHERE username = users.username
+       (SELECT COALESCE(SUM(xp_earned), 0) FROM potw_submissions WHERE username = users.username)
+       + (SELECT COALESCE(SUM(xp_earned), 0) FROM trick_submissions WHERE username = users.username)
      )`,
     [cost, username, cost]
   );

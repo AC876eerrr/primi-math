@@ -1112,7 +1112,7 @@ async function main() {
   // checkout completes. This is the normal place mock-test ownership
   // is granted. The one exception is the organizer XP grant
   // (POST /api/organizer/xp-grant), which grants one free mock test
-  // after a student redeems 100 XP by email. The success page
+  // after a student redeems 45 XP by email. The success page
   // (mock-success.html) only CHECKS ownership; it never records a purchase.
   // Mounted BEFORE express.json(): Stripe's signature check needs the
   // raw request body, and a parsed JSON object would fail verification.
@@ -2563,7 +2563,7 @@ async function main() {
   // a purchase — ownership is granted by the Stripe webhook
   // (POST /api/stripe/webhook) after Stripe confirms the payment, or
   // by the organizer XP grant (POST /api/organizer/xp-grant) after a
-  // student redeems 100 XP by email.
+  // student redeems 45 XP by email.
   // (Before Dec 1, 2026 this endpoint recorded the purchase on the
   // return from Stripe, which let anyone claim every mock test free
   // without paying just by visiting the success page.)
@@ -3323,13 +3323,15 @@ async function main() {
   // ---------- XP badges, themes and rewards (Dec 9, 2026) ----------
   // Earning: 10 XP per correct Problem of the Week answer and 5 XP
   // for 8 or more correct Trick of the Week answers. Badges are earned on LIFETIME XP (50/100/250/500), so
-  // spending XP never loses a badge. A theme color costs 20 spendable
-  // XP; a free mock test costs 100 spendable XP. There is NO
+  // spending XP never loses a badge. A theme color costs 15 spendable
+  // XP; a free mock test costs 45 spendable XP; one drill pack costs
+  // 75 spendable XP. There is NO
   // self-serve redeem: a student redeems by emailing
   // help@primimath.com, and only the organizer grants the reward
   // (POST /api/organizer/xp-grant below). There is no XP shop.
-  const XP_REDEEM_COST = 100;
-  const XP_THEME_COST = 20;
+  const XP_MOCK_COST = 45;
+  const XP_THEME_COST = 15;
+  const XP_DRILL_COST = 75;
   const XP_BADGES = [
     {
       id: 'rising-star', name: 'Rising Star', threshold: 50,
@@ -3352,17 +3354,17 @@ async function main() {
       svg: '<svg viewBox="0 0 64 64" role="img" aria-label="Grand Champion badge"><circle cx="32" cy="32" r="30" fill="#0D1524" stroke="#E8C468" stroke-width="2"/><path d="M20 12 h24 v8 a12 12 0 0 1 -24 0 z" fill="#E8C468"/><path d="M20 16 h-5 a6 6 0 0 0 6 8 M44 16 h5 a6 6 0 0 1 -6 8" fill="none" stroke="#E8C468" stroke-width="2.5"/><rect x="30" y="32" width="4" height="9" fill="#E8C468"/><rect x="22" y="41" width="20" height="5" rx="2" fill="#E8C468"/><polygon points="32,4 33.5,7 32,6 30.5,7" fill="#C6F24E"/></svg>',
     },
   ];
-  // Theme colors a student can unlock, one per 20 XP redemption.
+  // Theme colors a student can unlock, one per 15 XP redemption.
   // 'lime' is the default brand theme: always unlocked, costs nothing.
   // dark/light are the accent values the CSS overrides use per theme.
   const XP_THEMES = [
     { id: 'lime', name: 'Lime (default)', description: 'The Primi Math brand theme. Always yours.', swatch: '#C6F24E', cost: 0 },
-    { id: 'ocean', name: 'Ocean Blue', description: 'A calm sky blue accent.', swatch: '#38BDF8', cost: 20 },
-    { id: 'sunset', name: 'Sunset Orange', description: 'A warm sunset orange accent.', swatch: '#FB923C', cost: 20 },
-    { id: 'violet', name: 'Violet', description: 'A deep violet accent.', swatch: '#A78BFA', cost: 20 },
-    { id: 'rose', name: 'Rose', description: 'A bright rose accent.', swatch: '#FB7185', cost: 20 },
-    { id: 'gold', name: 'Gold', description: 'A rich gold accent.', swatch: '#EAB308', cost: 20 },
-    { id: 'mint', name: 'Mint', description: 'A cool mint accent.', swatch: '#2DD4BF', cost: 20 },
+    { id: 'ocean', name: 'Ocean Blue', description: 'A calm sky blue accent.', swatch: '#38BDF8', cost: XP_THEME_COST },
+    { id: 'sunset', name: 'Sunset Orange', description: 'A warm sunset orange accent.', swatch: '#FB923C', cost: XP_THEME_COST },
+    { id: 'violet', name: 'Violet', description: 'A deep violet accent.', swatch: '#A78BFA', cost: XP_THEME_COST },
+    { id: 'rose', name: 'Rose', description: 'A bright rose accent.', swatch: '#FB7185', cost: XP_THEME_COST },
+    { id: 'gold', name: 'Gold', description: 'A rich gold accent.', swatch: '#EAB308', cost: XP_THEME_COST },
+    { id: 'mint', name: 'Mint', description: 'A cool mint accent.', swatch: '#2DD4BF', cost: XP_THEME_COST },
   ];
   function xpProfileResponse(profile) {
     return {
@@ -3372,7 +3374,10 @@ async function main() {
       xpSpent: profile.xpSpent,
       spendableXp: profile.spendableXp,
       problemsCorrect: profile.problemsCorrect,
-      redeemCost: XP_REDEEM_COST,
+      redeemCost: XP_MOCK_COST,
+      themeCost: XP_THEME_COST,
+      mockCost: XP_MOCK_COST,
+      drillCost: XP_DRILL_COST,
       activeTheme: profile.activeTheme,
       badges: XP_BADGES.map((b) => ({
         id: b.id, name: b.name, threshold: b.threshold, tagline: b.tagline, svg: b.svg,
@@ -3413,7 +3418,7 @@ async function main() {
       if (!theme) return fail(res, 400, 'That theme does not exist.');
       const profile = await db.getXpProfile(req.user.username);
       if (!TEST_SITE_MODE && themeId !== 'lime' && !profile.unlockedThemes.includes(themeId)) {
-        return fail(res, 400, 'That theme is not unlocked yet. Email help@primimath.com to redeem it for 20 XP.');
+        return fail(res, 400, 'That theme is not unlocked yet. Email help@primimath.com to redeem it for 15 XP.');
       }
       res.json(xpProfileResponse(await db.setActiveThemeForUser(req.user.username, themeId)));
     })
@@ -3421,7 +3426,7 @@ async function main() {
 
   // Organizer lookup: one student's XP balances, badges, unlocked
   // themes and grant history, plus the current mock catalog for the
-  // free mock test grant picker.
+  // free mock test and drill pack grant pickers.
   app.get(
     '/api/organizer/xp-student',
     requireOrganizer,
@@ -3436,14 +3441,20 @@ async function main() {
       out.studentName = user.student_name;
       out.grade = user.grade;
       out.mockTests = tests.map((t) => ({ id: t.id, title: t.title, division: t.division }));
+      const ownedShopIds = await shopOwnedIdsForUser(username);
+      out.drillPacks = readShopProducts()
+        .filter((p) => p.category === 'drill' && !p.retired)
+        .map((p) => ({ id: p.id, title: p.title, level: p.level, owned: ownedShopIds.has(p.id) }));
       res.json(out);
     })
   );
 
-  // Organizer-only XP grant. This is the ONLY way a theme color or a
-  // free mock test is unlocked: the student emails help@primimath.com
-  // to redeem, and the organizer grants it here. kind 'theme' costs 20
-  // spendable XP; kind 'mock' costs 100 spendable XP; kind 'badge'
+  // Organizer-only XP grant. This is the ONLY way a theme color, a
+  // free mock test, or a drill pack is unlocked with XP: the student
+  // emails help@primimath.com to redeem, and the organizer grants it
+  // here. kind 'theme' costs 15 spendable XP; kind 'mock' costs 45
+  // spendable XP; kind 'drill' costs 75 spendable XP for one individual
+  // drill pack, never a bundle; kind 'badge'
   // records a badge reward grant and costs 0 XP (badges are never lost
   // by spending).
   app.post(
@@ -3464,7 +3475,7 @@ async function main() {
         if (!theme) return fail(res, 400, 'That theme does not exist.');
         if (themeId === 'lime') return fail(res, 400, 'Lime is the default theme. Every student already has it.');
         if (profile.unlockedThemes.includes(themeId)) return fail(res, 400, 'That theme is already unlocked for this student.');
-        if (profile.spendableXp < XP_THEME_COST) return fail(res, 400, 'This student has only ' + profile.spendableXp + ' spendable XP. A theme color costs 20 XP.');
+        if (profile.spendableXp < XP_THEME_COST) return fail(res, 400, 'This student has only ' + profile.spendableXp + ' spendable XP. A theme color costs 15 XP.');
         if (!(await db.spendXp(username, XP_THEME_COST))) return fail(res, 400, 'This student does not have enough spendable XP for a theme color.');
         await db.unlockThemeForUser(username, themeId);
         await db.recordXpGrant(username, 'theme', themeId, XP_THEME_COST, note);
@@ -3477,15 +3488,28 @@ async function main() {
         const test = tests.find((t) => t.id === mockTestId);
         if (!test) return fail(res, 400, 'That mock test does not exist in the current set.');
         if (await db.ownsMockTestVersion(username, mockTestId, version)) return fail(res, 400, 'This student already owns that mock test.');
-        if (profile.spendableXp < XP_REDEEM_COST) return fail(res, 400, 'This student has only ' + profile.spendableXp + ' spendable XP. A free mock test costs 100 XP.');
-        if (!(await db.spendXp(username, XP_REDEEM_COST))) return fail(res, 400, 'This student does not have enough spendable XP for a free mock test.');
+        if (profile.spendableXp < XP_MOCK_COST) return fail(res, 400, 'This student has only ' + profile.spendableXp + ' spendable XP. A free mock test costs 45 XP.');
+        if (!(await db.spendXp(username, XP_MOCK_COST))) return fail(res, 400, 'This student does not have enough spendable XP for a free mock test.');
         // Same grant path as a paid purchase: a mock_purchases row, so
         // the test opens through the normal ownership and access path
         // and lasts 1 month from the grant, like a bought single test.
         await db.recordMockPurchase(user.id, username, mockTestId, 'xp-reward', version);
-        await db.recordXpGrant(username, 'mock', mockTestId, XP_REDEEM_COST, note);
+        await db.recordXpGrant(username, 'mock', mockTestId, XP_MOCK_COST, note);
         const out = await xpProfileFor(username);
         out.grantedMockTest = { id: test.id, title: test.title };
+        return res.json(out);
+      }
+      if (kind === 'drill') {
+        const drillPackId = String(body.drillPackId || '').trim();
+        const product = readShopProducts().find((p) => p.id === drillPackId && p.category === 'drill' && !p.retired);
+        if (!product) return fail(res, 400, 'That drill pack does not exist in the current shop. Bundles cannot be redeemed with XP.');
+        if ((await shopOwnedIdsForUser(username)).has(drillPackId)) return fail(res, 400, 'This student already owns that drill pack.');
+        if (profile.spendableXp < XP_DRILL_COST) return fail(res, 400, 'This student has only ' + profile.spendableXp + ' spendable XP. One drill pack costs 75 XP.');
+        if (!(await db.spendXp(username, XP_DRILL_COST))) return fail(res, 400, 'This student does not have enough spendable XP for a drill pack.');
+        await db.recordShopPurchase(user.id, username, drillPackId, 'xp-reward');
+        await db.recordXpGrant(username, 'drill', drillPackId, XP_DRILL_COST, note);
+        const out = await xpProfileFor(username);
+        out.grantedDrillPack = { id: product.id, title: product.title };
         return res.json(out);
       }
       if (kind === 'badge') {
@@ -3497,7 +3521,7 @@ async function main() {
         await db.recordXpGrant(username, 'badge', badgeId, 0, note);
         return res.json(await xpProfileFor(username));
       }
-      return fail(res, 400, 'Grant kind must be theme, mock, or badge.');
+      return fail(res, 400, 'Grant kind must be theme, mock, drill, or badge.');
     })
   );
 
