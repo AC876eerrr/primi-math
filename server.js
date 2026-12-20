@@ -142,6 +142,22 @@ function reportLinkForUser(link, username, reportKey) {
 // so the buyer lands back here and can download their files.
 // Purchases are recorded ONLY by the Stripe webhook.
 const SHOP_PAYMENT_LINKS_FILE = path.join(__dirname, 'data', 'shop-payment-links.json');
+// Subject Power bundles were wired on Render Dec 19, 2026 under
+// -power keys (bundle-algebra-power) while the catalog ids are
+// bundle-algebra etc., and their Stripe success URLs carry the
+// -power product key too. Accept both spellings everywhere: env
+// lookup, buy/confirm endpoints, and the webhook. Canonical id
+// always wins if both keys are present.
+const SHOP_BUNDLE_ID_ALIASES = {
+  'bundle-algebra-power': 'bundle-algebra',
+  'bundle-geometry-power': 'bundle-geometry',
+  'bundle-number-theory-power': 'bundle-number-theory',
+  'bundle-counting-power': 'bundle-counting',
+};
+function canonicalShopBundleId(id) {
+  const key = String(id || '').trim();
+  return SHOP_BUNDLE_ID_ALIASES[key] || key;
+}
 function readShopLinks() {
   // Two sources, env var wins: on Render the links come from the
   // SHOP_PAYMENT_LINKS_JSON environment variable (the file is
@@ -157,9 +173,15 @@ function readShopLinks() {
     const raw = JSON.parse(rawText);
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
     const out = {};
-    for (const [k, v] of Object.entries(raw)) {
-      if (typeof v === 'string' && /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(v.trim())) {
-        out[k] = v.trim();
+    // Canonical keys first so an explicit canonical entry beats
+    // its -power alias regardless of JSON key order.
+    for (const pass of [0, 1]) {
+      for (const [k, v] of Object.entries(raw)) {
+        const canonical = canonicalShopBundleId(k);
+        if ((canonical === k) !== (pass === 0)) continue;
+        if (typeof v === 'string' && /^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(v.trim())) {
+          if (!out[canonical]) out[canonical] = v.trim();
+        }
       }
     }
     return out;
@@ -257,7 +279,8 @@ const PRINTABLE_PUZZLES = [
   { q: 'A rectangle is twice as long as it is wide. Its perimeter is 36. What is its area?', a: '72 square units' },
 ];
 function findShopBundle(id) {
-  return SHOP_BUNDLES.find((b) => b.id === id) || null;
+  const canonical = canonicalShopBundleId(id);
+  return SHOP_BUNDLES.find((b) => b.id === canonical) || null;
 }
 
 // ---------- shop product catalog ----------
