@@ -1163,14 +1163,16 @@ async function ensureReady() {
       }
     }
     // POTW puzzle-year seed (Dec 19, 2026): if
-    // data/potw-puzzle-year.json is present, insert its future weeks
-    // with INSERT OR IGNORE. Existing January rows, submissions, XP,
-    // and sponsor claims are never touched. A missing or unreadable
-    // file never blocks boot. See loadPotwPuzzleYearSeed below.
+    // data/potw-puzzle-year.json is present, insert missing future
+    // weeks and update future rows that have no submissions yet, so
+    // approved clarity fixes reach the live database. Existing
+    // January rows, submitted rows, XP, and sponsor claims are never
+    // touched. A missing or unreadable file never blocks boot.
+    // See loadPotwPuzzleYearSeed below.
     try {
       const potwYear = await loadPotwPuzzleYearSeed();
-      if (potwYear.present && (potwYear.inserted || potwYear.skipped)) {
-        console.log('POTW puzzle-year seed: inserted ' + potwYear.inserted + ', skipped ' + potwYear.skipped + ' existing or invalid row(s).');
+      if (potwYear.present && (potwYear.inserted || potwYear.updated || potwYear.skipped)) {
+        console.log('POTW puzzle-year seed: inserted ' + potwYear.inserted + ', updated ' + (potwYear.updated || 0) + ', skipped ' + potwYear.skipped + ' existing or invalid row(s).');
       }
     } catch (e) {
       console.error('POTW puzzle-year seed skipped (site still boots):', e.message);
@@ -2942,13 +2944,18 @@ async function deleteScratchForSession(kind, sessionId) {
 
 // ---- POTW puzzle-year seed loader (Dec 19, 2026) ----
 // Reads data/potw-puzzle-year.json when it is present and inserts
-// its weeks into potw_problems with INSERT OR IGNORE on the UNIQUE
-// (week_start, division) key. Existing rows are never updated, so
-// the January launch rows, their submissions and XP, and sponsor
-// claims all stay exactly as they are. A settings marker keyed by
-// the file content hash makes each exact file version run once; a
-// corrected or extended file has a new hash and seeds again, still
-// insert-only. A missing file is normal and never blocks boot.
+// missing weeks into potw_problems on the UNIQUE (week_start,
+// division) key. A corrected file version (new content hash) also
+// updates an existing row in place, keeping its id, only when all
+// of these hold: the week is still in the future, the stored title
+// still matches the seed title (an organizer rename is preserved),
+// and no student has submitted that problem yet. January launch
+// rows are not in this file, submitted rows keep their exact text
+// and answer letter, and sponsor claims live in their own table,
+// so submissions, XP, and sponsor claims stay exactly as they are.
+// A settings marker keyed by the file content hash makes each exact
+// file version run once. A missing file is normal and never blocks
+// boot.
 // Correct answers are stored server-side only in correct_answer;
 // the public POTW API never returns them before a student submits.
 // Accepted shapes: a top-level array, or an object with a problems,
@@ -3064,6 +3071,7 @@ function potwSeedNormalize(raw) {
     weekDate && !Number.isNaN(weekDate.getTime()) && weekDate.getUTCDay() === 1
     && division && prompt && solution && correctAnswer
     && options.length === 5 && options.every((o) => o.trim() !== '')
+    && new Set(options.map((o) => o.trim())).size === 5
   );
   if (!valid) return null;
   return { weekStart, division, title, image, prompt, options, correctAnswer, solution };
@@ -3076,19 +3084,19 @@ async function loadPotwPuzzleYearSeed(filePath) {
   try {
     rawText = fs.readFileSync(seedPath, 'utf8');
   } catch (e) {
-    if (e && e.code === 'ENOENT') return { present: false, inserted: 0, skipped: 0 };
-    return { present: true, inserted: 0, skipped: 0, error: e.message };
+    if (e && e.code === 'ENOENT') return { present: false, inserted: 0, updated: 0, skipped: 0 };
+    return { present: true, inserted: 0, updated: 0, skipped: 0, error: e.message };
   }
   let parsed;
   try {
     parsed = JSON.parse(rawText);
   } catch (e) {
-    return { present: true, inserted: 0, skipped: 0, error: 'Invalid JSON: ' + e.message };
+    return { present: true, inserted: 0, updated: 0, skipped: 0, error: 'Invalid JSON: ' + e.message };
   }
   const hash = require('crypto').createHash('sha256').update(rawText).digest('hex').slice(0, 24);
   const markerKey = 'potw_puzzle_year_seed_' + hash;
   const marker = await getOne('SELECT value FROM settings WHERE key = ?', [markerKey]);
-  if (marker) return { present: true, inserted: 0, skipped: 0, alreadySeeded: true, markerKey };
+  if (marker) return { present: true, inserted: 0, updated: 0, skipped: 0, alreadySeeded: true, markerKey };
   const candidates = [];
   potwSeedCollect(parsed, {}, candidates);
   const seen = new Set();
@@ -3102,21 +3110,50 @@ async function loadPotwPuzzleYearSeed(filePath) {
     seen.add(key);
     rows.push(row);
   }
-  const statements = rows.map((row) => ({
-    sql: 'INSERT OR IGNORE INTO potw_problems (week_start, division, title, image, prompt, options_json, correct_answer, solution) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-    args: [row.weekStart, row.division, row.title, row.image, row.prompt, JSON.stringify(row.options), row.correctAnswer, row.solution],
-  }));
-  statements.push({
-    sql: 'INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)',
-    args: [markerKey, new Date().toISOString()],
-  });
-  const results = await batch(statements);
   let inserted = 0;
-  (results || []).slice(0, rows.length).forEach((r) => {
-    inserted += Number((r && (r.rowsAffected ?? r.changes)) || 0);
-  });
-  skipped += rows.length - inserted;
-  return { present: true, inserted, skipped, markerKey };
+  let updated = 0;
+  const today = new Date().toISOString().slice(0, 10);
+  for (const row of rows) {
+    const existing = await getOne(
+      'SELECT id, title FROM potw_problems WHERE week_start = ? AND division = ?',
+      [row.weekStart, row.division]
+    );
+    if (!existing) {
+      const info = await run(
+        'INSERT OR IGNORE INTO potw_problems (week_start, division, title, image, prompt, options_json, correct_answer, solution) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+        [row.weekStart, row.division, row.title, row.image, row.prompt, JSON.stringify(row.options), row.correctAnswer, row.solution]
+      );
+      const changed = Number((info && (info.rowsAffected ?? info.changes)) || 0);
+      if (changed > 0) inserted++; else skipped++;
+      continue;
+    }
+    // Clarity-fix path: future, unsubmitted, same-title rows only.
+    // The row id is kept, so sponsor claims by week and any other
+    // references stay attached. Submitted rows are never rewritten.
+    if (row.weekStart <= today || String(existing.title || '') !== row.title) {
+      skipped++;
+      continue;
+    }
+    const submission = await getOne(
+      'SELECT COUNT(*) AS n FROM potw_submissions WHERE problem_id = ?',
+      [existing.id]
+    );
+    if (submission && Number(submission.n) > 0) {
+      skipped++;
+      continue;
+    }
+    const info = await run(
+      'UPDATE potw_problems SET title = ?, image = ?, prompt = ?, options_json = ?, correct_answer = ?, solution = ? WHERE id = ?',
+      [row.title, row.image, row.prompt, JSON.stringify(row.options), row.correctAnswer, row.solution, existing.id]
+    );
+    const changed = Number((info && (info.rowsAffected ?? info.changes)) || 0);
+    if (changed > 0) updated++; else skipped++;
+  }
+  await run(
+    'INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)',
+    [markerKey, new Date().toISOString()]
+  );
+  return { present: true, inserted, updated, skipped, markerKey };
 }
 
 async function getPotwProblemForWeek(weekStart, division) {

@@ -191,8 +191,67 @@ async function main() {
     'generated options point at the numeric answer');
   const again = await db.loadPotwPuzzleYearSeed(fixturePath);
   assert.equal(again.alreadySeeded, true, 'same file version is marker-guarded');
+
+  // Clarity-fix version: a future unsubmitted row updates in place
+  // (same id), a future submitted row is preserved exactly, January
+  // stays preserved, and sponsor claims by week are untouched.
+  const futureOne = await db.getPotwProblemForWeek('2028-02-07', 'division-1');
+  await db.insertPotwSubmission('existing_kid', future.id, future.correct_answer, true, 10);
+  await db.run(
+    "INSERT INTO potw_sponsors (week_start, display_name, email, status) VALUES ('2028-02-07', 'Future Sponsor', 'future@example.com', 'paid')"
+  );
+  const fixture2Path = path.join(dir, 'potw-puzzle-year-v2.json');
+  fs.writeFileSync(fixture2Path, JSON.stringify({
+    problems: [
+      {
+        weekStart: '2027-01-04', division: 'division-1', title: 'Changed',
+        prompt: 'Changed prompt', options: ['1', '2', '3', '4', '5'],
+        correctAnswer: 'A', solution: 'Changed solution',
+      },
+      {
+        weekStart: '2028-02-07', division: 'division-1', title: 'Future One',
+        prompt: 'Clearer future prompt one', options: ['2', '3', '4', '5', '6'],
+        correctAnswer: 'C', solution: 'Clearer future solution one',
+        image: '/diagrams/potw-d1-w02.svg',
+      },
+      {
+        week_start: '2028-02-07', division: 'division-2', title: 'Future Two',
+        prompt: 'Changed submitted prompt', options: ['1', '2', '3', '4', '5'],
+        correct_answer: 'A', solution: 'Changed submitted solution',
+      },
+      {
+        weekStart: '2028-02-14',
+        division1: {
+          title: 'Numeric Shape', prompt: 'Clearer numeric prompt', answer: 16,
+          choices: ['12', '14', '16', '18', '20'],
+          explanation: 'Numeric explanation', diagramDescription: null,
+          image: '/diagrams/potw-d1-w29.svg',
+        },
+      },
+    ],
+  }));
+  const updatedSeed = await db.loadPotwPuzzleYearSeed(fixture2Path);
+  assert.equal(updatedSeed.inserted, 0, 'clarity version inserts nothing new');
+  assert.equal(updatedSeed.updated, 2, 'two future unsubmitted rows update');
+  const futureOneAfter = await db.getPotwProblemForWeek('2028-02-07', 'division-1');
+  assert.equal(futureOneAfter.id, futureOne.id, 'updated row keeps its id');
+  assert.equal(futureOneAfter.prompt, 'Clearer future prompt one', 'unsubmitted future prompt updates');
+  assert.equal(futureOneAfter.correct_answer, 'C', 'unsubmitted future answer letter updates');
+  assert.equal(futureOneAfter.image, '/diagrams/potw-d1-w02.svg', 'unsubmitted future image updates');
+  const futureAfter = await db.getPotwProblemForWeek('2028-02-07', 'division-2');
+  assert.equal(futureAfter.prompt, 'Future prompt two', 'submitted future prompt preserved');
+  assert.equal(futureAfter.correct_answer, 'C', 'submitted future answer preserved');
+  const numericAfter = await db.getPotwProblemForWeek('2028-02-14', 'division-1');
+  assert.deepEqual(JSON.parse(numericAfter.options_json), ['12', '14', '16', '18', '20'],
+    'authored choices replace generated options');
+  const janFinal = await db.getPotwProblemForWeek('2027-01-04', 'division-1');
+  assert.equal(janFinal.prompt, jan.prompt, 'January prompt still preserved after clarity version');
+  const futureSponsor = await db.getOne(
+    "SELECT display_name FROM potw_sponsors WHERE week_start = '2028-02-07'"
+  );
+  assert.equal(futureSponsor.display_name, 'Future Sponsor', 'future sponsor claim preserved');
   const absent = await db.loadPotwPuzzleYearSeed(path.join(dir, 'missing.json'));
-  assert.deepEqual(absent, { present: false, inserted: 0, skipped: 0 }, 'absent file is safe');
+  assert.deepEqual(absent, { present: false, inserted: 0, updated: 0, skipped: 0 }, 'absent file is safe');
 
   // Copy checks.
   const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
