@@ -1,6 +1,22 @@
 {
  "products": [
   {
+   "category": "free-drill",
+   "description": "40 original problems: 20 AMC 8 and 20 AMC 10, five per subject at each level. Hints, answer key, and worked solutions included.",
+   "files": [
+    {
+     "file": "primi-challenge-sampler-free-drill.pdf",
+     "key": "pack",
+     "label": "Challenge Sampler (PDF)"
+    }
+   ],
+   "freeSignup": true,
+   "id": "free-challenge-sampler",
+   "level": "AMC 8 & AMC 10",
+   "priceCents": 0,
+   "title": "AMC 8 & AMC 10 Challenge Sampler"
+  },
+  {
    "category": "drill",
    "description": "Divisors, primes, remainders, digits, and bases. 50 problems ranging from easy to hard. Worked solutions and answer key included.",
    "files": [
