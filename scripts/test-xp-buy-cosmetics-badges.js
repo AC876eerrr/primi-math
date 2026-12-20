@@ -27,8 +27,8 @@ function staticChecks() {
   for (const text of ['100 XP $4.99', '250 XP $9.99', '500 XP $17.99', '1,000 XP $29.99', '2,500 XP $59.99']) {
     assert(faq.includes(text), 'faq deal ' + text);
   }
-  for (const text of ['Username color: 30 XP', 'Avatar frame: 45 XP', 'Profile banner: 60 XP',
-    'Certificate frame: 75 XP', 'Prime pet badge: 90 XP', 'No contest advantage',
+  for (const text of ['Username color 30 XP', 'Avatar frame 45 XP', 'Profile banner 60 XP',
+    'Certificate frame 75 XP', 'never change contest score',
     'Badges use earned XP only', 'Prime Infinity at 10,000 XP']) {
     assert(shop.includes(text), 'shop copy ' + text);
   }
@@ -200,11 +200,11 @@ async function main() {
     });
     assert.equal(r.data.cosmetics.equipped['profile-banner'], 'profile-banner:aurora');
     r = await jsonFetch(jar, base + '/api/xp/cosmetics/equip', {
-      method: 'POST', body: JSON.stringify({ category: 'prime-pet', itemId: 'prime-pet:pet-2' }),
+      method: 'POST', body: JSON.stringify({ category: 'certificate-frame', itemId: 'certificate-frame:gold-foil' }),
     });
     assert.equal(r.status, 400, 'cannot equip unowned');
     r = await jsonFetch(jar, base + '/api/xp/cosmetics/redeem', {
-      method: 'POST', body: JSON.stringify({ itemId: 'prime-pet:pet-2' }),
+      method: 'POST', body: JSON.stringify({ itemId: 'certificate-frame:gold-foil' }),
     });
     assert.equal(r.status, 400, 'insufficient XP for pet');
     assert.match(r.data.error, /60 spendable XP/);
