@@ -1,6 +1,6 @@
 // XP earning ledger tests: registration 20 XP once per student per
 // contest (including backfill for existing registrants), placement
-// 150/100/50 XP once per student per contest with exact ties sharing
+// 180/120/60 XP once per student per contest with exact ties sharing
 // the place, prize-disqualified excluded, spendable balance includes
 // contest XP, and the POTW puzzle-year seed loader preserves existing
 // rows while inserting future weeks. Also checks the XP Shop and
@@ -86,8 +86,8 @@ async function main() {
   assert.equal(profile.spendableXp, 25, 'spendable after theme spend');
   assert.equal(profile.lifetimeXp, 40, 'lifetime keeps contest XP');
 
-  // Placement: exact tie at 1st shares 150 XP, next place is 3rd at
-  // 50 XP, a prize-disqualified entry gets nothing, republish is a
+  // Placement: exact tie at 1st shares 180 XP, next place is 3rd at
+  // 60 XP, a prize-disqualified entry gets nothing, republish is a
   // no-op.
   async function makeUser(username, grade) {
     return db.createUser(
@@ -124,10 +124,10 @@ async function main() {
   const second = await db.awardContestPlacementXp('2027-02-20', divisions);
   assert.equal(second.awarded.length, 0, 'republish awards nothing new');
   assert.equal(second.alreadyAwarded.length, 4, 'republish sees existing awards');
-  assert.equal((await db.getXpProfile('tie_a')).contestXp, 150, 'tie 1st gets 150');
-  assert.equal((await db.getXpProfile('tie_b')).contestXp, 150, 'tie 1st shares 150');
-  assert.equal((await db.getXpProfile('third_kid')).contestXp, 50, '3rd gets 50');
-  assert.equal((await db.getXpProfile('second_d2')).contestXp, 100, '2nd gets 100');
+  assert.equal((await db.getXpProfile('tie_a')).contestXp, 180, 'tie 1st gets 180');
+  assert.equal((await db.getXpProfile('tie_b')).contestXp, 180, 'tie 1st shares 180');
+  assert.equal((await db.getXpProfile('third_kid')).contestXp, 60, '3rd gets 60');
+  assert.equal((await db.getXpProfile('second_d2')).contestXp, 120, '2nd gets 120');
   assert.equal((await db.getXpProfile('dq_kid')).contestXp, 0, 'disqualified gets no XP');
   const awards = await db.getXpAwards('tie_a');
   assert.equal(awards.length, 1, 'award history has one row');
@@ -255,17 +255,18 @@ async function main() {
 
   // Copy checks.
   const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
-  const xpShop = read('public/xp-shop.html');
+  const xpShop = read('public/shop.html');
+  const xpRedirect = read('public/xp-shop.html');
   const scoring = read('public/scoring.html');
   const portal = read('public/portal.html');
-  for (const text of ['+20 XP', '+10 XP', '+5 XP', '+150 XP', '+100 XP', '+50 XP',
+  for (const text of ['+20 XP', '+10 XP', '+5 XP', '+180 XP', '+120 XP', '+60 XP',
     '15 XP', '60 XP', '120 XP', 'help@primimath.com', 'Sign in', 'Register free']) {
     assert(xpShop.includes(text), 'xp-shop copy: ' + text);
   }
   for (const text of ['Q1-5', '+5', '-2.5', 'Q6-10', '+10', '-5', 'Q11-15', '+15', '-7.5', '+1', '150']) {
     assert(scoring.includes(text), 'scoring copy: ' + text);
   }
-  assert(portal.includes('/xp-shop.html') && portal.includes('/scoring.html'), 'portal compact links');
+  assert(portal.includes('/shop.html#xp-shop') && portal.includes('/scoring.html'), 'portal compact links');
   // Compact cards must show signed out (inside the login area, before
   // the hidden signed-in portal-main) as well as signed in, and the
   // portal footer must link both pages. No duplicate ids.
@@ -275,11 +276,11 @@ async function main() {
     portal.indexOf('id="portal-rules"'));
   for (const [area, label] of [[loginArea, 'signed-out'], [signedInArea, 'signed-in']]) {
     assert(area.includes('class="portal-link-cards"'), label + ' compact cards');
-    assert(area.includes('class="portal-link-card" href="/xp-shop.html"'), label + ' XP Shop card');
+    assert(area.includes('class="portal-link-card" href="/shop.html#xp-shop"'), label + ' XP Shop card');
     assert(area.includes('class="portal-link-card" href="/scoring.html"'), label + ' Scoring card');
   }
   const portalFooter = portal.slice(portal.indexOf('<footer>'));
-  assert(portalFooter.includes('<a href="/xp-shop.html">XP Shop</a>'), 'portal footer XP Shop link');
+  assert(portalFooter.includes('<a href="/shop.html#xp-shop">XP Shop</a>'), 'portal footer XP Shop link');
   assert(portalFooter.includes('<a href="/scoring.html">Scoring</a>'), 'portal footer Scoring link');
   const portalIds = [...portal.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(portalIds).size, portalIds.length, 'portal has no duplicate ids');
@@ -290,10 +291,10 @@ async function main() {
     const html = read(page);
     assert(!/second and third place also|2nd and 3rd also get one free mock/i.test(html),
       'no free mock prize copy in ' + page);
-    assert(html.includes('150 XP') && html.includes('100 XP') && html.includes('50 XP'),
+    assert(html.includes('180 XP') && html.includes('120 XP') && html.includes('60 XP'),
       'placement XP bullets in ' + page);
   }
-  assert(read('public/sitemap.xml').includes('xp-shop.html'), 'sitemap xp-shop');
+  assert(!read('public/sitemap.xml').includes('xp-shop.html'), 'sitemap xp-shop');
   assert(read('public/sitemap.xml').includes('scoring.html'), 'sitemap scoring');
   const server = read('server.js');
   assert(server.includes('awardContestPlacementXp(contestDate, divisions)'), 'publish hook awards XP');
