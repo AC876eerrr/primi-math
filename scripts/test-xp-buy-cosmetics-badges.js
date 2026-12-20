@@ -27,8 +27,8 @@ function staticChecks() {
   for (const text of ['100 XP $4.99', '250 XP $9.99', '500 XP $17.99', '1,000 XP $29.99', '2,500 XP $59.99']) {
     assert(faq.includes(text), 'faq deal ' + text);
   }
-  for (const text of ['Username color: 30 XP', 'Avatar frame: 45 XP', 'Profile banner: 60 XP',
-    'Certificate frame: 75 XP', 'Prime pet badge: 90 XP', 'No contest advantage',
+  for (const text of ['Username color 30 XP', 'Avatar frame 45 XP', 'Profile banner 60 XP',
+    'Certificate frame 75 XP', 'Prime pet badge 90 XP', 'never change contest score',
     'Badges use earned XP only', 'Prime Infinity at 10,000 XP']) {
     assert(shop.includes(text), 'shop copy ' + text);
   }
