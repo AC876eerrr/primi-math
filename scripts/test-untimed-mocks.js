@@ -34,7 +34,17 @@ includes(app, "startMockTest(backup.id, { resume: true });", 'resume keeps origi
 includes(app, "'Elapsed time'", 'untimed timer counts up');
 includes(app, 'fullscreenTest.optional', 'untimed fullscreen optional');
 includes(app, '!fullscreenTest.optional && !fullscreenTestSubmitted(kind)', 'no exit warning when untimed');
-includes(portal, '/app.js?v=20261219-holidayart1', 'portal app cache bust');
+includes(portal, '/app.js?v=20261220-puzzleplay1', 'portal app cache bust');
+// Shop Take test before the session check finishes must still save the
+// pending mock, or the portal opens with no chooser (Dec 20, 2026 bug).
+includes(app, "if (!state.portalStudent || !document.getElementById('portal-mock-test')) {", 'pending saved before redirect');
+includes(app, 'function consumePendingMockMode()', 'pending chooser consumer');
+includes(app, 'consumePendingMockMode();\n      return;', 'empty mock list still opens chooser');
+const styles = fs.readFileSync(path.join(root, 'public/styles.css'), 'utf8');
+includes(styles, '.mock-mode-option{display:flex', 'modal option style');
+includes(styles, 'border-radius:18px', 'modal buttons not ovals');
+includes(styles, 'grid-template-columns:minmax(0,1fr) minmax(0,1fr)', 'modal grid cannot overflow');
+includes(styles, '@media(max-width:760px)', 'modal stacks on phone and narrow iPad');
 includes(server, "mockTimingMode(sess) === 'timed' && Date.parse(sess.ends_at)", 'only timed mocks expire');
 
 async function waitFor(url) {
