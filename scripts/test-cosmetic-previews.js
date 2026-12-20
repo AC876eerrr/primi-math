@@ -1,0 +1,14 @@
+const fs=require('fs');const assert=require('assert');
+const app=fs.readFileSync('public/app.js','utf8');const css=fs.readFileSync('public/styles.css','utf8');
+const server=fs.readFileSync('server.js','utf8');const cert=fs.readFileSync('public/certificate.html','utf8');
+for(const x of ['xpCosmeticPreview','xp-preview-username','xp-preview-avatar','xp-preview-banner','xp-preview-certificate','xp-pi-badge','xpSantaHatHtml','xp-firework f1','xp-mystery-item'])assert(app.includes(x)||css.includes(x),x);
+assert(!app.includes("esc(c.preview || c.name)"),'text-only cosmetic preview remains');
+assert(!app.includes("labels.push('Christmas hat')"),'hat text chip remains');
+assert(!app.includes("'Equipped: ' + names.join"),'equipped text list remains');
+for(const x of ['category: c.category','choice: c.choice','color: c.color'])assert(server.includes(x),x);
+for(const x of ['cert-frame-silver-foil','cert-frame-rainbow-foil'])assert(cert.includes(x),x);
+for(const x of ['aurora-crown','prime-spiral','constellation','fireworks'])assert(css.includes(x),x);
+console.log('cosmetic previews ok');
+for(const x of ['Username color','Avatar frame','Profile banner','Competition certificate frame','Seasonal','Equip one at a time','Equipping another replaces'])assert(app.includes(x),x);
+assert(server.includes("name: 'Competition certificate frame'"));
+assert(app.includes('Competition Certificate'));
