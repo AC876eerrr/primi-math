@@ -3,6 +3,8 @@
 // wrong -2.5 Q1-5, -5 Q6-10, -7.5 Q11-15; max 150.
 // Ties: higher score first, then faster completion time; exact tie shares.
 const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
 const scoring = require('../lib/scoring');
 const { buildScoreReport } = require('../lib/score-report');
 
@@ -105,5 +107,25 @@ assert.equal(report.questions[5].points, 10);
 assert.equal(report.questions[1].points, -2.5);
 assert.equal(report.questions[10].points, -7.5);
 assert.equal(report.questions[2].points, 1);
+
+// Scoring page copy: exact table rows, maximum, and faster-finish
+// ties, with no Q16-25 (25-question) scoring anywhere on the page.
+const scoringPage = fs.readFileSync(
+  path.join(__dirname, '..', 'public', 'scoring.html'), 'utf8');
+for (const row of [
+  '<tr><th scope="row">Q1-5</th><td class="prize-amount">+5</td><td>-2.5</td><td>+1</td></tr>',
+  '<tr><th scope="row">Q6-10</th><td class="prize-amount">+10</td><td>-5</td><td>+1</td></tr>',
+  '<tr><th scope="row">Q11-15</th><td class="prize-amount">+15</td><td>-7.5</td><td>+1</td></tr>',
+]) {
+  assert(scoringPage.includes(row), 'scoring.html exact row: ' + row);
+}
+assert.equal((scoringPage.match(/<tr><th scope="row">Q/g) || []).length, 3,
+  'scoring.html has exactly the three scoring rows');
+assert(scoringPage.includes('15 questions. 5 choices each. Maximum score: <strong>150</strong>.'),
+  'scoring.html maximum 150');
+assert(scoringPage.includes('If scores tie, faster finish ranks higher.'),
+  'scoring.html faster finish wins a tie');
+assert(!/Q(?:1[6-9]|2[0-5])\b|Q16-25|16-20|21-25|16-25|questions 16|25 questions|25-question/i.test(scoringPage),
+  'scoring.html has no Q16-25 scoring');
 
 console.log('scoring tests passed');

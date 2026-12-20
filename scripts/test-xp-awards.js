@@ -207,6 +207,23 @@ async function main() {
     assert(scoring.includes(text), 'scoring copy: ' + text);
   }
   assert(portal.includes('/xp-shop.html') && portal.includes('/scoring.html'), 'portal compact links');
+  // Compact cards must show signed out (inside the login area, before
+  // the hidden signed-in portal-main) as well as signed in, and the
+  // portal footer must link both pages. No duplicate ids.
+  const loginArea = portal.slice(portal.indexOf('id="portal-login"'),
+    portal.indexOf('id="portal-main"'));
+  const signedInArea = portal.slice(portal.indexOf('id="portal-main"'),
+    portal.indexOf('id="portal-rules"'));
+  for (const [area, label] of [[loginArea, 'signed-out'], [signedInArea, 'signed-in']]) {
+    assert(area.includes('class="portal-link-cards"'), label + ' compact cards');
+    assert(area.includes('class="portal-link-card" href="/xp-shop.html"'), label + ' XP Shop card');
+    assert(area.includes('class="portal-link-card" href="/scoring.html"'), label + ' Scoring card');
+  }
+  const portalFooter = portal.slice(portal.indexOf('<footer>'));
+  assert(portalFooter.includes('<a href="/xp-shop.html">XP Shop</a>'), 'portal footer XP Shop link');
+  assert(portalFooter.includes('<a href="/scoring.html">Scoring</a>'), 'portal footer Scoring link');
+  const portalIds = [...portal.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(portalIds).size, portalIds.length, 'portal has no duplicate ids');
   assert(!portal.includes('id="xp-themes"'), 'portal no longer carries full XP section');
   assert((portal.match(/score-strategy-body/g) || []).length <= 2, 'portal scoring is only the short in-test hint');
   for (const page of ['public/index.html', 'public/prizes.html', 'public/contest.html',
