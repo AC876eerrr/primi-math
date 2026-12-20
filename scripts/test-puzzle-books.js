@@ -79,6 +79,9 @@ function staticChecks() {
     assert.equal(bk.puzzles.length, 20, bk.id + ' interactive puzzles');
     for (const pz of bk.puzzles) {
       assert.equal(pz.maxStars, starMap[pz.difficulty], bk.id + ' puzzle ' + pz.n + ' difficulty stars');
+      assert(pz.hint.startsWith('First step:'), bk.id + ' puzzle ' + pz.n + ' hint is a first step');
+      assert(!pz.hint.includes('?'), bk.id + ' puzzle ' + pz.n + ' hint has no placeholder question marks');
+      assert(pz.hint.length >= 40 && pz.hint.length <= 320, bk.id + ' puzzle ' + pz.n + ' hint length');
       assert(!('diagram' in pz), bk.id + ' puzzle ' + pz.n + ' no text diagram substitute');
       if (REMOVED_DIAGRAMS.has(bk.id + ':' + pz.n)) {
         assert.equal(pz.diagramImage, null, bk.id + ' puzzle ' + pz.n + ' unnecessary diagram removed');
