@@ -4813,7 +4813,7 @@ async function main() {
       if (TEST_SITE_MODE) {
         const covered = new Set();
         for (const product of products) shopBundleProductIds(product).forEach((id) => covered.add(id));
-        for (const product of products.filter((p) => !p.retired && !covered.has(p.id))) out.push({ id: product.id, title: product.title, purchasedAt: new Date().toISOString(), files: product.files.map((f) => ({ key: f.key, label: f.label })) });
+        for (const product of products.filter((p) => !p.retired && !covered.has(p.id))) out.push({ id: product.id, title: product.title, category: product.category, bundleProductIds: shopBundleProductIds(product), purchasedAt: new Date().toISOString(), files: product.files.map((f) => ({ key: f.key, label: f.label })) });
         return res.json({ ok: true, products: out });
       }
       const purchaseRows = await db.getShopPurchasesByUsername(req.user.username);
@@ -4833,6 +4833,8 @@ async function main() {
         out.push({
           id: product.id,
           title: product.title,
+          category: product.category,
+          bundleProductIds: shopBundleProductIds(product),
           purchasedAt: p.purchased_at,
           files: product.files.map((f) => ({ key: f.key, label: f.label })),
         });
@@ -4912,6 +4914,55 @@ async function main() {
     })
   );
 
+
+  // ---------- interactive puzzle books (no PDF download) ----------
+  const PUZZLE_BOOKS_FILE = path.join(__dirname, 'data', 'puzzle-books.json');
+  function readPuzzleBooks() {
+    try { return JSON.parse(fs.readFileSync(PUZZLE_BOOKS_FILE, 'utf8')).books || []; } catch (_) { return []; }
+  }
+  async function puzzleAccess(req, id) {
+    const book = readPuzzleBooks().find((b) => b.id === id) || null;
+    if (!book) return { book: null, owned: false };
+    if (TEST_SITE_MODE) return { book, owned: true };
+    const user = await currentUserOptional(req);
+    const owned = user ? (await shopOwnedIdsForUser(user.username)).has(id) : false;
+    return { book, owned };
+  }
+  app.get('/api/puzzle-books/:id', ah(async (req, res) => {
+    const { book, owned } = await puzzleAccess(req, String(req.params.id));
+    if (!book) return fail(res, 404, 'Puzzle book not found.');
+    res.json({ ok: true, book: { id: book.id, title: book.title, level: book.level, book: book.book,
+      theme: book.theme, owned,
+      puzzles: book.puzzles.map((pz) => ({ n: pz.n, title: pz.title, story: pz.story, mission: pz.mission,
+        rules: pz.rules, diagram: pz.diagram, example: pz.example, question: pz.question, hint: pz.hint })) } });
+  }));
+  function puzzleAnswerMatches(given, expected) {
+    const norm = (v) => String(v == null ? '' : v).trim().replace(/,/g, '').replace(/\s+/g, '').replace(/^0+(?=\d)/, '');
+    const a = norm(given); const b = norm(expected);
+    if (a === b) return true;
+    const na = Number(a); const nb = Number(b);
+    return Number.isFinite(na) && Number.isFinite(nb) && Math.abs(na - nb) < 1e-9;
+  }
+  app.post('/api/puzzle-books/:id/check', ah(async (req, res) => {
+    const { book, owned } = await puzzleAccess(req, String(req.params.id));
+    if (!book) return fail(res, 404, 'Puzzle book not found.');
+    const n = Number(req.body && req.body.n);
+    if (!owned && n !== 1) return fail(res, 403, 'Buy this interactive puzzle book to unlock all 20 puzzles.');
+    const pz = book.puzzles.find((x) => x.n === n);
+    if (!pz) return fail(res, 404, 'Puzzle not found.');
+    const correct = puzzleAnswerMatches(req.body && req.body.answer, pz.answer);
+    res.json({ ok: true, correct, solution: correct ? pz.solution : undefined, answerText: correct ? pz.answerText : undefined });
+  }));
+  app.post('/api/puzzle-books/:id/reveal', ah(async (req, res) => {
+    const { book, owned } = await puzzleAccess(req, String(req.params.id));
+    if (!book) return fail(res, 404, 'Puzzle book not found.');
+    const n = Number(req.body && req.body.n);
+    if (!owned && n !== 1) return fail(res, 403, 'Buy this interactive puzzle book to unlock all 20 puzzles.');
+    const pz = book.puzzles.find((x) => x.n === n);
+    if (!pz) return fail(res, 404, 'Puzzle not found.');
+    res.json({ ok: true, answerText: pz.answerText, solution: pz.solution });
+  }));
+
   // Download one file of an owned shop product. The file key names
   // which file (?file=pack); it defaults to the product's first file.
   // Retired earlier editions stay downloadable for their owners.
@@ -4924,6 +4975,9 @@ async function main() {
       const id = String(req.params.id);
       const product = findShopProduct(id);
       if (!product) return fail(res, 404, 'Shop product not found.');
+      if (product.category === 'puzzle-book' || product.category === 'puzzle-book-bundle') {
+        return fail(res, 403, 'Puzzle books are interactive on this site. Play them from the shop or portal, there is no download.');
+      }
       if (!TEST_SITE_MODE && !(await shopOwnedIdsForUser(req.user.username)).has(id)) {
         return fail(res, 403, product.freeSignup ? 'Claim this free drill from the shop first.' : 'You do not own this product yet. Buy it from the shop first.');
       }
@@ -6325,6 +6379,9 @@ async function main() {
     const products = readShopProducts();
     const containing = products.filter((p) => p.files.some((f) => f.file === file));
     if (!containing.length) return fail(res, 404, 'File not found.');
+    if (containing.some((p) => p.category === 'puzzle-book' || p.category === 'puzzle-book-bundle')) {
+      return fail(res, 403, 'Puzzle books are interactive on this site. There is no PDF download.');
+    }
     const user = await currentUser(req);
     const ownedIds = user ? await shopOwnedIdsForUser(user.username) : new Set();
     if (!TEST_SITE_MODE && !containing.some((p) => ownedIds.has(p.id))) {
