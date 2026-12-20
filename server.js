@@ -302,7 +302,7 @@ function readShopProducts() {
     const raw = JSON.parse(fs.readFileSync(SHOP_PRODUCTS_FILE, 'utf8'));
     const list = raw && Array.isArray(raw.products) ? raw.products : [];
     return list.filter((p) => p && typeof p.id === 'string' && p.id
-      && typeof p.title === 'string' && Number.isInteger(p.priceCents) && p.priceCents > 0
+      && typeof p.title === 'string' && Number.isInteger(p.priceCents) && (p.priceCents > 0 || (p.priceCents === 0 && p.freeSignup === true))
       && Array.isArray(p.files) && p.files.length
       && p.files.every((f) => f && typeof f.key === 'string' && typeof f.file === 'string'
         && /^[^/\\]+$/.test(f.file) && typeof f.label === 'string')
@@ -621,8 +621,8 @@ function testSiteHtml(html) {
     [/You will sign in with these on contest day\./g, 'You will sign in with these in the testing portal.'],
     [/Sign in on contest day with your username and password, and start the test between 12:00 PM and 8:00 PM CT\./g, 'Sign in with your username and password, and start the contest anytime on this test site.'],
     [/Sign in with the username and password you chose when you registered\./g, 'You are in automatically as a test guest. No sign up, registration, or sign in needed.'],
-    [/SPECIAL free mock test with every signup\./g, 'SPECIAL free mock test is unlocked on this test site.'],
-    [/Register free and get one SPECIAL mock test for your division/g, 'Open the testing portal and get one SPECIAL mock test for your division'],
+    [/Free mock \+ free drill when you sign up\./g, 'Free mock + free drill are unlocked on this test site.'],
+    [/Get the SPECIAL mock for your division and the 40-problem Challenge Sampler\./g, 'Open the testing portal for the SPECIAL mock and claim the 40-problem Challenge Sampler in the shop.'],
     [/Register free to claim yours/g, 'Open testing portal'],
     [/Register, free entry/g, 'Open testing portal'],
     [/Register free/g, 'Open testing portal'],
@@ -1357,6 +1357,9 @@ async function main() {
           return res.json({ ok: true, received: true, bundleGranted: granted.inserted });
         }
         const product = productId ? findShopProduct(productId) : null;
+        if (product && product.freeSignup) {
+          return res.json({ ok: true, received: true, ignored: 'free-signup-product' });
+        }
         if (!shopUsername || !product) {
           console.error('STRIPE WEBHOOK: shop checkout without username/product —', {
             sessionId: session.id || null,
@@ -4742,10 +4745,11 @@ async function main() {
           category: p.category,
           level: p.level,
           bundleProductIds: shopBundleProductIds(p),
+          freeSignup: p.freeSignup === true,
           priceCents: TEST_SITE_MODE ? 0 : p.priceCents,
           files: p.files.map((f) => ({ key: f.key, label: f.label })),
           owned: TEST_SITE_MODE || owned.has(p.id),
-          paymentReady: TEST_SITE_MODE || Boolean(links[p.id]),
+          paymentReady: TEST_SITE_MODE || p.freeSignup === true || Boolean(links[p.id]),
         })),
       });
     })
@@ -4790,6 +4794,29 @@ async function main() {
     })
   );
 
+  // Claim the free signup drill. Signed-in only and idempotent:
+  // recordShopPurchase has a unique (username, product_id) row, so
+  // repeat claims return the same ownership and grant nothing twice.
+  app.post(
+    '/api/shop/:id/claim',
+    requireLogin,
+    ah(async (req, res) => {
+      const id = String(req.params.id);
+      const product = findShopProduct(id);
+      if (!product || product.retired || product.freeSignup !== true) {
+        return fail(res, 404, 'Free signup product not found.');
+      }
+      const alreadyOwned = (await shopOwnedIdsForUser(req.user.username)).has(id);
+      if (!TEST_SITE_MODE && !alreadyOwned) {
+        await db.recordShopPurchase(req.user.id, req.user.username, id, 'free-signup');
+      }
+      res.json({
+        ok: true, productId: id, owned: true, alreadyOwned,
+        files: product.files.map((f) => ({ key: f.key, label: f.label })),
+      });
+    })
+  );
+
   // Buy a shop product: redirect to its Stripe Payment Link when
   // configured. Until a link is configured, this reports
   // payment-not-configured and nothing is charged or recorded.
@@ -4810,6 +4837,10 @@ async function main() {
       if (product.retired) return fail(res, 404, 'Shop product not found.');
       if (TEST_SITE_MODE || (await shopOwnedIdsForUser(req.user.username)).has(id)) {
         return res.json({ ok: true, owned: true, freeTestSite: TEST_SITE_MODE, productId: id });
+      }
+      if (product.freeSignup === true) {
+        await db.recordShopPurchase(req.user.id, req.user.username, id, 'free-signup');
+        return res.json({ ok: true, owned: true, freeSignup: true, productId: id });
       }
       const link = readShopLinks()[id];
       if (!link) {
@@ -4847,7 +4878,7 @@ async function main() {
       const product = findShopProduct(id);
       if (!product) return fail(res, 404, 'Shop product not found.');
       if (!TEST_SITE_MODE && !(await shopOwnedIdsForUser(req.user.username)).has(id)) {
-        return fail(res, 403, 'You do not own this product yet. Buy it from the shop first.');
+        return fail(res, 403, product.freeSignup ? 'Claim this free drill from the shop first.' : 'You do not own this product yet. Buy it from the shop first.');
       }
       const fileKey = String(req.query.file || product.files[0].key);
       const file = product.files.find((f) => f.key === fileKey);
@@ -6250,7 +6281,7 @@ async function main() {
     const user = await currentUser(req);
     const ownedIds = user ? await shopOwnedIdsForUser(user.username) : new Set();
     if (!TEST_SITE_MODE && !containing.some((p) => ownedIds.has(p.id))) {
-      return fail(res, 403, 'This file is part of a paid shop product. Buy it from the shop first.');
+      return fail(res, 403, 'This file is part of a shop product. Claim or buy it from the shop first.');
     }
     next();
   }));
