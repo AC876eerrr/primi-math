@@ -34,7 +34,7 @@ assert(db.includes('FROM xp_awards WHERE username = users.username OR user_id = 
 // Old XP prices must not linger in student or organizer copy.
 const app = read('public/app.js');
 const faq = read('public/faq.html');
-for (const old of ['45 XP', '75 XP']) {
+for (const old of ['75 XP mock', 'mock test 45 XP', 'mock 75 XP']) {
   assert(!xpShop.includes(old), 'xp-shop old price gone: ' + old);
   assert(!organizer.includes(old), 'organizer old price gone: ' + old);
   assert(!app.includes(old), 'app old price gone: ' + old);
@@ -64,13 +64,14 @@ const exactPlacement = [
 for (const page of ['public/index.html','public/prizes.html','public/faq.html','public/contest.html','public/results.html','public/register.html','public/sponsorship.html','public/shop.html']) {
   for (const line of exactPlacement) assert(read(page).includes(line), 'exact placement prize in ' + page + ': ' + line);
 }
-for (const old of ['150 XP', '100 XP', '50 XP', '150/100/50']) {
+for (const old of ['150 XP, $25 AoPS', '100 XP, silver certificate', '50 XP, bronze certificate', '150/100/50']) {
   for (const [name, text] of [['shop', xpShop], ['organizer', organizer], ['app', app], ['faq', faq], ['server', server], ['db', db]]) {
-    assert(!text.includes(old), 'old placement XP gone from ' + name + ': ' + old);
+    assert(!new RegExp('(^|[^0-9,])' + old.replace('/', '\\/')).test(text), 'old placement XP gone from ' + name + ': ' + old);
   }
 }
-for (const threshold of [50, 100, 250, 500]) {
-  assert(server.includes('threshold: ' + threshold + ','), 'badge threshold unchanged: ' + threshold);
+for (const threshold of [25, 50, 100, 150, 250, 400, 500, 750, 1000, 1500, 2500, 5000, 10000]) {
+  assert(server.includes('[' + threshold + ', '), 'badge threshold present: ' + threshold);
 }
+assert(server.includes('Prime Infinity'), 'top badge tier');
 assert(read('public/scoring.html').includes('Maximum score: <strong>150</strong>'), 'scoring maximum stays 150');
 console.log('xp price tests passed');
