@@ -101,6 +101,50 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS idx_xp_awards_user ON xp_awards(user_id)`,
   `CREATE UNIQUE INDEX IF NOT EXISTS idx_xp_awards_once
      ON xp_awards(kind, contest_key, user_id) WHERE user_id IS NOT NULL`,
+  // Purchased XP is also an xp_awards row (kind 'xp-purchase',
+  // contest_key = Stripe checkout session id, division = deal id).
+  // It is spendable, but excluded from lifetime earned XP and badges.
+  // Cosmetic ownership/equip state. One row per owned item; at most
+  // one equipped row per category is enforced by equipXpCosmetic.
+  `CREATE TABLE IF NOT EXISTS xp_cosmetics (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL,
+    item_id TEXT NOT NULL,
+    category TEXT NOT NULL,
+    equipped INTEGER NOT NULL DEFAULT 0,
+    xp_spent INTEGER NOT NULL DEFAULT 0,
+    source TEXT NOT NULL DEFAULT 'self-serve',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(username, item_id)
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_xp_cosmetics_username ON xp_cosmetics(username)`,
+  // Mystery box openings. request_id is the client idempotency key:
+  // a double click or retry returns the same result and spends once.
+  `CREATE TABLE IF NOT EXISTS xp_mystery_boxes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL,
+    request_id TEXT NOT NULL,
+    item_id TEXT NOT NULL,
+    rarity TEXT NOT NULL,
+    duplicate INTEGER NOT NULL DEFAULT 0,
+    xp_spent INTEGER NOT NULL DEFAULT 0,
+    xp_refunded INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(username, request_id)
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_xp_mystery_username ON xp_mystery_boxes(username)`,
+  // Vote-next-theme ballots. Each row is one paid 30 XP vote;
+  // request_id makes a retry idempotent.
+  `CREATE TABLE IF NOT EXISTS xp_theme_votes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL,
+    request_id TEXT NOT NULL,
+    option_id TEXT NOT NULL,
+    xp_spent INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(username, request_id)
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_xp_theme_votes_option ON xp_theme_votes(option_id)`,
   // ---- Per-month contest roster (Nov 30, 2026) ----
   // One row per user per contest (contest_key is the contest date,
   // e.g. '2027-02-20'). Registering for a contest creates a row here;
@@ -1909,6 +1953,9 @@ async function deleteUserAccount(userId) {
     { sql: 'DELETE FROM shop_purchases WHERE signup_id = ? OR username = ?', args: [userId, user.username] },
     { sql: 'DELETE FROM xp_awards WHERE username = ? OR user_id = ?', args: [user.username, userId] },
     { sql: 'DELETE FROM xp_grants WHERE username = ?', args: [user.username] },
+    { sql: 'DELETE FROM xp_cosmetics WHERE username = ?', args: [user.username] },
+    { sql: 'DELETE FROM xp_mystery_boxes WHERE username = ?', args: [user.username] },
+    { sql: 'DELETE FROM xp_theme_votes WHERE username = ?', args: [user.username] },
     { sql: 'DELETE FROM potw_submissions WHERE username = ?', args: [user.username] },
     { sql: 'DELETE FROM trick_submissions WHERE username = ?', args: [user.username] },
     { sql: 'DELETE FROM trick_attempts WHERE username = ?', args: [user.username] },
@@ -3227,18 +3274,24 @@ async function getUserPotwXp(username) {
   // manual username correction cannot orphan earned XP.
   const user = await findUserByUsername(username);
   const contest = await getOne(
-    `SELECT COALESCE(SUM(xp_earned), 0) AS contestXp FROM xp_awards
+    `SELECT COALESCE(SUM(CASE WHEN kind <> 'xp-purchase' THEN xp_earned ELSE 0 END), 0) AS contestXp,
+            COALESCE(SUM(CASE WHEN kind = 'xp-purchase' THEN xp_earned ELSE 0 END), 0) AS purchasedXp
+     FROM xp_awards
      WHERE username = ? OR (? IS NOT NULL AND user_id = ?)`,
     [username, user ? user.id : null, user ? user.id : null]
   );
   const potwXp = Number((row && row.totalXp) || 0);
   const trickXp = Number((trick && trick.trickXp) || 0);
   const contestXp = Number((contest && contest.contestXp) || 0);
+  const purchasedXp = Number((contest && contest.purchasedXp) || 0);
   return {
+    // totalXp is lifetime EARNED XP only. Purchased XP is spendable
+    // but never counts toward badges.
     totalXp: potwXp + trickXp + contestXp,
     potwXp,
     trickXp,
     contestXp,
+    purchasedXp,
     problemsCorrect: Number((row && row.problemsCorrect) || 0),
   };
 }
@@ -3316,17 +3369,21 @@ async function getXpProfile(username) {
   const user = await findUserByUsername(username);
   const potw = await getUserPotwXp(username);
   const lifetime = Number(potw.totalXp || 0);
+  const purchased = Number(potw.purchasedXp || 0);
   const spent = user ? Number(user.xp_spent || 0) : 0;
   const unlocked = user ? parseUnlockedThemes(user.unlocked_themes) : [];
   const active = user && user.active_theme ? String(user.active_theme) : 'lime';
   return {
     username,
     lifetimeXp: lifetime,
+    earnedXp: lifetime,
+    purchasedXp: purchased,
     xpSpent: spent,
-    spendableXp: Math.max(0, lifetime - spent),
+    spendableXp: Math.max(0, lifetime + purchased - spent),
     potwXp: Number(potw.potwXp || 0),
     trickXp: Number(potw.trickXp || 0),
     contestXp: Number(potw.contestXp || 0),
+    cosmetics: await getXpCosmetics(username),
     unlockedThemes: unlocked,
     activeTheme: active,
     problemsCorrect: Number(potw.problemsCorrect || 0),
@@ -3371,6 +3428,190 @@ async function getXpGrants(username) {
   return getAll(
     'SELECT id, username, kind, detail, xp_spent AS xpSpent, note, granted_at AS grantedAt FROM xp_grants WHERE username = ? ORDER BY granted_at ASC, id ASC',
     [username]
+  );
+}
+
+
+// ---- Purchased XP and cosmetics (Dec 19, 2026) ----
+// Purchased XP uses the xp_awards ledger with kind 'xp-purchase'.
+// award_key and contest_key both carry the Stripe checkout session
+// id, so a webhook retry can never credit the same payment twice.
+// getUserPotwXp excludes purchases from lifetime earned XP/badges,
+// while spendXp includes every xp_awards row in the spendable sum.
+async function recordXpPurchase(user, dealId, xpAmount, stripeSessionId) {
+  const sessionId = String(stripeSessionId || '').trim();
+  if (!user || !sessionId) return { inserted: false };
+  const info = await run(
+    `INSERT OR IGNORE INTO xp_awards
+       (award_key, user_id, username, kind, contest_key, division, place, xp_earned)
+     VALUES (?, ?, ?, 'xp-purchase', ?, ?, NULL, ?)`,
+    ['xp-purchase:' + sessionId, user.id, user.username, sessionId,
+      String(dealId || ''), Math.max(0, Math.floor(Number(xpAmount) || 0))]
+  );
+  return { inserted: Number((info && (info.rowsAffected ?? info.changes)) || 0) > 0 };
+}
+async function hasXpPurchaseSession(username, stripeSessionId) {
+  const row = await getOne(
+    `SELECT id FROM xp_awards WHERE kind = 'xp-purchase' AND contest_key = ? AND username = ?`,
+    [String(stripeSessionId || ''), username]
+  );
+  return !!row;
+}
+async function getXpCosmetics(username) {
+  const rows = await getAll(
+    `SELECT item_id AS itemId, category, equipped, xp_spent AS xpSpent,
+            source, created_at AS createdAt
+     FROM xp_cosmetics WHERE username = ? ORDER BY category ASC, item_id ASC`,
+    [username]
+  );
+  const equipped = {};
+  for (const row of rows) if (row.equipped) equipped[row.category] = row.itemId;
+  return { owned: rows.map((r) => r.itemId), equipped, items: rows };
+}
+// Redeem one cosmetic. Ownership insert is the idempotency guard:
+// a double click or retry sees alreadyOwned and spends nothing.
+// If the atomic XP spend fails, the just-inserted ownership row is
+// removed, so insufficient XP never leaves a free cosmetic behind.
+async function redeemXpCosmetic(username, item, source) {
+  const existing = await getOne(
+    'SELECT item_id FROM xp_cosmetics WHERE username = ? AND item_id = ?',
+    [username, item.id]
+  );
+  if (existing) return { ok: true, alreadyOwned: true, cosmetics: await getXpCosmetics(username) };
+  const info = await run(
+    `INSERT OR IGNORE INTO xp_cosmetics
+       (username, item_id, category, equipped, xp_spent, source)
+     VALUES (?, ?, ?, 0, ?, ?)`,
+    [username, item.id, item.category, item.cost, source || 'self-serve']
+  );
+  if (!Number((info && (info.rowsAffected ?? info.changes)) || 0)) {
+    return { ok: true, alreadyOwned: true, cosmetics: await getXpCosmetics(username) };
+  }
+  if (!(await spendXp(username, item.cost))) {
+    await run('DELETE FROM xp_cosmetics WHERE username = ? AND item_id = ?', [username, item.id]);
+    return { ok: false, insufficient: true, cosmetics: await getXpCosmetics(username) };
+  }
+  await recordXpGrant(username, 'cosmetic', item.id, item.cost, source || 'self-serve');
+  return { ok: true, alreadyOwned: false, cosmetics: await getXpCosmetics(username) };
+}
+async function equipXpCosmetic(username, category, itemId) {
+  if (itemId) {
+    const owned = await getOne(
+      'SELECT item_id FROM xp_cosmetics WHERE username = ? AND item_id = ? AND category = ?',
+      [username, itemId, category]
+    );
+    if (!owned) return { ok: false, notOwned: true, cosmetics: await getXpCosmetics(username) };
+  }
+  await batch([
+    { sql: 'UPDATE xp_cosmetics SET equipped = 0 WHERE username = ? AND category = ?', args: [username, category] },
+    ...(itemId ? [{ sql: 'UPDATE xp_cosmetics SET equipped = 1 WHERE username = ? AND item_id = ?', args: [username, itemId] }] : []),
+  ]);
+  return { ok: true, cosmetics: await getXpCosmetics(username) };
+}
+async function refundXp(username, amount) {
+  const refund = Math.max(0, Math.floor(Number(amount) || 0));
+  if (!refund) return;
+  await run(
+    'UPDATE users SET xp_spent = MAX(0, xp_spent - ?) WHERE username = ?',
+    [refund, username]
+  );
+}
+// Open one mystery box for a server-chosen cosmetic item. The
+// xp_mystery_boxes row is inserted first as the idempotency guard.
+// Insufficient XP deletes that row and spends nothing. A duplicate
+// refunds duplicateRefund XP by lowering xp_spent, so the net cost
+// is cost - duplicateRefund. Purchased XP is spendable here; this
+// never changes lifetime earned XP or badges.
+async function openXpMysteryBox(username, item, rarity, cost, duplicateRefund, requestId) {
+  const reqId = String(requestId || '').trim();
+  const existing = await getOne(
+    'SELECT item_id AS itemId, rarity, duplicate, xp_spent AS xpSpent, xp_refunded AS xpRefunded FROM xp_mystery_boxes WHERE username = ? AND request_id = ?',
+    [username, reqId]
+  );
+  if (existing) {
+    return { ok: true, alreadyOpened: true, itemId: existing.itemId, rarity: existing.rarity,
+      duplicate: !!existing.duplicate, xpSpent: existing.xpSpent, xpRefunded: existing.xpRefunded,
+      cosmetics: await getXpCosmetics(username) };
+  }
+  const info = await run(
+    `INSERT OR IGNORE INTO xp_mystery_boxes
+       (username, request_id, item_id, rarity, duplicate, xp_spent, xp_refunded)
+     VALUES (?, ?, ?, ?, 0, ?, 0)`,
+    [username, reqId, item.id, rarity, cost]
+  );
+  if (!Number((info && (info.rowsAffected ?? info.changes)) || 0)) {
+    return openXpMysteryBox(username, item, rarity, cost, duplicateRefund, reqId);
+  }
+  if (!(await spendXp(username, cost))) {
+    await run('DELETE FROM xp_mystery_boxes WHERE username = ? AND request_id = ?', [username, reqId]);
+    return { ok: false, insufficient: true, cosmetics: await getXpCosmetics(username) };
+  }
+  const owned = await getOne(
+    'SELECT item_id FROM xp_cosmetics WHERE username = ? AND item_id = ?',
+    [username, item.id]
+  );
+  let duplicate = !!owned;
+  let refunded = 0;
+  if (!duplicate) {
+    const inserted = await run(
+      `INSERT OR IGNORE INTO xp_cosmetics
+         (username, item_id, category, equipped, xp_spent, source)
+       VALUES (?, ?, ?, 0, ?, 'mystery-box')`,
+      [username, item.id, item.category, cost]
+    );
+    duplicate = !Number((inserted && (inserted.rowsAffected ?? inserted.changes)) || 0);
+  }
+  if (duplicate && duplicateRefund > 0) {
+    refunded = Math.min(duplicateRefund, cost);
+    await refundXp(username, refunded);
+  }
+  await run(
+    'UPDATE xp_mystery_boxes SET duplicate = ?, xp_refunded = ? WHERE username = ? AND request_id = ?',
+    [duplicate ? 1 : 0, refunded, username, reqId]
+  );
+  await recordXpGrant(username, 'mystery-box', item.id, cost - refunded,
+    rarity + (duplicate ? ' duplicate, ' + refunded + ' XP back' : ''));
+  return { ok: true, alreadyOpened: false, itemId: item.id, rarity, duplicate,
+    xpSpent: cost, xpRefunded: refunded, cosmetics: await getXpCosmetics(username) };
+}
+async function getXpThemeVoteCounts(username) {
+  const rows = await getAll(
+    `SELECT option_id AS optionId, COUNT(*) AS votes,
+            SUM(CASE WHEN username = ? THEN 1 ELSE 0 END) AS myVotes
+     FROM xp_theme_votes GROUP BY option_id`,
+    [username || '']
+  );
+  const counts = {}; const mine = {};
+  for (const r of rows) { counts[r.optionId] = Number(r.votes || 0); mine[r.optionId] = Number(r.myVotes || 0); }
+  return { counts, mine };
+}
+async function castXpThemeVote(username, optionId, cost, requestId) {
+  const reqId = String(requestId || '').trim();
+  const existing = await getOne(
+    'SELECT option_id AS optionId, xp_spent AS xpSpent FROM xp_theme_votes WHERE username = ? AND request_id = ?',
+    [username, reqId]
+  );
+  if (existing) return { ok: true, alreadyVoted: true, optionId: existing.optionId, xpSpent: existing.xpSpent };
+  const info = await run(
+    'INSERT OR IGNORE INTO xp_theme_votes (username, request_id, option_id, xp_spent) VALUES (?, ?, ?, ?)',
+    [username, reqId, optionId, cost]
+  );
+  if (!Number((info && (info.rowsAffected ?? info.changes)) || 0)) {
+    return castXpThemeVote(username, optionId, cost, reqId);
+  }
+  if (!(await spendXp(username, cost))) {
+    await run('DELETE FROM xp_theme_votes WHERE username = ? AND request_id = ?', [username, reqId]);
+    return { ok: false, insufficient: true };
+  }
+  await recordXpGrant(username, 'theme-vote', optionId, cost, 'Vote next theme');
+  return { ok: true, alreadyVoted: false, optionId, xpSpent: cost };
+}
+async function getSupportersWall() {
+  return getAll(
+    `SELECT c.username, u.grade, u.division
+     FROM xp_cosmetics c JOIN users u ON u.username = c.username
+     WHERE c.item_id = 'supporters-wall:prime-supporter' AND c.equipped = 1
+     ORDER BY c.created_at ASC, c.username ASC`
   );
 }
 
@@ -3905,6 +4146,15 @@ module.exports = {
   setActiveThemeForUser,
   recordXpGrant,
   getXpGrants,
+  recordXpPurchase,
+  hasXpPurchaseSession,
+  getXpCosmetics,
+  redeemXpCosmetic,
+  equipXpCosmetic,
+  openXpMysteryBox,
+  castXpThemeVote,
+  getXpThemeVoteCounts,
+  getSupportersWall,
   recordDonation,
   getDonations,
   expireProblemSponsorClaims,

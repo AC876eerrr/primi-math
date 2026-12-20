@@ -168,6 +168,29 @@ function readShopLinks() {
   }
 }
 
+// ---------- Buy XP deals (Dec 19, 2026) ----------
+// Server-authoritative XP packs. Dad creates one Stripe Payment Link
+// per deal and adds the URLs to SHOP_PAYMENT_LINKS_JSON under these
+// exact keys. Each link must charge exactly priceCents USD and return
+// to /shop-success.html?product=<id>&session_id={CHECKOUT_SESSION_ID}.
+// Buying requires sign-in first, so client_reference_id carries the
+// student username and XP credits the right account. The webhook
+// checks amount and currency before crediting. Purchased XP is
+// spendable only: no contest score, placement, prize, or badge.
+const XP_PURCHASE_DEALS = [
+  { id: 'xp-100', xp: 100, priceCents: 499 },
+  { id: 'xp-250', xp: 250, priceCents: 999 },
+  { id: 'xp-500', xp: 500, priceCents: 1799 },
+  { id: 'xp-1000', xp: 1000, priceCents: 2999 },
+  { id: 'xp-2500', xp: 2500, priceCents: 5999 },
+];
+function findXpDeal(id) {
+  return XP_PURCHASE_DEALS.find((d) => d.id === id) || null;
+}
+function moneyLabel(cents) {
+  return '$' + (cents / 100).toFixed(2);
+}
+
 // ---------- shop product catalog ----------
 // data/shop-products.json is the shop catalog: 8 drill packs and 2
 // all-subject drill bundles for sale, plus retired earlier editions,
@@ -1155,6 +1178,44 @@ async function main() {
       if (/\/shop-success\.html(\?|$)/.test(String(session.success_url || ''))) {
         const shopUsername = String(session.client_reference_id || '').trim();
         const productId = productIdFromSuccessUrl(session.success_url);
+        const xpDeal = productId ? findXpDeal(productId) : null;
+        if (xpDeal) {
+          const xpPaymentStatus = String(session.payment_status || '').trim();
+          if (!shopUsername || !session.id) {
+            console.error('STRIPE WEBHOOK: XP checkout without username/session —', { sessionId: session.id || null });
+            return res.json({ ok: true, received: true, ignored: 'missing-reference' });
+          }
+          if (xpPaymentStatus && !['paid', 'no_payment_required'].includes(xpPaymentStatus)) {
+            return res.json({ ok: true, received: true, ignored: 'xp-not-paid' });
+          }
+          if (Number(session.amount_total) !== xpDeal.priceCents
+            || String(session.currency || '').toLowerCase() !== 'usd') {
+            console.error('STRIPE WEBHOOK: XP checkout amount mismatch —', {
+              deal: xpDeal.id, amountTotal: session.amount_total || null,
+              currency: session.currency || null, expected: xpDeal.priceCents,
+            });
+            return res.json({ ok: true, received: true, ignored: 'xp-amount-mismatch' });
+          }
+          const xpUser = await db.findUserByUsername(shopUsername);
+          if (!xpUser) {
+            console.error('STRIPE WEBHOOK: XP checkout for unknown username —', shopUsername);
+            return res.json({ ok: true, received: true, ignored: 'unknown-user' });
+          }
+          const credited = await db.recordXpPurchase(xpUser, xpDeal.id, xpDeal.xp, session.id);
+          if (credited.inserted && xpUser.parent_email) {
+            const profile = await db.getXpProfile(xpUser.username);
+            await email.sendMail({
+              to: xpUser.parent_email,
+              ...email.xpPurchaseEmail({
+                studentName: xpUser.student_name, username: xpUser.username,
+                xpAmount: xpDeal.xp, priceLabel: moneyLabel(xpDeal.priceCents),
+                spendableXp: profile.spendableXp,
+              }),
+            });
+          }
+          console.log(`STRIPE WEBHOOK: XP deal ${xpDeal.id} ${credited.inserted ? 'credited' : 'already credited'} for ${xpUser.username} (session ${session.id}).`);
+          return res.json({ ok: true, received: true, xpCredited: credited.inserted });
+        }
         const product = productId ? findShopProduct(productId) : null;
         if (!shopUsername || !product) {
           console.error('STRIPE WEBHOOK: shop checkout without username/product —', {
@@ -3347,28 +3408,181 @@ async function main() {
   const XP_MOCK_COST = 60;
   const XP_THEME_COST = 15;
   const XP_DRILL_COST = 120;
-  const XP_BADGES = [
-    {
-      id: 'rising-star', name: 'Rising Star', threshold: 50,
-      tagline: 'Five correct weeks. You are off the ground.',
-      svg: '<svg viewBox="0 0 64 64" role="img" aria-label="Rising Star badge"><circle cx="32" cy="32" r="30" fill="#0D1524" stroke="#E8C468" stroke-width="2"/><polygon points="32,12 38,26 53,27 41,36 45,51 32,43 19,51 23,36 11,27 26,26" fill="#E8C468"/><circle cx="13" cy="14" r="2" fill="#C6F24E"/><circle cx="51" cy="14" r="2" fill="#C6F24E"/><circle cx="55" cy="45" r="2" fill="#C6F24E"/></svg>',
-    },
-    {
-      id: 'century-club', name: 'Century Club', threshold: 100,
-      tagline: 'Ten correct weeks. A hundred XP on the board.',
-      svg: '<svg viewBox="0 0 64 64" role="img" aria-label="Century Club badge"><circle cx="32" cy="32" r="30" fill="#0D1524" stroke="#C6F24E" stroke-width="2"/><path d="M16 46 Q10 32 20 20" fill="none" stroke="#C6F24E" stroke-width="2.5" stroke-linecap="round"/><path d="M48 46 Q54 32 44 20" fill="none" stroke="#C6F24E" stroke-width="2.5" stroke-linecap="round"/><text x="32" y="38" text-anchor="middle" font-size="15" font-weight="bold" fill="#F3F4F6" font-family="Archivo,sans-serif">100</text></svg>',
-    },
-    {
-      id: 'prime-master', name: 'Prime Master', threshold: 250,
-      tagline: 'Twenty five correct weeks. You think in primes now.',
-      svg: '<svg viewBox="0 0 64 64" role="img" aria-label="Prime Master badge"><circle cx="32" cy="32" r="30" fill="#0D1524" stroke="#9B7BFF" stroke-width="2"/><circle cx="32" cy="32" r="3" fill="#C6F24E"/><circle cx="39" cy="32" r="2.6" fill="#C6F24E"/><circle cx="37" cy="39" r="2.6" fill="#3A4A63"/><circle cx="29" cy="40" r="2.6" fill="#C6F24E"/><circle cx="23" cy="34" r="2.6" fill="#3A4A63"/><circle cx="23" cy="26" r="2.6" fill="#C6F24E"/><circle cx="29" cy="20" r="2.6" fill="#3A4A63"/><circle cx="38" cy="21" r="2.6" fill="#C6F24E"/><circle cx="44" cy="28" r="2.6" fill="#3A4A63"/><circle cx="44" cy="38" r="2.6" fill="#C6F24E"/><circle cx="36" cy="46" r="2.6" fill="#3A4A63"/><circle cx="26" cy="46" r="2.6" fill="#C6F24E"/><circle cx="18" cy="40" r="2.6" fill="#3A4A63"/></svg>',
-    },
-    {
-      id: 'grand-champion', name: 'Grand Champion', threshold: 500,
-      tagline: 'Fifty correct weeks. The highest XP honor on Primi Math.',
-      svg: '<svg viewBox="0 0 64 64" role="img" aria-label="Grand Champion badge"><circle cx="32" cy="32" r="30" fill="#0D1524" stroke="#E8C468" stroke-width="2"/><path d="M20 12 h24 v8 a12 12 0 0 1 -24 0 z" fill="#E8C468"/><path d="M20 16 h-5 a6 6 0 0 0 6 8 M44 16 h5 a6 6 0 0 1 -6 8" fill="none" stroke="#E8C468" stroke-width="2.5"/><rect x="30" y="32" width="4" height="9" fill="#E8C468"/><rect x="22" y="41" width="20" height="5" rx="2" fill="#E8C468"/><polygon points="32,4 33.5,7 32,6 30.5,7" fill="#C6F24E"/></svg>',
-    },
+  // Lifetime EARNED XP badges. Purchased XP never counts here.
+  // Existing 50/100/250/500 thresholds stay; display names updated.
+  const XP_BADGE_TIERS = [
+    [25, 'prime-starter', 'Prime Starter', 'Your first primes are on the board.'],
+    [50, 'prime-explorer', 'Prime Explorer', 'You are exploring prime territory.'],
+    [100, 'twin-prime', 'Twin Prime', 'A hundred earned XP, nicely paired.'],
+    [150, 'prime-builder', 'Prime Builder', 'You are building real momentum.'],
+    [250, 'prime-champion', 'Prime Champion', 'A champion run of earned XP.'],
+    [400, 'prime-master', 'Prime Master', 'Mastery is starting to show.'],
+    [500, 'prime-legend', 'Prime Legend', 'Five hundred earned XP. Legendary.'],
+    [750, 'prime-titan', 'Prime Titan', 'Titan-level consistency.'],
+    [1000, 'prime-grandmaster', 'Prime Grandmaster', 'Grandmaster focus, week after week.'],
+    [1500, 'prime-sage', 'Prime Sage', 'Deep prime wisdom.'],
+    [2500, 'prime-mythic', 'Prime Mythic', 'Mythic earned XP.'],
+    [5000, 'prime-eternal', 'Prime Eternal', 'An eternal prime flame.'],
+    [10000, 'prime-infinity', 'Prime Infinity', 'The top tier. Prime Infinity.'],
   ];
+  const XP_BADGES = XP_BADGE_TIERS.map(([threshold, id, name, tagline], i) => {
+    const colors = ['#38BDF8', '#C6F24E', '#F472B6', '#2DD4BF', '#E8C468', '#9B7BFF', '#F59E0B', '#FB7185', '#A78BFA', '#34D399', '#FACC15', '#F97316', '#FFFFFF'];
+    const color = colors[i % colors.length];
+    return {
+      id, name, threshold, tagline,
+      svg: '<svg viewBox="0 0 64 64" role="img" aria-label="' + name + ' badge"><circle cx="32" cy="32" r="30" fill="#0D1524" stroke="' + color + '" stroke-width="2"/><polygon points="32,10 38,25 54,26 42,36 46,52 32,43 18,52 22,36 10,26 26,25" fill="' + color + '"/><text x="32" y="38" text-anchor="middle" font-size="' + (threshold >= 10000 ? 9 : threshold >= 1000 ? 11 : 13) + '" font-weight="bold" fill="#0D1524" font-family="Archivo,sans-serif">' + threshold + '</text></svg>',
+    };
+  });
+  function nextBadgeProgress(lifetimeXp) {
+    const earned = XP_BADGES.filter((b) => lifetimeXp >= b.threshold);
+    const next = XP_BADGES.find((b) => lifetimeXp < b.threshold) || null;
+    const previousThreshold = earned.length ? earned[earned.length - 1].threshold : 0;
+    return {
+      earnedCount: earned.length,
+      totalCount: XP_BADGES.length,
+      nextBadge: next ? {
+        id: next.id, name: next.name, threshold: next.threshold,
+        xpRemaining: next.threshold - lifetimeXp,
+        progressPercent: Math.max(0, Math.min(100, Math.round(
+          ((lifetimeXp - previousThreshold) / (next.threshold - previousThreshold)) * 100
+        ))),
+      } : null,
+    };
+  }
+  // Profile cosmetics: self-serve XP redeem, equip one per category.
+  // Cosmetic only. No contest score, placement, prize, or badge help.
+  const XP_COSMETIC_CATEGORIES = [
+    { id: 'username-color', name: 'Username color', cost: 30 },
+    { id: 'avatar-frame', name: 'Avatar frame', cost: 45 },
+    { id: 'profile-banner', name: 'Profile banner', cost: 60 },
+    { id: 'certificate-frame', name: 'Certificate frame', cost: 75 },
+    { id: 'prime-pet', name: 'Prime pet badge', cost: 90 },
+    { id: 'seasonal-badge', name: 'Seasonal badge', cost: 31 },
+    { id: 'seasonal-hat', name: 'Seasonal hat', cost: 50 },
+    { id: 'animated-username', name: 'Animated username', cost: 120 },
+    { id: 'cursor-trail', name: 'Cursor trail', cost: 65 },
+    { id: 'supporters-wall', name: 'Supporters wall', cost: 200 },
+    { id: 'birthday-banner', name: 'Birthday banner', cost: 50 },
+  ];
+  // Seasonal windows use Central Time. Test site can preview and
+  // redeem seasonal items early; live shows the dates and Coming soon.
+  const XP_SEASONS = {
+    christmas: { label: 'December 1 to December 31', isOpen: (m, d) => m === 12 },
+    'pi-day': { label: 'March 1 to March 31', isOpen: (m, d) => m === 3 },
+    fireworks: { label: 'December 31 to January 31', isOpen: (m, d) => (m === 12 && d === 31) || m === 1 },
+  };
+  function centralMonthDay(now) {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Chicago', month: 'numeric', day: 'numeric',
+    }).formatToParts(now || new Date());
+    const get = (type) => Number((parts.find((x) => x.type === type) || {}).value || 0);
+    return { month: get('month'), day: get('day') };
+  }
+  function xpSeasonState(season) {
+    if (!season) return { available: true, seasonLabel: '' };
+    const def = XP_SEASONS[season];
+    const { month, day } = centralMonthDay();
+    return {
+      available: TEST_SITE_MODE || !!(def && def.isOpen(month, day)),
+      seasonLabel: def ? def.label : '',
+      testPreview: TEST_SITE_MODE,
+    };
+  }
+  const XP_COSMETICS = [
+    ['username-color', 'ocean', 'Ocean username', '#38BDF8'],
+    ['username-color', 'sunset', 'Sunset username', '#FB923C'],
+    ['username-color', 'violet', 'Violet username', '#A78BFA'],
+    ['username-color', 'rose', 'Rose username', '#FB7185'],
+    ['username-color', 'gold', 'Gold username', '#EAB308'],
+    ['username-color', 'mint', 'Mint username', '#2DD4BF'],
+    ['avatar-frame', 'prime-ring', 'Prime Ring frame', '#C6F24E'],
+    ['avatar-frame', 'gold-laurel', 'Gold Laurel frame', '#E8C468'],
+    ['avatar-frame', 'violet-orbit', 'Violet Orbit frame', '#9B7BFF'],
+    ['avatar-frame', 'coral-wave', 'Coral Wave frame', '#FB7185'],
+    ['profile-banner', 'prime-spiral', 'Prime Spiral banner', '#C6F24E'],
+    ['profile-banner', 'aurora', 'Aurora banner', '#2DD4BF'],
+    ['profile-banner', 'constellation', 'Constellation banner', '#38BDF8'],
+    ['profile-banner', 'confetti-primes', 'Confetti Primes banner', '#F472B6'],
+    ['certificate-frame', 'gold-foil', 'Gold Foil certificate frame', '#D4AF37'],
+    ['certificate-frame', 'violet-foil', 'Violet Foil certificate frame', '#7C5CFF'],
+    ['certificate-frame', 'teal-foil', 'Teal Foil certificate frame', '#0B6E7E'],
+    ['certificate-frame', 'prime-confetti', 'Prime Confetti certificate frame', '#C6F24E'],
+    ['prime-pet', 'pet-2', 'Prime Pet 2', '#C6F24E'],
+    ['prime-pet', 'pet-3', 'Prime Pet 3', '#38BDF8'],
+    ['prime-pet', 'pet-5', 'Prime Pet 5', '#F472B6'],
+    ['prime-pet', 'pet-7', 'Prime Pet 7', '#E8C468'],
+    // Seasonal items Anderson chose Dec 19, 2026.
+    ['seasonal-badge', 'pi-day', 'Pi Day badge', '#38BDF8', { cost: 31, season: 'pi-day', preview: 'π' }],
+    ['seasonal-hat', 'christmas-hat', 'Christmas hat', '#DC2626', { cost: 50, season: 'christmas', preview: 'Christmas hat' }],
+    ['profile-banner', 'fireworks', 'New Year fireworks banner', '#FACC15', { cost: 100, season: 'fireworks', preview: 'Fireworks' }],
+    // Profile flex.
+    ['animated-username', 'rainbow-primes', 'Rainbow primes animated username', '#F472B6', { cost: 120, preview: '@username' }],
+    ['animated-username', 'gold-shimmer', 'Gold shimmer animated username', '#EAB308', { cost: 120, preview: '@username' }],
+    ['animated-username', 'prime-pulse', 'Prime pulse animated username', '#C6F24E', { cost: 120, preview: '@username' }],
+    ['cursor-trail', 'prime-sparkles', 'Prime sparkles cursor trail', '#C6F24E', { cost: 65, preview: '2 3 5 7' }],
+    ['cursor-trail', 'comet', 'Comet cursor trail', '#38BDF8', { cost: 65, preview: 'Comet trail' }],
+    ['cursor-trail', 'confetti', 'Confetti cursor trail', '#F472B6', { cost: 65, preview: 'Confetti trail' }],
+    ['supporters-wall', 'prime-supporter', 'Supporters wall name', '#E8C468', { cost: 200, preview: 'Supporters wall' }],
+    ['birthday-banner', 'confetti-cake', 'Confetti cake birthday banner', '#F472B6', { cost: 50, preview: 'Birthday' }],
+    ['birthday-banner', 'prime-party', 'Prime party birthday banner', '#C6F24E', { cost: 50, preview: 'Birthday' }],
+    ['birthday-banner', 'golden-balloons', 'Golden balloons birthday banner', '#EAB308', { cost: 50, preview: 'Birthday' }],
+    // Mystery box only pool. Direct redeem is blocked server-side.
+    ['username-color', 'sky-pop', 'Sky Pop username', '#7DD3FC', { cost: 75, rarity: 'common', mysteryOnly: true }],
+    ['avatar-frame', 'star-spark', 'Star Spark frame', '#FDE68A', { cost: 75, rarity: 'common', mysteryOnly: true }],
+    ['profile-banner', 'prime-dots', 'Prime Dots banner', '#A7F3D0', { cost: 75, rarity: 'common', mysteryOnly: true }],
+    ['avatar-frame', 'comet-ring', 'Comet Ring frame', '#38BDF8', { cost: 75, rarity: 'rare', mysteryOnly: true }],
+    ['profile-banner', 'nebula', 'Nebula banner', '#8B5CF6', { cost: 75, rarity: 'rare', mysteryOnly: true }],
+    ['prime-pet', 'pet-11', 'Prime Pet 11', '#34D399', { cost: 75, rarity: 'rare', mysteryOnly: true }],
+    ['certificate-frame', 'rainbow-foil', 'Rainbow Foil certificate frame', '#F472B6', { cost: 75, rarity: 'epic', mysteryOnly: true }],
+    ['profile-banner', 'golden-spiral', 'Golden Spiral banner', '#F59E0B', { cost: 75, rarity: 'epic', mysteryOnly: true }],
+    ['cursor-trail', 'rainbow-comet', 'Rainbow comet cursor trail', '#A78BFA', { cost: 75, rarity: 'epic', mysteryOnly: true }],
+    ['profile-banner', 'prime-infinity', 'Prime Infinity banner', '#FFFFFF', { cost: 75, rarity: 'legendary', mysteryOnly: true }],
+    ['avatar-frame', 'infinity-crown', 'Infinity Crown frame', '#FACC15', { cost: 75, rarity: 'legendary', mysteryOnly: true }],
+    ['prime-pet', 'pet-101', 'Prime Pet 101', '#FACC15', { cost: 75, rarity: 'legendary', mysteryOnly: true }],
+  ].map(([category, choice, name, color, options]) => {
+    const cat = XP_COSMETIC_CATEGORIES.find((c) => c.id === category);
+    const opts = options || {};
+    return {
+      id: category + ':' + choice, category, categoryName: cat.name, choice, name, color,
+      cost: typeof opts.cost === 'number' ? opts.cost : cat.cost,
+      season: opts.season || '', rarity: opts.rarity || '',
+      mysteryOnly: !!opts.mysteryOnly, preview: opts.preview || '',
+    };
+  });
+  const XP_MYSTERY_BOX = {
+    cost: 75,
+    duplicateRefund: 20,
+    odds: [
+      { rarity: 'common', percent: 60 },
+      { rarity: 'rare', percent: 25 },
+      { rarity: 'epic', percent: 12 },
+      { rarity: 'legendary', percent: 3 },
+    ],
+  };
+  const XP_THEME_VOTE_COST = 30;
+  const XP_THEME_VOTE_OPTIONS = [
+    { id: 'ocean-quest', name: 'Ocean Quest' },
+    { id: 'space-primes', name: 'Space Primes' },
+    { id: 'candy-math', name: 'Candy Math' },
+    { id: 'dragon-geometry', name: 'Dragon Geometry' },
+  ];
+  function xpMysteryPool() {
+    return XP_COSMETICS.filter((c) => c.mysteryOnly);
+  }
+  function xpMysteryBoxResponse() {
+    return {
+      cost: XP_MYSTERY_BOX.cost,
+      duplicateRefund: XP_MYSTERY_BOX.duplicateRefund,
+      odds: XP_MYSTERY_BOX.odds.map((o) => ({
+        ...o,
+        items: xpMysteryPool().filter((c) => c.rarity === o.rarity)
+          .map((c) => ({ id: c.id, name: c.name, categoryName: c.categoryName })),
+      })),
+    };
+  }
+  function findXpCosmetic(id) {
+    return XP_COSMETICS.find((c) => c.id === id) || null;
+  }
   // Theme colors a student can unlock, one per 15 XP redemption.
   // 'lime' is the default brand theme: always unlocked, costs nothing.
   // dark/light are the accent values the CSS overrides use per theme.
@@ -3386,6 +3600,8 @@ async function main() {
       ok: true,
       username: profile.username,
       lifetimeXp: profile.lifetimeXp,
+      earnedXp: profile.lifetimeXp,
+      purchasedXp: profile.purchasedXp || 0,
       xpSpent: profile.xpSpent,
       spendableXp: profile.spendableXp,
       problemsCorrect: profile.problemsCorrect,
@@ -3399,6 +3615,19 @@ async function main() {
       mockCost: XP_MOCK_COST,
       drillCost: XP_DRILL_COST,
       activeTheme: profile.activeTheme,
+      badgeProgress: nextBadgeProgress(profile.lifetimeXp),
+      cosmetics: {
+        categories: XP_COSMETIC_CATEGORIES,
+        items: XP_COSMETICS.map((c) => ({
+          ...c,
+          ...xpSeasonState(c.season),
+          owned: TEST_SITE_MODE || !!(profile.cosmetics && profile.cosmetics.owned.includes(c.id)),
+          equipped: !!(profile.cosmetics && profile.cosmetics.equipped[c.category] === c.id),
+        })),
+        equipped: (profile.cosmetics && profile.cosmetics.equipped) || {},
+      },
+      mysteryBox: xpMysteryBoxResponse(),
+      themeVote: { cost: XP_THEME_VOTE_COST, options: XP_THEME_VOTE_OPTIONS, counts: {}, mine: {} },
       badges: XP_BADGES.map((b) => ({
         id: b.id, name: b.name, threshold: b.threshold, tagline: b.tagline, svg: b.svg,
         earned: TEST_SITE_MODE || profile.lifetimeXp >= b.threshold,
@@ -3415,6 +3644,8 @@ async function main() {
     const out = xpProfileResponse(profile);
     out.grants = await db.getXpGrants(username);
     out.awards = await db.getXpAwards(username);
+    const voteCounts = await db.getXpThemeVoteCounts(username);
+    out.themeVote = { cost: XP_THEME_VOTE_COST, options: XP_THEME_VOTE_OPTIONS, ...voteCounts };
     return out;
   }
 
@@ -3443,6 +3674,165 @@ async function main() {
       }
       await db.setActiveThemeForUser(req.user.username, themeId);
       res.json(await xpProfileFor(req.user.username));
+    })
+  );
+
+  // Buy XP deals for the Shop XP tab. Public list; buying requires
+  // sign-in so XP credits the right student account. Missing Stripe
+  // link means Coming soon and no charge can happen.
+  app.get(
+    '/api/xp/deals',
+    ah(async (req, res) => {
+      const links = readShopLinks();
+      const user = await currentUser(req);
+      res.json({
+        ok: true,
+        signedIn: !!user,
+        username: user ? user.username : null,
+        deals: XP_PURCHASE_DEALS.map((d) => ({
+          id: d.id, xp: d.xp, priceCents: TEST_SITE_MODE ? 0 : d.priceCents,
+          priceLabel: TEST_SITE_MODE ? 'Free on test site' : moneyLabel(d.priceCents),
+          paymentReady: TEST_SITE_MODE || Boolean(links[d.id]),
+        })),
+      });
+    })
+  );
+  app.post(
+    '/api/xp/deals/:id/buy',
+    requireLogin,
+    ah(async (req, res) => {
+      const deal = findXpDeal(String(req.params.id || ''));
+      if (!deal) return fail(res, 404, 'XP deal not found.');
+      if (TEST_SITE_MODE) {
+        const sessionId = 'test-xp-' + crypto.randomBytes(12).toString('hex');
+        await db.recordXpPurchase(req.user, deal.id, deal.xp, sessionId);
+        return res.json({ ok: true, dealId: deal.id, credited: true, freeTestSite: true, profile: await xpProfileFor(req.user.username) });
+      }
+      const link = readShopLinks()[deal.id];
+      if (!link) return fail(res, 503, 'Coming soon. This XP deal is not open yet.');
+      res.json({ ok: true, dealId: deal.id, redirectUrl: paymentLinkForUser(link, req.user.username) });
+    })
+  );
+  // Check-only after Stripe return. Session id comes from the
+  // success URL placeholder Dad sets on each Payment Link.
+  app.post(
+    '/api/xp/deals/:id/confirm',
+    requireLogin,
+    ah(async (req, res) => {
+      const deal = findXpDeal(String(req.params.id || ''));
+      if (!deal) return fail(res, 404, 'XP deal not found.');
+      const sessionId = String((req.body && req.body.sessionId) || req.query.session_id || '').trim();
+      const credited = sessionId
+        ? await db.hasXpPurchaseSession(req.user.username, sessionId)
+        : false;
+      res.json({ ok: true, dealId: deal.id, credited, profile: credited ? await xpProfileFor(req.user.username) : null });
+    })
+  );
+
+  // Self-serve cosmetic redeem and equip. Server catalog decides
+  // item and cost; ownership is idempotent in db.redeemXpCosmetic.
+  app.post(
+    '/api/xp/cosmetics/redeem',
+    requireLogin,
+    ah(async (req, res) => {
+      const item = findXpCosmetic(String((req.body && req.body.itemId) || '').trim());
+      if (!item) return fail(res, 404, 'That cosmetic does not exist.');
+      if (item.mysteryOnly) return fail(res, 400, 'That cosmetic is mystery box only. Open a mystery box for a chance to win it.');
+      const season = xpSeasonState(item.season);
+      if (!season.available) return fail(res, 400, 'Coming soon. ' + item.name + ' is available ' + season.seasonLabel + '.');
+      if (TEST_SITE_MODE) {
+        const out = await db.redeemXpCosmetic(req.user.username, { ...item, cost: 0 }, 'test-site');
+        return res.json({ ...(await xpProfileFor(req.user.username)), alreadyOwned: out.alreadyOwned });
+      }
+      const result = await db.redeemXpCosmetic(req.user.username, item, 'self-serve');
+      if (!result.ok) {
+        const profile = await db.getXpProfile(req.user.username);
+        return fail(res, 400, 'You have ' + profile.spendableXp + ' spendable XP. ' + item.name + ' costs ' + item.cost + ' XP.');
+      }
+      res.json({ ...(await xpProfileFor(req.user.username)), alreadyOwned: result.alreadyOwned });
+    })
+  );
+  app.post(
+    '/api/xp/cosmetics/equip',
+    requireLogin,
+    ah(async (req, res) => {
+      const category = String((req.body && req.body.category) || '').trim();
+      const itemId = String((req.body && req.body.itemId) || '').trim();
+      if (!XP_COSMETIC_CATEGORIES.some((c) => c.id === category)) return fail(res, 400, 'That cosmetic category does not exist.');
+      if (itemId) {
+        const item = findXpCosmetic(itemId);
+        if (!item || item.category !== category) return fail(res, 400, 'That cosmetic does not match this category.');
+        if (TEST_SITE_MODE) await db.redeemXpCosmetic(req.user.username, { ...item, cost: 0 }, 'test-site');
+      }
+      const result = await db.equipXpCosmetic(req.user.username, category, itemId || null);
+      if (!result.ok) return fail(res, 400, 'Redeem that cosmetic before equipping it.');
+      res.json(await xpProfileFor(req.user.username));
+    })
+  );
+
+  // Mystery box: 75 XP, random cosmetic only. Exact odds are in
+  // XP_MYSTERY_BOX and shown in the Shop. Duplicate gives 20 XP back.
+  app.post(
+    '/api/xp/mystery-box/open',
+    requireLogin,
+    ah(async (req, res) => {
+      const requestId = String((req.body && req.body.requestId) || '').trim();
+      if (!/^[A-Za-z0-9_-]{8,80}$/.test(requestId)) return fail(res, 400, 'Missing mystery box request id.');
+      const roll = crypto.randomInt(10000);
+      let rarity = 'legendary';
+      if (roll < 6000) rarity = 'common';
+      else if (roll < 8500) rarity = 'rare';
+      else if (roll < 9700) rarity = 'epic';
+      const pool = xpMysteryPool().filter((c) => c.rarity === rarity);
+      const item = pool[crypto.randomInt(pool.length)];
+      const cost = TEST_SITE_MODE ? 0 : XP_MYSTERY_BOX.cost;
+      const refund = TEST_SITE_MODE ? 0 : XP_MYSTERY_BOX.duplicateRefund;
+      const result = await db.openXpMysteryBox(req.user.username, item, rarity, cost, refund, requestId);
+      if (!result.ok) {
+        const profile = await db.getXpProfile(req.user.username);
+        return fail(res, 400, 'You have ' + profile.spendableXp + ' spendable XP. A mystery box costs 75 XP.');
+      }
+      const won = findXpCosmetic(result.itemId);
+      res.json({
+        ...(await xpProfileFor(req.user.username)),
+        mysteryResult: {
+          item: won, rarity: result.rarity, duplicate: result.duplicate,
+          xpSpent: result.xpSpent, xpRefunded: result.xpRefunded,
+          alreadyOpened: result.alreadyOpened,
+        },
+      });
+    })
+  );
+  // Vote next theme: 30 XP per vote, cosmetic only.
+  app.post(
+    '/api/xp/theme-vote',
+    requireLogin,
+    ah(async (req, res) => {
+      const option = XP_THEME_VOTE_OPTIONS.find((o) => o.id === String((req.body && req.body.optionId) || '').trim());
+      if (!option) return fail(res, 400, 'Pick a theme to vote for.');
+      const requestId = String((req.body && req.body.requestId) || '').trim();
+      if (!/^[A-Za-z0-9_-]{8,80}$/.test(requestId)) return fail(res, 400, 'Missing vote request id.');
+      const cost = TEST_SITE_MODE ? 0 : XP_THEME_VOTE_COST;
+      const result = await db.castXpThemeVote(req.user.username, option.id, cost, requestId);
+      if (!result.ok) {
+        const profile = await db.getXpProfile(req.user.username);
+        return fail(res, 400, 'You have ' + profile.spendableXp + ' spendable XP. A theme vote costs 30 XP.');
+      }
+      res.json({
+        ...(await xpProfileFor(req.user.username)),
+        voteResult: { option, alreadyVoted: result.alreadyVoted, xpSpent: result.xpSpent },
+      });
+    })
+  );
+  // Public supporters wall: username, grade, division only.
+  app.get(
+    '/api/xp/supporters-wall',
+    ah(async (req, res) => {
+      const rows = await db.getSupportersWall();
+      res.json({
+        ok: true,
+        supporters: rows.map((r) => ({ username: r.username, grade: r.grade, division: r.division })),
+      });
     })
   );
 
@@ -3534,6 +3924,15 @@ async function main() {
         out.grantedDrillPack = { id: product.id, title: product.title };
         return res.json(out);
       }
+      if (kind === 'cosmetic') {
+        const item = findXpCosmetic(String(body.cosmeticId || '').trim());
+        if (!item) return fail(res, 400, 'That cosmetic does not exist.');
+        const result = await db.redeemXpCosmetic(username, item, 'organizer');
+        if (!result.ok) return fail(res, 400, 'This student has only ' + profile.spendableXp + ' spendable XP. ' + item.name + ' costs ' + item.cost + ' XP.');
+        const out = await xpProfileFor(username);
+        out.grantedCosmetic = { id: item.id, name: item.name, alreadyOwned: result.alreadyOwned };
+        return res.json(out);
+      }
       if (kind === 'badge') {
         const badgeId = String(body.badgeId || '').trim();
         const badge = XP_BADGES.find((b) => b.id === badgeId);
@@ -3543,7 +3942,7 @@ async function main() {
         await db.recordXpGrant(username, 'badge', badgeId, 0, note);
         return res.json(await xpProfileFor(username));
       }
-      return fail(res, 400, 'Grant kind must be theme, mock, drill, or badge.');
+      return fail(res, 400, 'Grant kind must be theme, mock, drill, cosmetic, or badge.');
     })
   );
 
@@ -4199,6 +4598,16 @@ async function main() {
       prizeDisqualified: disqualified ? 1 : 0,
       gradeVerified: gradeVerified ? 1 : 0,
       auditFlagged: verification.auditFlagged ? 1 : 0,
+      certificateFrame: ((await db.getXpCosmetics(user.username)).equipped['certificate-frame'] || '').replace('certificate-frame:', ''),
+      certificateCosmetics: await (async () => {
+        const equipped = (await db.getXpCosmetics(user.username)).equipped || {};
+        const names = Object.values(equipped).map((id) => {
+          const item = findXpCosmetic(id);
+          return item && ['seasonal-badge', 'seasonal-hat', 'animated-username', 'supporters-wall', 'birthday-banner'].includes(item.category)
+            ? item.name : '';
+        }).filter(Boolean);
+        return names;
+      })(),
     };
   }
 

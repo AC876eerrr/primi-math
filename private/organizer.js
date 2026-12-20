@@ -78,10 +78,12 @@ function xpRewardsKindChanged() {
   const mockRow = $('#xp-rewards-mock-row');
   const drillRow = $('#xp-rewards-drill-row');
   const badgeRow = $('#xp-rewards-badge-row');
+  const cosmeticRow = $('#xp-rewards-cosmetic-row');
   if (themeRow) themeRow.classList.toggle('hidden', k !== 'theme');
   if (mockRow) mockRow.classList.toggle('hidden', k !== 'mock');
   if (drillRow) drillRow.classList.toggle('hidden', k !== 'drill');
   if (badgeRow) badgeRow.classList.toggle('hidden', k !== 'badge');
+  if (cosmeticRow) cosmeticRow.classList.toggle('hidden', k !== 'cosmetic');
 }
 
 function xpRewardsFillSelect(id, items, placeholder) {
@@ -125,15 +127,15 @@ async function xpRewardsLookup() {
     const unlocked = (data.themes || []).filter((t) => t.unlocked && t.id !== 'lime');
     if (result) {
       result.innerHTML = '<p><strong>' + esc(data.studentName || data.username) + '</strong> (@' + esc(data.username) + ') · Grade ' + esc(data.grade) + '</p>'
-        + '<p class="muted small">Lifetime XP: <strong>' + data.lifetimeXp + '</strong> · Spent: ' + data.xpSpent + ' · Spendable XP: <strong>' + data.spendableXp + '</strong> · Correct weeks: ' + data.problemsCorrect + '</p>'
+        + '<p class="muted small">Earned lifetime XP: <strong>' + data.lifetimeXp + '</strong> · Purchased XP: ' + (data.purchasedXp || 0) + ' · Spent: ' + data.xpSpent + ' · Spendable XP: <strong>' + data.spendableXp + '</strong> · Correct weeks: ' + data.problemsCorrect + '</p>'
         + '<p class="muted small">Badges earned: ' + (earned.length ? earned.map((b) => esc(b.name) + ' (' + b.threshold + ' XP)').join(', ') : 'none yet') + '</p>'
         + '<p class="muted small">Themes unlocked: ' + (unlocked.length ? unlocked.map((t) => esc(t.name)).join(', ') : 'none yet (lime is the default)') + '</p>'
         + ((data.grants || []).length
           ? '<p class="muted small">Past grants: ' + data.grants.map((g) => esc(g.kind) + ' ' + esc(g.detail) + ' (' + g.xpSpent + ' XP, ' + esc(g.grantedAt || '') + (g.note ? ', ' + esc(g.note) : '') + ')').join('<br>') + '</p>'
           : '<p class="muted small">No grants on record yet.</p>');
       result.innerHTML += (data.awards && data.awards.length)
-        ? '<p class="muted small">Contest XP awards: ' + data.awards.map((a) => '+' + a.xpEarned + ' XP ' + esc(a.kind) + ' ' + esc(a.contestKey) + (a.place ? ' place ' + a.place : '')).join('<br>') + '</p>'
-        : '<p class="muted small">No contest XP awards yet.</p>';
+        ? '<p class="muted small">XP ledger: ' + data.awards.map((a) => '+' + a.xpEarned + ' XP ' + esc(a.kind === 'xp-purchase' ? ('purchased ' + a.division) : a.kind) + (a.kind === 'xp-purchase' ? '' : ' ' + esc(a.contestKey)) + (a.place ? ' place ' + a.place : '')).join('<br>') + '</p>'
+        : '<p class="muted small">No XP ledger awards yet.</p>';
     }
     xpRewardsFillSelect('#xp-rewards-theme', (data.themes || []).filter((t) => t.id !== 'lime').map((t) => ({
       value: t.id, label: t.name + (t.unlocked ? ' (already unlocked)' : ' (' + t.cost + ' XP)'), disabled: t.unlocked,
@@ -144,6 +146,9 @@ async function xpRewardsLookup() {
     xpRewardsFillSelect('#xp-rewards-drill', (data.drillPacks || []).map((p) => ({
       value: p.id, label: p.title + (p.owned ? ' (already owned)' : ' (' + (data.drillCost || 120) + ' XP)'), disabled: p.owned,
     })), 'Pick a drill pack');
+    xpRewardsFillSelect('#xp-rewards-cosmetic', ((data.cosmetics && data.cosmetics.items) || []).map((c) => ({
+      value: c.id, label: c.name + (c.owned ? ' (already owned)' : ' (' + c.cost + ' XP)'), disabled: c.owned,
+    })), 'Pick a cosmetic');
     xpRewardsFillSelect('#xp-rewards-badge', (data.badges || []).map((b) => ({
       value: b.id, label: b.name + ' (' + b.threshold + ' XP)' + (b.earned ? '' : ' (not earned yet)'), disabled: !b.earned,
     })), 'Pick a badge');
@@ -163,6 +168,7 @@ async function xpRewardsGrant() {
   if (kind === 'theme') body.themeId = $('#xp-rewards-theme') ? $('#xp-rewards-theme').value : '';
   if (kind === 'mock') body.mockTestId = $('#xp-rewards-mock') ? $('#xp-rewards-mock').value : '';
   if (kind === 'drill') body.drillPackId = $('#xp-rewards-drill') ? $('#xp-rewards-drill').value : '';
+  if (kind === 'cosmetic') body.cosmeticId = $('#xp-rewards-cosmetic') ? $('#xp-rewards-cosmetic').value : '';
   if (kind === 'badge') body.badgeId = $('#xp-rewards-badge') ? $('#xp-rewards-badge').value : '';
   if (msg) msg.textContent = '';
   if (btn) btn.disabled = true;
@@ -177,6 +183,8 @@ async function xpRewardsGrant() {
         ? 'Granted: ' + data.grantedMockTest.title + ' for ' + (data.mockCost || 60) + ' XP. Spendable XP is now ' + data.spendableXp + '.'
         : kind === 'drill' && data.grantedDrillPack
           ? 'Granted: ' + data.grantedDrillPack.title + ' for ' + (data.drillCost || 120) + ' XP. Spendable XP is now ' + data.spendableXp + '.'
+          : kind === 'cosmetic' && data.grantedCosmetic
+            ? 'Granted cosmetic: ' + data.grantedCosmetic.name + '. Spendable XP is now ' + data.spendableXp + '.'
           : kind === 'theme'
             ? 'Granted theme color for 15 XP. Spendable XP is now ' + data.spendableXp + '.'
           : 'Badge reward recorded. Spendable XP is unchanged at ' + data.spendableXp + '.';

@@ -5380,8 +5380,8 @@ function applyXpTheme(themeId) {
 function xpBadgeCardHtml(b) {
   const state = b.earned ? 'earned' : 'locked';
   const line = b.earned
-    ? 'Earned at ' + b.threshold + ' lifetime XP.'
-    : 'Locked. Earn ' + b.threshold + ' lifetime XP to earn this badge.';
+    ? 'Earned at ' + b.threshold + ' lifetime earned XP.'
+    : 'Locked. Earn ' + b.threshold + ' lifetime earned XP. Purchased XP does not count.';
   return '<div class="xp-badge-card ' + state + '"><div class="xp-badge-art">' + b.svg + '</div>'
     + '<div><strong>' + esc(b.name) + '</strong><div class="muted small">' + esc(b.tagline) + '</div>'
     + '<div class="muted small">' + esc(line) + '</div></div></div>';
@@ -5398,16 +5398,249 @@ function xpThemeCardHtml(t) {
     + '<div class="muted small">' + esc(label) + '</div>' + btn + '</div></div>';
 }
 
+
+function badgeProgressHtml(data) {
+  const p = data.badgeProgress || {};
+  if (!p.nextBadge) return '<p><strong>Prime Infinity reached.</strong> All ' + (p.totalCount || 13) + ' badges earned.</p>';
+  return '<p><strong>Next badge: ' + esc(p.nextBadge.name) + '</strong> at ' + p.nextBadge.threshold
+    + ' earned XP. ' + p.nextBadge.xpRemaining + ' XP to go. '
+    + (p.earnedCount || 0) + ' of ' + (p.totalCount || 13) + ' badges earned.</p>'
+    + '<div class="xp-progress" aria-label="Progress to next badge"><span style="width:' + p.nextBadge.progressPercent + '%"></span></div>'
+    + '<p class="muted small">Badges use earned XP only. Purchased XP does not count.</p>';
+}
+let xpCursorTrailChoice = '';
+let xpCursorTrailLast = 0;
+function applyXpCursorTrail(item) {
+  xpCursorTrailChoice = item ? item.choice : '';
+  if (window.__primiXpCursorTrailBound) return;
+  window.__primiXpCursorTrailBound = true;
+  window.addEventListener('pointermove', (event) => {
+    if (!xpCursorTrailChoice) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (document.body.classList.contains('holiday-calm')) return;
+    const now = Date.now();
+    if (now - xpCursorTrailLast < 90) return;
+    xpCursorTrailLast = now;
+    const dot = document.createElement('span');
+    dot.className = 'xp-cursor-trail-dot trail-' + xpCursorTrailChoice;
+    dot.textContent = xpCursorTrailChoice === 'prime-sparkles' ? '2' : '';
+    dot.style.left = event.clientX + 'px';
+    dot.style.top = event.clientY + 'px';
+    document.body.appendChild(dot);
+    window.setTimeout(() => dot.remove(), 650);
+  }, { passive: true });
+}
+function xpRequestId(prefix) {
+  return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+}
+function renderPortalProfile(data) {
+  const card = $('#portal-profile-card');
+  if (!card || !data) return;
+  card.classList.remove('hidden');
+  const cosmetics = data.cosmetics || { items: [], equipped: {} };
+  const byId = {};
+  (cosmetics.items || []).forEach((c) => { byId[c.id] = c; });
+  const equipped = cosmetics.equipped || {};
+  const usernameEl = $('#portal-profile-username');
+  if (usernameEl) {
+    usernameEl.textContent = '@' + data.username;
+    const color = byId[equipped['username-color']];
+    usernameEl.style.color = color ? color.color : '';
+  }
+  const avatar = $('#portal-profile-avatar');
+  if (avatar) {
+    avatar.textContent = String(data.username || 'P').slice(0, 1).toUpperCase();
+    const frame = byId[equipped['avatar-frame']];
+    avatar.dataset.frame = frame ? frame.choice : '';
+  }
+  const banner = $('#portal-profile-banner');
+  if (banner) {
+    const item = byId[equipped['profile-banner']];
+    banner.dataset.banner = item ? item.choice : '';
+  }
+  const pet = $('#portal-profile-pet');
+  if (pet) {
+    const item = byId[equipped['prime-pet']];
+    pet.classList.toggle('hidden', !item);
+    pet.textContent = item ? ('Prime pet ' + item.choice.replace('pet-', '')) : '';
+    pet.style.color = item ? item.color : '';
+  }
+  if (usernameEl) {
+    const animated = byId[equipped['animated-username']];
+    usernameEl.dataset.animated = animated ? animated.choice : '';
+    usernameEl.classList.toggle('xp-animated-username', !!animated);
+  }
+  if (banner) {
+    const birthday = byId[equipped['birthday-banner']];
+    banner.dataset.birthday = birthday ? birthday.choice : '';
+    banner.textContent = birthday ? 'Birthday banner' : '';
+  }
+  const flex = $('#portal-profile-flex');
+  if (flex) {
+    const labels = [];
+    const pi = byId[equipped['seasonal-badge']];
+    if (pi) labels.push('π Pi Day badge');
+    const hat = byId[equipped['seasonal-hat']];
+    if (hat) labels.push('Christmas hat');
+    const supporter = byId[equipped['supporters-wall']];
+    if (supporter) labels.push('Supporters wall');
+    flex.innerHTML = labels.map((x) => '<span class="portal-profile-pet">' + esc(x) + '</span>').join(' ');
+  }
+  applyXpCursorTrail(byId[equipped['cursor-trail']]);
+  const meta = $('#portal-profile-meta');
+  if (meta) {
+    const names = Object.values(equipped).map((id) => byId[id] && byId[id].name).filter(Boolean);
+    meta.textContent = data.spendableXp + ' spendable XP. ' + data.lifetimeXp + ' earned XP. '
+      + (names.length ? 'Equipped: ' + names.join(', ') + '.' : 'No cosmetics equipped yet.');
+  }
+  const progress = $('#portal-badge-progress');
+  if (progress) {
+    const p = data.badgeProgress || {};
+    progress.textContent = p.nextBadge
+      ? 'Next badge: ' + p.nextBadge.name + ' at ' + p.nextBadge.threshold + ' earned XP, ' + p.nextBadge.xpRemaining + ' to go.'
+      : 'Prime Infinity reached. All badges earned.';
+  }
+}
+function renderXpCosmetics(data) {
+  const host = $('#xp-cosmetics');
+  if (!host) return;
+  const items = ((data.cosmetics && data.cosmetics.items) || []).filter((c) => !c.mysteryOnly);
+  host.innerHTML = '<div class="xp-cosmetic-grid">' + items.map((c) => {
+    const action = c.equipped
+      ? '<button type="button" class="btn ghost small" data-cosmetic-equip="' + esc(c.category) + '" data-cosmetic-item="">Unequip</button>'
+      : c.owned
+        ? '<button type="button" class="btn dark small" data-cosmetic-equip="' + esc(c.category) + '" data-cosmetic-item="' + esc(c.id) + '">Equip</button>'
+        : c.available === false
+          ? '<button type="button" class="btn small" disabled>Coming soon</button>'
+          : '<button type="button" class="btn small" data-cosmetic-redeem="' + esc(c.id) + '">Redeem ' + c.cost + ' XP</button>';
+    return '<article class="xp-cosmetic-card' + (c.equipped ? ' equipped' : '') + '">'
+      + '<strong>' + esc(c.name) + '</strong><div class="muted small">' + esc(c.categoryName) + ' · ' + c.cost + ' XP'
+      + (c.equipped ? ' · Equipped' : c.owned ? ' · Owned' : '')
+      + (c.seasonLabel ? ' · ' + esc(c.seasonLabel) + (c.available === false ? ' · Coming soon' : c.testPreview ? ' · Test preview' : '') : '')
+      + '</div>'
+      + '<div class="xp-cosmetic-preview" style="--cosmetic-color:' + esc(c.color) + '">' + esc(c.preview || (c.category === 'prime-pet' ? c.choice.replace('pet-', 'Pet ') : c.name)) + '</div>'
+      + action + '</article>';
+  }).join('') + '</div>';
+  const msg = $('#xp-cosmetics-msg');
+  $$('[data-cosmetic-redeem]', host).forEach((btn) => btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    const { data: out } = await api('/api/xp/cosmetics/redeem', { method: 'POST', body: JSON.stringify({ itemId: btn.dataset.cosmeticRedeem }) });
+    if (out && out.ok) { renderXpProfile(out); if (msg) msg.textContent = out.alreadyOwned ? 'Already owned. No XP spent.' : 'Cosmetic redeemed. Equip it when ready.'; }
+    else { if (msg) msg.textContent = (out && out.error) || 'Could not redeem that cosmetic.'; btn.disabled = false; }
+  }));
+  $$('[data-cosmetic-equip]', host).forEach((btn) => btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    const { data: out } = await api('/api/xp/cosmetics/equip', { method: 'POST', body: JSON.stringify({ category: btn.dataset.cosmeticEquip, itemId: btn.dataset.cosmeticItem }) });
+    if (out && out.ok) { renderXpProfile(out); if (msg) msg.textContent = btn.dataset.cosmeticItem ? 'Equipped.' : 'Unequipped.'; }
+    else { if (msg) msg.textContent = (out && out.error) || 'Could not equip that cosmetic.'; btn.disabled = false; }
+  }));
+}
+function renderXpMystery(data) {
+  const host = $('#xp-mystery');
+  if (!host) return;
+  const box = data.mysteryBox || { cost: 75, duplicateRefund: 20, odds: [] };
+  host.innerHTML = '<div class="xp-cosmetic-grid">' + (box.odds || []).map((o) =>
+    '<article class="xp-cosmetic-card rarity-' + esc(o.rarity) + '"><strong>' + esc(o.rarity) + ' · ' + o.percent + '%</strong>'
+    + '<div class="muted small">' + (o.items || []).map((i) => esc(i.name)).join(', ') + '</div></article>'
+  ).join('') + '</div>'
+    + '<p class="mt"><button type="button" class="btn" id="xp-mystery-open">Open mystery box · ' + box.cost + ' XP</button></p>'
+    + '<p class="muted small">Random cosmetic only. Duplicate gives ' + box.duplicateRefund + ' XP back.</p>';
+  const btn = $('#xp-mystery-open', host);
+  const msg = $('#xp-mystery-msg');
+  if (btn) btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    const { data: out } = await api('/api/xp/mystery-box/open', {
+      method: 'POST', body: JSON.stringify({ requestId: xpRequestId('mystery') }),
+    });
+    if (out && out.ok) {
+      renderXpProfile(out);
+      const r = out.mysteryResult || {};
+      if (msg) msg.textContent = 'You won ' + (r.item ? r.item.name : 'a cosmetic') + ' (' + r.rarity + ').'
+        + (r.duplicate ? ' Duplicate, ' + r.xpRefunded + ' XP back.' : ' Equip it in Profile cosmetics and flex.');
+    } else {
+      if (msg) msg.textContent = (out && out.error) || 'Could not open the mystery box.';
+      btn.disabled = false;
+    }
+  });
+}
+function renderXpThemeVote(data) {
+  const host = $('#xp-theme-vote');
+  if (!host) return;
+  const vote = data.themeVote || { cost: 30, options: [], counts: {}, mine: {} };
+  host.innerHTML = '<h4 class="mt">Vote next theme · ' + vote.cost + ' XP per vote</h4>'
+    + '<div class="xp-cosmetic-grid">' + (vote.options || []).map((o) =>
+      '<article class="xp-cosmetic-card"><strong>' + esc(o.name) + '</strong>'
+      + '<div class="muted small">' + ((vote.counts || {})[o.id] || 0) + ' votes · Your votes: ' + ((vote.mine || {})[o.id] || 0) + '</div>'
+      + '<button type="button" class="btn small mt" data-theme-vote="' + esc(o.id) + '">Vote ' + vote.cost + ' XP</button></article>'
+    ).join('') + '</div>';
+  const msg = $('#xp-theme-vote-msg');
+  $$('[data-theme-vote]', host).forEach((btn) => btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    const { data: out } = await api('/api/xp/theme-vote', {
+      method: 'POST',
+      body: JSON.stringify({ optionId: btn.dataset.themeVote, requestId: xpRequestId('vote') }),
+    });
+    if (out && out.ok) {
+      renderXpProfile(out);
+      if (msg) msg.textContent = 'Vote counted for ' + out.voteResult.option.name + '.';
+    } else {
+      if (msg) msg.textContent = (out && out.error) || 'Could not vote.';
+      btn.disabled = false;
+    }
+  }));
+}
+async function loadSupportersWall() {
+  const host = $('#xp-supporters-wall');
+  if (!host) return;
+  try {
+    const { data } = await api('/api/xp/supporters-wall');
+    const rows = (data && data.supporters) || [];
+    host.innerHTML = rows.length
+      ? '<div class="xp-supporters-wall">' + rows.map((r) =>
+        '<span class="xp-supporter-chip">@' + esc(r.username) + ' · Grade ' + esc(r.grade) + '</span>').join('') + '</div>'
+      : '<p class="muted">No supporters yet. Redeem and equip the supporters wall name to be first.</p>';
+  } catch (e) {
+    host.innerHTML = '<p class="muted">Supporters wall could not load. Please refresh.</p>';
+  }
+}
+async function loadXpDeals() {
+  const host = $('#xp-buy-deals');
+  if (!host) return;
+  try {
+    const { data } = await api('/api/xp/deals');
+    if (!data || !data.ok) throw new Error('deals');
+    host.innerHTML = (data.deals || []).map((d) => {
+      const label = !data.signedIn ? 'Sign in to buy' : d.paymentReady ? 'Buy ' + d.xp + ' XP' : 'Coming soon';
+      return '<article class="xp-deal-card"><strong>' + d.xp.toLocaleString() + ' XP</strong>'
+        + '<div class="muted">' + esc(d.priceLabel) + '</div>'
+        + '<button type="button" class="btn small mt" data-xp-buy="' + esc(d.id) + '"' + (d.paymentReady ? '' : ' disabled') + '>' + label + '</button></article>';
+    }).join('');
+    const msg = $('#xp-buy-msg');
+    $$('[data-xp-buy]', host).forEach((btn) => btn.addEventListener('click', async () => {
+      if (!state.portalStudent) { window.location.href = '/portal.html'; return; }
+      btn.disabled = true;
+      const { data: out } = await api('/api/xp/deals/' + encodeURIComponent(btn.dataset.xpBuy) + '/buy', { method: 'POST', body: JSON.stringify({}) });
+      if (out && out.ok && out.redirectUrl) { window.location.href = out.redirectUrl; return; }
+      if (out && out.ok && out.credited) { renderXpProfile(out.profile); if (msg) msg.textContent = 'XP added on the test site.'; }
+      else if (msg) msg.textContent = (out && out.error) || 'Coming soon.';
+      btn.disabled = false;
+    }));
+  } catch (e) {
+    host.innerHTML = '<p class="muted">XP deals could not load. Please refresh.</p>';
+  }
+}
+
 function renderXpProfile(data) {
   const summary = $('#xp-summary');
   if (summary) {
-    summary.textContent = 'Spendable XP: ' + data.spendableXp + '. Lifetime XP: ' + data.lifetimeXp
+    summary.textContent = 'Spendable XP: ' + data.spendableXp + '. Earned lifetime XP: ' + data.lifetimeXp
+      + '. Purchased XP: ' + (data.purchasedXp || 0)
       + ' (' + data.xpSpent + ' XP spent). Contest XP: ' + (data.contestXp || 0)
       + '. Problem of the Week XP: ' + (data.potwXp || 0) + '. Trick XP: ' + (data.trickXp || 0) + '.';
   }
   const shopStatus = $('#xp-shop-status');
   if (shopStatus) {
-    shopStatus.textContent = 'You have ' + data.spendableXp + ' XP to spend (' + data.lifetimeXp + ' lifetime XP).';
+    shopStatus.textContent = 'You have ' + data.spendableXp + ' XP to spend (' + data.lifetimeXp + ' earned lifetime XP, ' + (data.purchasedXp || 0) + ' purchased XP).';
   }
   const authActions = $('#xp-shop-auth-actions');
   if (authActions) authActions.classList.add('hidden');
@@ -5415,7 +5648,7 @@ function renderXpProfile(data) {
   if (portalBalance) portalBalance.textContent = data.spendableXp + ' XP to spend';
   const awardsList = $('#xp-awards-list');
   if (awardsList) {
-    const awards = data.awards || [];
+    const awards = (data.awards || []).filter((a) => a.kind !== 'xp-purchase');
     awardsList.innerHTML = awards.length
       ? '<h4 class="mt">Contest XP earned</h4><ul class="compact-list">'
         + awards.map((a) => '<li><strong>+' + esc(a.xpEarned) + ' XP</strong> '
@@ -5426,10 +5659,16 @@ function renderXpProfile(data) {
         + '</ul>'
       : '';
   }
+  const progress = $('#xp-badge-progress');
+  if (progress) progress.innerHTML = '<h4 class="mt">Badge progress</h4>' + badgeProgressHtml(data);
+  renderXpCosmetics(data);
+  renderXpMystery(data);
+  renderXpThemeVote(data);
+  renderPortalProfile(data);
   const badges = $('#xp-badges');
   if (badges) {
     badges.innerHTML = '<h4 class="mt">Badges</h4>'
-      + '<p class="muted small"><strong>To claim a badge reward, email help@primimath.com.</strong> Tell us your username and which badge you earned.</p>'
+      + '<p class="muted small">13 badges, earned XP only, from Prime Starter at 25 XP to Prime Infinity at 10,000 XP. <strong>To claim a badge reward, email help@primimath.com.</strong></p>'
       + '<div class="xp-badge-grid">' + (data.badges || []).map(xpBadgeCardHtml).join('') + '</div>';
   }
   const themes = $('#xp-themes');
@@ -5461,7 +5700,9 @@ function renderXpProfile(data) {
 }
 
 async function loadXpProfile() {
-  const host = $('#xp-profile');
+  loadXpDeals();
+  loadSupportersWall();
+  const host = $('#xp-profile') || $('#portal-profile-card');
   /* No profile section on this page: still apply the signed-in
      student's theme, so the portal and profile pages are not the only
      places their theme shows. */
@@ -5471,21 +5712,22 @@ async function loadXpProfile() {
         const { data } = await api('/api/xp/profile');
         if (data && data.ok) {
           applyXpTheme(data.activeTheme);
-          const portalBalance = $('#portal-xp-balance');
-          if (portalBalance) portalBalance.textContent = data.spendableXp + ' XP to spend';
+          renderXpProfile(data);
         }
       } catch (e) { /* theme stays default */ }
     }
     return;
   }
   if (!state.portalStudent) {
-    host.classList.add('hidden');
+    if (host.id === 'xp-profile') host.classList.add('hidden');
+    const profileCard = $('#portal-profile-card');
+    if (profileCard) profileCard.classList.add('hidden');
     const authActions = $('#xp-shop-auth-actions');
     if (authActions) authActions.classList.remove('hidden');
     applyXpTheme('lime');
     return;
   }
-  host.classList.remove('hidden');
+  if (host.id === 'xp-profile') host.classList.remove('hidden');
   try {
     const { data } = await api('/api/xp/profile');
     if (!data || !data.ok) throw new Error('no profile');
