@@ -57,8 +57,8 @@ function loadOrganizerAll() {
 /* ----- Organizer XP rewards (Dec 9, 2026) -----
    Students redeem by emailing help@primimath.com. The organizer looks
    the student up here, checks the spendable balance, and grants a
-   theme color (15 XP), a mock test (45 XP), or one drill pack
-   (75 XP, deducted server-side)
+   theme color (15 XP), a mock test (60 XP), or one drill pack
+   (120 XP, deducted server-side)
    or records a badge reward grant (0 XP). This panel is the only
    grant path; there is no student-facing redeem. */
 let xpRewardsStudent = null;
@@ -139,10 +139,10 @@ async function xpRewardsLookup() {
       value: t.id, label: t.name + (t.unlocked ? ' (already unlocked)' : ' (' + t.cost + ' XP)'), disabled: t.unlocked,
     })), 'Pick a theme color');
     xpRewardsFillSelect('#xp-rewards-mock', (data.mockTests || []).map((t) => ({
-      value: t.id, label: t.title + ' (45 XP)',
+      value: t.id, label: t.title + ' (' + (data.mockCost || 60) + ' XP)',
     })), 'Pick a mock test');
     xpRewardsFillSelect('#xp-rewards-drill', (data.drillPacks || []).map((p) => ({
-      value: p.id, label: p.title + (p.owned ? ' (already owned)' : ' (75 XP)'), disabled: p.owned,
+      value: p.id, label: p.title + (p.owned ? ' (already owned)' : ' (' + (data.drillCost || 120) + ' XP)'), disabled: p.owned,
     })), 'Pick a drill pack');
     xpRewardsFillSelect('#xp-rewards-badge', (data.badges || []).map((b) => ({
       value: b.id, label: b.name + ' (' + b.threshold + ' XP)' + (b.earned ? '' : ' (not earned yet)'), disabled: !b.earned,
@@ -174,9 +174,9 @@ async function xpRewardsGrant() {
     }
     if (msg) {
       msg.textContent = kind === 'mock' && data.grantedMockTest
-        ? 'Granted: ' + data.grantedMockTest.title + ' for 45 XP. Spendable XP is now ' + data.spendableXp + '.'
+        ? 'Granted: ' + data.grantedMockTest.title + ' for ' + (data.mockCost || 60) + ' XP. Spendable XP is now ' + data.spendableXp + '.'
         : kind === 'drill' && data.grantedDrillPack
-          ? 'Granted: ' + data.grantedDrillPack.title + ' for 75 XP. Spendable XP is now ' + data.spendableXp + '.'
+          ? 'Granted: ' + data.grantedDrillPack.title + ' for ' + (data.drillCost || 120) + ' XP. Spendable XP is now ' + data.spendableXp + '.'
           : kind === 'theme'
             ? 'Granted theme color for 15 XP. Spendable XP is now ' + data.spendableXp + '.'
           : 'Badge reward recorded. Spendable XP is unchanged at ' + data.spendableXp + '.';

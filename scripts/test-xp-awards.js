@@ -81,7 +81,7 @@ async function main() {
 
   // Contest XP is spendable through the atomic spend path.
   assert.equal(await db.spendXp('existing_kid', 15), true, 'spend 15 of 40');
-  assert.equal(await db.spendXp('existing_kid', 75), false, 'cannot overspend');
+  assert.equal(await db.spendXp('existing_kid', 120), false, 'cannot overspend');
   profile = await db.getXpProfile('existing_kid');
   assert.equal(profile.spendableXp, 25, 'spendable after theme spend');
   assert.equal(profile.lifetimeXp, 40, 'lifetime keeps contest XP');
@@ -200,7 +200,7 @@ async function main() {
   const scoring = read('public/scoring.html');
   const portal = read('public/portal.html');
   for (const text of ['+20 XP', '+10 XP', '+5 XP', '+150 XP', '+100 XP', '+50 XP',
-    '15 XP', '45 XP', '75 XP', 'help@primimath.com', 'Sign in', 'Register free']) {
+    '15 XP', '60 XP', '120 XP', 'help@primimath.com', 'Sign in', 'Register free']) {
     assert(xpShop.includes(text), 'xp-shop copy: ' + text);
   }
   for (const text of ['Q1-5', '+5', '-2.5', 'Q6-10', '+10', '-5', 'Q11-15', '+15', '-7.5', '+1', '150']) {
