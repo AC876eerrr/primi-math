@@ -1251,7 +1251,9 @@ function latestMockBackup() {
 }
 function mockTitleFor(id) {
   const found = (state.myMocks || []).find((t) => String(t.id) === String(id));
-  return found ? found.title : '';
+  if (found) return found.title;
+  const m = /^d([12])-m(\d+)$/.exec(String(id || ''));
+  return m ? 'Division ' + m[1] + ' Mock Test ' + m[2] : '';
 }
 function updateResumeButtons() {
   const contestNotice = $('#portal-resume-notice');
@@ -2905,6 +2907,7 @@ function enterPortal(student, test, scratchUpload) {
   }
   if (test && test.prizeDisqualified) state.disqualified = true;
   portalShowRules();
+  consumePendingMockMode();
 }
 
 async function restorePortalSession() {
@@ -3552,7 +3555,7 @@ function fallbackMockCatalog() {
     ownedCurrent: !!TEST_SITE, paymentReady: !!TEST_SITE,
   })) };
 }
-const FALLBACK_SHOP_PRODUCTS = [{"id":"free-challenge-sampler","title":"AMC 8 & AMC 10 Challenge Sampler","description":"40 original problems: 20 AMC 8 and 20 AMC 10, five per subject at each level. Hints, answer key, and worked solutions included.","category":"free-drill","level":"AMC 8 & AMC 10","freeSignup":true,"priceCents":0,"bundleProductIds":[],"files":[{"key":"pack","label":"Challenge Sampler (PDF)"}],"owned":false,"paymentReady":true},{"id":"drill-amc8-number-theory-v2","title":"AMC 8 Number Theory Drill","description":"Divisors, primes, remainders, digits, and bases. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-counting-probability","title":"AMC 8 Counting and Probability Drill","description":"Arrangements, paths, casework, complementary counting, and probability. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-algebra","title":"AMC 8 Algebra Drill","description":"Equations, averages, rates, percents, exponents, sequences, and clever manipulation. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-geometry-v2","title":"AMC 8 Geometry Drill","description":"Angles, area, the Pythagorean theorem, circles, similar triangles, coordinates, and 3D solids. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-bundle","title":"AMC 8 Drill Pack Bundle (All 4 Subjects)","description":"All four AMC 8 drill packs together: Number Theory, Counting and Probability, Algebra, and Geometry. 200 problems ranging from easy to hard. Worked solutions and answer keys included. $16.99 for all four, instead of $19.96 separately.","category":"drill-bundle","level":"AMC 8","priceCents":1699,"bundleProductIds":["drill-amc8-number-theory-v2","drill-amc8-counting-probability","drill-amc8-algebra","drill-amc8-geometry-v2"],"files":[{"key":"number-theory","label":"AMC 8 Number Theory Drill (PDF)"},{"key":"counting-probability","label":"AMC 8 Counting and Probability Drill (PDF)"},{"key":"algebra","label":"AMC 8 Algebra Drill (PDF)"},{"key":"geometry","label":"AMC 8 Geometry Drill (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-number-theory","title":"AMC 10 Number Theory Drill","description":"Divisor counting, modular arithmetic, orders, Diophantine equations, bases, and digit tricks. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-counting-probability","title":"AMC 10 Counting and Probability Drill","description":"Multinomials, stars and bars, recursion, inclusion-exclusion, symmetry, expected value, and geometric probability. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-algebra","title":"AMC 10 Algebra Drill","description":"Vieta's formulas, polynomials, functional equations, logs and exponents, sequences and series, floors, and clever symmetric manipulation. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-geometry-v2","title":"AMC 10 Geometry Drill","description":"Similar triangles, power of a point, Heron and Stewart, cyclic quadrilaterals, coordinates, 3D solids, and area chasing. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-bundle","title":"AMC 10 Drill Pack Bundle (All 4 Subjects)","description":"All four AMC 10 drill packs together: Number Theory, Counting and Probability, Algebra, and Geometry. 200 problems ranging from easy to hard. Worked solutions and answer keys included. $16.99 for all four, instead of $19.96 separately.","category":"drill-bundle","level":"AMC 10","priceCents":1699,"bundleProductIds":["drill-amc10-number-theory","drill-amc10-counting-probability","drill-amc10-algebra","drill-amc10-geometry-v2"],"files":[{"key":"number-theory","label":"AMC 10 Number Theory Drill (PDF)"},{"key":"counting-probability","label":"AMC 10 Counting and Probability Drill (PDF)"},{"key":"algebra","label":"AMC 10 Algebra Drill (PDF)"},{"key":"geometry","label":"AMC 10 Geometry Drill (PDF)"}],"owned":false,"paymentReady":false},{"id":"puzzle-grades-3-5-trilogy","title":"Grades 3 to 5 Puzzle Trilogy (Books 1 to 3)","description":"All three books together: Carnival of Puzzles, Space Station Puzzles, Explorer's Island Puzzles. 60 original puzzles. Answers and full solutions at the back. Save $9.98 versus buying separately.","category":"puzzle-book-bundle","level":"Grades 3 to 5","priceCents":3499,"bundleProductIds":["puzzle-carnival","puzzle-space-station","puzzle-explorers-island"],"files":[{"key":"book-1","label":"Carnival of Puzzles (PDF)"},{"key":"book-2","label":"Space Station Puzzles (PDF)"},{"key":"book-3","label":"Explorer's Island Puzzles (PDF)"}],"owned":false,"paymentReady":false},{"id":"puzzle-carnival","title":"Carnival of Puzzles (Grades 3 to 5, Book 1)","description":"Twenty brain-teasing rides at the Primi Fun Fair. 20 original puzzles with a story, a mission, and clear rules. Answers and full solutions at the back.","category":"puzzle-book","level":"Grades 3 to 5","priceCents":1499,"bundleProductIds":[],"files":[{"key":"pack","label":"Carnival of Puzzles (PDF)"}],"owned":false,"paymentReady":false},{"id":"puzzle-space-station","title":"Space Station Puzzles (Grades 3 to 5, Book 2)","description":"Twenty missions for young astronauts. 20 original puzzles with a story, a mission, and clear rules. Answers and full solutions at the back.","category":"puzzle-book","level":"Grades 3 to 5","priceCents":1499,"bundleProductIds":[],"files":[{"key":"pack","label":"Space Station Puzzles (PDF)"}],"owned":false,"paymentReady":false},{"id":"puzzle-explorers-island","title":"Explorer's Island Puzzles (Grades 3 to 5, Book 3)","description":"Twenty adventures on a mystery island. 20 original puzzles with a story, a mission, and clear rules. Answers and full solutions at the back.","category":"puzzle-book","level":"Grades 3 to 5","priceCents":1499,"bundleProductIds":[],"files":[{"key":"pack","label":"Explorer's Island Puzzles (PDF)"}],"owned":false,"paymentReady":false},{"id":"puzzle-grades-6-8-trilogy","title":"Grades 6 to 8 Puzzle Trilogy (Books 1 to 3)","description":"All three books together: Detective Agency Puzzles, Dragon Kingdom Puzzles, Inventor's Lab Puzzles. 60 original puzzles. Answers and full solutions at the back. Save $9.98 versus buying separately.","category":"puzzle-book-bundle","level":"Grades 6 to 8","priceCents":3499,"bundleProductIds":["puzzle-detective-agency","puzzle-dragon-kingdom","puzzle-inventors-lab"],"files":[{"key":"book-1","label":"Detective Agency Puzzles (PDF)"},{"key":"book-2","label":"Dragon Kingdom Puzzles (PDF)"},{"key":"book-3","label":"Inventor's Lab Puzzles (PDF)"}],"owned":false,"paymentReady":false},{"id":"puzzle-detective-agency","title":"Detective Agency Puzzles (Grades 6 to 8, Book 1)","description":"Twenty cases for sharp young minds. 20 original puzzles solved with logic and math, not luck. Answers and full solutions at the back.","category":"puzzle-book","level":"Grades 6 to 8","priceCents":1499,"bundleProductIds":[],"files":[{"key":"pack","label":"Detective Agency Puzzles (PDF)"}],"owned":false,"paymentReady":false},{"id":"puzzle-dragon-kingdom","title":"Dragon Kingdom Puzzles (Grades 6 to 8, Book 2)","description":"Twenty quests for brave mathematicians. 20 original puzzles, each with a clever shortcut. Answers and full solutions at the back.","category":"puzzle-book","level":"Grades 6 to 8","priceCents":1499,"bundleProductIds":[],"files":[{"key":"pack","label":"Dragon Kingdom Puzzles (PDF)"}],"owned":false,"paymentReady":false},{"id":"puzzle-inventors-lab","title":"Inventor's Lab Puzzles (Grades 6 to 8, Book 3)","description":"Twenty experiments with robots, gears and time machines. 20 original puzzles that reward careful thinking. Answers and full solutions at the back.","category":"puzzle-book","level":"Grades 6 to 8","priceCents":1499,"bundleProductIds":[],"files":[{"key":"pack","label":"Inventor's Lab Puzzles (PDF)"}],"owned":false,"paymentReady":false}];
+const FALLBACK_SHOP_PRODUCTS = [{"id":"free-challenge-sampler","title":"AMC 8 & AMC 10 Challenge Sampler","description":"40 original problems: 20 AMC 8 and 20 AMC 10, five per subject at each level. Hints, answer key, and worked solutions included.","category":"free-drill","level":"AMC 8 & AMC 10","freeSignup":true,"priceCents":0,"bundleProductIds":[],"files":[{"key":"pack","label":"Challenge Sampler (PDF)"}],"owned":false,"paymentReady":true},{"id":"drill-amc8-number-theory-v2","title":"AMC 8 Number Theory Drill","description":"Divisors, primes, remainders, digits, and bases. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-counting-probability","title":"AMC 8 Counting and Probability Drill","description":"Arrangements, paths, casework, complementary counting, and probability. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-algebra","title":"AMC 8 Algebra Drill","description":"Equations, averages, rates, percents, exponents, sequences, and clever manipulation. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-geometry-v2","title":"AMC 8 Geometry Drill","description":"Angles, area, the Pythagorean theorem, circles, similar triangles, coordinates, and 3D solids. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 8","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc8-bundle","title":"AMC 8 Drill Pack Bundle (All 4 Subjects)","description":"All four AMC 8 drill packs together: Number Theory, Counting and Probability, Algebra, and Geometry. 200 problems ranging from easy to hard. Worked solutions and answer keys included. $16.99 for all four, instead of $19.96 separately.","category":"drill-bundle","level":"AMC 8","priceCents":1699,"bundleProductIds":["drill-amc8-number-theory-v2","drill-amc8-counting-probability","drill-amc8-algebra","drill-amc8-geometry-v2"],"files":[{"key":"number-theory","label":"AMC 8 Number Theory Drill (PDF)"},{"key":"counting-probability","label":"AMC 8 Counting and Probability Drill (PDF)"},{"key":"algebra","label":"AMC 8 Algebra Drill (PDF)"},{"key":"geometry","label":"AMC 8 Geometry Drill (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-number-theory","title":"AMC 10 Number Theory Drill","description":"Divisor counting, modular arithmetic, orders, Diophantine equations, bases, and digit tricks. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-counting-probability","title":"AMC 10 Counting and Probability Drill","description":"Multinomials, stars and bars, recursion, inclusion-exclusion, symmetry, expected value, and geometric probability. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-algebra","title":"AMC 10 Algebra Drill","description":"Vieta's formulas, polynomials, functional equations, logs and exponents, sequences and series, floors, and clever symmetric manipulation. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-geometry-v2","title":"AMC 10 Geometry Drill","description":"Similar triangles, power of a point, Heron and Stewart, cyclic quadrilaterals, coordinates, 3D solids, and area chasing. 50 problems ranging from easy to hard. Worked solutions and answer key included.","category":"drill","level":"AMC 10","priceCents":499,"bundleProductIds":[],"files":[{"key":"pack","label":"Drill pack (PDF)"}],"owned":false,"paymentReady":false},{"id":"drill-amc10-bundle","title":"AMC 10 Drill Pack Bundle (All 4 Subjects)","description":"All four AMC 10 drill packs together: Number Theory, Counting and Probability, Algebra, and Geometry. 200 problems ranging from easy to hard. Worked solutions and answer keys included. $16.99 for all four, instead of $19.96 separately.","category":"drill-bundle","level":"AMC 10","priceCents":1699,"bundleProductIds":["drill-amc10-number-theory","drill-amc10-counting-probability","drill-amc10-algebra","drill-amc10-geometry-v2"],"files":[{"key":"number-theory","label":"AMC 10 Number Theory Drill (PDF)"},{"key":"counting-probability","label":"AMC 10 Counting and Probability Drill (PDF)"},{"key":"algebra","label":"AMC 10 Algebra Drill (PDF)"},{"key":"geometry","label":"AMC 10 Geometry Drill (PDF)"}],"owned":false,"paymentReady":false},{"id":"puzzle-grades-3-5-trilogy","title":"Grades 3 to 5 Puzzle Trilogy (Books 1 to 3)","description":"All three books together: Carnival of Puzzles, Space Station Puzzles, Explorer's Island Puzzles. 60 original puzzles. Play interactively on this site: story map, hints, stars, and full solutions. No download. Save $9.98 versus buying separately.","category":"puzzle-book-bundle","level":"Grades 3 to 5","priceCents":3499,"bundleProductIds":["puzzle-carnival","puzzle-space-station","puzzle-explorers-island"],"files":[{"key":"book-1","label":"Carnival of Puzzles (interactive)"},{"key":"book-2","label":"Space Station Puzzles (interactive)"},{"key":"book-3","label":"Explorer's Island Puzzles (interactive)"}],"owned":false,"paymentReady":false},{"id":"puzzle-carnival","title":"Carnival of Puzzles (Grades 3 to 5, Book 1)","description":"Twenty brain-teasing rides at the Primi Fun Fair. 20 original puzzles with a story, a mission, and clear rules. Play interactively on this site: story map, hints, stars, and full solutions. No download.","category":"puzzle-book","level":"Grades 3 to 5","priceCents":1499,"bundleProductIds":[],"files":[{"key":"pack","label":"Carnival of Puzzles (interactive)"}],"owned":false,"paymentReady":false},{"id":"puzzle-space-station","title":"Space Station Puzzles (Grades 3 to 5, Book 2)","description":"Twenty missions for young astronauts. 20 original puzzles with a story, a mission, and clear rules. Play interactively on this site: story map, hints, stars, and full solutions. No download.","category":"puzzle-book","level":"Grades 3 to 5","priceCents":1499,"bundleProductIds":[],"files":[{"key":"pack","label":"Space Station Puzzles (interactive)"}],"owned":false,"paymentReady":false},{"id":"puzzle-explorers-island","title":"Explorer's Island Puzzles (Grades 3 to 5, Book 3)","description":"Twenty adventures on a mystery island. 20 original puzzles with a story, a mission, and clear rules. Play interactively on this site: story map, hints, stars, and full solutions. No download.","category":"puzzle-book","level":"Grades 3 to 5","priceCents":1499,"bundleProductIds":[],"files":[{"key":"pack","label":"Explorer's Island Puzzles (interactive)"}],"owned":false,"paymentReady":false},{"id":"puzzle-grades-6-8-trilogy","title":"Grades 6 to 8 Puzzle Trilogy (Books 1 to 3)","description":"All three books together: Detective Agency Puzzles, Dragon Kingdom Puzzles, Inventor's Lab Puzzles. 60 original puzzles. Play interactively on this site: story map, hints, stars, and full solutions. No download. Save $9.98 versus buying separately.","category":"puzzle-book-bundle","level":"Grades 6 to 8","priceCents":3499,"bundleProductIds":["puzzle-detective-agency","puzzle-dragon-kingdom","puzzle-inventors-lab"],"files":[{"key":"book-1","label":"Detective Agency Puzzles (interactive)"},{"key":"book-2","label":"Dragon Kingdom Puzzles (interactive)"},{"key":"book-3","label":"Inventor's Lab Puzzles (interactive)"}],"owned":false,"paymentReady":false},{"id":"puzzle-detective-agency","title":"Detective Agency Puzzles (Grades 6 to 8, Book 1)","description":"Twenty cases for sharp young minds. 20 original puzzles solved with logic and math, not luck. Play interactively on this site: story map, hints, stars, and full solutions. No download.","category":"puzzle-book","level":"Grades 6 to 8","priceCents":1499,"bundleProductIds":[],"files":[{"key":"pack","label":"Detective Agency Puzzles (interactive)"}],"owned":false,"paymentReady":false},{"id":"puzzle-dragon-kingdom","title":"Dragon Kingdom Puzzles (Grades 6 to 8, Book 2)","description":"Twenty quests for brave mathematicians. 20 original puzzles, each with a clever shortcut. Play interactively on this site: story map, hints, stars, and full solutions. No download.","category":"puzzle-book","level":"Grades 6 to 8","priceCents":1499,"bundleProductIds":[],"files":[{"key":"pack","label":"Dragon Kingdom Puzzles (interactive)"}],"owned":false,"paymentReady":false},{"id":"puzzle-inventors-lab","title":"Inventor's Lab Puzzles (Grades 6 to 8, Book 3)","description":"Twenty experiments with robots, gears and time machines. 20 original puzzles that reward careful thinking. Play interactively on this site: story map, hints, stars, and full solutions. No download.","category":"puzzle-book","level":"Grades 6 to 8","priceCents":1499,"bundleProductIds":[],"files":[{"key":"pack","label":"Inventor's Lab Puzzles (interactive)"}],"owned":false,"paymentReady":false}];
 function fallbackShopCatalog() {
   return { ok: true, products: FALLBACK_SHOP_PRODUCTS.map((p) => ({
     ...p, priceCents: TEST_SITE ? 0 : p.priceCents,
@@ -3756,7 +3759,10 @@ function shopTagLabel(p) {
 function shopCardHtml(p, loggedIn) {
   const price = shopPriceLabel(p.priceCents);
   let action = '';
-  if (p.owned) {
+  if (p.owned && (p.category === 'puzzle-book' || p.category === 'puzzle-book-bundle')) {
+    const playIds = p.category === 'puzzle-book-bundle' ? (p.bundleProductIds || []) : [p.id];
+    action = playIds.map((bid, i) => '<a class="btn small" href="/puzzle-book.html?book=' + esc(bid) + '">Play Book ' + (i + 1) + '</a>').join(' ');
+  } else if (p.owned) {
     action = (p.files || []).map((f) => '<a class="btn small" href="/api/shop/' + esc(p.id) + '/download?file=' + esc(f.key) + '">Download: ' + esc(f.label) + '</a>').join(' ');
   } else if (!loggedIn) {
     action = '<button type="button" class="btn ghost small" data-shop-signin="1">' + (TEST_SITE ? 'Sign in to use free' : p.freeSignup ? 'Sign in to claim free' : 'Sign in to buy') + '</button>';
@@ -3789,10 +3795,10 @@ function shopCardHtml(p, loggedIn) {
       + '<div class="drill-card-body"><span class="drill-subject">' + esc(art[1]) + '</span><h3>' + esc(p.title) + '</h3>'
       + '<p class="drill-topics">' + esc(p.description || '') + '</p>'
       + '<ul class="compact-list puzzle-prep"><li>' + prep + '</li>' + (isTrilogy ? '<li>Save $9.98. Duplicate owned book: 120 XP back.</li>' : '') + '</ul>'
-      + '<div class="drill-facts"><span class="drill-fact">' + esc(p.level || '') + '</span><span class="drill-fact">' + (isTrilogy ? '3 books · 60 puzzles' : '20 puzzles') + '</span><span class="drill-fact">Story + mission + rules</span><span class="drill-fact">Full solutions</span></div>'
+      + '<div class="drill-facts"><span class="drill-fact">' + esc(p.level || '') + '</span><span class="drill-fact">' + (isTrilogy ? '3 books · 60 puzzles' : '20 puzzles') + '</span><span class="drill-fact">Interactive on site</span><span class="drill-fact">No download</span><span class="drill-fact">Hints + stars</span></div>'
       + (p.owned ? '<div class="drill-owned">' + (TEST_SITE ? 'Free and unlocked on this test site.' : isTrilogy ? 'You own this puzzle trilogy.' : 'You own this puzzle book.') + '</div>' : '')
       + '<div class="mock-price">' + price + '</div>'
-      + '<div class="mock-action">' + action + '</div></div></article>';
+      + '<div class="mock-action">' + (p.owned ? action : '<a class="btn ghost small" href="/puzzle-book.html?book=' + esc(isTrilogy ? (p.bundleProductIds || [])[0] : p.id) + '">Try Puzzle 1 free</a> ' + action) + '</div></div></article>';
   }
   const DRILL_RANGES = {
     'drill-amc8-number-theory-v2': 'Easy Q1-10 · Medium Q11-30 · Hard Q31-50',
@@ -3959,12 +3965,39 @@ async function loadMyShop() {
     products.forEach((p) => {
       const row = document.createElement('div');
       row.className = 'mock-owned-row';
-      const links = (p.files || []).map((f) => '<a class="btn small" href="/api/shop/' + esc(p.id) + '/download?file=' + esc(f.key) + '">Download: ' + esc(f.label) + '</a>').join(' ');
+      const links = (p.category === 'puzzle-book' || p.category === 'puzzle-book-bundle')
+        ? (p.category === 'puzzle-book-bundle' ? (p.bundleProductIds || []) : [p.id]).map((bid, i) => '<a class="btn small" href="/puzzle-book.html?book=' + esc(bid) + '">Play Book ' + (i + 1) + '</a>').join(' ')
+        : (p.files || []).map((f) => '<a class="btn small" href="/api/shop/' + esc(p.id) + '/download?file=' + esc(f.key) + '">Download: ' + esc(f.label) + '</a>').join(' ');
       row.innerHTML = '<div><strong>' + esc(p.title) + '</strong></div><div>' + links + '</div>';
       list.appendChild(row);
     });
   } catch (e) {
     list.innerHTML = '<p class="muted">Could not load your shop downloads.</p>';
+  }
+}
+
+/* A Take test tap on the Shop page saves the mock id, then sends the
+   student to the portal. The chooser opens there once the student is
+   known. Keep the saved id until the chooser is actually shown: an
+   early tap (before the session check finishes) or a slow/failed
+   mock list must not lose it, or the portal opens with no chooser
+   and the mock never starts. */
+function consumePendingMockMode() {
+  if (!state.portalStudent || !document.getElementById('portal-mock-test')) return;
+  if (state.mockTest && !state.mockSubmitted) return;
+  try {
+    const pendingId = window.sessionStorage.getItem('ptm-pending-mock-mode');
+    if (pendingId) {
+      window.sessionStorage.removeItem('ptm-pending-mock-mode');
+      if (readTestBackup('mock', pendingId)) { startMockTest(pendingId, { resume: true }); return; }
+      showMockModeChoice(pendingId);
+      return;
+    }
+  } catch (e) { /* ignore */ }
+  // A list re-render must not leave an open choice hidden.
+  if (state.pendingMockModeId) {
+    const choice = $('#mock-mode-choice');
+    if (choice && choice.classList.contains('hidden')) showMockModeChoice(state.pendingMockModeId);
   }
 }
 
@@ -3985,6 +4018,7 @@ async function loadMyMocks() {
     });
     if (!tests.length) {
       list.innerHTML = TEST_SITE ? '<p class="muted">Mock tests are free and unlocked on this test site. Browse the shop below to take one anytime.</p>' : '<p class="muted">You have not bought any mock tests yet. Browse the shop below, $2.99 each, or $25 per division\'s 10 tests.</p>';
+      consumePendingMockMode();
       return;
     }
     list.innerHTML = '';
@@ -4032,13 +4066,7 @@ async function loadMyMocks() {
     list.innerHTML = '<p class="muted">Could not load your mock tests.</p>';
   }
   updateResumeButtons();
-  try {
-    const pendingId = window.sessionStorage.getItem('ptm-pending-mock-mode');
-    if (pendingId && document.getElementById('portal-mock-test')) {
-      window.sessionStorage.removeItem('ptm-pending-mock-mode');
-      showMockModeChoice(pendingId);
-    }
-  } catch (e) { /* ignore */ }
+  consumePendingMockMode();
 }
 
 /* ----- mock attempt review (one question: prompt, options with your
@@ -4175,9 +4203,12 @@ function showMockModeChoice(id) {
   if (titleEl) titleEl.textContent = title || 'this mock test';
   const choice = $('#mock-mode-choice');
   if (choice) {
+    // Portal panels create stacking contexts below the sticky header,
+    // which covered the top of the modal on phone. Live on body.
+    if (choice.parentNode !== document.body) document.body.appendChild(choice);
     choice.classList.remove('hidden');
     const timedBtn = $('#mock-mode-timed-btn');
-    if (timedBtn) timedBtn.focus();
+    if (timedBtn) timedBtn.focus({ preventScroll: true });
   }
 }
 function hideMockModeChoice() {
@@ -4198,17 +4229,20 @@ function stopMockTimer() {
 
 async function startMockTest(id, opts) {
   opts = opts || {};
-  if (!state.portalStudent) {
-    goToSignIn();
-    return;
-  }
-  /* Mock cards also render on the Shop and Mock Tests pages, which have
-     no test-taking markup. Send owned-test clicks to the portal, where
-     the test actually runs, and open the timed or untimed choice there. */
-  if (!document.getElementById('portal-mock-test')) {
+  /* Mock cards render on the Shop page from the instant fallback
+     catalog, before the session check finishes, so a fast Take test
+     tap can land while state.portalStudent is still unknown. Save
+     the pending mock before any redirect, or the portal opens with
+     no chooser and the mock never starts. */
+  if (!state.portalStudent || !document.getElementById('portal-mock-test')) {
     try { window.sessionStorage.setItem('ptm-pending-mock-mode', String(id)); } catch (e) { /* ignore */ }
     window.location.href = '/portal.html';
     return;
+  }
+  /* An attempt already in progress resumes in its original mode,
+     from shop cards too, not only from the portal list. */
+  if (!opts.resume && opts.timingMode !== 'timed' && opts.timingMode !== 'untimed' && readTestBackup('mock', id)) {
+    opts = { resume: true };
   }
   if (!opts.resume && opts.timingMode !== 'timed' && opts.timingMode !== 'untimed') {
     showMockModeChoice(id);
@@ -4313,6 +4347,9 @@ function beginMockTest(data, opts) {
   setupScratchpad('mock');
   restoreScratchpad('mock');
   mergeBackupAfterStart('mock');
+  // Record the in-progress attempt right away, even before any answer,
+  // so Take test resumes it instead of asking timed or untimed again.
+  writeTestBackup('mock');
   const modeNotice = $('#mock-mode-notice');
   if (modeNotice) {
     modeNotice.innerHTML = timingMode === 'untimed'
