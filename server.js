@@ -629,7 +629,8 @@ function testSiteHtml(html) {
     [/Sign in to see this week&rsquo;s problem for your division\./g, 'On this test site, both division problems are open below. No sign up, registration, or sign in needed.'],
     // Trick of the Week is published early on the test site only.
     // Live keeps the Saturday, January 2, 2027 start.
-    [/A new trick every Saturday at 10:00 AM CT, starting Saturday, January 2, 2027\./g, 'Test site: Trick of the Week is open now. Play all 10 practice sets anytime.'],
+    [/A new trick every Saturday at 10:00 AM CT, starting Saturday, January 2, 2027\./g, 'Test site: all 61 Trick lessons and courses are open now. Play any practice set anytime.'],
+    [/61 tricks in 6 courses\. New trick Saturdays at 10:00 AM CT, starting January 2, 2027\./g, 'Test site: all 61 tricks in 6 courses, all open on this test site with no sign up needed.'],
     [/Set 1 is free with no sign up\. Sets 2 to 10 are free with sign up\./g, 'Test site: all 10 sets are open. No sign up, registration, or sign in needed.'],
     [/with 10 different sets to try again\. Test site: all 10 sets are open\. No sign up, registration, or sign in needed\. Numerical answers only\./g, 'with 10 different sets to try again, all open on this test site with no sign up needed. Numerical answers only.'],
   ];
@@ -3318,106 +3319,57 @@ async function main() {
   const TRICK_SUBMIT_GRACE_MS = 5000;
   const TRICK_SET_COUNT = 10;
 
-  // Deterministic seeded shuffle so the 10 sets are stable across
-  // restarts and deploys (same set number, same problems).
-  function trickSeededShuffle(items, seed) {
-    const out = items.slice();
-    let state = seed >>> 0;
-    const next = () => {
-      state = (state + 0x6d2b79f5) >>> 0;
-      let t = state;
-      t = Math.imul(t ^ (t >>> 15), t | 1);
-      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-    for (let i = out.length - 1; i > 0; i--) {
-      const j = Math.floor(next() * (i + 1));
-      [out[i], out[j]] = [out[j], out[i]];
-    }
-    return out;
+  const TRICK_LIBRARY = JSON.parse(
+    fs.readFileSync(path.join(__dirname, 'data', 'trick-library.json'), 'utf8')
+  );
+  const TRICKS = TRICK_LIBRARY.lessons;
+  function trickReleaseAt(trick) {
+    return schedule.chicagoWallToDate(trick.weekStart, 10, 0);
   }
-
-  // Add to 10 Ones Digit: every valid prompt is tens digit 1-9 with
-  // ones digits 1-9 and 9-1 (81 prompts). Set 1 is Anderson's
-  // approved original set. Sets 2-10 are generated from the remaining
-  // prompts first, so repeats across sets are as rare as the math
-  // allows (100 slots, 81 possible prompts). No repeats inside a set,
-  // and no reversed pair inside a set either (38 x 32 and 32 x 38 are
-  // the same multiplication, so a set never contains both). Every
-  // answer is the exact product, verified in local tests.
-  function buildAddTo10Sets(firstSet) {
-    const used = new Set(firstSet.map((q) => q.prompt));
-    const rest = [];
-    for (let tens = 1; tens <= 9; tens++) {
-      for (let ones = 1; ones <= 9; ones++) {
-        const a = tens * 10 + ones;
-        const b = tens * 10 + (10 - ones);
-        const prompt = `${a} × ${b}`;
-        if (!used.has(prompt)) rest.push({ prompt, answer: a * b });
-      }
-    }
-    const pool = trickSeededShuffle(rest, 20270102);
-    const refill = trickSeededShuffle(
-      [...firstSet, ...rest],
-      20270103
-    );
-    const sets = [firstSet];
-    let cursor = 0;
-    let refillCursor = 0;
-    for (let setIndex = 1; setIndex < TRICK_SET_COUNT; setIndex++) {
-      const set = [];
-      const inSet = new Set();
-      const pairKey = (prompt) => prompt.split(' \u00d7 ').map(Number).sort((x, y) => x - y).join('x');
-      while (set.length < 10 && cursor < pool.length) {
-        const q = pool[cursor++];
-        if (!inSet.has(pairKey(q.prompt))) { set.push(q); inSet.add(pairKey(q.prompt)); }
-      }
-      while (set.length < 10) {
-        const q = refill[refillCursor++ % refill.length];
-        if (!inSet.has(pairKey(q.prompt))) { set.push(q); inSet.add(pairKey(q.prompt)); }
-      }
-      sets.push(set);
-    }
-    return sets;
-  }
-
-  const TRICKS = [
-    {
-      weekStart: '2027-01-02',
-      title: 'Add to 10 Ones Digit',
-      intro: 'Build math speed and number sense for Primi Math and other timed competitions like AMC.',
-      when: 'Use this when multiplying two two-digit numbers whose ones digits add to 10 and whose tens digits are the same.',
-      steps: [
-        'Multiply the ones digits. This is the last two digits of the answer. If the result is a single digit number, include a zero place holder for the tens digit.',
-        'Add 1 to one of the tens digits, and multiply the new number by the other tens digit. The result is the first or the first two digits of the answer.',
-      ],
-      examples: [
-        { problem: '34 × 36', work: ['4 × 6 = 24', '3 × (3 + 1) = 12'], answer: 1224 },
-        { problem: '71 × 79', work: ['1 × 9 = 09', '7 × (7 + 1) = 56'], answer: 5609 },
-      ],
-      problems: [
-        { prompt: '23 × 27', answer: 621 },
-        { prompt: '42 × 48', answer: 2016 },
-        { prompt: '56 × 54', answer: 3024 },
-        { prompt: '61 × 69', answer: 4209 },
-        { prompt: '73 × 77', answer: 5621 },
-        { prompt: '84 × 86', answer: 7224 },
-        { prompt: '95 × 95', answer: 9025 },
-        { prompt: '18 × 12', answer: 216 },
-        { prompt: '37 × 33', answer: 1221 },
-        { prompt: '49 × 41', answer: 2009 },
-      ],
-    },
-  ];
-  for (const trick of TRICKS) {
-    trick.sets = trick.title === 'Add to 10 Ones Digit'
-      ? buildAddTo10Sets(trick.problems)
-      : [trick.problems];
+  function trickIsAvailable(trick, now) {
+    return TEST_SITE_MODE || (now || new Date()) >= trickReleaseAt(trick);
   }
   function currentTrick(now) {
     const at = now instanceof Date ? now : new Date();
-    const available = TRICKS.filter((t) => TEST_SITE_MODE || at >= schedule.chicagoWallToDate(t.weekStart, 10, 0));
+    if (TEST_SITE_MODE) return TRICKS[0];
+    const available = TRICKS.filter((t) => at >= trickReleaseAt(t));
     return available.length ? available[available.length - 1] : null;
+  }
+  function selectedTrick(req) {
+    const weekStart = String((req.query && req.query.week) || (req.body && req.body.weekStart) || '');
+    if (weekStart) {
+      const picked = TRICKS.find((t) => t.weekStart === weekStart);
+      if (picked && trickIsAvailable(picked)) return picked;
+      if (TEST_SITE_MODE) return null;
+    }
+    return currentTrick();
+  }
+  function parseTrickAnswer(value) {
+    const raw = String(value == null ? '' : value).trim().toLowerCase().replace(/\s+/g, '');
+    if (raw === '') return null;
+    if (raw === 'i' || raw === '-i') return raw;
+    let numerator;
+    let denominator = 1n;
+    const fraction = raw.match(/^(-?\d+)\/(\d+)$/);
+    const decimal = raw.match(/^(-?)(\d+)(?:\.(\d+))?$/);
+    if (fraction) {
+      numerator = BigInt(fraction[1]);
+      denominator = BigInt(fraction[2]);
+      if (denominator === 0n) return undefined;
+    } else if (decimal) {
+      const digits = decimal[2] + (decimal[3] || '');
+      numerator = BigInt((decimal[1] === '-' ? '-' : '') + digits);
+      denominator = 10n ** BigInt((decimal[3] || '').length);
+    } else {
+      return undefined;
+    }
+    if (numerator === 0n) return '0';
+    let a = numerator < 0n ? -numerator : numerator;
+    let b = denominator;
+    while (b !== 0n) { const t = a % b; a = b; b = t; }
+    numerator /= a;
+    denominator /= a;
+    return denominator === 1n ? String(numerator) : String(numerator) + '/' + String(denominator);
   }
   async function trickUser(req) {
     let user = await currentUser(req);
@@ -3442,18 +3394,62 @@ async function main() {
     if (correctCount >= 6) return 'Nice progress. You are close, and a fresh set is a great next step.';
     if (correctCount >= 4) return 'Good effort. Every try makes the steps feel easier.';
     if (correctCount >= 1) return 'You got started, and that counts. Look at the steps once more, then try a fresh set.';
-    return 'Tough set, and that is okay. Read the two steps slowly, then try again. You can do this.';
+    return 'Tough set, and that is okay. Read the steps slowly, then try again. You can do this.';
   }
+  app.get(
+    '/api/trick-library',
+    ah(async (req, res) => {
+      const now = new Date();
+      const current = currentTrick(now);
+      const byId = new Map(TRICKS.map((t) => [t.id, t]));
+      return res.json({
+        ok: true,
+        trickCount: TRICKS.length,
+        startsAt: TRICKS[0].weekStart,
+        endsAt: TRICKS[TRICKS.length - 1].weekStart,
+        currentWeek: current ? current.week : 0,
+        testSiteMode: TEST_SITE_MODE,
+        courses: TRICK_LIBRARY.courses.map((course) => ({
+          id: course.id,
+          title: course.title,
+          description: course.description,
+          lessonCount: course.lessonCount,
+          lessons: course.lessonIds.map((id) => {
+            const t = byId.get(id);
+            const available = trickIsAvailable(t, now);
+            const out = {
+              id: t.id, title: t.title, category: t.category, difficulty: t.difficulty,
+              week: t.week, weekStart: t.weekStart, available,
+              current: Boolean(current && current.id === t.id),
+            };
+            if (available) {
+              out.intro = t.intro;
+              out.when = t.when;
+              out.steps = t.steps;
+              out.examples = t.examples;
+            }
+            return out;
+          }),
+        })),
+        schedule: TRICKS.map((t) => ({
+          id: t.id, title: t.title, category: t.category, difficulty: t.difficulty,
+          courseId: t.courseId, week: t.week, weekStart: t.weekStart,
+          available: trickIsAvailable(t, now),
+          current: Boolean(current && current.id === t.id),
+        })),
+      });
+    })
+  );
   app.get(
     '/api/trick-of-the-week',
     ah(async (req, res) => {
-      const trick = currentTrick();
+      const trick = selectedTrick(req);
       const user = await trickUser(req);
       if (!trick) {
-        return res.json({ ok: true, started: false, startsAt: schedule.chicagoWallToDate(TRICKS[0].weekStart, 10, 0).toISOString(), title: TRICKS[0].title, freeSetCount: 1, canPlayAllSets: trickCanPlayAllSets(user), signedIn: Boolean(user), testSiteMode: TEST_SITE_MODE });
+        return res.json({ ok: true, started: false, startsAt: schedule.chicagoWallToDate(TRICKS[0].weekStart, 10, 0).toISOString(), title: TRICKS[0].title, week: 1, totalWeeks: TRICKS.length, freeSetCount: 1, canPlayAllSets: trickCanPlayAllSets(user), signedIn: Boolean(user), testSiteMode: TEST_SITE_MODE });
       }
       const out = {
-        ok: true, started: true, weekStart: trick.weekStart, title: trick.title,
+        ok: true, started: true, weekStart: trick.weekStart, week: trick.week, totalWeeks: TRICKS.length, title: trick.title, category: trick.category, difficulty: trick.difficulty, courseId: trick.courseId,
         intro: trick.intro, when: trick.when, steps: trick.steps, examples: trick.examples,
         setCount: trick.sets.length,
         timeLimitSeconds: TRICK_TIME_LIMIT_SECONDS,
@@ -3476,7 +3472,7 @@ async function main() {
   app.post(
     '/api/trick-of-the-week/start',
     ah(async (req, res) => {
-      const trick = currentTrick();
+      const trick = selectedTrick(req);
       if (!trick) return fail(res, 404, 'Trick of the Week starts Saturday, January 2, 2027 at 10:00 AM CT.');
       const setIndex = Number(req.body && req.body.setIndex);
       if (!Number.isInteger(setIndex) || setIndex < 0 || setIndex >= trick.sets.length) {
@@ -3490,6 +3486,7 @@ async function main() {
       return res.json({
         ok: true,
         attemptId,
+        weekStart: trick.weekStart,
         setIndex,
         setCount: trick.sets.length,
         timeLimitSeconds: TRICK_TIME_LIMIT_SECONDS,
@@ -3502,11 +3499,10 @@ async function main() {
   app.post(
     '/api/trick-of-the-week/submit',
     ah(async (req, res) => {
-      const trick = currentTrick();
-      if (!trick) return fail(res, 404, 'Trick of the Week starts Saturday, January 2, 2027 at 10:00 AM CT.');
       const attemptId = String((req.body && req.body.attemptId) || '');
       const attempt = attemptId ? await db.getTrickAttempt(attemptId) : null;
-      if (!attempt || attempt.week_start !== trick.weekStart) {
+      const trick = attempt ? TRICKS.find((t) => t.weekStart === attempt.week_start) : null;
+      if (!attempt || !trick) {
         return fail(res, 400, 'Start a practice set first, then submit.');
       }
       if (attempt.submitted_at_ms) {
@@ -3524,8 +3520,9 @@ async function main() {
       const raw = req.body && req.body.answers;
       if (!Array.isArray(raw) || raw.length !== 10) return fail(res, 400, 'Answer all 10 problems. Numerical answers only.');
       const answers = raw.map((a) => String(a == null ? '' : a).trim());
-      if (answers.some((a) => a !== '' && !/^-?\d+$/.test(a))) {
-        return fail(res, 400, 'Numerical answers only. Use digits, with no commas or units.');
+      const parsedAnswers = answers.map(parseTrickAnswer);
+      if (parsedAnswers.some((a) => a === undefined)) {
+        return fail(res, 400, 'Use a number, fraction, decimal, or i. No commas or units.');
       }
       const submittedAtMs = Date.now();
       const elapsedMs = Math.max(0, submittedAtMs - Number(attempt.started_at_ms));
@@ -3533,13 +3530,14 @@ async function main() {
       // Answers that arrive after the 90 second limit do not count.
       // The client auto-submits at 90 seconds, so this only catches
       // paused or edited timers.
-      const numeric = answers.map((a) => (a === '' ? null : Number(a)));
+      const numeric = parsedAnswers;
       const correctCount = timedOut
         ? 0
-        : numeric.filter((a, i) => a === set[i].answer).length;
+        : numeric.filter((a, i) => a !== null && a === parseTrickAnswer(set[i].answer)).length;
       let xpEarned = 0;
       let xpAlreadyEarned = false;
-      if (user && !timedOut && correctCount >= 8) {
+      const isCurrentTrick = currentTrick() && currentTrick().weekStart === trick.weekStart;
+      if (user && !timedOut && correctCount >= 8 && (TEST_SITE_MODE || isCurrentTrick)) {
         const claim = await db.getTrickSubmission(username, trick.weekStart);
         if (claim && claim.xp_earned > 0) {
           xpAlreadyEarned = true;
