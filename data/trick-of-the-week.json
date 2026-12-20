@@ -1,0 +1,451 @@
+{
+  "id": "add-to-10-ones-digit",
+  "title": "Add to 10 Ones Digit",
+  "weekStart": "2027-01-02",
+  "intro": "A fast number sense shortcut for multiplication.",
+  "when": "Two two-digit numbers have the same tens digit and ones digits that add to 10.",
+  "steps": [
+    "Multiply the ones digits and write two digits, padding with zero if needed.",
+    "Multiply the tens digit by one more than itself for the leading part."
+  ],
+  "examples": [
+    {
+      "problem": "92 × 98",
+      "work": [
+        "Ones: 2 × 8 = 16",
+        "Tens: 9 × 10 = 90"
+      ],
+      "answer": "9016"
+    },
+    {
+      "problem": "27 × 23",
+      "work": [
+        "Ones: 7 × 3 = 21",
+        "Tens: 2 × 3 = 6"
+      ],
+      "answer": "621"
+    }
+  ],
+  "sets": [
+    [
+      {
+        "prompt": "63 × 67",
+        "answer": "4221"
+      },
+      {
+        "prompt": "94 × 96",
+        "answer": "9024"
+      },
+      {
+        "prompt": "73 × 77",
+        "answer": "5621"
+      },
+      {
+        "prompt": "29 × 21",
+        "answer": "609"
+      },
+      {
+        "prompt": "49 × 41",
+        "answer": "2009"
+      },
+      {
+        "prompt": "51 × 59",
+        "answer": "3009"
+      },
+      {
+        "prompt": "31 × 39",
+        "answer": "1209"
+      },
+      {
+        "prompt": "98 × 92",
+        "answer": "9016"
+      },
+      {
+        "prompt": "58 × 52",
+        "answer": "3016"
+      },
+      {
+        "prompt": "13 × 17",
+        "answer": "221"
+      }
+    ],
+    [
+      {
+        "prompt": "19 × 11",
+        "answer": "209"
+      },
+      {
+        "prompt": "23 × 27",
+        "answer": "621"
+      },
+      {
+        "prompt": "41 × 49",
+        "answer": "2009"
+      },
+      {
+        "prompt": "57 × 53",
+        "answer": "3021"
+      },
+      {
+        "prompt": "68 × 62",
+        "answer": "4216"
+      },
+      {
+        "prompt": "61 × 69",
+        "answer": "4209"
+      },
+      {
+        "prompt": "39 × 31",
+        "answer": "1209"
+      },
+      {
+        "prompt": "55 × 55",
+        "answer": "3025"
+      },
+      {
+        "prompt": "91 × 99",
+        "answer": "9009"
+      },
+      {
+        "prompt": "92 × 98",
+        "answer": "9016"
+      }
+    ],
+    [
+      {
+        "prompt": "76 × 74",
+        "answer": "5624"
+      },
+      {
+        "prompt": "61 × 69",
+        "answer": "4209"
+      },
+      {
+        "prompt": "82 × 88",
+        "answer": "7216"
+      },
+      {
+        "prompt": "39 × 31",
+        "answer": "1209"
+      },
+      {
+        "prompt": "28 × 22",
+        "answer": "616"
+      },
+      {
+        "prompt": "43 × 47",
+        "answer": "2021"
+      },
+      {
+        "prompt": "69 × 61",
+        "answer": "4209"
+      },
+      {
+        "prompt": "32 × 38",
+        "answer": "1216"
+      },
+      {
+        "prompt": "78 × 72",
+        "answer": "5616"
+      },
+      {
+        "prompt": "81 × 89",
+        "answer": "7209"
+      }
+    ],
+    [
+      {
+        "prompt": "17 × 13",
+        "answer": "221"
+      },
+      {
+        "prompt": "24 × 26",
+        "answer": "624"
+      },
+      {
+        "prompt": "73 × 77",
+        "answer": "5621"
+      },
+      {
+        "prompt": "45 × 45",
+        "answer": "2025"
+      },
+      {
+        "prompt": "66 × 64",
+        "answer": "4224"
+      },
+      {
+        "prompt": "14 × 16",
+        "answer": "224"
+      },
+      {
+        "prompt": "39 × 31",
+        "answer": "1209"
+      },
+      {
+        "prompt": "46 × 44",
+        "answer": "2024"
+      },
+      {
+        "prompt": "69 × 61",
+        "answer": "4209"
+      },
+      {
+        "prompt": "58 × 52",
+        "answer": "3016"
+      }
+    ],
+    [
+      {
+        "prompt": "49 × 41",
+        "answer": "2009"
+      },
+      {
+        "prompt": "26 × 24",
+        "answer": "624"
+      },
+      {
+        "prompt": "62 × 68",
+        "answer": "4216"
+      },
+      {
+        "prompt": "73 × 77",
+        "answer": "5621"
+      },
+      {
+        "prompt": "98 × 92",
+        "answer": "9016"
+      },
+      {
+        "prompt": "83 × 87",
+        "answer": "7221"
+      },
+      {
+        "prompt": "88 × 82",
+        "answer": "7216"
+      },
+      {
+        "prompt": "12 × 18",
+        "answer": "216"
+      },
+      {
+        "prompt": "77 × 73",
+        "answer": "5621"
+      },
+      {
+        "prompt": "43 × 47",
+        "answer": "2021"
+      }
+    ],
+    [
+      {
+        "prompt": "24 × 26",
+        "answer": "624"
+      },
+      {
+        "prompt": "83 × 87",
+        "answer": "7221"
+      },
+      {
+        "prompt": "93 × 97",
+        "answer": "9021"
+      },
+      {
+        "prompt": "85 × 85",
+        "answer": "7225"
+      },
+      {
+        "prompt": "62 × 68",
+        "answer": "4216"
+      },
+      {
+        "prompt": "78 × 72",
+        "answer": "5616"
+      },
+      {
+        "prompt": "63 × 67",
+        "answer": "4221"
+      },
+      {
+        "prompt": "57 × 53",
+        "answer": "3021"
+      },
+      {
+        "prompt": "76 × 74",
+        "answer": "5624"
+      },
+      {
+        "prompt": "37 × 33",
+        "answer": "1221"
+      }
+    ],
+    [
+      {
+        "prompt": "63 × 67",
+        "answer": "4221"
+      },
+      {
+        "prompt": "35 × 35",
+        "answer": "1225"
+      },
+      {
+        "prompt": "69 × 61",
+        "answer": "4209"
+      },
+      {
+        "prompt": "85 × 85",
+        "answer": "7225"
+      },
+      {
+        "prompt": "45 × 45",
+        "answer": "2025"
+      },
+      {
+        "prompt": "76 × 74",
+        "answer": "5624"
+      },
+      {
+        "prompt": "41 × 49",
+        "answer": "2009"
+      },
+      {
+        "prompt": "74 × 76",
+        "answer": "5624"
+      },
+      {
+        "prompt": "88 × 82",
+        "answer": "7216"
+      },
+      {
+        "prompt": "97 × 93",
+        "answer": "9021"
+      }
+    ],
+    [
+      {
+        "prompt": "38 × 32",
+        "answer": "1216"
+      },
+      {
+        "prompt": "28 × 22",
+        "answer": "616"
+      },
+      {
+        "prompt": "73 × 77",
+        "answer": "5621"
+      },
+      {
+        "prompt": "95 × 95",
+        "answer": "9025"
+      },
+      {
+        "prompt": "41 × 49",
+        "answer": "2009"
+      },
+      {
+        "prompt": "68 × 62",
+        "answer": "4216"
+      },
+      {
+        "prompt": "16 × 14",
+        "answer": "224"
+      },
+      {
+        "prompt": "91 × 99",
+        "answer": "9009"
+      },
+      {
+        "prompt": "67 × 63",
+        "answer": "4221"
+      },
+      {
+        "prompt": "46 × 44",
+        "answer": "2024"
+      }
+    ],
+    [
+      {
+        "prompt": "78 × 72",
+        "answer": "5616"
+      },
+      {
+        "prompt": "28 × 22",
+        "answer": "616"
+      },
+      {
+        "prompt": "24 × 26",
+        "answer": "624"
+      },
+      {
+        "prompt": "48 × 42",
+        "answer": "2016"
+      },
+      {
+        "prompt": "65 × 65",
+        "answer": "4225"
+      },
+      {
+        "prompt": "89 × 81",
+        "answer": "7209"
+      },
+      {
+        "prompt": "74 × 76",
+        "answer": "5624"
+      },
+      {
+        "prompt": "33 × 37",
+        "answer": "1221"
+      },
+      {
+        "prompt": "32 × 38",
+        "answer": "1216"
+      },
+      {
+        "prompt": "12 × 18",
+        "answer": "216"
+      }
+    ],
+    [
+      {
+        "prompt": "14 × 16",
+        "answer": "224"
+      },
+      {
+        "prompt": "48 × 42",
+        "answer": "2016"
+      },
+      {
+        "prompt": "41 × 49",
+        "answer": "2009"
+      },
+      {
+        "prompt": "65 × 65",
+        "answer": "4225"
+      },
+      {
+        "prompt": "95 × 95",
+        "answer": "9025"
+      },
+      {
+        "prompt": "85 × 85",
+        "answer": "7225"
+      },
+      {
+        "prompt": "33 × 37",
+        "answer": "1221"
+      },
+      {
+        "prompt": "29 × 21",
+        "answer": "609"
+      },
+      {
+        "prompt": "81 × 89",
+        "answer": "7209"
+      },
+      {
+        "prompt": "13 × 17",
+        "answer": "221"
+      }
+    ]
+  ]
+}
