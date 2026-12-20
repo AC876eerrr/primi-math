@@ -3547,8 +3547,8 @@ function shopCardHtml(p, loggedIn) {
     action = '<button type="button" class="btn small" data-shop-buy="' + esc(p.id) + '">' + (TEST_SITE ? 'Use free on test site' : 'Buy: ' + price) + '</button>';
   }
   const DRILL_RANGES = {
-    'drill-amc8-number-theory-v2': 'Easy Q1-3 · Medium Q4-29 · Hard Q30-50',
-    'drill-amc8-counting-probability': 'Easy Q1-2 · Medium Q3-15 · Hard Q16-50',
+    'drill-amc8-number-theory-v2': 'Easy Q1-10 · Medium Q11-28 · Hard Q29-50',
+    'drill-amc8-counting-probability': 'Easy Q1-10 · Medium Q11-25 · Hard Q26-50',
     'drill-amc8-algebra': 'Easy Q1-7 · Medium Q8-38 · Hard Q39-50',
     'drill-amc8-geometry-v2': 'Easy Q1-10 · Medium Q11-35 · Hard Q36-50',
     'drill-amc10-number-theory': 'Easy Q1-10 · Medium Q11-40 · Hard Q41-50',
