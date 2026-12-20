@@ -4987,6 +4987,16 @@ function showShopTab(name, focus) {
     if (on && focus) tab.focus();
   });
 }
+function showXpGroup(name) {
+  $$('[data-xp-group]').forEach((btn) => {
+    const on = btn.dataset.xpGroup === name;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  $$('[data-xp-section]').forEach((section) => {
+    section.classList.toggle('hidden', section.dataset.xpSection !== name);
+  });
+}
 function initShopTabs() {
   if (!$$('[data-shop-tab]').length) return;
   if (!shopTabsBound) {
@@ -5002,6 +5012,8 @@ function initShopTabs() {
         history.replaceState(null, '', '#' + tab.dataset.shopTab);
         return;
       }
+      const xpBtn = e.target.closest('[data-xp-group]');
+      if (xpBtn) { showXpGroup(xpBtn.dataset.xpGroup); return; }
       const divBtn = e.target.closest('[data-mock-division]');
       if (divBtn) {
         mockDivisionFilter = divBtn.dataset.mockDivision;
@@ -5021,12 +5033,14 @@ function initShopTabs() {
     window.addEventListener('hashchange', () => {
       if (window.location.hash === '#drill-packs') showShopTab('drill-packs');
       else if (window.location.hash === '#bundles') showShopTab('bundles');
-      else if (window.location.hash === '#xp-shop') showShopTab('xp-shop');
+      else if (window.location.hash.startsWith('#xp-shop')) { showShopTab('xp-shop'); initShopTabs(); }
       else if (window.location.hash === '#mock-tests') showShopTab('mock-tests');
     });
   }
-  const start = window.location.hash === '#drill-packs' ? 'drill-packs' : (window.location.hash === '#bundles' ? 'bundles' : (window.location.hash === '#xp-shop' ? 'xp-shop' : 'mock-tests'));
+  const start = window.location.hash === '#drill-packs' ? 'drill-packs' : (window.location.hash === '#bundles' ? 'bundles' : (window.location.hash.startsWith('#xp-shop') ? 'xp-shop' : 'mock-tests'));
   showShopTab(start);
+  const xpGroupMatch = window.location.hash.match(/^#xp-shop-(earn|buy|redeem|cosmetics|seasonal|flex|mystery|badges|supporters)$/);
+  showXpGroup(xpGroupMatch ? xpGroupMatch[1] : 'redeem');
   applyMockDivisionFilter();
 }
 /* Bind on our own DOMContentLoaded too, not only from init(): if any
@@ -5478,9 +5492,9 @@ async function fillPortalPotw() {
 /* ----- XP profile, badges, themes and rewards -----
    Earn: registration 20 XP, Problem of the Week 10 XP, Trick 5 XP,
    placement 180/120/60 XP. Spend: theme 15 XP, mock test 60 XP,
-   drill pack 120 XP. Full details live in the Shop XP tab (/shop.html#xp-shop). The portal
-   shows only a compact balance and link. Redemption is by email to
-   help@primimath.com and the organizer grants the reward. */
+   drill pack 120 XP. Full details live in the Shop XP tab (/shop.html#xp-shop).
+   Theme colors and cosmetics redeem self-serve; mocks and drills
+   redeem by email to help@primimath.com. */
 let activeXpTheme = 'lime';
 
 function applyXpTheme(themeId) {
@@ -5507,11 +5521,17 @@ function xpBadgeCardHtml(b) {
 }
 
 function xpThemeCardHtml(t) {
-  const label = t.active ? 'Active theme'
-    : t.unlocked ? 'Unlocked'
-    : (t.cost ? 'Costs ' + t.cost + ' XP' : 'Always yours');
-  const btn = (!t.active && t.unlocked)
-    ? ' <button type="button" class="btn dark small" data-xp-theme-use="' + esc(t.id) + '">Use this theme</button>' : '';
+  const label = t.active ? 'Equipped'
+    : t.unlocked ? 'Owned'
+    : (t.cost ? t.cost + ' XP' : 'Always yours');
+  let btn = '';
+  if (t.active && t.id !== 'lime') {
+    btn = ' <button type="button" class="btn ghost small" data-xp-theme-use="lime">Unequip</button>';
+  } else if (!t.active && t.unlocked) {
+    btn = ' <button type="button" class="btn dark small" data-xp-theme-use="' + esc(t.id) + '">Equip</button>';
+  } else if (!t.unlocked) {
+    btn = ' <button type="button" class="btn small" data-xp-theme-redeem="' + esc(t.id) + '">Redeem ' + t.cost + ' XP</button>';
+  }
   return '<div class="xp-theme-card' + (t.active ? ' active' : '') + '"><span class="xp-theme-swatch" style="background:' + esc(t.swatch) + '" aria-hidden="true"></span>'
     + '<div><strong>' + esc(t.name) + '</strong><div class="muted small">' + esc(t.description) + '</div>'
     + '<div class="muted small">' + esc(label) + '</div>' + btn + '</div></div>';
@@ -5592,7 +5612,11 @@ function renderPortalProfile(data) {
   if (banner) {
     const birthday = byId[equipped['birthday-banner']];
     banner.dataset.birthday = birthday ? birthday.choice : '';
-    banner.textContent = birthday ? 'Birthday banner' : '';
+    const isFireworks = banner.dataset.banner === 'fireworks';
+    banner.innerHTML = (isFireworks
+      ? '<span class="xp-firework f1" aria-hidden="true"></span><span class="xp-firework f2" aria-hidden="true"></span><span class="xp-firework f3" aria-hidden="true"></span><span class="portal-banner-label">New Year fireworks</span>'
+      : '')
+      + (birthday ? '<span class="portal-banner-label birthday">Birthday banner</span>' : '');
   }
   const flex = $('#portal-profile-flex');
   if (flex) {
@@ -5620,10 +5644,22 @@ function renderPortalProfile(data) {
       : 'Prime Infinity reached. All badges earned.';
   }
 }
-function renderXpCosmetics(data) {
-  const host = $('#xp-cosmetics');
+const XP_COSMETIC_GROUPS = {
+  core: ['username-color', 'avatar-frame', 'profile-banner', 'certificate-frame', 'prime-pet'],
+  seasonal: ['seasonal-badge', 'seasonal-hat'],
+  flex: ['animated-username', 'cursor-trail', 'supporters-wall', 'birthday-banner'],
+};
+function xpCosmeticGroup(c) {
+  if (c.id === 'profile-banner:fireworks') return 'seasonal';
+  if (XP_COSMETIC_GROUPS.seasonal.includes(c.category)) return 'seasonal';
+  if (XP_COSMETIC_GROUPS.flex.includes(c.category)) return 'flex';
+  return 'core';
+}
+function renderXpCosmetics(data, group) {
+  const host = $(group === 'seasonal' ? '#xp-seasonal' : group === 'flex' ? '#xp-flex' : '#xp-cosmetics');
   if (!host) return;
-  const items = ((data.cosmetics && data.cosmetics.items) || []).filter((c) => !c.mysteryOnly);
+  const items = ((data.cosmetics && data.cosmetics.items) || [])
+    .filter((c) => !c.mysteryOnly && xpCosmeticGroup(c) === (group || 'core'));
   host.innerHTML = '<div class="xp-cosmetic-grid">' + items.map((c) => {
     const action = c.equipped
       ? '<button type="button" class="btn ghost small" data-cosmetic-equip="' + esc(c.category) + '" data-cosmetic-item="">Unequip</button>'
@@ -5637,7 +5673,9 @@ function renderXpCosmetics(data) {
       + (c.equipped ? ' · Equipped' : c.owned ? ' · Owned' : '')
       + (c.seasonLabel ? ' · ' + esc(c.seasonLabel) + (c.available === false ? ' · Coming soon' : c.testPreview ? ' · Test preview' : '') : '')
       + '</div>'
-      + '<div class="xp-cosmetic-preview" style="--cosmetic-color:' + esc(c.color) + '">' + esc(c.preview || (c.category === 'prime-pet' ? c.choice.replace('pet-', 'Pet ') : c.name)) + '</div>'
+      + (c.id === 'profile-banner:fireworks'
+        ? '<div class="xp-cosmetic-preview xp-fireworks-preview" role="img" aria-label="Animated New Year fireworks banner preview"><span class="xp-firework f1"></span><span class="xp-firework f2"></span><span class="xp-firework f3"></span><span>Fireworks</span></div>'
+        : '<div class="xp-cosmetic-preview" style="--cosmetic-color:' + esc(c.color) + '">' + esc(c.preview || (c.category === 'prime-pet' ? c.choice.replace('pet-', 'Pet ') : c.name)) + '</div>')
       + action + '</article>';
   }).join('') + '</div>';
   const msg = $('#xp-cosmetics-msg');
@@ -5685,12 +5723,18 @@ function renderXpMystery(data) {
 function renderXpThemeVote(data) {
   const host = $('#xp-theme-vote');
   if (!host) return;
-  const vote = data.themeVote || { cost: 30, options: [], counts: {}, mine: {} };
-  host.innerHTML = '<h4 class="mt">Vote next theme · ' + vote.cost + ' XP per vote</h4>'
+  const vote = data.themeVote || { cost: 5, options: [], counts: {}, mine: {}, votedToday: false };
+  host.innerHTML = '<h4 class="mt">Vote next theme · ' + vote.cost + ' XP · 1 vote a day</h4>'
+    + '<p class="muted small">' + (vote.votedToday
+      ? 'You voted today. Come back tomorrow (Central Time).'
+      : 'Pick one theme today. Resets at midnight Central Time.') + '</p>'
     + '<div class="xp-cosmetic-grid">' + (vote.options || []).map((o) =>
       '<article class="xp-cosmetic-card"><strong>' + esc(o.name) + '</strong>'
-      + '<div class="muted small">' + ((vote.counts || {})[o.id] || 0) + ' votes · Your votes: ' + ((vote.mine || {})[o.id] || 0) + '</div>'
-      + '<button type="button" class="btn small mt" data-theme-vote="' + esc(o.id) + '">Vote ' + vote.cost + ' XP</button></article>'
+      + '<div class="muted small">' + ((vote.counts || {})[o.id] || 0) + ' votes · Your votes: ' + ((vote.mine || {})[o.id] || 0)
+      + (vote.todayOptionId === o.id ? ' · Your vote today' : '') + '</div>'
+      + '<button type="button" class="btn small mt" data-theme-vote="' + esc(o.id) + '"'
+      + (vote.votedToday ? ' disabled' : '') + '>'
+      + (vote.todayOptionId === o.id ? 'Voted today' : 'Vote ' + vote.cost + ' XP') + '</button></article>'
     ).join('') + '</div>';
   const msg = $('#xp-theme-vote-msg');
   $$('[data-theme-vote]', host).forEach((btn) => btn.addEventListener('click', async () => {
@@ -5904,7 +5948,9 @@ function renderXpProfile(data) {
   }
   const progress = $('#xp-badge-progress');
   if (progress) progress.innerHTML = '<h4 class="mt">Badge progress</h4>' + badgeProgressHtml(data);
-  renderXpCosmetics(data);
+  renderXpCosmetics(data, 'core');
+  renderXpCosmetics(data, 'seasonal');
+  renderXpCosmetics(data, 'flex');
   renderXpMystery(data);
   renderXpThemeVote(data);
   renderPortalProfile(data);
@@ -5923,6 +5969,21 @@ function renderXpProfile(data) {
         const { data: out } = await api('/api/xp/active-theme', { method: 'POST', body: JSON.stringify({ themeId: btn.getAttribute('data-xp-theme-use') }) });
         if (out && out.ok) { applyXpTheme(out.activeTheme); renderXpProfile(out); }
       } catch (e) { /* keep the current theme on failure */ }
+      btn.disabled = false;
+    }));
+    $$('[data-xp-theme-redeem]', themes).forEach((btn) => btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      const msg = $('#xp-theme-msg');
+      try {
+        const { data: out } = await api('/api/xp/themes/redeem', {
+          method: 'POST', body: JSON.stringify({ themeId: btn.getAttribute('data-xp-theme-redeem') }),
+        });
+        if (out && out.ok) {
+          applyXpTheme(out.activeTheme);
+          renderXpProfile(out);
+          if (msg) msg.textContent = out.alreadyOwned ? 'Already owned. Equipped.' : 'Theme redeemed and equipped.';
+        } else if (msg) msg.textContent = (out && out.error) || 'Could not redeem that theme.';
+      } catch (e) { if (msg) msg.textContent = 'Could not redeem that theme.'; }
       btn.disabled = false;
     }));
   }
