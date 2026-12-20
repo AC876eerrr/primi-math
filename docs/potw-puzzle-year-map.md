@@ -88,22 +88,34 @@ Three checks were run on the finished data file:
 2. Independent solving. All 104 answers were recomputed from the prompt parameters, without using the book keys: direct simulation for the follow-the-rule puzzles (frog, vacuum, snakes, cards, elevator, marbles, cookie jar, and the rest), and brute force or search where the puzzle claims a best or only answer. That includes all 512 button sets for The Castle Lanterns (exactly one solution), all row-clue combinations for The Weighted Windows and The Pixel Postcard (exactly one shading each, and the explanation grids match those solutions), breadth-first search for The Wizard's Four Cups, The Night Bridge, The Three-Peg Temple and The Coin Flip Machine, all 9! arrangements for The Magic Corners, all 16 knight and knave assignments, a maximum matching for The Cut Chessboard dominoes, and closed-form or enumeration checks for the counting puzzles. All 104 recomputed answers match the data file.
 3. Structure validation. The JSON parses; there are 52 weeks and 104 problems; week starts are consecutive Mondays from 2027-02-01 to 2028-01-24 with no duplicates; each division uses source puzzles 1 to 52 exactly once, in order; every answer is numeric and nonzero; no title, prompt or explanation is empty; and the file contains no em dash, en dash, caret, worked example or classroom scaffolding text.
 
+4. Clarity-fix validation. All 38 flagged problems have 5 distinct authored choices containing the unchanged answer exactly once (text-choice cases carry an explicit correct letter), no correct answer is 0, prompts and choices contain no em dash or en dash, and all 32 flagged diagrams render at phone width with readable labels and no answer giveaway.
+
 Two answers rest on a picture or a theorem rather than a numeric search, and were checked by hand against the book: The Pixel Postcard (the unique shading from the brute-force check draws the digit) and The Lopsided Star (the turning-angle argument in the explanation). Triangles in the Tent was checked by counting by size and orientation, as in the explanation.
+
+## Clarity fixes approved Dec 19, 2026
+
+Anderson approved fixing all 38 flagged puzzles from the clarity audit: 12 in Division 1 and 26 in Division 2. Answers did not change.
+
+- Every flagged problem now carries authored `choices` in the seed data, so the loader no longer generates near-miss options for them. Choices are plausible for the puzzle: no furniture or nonexistent squares, no non-bib numbers, no impossible parity or remainder values, and no choices that break the stated rules. The two choice-format cases use one text choice instead of an impossible number: Fridays of 2027 and Last Stone Wins.
+- Unclear prompts were rewritten in short plain steps, with Division 1 in younger-student language. Examples: Card Dealer stop rule, Toothpick Town shared wall, Trail Map either-direction trails, Fence the Garden dents, Weighted Windows row and column example, Broken Step ground as step 0, Diagonal Spider 18 columns and 12 rows, Robot Factory start-of-day timing, Skip-One Circle stay and out alternation, Night Bridge lantern rule, Lopsided Star convex pentagon diagonals, Stepped Terrace bottom railing, Three Rugs x and y ranges, Triangles in the Tent side split into 4, Four Brass Weights positive weights, Number Spiral continue the same spiral, Chess Knockout elimination and bye, Snack Box nonnegative boxes, Leaky Tank constant rates, and Ant and the Sugar Cube farthest top corner.
+- Flagged Division 1: Robot Vacuum, Snakes and Ladders Replay, Star Stamp, Train Yard Shuffle, Card Dealer, Fun Run, Toothpick Town, Trail Map, Fence the Garden, Pancake Party, Green Patch, Apple Orchard Graph.
+- Flagged Division 2: Weighted Windows, Too Good to Be True, Painted Crate, Broken Step, Diagonal Spider, Robot Factory, Torn Leaf, Fridays of 2027, Skip-One Circle, Night Bridge, Magic Corners, Triangle Fence, Island of Knights and Knaves, Last Stone Wins, Farmer's Eggs, Lopsided Star, Stepped Terrace, Three Rugs on the Floor, Triangles in the Tent, Four Brass Weights, Number Spiral, Chess Knockout, Snack Box Puzzle, Twin Secret Numbers, Leaky Tank, Ant and the Sugar Cube.
 
 ## Diagrams
 
-The existing `potw_problems` table stores a diagram as an `image` path, shown above the prompt. This data file does not embed SVG. Instead, each problem carries a `diagramDescription` (null when no picture is needed) describing the picture to redraw, and every prompt already states all the data needed to solve without a picture, so no week is blocked on artwork.
+The existing `potw_problems` table stores a diagram as an `image` path, shown above the prompt. Each problem also carries a `diagramDescription` (null when no picture is needed), and every prompt states all the data needed to solve without a picture.
 
-Redraw first, because the picture carries the spatial idea even though the prompt states the data:
+For the 32 flagged problems that need a diagram, exact SVG files now live in `public/diagrams/potw-d1-wNN.svg` and `public/diagrams/potw-d2-wNN.svg`, and the seed data points `image` at them. Labels are large, placed outside the drawing where possible, and checked on a phone-width contact sheet. Diagrams show the setup only: no answer counts, no finished shading, and no solution path. The 6 flagged problems with no diagram are Robot Factory, Fridays of 2027, Island of Knights and Knaves, Last Stone Wins, Farmer's Eggs, and Twin Secret Numbers.
+
+The flagged diagrams above are done. Remaining redraw candidates, because the picture carries the spatial idea even though the prompt states the data:
 
 - Division 1: #2 The Robot Vacuum, #5 Snakes and Ladders Replay, #9 The Tumbling Die, #11 The Star Stamp, #24 The Mirror Quilt, #27 Bingo Night, #28 The Trail Map, #29 Fence the Garden, #34 The Number Snake, #36 The Marble Flippers, #37 The Knight's Jump, #38 The Dot Card Code, #39 The Busy Month, #41 The Balance Shop, #42 The Green Patch, #47 The Walk to School, #49 The Fish Tank Survey, #50 The Apple Orchard Graph.
 - Division 2: #1 The Castle Lanterns, #2 The Weighted Windows, #3 The Pixel Postcard, #6 The Painted Crate, #9 Roadwork Detour, #10 The Diagonal Spider, #16 The Matchstick Window, #20 The Three-Peg Temple, #21 The Magic Corners, #22 The Triangle Fence, #26 The Cut Chessboard, #30 The Slanted Field, #31 The Lopsided Star, #32 The Stepped Terrace, #33 Three Rugs on the Floor, #35 Triangles in the Tent, #40 The Number Spiral, #51 The Ant and the Sugar Cube, #52 The Seven-Bar Scoreboard.
 
 The remaining `diagramDescription` entries are optional or decorative pictures matching the books. Problems with a null `diagramDescription` need no picture at all.
 
-## Seeding notes for whoever wires this up
+## Seeding notes
 
-- This task changed no server, database, app, style or HTML files. A seed loader still needs to be written.
-- The current `potw_problems` schema expects 5 multiple-choice `options` and a `correct_answer` letter, while this data file stores a single numeric `answer` per problem, as requested. The loader must either generate options around the numeric answer or the schema and client must move to numeric entry. That choice was out of scope here.
-- If diagrams are redrawn, save them as image files (or SVG data URIs) and put the path or URI in the existing `image` field. The `diagramDescription` text is the redraw spec, not something to show students.
-- Keep `data/potw-puzzle-year.json` server-side only. It contains every answer and explanation for the year.
+- The loader in `db.js` (`loadPotwPuzzleYearSeed`) inserts missing weeks and, for a corrected file version, updates an existing row in place only when the week is still in the future, the stored title still matches the seed title, and no student has submitted that problem. Row ids are kept. January rows, submitted rows, XP, and sponsor claims are preserved.
+- The `potw_problems` schema stores 5 multiple-choice `options` and a server-side `correct_answer` letter. Flagged problems supply authored `choices`; unflagged problems still get generated near-miss options around the numeric answer.
+- Keep `data/potw-puzzle-year.json` server-side only. It contains every answer and explanation for the year. The SVG diagrams in `public/diagrams/` are public setup pictures with no answers.
