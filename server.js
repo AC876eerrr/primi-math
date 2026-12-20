@@ -4933,8 +4933,55 @@ async function main() {
     if (!book) return fail(res, 404, 'Puzzle book not found.');
     res.json({ ok: true, book: { id: book.id, title: book.title, level: book.level, book: book.book,
       theme: book.theme, owned,
-      puzzles: book.puzzles.map((pz) => ({ n: pz.n, title: pz.title, story: pz.story, mission: pz.mission,
-        rules: pz.rules, diagram: pz.diagram, example: pz.example, question: pz.question, hint: pz.hint })) } });
+      puzzles: book.puzzles.map((pz) => {
+        const base = { n: pz.n, title: pz.title, difficulty: pz.difficulty, maxStars: pz.maxStars };
+        if (!owned && pz.n !== 1) return { ...base, locked: true };
+        return { ...base, story: pz.story, mission: pz.mission, rules: pz.rules,
+          diagramUrl: '/api/puzzle-books/' + encodeURIComponent(book.id) + '/diagram/' + pz.n,
+          diagramAlt: pz.diagramAlt, example: pz.example, question: pz.question, hint: pz.hint };
+      }) } });
+  }));
+  // Original diagram crops from Anderson's source PDFs. All 120 PNGs
+  // are base64-embedded in one private data file outside public/, so
+  // deployment needs one data file instead of 120 image uploads. The
+  // endpoint decodes and serves the exact original PNG bytes only for
+  // Puzzle 1 preview, the test site, or a student who owns the
+  // book/trilogy.
+  const PUZZLE_DIAGRAMS_FILE = path.join(__dirname, 'data', 'puzzle-diagrams.json');
+  let puzzleDiagramsCache = null;
+  function readPuzzleDiagrams() {
+    if (!puzzleDiagramsCache) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(PUZZLE_DIAGRAMS_FILE, 'utf8'));
+        puzzleDiagramsCache = parsed && parsed.diagrams ? parsed.diagrams : {};
+      } catch (_) {
+        puzzleDiagramsCache = {};
+      }
+    }
+    return puzzleDiagramsCache;
+  }
+  app.get('/api/puzzle-books/:id/diagram/:n', ah(async (req, res) => {
+    const { book, owned } = await puzzleAccess(req, String(req.params.id));
+    if (!book) return fail(res, 404, 'Puzzle book not found.');
+    const n = Number(req.params.n);
+    if (!owned && n !== 1) return fail(res, 403, 'Buy this interactive puzzle book to unlock all 20 puzzles.');
+    const pz = book.puzzles.find((x) => x.n === n);
+    const entry = pz && readPuzzleDiagrams()[book.id]
+      ? readPuzzleDiagrams()[book.id][String(n)]
+      : null;
+    if (!pz || !entry || typeof entry.base64 !== 'string') {
+      return fail(res, 404, 'Puzzle diagram not found.');
+    }
+    const png = Buffer.from(entry.base64, 'base64');
+    const sha256 = crypto.createHash('sha256').update(png).digest('hex');
+    if (png.length !== entry.bytes || sha256 !== entry.sha256 ||
+        png[0] !== 0x89 || png[1] !== 0x50 || png[2] !== 0x4e || png[3] !== 0x47) {
+      return fail(res, 404, 'Puzzle diagram not found.');
+    }
+    res.setHeader('Cache-Control', 'private, max-age=86400');
+    res.setHeader('Content-Length', String(png.length));
+    res.setHeader('ETag', '"' + sha256 + '"');
+    res.type('png').send(png);
   }));
   function puzzleAnswerMatches(given, expected) {
     const norm = (v) => String(v == null ? '' : v).trim().replace(/,/g, '').replace(/\s+/g, '').replace(/^0+(?=\d)/, '');
