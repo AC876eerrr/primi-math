@@ -1497,6 +1497,34 @@ async function main() {
     if (!id) return null;
     return db.findUserById(id);
   }
+  // Public catalogs must render even when Turso is slow. Optional DB
+  // enrichment (signed-in state, ownership, supporters) gets a short
+  // deadline and falls back to the static guest catalog instead of
+  // leaving the shop on Loading forever. Buying still uses the
+  // strict requireLogin path, never this fallback.
+  function catalogDb(promise, fallback, ms = 1500) {
+    let timer;
+    return Promise.race([
+      Promise.resolve(promise).catch(() => fallback),
+      new Promise((resolve) => { timer = setTimeout(() => resolve(fallback), ms); }),
+    ]).finally(() => clearTimeout(timer));
+  }
+  async function currentUserOptional(req) {
+    const id = req.session && req.session.signupId;
+    if (!id) return null;
+    return catalogDb(db.findUserById(id), null, 1500);
+  }
+  function staticMockTests(version) {
+    const out = [];
+    for (const division of ['division-1', 'division-2']) {
+      const n = division === 'division-1' ? 1 : 2;
+      for (let i = 1; i <= 10; i++) {
+        out.push({ version, id: 'd' + n + '-m' + i, division, testNumber: i,
+          title: 'Division ' + n + ' Mock Test ' + i, priceCents: 299 });
+      }
+    }
+    return out;
+  }
   const requireLogin = ah(async (req, res, next) => {
     const user = await currentUser(req);
     if (!user) return fail(res, 401, 'Please log in first.');
@@ -2471,19 +2499,23 @@ async function main() {
   app.get(
     '/api/mock-tests',
     ah(async (req, res) => {
-      await seedMocksIfNeeded();
+      // No seeding on a public catalog request: boot/retry timers own
+      // that. A slow DB returns the static 20-test catalog.
       const version = db.getCurrentMockVersion();
-      const tests = await db.getAllMockTests(version);
+      const [dbTests, user] = await Promise.all([
+        catalogDb(db.getAllMockTests(version), [], 2500),
+        currentUserOptional(req),
+      ]);
+      const tests = dbTests && dbTests.length ? dbTests : staticMockTests(version);
       const links = readPaymentLinks();
-      const user = await currentUser(req);
       const owned = new Set();
       if (user) {
-        for (const id of await db.getOwnedMockTestIds(user.username)) owned.add(id);
+        for (const id of await catalogDb(db.getOwnedMockTestIds(user.username), [], 1500)) owned.add(id);
       }
       // Latest owned older version per test/bundle, for the shop cards.
       async function olderVersionForTest(testId) {
         if (!user) return null;
-        const versions = await db.getOwnedMockVersions(user.username, testId);
+        const versions = await catalogDb(db.getOwnedMockVersions(user.username, testId), [], 1200);
         const older = versions.filter((v) => v.version !== version);
         if (!older.length) return null;
         const latest = older[older.length - 1];
@@ -2491,16 +2523,16 @@ async function main() {
       }
       async function olderVersionForBundle(bundleId) {
         if (!user) return null;
-        const versions = await db.getOwnedBundleVersions(user.username, bundleId);
+        const versions = await catalogDb(db.getOwnedBundleVersions(user.username, bundleId), [], 1200);
         const older = versions.filter((v) => v.version !== version);
         if (!older.length) return null;
         const latest = older[older.length - 1];
         return { version: latest.version, versionLabel: db.versionLabel(latest.version), expiresAt: latest.expiresAt };
       }
       const bundles = await Promise.all(db.BUNDLES.map(async (b) => {
-        const bundleOwnedCurrent = user ? await db.hasBundleIdPurchaseVersion(user.username, b.id, version) : false;
-        const bundleOwned = user ? await db.hasBundleIdPurchase(user.username, b.id) : false;
-        const bundleExp = bundleOwnedCurrent ? await db.mockBundleExpiryForVersion(user.username, b.id, version) : null;
+        const bundleOwnedCurrent = user ? await catalogDb(db.hasBundleIdPurchaseVersion(user.username, b.id, version), false, 1200) : false;
+        const bundleOwned = user ? await catalogDb(db.hasBundleIdPurchase(user.username, b.id), false, 1200) : false;
+        const bundleExp = bundleOwnedCurrent ? await catalogDb(db.mockBundleExpiryForVersion(user.username, b.id, version), null, 1200) : null;
         return {
           id: b.id,
           division: b.division,
@@ -2525,12 +2557,14 @@ async function main() {
       const testAccess = {};
       const testOlder = {};
       if (user) {
-        for (const t of tests) {
-          if (await db.ownsMockTestVersion(user.username, t.id, version)) {
-            testAccess[t.id] = await db.mockAccessExpiryForVersion(user.username, t.id, version);
-          }
-          testOlder[t.id] = await olderVersionForTest(t.id);
-        }
+        await Promise.all(tests.map(async (t) => {
+          const [owns, older] = await Promise.all([
+            catalogDb(db.ownsMockTestVersion(user.username, t.id, version), false, 1200),
+            olderVersionForTest(t.id),
+          ]);
+          if (owns) testAccess[t.id] = await catalogDb(db.mockAccessExpiryForVersion(user.username, t.id, version), null, 1200);
+          testOlder[t.id] = older;
+        }));
       }
       res.json({
         ok: true,
@@ -3802,7 +3836,7 @@ async function main() {
     '/api/xp/deals',
     ah(async (req, res) => {
       const links = readShopLinks();
-      const user = await currentUser(req);
+      const user = await currentUserOptional(req);
       res.json({
         ok: true,
         signedIn: !!user,
@@ -4054,9 +4088,11 @@ async function main() {
   app.get(
     '/api/bundles',
     ah(async (req, res) => {
-      const user = await currentUser(req);
-      const purchases = user ? await db.getBundlePurchases(user.username) : [];
-      const credits = user ? await db.getBundleCredits(user.username) : [];
+      const user = await currentUserOptional(req);
+      const [purchases, credits] = user ? await Promise.all([
+        catalogDb(db.getBundlePurchases(user.username), [], 1500),
+        catalogDb(db.getBundleCredits(user.username), [], 1500),
+      ]) : [[], []];
       const ownedKeys = new Set(purchases.map((x) => x.bundleId + ':' + x.seasonKey));
       res.json({
         ok: true,
@@ -4257,7 +4293,7 @@ async function main() {
   app.get(
     '/api/xp/supporters-wall',
     ah(async (req, res) => {
-      const rows = await db.getSupportersWall();
+      const rows = await catalogDb(db.getSupportersWall(), [], 1500);
       res.json({
         ok: true,
         supporters: rows.map((r) => ({ username: r.username, grade: r.grade, division: r.division })),
@@ -4573,8 +4609,8 @@ async function main() {
       // owners still see them under /api/shop/mine.
       const products = readShopProducts().filter((p) => !p.retired);
       const links = readShopLinks();
-      const user = await currentUser(req);
-      const owned = user ? await shopOwnedIdsForUser(user.username) : new Set();
+      const user = await currentUserOptional(req);
+      const owned = user ? await catalogDb(shopOwnedIdsForUser(user.username), new Set(), 1500) : new Set();
       res.json({
         ok: true,
         products: products.map((p) => ({
