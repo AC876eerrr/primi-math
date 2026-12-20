@@ -2203,3 +2203,13 @@ html:is([data-holiday="first-day-spring"],[data-holiday="easter"],[data-holiday=
 .xp-firework.f3{right:7%;top:2px;color:#38BDF8;animation-delay:1.05s}
 @keyframes xp-firework-burst{0%{transform:scale(.25) rotate(0deg);opacity:0}25%{opacity:1}70%{transform:scale(1.08) rotate(18deg);opacity:.9}100%{transform:scale(1.22) rotate(26deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.xp-firework{animation:none;opacity:.9;transform:scale(.9)}}
+
+/* Hero typing stability Dec 20, 2026: fixed reserved box, left-aligned
+   characters, caret follows text without shifting the line. */
+.typed-wrap{display:flex;justify-content:center;align-items:flex-start;min-height:1.7em;contain:layout style}
+.typed-text{display:inline-block;flex:0 1 38ch;width:min(92vw,38ch);min-height:1.7em;text-align:left;white-space:normal;overflow-wrap:normal}
+.typed-caret{display:inline-block;margin-top:0}
+@media(max-width:640px){
+  .typed-wrap{min-height:2.7em}
+  .typed-text{width:min(92vw,32ch);min-height:2.7em;line-height:1.35}
+}

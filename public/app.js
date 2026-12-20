@@ -6218,43 +6218,39 @@ document.addEventListener('DOMContentLoaded', initPotw);
   onReady(function () {
     if (!reduced && !calm) document.body.classList.add('anim-page');
 
-    /* Hero typing rotator, general phrases */
+    /* Hero typing rotator: one character at a time in a fixed box,
+       so centered hero text never re-centers or re-wraps per keystroke. */
     var typed = document.getElementById('typed-phrase');
-    if (typed && reduced) {
-      var rPhrases = ['Free math contests for grades 4 to 8', '15 problems. 30 minutes. Pure speed.', 'New trick every Saturday', 'Problem of the Week every Monday'];
-      var rIndex = 0;
-      typed.dataset.typingStarted = 'reduced-rotate';
-      setInterval(function () {
-        if (document.hidden) return;
-        rIndex = (rIndex + 1) % rPhrases.length;
-        typed.textContent = rPhrases[rIndex];
-      }, 2800);
-    }
-    if (typed && !reduced) {
-      typed.dataset.typingStarted = '1';
+    if (typed) {
       var phrases = ['Free math contests for grades 4 to 8', '15 problems. 30 minutes. Pure speed.', 'New trick every Saturday', 'Problem of the Week every Monday'];
-      var pi = 0, ci = phrases[0].length, deleting = false;
-      var typedVisible = true, typedRaf = 0, nextTypedAt = performance.now() + 900, lastTypedText = typed.textContent;
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (entries) { typedVisible = entries[0].isIntersecting; }).observe(typed);
-      }
-      function typedFrame(now) {
-        typedRaf = requestAnimationFrame(typedFrame);
-        if (document.hidden || !typedVisible || now < nextTypedAt) return;
-        var phrase = phrases[pi];
-        if (!deleting) {
-          ci++;
-          if (ci >= phrase.length) { deleting = true; nextTypedAt = now + 1600; }
-          else nextTypedAt = now + 52;
-        } else {
-          ci--;
-          if (ci <= 0) { deleting = false; pi = (pi + 1) % phrases.length; phrase = phrases[pi]; nextTypedAt = now + 350; }
-          else nextTypedAt = now + 28;
+      if (reduced) {
+        typed.dataset.typingStarted = 'reduced-static';
+        typed.textContent = phrases[0];
+      } else {
+        typed.dataset.typingStarted = '1';
+        var pi = 0, ci = 0, deleting = false, typedVisible = true, typedTimer = 0;
+        typed.textContent = '';
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) { typedVisible = entries[0].isIntersecting; }).observe(typed);
         }
-        var nextText = phrase.slice(0, ci);
-        if (nextText !== lastTypedText) { lastTypedText = nextText; typed.textContent = nextText; }
+        function typedStep() {
+          if (document.hidden || !typedVisible) { typedTimer = setTimeout(typedStep, 300); return; }
+          var phrase = phrases[pi], delay;
+          if (!deleting) {
+            ci = Math.min(phrase.length, ci + 1);
+            typed.textContent = phrase.slice(0, ci);
+            if (ci === phrase.length) { deleting = true; delay = 1900; }
+            else delay = 68;
+          } else {
+            ci = Math.max(0, ci - 1);
+            typed.textContent = phrase.slice(0, ci);
+            if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; delay = 480; }
+            else delay = 36;
+          }
+          typedTimer = setTimeout(typedStep, delay);
+        }
+        typedTimer = setTimeout(typedStep, 450);
       }
-      typedRaf = requestAnimationFrame(typedFrame);
     }
 
     safe(function () {
