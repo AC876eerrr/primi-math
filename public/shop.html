@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<script src="/theme-init.js?v=20261220-cosmeticpretty1"></script>
+<script src="/theme-init.js?v=20261220-puzzlebooks1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Primi Math Shop</title>
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261220-cosmeticpretty1">
+<link rel="stylesheet" href="/styles.css?v=20261220-puzzlebooks1">
 </head>
 <body data-page="shop">
 
@@ -71,12 +71,13 @@
           <button type="button" class="sec-toggle" aria-expanded="true" aria-label="Collapse Shop section"><span class="sec-chevron" aria-hidden="true">▾</span></button>
         </div>
         <div class="sec-body">
-        <p class="sec-sub">Mock tests, drill packs, bundles, and XP rewards.</p>
-        <div class="notice" role="note"><strong>All sales are final. No refunds for anything.</strong> This includes bundles, XP, mock tests, drill packs, and score reports. Digital access is delivered immediately after payment. Check the item, division, level, and signed-in account before paying. <a href="/terms.html#refund-policy">Refund policy</a></div>
+        <p class="sec-sub">Mock tests, drill packs, puzzle books, bundles, and XP rewards.</p>
+        <div class="notice" role="note"><strong>All sales are final. No refunds for anything.</strong> This includes bundles, XP, mock tests, drill packs, puzzle books, and score reports. Digital access is delivered immediately after payment. Check the item, division, level, and signed-in account before paying. <a href="/terms.html#refund-policy">Refund policy</a></div>
 
         <div class="shop-tabs" role="tablist" aria-label="Shop sections">
           <button type="button" class="shop-tab active" role="tab" id="tab-mock-tests" aria-selected="true" aria-controls="panel-mock-tests" data-shop-tab="mock-tests">Mock Tests</button>
           <button type="button" class="shop-tab" role="tab" id="tab-drill-packs" aria-selected="false" aria-controls="panel-drill-packs" data-shop-tab="drill-packs" tabindex="-1">Drill Packs</button>
+          <button type="button" class="shop-tab" role="tab" id="tab-puzzle-books" aria-selected="false" aria-controls="panel-puzzle-books" data-shop-tab="puzzle-books" tabindex="-1">Puzzle Books</button>
           <button type="button" class="shop-tab" role="tab" id="tab-bundles" aria-selected="false" aria-controls="panel-bundles" data-shop-tab="bundles" tabindex="-1">Bundles</button>
           <button type="button" class="shop-tab" role="tab" id="tab-xp-shop" aria-selected="false" aria-controls="panel-xp-shop" data-shop-tab="xp-shop" tabindex="-1">XP Shop</button>
         </div>
@@ -98,6 +99,11 @@
         <p class="sec-sub"><strong>Why not just free problems?</strong> One topic at a time, in order, with the key idea explained.</p>
         <div class="notice hidden" id="shop-note"></div>
         <div id="shop-grid"><p class="muted">Loading drill packs…</p></div>
+        </div>
+        <div class="shop-panel hidden" role="tabpanel" id="panel-puzzle-books" aria-labelledby="tab-puzzle-books">
+        <ul class="compact-list"><li><strong>6 puzzle books, 20 original puzzles each.</strong></li><li>Grades 3 to 5 and Grades 6 to 8, three themed books each.</li><li>Every puzzle: a story, a mission, clear rules, and a worked example.</li><li>Answers and full solutions at the back.</li><li><strong>$14.99 each.</strong> Yours to keep. Download from the portal.</li></ul>
+        <div class="notice hidden" id="puzzle-shop-note"></div>
+        <div id="puzzle-grid"><p class="muted">Loading puzzle books…</p></div>
         </div>
         <div class="shop-panel hidden" role="tabpanel" id="panel-bundles" aria-labelledby="tab-bundles">
         <p class="sec-sub">Bundle packs with variety: mocks, drills, XP, cosmetics, and credits.</p>
@@ -224,6 +230,6 @@
     </div>
   </footer>
 
-<script src="/app.js?v=20261220-cosmeticpretty1"></script>
+<script src="/app.js?v=20261220-puzzlebooks1"></script>
 </body>
 </html>

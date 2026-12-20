@@ -2323,3 +2323,14 @@ html:is([data-holiday="first-day-spring"],[data-holiday="easter"],[data-holiday=
 .xp-preview-avatar-wrap.hat{margin-top:14px}
 .xp-preview-avatar-wrap.hat .xp-santa-hat{top:-27px}
 @media(max-width:640px){.portal-profile-body>div:last-child{padding-top:44px}}
+
+/* Puzzle Books (Dec 20, 2026): themed cards matching the book covers. */
+.puzzle-card{border-radius:22px}
+.puzzle-carnival{--drill:#FFC93C;--drill2:#E84393}
+.puzzle-space{--drill:#4DD0E1;--drill2:#3B4CC0}
+.puzzle-island{--drill:#FFD166;--drill2:#1B9AAA}
+.puzzle-detective{--drill:#E8C468;--drill2:#46536A}
+.puzzle-dragon{--drill:#FF8C42;--drill2:#8E2A7A}
+.puzzle-inventor{--drill:#B7E33C;--drill2:#0E7C86}
+.puzzle-card .drill-art{border-radius:16px}
+.puzzle-symbol{border-radius:50%!important}

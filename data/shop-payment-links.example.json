@@ -4,6 +4,11 @@
 // Products > Payment Links > Create payment link).
 //   cp data/shop-payment-links.example.json data/shop-payment-links.json
 //
+// Puzzle Books (Dec 20, 2026): 6 books at $14.99 each, ids puzzle-*.
+// Dad creates one $14.99 one-off guest-checkout link per book with
+// after-payment page https://primimath.com/shop-success.html?product=<id>
+// and adds them to SHOP_PAYMENT_LINKS_JSON. Until then puzzle book
+// Buy buttons show "Payment setup coming soon" and nothing charges.
 // The shop sells 8 drill packs at $4.99 and 2 drill bundles (all 4
 // subjects at one level) at $16.99: 10 Payment Links in total.
 // Bundle links still needed from Dad's Stripe (create each as a
@@ -66,5 +71,11 @@
   "xp-250": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "xp-500": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "xp-1000": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "xp-2500": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK"
+  "xp-2500": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "puzzle-carnival": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "puzzle-space-station": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "puzzle-explorers-island": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "puzzle-detective-agency": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "puzzle-dragon-kingdom": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
+  "puzzle-inventors-lab": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK"
 }
