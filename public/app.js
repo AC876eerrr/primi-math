@@ -3786,6 +3786,17 @@ function shopTagLabel(p) {
   return 'Shop';
 }
 
+
+function drillPlayLabel(id) {
+  if (id === 'free-challenge-sampler') return 'Play Challenge Sampler';
+  const level = id.includes('amc10') ? 'AMC10' : id.includes('amc8') ? 'AMC8' : '';
+  const subject = id.includes('number-theory') ? 'Number Theory'
+    : id.includes('counting-probability') ? 'Counting and Probability'
+    : id.includes('geometry') ? 'Geometry'
+    : id.includes('algebra') ? 'Algebra' : 'Drill';
+  return 'Play ' + subject + (level ? ' ' + level : '');
+}
+
 function shopCardHtml(p, loggedIn) {
   const price = shopPriceLabel(p.priceCents);
   let action = '';
@@ -3794,7 +3805,7 @@ function shopCardHtml(p, loggedIn) {
     action = playIds.map((bid, i) => '<a class="btn small" href="/puzzle-book.html?book=' + esc(bid) + '">Play Book ' + (i + 1) + '</a>').join(' ');
   } else if (p.owned && (p.category === 'drill' || p.category === 'free-drill' || p.category === 'drill-bundle')) {
     const playIds = p.category === 'drill-bundle' ? (p.bundleProductIds || []) : [p.id];
-    action = playIds.map((bid, i) => '<a class="btn small" href="/drill-pack.html?pack=' + esc(bid) + '">Play interactive' + (playIds.length > 1 ? ' ' + (i + 1) : '') + '</a>').join(' ');
+    action = playIds.map((bid) => '<a class="btn small" href="/drill-pack.html?pack=' + esc(bid) + '">' + esc(drillPlayLabel(bid)) + '</a>').join(' ');
   } else if (p.owned) {
     action = (p.files || []).map((f) => '<a class="btn small" href="/api/shop/' + esc(p.id) + '/download?file=' + esc(f.key) + '">Download: ' + esc(f.label) + '</a>').join(' ');
   } else if (!loggedIn) {
@@ -4001,7 +4012,7 @@ async function loadMyShop() {
       const links = (p.category === 'puzzle-book' || p.category === 'puzzle-book-bundle')
         ? (p.category === 'puzzle-book-bundle' ? (p.bundleProductIds || []) : [p.id]).map((bid, i) => '<a class="btn small" href="/puzzle-book.html?book=' + esc(bid) + '">Play Book ' + (i + 1) + '</a>').join(' ')
         : (p.category === 'drill' || p.category === 'free-drill' || p.category === 'drill-bundle')
-          ? (p.category === 'drill-bundle' ? (p.bundleProductIds || []) : [p.id]).map((bid, i) => '<a class="btn small" href="/drill-pack.html?pack=' + esc(bid) + '">Play interactive' + (p.category === 'drill-bundle' ? ' ' + (i + 1) : '') + '</a>').join(' ')
+          ? (p.category === 'drill-bundle' ? (p.bundleProductIds || []) : [p.id]).map((bid) => '<a class="btn small" href="/drill-pack.html?pack=' + esc(bid) + '">' + esc(drillPlayLabel(bid)) + '</a>').join(' ')
           : (p.files || []).map((f) => '<a class="btn small" href="/api/shop/' + esc(p.id) + '/download?file=' + esc(f.key) + '">Download: ' + esc(f.label) + '</a>').join(' ');
       row.innerHTML = '<div><strong>' + esc(p.title) + '</strong></div><div>' + links + '</div>';
       list.appendChild(row);

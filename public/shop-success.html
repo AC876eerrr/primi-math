@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="/theme-init.js?v=20261221-nopdf"></script>
+<script src="/theme-init.js?v=20261221-drillfix"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Primi Math Shop Purchase</title>
 <meta name="robots" content="noindex, nofollow">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261221-nopdf">
+<link rel="stylesheet" href="/styles.css?v=20261221-drillfix">
 </head>
 <body>
 <div class="org-login" style="max-width:560px">
@@ -73,11 +73,16 @@
     var playIds = (data && data.bundleProductIds && data.bundleProductIds.length) ? data.bundleProductIds : [productId];
     if (category === 'drill' || category === 'free-drill' || category === 'drill-bundle') {
       text.textContent = 'Your interactive drill pack is ready. Play it on this site. No download.';
-      playIds.forEach(function (bid, i) {
+      playIds.forEach(function (bid) {
         var a = document.createElement('a');
         a.className = 'btn block mt';
         a.href = '/drill-pack.html?pack=' + encodeURIComponent(bid);
-        a.textContent = 'Play interactive' + (playIds.length > 1 ? ' ' + (i + 1) : '');
+        var level = bid.indexOf('amc10') >= 0 ? 'AMC10' : bid.indexOf('amc8') >= 0 ? 'AMC8' : '';
+        var subject = bid.indexOf('number-theory') >= 0 ? 'Number Theory'
+          : bid.indexOf('counting-probability') >= 0 ? 'Counting and Probability'
+          : bid.indexOf('geometry') >= 0 ? 'Geometry'
+          : bid.indexOf('algebra') >= 0 ? 'Algebra' : 'Challenge Sampler';
+        a.textContent = 'Play ' + subject + (level ? ' ' + level : '');
         box.appendChild(a);
       });
     } else if (category === 'puzzle-book' || category === 'puzzle-book-bundle') {
@@ -163,6 +168,6 @@
 })();
 </script>
 <footer style="text-align:center;padding:28px 20px 36px;font-size:.9rem;opacity:.75"><p>© 2026 Primi Math LLC. All rights reserved.</p></footer>
-<script src="/app.js?v=20261221-nopdf"></script>
+<script src="/app.js?v=20261221-drillfix"></script>
 </body>
 </html>
