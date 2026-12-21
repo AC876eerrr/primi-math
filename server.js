@@ -3020,6 +3020,9 @@ async function main() {
         const problems = await db.getMockProblems(id, sess.version);
         return res.json(mockResultPayload(sess, problems, await reportOfferForMock(req.user, sess), await db.getScratchForSession('mock', sess.id)));
       }
+      if (!sess && req.body && req.body.resumeOnly) {
+        return res.status(409).json({ ok: false, error: 'no-mock-in-progress' });
+      }
       if (!sess) {
         const now = new Date();
         const sessionVersion = isSpecial ? db.SPECIAL_MOCK_VERSION : (TEST_SITE_MODE ? db.getCurrentMockVersion() : (purchase ? purchase.version : db.getCurrentMockVersion()));
