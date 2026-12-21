@@ -38,7 +38,7 @@ function staticChecks() {
   assert(shop.includes('Zero Spoilers:</strong> Built-in hints let kids solve tough problems themselves.'), 'story puzzle spoilers bullet');
   assert(shop.indexOf('Why Story Puzzles Work for Contest Prep') < shop.indexOf('id="puzzle-grid"'), 'story puzzle prep section above book grid');
   assert(read('public/styles.css').includes('.puzzle-why-list'), 'story puzzle prep styles');
-  assert(shop.includes('20261221-drillfix'), 'cache bust');
+  assert(shop.includes('20261221-clean1'), 'cache bust');
   const gradeCopyFiles = [
     'public/app.js', 'public/shop.html', 'public/faq.html', 'public/portal.html',
     'public/puzzle-book.html', 'data/shop-products.json', 'data/puzzle-books.json',
@@ -226,6 +226,20 @@ async function main() {
   } finally {
     child.kill();
   }
-  console.log('test-puzzle-books: all checks passed');
+  
+// No mascot guard (puzzle): mascot, coach card, speech bubble, and tap handler all removed.
+{
+  const reader2 = read('public/puzzle-book.html');
+  assert(!/primo/i.test(reader2), 'puzzle reader must contain no mascot');
+  assert(!reader2.includes('pb-coach') && !reader2.includes('pb-speech'), 'puzzle coach/speech must be gone');
+  assert(reader2.includes('confetti') && reader2.includes('pbSound'), 'puzzle animations/sounds kept');
+  // First-correct stars permanent: no reattempt, no upgrade, review only.
+  for (const needle of ['solvedCurrent=earnedStars(n)>0', 'if(checking||solvedCurrent||progress[current]>0)return', 'if(progress[current]>0)return progress[current]', 'stars are locked forever', 'Review the solution only', 'Review solution', 'Already solved', 'Solved ✓', 'function lockSolved()']) {
+    assert(reader2.includes(needle), 'puzzle star-lock guard missing ' + needle);
+  }
+  assert(!reader2.includes('progress[current]<stars'), 'puzzle stars must never upgrade');
+}
+
+console.log('test-puzzle-books: all checks passed');
 }
 main().catch((e) => { console.error(e); process.exit(1); });
