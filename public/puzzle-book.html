@@ -133,15 +133,30 @@ body{margin:0;background:#0b1220;color:#f8fafc;font-family:system-ui,-apple-syst
 @keyframes pbPop{from{transform:scale(.6) rotate(-4deg)}}
 .pb-node:hover{transform:translateY(-4px) scale(1.04)}
 @media(prefers-reduced-motion:reduce){.pb-reward-pop{animation:none}}
+
+/* theme choices visibly recolor page, cards, accents, buttons */
+body{margin:0;background:radial-gradient(900px 520px at 12% -10%,color-mix(in srgb,var(--pb-theme-b,#2563eb) 55%,transparent),transparent 62%),radial-gradient(820px 500px at 96% 0,color-mix(in srgb,var(--pb-theme-a,#0f766e) 50%,transparent),transparent 62%),var(--pb-theme-bg,#0b1220);color:#f8fafc;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;transition:background .35s}
+.pb-theme-row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.pb-theme{font:inherit;font-size:17px;font-weight:950;padding:12px 18px;background:#f8fafc;color:#111827;border:3px solid #111827;border-radius:99px;cursor:pointer}.pb-theme.active{background:linear-gradient(135deg,var(--pb-theme-a),var(--pb-theme-b));color:#fff;outline:4px solid var(--pb-theme-c)}
+.pb-chapter{color:var(--pb-theme-c,#a3e635)}
+.pb-node{background:linear-gradient(160deg,#fff,color-mix(in srgb,var(--pb-theme-b,#2563eb) 28%,#fff));border-color:var(--pb-theme-a,#0f766e)}
+.pb-node.current{outline-color:var(--pb-theme-c,#a3e635)}
+.pb-card{background:var(--pb-theme-card,#16233a);border-color:var(--pb-theme-b,#2563eb)}
+.pb-card:before{background:linear-gradient(90deg,var(--pb-theme-a),var(--pb-theme-b),var(--pb-theme-c),#facc15)}
+.pb-btn{background:linear-gradient(135deg,var(--pb-theme-a,#0f766e),var(--pb-theme-b,#2563eb));color:#fff}
+.pb-btn.ghost{background:#f8fafc;color:#111827}
+.pb-fill{background:linear-gradient(90deg,var(--pb-theme-c,#a3e635),#facc15)}
+.pb-answer input{border-color:var(--pb-theme-c,#a3e635)}
+@media(max-width:640px){.pb-theme{font-size:16px;padding:11px 15px}}
 </style></head>
 <body>
 <main class="pb-wrap">
 <p><a href="/shop.html#puzzle-books">← Puzzle Books shop</a> · <a href="/portal.html">Portal</a></p>
-<section class="pb-hero" id="hero"><button class="pb-sound" id="soundToggle" type="button" aria-label="Toggle sound">🔊</button><div class="pb-primes" aria-hidden="true">2 3 5 7 11 13</div>
+<section class="pb-hero" id="hero"><button class="pb-sound" id="soundToggle" type="button" aria-label="Toggle sound" title="Sound on/off">🔊</button><div class="pb-primes" aria-hidden="true">2 3 5 7 11 13</div>
 <p id="kicker">Interactive puzzle book · play on this site, no download</p><h1 id="title">Loading your adventure…</h1>
 <p id="subtitle"></p><div class="pb-bar"><div class="pb-fill" id="fill"></div></div>
 <div class="pb-stats"><span class="pb-stat" id="stat-solved">0 of 20 solved</span><span class="pb-stat" id="stat-stars">☆ 0 stars</span><span class="pb-stat" id="stat-prime">Prime reward: solve 2</span></div>
 </section>
+<div class="pb-theme-row" aria-label="Puzzle themes"><button class="pb-theme" data-theme="ocean">🌊 Ocean</button><button class="pb-theme" data-theme="sunset">🌅 Sunset</button><button class="pb-theme" data-theme="forest">🌲 Forest</button><button class="pb-theme" data-theme="galaxy">🌌 Galaxy</button><button class="pb-theme" data-theme="candy">🍬 Candy</button></div>
 <div id="map"></div>
 <section class="pb-card" id="card"><p>Loading puzzle…</p></section>
 </main>
@@ -257,6 +272,11 @@ document.getElementById('extra').innerHTML='<div class="pb-solution"><strong>Ans
 if(alreadySolved){document.getElementById('feedback').textContent='Review only. Your '+progress[current]+' stars stay locked.'}
 else{var earned=award();lockSolved();document.getElementById('feedback').textContent='Solution shown. This puzzle is solved for '+earned+' star, locked forever.'}})}
 var st=document.getElementById('soundToggle');function paintSound(){st.textContent=soundOn?'🔊':'🔇'}paintSound();st.onclick=function(){soundOn=!soundOn;localStorage.setItem('primi-puzzle-sound',soundOn?'on':'off');paintSound();pbSound('hint')};
+var PB_THEMES={ocean:['#0f766e','#2563eb','#a3e635','#071a2e','#102a43'],sunset:['#be123c','#ea580c','#facc15','#2b0f1e','#3b1830'],forest:['#14532d','#16a34a','#bef264','#071f14','#123524'],galaxy:['#312e81','#7c3aed','#22d3ee','#100a2e','#21184d'],candy:['#be185d','#db2777','#fbbf24','#2e0a24','#421338']};
+function setPbTheme(name){if(!PB_THEMES[name])name='ocean';var t=PB_THEMES[name],root=document.documentElement.style;root.setProperty('--pb-theme-a',t[0]);root.setProperty('--pb-theme-b',t[1]);root.setProperty('--pb-theme-c',t[2]);root.setProperty('--pb-theme-bg',t[3]);root.setProperty('--pb-theme-card',t[4]);document.body.dataset.theme=name;try{localStorage.setItem('primi-puzzle-theme',name)}catch(e){}document.querySelectorAll('.pb-theme').forEach(function(b){b.classList.toggle('active',b.dataset.theme===name)})}
+document.querySelectorAll('.pb-theme').forEach(function(b){b.onclick=function(){setPbTheme(b.dataset.theme);pbSound('hint')}});
+try{setPbTheme(localStorage.getItem('primi-puzzle-theme')||'ocean')}catch(e){setPbTheme('ocean')}
+
 fetch('/api/puzzle-books/'+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(out){
 if(!out.ok)throw new Error(out.error||'not found');book=out.book;migrateLegacy();
 document.title=book.title+' | Primi Math';

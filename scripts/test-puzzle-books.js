@@ -38,7 +38,7 @@ function staticChecks() {
   assert(shop.includes('Zero Spoilers:</strong> Built-in hints let kids solve tough problems themselves.'), 'story puzzle spoilers bullet');
   assert(shop.indexOf('Why Story Puzzles Work for Contest Prep') < shop.indexOf('id="puzzle-grid"'), 'story puzzle prep section above book grid');
   assert(read('public/styles.css').includes('.puzzle-why-list'), 'story puzzle prep styles');
-  assert(shop.includes('20261221-herofix1'), 'cache bust');
+  assert(shop.includes('20261221-banner1'), 'cache bust');
   const gradeCopyFiles = [
     'public/app.js', 'public/shop.html', 'public/faq.html', 'public/portal.html',
     'public/puzzle-book.html', 'data/shop-products.json', 'data/puzzle-books.json',
