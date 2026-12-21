@@ -2224,6 +2224,13 @@ async function updateSessionAnswers(sessionId, answersJson) {
 async function updateSessionAnswersAndFlags(sessionId, answersJson, flagsJson) {
   await run('UPDATE test_sessions SET answers_json = ?, flags_json = ? WHERE id = ?', [answersJson, flagsJson, sessionId]);
 }
+// Capacity fix: one UPDATE for the whole contest autosave payload.
+async function updateSessionAutosave(sessionId, answersJson, flagsJson, answerTimesJson, problemTimingJson) {
+  await run(
+    'UPDATE test_sessions SET answers_json = ?, flags_json = ?, answer_times_json = ?, problem_timing_json = ? WHERE id = ?',
+    [answersJson, flagsJson, answerTimesJson, problemTimingJson, sessionId]
+  );
+}
 async function submitSession(sessionId, answersJson, score, elapsedSeconds, detail) {
   const d = detail || {};
   await run(
@@ -2953,6 +2960,12 @@ async function updateMockSessionAnswers(sessionId, answersJson) {
 // Combined writer for mock answers + flags (see updateSessionAnswersAndFlags).
 async function updateMockSessionAnswersAndFlags(sessionId, answersJson, flagsJson) {
   await run('UPDATE mock_sessions SET answers_json = ?, flags_json = ? WHERE id = ?', [answersJson, flagsJson, sessionId]);
+}
+async function updateMockSessionAutosave(sessionId, answersJson, flagsJson, answerTimesJson, problemTimingJson) {
+  await run(
+    'UPDATE mock_sessions SET answers_json = ?, flags_json = ?, answer_times_json = ?, problem_timing_json = ? WHERE id = ?',
+    [answersJson, flagsJson, answerTimesJson, problemTimingJson, sessionId]
+  );
 }
 async function submitMockSession(sessionId, answersJson, score, elapsedSeconds, detail) {
   const d = detail || {};
@@ -4265,6 +4278,7 @@ module.exports = {
   createMockSession,
   updateMockSessionAnswers,
   updateMockSessionAnswersAndFlags,
+  updateMockSessionAutosave,
   submitMockSession,
   getMockAttempts,
   saveScratch,
@@ -4289,6 +4303,7 @@ module.exports = {
   createTestSession,
   updateSessionAnswers,
   updateSessionAnswersAndFlags,
+  updateSessionAutosave,
   submitSession,
   recomputeSessionDisqualification,
   getCheatFlags,

@@ -10,6 +10,8 @@ function expiryOf(sess) {
 
 function createSessionStore(session, db, options = {}) {
   const getTimeoutMs = Number(options.getTimeoutMs) > 0 ? Number(options.getTimeoutMs) : 8000;
+  const touchThrottleMs = Number(options.touchThrottleMs) > 0 ? Number(options.touchThrottleMs) : 5 * 60 * 1000;
+  const lastTouchBySid = new Map();
   class LibsqlSessionStore extends session.Store {
     get(sid, cb) {
       // Never treat a slow session DB as a missing session. Doing so
@@ -41,6 +43,10 @@ function createSessionStore(session, db, options = {}) {
       );
     }
     touch(sid, sess, cb) {
+      const now = Date.now();
+      if (now - (lastTouchBySid.get(sid) || 0) < touchThrottleMs) return cb(null);
+      lastTouchBySid.set(sid, now);
+      if (lastTouchBySid.size > 50000) lastTouchBySid.clear();
       let done = false;
       const finish = () => { if (!done) { done = true; cb(null); } };
       const timer = setTimeout(finish, 1500);
@@ -51,6 +57,7 @@ function createSessionStore(session, db, options = {}) {
       );
     }
     destroy(sid, cb) {
+      lastTouchBySid.delete(sid);
       db.destroySession(sid).then(() => cb(null), cb);
     }
   }
