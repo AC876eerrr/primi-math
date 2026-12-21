@@ -91,6 +91,38 @@ body{background:radial-gradient(900px 500px at 15% -10%,color-mix(in srgb,var(--
 @media(prefers-reduced-motion:reduce){.confetti{display:none}*{animation:none!important;transition:none!important}}
 
 @media(max-width:640px){.dp-map{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.dp-node{padding:10px 2px;border-radius:17px}.dp-node .num{font-size:20px}.dp-node .diff{font-size:8.5px;letter-spacing:.02em}.dp-node .stars{font-size:11px;letter-spacing:0}.dp-card{padding:19px}.dp-hero{padding:24px 18px}}
+
+/* readability pass: high contrast, larger bold phone text, tap diagram to zoom */
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#f8fafc;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.dp-top{font-size:17px}.dp-top a{color:#7dd3fc}
+.dp-kicker{font-size:16px;opacity:1}
+.dp-sub{font-size:20px;font-weight:800}
+.dp-stat{font-size:17px;font-weight:950;background:rgba(0,0,0,.45);color:#fff;border:2px solid rgba(255,255,255,.65)}
+.dp-theme{font-size:17px;font-weight:950;padding:12px 18px;background:#f8fafc;color:#111827;border:3px solid #111827}
+.dp-theme.active{outline:4px solid #facc15;background:#fef9c3}
+.dp-chapter{font-size:26px;font-weight:950;color:#fff}
+.dp-node{background:#f8fafc;color:#111827;border-color:#111827}
+.dp-node .num{font-size:30px}.dp-node .diff{font-size:14px;opacity:1;font-weight:950}
+.dp-node .stars{font-size:17px;color:#b45309}
+.dp-node.locked{opacity:.78}
+.dp-card{background:#16233a;color:#f8fafc;border-color:#7dd3fc}
+.dp-badge{font-size:17px;font-weight:950;background:#fef9c3;color:#111827}
+.dp-diagram{overflow:auto;-webkit-overflow-scrolling:touch}
+.dp-diagram img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0 auto;cursor:zoom-in}
+.dp-diagram.zoomed img{width:220%;max-width:none;cursor:zoom-out}
+.dp-diagram figcaption,.dp-zoom-hint{color:#111827;font-weight:900;font-size:15px;margin-top:8px}
+.dp-hint,.dp-solution{font-size:19px;font-weight:700;background:#f8fafc;color:#111827}
+.dp-feedback.good{color:#4ade80}
+@media(max-width:640px){
+ .dp-wrap{padding:14px 10px 70px}.dp-card{padding:18px 14px}
+ .dp-map{gap:7px}.dp-node{padding:12px 1px}
+ .dp-node .num{font-size:25px}.dp-node .diff{font-size:11.5px;letter-spacing:0}
+ .dp-node .stars{font-size:14px}
+ .dp-stat{font-size:16px;padding:10px 13px}
+ .dp-theme{font-size:16px;padding:11px 15px}
+ .dp-q{font-size:23px}
+}
 </style></head>
 <body><main class="dp-wrap">
 <div class="dp-top"><span><a href="/shop.html#drill-packs">← Drill Packs shop</a> · <a href="/portal.html">Portal</a></span><span>Interactive on site · No download</span></div>
@@ -133,7 +165,7 @@ function renderStats(){var solved=Object.keys(progress).filter(function(k){retur
 function renderMap(){var html='';for(var start=0;start<pack.problems.length;start+=10){html+='<h2 class="dp-chapter">Quest '+(start/10+1)+' · Problems '+(start+1)+' to '+Math.min(start+10,pack.problems.length)+'</h2><div class="dp-map">';pack.problems.slice(start,start+10).forEach(function(p,idx){html+='<button style="animation-delay:'+(idx*45)+'ms" type="button" class="dp-node '+((progress[p.n]||{}).solved?'done ':'')+(p.locked?'locked ':'')+(p.n===current?'current':'')+'" data-n="'+p.n+'"><span class="num">'+(p.locked?'🔒':p.n)+'</span><span class="diff">'+esc(p.difficulty)+'</span><span class="stars">'+starsText(p)+'</span></button>'});html+='</div>'}document.getElementById('map').innerHTML=html;document.querySelectorAll('.dp-node').forEach(function(b){b.onclick=function(){openProblem(Number(b.dataset.n))}});renderStats()}
 function openProblem(n){current=n;tries=0;hintUsed=false;solutionUsed=false;checking=false;solvedCurrent=!!(progress[n]||{}).solved;var p=pack.problems.find(function(x){return x.n===n});var card=document.getElementById('card');
 if(p.locked){card.innerHTML='<span class="dp-badge">Locked</span><h2>Problem '+n+' is in the full pack</h2><p>'+(pack.freeSignup?'Claim the free sampler with signup to play all 40 problems.':'Buy this drill pack to play all 50 problems interactively on this site. No download.')+'</p><div class="dp-actions"><a class="dp-btn" href="/shop.html#drill-packs">Go to Drill Packs shop</a><button class="dp-btn ghost" id="try1">Try Problem 1 free</button></div>';document.getElementById('try1').onclick=function(){openProblem(1)};renderMap();return}
-var lockedStars=solvedCurrent?((progress[n]||{}).stars||0):0;card.innerHTML='<span class="dp-badge">Problem '+n+' · '+esc(p.difficulty)+' · '+(solvedCurrent?('Solved · '+lockedStars+' stars locked'):('up to '+maxStars(p)+' stars'))+'</span><div class="dp-q">'+math(p.prompt)+'</div>'+(p.diagramUrl?'<div class="dp-diagram"><img alt="Diagram for problem '+n+'" src="'+esc(p.diagramUrl)+'"></div>':'')+'<div class="dp-answer"><input id="answer" inputmode="text" autocomplete="off" aria-label="Your answer" placeholder="'+(solvedCurrent?'Already solved':'Your answer')+'"'+(solvedCurrent?' disabled':'')+'><button class="dp-btn'+(solvedCurrent?' solved-btn':'')+'" id="check"'+(solvedCurrent?' disabled':'')+'>'+(solvedCurrent?'Solved ✓':'Check')+'</button></div><div class="dp-feedback'+(solvedCurrent?' good':'')+'" id="feedback" aria-live="polite">'+(solvedCurrent?('Already solved. Your '+lockedStars+' stars are locked forever. Review the solution only.'):'')+'</div><div id="extra"></div><div class="dp-actions"><button class="dp-btn ghost" id="hint"'+(solvedCurrent?' disabled':'')+'>Hint</button><button class="dp-btn ghost" id="reveal">'+(solvedCurrent?'Review solution':'Show solution')+'</button><button class="dp-btn ghost" id="next">Next problem →</button></div>';
+var lockedStars=solvedCurrent?((progress[n]||{}).stars||0):0;card.innerHTML='<span class="dp-badge">Problem '+n+' · '+esc(p.difficulty)+' · '+(solvedCurrent?('Solved · '+lockedStars+' stars locked'):('up to '+maxStars(p)+' stars'))+'</span><div class="dp-q">'+math(p.prompt)+'</div>'+(p.diagramUrl?'<div class="dp-diagram"><img alt="Diagram for problem '+n+'" src="'+esc(p.diagramUrl)+'"><div class="dp-zoom-hint">Tap diagram to zoom</div></div>':'')+'<div class="dp-answer"><input id="answer" inputmode="text" autocomplete="off" aria-label="Your answer" placeholder="'+(solvedCurrent?'Already solved':'Your answer')+'"'+(solvedCurrent?' disabled':'')+'><button class="dp-btn'+(solvedCurrent?' solved-btn':'')+'" id="check"'+(solvedCurrent?' disabled':'')+'>'+(solvedCurrent?'Solved ✓':'Check')+'</button></div><div class="dp-feedback'+(solvedCurrent?' good':'')+'" id="feedback" aria-live="polite">'+(solvedCurrent?('Already solved. Your '+lockedStars+' stars are locked forever. Review the solution only.'):'')+'</div><div id="extra"></div><div class="dp-actions"><button class="dp-btn ghost" id="hint"'+(solvedCurrent?' disabled':'')+'>Hint</button><button class="dp-btn ghost" id="reveal">'+(solvedCurrent?'Review solution':'Show solution')+'</button><button class="dp-btn ghost" id="next">Next problem →</button></div>';
 document.getElementById('check').onclick=check;document.getElementById('answer').addEventListener('keydown',function(e){if(e.key==='Enter')check()});
 
 document.getElementById('hint').onclick=function(){if(solvedCurrent)return;hintUsed=true;jingle('hint');document.getElementById('extra').innerHTML='<div class="dp-hint"><strong>Hint.</strong> '+math(p.hint)+'</div>';pop(520)};
@@ -147,4 +179,4 @@ else{checking=false;combo=0;setCheckState('ready');input.classList.remove('corre
 async function reveal(){if(checking)return;var alreadySolved=!!(progress[current]||{}).solved;if(!alreadySolved){solutionUsed=true;combo=0}jingle('hint');try{var d=await post('/api/drill-packs/'+encodeURIComponent(id)+'/reveal',{n:current});document.getElementById('extra').innerHTML='<div class="dp-solution"><strong>Answer: '+math(d.answerText)+'</strong><br>'+math(d.solution)+'</div>';if(alreadySolved){document.getElementById('feedback').textContent='Review only. Your '+((progress[current]||{}).stars||0)+' stars stay locked.'}else{solvedCurrent=true;progress[current]={solved:true,stars:1};save();setCheckState('solved');var hintBtn=document.getElementById('hint');if(hintBtn)hintBtn.disabled=true;var revBtn=document.getElementById('reveal');if(revBtn)revBtn.textContent='Review solution';document.getElementById('card').classList.add('solved-card');document.getElementById('feedback').textContent='Solution shown. This problem is solved for 1 star, locked forever.';renderMap()}}catch(e){document.getElementById('feedback').textContent=e.message}}
 fetch('/api/drill-packs/'+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(d){if(!d.ok)throw new Error(d.error||'Drill pack not found.');pack=d.pack;document.getElementById('title').textContent=pack.title;document.getElementById('kicker').textContent=(pack.owned?'Owned · ':'Try Problem 1 free · ')+pack.level+' interactive drill';document.getElementById('subtitle').textContent=pack.problems.length+' problems. Easy to hard. Hints, stars, confetti, and worked solutions.'+(pack.owned?' Interactive on site only. No download.':'');var first=pack.problems.find(function(p){return !p.locked&&!(progress[p.n]||{}).solved})||pack.problems[0];openProblem(first.n)}).catch(function(e){document.getElementById('card').innerHTML='<h2>Could not load this drill pack</h2><p>'+esc(e.message)+'</p><a class="dp-btn" href="/shop.html#drill-packs">Back to shop</a>'});
 })();
-</script></body></html>
+</script><script>document.addEventListener('click',function(e){var img=e.target.closest('.dp-diagram img');if(!img)return;img.parentElement.classList.toggle('zoomed')});</script></body></html>

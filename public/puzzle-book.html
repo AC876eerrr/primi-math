@@ -81,6 +81,47 @@
 
 @media(max-width:640px){.pb-map{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.pb-node{min-height:142px;padding:10px 3px;border-radius:17px}.pb-node .num{font-size:20px}.pb-node .title{font-size:11px}.pb-node .diff{font-size:8.5px}.pb-node .stars{font-size:11px;letter-spacing:0}}
 @media(max-width:640px){.pb-wrap:before{display:none}.pb-hero{padding:24px 18px}.pb-primes{font-size:19px;letter-spacing:.2em;padding-right:62px;white-space:nowrap}.pb-hero h1{font-size:31px;overflow-wrap:break-word}.pb-sound{right:12px;top:12px}}
+
+/* readability pass: high contrast, larger bold phone text, tap diagram to zoom */
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#f8fafc;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.pb-wrap>p{font-size:17px;font-weight:800}.pb-wrap>p a{color:#7dd3fc}
+#kicker{font-size:17px;font-weight:900}
+#subtitle{font-size:19px;font-weight:800}
+.pb-stat{font-size:17px;font-weight:950;background:rgba(0,0,0,.45);color:#fff;border:2px solid rgba(255,255,255,.65)}
+.pb-chapter{font-size:26px;font-weight:950;color:#fff}
+.pb-node{background:#f8fafc;color:#111827;border-color:#111827}
+.pb-node .num{font-size:30px}
+.pb-node .title{font-size:16px;font-weight:950;line-height:1.25;color:#111827}
+.pb-node .diff{font-size:14px;opacity:1;font-weight:950;color:#1e3a5f}
+.pb-node .stars{font-size:17px;color:#b45309}
+.pb-node.locked{opacity:.78}
+.pb-card{background:#16233a;color:#f8fafc;border-color:#7dd3fc}
+.pb-card h2{color:#fff}
+.pb-difficulty{font-size:17px;font-weight:950;background:#fef9c3;color:#111827}
+.pb-guide-card{background:#f8fafc;color:#111827;border:3px solid #111827}
+.pb-guide-card.goal{background:#fef9c3;border-color:#b45309}
+.pb-guide-card.moves{background:#e0f2fe;border-color:#0369a1}
+.pb-guide-card.win{background:#dcfce7;border-color:#15803d}
+.pb-guide-label{font-size:19px;font-weight:1000;color:#111827}
+.pb-guide-note{opacity:1;font-weight:900;color:#111827;font-size:17px}
+.pb-short-lines{font-size:19px;font-weight:700;color:#111827}
+.pb-rule-card{background:#fff;color:#111827;border-color:#334155}
+.pb-example,.pb-mission,.pb-solution{background:#f8fafc;color:#111827;font-size:18px;font-weight:700}
+.pb-diagram{margin:14px 0;padding:10px;width:100%;overflow:auto;-webkit-overflow-scrolling:touch}
+.pb-diagram img{width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain;cursor:zoom-in}
+.pb-diagram.zoomed img{width:220%;max-width:none;cursor:zoom-out}
+.pb-zoom-hint{color:#111827;font-weight:900;font-size:15px;margin-top:8px}
+.pb-q{font-size:22px;font-weight:900;color:#111827}
+@media(max-width:640px){
+ .pb-wrap{padding:14px 10px 70px}.pb-card{padding:18px 14px}
+ .pb-map{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .pb-node{min-height:150px;padding:12px 4px}
+ .pb-node .num{font-size:27px}.pb-node .title{font-size:14.5px}
+ .pb-node .diff{font-size:12px}.pb-node .stars{font-size:15px}
+ .pb-stat{font-size:16px;padding:10px 13px}
+ .pb-short-lines{font-size:18px}
+}
 </style></head>
 <body>
 <main class="pb-wrap">
@@ -175,7 +216,7 @@ if(!book.owned&&n>1){card.innerHTML='<h2>🔒 Puzzle '+n+': '+esc(p.title)+'</h2
 document.getElementById('try1').onclick=function(){openPuzzle(1)};card.scrollIntoView({behavior:'smooth'});return}
 card.innerHTML='<p>Puzzle '+n+' of 20'+(!book.owned?' · free preview':'')+'</p><h2>'+esc(p.title)+'</h2><p><span class="pb-difficulty">'+esc(p.difficulty)+' · up to '+maxStars(p)+' stars</span>'+(earnedStars(n)?' <strong>Solved: '+starRow(n)+' ('+earnedStars(n)+' of '+maxStars(p)+' stars locked)</strong>':'')+'</p><p>'+esc(p.story)+'</p>'
 +guideHtml(p)
-+(p.diagramUrl?'<h3>Diagram</h3><figure class="pb-diagram"><img src="'+esc(p.diagramUrl)+'" alt="'+esc(p.diagramAlt||('Original diagram for '+p.title))+'" loading="lazy"></figure>':'')
++(p.diagramUrl?'<h3>Diagram</h3><figure class="pb-diagram"><img src="'+esc(p.diagramUrl)+'" alt="'+esc(p.diagramAlt||('Original diagram for '+p.title))+'" loading="lazy"><figcaption class="pb-zoom-hint">Tap diagram to zoom</figcaption></figure>':'')
 +(p.example?'<div class="pb-example"><strong>Example:</strong> '+esc(p.example)+'</div>':'')
 +winHtml(p)
 +'<div class="pb-answer"><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer" placeholder="'+(solvedCurrent?'Already solved':'Your answer')+'"'+(solvedCurrent?' disabled':'')+'>'
@@ -215,4 +256,4 @@ document.getElementById('subtitle').textContent=book.owned?'Pick a stop on the s
 var first=book.puzzles.find(function(p){return !progress[p.n]});openPuzzle(book.owned&&first?first.n:1);
 }).catch(function(){document.getElementById('card').innerHTML='<h2>Book not found</h2><p><a href="/shop.html#puzzle-books">Back to Puzzle Books</a></p>'});
 })();
-</script></body></html>
+</script><script>document.addEventListener('click',function(e){var img=e.target.closest('.pb-diagram img');if(!img)return;img.parentElement.classList.toggle('zoomed')});</script></body></html>
