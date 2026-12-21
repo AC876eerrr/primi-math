@@ -44,7 +44,7 @@ assert(!reader.includes('star upgrade'), 'no star upgrade after solving');
 assert(!reader.includes('Math.max(earned,previous.stars'), 'first-correct stars never upgrade');
 assert(reader.includes("progress[current]={solved:true,stars:1}"), 'showing solution locks problem at 1 star');
 // Aesthetic upgrade guard.
-for (const needle of ['dp-orbs', 'sound-toggle', 'starBurst', 'dp-star-burst', 'hot', 'pulse-next', 'confetti', 'jingle']) {
+for (const needle of ['dp-orbs', 'sound-toggle', 'dp-sound', 'starBurst', 'dp-star-burst', 'hot', 'pulse-next', 'confetti', 'jingle']) {
   assert(reader.includes(needle), 'reader aesthetic missing ' + needle);
 }
 // Quest map: exactly 5 per row aligned at every width.
@@ -78,4 +78,7 @@ for (const needle of ['applyBanner(id)','dp-symbol','dp-seal','bannerLocked','dp
 assert(success.includes('success-drill-banner') && success.includes('drill-play-btn'), 'shop-success banner missing');
 const puzzle = read('public/puzzle-book.html');
 assert(puzzle.includes('pb-reward-pop') && puzzle.includes('Brilliant!'), 'puzzle fun reward missing');
+for (const needle of ['--theme-bg','--theme-card','primi-drill-theme','primi-puzzle-theme','pb-theme-row','--pb-theme-bg']) assert(reader.includes(needle)||puzzle.includes(needle),'theme visible/persist missing '+needle);
 console.log('test-interactive-drills: all checks passed');
+
+assert(!reader.includes('class="dp-theme" id="sound-toggle"'), 'sound toggle must not be a theme choice');
