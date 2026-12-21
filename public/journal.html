@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<script src="/theme-init.js?v=20261221-nopdf"></script>
+<script src="/theme-init.js?v=20261221-banner1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Primi Math Journal</title>
@@ -24,7 +24,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261221-nopdf">
+<link rel="stylesheet" href="/styles.css?v=20261221-banner1">
+<style>
+.journal-filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.journal-filter{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.journal-filter[aria-pressed="true"]{background:var(--lime);color:var(--btn-ink);border-color:var(--lime)}
+.journal-cat{margin:30px 0 14px}
+.journal-status{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700}
+.journal-status.now{background:var(--lime);color:var(--btn-ink);border-color:var(--lime)}
+[hidden]{display:none!important}
+</style>
 </head>
 <body data-page="journal">
 
@@ -67,36 +76,187 @@
       <div class="wrap" style="max-width:680px">
         <h1>Primi Math Journal</h1>
         <p class="sec-sub">Short reads for parents and students about competition math, written by Anderson, founder of Primi Math.</p>
-        <article class="journal-card">
+        <!-- JOURNAL-LIST-START -->
+        <div class="journal-filters" role="group" aria-label="Filter articles by category">
+          <button type="button" class="journal-filter" data-category="All" aria-pressed="true">All</button>
+          <button type="button" class="journal-filter" data-category="Getting Started" aria-pressed="false">Getting Started</button>
+          <button type="button" class="journal-filter" data-category="For Parents" aria-pressed="false">For Parents</button>
+          <button type="button" class="journal-filter" data-category="Problem-Solving Skills" aria-pressed="false">Problem-Solving Skills</button>
+          <button type="button" class="journal-filter" data-category="Contest Strategy" aria-pressed="false">Contest Strategy</button>
+          <button type="button" class="journal-filter" data-category="Math Ideas to Explore" aria-pressed="false">Math Ideas to Explore</button>
+        </div>
+        <section class="journal-section" data-category="Getting Started">
+          <h2 class="journal-cat">Getting Started</h2>
+        <article class="journal-card" data-category="Getting Started">
+          <p class="eyebrow">Getting Started</p>
           <h2><a href="/journal/school-vs-competition-math.html">School Math vs. Competition Math: Why Your Straight-A Student Might Struggle at First</a></h2>
           <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 5 minutes</p>
           <p>Why a straight A student can freeze on a first contest, and how the puzzle mindset differs from school recipes.</p>
         </article>
-        <article class="journal-card">
-          <h2><a href="/journal/parents-support-competition-math.html">How Parents Can Support Kids in Competition Math (Without Giving Away the Answer)</a></h2>
-          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
-          <p>Practical ways parents can coach without giving away the answer, using questions and patience instead of hints.</p>
-        </article>
-        <article class="journal-card">
-          <h2><a href="/journal/i-dont-get-it-curiosity.html">How to Turn "I Don't Get It" Into Curiosity at Home</a></h2>
-          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
-          <p>How to turn a stuck moment into curiosity with the word yet, smaller numbers, and mistakes treated as clues.</p>
-        </article>
-        <article class="journal-card">
+        <article class="journal-card" data-category="Getting Started">
+          <p class="eyebrow">Getting Started</p>
           <h2><a href="/journal/ready-first-competition.html">When Is a Student Ready for Their First Math Competition?</a></h2>
           <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 3 minutes</p>
           <p>Four signs a student is ready for a first contest, plus a look at what an entry level problem really asks.</p>
         </article>
-        <article class="journal-card">
-          <h2><a href="/journal/test-day-time-nerves.html">What to Expect on Test Day: Managing Time and Nerves in a Timed Contest</a></h2>
+        <article class="journal-card" data-category="Getting Started">
+          <p class="eyebrow">Getting Started</p>
+          <h2><a href="/journal/choosing-your-division.html">Division 1 or Division 2: How to Choose Your Primi Math Division</a></h2>
           <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
-          <p>A simple game plan for timed test day, from the two pass rule to reading the last sentence twice.</p>
+          <p>Grades, difficulty, and the honest test for picking the division where you will learn the most.</p>
         </article>
-        <article class="journal-card">
+        <article class="journal-card" data-category="Getting Started">
+          <p class="eyebrow">Getting Started</p>
+          <h2><a href="/journal/your-second-contest.html">Your Second Contest: What to Do Differently This Time</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
+          <p>You know the format now. Here is how returning students level up.</p>
+        </article>
+        </section>
+        <section class="journal-section" data-category="For Parents">
+          <h2 class="journal-cat">For Parents</h2>
+        <article class="journal-card" data-category="For Parents">
+          <p class="eyebrow">For Parents</p>
+          <h2><a href="/journal/parents-support-competition-math.html">How Parents Can Support Kids in Competition Math (Without Giving Away the Answer)</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
+          <p>Practical ways parents can coach without giving away the answer, using questions and patience instead of hints.</p>
+        </article>
+        <article class="journal-card" data-category="For Parents">
+          <p class="eyebrow">For Parents</p>
+          <h2><a href="/journal/i-dont-get-it-curiosity.html">How to Turn &quot;I Don't Get It&quot; Into Curiosity at Home</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
+          <p>How to turn a stuck moment into curiosity with the word yet, smaller numbers, and mistakes treated as clues.</p>
+        </article>
+        <article class="journal-card" data-category="For Parents">
+          <p class="eyebrow">For Parents</p>
+          <h2><a href="/journal/praise-the-process.html">Praise the Process: What to Say After a Hard Contest</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
+          <p>The words parents choose after a score shape whether kids keep competing.</p>
+        </article>
+        <article class="journal-card" data-category="For Parents">
+          <p class="eyebrow">For Parents</p>
+          <h2><a href="/journal/stop-comparing-scores.html">Helping Kids Stop Comparing Scores (and Start Comparing to Themselves)</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
+          <p>Why the healthiest competition is against last month's version of yourself.</p>
+        </article>
+        <article class="journal-card" data-category="For Parents">
+          <p class="eyebrow">For Parents</p>
+          <h2><a href="/journal/summer-math-without-burnout.html">Summer Math Without Burnout: Keeping Curiosity Alive</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
+          <p>Light, playful ways to keep skills warm over the summer break.</p>
+        </article>
+        </section>
+        <section class="journal-section" data-category="Problem-Solving Skills">
+          <h2 class="journal-cat">Problem-Solving Skills</h2>
+        <article class="journal-card" data-category="Problem-Solving Skills">
+          <p class="eyebrow">Problem-Solving Skills</p>
           <h2><a href="/journal/get-unstuck.html">3 Ways to Get Unstuck When a Math Problem Looks Impossible</a></h2>
           <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 3 minutes</p>
           <p>Three reliable moves to break a freeze, including testing tiny cases to find the pattern.</p>
         </article>
+        <article class="journal-card" data-category="Problem-Solving Skills">
+          <p class="eyebrow">Problem-Solving Skills</p>
+          <h2><a href="/journal/practice-20-minutes-a-day.html">The 20-Minute Rule: How Short Daily Practice Beats Weekend Marathons</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
+          <p>A simple daily routine that builds contest skill faster than one long cram session.</p>
+        </article>
+        <article class="journal-card" data-category="Problem-Solving Skills">
+          <p class="eyebrow">Problem-Solving Skills</p>
+          <h2><a href="/journal/after-the-contest-review.html">After the Contest: How to Review Your Mistakes and Actually Improve</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
+          <p>The hour after a contest is where the real learning happens. Here is how to use it.</p>
+        </article>
+        <article class="journal-card" data-category="Problem-Solving Skills">
+          <p class="eyebrow">Problem-Solving Skills</p>
+          <h2><a href="/journal/draw-the-geometry.html">Geometry Problems: Draw It Big, Label Everything</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
+          <p>Why a large, labeled diagram solves half of geometry before you compute anything.</p>
+        </article>
+        <article class="journal-card" data-category="Problem-Solving Skills">
+          <p class="eyebrow">Problem-Solving Skills</p>
+          <h2><a href="/journal/patterns-and-sequences.html">Patterns and Sequences: Small Cases, Big Answers</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
+          <p>How listing the first few terms cracks problems about the hundredth term.</p>
+        </article>
+        </section>
+        <section class="journal-section" data-category="Contest Strategy">
+          <h2 class="journal-cat">Contest Strategy</h2>
+        <article class="journal-card" data-category="Contest Strategy">
+          <p class="eyebrow">Contest Strategy</p>
+          <h2><a href="/journal/test-day-time-nerves.html">What to Expect on Test Day: Managing Time and Nerves in a Timed Contest</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
+          <p>A simple game plan for timed test day, from the two pass rule to reading the last sentence twice.</p>
+        </article>
+        <article class="journal-card" data-category="Contest Strategy">
+          <p class="eyebrow">Contest Strategy</p>
+          <h2><a href="/journal/read-the-problem-twice.html">Read It Twice: The Easiest Points in Any Math Contest</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 3 minutes</p>
+          <p>Most lost points are not hard math. They are misread questions. Here is the fix.</p>
+        </article>
+        <article class="journal-card" data-category="Contest Strategy">
+          <p class="eyebrow">Contest Strategy</p>
+          <h2><a href="/journal/week-before-the-contest.html">The Week Before the Contest: What to Do (and What to Skip)</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
+          <p>Light practice, good sleep, and a calm plan for the seven days before contest day.</p>
+        </article>
+        <article class="journal-card" data-category="Contest Strategy">
+          <p class="eyebrow">Contest Strategy</p>
+          <h2><a href="/journal/contest-morning-checklist.html">Contest Day Checklist: Your Calm Start to 30 Minutes</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 3 minutes</p>
+          <p>What to have ready, when to start, and how the first two minutes should go.</p>
+        </article>
+        <article class="journal-card" data-category="Contest Strategy">
+          <p class="eyebrow">Contest Strategy</p>
+          <h2><a href="/journal/when-to-guess.html">When Should You Guess? The Math Behind Blank vs. Wrong</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
+          <p>Primi Math scoring rewards smart guessing. Here is exactly when a guess pays.</p>
+        </article>
+        <article class="journal-card" data-category="Contest Strategy">
+          <p class="eyebrow">Contest Strategy</p>
+          <h2><a href="/journal/speed-vs-accuracy.html">Speed vs. Accuracy: Finding Your Contest Pace</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
+          <p>Fast and sloppy loses to steady and careful. Here is how to pace 30 minutes.</p>
+        </article>
+        <article class="journal-card" data-category="Contest Strategy">
+          <p class="eyebrow">Contest Strategy</p>
+          <h2><a href="/journal/scratch-paper-that-works.html">Scratch Paper That Works for You</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 3 minutes</p>
+          <p>Organized scratch paper prevents errors and makes checking fast.</p>
+        </article>
+        </section>
+        <section class="journal-section" data-category="Math Ideas to Explore">
+          <h2 class="journal-cat">Math Ideas to Explore</h2>
+        <article class="journal-card" data-category="Math Ideas to Explore">
+          <p class="eyebrow">Math Ideas to Explore</p>
+          <h2><a href="/journal/primes-factors-remainders.html">Primes, Factors, and Remainders: Your Number Theory Starter Kit</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 5 minutes</p>
+          <p>Three ideas that unlock a huge share of contest problems, with examples you can try.</p>
+        </article>
+        <article class="journal-card" data-category="Math Ideas to Explore">
+          <p class="eyebrow">Math Ideas to Explore</p>
+          <h2><a href="/journal/counting-without-double-counting.html">Counting Without Double-Counting: The Heart of Combinatorics</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 5 minutes</p>
+          <p>Multiply choices, organize cases, and count handshakes like a contest student.</p>
+        </article>
+        <article class="journal-card" data-category="Math Ideas to Explore">
+          <p class="eyebrow">Math Ideas to Explore</p>
+          <h2><a href="/journal/algebra-let-x-work.html">Let x Do the Work: A Friendly First Step Into Algebra</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
+          <p>How naming the unknown turns word problems into simple equations.</p>
+        </article>
+        <article class="journal-card" data-category="Math Ideas to Explore">
+          <p class="eyebrow">Math Ideas to Explore</p>
+          <h2><a href="/journal/fractions-percents-ratios.html">Fractions, Percents, and Ratios Without the Fear</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 5 minutes</p>
+          <p>One idea in three costumes, and how to move between them quickly.</p>
+        </article>
+        <article class="journal-card" data-category="Math Ideas to Explore">
+          <p class="eyebrow">Math Ideas to Explore</p>
+          <h2><a href="/journal/probability-equally-likely.html">Probability Starts With Equally Likely Outcomes</a></h2>
+          <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 5 minutes</p>
+          <p>Count the good outcomes, count all outcomes, and divide. That is the core idea.</p>
+        </article>
+        </section>
+        <!-- JOURNAL-LIST-END -->
       </div>
     </section>
 </main>
@@ -110,6 +270,17 @@
     <p class="foot-contact">&copy; 2026 Primi Math LLC. All rights reserved.</p>
   </div>
 </footer>
-<script src="/app.js?v=20261221-nopdf"></script>
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.journal-filter'));
+  var sections=[].slice.call(document.querySelectorAll('.journal-section'));
+  function apply(cat){
+    chips.forEach(function(c){c.setAttribute('aria-pressed', c.dataset.category===cat ? 'true' : 'false');});
+    sections.forEach(function(sec){ sec.hidden = !(cat==='All' || sec.dataset.category===cat); });
+  }
+  chips.forEach(function(c){ c.addEventListener('click', function(){ apply(c.dataset.category); }); });
+})();
+</script>
+<script src="/app.js?v=20261221-banner1"></script>
 </body>
 </html>
