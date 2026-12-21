@@ -55,8 +55,8 @@ assert.strictEqual((portal.match(/class="test-topbar"/g) || []).length, 2, 'cont
 includes(app, "primeTestFullscreen('contest');\n  btn.disabled = true;", 'contest start primes fullscreen from click');
 includes(app, "primeTestFullscreen('contest');\n  try {", 'contest resume primes fullscreen from click');
 includes(app, "primeTestFullscreen('mock');\n  }\n  try {", 'timed mock start primes fullscreen from click');
-includes(app, "activateTestFullscreen('contest');", 'contest activates fullscreen mode');
-includes(app, "activateTestFullscreen('mock', { optional: timingMode === 'untimed' });", 'mock activates fullscreen mode, optional when untimed');
+includes(app, "activateTestFullscreen('contest', { autoResume:", 'contest activates fullscreen mode');
+includes(app, "activateTestFullscreen('mock', { optional: timingMode === 'untimed', autoResume:", 'mock activates fullscreen mode, optional when untimed');
 includes(app, "finishTestFullscreen('contest');", 'contest result shows exit instructions');
 includes(app, "finishTestFullscreen('mock');", 'mock result shows exit instructions');
 
@@ -88,8 +88,8 @@ includes(privacy, 'we log full screen exits, tab switches, window focus loss', '
 includes(portal, 'Exiting full screen during the contest shows a warning and is recorded for organizer review.', 'portal rules mention exit warning');
 
 // Cache bust so phones pick up the new portal code at once.
-includes(portal, '/app.js?v=20261221-drillfix', 'portal app cache bust');
-includes(portal, '/styles.css?v=20261221-drillfix', 'portal styles cache bust');
+includes(portal, '/app.js?v=20261221-herofix1', 'portal app cache bust');
+includes(portal, '/styles.css?v=20261221-herofix1', 'portal styles cache bust');
 
 // Trick of the Week: same full screen focus mode during the timed
 // 90 second set, sticky timer on the right, exit and focus-loss
@@ -107,7 +107,7 @@ includes(portal, '/styles.css?v=20261221-drillfix', 'portal styles cache bust');
   'body.test-focus-mode .trick-lesson',
   '.trick-top{position:sticky;top:max(8px,env(safe-area-inset-top));z-index:90',
   '.trick-timer{order:2;margin-left:auto;text-align:right}',
-  '/app.js?v=20261221-drillfix',
+  '/app.js?v=20261221-herofix1',
 ].forEach((needle) => includes(trick, needle, 'trick fullscreen markup'));
 [
   "const FULLSCREEN_KINDS = ['contest', 'mock', 'trick'];",

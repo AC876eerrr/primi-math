@@ -38,7 +38,7 @@ function staticChecks() {
   assert(shop.includes('Zero Spoilers:</strong> Built-in hints let kids solve tough problems themselves.'), 'story puzzle spoilers bullet');
   assert(shop.indexOf('Why Story Puzzles Work for Contest Prep') < shop.indexOf('id="puzzle-grid"'), 'story puzzle prep section above book grid');
   assert(read('public/styles.css').includes('.puzzle-why-list'), 'story puzzle prep styles');
-  assert(shop.includes('20261221-clean1'), 'cache bust');
+  assert(shop.includes('20261221-herofix1'), 'cache bust');
   const gradeCopyFiles = [
     'public/app.js', 'public/shop.html', 'public/faq.html', 'public/portal.html',
     'public/puzzle-book.html', 'data/shop-products.json', 'data/puzzle-books.json',
@@ -218,6 +218,9 @@ async function main() {
     for (const needle of ['story map', 'Check answer', 'Hint', 'Show solution', 'confetti', 'Prime reward', 'No download', 'Diagram', 'diagramUrl', 'pb-difficulty', 'up to ', 'totalMaxStars', 'earnedStars', 'migrateLegacy']) assert(reader.includes(needle), 'reader ' + needle);
     assert(!reader.includes('Picture clues') && !reader.includes('pb-clues'), 'no text picture-clue substitute');
     assert(read('public/app.js').includes('Try Puzzle 1 free'), 'shop free preview');
+    assert(read('public/app.js').includes('p.owned || isTrilogy ? action'), 'trilogy has no Try Puzzle 1, individual books keep it');
+    assert(reader.includes('.pb-hero>*:not(.pb-sound){position:relative;z-index:1}'), 'hero title above shine');
+    assert(!reader.includes('linear-gradient(115deg,transparent'), 'no transparent-black shine band over hero title');
     assert(read('public/shop.html').includes('No download. Try Puzzle 1 free'), 'shop interactive copy');
     const dl = await fetch('http://127.0.0.1:3252/api/shop/puzzle-carnival/download');
     assert(dl.status === 401 || dl.status === 403, 'guest download blocked');
