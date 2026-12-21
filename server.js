@@ -232,7 +232,7 @@ const SHOP_BUNDLES = [
     includes: ['5 mock tests in your division (1 month access)', '1 drill pack credit, your choice', '250 XP'],
     grants: { mocks: 5, drillCredits: 1, xp: 250 } },
   { id: 'bundle-champion', name: 'Champion Bundle', priceCents: 3499, season: '',
-    includes: ['All 10 mock tests in your division (6 months access)', '2 drill pack credits, your choice', '500 XP', '1 contest score report credit'],
+    includes: ['All 10 mock tests in your division (6 months access)', '2 drill pack credits, your choice', '500 XP', '1 contest score report credit (detailed question by question breakdown). Your regular contest score is always free.'],
     grants: { mockDivisionBundle: 1, drillCredits: 2, xp: 500, reportCredits: 1 } },
   { id: 'bundle-cosmetic', name: 'Cosmetic Bundle', priceCents: 1499, season: '',
     includes: ['500 XP', '1 mystery box', 'Username color', 'Avatar frame'],
