@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261220-trickprivate1">
+<link rel="stylesheet" href="/styles.css?v=20261220-handfix1">
 <style>
 .trick-example{border:1px solid var(--border);border-radius:14px;padding:16px;margin:12px 0;background:var(--panel)}
 .trick-practice{border:2px solid var(--border);border-radius:20px;padding:22px;margin:20px 0;background:var(--panel)}
@@ -182,6 +182,7 @@ body.test-focus-mode #trick-of-the-week{padding-top:18px}
         <div class="sec-body">
           <p class="sec-sub">A new trick every Saturday at 10:00 AM CT, starting Saturday, January 2, 2027. Build math speed and number sense for Primi Math and other timed competitions like AMC. See the <a href="/shop.html#xp-shop">XP Shop</a>.</p>
           <div class="trick-rules" aria-label="Practice rules"><div class="trick-rule">10 problems<small>short answer, one at a time</small></div><div class="trick-rule">90 seconds<small>full screen, stay on this page</small></div><div class="trick-rule">Numerical answers<small>short answer only</small></div><div class="trick-rule">8+ right = 5 XP<small>once per week, Set 1 no sign up</small></div></div>
+          <div class="trick-signup-cta" role="note"><div><strong>Sign up to play Sets 2 to 10.</strong><span>Set 1 is free with no sign up. A free account unlocks every set and lets you earn XP.</span></div><a class="btn trick-signup-btn" href="/register.html">Sign up to play</a></div>
           <div id="trick-content"><p class="muted">Loading this week&rsquo;s trick…</p></div>
         </div>
       </div>
@@ -446,6 +447,6 @@ body.test-focus-mode #trick-of-the-week{padding-top:18px}
   fetch('/api/trick-of-the-week').then(function(r){return r.json();}).then(render).catch(function(){box.innerHTML='<p class="notice red">Could not load the trick. Please refresh.</p>';});
 })();
 </script>
-<script src="/app.js?v=20261220-trickprivate1"></script>
+<script src="/app.js?v=20261220-handfix1"></script>
 </body>
 </html>

@@ -3622,12 +3622,12 @@ function renderMockShop(data) {
     const specialWrap = document.createElement('div');
     specialWrap.className = 'shop-grade';
     specialWrap.dataset.mockGroup = 'special';
-    specialWrap.innerHTML = '<h3>Free with signup</h3><div class="div-grid">'
+    specialWrap.innerHTML = '<h3>Register to get one free Mock Test</h3><div class="div-grid">'
       + [['division-1', 'Division 1, Grades 4 to 6'], ['division-2', 'Division 2, Grades 7 to 8']].map(([div, label]) =>
         '<div class="div-tile mock-card" data-product-id="special-mock-' + div + '" data-mock-card-division="' + div + '"><span class="grade-tag">Free</span><h3>SPECIAL Mock Test: ' + label + '</h3>'
         + '<div class="mock-meta">15 questions · Timed 30 minutes or untimed · Hint, topic label, and detailed score report included · Access never expires</div>'
-        + '<div class="mock-price">$0.00 <span class="muted small">free with signup</span></div>'
-        + '<div class="mock-action">' + (loggedIn ? '<a class="btn small" href="/portal.html">Open in your portal</a>' : '<a class="btn small" href="/register.html">Register free to claim</a>') + '</div></div>').join('')
+        + '<div class="mock-price">$0.00 <span class="muted small">Register to get one free Mock Test</span></div>'
+        + '<div class="mock-action">' + (loggedIn ? '<a class="btn small" href="/portal.html">Open in your portal</a>' : '<a class="btn small" href="/register.html">Register to get one free Mock Test</a>') + '</div></div>').join('')
       + '</div>';
     grid.appendChild(specialWrap);
     // Bundle cards first, one $25 bundle per division (all 10 tests).
@@ -3838,7 +3838,7 @@ function shopCardHtml(p, loggedIn) {
   const isBundle = p.category === 'drill-bundle';
   const subject = p.freeSignup ? ['bundle', 'All 4 subjects', '40'] : isBundle ? ['bundle', 'All 4 subjects', '4'] : p.id.includes('number-theory') ? ['number-theory', 'Number Theory', 'p'] : p.id.includes('counting-probability') ? ['counting-probability', 'Counting and Probability', 'C'] : p.id.includes('geometry') ? ['geometry', 'Geometry', '△'] : ['algebra', 'Algebra', 'x'];
   const levelClass = p.level === 'AMC 10' ? 'drill-level-amc10' : 'drill-level-amc8';
-  return '<article class="div-tile mock-card drill-card drill-' + subject[0] + ' ' + levelClass + (isBundle ? ' drill-bundle-card' : '') + '" data-product-id="' + esc(p.id) + '">'
+  return '<article class="div-tile mock-card drill-card drill-' + subject[0] + ' ' + levelClass + (isBundle ? ' drill-bundle-card' : '') + (p.freeSignup ? ' free-pack-card' : '') + '" data-product-id="' + esc(p.id) + '">' + (p.freeSignup ? '<div class="free-pack-badge">One free pack with signup</div>' : '')
     + '<div class="drill-art" aria-hidden="true"><span class="drill-symbol">' + subject[2] + '</span><span class="drill-level-seal">' + esc(p.level || 'Drill') + (isBundle ? ' bundle' : '') + '</span></div>'
     + '<div class="drill-card-body"><span class="drill-subject">' + subject[1] + '</span><h3>' + esc(p.title) + '</h3>'
     + '<p class="drill-topics">' + esc(p.description || '') + '</p>'
@@ -3861,7 +3861,7 @@ function renderShop(data) {
     const loggedIn = !!(state.portalStudent);
     grid.innerHTML = '';
     const groups = [
-      ['Free with signup', (p) => p.category === 'free-drill'],
+      ['One free pack with signup', (p) => p.category === 'free-drill'],
       [TEST_SITE ? 'AMC 8 level drills for Division 1, grades 4 to 6 · Free on test site' : 'AMC 8 level drills for Division 1, grades 4 to 6 · $4.99 each, or all 4 for $16.99', (p) => (p.category === 'drill' || p.category === 'drill-bundle') && p.level === 'AMC 8'],
       [TEST_SITE ? 'AMC 10 level drills for Division 2, grades 7 to 8 · Free on test site' : 'AMC 10 level drills for Division 2, grades 7 to 8 · $4.99 each, or all 4 for $16.99', (p) => (p.category === 'drill' || p.category === 'drill-bundle') && p.level === 'AMC 10'],
       [TEST_SITE ? 'Posters · Free on test site' : 'Posters · $2.99 each', (p) => p.category === 'poster'],
