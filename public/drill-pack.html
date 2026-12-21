@@ -145,16 +145,30 @@ body{margin:0;background:#0b1220;color:#f8fafc;font-family:system-ui,-apple-syst
 .dp-feedback{font-size:23px}
 .dp-reward-pop{display:inline-block;animation:dpPop .5s cubic-bezier(.2,1.8,.3,1)}
 @media(prefers-reduced-motion:reduce){.dp-symbol{animation:none}}
+.dp-sound{border:2px solid #111827;border-radius:999px;background:#fff;color:#111827;width:42px;height:42px;padding:0;font-size:20px;cursor:pointer;box-shadow:0 3px 0 #111827}.dp-sound:hover{transform:translateY(-1px)}
+
+/* theme choices visibly recolor page, cards, accents, buttons (banner keeps subject colors) */
+body{background:radial-gradient(900px 520px at 12% -10%,color-mix(in srgb,var(--theme-b,#2563eb) 55%,transparent),transparent 62%),radial-gradient(820px 500px at 96% 0,color-mix(in srgb,var(--theme-a,#0f766e) 50%,transparent),transparent 62%),var(--theme-bg,#0b1220);transition:background .35s}
+.dp-chapter{color:var(--theme-c,#a3e635)}
+.dp-node{background:linear-gradient(160deg,#fff,color-mix(in srgb,var(--theme-b,#2563eb) 28%,#fff));border-color:var(--theme-a,#0f766e)}
+.dp-node.current{border-color:var(--theme-c,#a3e635);background:linear-gradient(160deg,#fff,color-mix(in srgb,var(--theme-c,#a3e635) 38%,#fff))}
+.dp-card{background:var(--theme-card,#16233a);border-color:var(--theme-b,#2563eb)}
+.dp-card:before{background:linear-gradient(90deg,var(--theme-a),var(--theme-b),var(--theme-c),var(--dp-gold));background-size:220% 100%}
+.dp-btn{background:linear-gradient(135deg,var(--theme-a),var(--theme-b));color:#fff}
+.dp-btn.ghost{background:#f8fafc;color:#111827}
+.dp-badge{background:color-mix(in srgb,var(--theme-c,#a3e635) 35%,#fff);border-color:var(--theme-a,#0f766e)}
+.dp-theme.active{background:linear-gradient(135deg,var(--theme-a),var(--theme-b));color:#fff;outline-color:var(--theme-c)}
+.dp-map:before{border-color:color-mix(in srgb,var(--theme-c,#a3e635) 65%,transparent)}
+.dp-answer input{border-color:var(--theme-c,#a3e635)}
 </style></head>
 <body><main class="dp-wrap">
-<div class="dp-top"><span><a href="/shop.html#drill-packs">← Drill Packs shop</a> · <a href="/portal.html">Portal</a></span><span>Interactive on site · No download</span></div>
+<div class="dp-top"><span><a href="/shop.html#drill-packs">← Drill Packs shop</a> · <a href="/portal.html">Portal</a></span><span>Interactive on site · No download <button class="dp-sound" id="sound-toggle" type="button" aria-label="Toggle sound" title="Sound on/off">🔊</button></span></div>
 <div class="dp-orbs" id="orbs" aria-hidden="true"></div>
 <section class="dp-hero" id="hero"><div class="dp-shine"></div><div class="dp-banner-row" aria-hidden="true"><span class="dp-symbol" id="dp-symbol">40</span><span class="dp-seal" id="dp-seal">AMC 8 &amp; AMC 10</span></div><div class="dp-kicker" id="kicker">Interactive drill pack</div><h1 id="title">Loading your drill adventure…</h1><p class="dp-sub" id="subtitle"></p>
 <div class="dp-bar"><div class="dp-fill" id="fill"></div></div>
 <div class="dp-stats"><span class="dp-stat" id="stat-solved">0 solved</span><span class="dp-stat" id="stat-stars">☆ 0 stars</span><span class="dp-stat" id="stat-combo">Combo 0</span><span class="dp-stat" id="stat-next">Next: Problem 1</span></div></section>
 <div class="dp-theme-row" aria-label="Drill themes">
 <button class="dp-theme" data-theme="ocean">🌊 Ocean</button><button class="dp-theme" data-theme="sunset">🌅 Sunset</button><button class="dp-theme" data-theme="forest">🌲 Forest</button><button class="dp-theme" data-theme="galaxy">🌌 Galaxy</button><button class="dp-theme" data-theme="candy">🍬 Candy</button>
-<button class="dp-theme" id="sound-toggle" type="button">🔊 Sound on</button>
 </div>
 <div id="map"></div><section class="dp-card" id="card"><p>Loading problem…</p></section>
 </main>
@@ -181,14 +195,14 @@ function applyBanner(packId){var key='sampler';for(var k in BANNERS){if(k!=='sam
  document.documentElement.style.setProperty('--dp-a',b[0]);document.documentElement.style.setProperty('--dp-b',b[1]);
  var hero=document.getElementById('hero');hero.classList.toggle('amc10',b[3]==='AMC 10');hero.classList.toggle('amc8',b[3]!=='AMC 10');hero.classList.toggle('light-ink',!!b[5]);
  document.getElementById('dp-symbol').textContent=b[2];document.getElementById('dp-seal').textContent=b[3];return b}
-var THEMES={ocean:['#0f766e','#2563eb','#a3e635'],sunset:['#be123c','#ea580c','#facc15'],forest:['#14532d','#16a34a','#bef264'],galaxy:['#312e81','#7c3aed','#22d3ee'],candy:['#be185d','#db2777','#fbbf24']};
+var THEMES={ocean:['#0f766e','#2563eb','#a3e635','#071a2e','#102a43'],sunset:['#be123c','#ea580c','#facc15','#2b0f1e','#3b1830'],forest:['#14532d','#16a34a','#bef264','#071f14','#123524'],galaxy:['#312e81','#7c3aed','#22d3ee','#100a2e','#21184d'],candy:['#be185d','#db2777','#fbbf24','#2e0a24','#421338']};
 function tone(freq,delay,dur,type){if(!soundOn)return;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var ctx=pop.ctx||(pop.ctx=new C()),o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+(delay||0);o.frequency.value=freq;o.type=type||'sine';g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+(dur||.2));o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+(dur||.2)+.03)}catch(e){}}
 function jingle(kind){if(kind==='correct'){tone(660,0,.16);tone(880,.11,.16);tone(1174,.22,.28)}else if(kind==='wrong'){tone(220,0,.22,'triangle');tone(174,.14,.3,'triangle')}else if(kind==='hint'){tone(520,0,.15);tone(780,.1,.2)}else if(kind==='next'){tone(587,0,.12);tone(880,.09,.18)}else if(kind==='celebrate'){[523,659,784,1046,1318].forEach(function(f,i){tone(f,i*.11,.3)})}else tone(660,0,.15)}
 
 function starBurst(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var btn=document.getElementById('check');var r=btn?btn.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0};for(var i=0;i<Math.max(6,n*4);i++){var st=document.createElement('div');st.className='dp-star-burst';st.textContent='★';st.style.left=(r.left+r.width/2)+'px';st.style.top=r.top+'px';st.style.color=['#facc15','#a3e635','#38bdf8','#fb7185'][i%4];st.style.setProperty('--dx',(Math.random()*340-170)+'px');st.style.setProperty('--dy',(-60-Math.random()*220)+'px');document.body.appendChild(st);setTimeout(function(el){el.remove()}.bind(null,st),1250)}}
 (function(){var box=document.getElementById('orbs');if(!box)return;var syms=['2','3','5','7','π','★','△','x','+','÷'];for(var i=0;i<20;i++){var el=document.createElement('i');el.textContent=syms[i%syms.length];el.style.left=(Math.random()*96)+'vw';el.style.fontSize=(20+Math.random()*44)+'px';el.style.animationDuration=(16+Math.random()*22)+'s';el.style.animationDelay=(-Math.random()*24)+'s';box.appendChild(el)}})();
-var stBtn=document.getElementById('sound-toggle');function paintSound(){if(stBtn)stBtn.textContent=soundOn?'🔊 Sound on':'🔇 Sound off'}paintSound();if(stBtn)stBtn.onclick=function(){soundOn=!soundOn;try{localStorage.setItem('primi-drill-sound',soundOn?'on':'off')}catch(e){}paintSound();if(soundOn)jingle('next')};
-function setTheme(name){var t=THEMES[name]||THEMES.ocean;if(!bannerLocked){document.documentElement.style.setProperty('--dp-a',t[0]);document.documentElement.style.setProperty('--dp-b',t[1])}document.documentElement.style.setProperty('--dp-c',t[2]);try{localStorage.setItem('primi-drill-theme',name)}catch(e){}document.querySelectorAll('.dp-theme').forEach(function(b){b.classList.toggle('active',b.dataset.theme===name)})}
+var stBtn=document.getElementById('sound-toggle');function paintSound(){if(stBtn)stBtn.textContent=soundOn?'🔊':'🔇';stBtn.setAttribute('aria-label',soundOn?'Sound on. Turn sound off':'Sound off. Turn sound on')}paintSound();if(stBtn)stBtn.onclick=function(){soundOn=!soundOn;try{localStorage.setItem('primi-drill-sound',soundOn?'on':'off')}catch(e){}paintSound();if(soundOn)jingle('next')};
+function setTheme(name){if(!THEMES[name])name='ocean';var t=THEMES[name];var root=document.documentElement.style;root.setProperty('--theme-a',t[0]);root.setProperty('--theme-b',t[1]);root.setProperty('--theme-c',t[2]);root.setProperty('--theme-bg',t[3]);root.setProperty('--theme-card',t[4]);document.body.dataset.theme=name;try{localStorage.setItem('primi-drill-theme',name)}catch(e){}document.querySelectorAll('.dp-theme').forEach(function(b){b.classList.toggle('active',b.dataset.theme===name)})}
 document.querySelectorAll('.dp-theme').forEach(function(b){b.onclick=function(){setTheme(b.dataset.theme);pop(660)}});
 applyBanner(id);try{setTheme(localStorage.getItem('primi-drill-theme')||'ocean')}catch(e){setTheme('ocean')}
 function esc(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]})}
