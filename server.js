@@ -1114,6 +1114,10 @@ async function main() {
     if (requestPath === '/') requestPath = '/index.html';
     if (!/\.(html|js|css|svg|txt|xml|json)$/i.test(requestPath)) return next();
     if (requestPath.startsWith('/shop-files/')) return next();
+    // Journal index/articles and the sitemap are rendered per-week by
+    // routes below (Article of the Week gating); never serve the static
+    // files here or gzip clients would bypass the rotation.
+    if (requestPath === '/journal.html' || requestPath === '/sitemap.xml' || /^\/journal\/[^/]+\.html$/i.test(requestPath)) return next();
     if (TEST_SITE_MODE && /\.html$/i.test(requestPath)) return next();
     const publicDir = path.join(__dirname, 'public');
     const filePath = path.resolve(publicDir, '.' + requestPath);
@@ -1319,6 +1323,26 @@ async function main() {
     'ready-first-competition',
     'test-day-time-nerves',
     'get-unstuck',
+    'choosing-your-division',
+    'practice-20-minutes-a-day',
+    'read-the-problem-twice',
+    'primes-factors-remainders',
+    'week-before-the-contest',
+    'contest-morning-checklist',
+    'after-the-contest-review',
+    'draw-the-geometry',
+    'counting-without-double-counting',
+    'when-to-guess',
+    'algebra-let-x-work',
+    'praise-the-process',
+    'speed-vs-accuracy',
+    'patterns-and-sequences',
+    'fractions-percents-ratios',
+    'scratch-paper-that-works',
+    'stop-comparing-scores',
+    'your-second-contest',
+    'probability-equally-likely',
+    'summer-math-without-burnout',
   ]);
   app.use((req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next();
@@ -6624,7 +6648,7 @@ async function main() {
 
   // ---------- Article of the Week (Dec 9, 2026; anchor corrected Dec 10) ----------
   // Anderson's rule: only ONE journal article is live at a time, rotating
-  // each Friday at 5:00 PM CT in journal order 1..6, then back to 1. The
+  // each Friday at 5:00 PM CT in journal order 1..26. The
   // rotation is already running (anchor Friday Dec 4, 2026): article 1 is
   // live now, article 2 goes up Friday Dec 11 at 5:00 PM CT. Nothing is
   // deleted: the gating is server-side, every article file stays in the
@@ -6657,20 +6681,50 @@ async function main() {
   app.get('/journal.html', (req, res, next) => {
     if (TEST_SITE_MODE) return next();
     const state = articleOfWeek.articleOfWeek();
-    if (!state.live) return next(); // Before the anchor: all six, as today.
+    if (!state.live) return next(); // Before the anchor: all articles, as today.
     const tpl = journalTemplateHtml();
-    const start = tpl.indexOf('<article class="journal-card">');
-    const end = tpl.lastIndexOf('</article>');
+    const startMarker = '<!-- JOURNAL-LIST-START -->';
+    const endMarker = '<!-- JOURNAL-LIST-END -->';
+    const start = tpl.indexOf(startMarker);
+    const end = tpl.indexOf(endMarker);
     if (start < 0 || end < 0 || end < start) return next(); // Fallback: serve the file as-is.
     const a = state.article;
-    const card = '<article class="journal-card">'
-      + '<p class="eyebrow">Article of the Week</p>'
+    const DAY = 24 * 60 * 60 * 1000;
+    const cycleStartMs = Date.parse(state.rotationFriday + 'T00:00:00Z') - state.index * 7 * DAY;
+    const fridayFor = (i) => new Date(cycleStartMs + i * 7 * DAY).toISOString().slice(0, 10);
+    const chips = ['All'].concat(articleOfWeek.CATEGORIES).map((c, i) =>
+      '<button type="button" class="journal-filter" data-category="' + journalEsc(c) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + journalEsc(c) + '</button>').join('');
+    const sections = articleOfWeek.CATEGORIES.map((cat) => {
+      const cards = articleOfWeek.ARTICLES.map((art, i) => ({ art, i })).filter((x) => x.art.category === cat).map(({ art, i }) => {
+        const isNow = i === state.index;
+        const status = isNow
+          ? '<span class="journal-status now">Article of the Week</span>'
+          : (i > state.index
+            ? '<span class="journal-status">Coming ' + fmtLongDate(fridayFor(i)) + ' at 5:00 PM CT</span>'
+            : '<span class="journal-status">Featured ' + fmtLongDate(fridayFor(i)) + '</span>');
+        const heading = isNow
+          ? '<h2><a href="/journal/' + art.slug + '.html">' + journalEsc(art.title) + '</a></h2>'
+          : '<h2>' + journalEsc(art.title) + '</h2>';
+        return '<article class="journal-card" data-category="' + journalEsc(cat) + '">'
+          + '<p class="eyebrow">' + journalEsc(cat) + '</p>'
+          + heading
+          + '<p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: ' + art.minutes + ' minutes</p>'
+          + '<p>' + journalEsc(art.blurb) + '</p>'
+          + '<p>' + status + '</p>'
+          + '</article>';
+      }).join('');
+      return '<section class="journal-section" data-category="' + journalEsc(cat) + '"><h2 class="journal-cat">' + journalEsc(cat) + '</h2>' + cards + '</section>';
+    }).join('');
+    const featured = '<article class="journal-card">'
+      + '<p class="eyebrow">Article of the Week &middot; ' + journalEsc(a.category) + '</p>'
       + '<h2><a href="/journal/' + a.slug + '.html">' + journalEsc(a.title) + '</a></h2>'
       + '<p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: ' + a.minutes + ' minutes</p>'
       + '<p>' + journalEsc(a.blurb) + '</p>'
       + '</article>'
-      + '<p class="muted small">The next article arrives ' + fmtLongDate(state.nextFriday) + ' at 5:00 PM CT.</p>';
-    res.type('html').send(tpl.slice(0, start) + card + tpl.slice(end + '</article>'.length));
+      + '<p class="muted small">The next article arrives ' + fmtLongDate(state.nextFriday) + ' at 5:00 PM CT.</p>'
+      + '<div class="journal-filters" role="group" aria-label="Filter articles by category">' + chips + '</div>'
+      + sections;
+    res.type('html').send(tpl.slice(0, start) + featured + tpl.slice(end + endMarker.length));
   });
   app.get('/journal/:slug', (req, res, next) => {
     if (TEST_SITE_MODE) return next();
