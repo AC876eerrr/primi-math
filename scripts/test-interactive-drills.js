@@ -65,4 +65,17 @@ assert(app.includes("p.owned || isBundle ? action"), 'drill bundles must not sho
 assert(app.includes("esc(p.id) + '\">Try Problem 1 free"), 'individual drill packs keep Try Problem 1 free');
 assert(!app.includes("isBundle ? (p.bundleProductIds || [])[0] : p.id"), 'bundle Try Problem 1 link must be gone');
 
+
+// Banners match shop cards everywhere: subject gradient, symbol, level seal.
+const styles = read('public/styles.css');
+for (const needle of ['drillArtFor','drillBannerHtml','drillPlayLink','portal-drill-row','drill-play-btn']) assert(app.includes(needle), 'app banner missing ' + needle);
+for (const needle of ['.drill-banner{','linear-gradient(135deg,var(--drill),var(--drill2))','.drill-banner.drill-bundle-card','a.btn.drill-play-btn']) assert(styles.includes(needle), 'styles banner missing ' + needle);
+for (const hex of ['#FFC53D','#FF5FA2','#8B5CF6','#38BDF8','#14D8B8','#A3E635','#FF7A59','#F59E0B','#EF4444','#A855F7','#EC4899','#06B6D4','#3B82F6','#F97316','#DB2777']) {
+  assert(styles.includes(hex), 'shop gradient missing in styles ' + hex);
+  assert(reader.includes(hex), 'reader banner gradient missing ' + hex);
+}
+for (const needle of ['applyBanner(id)','dp-symbol','dp-seal','bannerLocked','dp-reward-pop','ON FIRE']) assert(reader.includes(needle), 'reader banner missing ' + needle);
+assert(success.includes('success-drill-banner') && success.includes('drill-play-btn'), 'shop-success banner missing');
+const puzzle = read('public/puzzle-book.html');
+assert(puzzle.includes('pb-reward-pop') && puzzle.includes('Brilliant!'), 'puzzle fun reward missing');
 console.log('test-interactive-drills: all checks passed');
