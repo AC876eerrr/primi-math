@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<script src="/theme-init.js?v=20261221-drillfix"></script>
+<script src="/theme-init.js?v=20261221-banner1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>Primi Math 3 Ways to Get Unstuck</title>
@@ -24,12 +24,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261221-drillfix">
+<link rel="stylesheet" href="/styles.css?v=20261221-banner1">
 <!-- KaTeX 0.16.11, jsDelivr only, only on this page. The LaTeX source stays
      visible if KaTeX fails to load, so the page never breaks. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<style id="journal-answer-style">
+#journal-article details{margin:14px 0;padding:14px 16px;border:1px solid var(--border);border-left:4px solid var(--journal-accent,var(--page-accent));border-radius:12px;background:var(--panel)}
+#journal-article summary{cursor:pointer;font-weight:700;color:var(--journal-accent-text,var(--text))}
+#journal-article details[open] summary{margin-bottom:10px}
+</style>
 </head><body data-page="journal">
 
 <div class="sticky-head">
@@ -71,7 +76,7 @@
       <div class="wrap" style="max-width:680px">
         <div id="journal-article" style="--journal-accent:var(--lime);--journal-accent-text:var(--lime-text)">
         <h1>3 Ways to Get Unstuck When a Math Problem Looks Impossible</h1>
-        <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 3 minutes</p>
+        <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 11 minutes</p>
         <figure class="journal-hero">
           <img src="/journal/images/journal-hero-6.jpg" alt="A student having a lightbulb moment after being stuck on a problem" loading="lazy">
         </figure>
@@ -93,6 +98,47 @@
         <p>What looked like an impossible calculation took less than thirty seconds once we tested four tiny examples.</p>
         <h2 class="sec-title">Getting Unstuck Is a Skill You Can Practice</h2>
         <p>You don't need to know a hundred secret formulas to solve hard math problems. You just need the curiosity to test small numbers, sketch a picture, and see what happens next.</p>
+<h2 class="sec-title">Stuck Is a Place, Not a Verdict</h2>
+<p>Most students treat being stuck as a single state: I cannot do this problem. Experienced solvers treat stuck as a location with exits. You might be stuck because the numbers are too big to see through, because the relationships are tangled in words, because you do not know what the answer should look like, or because your first idea quietly failed and you have not admitted it yet. Each kind of stuck has a different exit, which is why collecting moves matters more than collecting formulas. A formula solves one problem. A move, like testing small cases, solves the first step of hundreds of problems.</p>
+<p>One more reframe is worth keeping. In a contest, a problem you cannot solve yet is not wasted time if you leave it well. Writing down what you tried, marking the problem, and moving on protects the rest of your test, and your brain often keeps working in the background. Many solvers return to a skipped problem and see the key idea instantly, not because they got smarter in ten minutes, but because they stopped gripping the problem so tightly.</p>
+<h2 class="sec-title">Choosing the Right Move for the Problem in Front of You</h2>
+<p>The three moves from earlier each fit a recognizable situation. Test tiny cases when the problem mentions a huge number, a long process, or a pattern that might repeat. Draw a picture when objects move, overlap, share borders, or sit in a row. Work backward when the problem describes a sequence of changes and tells you the ending, like money spent, apples given away, or a number transformed step by step.</p>
+<p>There are two more moves worth adding to the kit. The first is listing possibilities in an organized way. When a problem asks how many ways something can happen, a neat list for a small version often reveals the counting pattern, and organized listing prevents the double counting that ruins rushed counts. The second is asking what stays the same. In the whiteboard problem from our school versus competition article, the total changed by exactly 1 each move. In many problems, something, a sum, a parity, a total area, refuses to change, and that unchanging thing is the key that unlocks the answer.</p>
+<h2 class="sec-title">A Worked Example: All Three Moves in One Problem</h2>
+<p>Consider this problem. A pattern of tile figures is built in a row. Figure 1 uses 3 tiles, Figure 2 uses 5 tiles, and Figure 3 uses 7 tiles. How many tiles does Figure 20 use?</p>
+<p>Start by drawing, even roughly. Figure 1 might be a row of 3 tiles. Figure 2 adds one tile to each end, making 5. Figure 3 adds one to each end again, making 7. The picture shows the growth clearly: each new figure adds exactly 2 tiles. Now test tiny cases in a table. Figure 1 gives 3, Figure 2 gives 5, Figure 3 gives 7, Figure 4 would give 9. The tile count is always twice the figure number plus 1. Check: for Figure 3, $2 \times 3 + 1 = 7$, which matches.</p>
+<p>Now grow back up. Figure 20 uses $2 \times 20 + 1 = 41$ tiles. Finally, work backward as a check: if a figure used 41 tiles, then $41-1=40$, and $40 \div 2 = 20$, so it is indeed Figure 20. Three moves, drawing, tiny cases, and a backward check, turned a problem about a figure nobody wants to draw into a thirty second solution. That layering is the real skill. Strong solvers rarely use one move. They chain two or three, and each move makes the next one easier.</p>
+<h2 class="sec-title">Try It Yourself: One Problem per Move</h2>
+<p>Give each problem a real attempt on paper. If you freeze, name the move you are trying out loud. Naming it often restarts the thinking.</p>
+<ol>
+<li>Tiny cases: What is the units digit of $7^{2026}$? List the units digits of $7^1$, $7^2$, $7^3$, and $7^4$ first.</li>
+<li>Draw it: Six points sit on a circle, and every pair of points is joined by a segment. How many segments are there? Draw smaller versions first if the full picture gets messy.</li>
+<li>Work backward: A number is multiplied by 3, then 4 is subtracted, and the result is 20. What was the starting number?</li>
+</ol>
+<details><summary>Show answers</summary>
+<p>1. The units digits cycle $7, 9, 3, 1$ and repeat every 4. Since $2026$ is 2 more than a multiple of 4, $7^{2026}$ ends in the second digit of the cycle, which is 9.</p>
+<p>2. Each point connects to 5 others, giving $6 \times 5 = 30$ counts, but every segment was counted twice, once from each end. So there are $30 \div 2 = 15$ segments.</p>
+<p>3. Undo the subtraction first: $20+4=24$. Undo the multiplication: $24 \div 3 = 8$. Check forward: $8 \times 3 - 4 = 20$. The starting number is 8.</p>
+</details>
+<h2 class="sec-title">For Parents: Coaching the Freeze Without Solving It</h2>
+<p>When your child freezes, the most helpful sentence in the world is a question about moves, not math. Which move could you try here, a picture, tiny numbers, or working backward? That question hands your child a menu instead of an answer, and choosing from a menu feels doable even when the problem does not. If they pick a move and it fails, celebrate the attempt and ask which move is next. You are teaching them that getting unstuck is a sequence of tries, not a flash of genius.</p>
+<p>And when a problem truly will not crack, model leaving it gracefully. Say that parking a problem is a skill strong solvers use, set it aside, and revisit it tomorrow. Children who believe every problem must fall today either panic or quit. Children who know problems can wait keep their curiosity alive for the next one.</p>
+<h2 class="sec-title">Common Mistakes When Trying to Get Unstuck</h2>
+<ul>
+<li>Repeating the same idea harder: If an approach has produced nothing in three minutes, switch moves instead of redoing the arithmetic.</li>
+<li>Testing tiny cases in your head: Write the small answers in a table. Patterns hide from memory but show up on paper.</li>
+<li>Drawing too small or too neat: A tiny perfect diagram takes forever and shows little. Draw big, label everything, and let it be ugly.</li>
+<li>Guessing randomly without adjusting: A guess is useful only when you compare it with the target and use the gap. Too high and too low are information.</li>
+<li>Quitting after one failed move: Most contest problems need two or three moves chained together. One failure means try the next move, not stop.</li>
+</ul>
+<h2 class="sec-title">Your Stuck Rescue Card</h2>
+<ul>
+<li>Minute 0 to 1: Reread the problem and underline what it asks for.</li>
+<li>Minute 1 to 2: Pick a move. Tiny cases, a big picture, or working backward.</li>
+<li>Minute 2 to 4: Write the small results in a table or label the diagram fully.</li>
+<li>Minute 4 to 5: Ask what stays the same, and whether odd or even settles anything.</li>
+<li>After 5 minutes with no progress: Mark the problem, write one line about what you tried, and move on. Return on the second pass with fresh eyes.</li>
+</ul>
         <p>Ready to put these three strategies to work on brand-new puzzles? <a href="/register.html">Join our next free, 30-minute contest at Primi Math</a> and see how many "impossible" problems you can crack!</p>
         </div>
         <p><a href="/journal.html">Back to the Journal</a></p>
@@ -108,7 +154,7 @@
     <p class="foot-contact">&copy; 2026 Primi Math LLC. All rights reserved.</p>
   </div>
 </footer>
-<script src="/app.js?v=20261221-drillfix"></script>
+<script src="/app.js?v=20261221-banner1"></script>
 <script>
 /* Render $...$ and $$...$$ with KaTeX, same delimiters as Problem of the Week.
    If KaTeX failed to load, this is a no-op and the LaTeX source stays visible. */

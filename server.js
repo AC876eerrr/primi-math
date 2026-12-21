@@ -1323,7 +1323,6 @@ async function main() {
     'ready-first-competition',
     'test-day-time-nerves',
     'get-unstuck',
-    'choosing-your-division',
     'practice-20-minutes-a-day',
     'read-the-problem-twice',
     'primes-factors-remainders',
@@ -6648,7 +6647,7 @@ async function main() {
 
   // ---------- Article of the Week (Dec 9, 2026; anchor corrected Dec 10) ----------
   // Anderson's rule: only ONE journal article is live at a time, rotating
-  // each Friday at 5:00 PM CT in journal order 1..26. The
+  // each Friday at 5:00 PM CT in journal order 1..25. The
   // rotation is already running (anchor Friday Dec 4, 2026): article 1 is
   // live now, article 2 goes up Friday Dec 11 at 5:00 PM CT. Nothing is
   // deleted: the gating is server-side, every article file stays in the

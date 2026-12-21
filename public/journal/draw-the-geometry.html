@@ -30,6 +30,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<style id="journal-answer-style">
+#journal-article details{margin:14px 0;padding:14px 16px;border:1px solid var(--border);border-left:4px solid var(--journal-accent,var(--page-accent));border-radius:12px;background:var(--panel)}
+#journal-article summary{cursor:pointer;font-weight:700;color:var(--journal-accent-text,var(--text))}
+#journal-article details[open] summary{margin-bottom:10px}
+</style>
 </head><body data-page="journal">
 
 <div class="sticky-head">
@@ -74,7 +79,7 @@
         <h1>Geometry Problems: Draw It Big, Label Everything</h1>
         <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
         <figure class="journal-hero">
-          <img src="/journal/images/journal-hero-2.jpg" alt="A student working through a challenging math problem" loading="lazy">
+          <img src="/journal/images/draw-the-geometry.jpg" alt="A student drawing a large triangle and circle with geometry tools" loading="lazy">
         </figure>
         <p>Geometry problems punish students who try to hold the picture in their heads. Angles blur, lengths get mixed up, and the key relationship stays hidden. The fix is almost embarrassingly simple: draw the picture, draw it big, and label everything you know.</p>
         <p>A good diagram is not decoration. It is half the solution.</p>
@@ -89,6 +94,33 @@
         <p>After labeling the givens, hunt for free information. Angles on a straight line add to 180 degrees. Angles in a triangle add to 180 degrees. Opposite sides of a rectangle are equal. Write each new fact on the diagram as you find it. Often the answer appears on the picture before you write a single equation.</p>
         <h2 class="sec-title">A Quick Example</h2>
         <p>Suppose a rectangle has perimeter 30 and one side of length 9. Draw it, label the 9, and the picture reminds you the opposite side is also 9. The other two sides share the remaining $30 - 18 = 12$, so each is 6, and the area is $9 \times 6 = 54$. The diagram did the organizing for you.</p>
+        <h2 class="sec-title">A Bigger Worked Example</h2>
+        <p>Try this one. A square has side length 8. Point $M$ is the midpoint of the top side. A triangle is formed by the two bottom corners of the square and point $M$. What is the area of the triangle?</p>
+        <p>Draw the square large. Label each side 8. Mark the top side with two equal ticks on each half, because $M$ is its midpoint, so each half has length 4. Now look at the triangle. Its base is the bottom side of the square, with length 8. Its height is the vertical distance from $M$ down to that base, which is also 8, the full height of the square. The slanted sides may tempt you to find their lengths, but area does not need them.</p>
+        <p>$$ \text{Area}=\frac{1}{2}\times \text{base}\times \text{height}=\frac{1}{2}\times 8\times 8=32. $$</p>
+        <p>The labeled picture did two jobs. It showed which segment could serve as the base, and it showed that the height was already known. Drawing that dashed height line is often the move that unlocks the problem.</p>
+        <h2 class="sec-title">Try It Yourself</h2>
+        <p>Draw each picture before you calculate. Label every given number on the drawing itself.</p>
+        <ol>
+          <li>A triangle has angles of $48^\circ$ and $67^\circ$. What is the third angle?
+            <details><summary>Show answer</summary><p>The angles add to $180^\circ$, so the third angle is $180^\circ-48^\circ-67^\circ=65^\circ$.</p></details>
+          </li>
+          <li>A rectangle has perimeter 34 and width 7. What is its area?
+            <details><summary>Show answer</summary><p>Two widths use $2\times 7=14$ of the perimeter. The two lengths use $34-14=20$, so each length is 10. The area is $10\times 7=70$.</p></details>
+          </li>
+          <li>An L shape is made from a bottom rectangle that is 9 units wide and 4 units tall, with a rectangle 4 units wide and 5 units tall standing on its left end. What is the total area?
+            <details><summary>Show answer</summary><p>Split the shape where the two rectangles meet. The bottom area is $9\times 4=36$ and the upright area is $4\times 5=20$, for a total of $36+20=56$ square units.</p></details>
+          </li>
+        </ol>
+        <h2 class="sec-title">Common Mistakes to Watch For</h2>
+        <ul>
+          <li>Assuming a corner is a right angle because it looks square. Only trust a right angle mark or a fact you can prove.</li>
+          <li>Assuming two sides are equal because they look close. Equal length ticks are information. A rough sketch is not.</li>
+          <li>Labeling only the numbers in the problem and none of the numbers you deduce. The deduced labels are where progress lives.</li>
+          <li>Drawing so small that labels collide. If you cannot write inside the picture, the picture is too small.</li>
+        </ul>
+        <h2 class="sec-title">The DRAW Checklist</h2>
+        <p>Use four steps. <strong>D</strong>raw it large and roughly to scale. <strong>R</strong>ecord every given length, angle, and mark. <strong>A</strong>dd facts you can deduce, such as opposite sides, straight line angles, or a dashed height. <strong>W</strong>onder what the target needs, then circle the unknown on the picture. Parents can support this habit by asking, what have you labeled so far, rather than suggesting a formula. That one question sends the pencil back to the paper, which is exactly where geometry gets solved.</p>
         <p>Next geometry problem, reach for the pencil before the formulas. Our <a href="/shop.html">geometry drills</a> give you plenty of chances to build the habit.</p>
         </div>
         <p><a href="/journal.html">Back to the Journal</a></p>
