@@ -122,6 +122,17 @@ body{margin:0;background:#0b1220;color:#f8fafc;font-family:system-ui,-apple-syst
  .pb-stat{font-size:16px;padding:10px 13px}
  .pb-short-lines{font-size:18px}
 }
+
+/* fun pass: chunky animated buttons, reward pop */
+.pb-btn{background:linear-gradient(135deg,#84cc16,#22c55e);font-size:18px;box-shadow:0 7px 0 #3f6212}
+.pb-btn:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.08)}
+.pb-btn.ghost{background:#f8fafc;color:#111827;border:3px solid #111827;box-shadow:0 5px 0 #111827}
+.pb-btn.ghost:hover{background:#fef9c3}
+.pb-feedback{font-size:22px;font-weight:950}
+.pb-reward-pop{display:inline-block;animation:pbPop .5s cubic-bezier(.2,1.8,.3,1)}
+@keyframes pbPop{from{transform:scale(.6) rotate(-4deg)}}
+.pb-node:hover{transform:translateY(-4px) scale(1.04)}
+@media(prefers-reduced-motion:reduce){.pb-reward-pop{animation:none}}
 </style></head>
 <body>
 <main class="pb-wrap">
@@ -237,7 +248,7 @@ function lockSolved(){solvedCurrent=true;checking=false;var c=document.getElemen
 function check(){if(checking||solvedCurrent||progress[current]>0)return;var v=document.getElementById('ans').value.trim();var fb=document.getElementById('feedback');
 if(!v){fb.textContent='Type your answer first.';return}tries++;checking=true;document.getElementById('check').disabled=true;document.getElementById('ans').disabled=true;
 post('/api/puzzle-books/'+encodeURIComponent(id)+'/check',{n:current,answer:v}).then(function(out){
-if(out.correct){var earned=award();pbSound('correct');lockSolved();fb.textContent='🎉 Correct! You earned '+earned+' of '+maxStars(book.puzzles[current-1])+' stars, locked forever!';confetti();
+if(out.correct){var earned=award();pbSound('correct');lockSolved();fb.innerHTML='<span class="pb-reward-pop">🎉 YES! Brilliant! You earned '+earned+' of '+maxStars(book.puzzles[current-1])+' stars, locked forever! ⭐</span>';confetti();
 document.getElementById('extra').innerHTML='<div class="pb-solution"><strong>Solution:</strong> '+esc(out.solution)+'</div>'}
 else{checking=false;document.getElementById('check').disabled=false;document.getElementById('ans').disabled=false;pbSound('wrong');fb.textContent='Not quite. Try again, or tap Hint. You can do it!';}
 }).catch(function(){checking=false;document.getElementById('check').disabled=false;document.getElementById('ans').disabled=false;fb.textContent='Could not check right now. Try again.'})}

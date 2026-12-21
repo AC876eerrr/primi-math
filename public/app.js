@@ -3882,6 +3882,28 @@ function drillPlayLabel(id) {
   return 'Play ' + subject + (level ? ' ' + level : '');
 }
 
+function drillArtFor(id, category, level, freeSignup) {
+  const isBundle = category === 'drill-bundle' || /-bundle$/.test(id || '');
+  const sampler = freeSignup || id === 'free-challenge-sampler';
+  const subject = sampler ? ['bundle', 'All 4 subjects', '40'] : isBundle ? ['bundle', 'All 4 subjects', '4']
+    : id.includes('number-theory') ? ['number-theory', 'Number Theory', 'p']
+    : id.includes('counting-probability') ? ['counting-probability', 'Counting and Probability', 'C']
+    : id.includes('geometry') ? ['geometry', 'Geometry', '△'] : ['algebra', 'Algebra', 'x'];
+  const lvl = level || (id.includes('amc10') ? 'AMC 10' : id.includes('amc8') ? 'AMC 8' : 'AMC 8 & AMC 10');
+  const levelClass = lvl === 'AMC 10' ? 'drill-level-amc10' : 'drill-level-amc8';
+  return { subject, level: lvl, levelClass, isBundle, sampler,
+    cls: 'drill-' + subject[0] + ' ' + levelClass + (isBundle ? ' drill-bundle-card' : ''),
+    seal: lvl + (isBundle ? ' bundle' : '') };
+}
+function drillBannerHtml(p) {
+  const art = drillArtFor(p.id, p.category, p.level, p.freeSignup);
+  return '<div class="drill-banner ' + art.cls + '" aria-hidden="true"><span class="drill-symbol">' + art.subject[2] + '</span><span class="drill-level-seal">' + esc(art.seal) + '</span></div>';
+}
+function drillPlayLink(bid) {
+  const art = drillArtFor(bid);
+  return '<a class="btn small drill-play-btn ' + art.cls + '" href="/drill-pack.html?pack=' + esc(bid) + '">' + esc(drillPlayLabel(bid)) + '</a>';
+}
+
 function shopCardHtml(p, loggedIn) {
   const price = shopPriceLabel(p.priceCents);
   let action = '';
@@ -3890,7 +3912,7 @@ function shopCardHtml(p, loggedIn) {
     action = playIds.map((bid, i) => '<a class="btn small" href="/puzzle-book.html?book=' + esc(bid) + '">Play Book ' + (i + 1) + '</a>').join(' ');
   } else if (p.owned && (p.category === 'drill' || p.category === 'free-drill' || p.category === 'drill-bundle')) {
     const playIds = p.category === 'drill-bundle' ? (p.bundleProductIds || []) : [p.id];
-    action = playIds.map((bid) => '<a class="btn small" href="/drill-pack.html?pack=' + esc(bid) + '">' + esc(drillPlayLabel(bid)) + '</a>').join(' ');
+    action = playIds.map(drillPlayLink).join(' ');
   } else if (p.owned) {
     action = (p.files || []).map((f) => '<a class="btn small" href="/api/shop/' + esc(p.id) + '/download?file=' + esc(f.key) + '">Download: ' + esc(f.label) + '</a>').join(' ');
   } else if (!loggedIn) {
@@ -3939,9 +3961,10 @@ function shopCardHtml(p, loggedIn) {
     'drill-amc10-algebra': 'Easy Q1-11 · Medium Q12-42 · Hard Q43-50',
     'drill-amc10-geometry-v2': 'Easy Q1-14 · Medium Q15-41 · Hard Q42-50'
   };
-  const isBundle = p.category === 'drill-bundle';
-  const subject = p.freeSignup ? ['bundle', 'All 4 subjects', '40'] : isBundle ? ['bundle', 'All 4 subjects', '4'] : p.id.includes('number-theory') ? ['number-theory', 'Number Theory', 'p'] : p.id.includes('counting-probability') ? ['counting-probability', 'Counting and Probability', 'C'] : p.id.includes('geometry') ? ['geometry', 'Geometry', '△'] : ['algebra', 'Algebra', 'x'];
-  const levelClass = p.level === 'AMC 10' ? 'drill-level-amc10' : 'drill-level-amc8';
+  const art = drillArtFor(p.id, p.category, p.level, p.freeSignup);
+  const isBundle = art.isBundle;
+  const subject = art.subject;
+  const levelClass = art.levelClass;
   return '<article class="div-tile mock-card drill-card drill-' + subject[0] + ' ' + levelClass + (isBundle ? ' drill-bundle-card' : '') + (p.freeSignup ? ' free-pack-card' : '') + '" data-product-id="' + esc(p.id) + '">' + (p.freeSignup ? '<div class="free-pack-badge">One free pack with signup</div>' : '')
     + '<div class="drill-art" aria-hidden="true"><span class="drill-symbol">' + subject[2] + '</span><span class="drill-level-seal">' + esc(p.level || 'Drill') + (isBundle ? ' bundle' : '') + '</span></div>'
     + '<div class="drill-card-body"><span class="drill-subject">' + subject[1] + '</span><h3>' + esc(p.title) + '</h3>'
@@ -4080,8 +4103,8 @@ async function loadMyShop() {
     list.innerHTML = '';
     if (freeDrill && !products.some((p) => p.id === freeDrill.id)) {
       const row = document.createElement('div');
-      row.className = 'mock-owned-row';
-      row.innerHTML = '<div><strong>' + esc(freeDrill.title) + '</strong><div class="muted small">Free with signup. 40 interactive problems, hints, stars, and worked solutions. Interactive on site only. No download.</div></div>'
+      row.className = 'mock-owned-row portal-drill-row';
+      row.innerHTML = drillBannerHtml(freeDrill) + '<div><strong>' + esc(freeDrill.title) + '</strong><div class="muted small">Free with signup. 40 interactive problems, hints, stars, and worked solutions. Interactive on site only. No download.</div></div>'
         + '<div><button type="button" class="btn small" data-portal-shop-claim="' + esc(freeDrill.id) + '">Claim free drill</button></div>';
       list.appendChild(row);
       const btn = row.querySelector('[data-portal-shop-claim]');
@@ -4097,9 +4120,11 @@ async function loadMyShop() {
       const links = (p.category === 'puzzle-book' || p.category === 'puzzle-book-bundle')
         ? (p.category === 'puzzle-book-bundle' ? (p.bundleProductIds || []) : [p.id]).map((bid, i) => '<a class="btn small" href="/puzzle-book.html?book=' + esc(bid) + '">Play Book ' + (i + 1) + '</a>').join(' ')
         : (p.category === 'drill' || p.category === 'free-drill' || p.category === 'drill-bundle')
-          ? (p.category === 'drill-bundle' ? (p.bundleProductIds || []) : [p.id]).map((bid) => '<a class="btn small" href="/drill-pack.html?pack=' + esc(bid) + '">' + esc(drillPlayLabel(bid)) + '</a>').join(' ')
+          ? (p.category === 'drill-bundle' ? (p.bundleProductIds || []) : [p.id]).map(drillPlayLink).join(' ')
           : (p.files || []).map((f) => '<a class="btn small" href="/api/shop/' + esc(p.id) + '/download?file=' + esc(f.key) + '">Download: ' + esc(f.label) + '</a>').join(' ');
-      row.innerHTML = '<div><strong>' + esc(p.title) + '</strong></div><div>' + links + '</div>';
+      const isDrillProduct = ['drill','free-drill','drill-bundle'].includes(p.category);
+      if (isDrillProduct) row.className = 'mock-owned-row portal-drill-row';
+      row.innerHTML = (isDrillProduct ? drillBannerHtml(p) : '') + '<div><strong>' + esc(p.title) + '</strong></div><div class="portal-drill-actions">' + links + '</div>';
       list.appendChild(row);
     });
   } catch (e) {
