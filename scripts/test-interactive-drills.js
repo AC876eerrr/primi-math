@@ -36,13 +36,15 @@ for (const p of currentDrills) {
 }
 assert(server.includes('isInteractiveOnlyShopProduct'), 'server interactive-only guard');
 assert(server.includes('there is no download'), 'server download block copy');
-// Repeated-Check glitch guard: lock while checking and after solved, combo only on first solve.
-for (const needle of ['checking=false,solvedCurrent=false', 'if(checking||solvedCurrent)return', "setCheckState('checking')", "setCheckState('solved')", "setCheckState('ready')", 'var firstSolve=!previous.solved;if(firstSolve)combo++', 'no extra combo', 'Solved ✓']) {
-  assert(reader.includes(needle), 'reader glitch guard missing ' + needle);
+// First-correct stars are permanent: solved problems cannot be reattempted or upgraded.
+for (const needle of ['solvedCurrent=!!(progress[n]||{}).solved', 'if(checking||solvedCurrent||(progress[current]||{}).solved)return', "setCheckState('checking')", "setCheckState('solved')", "setCheckState('ready')", 'stars locked forever', 'Review the solution only', 'Review solution', 'Already solved', 'Solved ✓']) {
+  assert(reader.includes(needle), 'reader star-lock guard missing ' + needle);
 }
-assert(!reader.includes('if(d.correct){combo++'), 'combo must not increment on every correct check');
+assert(!reader.includes('star upgrade'), 'no star upgrade after solving');
+assert(!reader.includes('Math.max(earned,previous.stars'), 'first-correct stars never upgrade');
+assert(reader.includes("progress[current]={solved:true,stars:1}"), 'showing solution locks problem at 1 star');
 // Aesthetic upgrade guard.
-for (const needle of ['dp-orbs', 'dp-coach', 'coach-face', 'primo-speech', 'sound-toggle', 'starBurst', 'dp-star-burst', 'mood-celebrate', 'hot', 'pulse-next']) {
+for (const needle of ['dp-orbs', 'sound-toggle', 'starBurst', 'dp-star-burst', 'hot', 'pulse-next', 'confetti', 'jingle']) {
   assert(reader.includes(needle), 'reader aesthetic missing ' + needle);
 }
 // Quest map: exactly 5 per row aligned at every width.
@@ -55,4 +57,12 @@ for (const src of [app, success]) {
   assert(!/Play interactive' \+/.test(src), 'numbered Play interactive label must be gone');
   assert(src.includes("'Play ' + subject"), 'exact subject play label');
 }
+
+// No mascot guard: mascot, coach card, speech bubble, and tap handler all removed.
+assert(!/primo/i.test(reader), 'drill reader must contain no mascot');
+assert(!reader.includes('dp-coach') && !reader.includes('dp-speech'), 'drill coach/speech must be gone');
+assert(app.includes("p.owned || isBundle ? action"), 'drill bundles must not show Try Problem 1 free');
+assert(app.includes("esc(p.id) + '\">Try Problem 1 free"), 'individual drill packs keep Try Problem 1 free');
+assert(!app.includes("isBundle ? (p.bundleProductIds || [])[0] : p.id"), 'bundle Try Problem 1 link must be gone');
+
 console.log('test-interactive-drills: all checks passed');
