@@ -2471,3 +2471,9 @@ body.test-focus-mode .christmas-side-snow{display:none!important}
 .xp-mystery-item .xp-preview-certificate i{width:34px;margin-top:2px}
 .xp-mystery-item .xp-preview-certificate em{width:15px;height:15px;right:4px;bottom:4px;font-size:.55rem}
 @media(max-width:640px){.xp-mystery-rarity{padding:12px 12px}.xp-mystery-item .xp-preview-certificate strong{font-size:.52rem;padding:0 14px}}
+
+/* Shop copy batch Dec 20, 2026: prime labels, bundle groups, seasonal grey */
+.puzzle-prime{display:flex;flex-direction:column;align-items:center;gap:4px}
+.puzzle-prime small{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.bundle-group{margin-bottom:24px}
+.bundle-out-season{opacity:.55;filter:grayscale(.65)}

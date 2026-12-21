@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261220-puzzlestory1">
+<link rel="stylesheet" href="/styles.css?v=20261220-shopcopy1">
 </head>
 <body data-page="shop">
 
@@ -117,7 +117,7 @@
         <p class="sec-sub">Bundle packs with variety: mocks, drills, XP, cosmetics, and credits.</p>
         <ul class="compact-list"><li>Seller: Primi Math LLC.</li><li>Sign in first so everything credits the right student. A parent can pay at Stripe checkout.</li><li>Main and subject bundles: one per student. Seasonal bundles: one each season.</li><li>Mock tests go to your division. Single mocks last 1 month. Champion all 10 last 6 months.</li><li>Drill and score report credits wait below until you choose. Mystery boxes open right away.</li><li>Already own a cosmetic or theme? Its XP value comes back as purchased XP.</li><li>Purchased XP never changes contest score, placement, prizes, or badges.</li></ul>
         <div id="bundle-credits" class="portal-section-card hidden"></div>
-        <div id="bundle-grid" class="xp-deal-grid"><p class="muted">Loading bundles…</p></div>
+        <div id="bundle-grid"><p class="muted">Loading bundles…</p></div>
         <p class="muted small" id="bundle-msg" role="status"></p>
         <div id="bundle-puzzle-sheet" class="hidden"></div>
         </div>
@@ -127,16 +127,16 @@
           <div><strong>Your XP</strong><p class="muted" id="xp-shop-status">Sign in to see your balance.</p></div>
           <p id="xp-shop-auth-actions"><a class="btn" href="/portal.html">Sign in</a> <a class="btn ghost" href="/register.html">Register free</a></p>
         </div>
-        <p class="muted small">Cosmetics and purchased XP never change contest score, placement, prizes, or badges.</p>
+        <p class="muted small">Earned XP unlocks badges. All XP, earned or purchased, can be spent on cosmetics, mystery boxes, and votes. XP never changes contest score, placement, or prizes.</p>
         <div class="xp-group-chips" role="group" aria-label="XP Shop groups">
           <button type="button" class="xp-group-chip" data-xp-group="earn" aria-pressed="false">Earn</button>
-          <button type="button" class="xp-group-chip" data-xp-group="buy" aria-pressed="false">Buy XP</button>
           <button type="button" class="xp-group-chip active" data-xp-group="redeem" aria-pressed="true">Redeem</button>
           <button type="button" class="xp-group-chip" data-xp-group="cosmetics" aria-pressed="false">Cosmetics</button>
           <button type="button" class="xp-group-chip" data-xp-group="seasonal" aria-pressed="false">Seasonal</button>
           <button type="button" class="xp-group-chip" data-xp-group="vote" aria-pressed="false">Vote</button>
           <button type="button" class="xp-group-chip" data-xp-group="mystery" aria-pressed="false">Mystery</button>
           <button type="button" class="xp-group-chip" data-xp-group="badges" aria-pressed="false">Badges</button>
+          <button type="button" class="xp-group-chip" data-xp-group="buy" aria-pressed="false">Buy XP</button>
         </div>
 
         <section class="xp-group hidden" data-xp-section="earn" aria-labelledby="xp-earn-heading">
@@ -158,7 +158,7 @@
           <p class="muted small">Seller: Primi Math LLC. Sign in first. A parent can pay at Stripe checkout.</p>
           <div id="xp-buy-deals" class="xp-deal-grid"><p class="muted">Loading XP deals…</p></div>
           <p class="muted small" id="xp-buy-msg" role="status"></p>
-          <p class="muted small">Purchased XP buys themes, mocks, drills, and cosmetics only. Badges use earned XP only.</p>
+          <p class="muted small">Earned XP unlocks badges. All XP, earned or purchased, can be spent on cosmetics, mystery boxes, and votes.</p>
         </section>
 
         <section class="xp-group" data-xp-section="redeem" aria-labelledby="xp-redeem-heading">
@@ -213,10 +213,17 @@
           <p class="muted small">13 badges, earned XP only, from Prime Starter at 25 XP to Prime Infinity at 10,000 XP. Spending XP never takes away a badge.</p>
           <div class="xp-mini-grid">
             <article class="xp-mini-card"><strong>25 XP</strong><span>Prime Starter</span></article>
+            <article class="xp-mini-card"><strong>50 XP</strong><span>Prime Explorer</span></article>
             <article class="xp-mini-card"><strong>100 XP</strong><span>Twin Prime</span></article>
+            <article class="xp-mini-card"><strong>150 XP</strong><span>Prime Builder</span></article>
             <article class="xp-mini-card"><strong>250 XP</strong><span>Prime Champion</span></article>
+            <article class="xp-mini-card"><strong>400 XP</strong><span>Prime Master</span></article>
             <article class="xp-mini-card"><strong>500 XP</strong><span>Prime Legend</span></article>
+            <article class="xp-mini-card"><strong>750 XP</strong><span>Prime Titan</span></article>
             <article class="xp-mini-card"><strong>1,000 XP</strong><span>Prime Grandmaster</span></article>
+            <article class="xp-mini-card"><strong>1,500 XP</strong><span>Prime Sage</span></article>
+            <article class="xp-mini-card"><strong>2,500 XP</strong><span>Prime Mythic</span></article>
+            <article class="xp-mini-card"><strong>5,000 XP</strong><span>Prime Eternal</span></article>
             <article class="xp-mini-card"><strong>10,000 XP</strong><span>Prime Infinity</span></article>
           </div>
         </section>
@@ -238,6 +245,6 @@
     </div>
   </footer>
 
-<script src="/app.js?v=20261220-puzzlestory1"></script>
+<script src="/app.js?v=20261220-shopcopy1"></script>
 </body>
 </html>
