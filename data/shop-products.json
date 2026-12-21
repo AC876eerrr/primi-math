@@ -2,7 +2,7 @@
   "products": [
     {
       "category": "free-drill",
-      "description": "40 original problems: 20 AMC 8 and 20 AMC 10, five per subject at each level. Hints, answer key, and worked solutions included.",
+      "description": "40 original problems: 20 AMC 8 and 20 AMC 10, five per subject at each level. Play interactively with hints, stars, and worked solutions. PDF included for owners.",
       "files": [
         {
           "file": "primi-challenge-sampler-free-drill.pdf",
@@ -34,7 +34,7 @@
     },
     {
       "category": "drill",
-      "description": "Divisors, primes, remainders, digits, and bases. 50 problems ranging from easy to hard. Worked solutions and answer key included.",
+      "description": "Divisors, primes, remainders, digits, and bases. 50 problems ranging from easy to hard. Play interactively with hints, stars, and worked solutions. PDF included for owners.",
       "files": [
         {
           "file": "amc-8-number-theory-drill.pdf",
@@ -49,7 +49,7 @@
     },
     {
       "category": "drill",
-      "description": "Arrangements, paths, casework, complementary counting, and probability. 50 problems ranging from easy to hard. Worked solutions and answer key included.",
+      "description": "Arrangements, paths, casework, complementary counting, and probability. 50 problems ranging from easy to hard. Play interactively with hints, stars, and worked solutions. PDF included for owners.",
       "files": [
         {
           "file": "amc-8-counting-and-probability-drill.pdf",
@@ -64,7 +64,7 @@
     },
     {
       "category": "drill",
-      "description": "Equations, averages, rates, percents, exponents, sequences, and clever manipulation. 50 problems ranging from easy to hard. Worked solutions and answer key included.",
+      "description": "Equations, averages, rates, percents, exponents, sequences, and clever manipulation. 50 problems ranging from easy to hard. Play interactively with hints, stars, and worked solutions. PDF included for owners.",
       "files": [
         {
           "file": "amc-8-algebra-drill.pdf",
@@ -95,7 +95,7 @@
     },
     {
       "category": "drill",
-      "description": "Angles, area, the Pythagorean theorem, circles, similar triangles, coordinates, and 3D solids. 50 problems ranging from easy to hard. Worked solutions and answer key included.",
+      "description": "Angles, area, the Pythagorean theorem, circles, similar triangles, coordinates, and 3D solids. 50 problems ranging from easy to hard. Play interactively with hints, stars, and worked solutions. PDF included for owners.",
       "files": [
         {
           "file": "amc-8-geometry-drill.pdf",
@@ -116,7 +116,7 @@
         "drill-amc8-geometry-v2"
       ],
       "category": "drill-bundle",
-      "description": "All four AMC 8 drill packs together: Number Theory, Counting and Probability, Algebra, and Geometry. 200 problems ranging from easy to hard. Worked solutions and answer keys included. $16.99 for all four, instead of $19.96 separately.",
+      "description": "All four AMC 8 drill packs together: Number Theory, Counting and Probability, Algebra, and Geometry. 200 problems ranging from easy to hard. Play all four interactively with hints, stars, and worked solutions. PDFs included for owners. $16.99 for all four, instead of $19.96 separately.",
       "files": [
         {
           "file": "amc-8-number-theory-drill.pdf",
@@ -146,7 +146,7 @@
     },
     {
       "category": "drill",
-      "description": "Divisor counting, modular arithmetic, orders, Diophantine equations, bases, and digit tricks. 50 problems ranging from easy to hard. Worked solutions and answer key included.",
+      "description": "Divisor counting, modular arithmetic, orders, Diophantine equations, bases, and digit tricks. 50 problems ranging from easy to hard. Play interactively with hints, stars, and worked solutions. PDF included for owners.",
       "files": [
         {
           "file": "amc-10-number-theory-drill.pdf",
@@ -161,7 +161,7 @@
     },
     {
       "category": "drill",
-      "description": "Multinomials, stars and bars, recursion, inclusion-exclusion, symmetry, expected value, and geometric probability. 50 problems ranging from easy to hard. Worked solutions and answer key included.",
+      "description": "Multinomials, stars and bars, recursion, inclusion-exclusion, symmetry, expected value, and geometric probability. 50 problems ranging from easy to hard. Play interactively with hints, stars, and worked solutions. PDF included for owners.",
       "files": [
         {
           "file": "amc-10-counting-and-probability-drill.pdf",
@@ -176,7 +176,7 @@
     },
     {
       "category": "drill",
-      "description": "Vieta's formulas, polynomials, functional equations, logs and exponents, sequences and series, floors, and clever symmetric manipulation. 50 problems ranging from easy to hard. Worked solutions and answer key included.",
+      "description": "Vieta's formulas, polynomials, functional equations, logs and exponents, sequences and series, floors, and clever symmetric manipulation. 50 problems ranging from easy to hard. Play interactively with hints, stars, and worked solutions. PDF included for owners.",
       "files": [
         {
           "file": "amc-10-algebra-drill.pdf",
@@ -207,7 +207,7 @@
     },
     {
       "category": "drill",
-      "description": "Similar triangles, power of a point, Heron and Stewart, cyclic quadrilaterals, coordinates, 3D solids, and area chasing. 50 problems ranging from easy to hard. Worked solutions and answer key included.",
+      "description": "Similar triangles, power of a point, Heron and Stewart, cyclic quadrilaterals, coordinates, 3D solids, and area chasing. 50 problems ranging from easy to hard. Play interactively with hints, stars, and worked solutions. PDF included for owners.",
       "files": [
         {
           "file": "amc-10-geometry-drill.pdf",
@@ -228,7 +228,7 @@
         "drill-amc10-geometry-v2"
       ],
       "category": "drill-bundle",
-      "description": "All four AMC 10 drill packs together: Number Theory, Counting and Probability, Algebra, and Geometry. 200 problems ranging from easy to hard. Worked solutions and answer keys included. $16.99 for all four, instead of $19.96 separately.",
+      "description": "All four AMC 10 drill packs together: Number Theory, Counting and Probability, Algebra, and Geometry. 200 problems ranging from easy to hard. Play all four interactively with hints, stars, and worked solutions. PDFs included for owners. $16.99 for all four, instead of $19.96 separately.",
       "files": [
         {
           "file": "amc-10-number-theory-drill.pdf",
