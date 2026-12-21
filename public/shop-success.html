@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="/theme-init.js?v=20261221-batch2"></script>
+<script src="/theme-init.js?v=20261221-drillfix"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Primi Math Shop Purchase</title>
 <meta name="robots" content="noindex, nofollow">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261221-batch2">
+<link rel="stylesheet" href="/styles.css?v=20261221-drillfix">
 </head>
 <body>
 <div class="org-login" style="max-width:560px">
@@ -20,9 +20,9 @@
     <p class="sec-sub" id="success-text">Confirming your payment…</p>
     <p class="form-error" id="success-error" role="alert"></p>
     <div id="success-actions" class="hidden">
-      <div id="success-downloads" class="mt"></div>
+      <div id="success-actions-list" class="mt"></div>
       <p class="mt"><a class="btn block" href="/shop.html" id="success-shop">Back to the shop</a></p>
-      <p class="hint mt">Your files are yours to keep. Download them any time from My shop downloads in the testing portal.</p>
+      <p class="hint mt">Owned items stay in My shop items in the testing portal. Drill packs and puzzle books are interactive on site only, with no download.</p>
     </div>
     <div id="success-login" class="hidden">
       <p class="sec-sub">Please sign in with the same portal account you bought with, then come back here to finish.</p>
@@ -55,7 +55,7 @@
   // few seconds to arrive after the buyer lands here. So this page does
   // NOT record anything itself, it polls the check-only confirm
   // endpoint (up to ~60 seconds) until the purchase shows up, and only
-  // then shows the downloads.
+  // then shows the play links.
   var MAX_TRIES = 20;
   var POLL_MS = 3000;
   var tries = 0;
@@ -63,33 +63,58 @@
   function showXpReady() {
     title.textContent = 'XP added!';
     text.textContent = 'Your purchased XP is in your spendable balance. It never changes contest score, placement, prizes, or badges.';
-    document.getElementById('success-downloads').innerHTML = '<a class="btn block mt" href="/shop.html#xp-shop">Open XP Shop</a>';
+    document.getElementById('success-actions-list').innerHTML = '<a class="btn block mt" href="/shop.html#xp-shop">Open XP Shop</a>';
     document.getElementById('success-actions').classList.remove('hidden');
   }
-  function showReady(files) {
-    text.textContent = 'Your files are ready to download.';
-    var box = document.getElementById('success-downloads');
+  function showReady(data) {
+    var box = document.getElementById('success-actions-list');
     box.innerHTML = '';
-    (files || []).forEach(function (f) {
-      var a = document.createElement('a');
-      a.className = 'btn block mt';
-      a.href = '/api/shop/' + encodeURIComponent(productId) + '/download?file=' + encodeURIComponent(f.key);
-      a.textContent = 'Download: ' + f.label;
-      box.appendChild(a);
-    });
+    var category = (data && data.category) || '';
+    var playIds = (data && data.bundleProductIds && data.bundleProductIds.length) ? data.bundleProductIds : [productId];
+    if (category === 'drill' || category === 'free-drill' || category === 'drill-bundle') {
+      text.textContent = 'Your interactive drill pack is ready. Play it on this site. No download.';
+      playIds.forEach(function (bid) {
+        var a = document.createElement('a');
+        a.className = 'btn block mt';
+        a.href = '/drill-pack.html?pack=' + encodeURIComponent(bid);
+        var level = bid.indexOf('amc10') >= 0 ? 'AMC10' : bid.indexOf('amc8') >= 0 ? 'AMC8' : '';
+        var subject = bid.indexOf('number-theory') >= 0 ? 'Number Theory'
+          : bid.indexOf('counting-probability') >= 0 ? 'Counting and Probability'
+          : bid.indexOf('geometry') >= 0 ? 'Geometry'
+          : bid.indexOf('algebra') >= 0 ? 'Algebra' : 'Challenge Sampler';
+        a.textContent = 'Play ' + subject + (level ? ' ' + level : '');
+        box.appendChild(a);
+      });
+    } else if (category === 'puzzle-book' || category === 'puzzle-book-bundle') {
+      text.textContent = 'Your interactive puzzle book is ready. Play it on this site. No download.';
+      playIds.forEach(function (bid, i) {
+        var a = document.createElement('a');
+        a.className = 'btn block mt';
+        a.href = '/puzzle-book.html?book=' + encodeURIComponent(bid);
+        a.textContent = 'Play Book ' + (i + 1);
+        box.appendChild(a);
+      });
+    } else {
+      text.textContent = 'Your shop item is ready in the portal.';
+      var portal = document.createElement('a');
+      portal.className = 'btn block mt';
+      portal.href = '/portal.html';
+      portal.textContent = 'Open My shop items';
+      box.appendChild(portal);
+    }
     document.getElementById('success-actions').classList.remove('hidden');
   }
 
   function showStillProcessing() {
     title.textContent = 'Still processing';
-    text.textContent = productId.indexOf('xp-') === 0 ? 'Your payment is still being confirmed. Check your XP balance in a few minutes, or email help@primimath.com with your receipt.' : 'Your payment is still being confirmed, check My shop downloads in a few minutes, or email help@primimath.com with your receipt if it does not appear.';
+    text.textContent = productId.indexOf('xp-') === 0 ? 'Your payment is still being confirmed. Check your XP balance in a few minutes, or email help@primimath.com with your receipt.' : 'Your payment is still being confirmed, check My shop items in a few minutes, or email help@primimath.com with your receipt if it does not appear.';
     document.getElementById('success-actions').classList.remove('hidden');
   }
 
   function showBundleReady() {
     title.textContent = 'Bundle added!';
     text.textContent = 'Everything in your bundle is on your account. Credits wait in the Shop Bundles tab until you choose.';
-    document.getElementById('success-downloads').innerHTML = '<a class="btn block mt" href="/shop.html#bundles">Open Bundles</a>';
+    document.getElementById('success-actions-list').innerHTML = '<a class="btn block mt" href="/shop.html#bundles">Open Bundles</a>';
     document.getElementById('success-actions').classList.remove('hidden');
   }
   function checkOnce() {
@@ -116,7 +141,7 @@
         if (r.data.granted) { showBundleReady(); return; }
         if (r.data.credited) { showXpReady(); return; }
         if (r.data.owned) {
-          showReady(r.data.files);
+          showReady(r.data);
           return;
         }
         if (tries >= MAX_TRIES) {
@@ -131,7 +156,7 @@
         // until the time is up, then say so plainly.
         if (tries >= MAX_TRIES) {
           title.textContent = 'Something went wrong';
-          showError('Could not reach the server. Your payment may still have gone through, check My shop downloads, or email help@primimath.com with your receipt.');
+          showError('Could not reach the server. Your payment may still have gone through, check My shop items, or email help@primimath.com with your receipt.');
           return;
         }
         text.textContent = 'Confirming your payment…';
@@ -143,6 +168,6 @@
 })();
 </script>
 <footer style="text-align:center;padding:28px 20px 36px;font-size:.9rem;opacity:.75"><p>© 2026 Primi Math LLC. All rights reserved.</p></footer>
-<script src="/app.js?v=20261221-batch2"></script>
+<script src="/app.js?v=20261221-drillfix"></script>
 </body>
 </html>

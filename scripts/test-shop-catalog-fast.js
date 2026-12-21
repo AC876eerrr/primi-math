@@ -32,7 +32,7 @@ function staticChecks() {
     'mock catalog does not seed per request');
   assert(sessionStore.includes("finish(new Error('Session lookup timed out')"),
     'slow session lookup never mints a new identity');
-  assert(shop.includes('20261220-mystery36-2'), 'cache bust');
+  assert(shop.includes('20261221-drillfix'), 'cache bust');
 }
 
 async function timedJson(url) {
