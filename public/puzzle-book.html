@@ -96,7 +96,7 @@
 (function(){
 "use strict";
 var id=new URLSearchParams(location.search).get('book')||'puzzle-carnival';
-var book=null,current=1,tries=0,hintUsed=false,solutionUsed=false;
+var book=null,current=1,tries=0,hintUsed=false,solutionUsed=false,solvedCurrent=false,checking=false;
 var key='primi-puzzle-progress-v2-'+id;
 var progress={}; try{progress=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
 var legacyProgress={}; try{legacyProgress=JSON.parse(localStorage.getItem('primi-puzzle-progress-'+id)||'{}')}catch(e){}
@@ -169,38 +169,40 @@ for(var i=c*5+1;i<=c*5+5;i++){var locked=!book.owned&&i>1;var pz=book.puzzles[i-
 html+='<button style="animation-delay:'+((i-1)%5*45)+'ms" type="button" class="pb-node'+(progress[i]?' done':'')+(locked?' locked':'')+(i===current?' current':'')+'" data-n="'+i+'"><span class="num">'+(locked?'🔒':i)+'</span><span class="title">'+esc(pz.title)+'</span><span class="diff">'+esc(pz.difficulty)+' · up to '+maxStars(pz)+' stars</span><span class="stars">'+stars+'</span></button>'}
 html+='</div>'}document.getElementById('map').innerHTML=html;
 document.querySelectorAll('.pb-node').forEach(function(b){b.addEventListener('click',function(){openPuzzle(+b.dataset.n)})});renderStats()}
-function openPuzzle(n){current=n;tries=0;hintUsed=false;solutionUsed=false;renderMap();var p=book.puzzles[n-1];var card=document.getElementById('card');
+function openPuzzle(n){current=n;tries=0;hintUsed=false;solutionUsed=false;checking=false;solvedCurrent=earnedStars(n)>0;renderMap();var p=book.puzzles[n-1];var card=document.getElementById('card');
 if(!book.owned&&n>1){card.innerHTML='<h2>🔒 Puzzle '+n+': '+esc(p.title)+'</h2><p><span class="pb-difficulty">'+esc(p.difficulty)+' · up to '+maxStars(p)+' stars</span></p><p>This puzzle is inside the full interactive book.</p><p><a class="pb-btn" href="/shop.html#puzzle-books" style="display:inline-block;text-decoration:none">Get the book in the shop</a></p><p>Or try <button class="pb-btn ghost" id="try1" type="button">Puzzle 1 free</button></p>';
 document.getElementById('try1').onclick=function(){openPuzzle(1)};card.scrollIntoView({behavior:'smooth'});return}
-card.innerHTML='<p>Puzzle '+n+' of 20'+(!book.owned?' · free preview':'')+'</p><h2>'+esc(p.title)+'</h2><p><span class="pb-difficulty">'+esc(p.difficulty)+' · up to '+maxStars(p)+' stars</span>'+(earnedStars(n)?' <strong>Earned: '+starRow(n)+' ('+earnedStars(n)+' of '+maxStars(p)+')</strong>':'')+'</p><p>'+esc(p.story)+'</p>'
+card.innerHTML='<p>Puzzle '+n+' of 20'+(!book.owned?' · free preview':'')+'</p><h2>'+esc(p.title)+'</h2><p><span class="pb-difficulty">'+esc(p.difficulty)+' · up to '+maxStars(p)+' stars</span>'+(earnedStars(n)?' <strong>Solved: '+starRow(n)+' ('+earnedStars(n)+' of '+maxStars(p)+' stars locked)</strong>':'')+'</p><p>'+esc(p.story)+'</p>'
 +guideHtml(p)
 +(p.diagramUrl?'<h3>Diagram</h3><figure class="pb-diagram"><img src="'+esc(p.diagramUrl)+'" alt="'+esc(p.diagramAlt||('Original diagram for '+p.title))+'" loading="lazy"></figure>':'')
 +(p.example?'<div class="pb-example"><strong>Example:</strong> '+esc(p.example)+'</div>':'')
 +winHtml(p)
-+'<div class="pb-answer"><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer" placeholder="Your answer">'
-+'<button class="pb-btn" id="check" type="button">Check answer</button>'
-+'<button class="pb-btn ghost" id="hint" type="button">Hint</button>'
-+'<button class="pb-btn ghost" id="reveal" type="button">Show solution</button></div>'
-+'<p class="pb-feedback" id="feedback" role="status"></p><div id="extra"></div>'
++'<div class="pb-answer"><input id="ans" inputmode="numeric" autocomplete="off" aria-label="Your answer" placeholder="'+(solvedCurrent?'Already solved':'Your answer')+'"'+(solvedCurrent?' disabled':'')+'>'
++'<button class="pb-btn" id="check" type="button"'+(solvedCurrent?' disabled':'')+'>'+(solvedCurrent?'Solved ✓':'Check answer')+'</button>'
++'<button class="pb-btn ghost" id="hint" type="button"'+(solvedCurrent?' disabled':'')+'>Hint</button>'
++'<button class="pb-btn ghost" id="reveal" type="button">'+(solvedCurrent?'Review solution':'Show solution')+'</button></div>'
++'<p class="pb-feedback" id="feedback" role="status">'+(solvedCurrent?('Already solved. Your '+earnedStars(n)+' stars are locked forever. Review the solution only.'):'')+'</p><div id="extra"></div>'
 +(n<20?'<p><button class="pb-btn ghost" id="next" type="button">Next puzzle →</button></p>':'');
 document.getElementById('check').onclick=check;
 document.getElementById('ans').addEventListener('keydown',function(e){if(e.key==='Enter')check()});
-document.getElementById('hint').onclick=function(){hintUsed=true;pbSound('hint');document.getElementById('extra').innerHTML='<div class="pb-example"><strong>Hint:</strong> '+esc(p.hint)+'</div>'};
-document.getElementById('reveal').onclick=function(){solutionUsed=true;reveal()};
+document.getElementById('hint').onclick=function(){if(solvedCurrent||checking)return;hintUsed=true;pbSound('hint');document.getElementById('extra').innerHTML='<div class="pb-example"><strong>Hint:</strong> '+esc(p.hint)+'</div>'};
+document.getElementById('reveal').onclick=function(){if(!solvedCurrent)solutionUsed=true;reveal()};
 var next=document.getElementById('next');if(next)next.onclick=function(){openPuzzle(n+1);document.getElementById('card').scrollIntoView({behavior:'smooth'})};
 }
 function post(path,body){return fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
-function award(){var p=book.puzzles[current-1],m=maxStars(p);var stars=solutionUsed?1:(hintUsed||tries>1)?Math.max(1,m-1):m;if(!progress[current]||progress[current]<stars)progress[current]=stars;save();renderMap();return progress[current]}
-function check(){var v=document.getElementById('ans').value.trim();var fb=document.getElementById('feedback');
-if(!v){fb.textContent='Type your answer first.';return}tries++;
+function award(){if(progress[current]>0)return progress[current];var p=book.puzzles[current-1],m=maxStars(p);progress[current]=solutionUsed?1:(hintUsed||tries>1)?Math.max(1,m-1):m;save();renderMap();return progress[current]}
+function lockSolved(){solvedCurrent=true;checking=false;var c=document.getElementById('check');if(c){c.disabled=true;c.textContent='Solved ✓'}var a=document.getElementById('ans');if(a)a.disabled=true;var h=document.getElementById('hint');if(h)h.disabled=true;var r=document.getElementById('reveal');if(r)r.textContent='Review solution'}
+function check(){if(checking||solvedCurrent||progress[current]>0)return;var v=document.getElementById('ans').value.trim();var fb=document.getElementById('feedback');
+if(!v){fb.textContent='Type your answer first.';return}tries++;checking=true;document.getElementById('check').disabled=true;document.getElementById('ans').disabled=true;
 post('/api/puzzle-books/'+encodeURIComponent(id)+'/check',{n:current,answer:v}).then(function(out){
-if(out.correct){var earned=award();pbSound('correct');document.getElementById('check').disabled=true;document.getElementById('check').textContent='Solved ✓';document.getElementById('ans').disabled=true;fb.textContent='🎉 Correct! You earned '+earned+' of '+maxStars(book.puzzles[current-1])+' stars!';confetti();
+if(out.correct){var earned=award();pbSound('correct');lockSolved();fb.textContent='🎉 Correct! You earned '+earned+' of '+maxStars(book.puzzles[current-1])+' stars, locked forever!';confetti();
 document.getElementById('extra').innerHTML='<div class="pb-solution"><strong>Solution:</strong> '+esc(out.solution)+'</div>'}
-else{pbSound('wrong');fb.textContent='Not quite. Try again, or tap Hint. You can do it!';}
-}).catch(function(){fb.textContent='Could not check right now. Try again.'})}
-function reveal(){post('/api/puzzle-books/'+encodeURIComponent(id)+'/reveal',{n:current}).then(function(out){
+else{checking=false;document.getElementById('check').disabled=false;document.getElementById('ans').disabled=false;pbSound('wrong');fb.textContent='Not quite. Try again, or tap Hint. You can do it!';}
+}).catch(function(){checking=false;document.getElementById('check').disabled=false;document.getElementById('ans').disabled=false;fb.textContent='Could not check right now. Try again.'})}
+function reveal(){if(checking)return;var alreadySolved=progress[current]>0;post('/api/puzzle-books/'+encodeURIComponent(id)+'/reveal',{n:current}).then(function(out){
 document.getElementById('extra').innerHTML='<div class="pb-solution"><strong>Answer: '+esc(out.answerText)+'</strong><br>'+esc(out.solution)+'</div>';
-var earned=award();document.getElementById('feedback').textContent='Study the solution, then try the next puzzle! Earned '+earned+' of '+maxStars(book.puzzles[current-1])+' stars.'})}
+if(alreadySolved){document.getElementById('feedback').textContent='Review only. Your '+progress[current]+' stars stay locked.'}
+else{var earned=award();lockSolved();document.getElementById('feedback').textContent='Solution shown. This puzzle is solved for '+earned+' star, locked forever.'}})}
 var st=document.getElementById('soundToggle');function paintSound(){st.textContent=soundOn?'🔊':'🔇'}paintSound();st.onclick=function(){soundOn=!soundOn;localStorage.setItem('primi-puzzle-sound',soundOn?'on':'off');paintSound();pbSound('hint')};
 fetch('/api/puzzle-books/'+encodeURIComponent(id)).then(function(r){return r.json()}).then(function(out){
 if(!out.ok)throw new Error(out.error||'not found');book=out.book;migrateLegacy();
