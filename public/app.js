@@ -53,6 +53,7 @@ const state = {
 
 /* ---------- Features 1, 2, 4: autosave, flags, server clock ---------- */
 const TEST_BACKUP_KEY = 'ptm-test-backup';
+const ACTIVE_TEST_KEY = 'ptm-active-test';
 const SAVE_BACKOFF_MS = [1000, 3000, 10000];
 const SAVE_DEBOUNCE_MS = 2500;
 const saveState = {
@@ -412,7 +413,7 @@ function activateTestFullscreen(kind, opts) {
   if (document.body) document.body.classList.add('test-focus-mode');
   hideFullscreenWarning(kind);
   updateFullscreenUI();
-  if (!optional && !fullscreenElementNow() && !fullscreenTest.requestPending) requestTestFullscreen(kind);
+  if (!optional && !(opts && opts.autoResume) && !fullscreenElementNow() && !fullscreenTest.requestPending) requestTestFullscreen(kind);
 }
 
 function finishTestFullscreen(kind) {
@@ -1080,6 +1081,7 @@ function writeTestBackup(kind) {
       }));
     }
   } catch (e) { /* storage unavailable or full, the server save still runs */ }
+  writeActiveTestMarker(kind);
 }
 function readTestBackup(kind, mockId) {
   try {
@@ -1092,6 +1094,58 @@ function readTestBackup(kind, mockId) {
 function clearTestBackup(kind, mockId) {
   try { window.localStorage.removeItem(kind === 'mock' ? mockBackupKey(mockId) : TEST_BACKUP_KEY); } catch (e) { /* ignore */ }
 }
+
+/* Refresh resume marker (sessionStorage, this tab only): set while a
+   mock/contest is open and cleared on submit/result/logout. On portal
+   load it auto-resumes the SAME server session instead of dropping the
+   student on the rules page. Question index also lives in the local
+   backup, which is now kept (not cleared) after successful autosaves. */
+function writeActiveTestMarker(kind) {
+  const t = kind === 'mock' ? state.mockTest : state.test;
+  if (!t || !t.sessionId) return;
+  try {
+    window.sessionStorage.setItem(ACTIVE_TEST_KEY, JSON.stringify({
+      kind,
+      mockId: kind === 'mock' ? t.mockTestId : null,
+      sessionId: t.sessionId,
+      timingMode: kind === 'mock' ? t.timingMode : 'timed',
+      questionIndex: kind === 'mock' ? state.mockTestIndex : state.testIndex,
+      username: state.portalStudent ? state.portalStudent.username : null,
+    }));
+  } catch (e) { /* ignore */ }
+}
+function readActiveTestMarker() {
+  try {
+    const parsed = JSON.parse(window.sessionStorage.getItem(ACTIVE_TEST_KEY) || 'null');
+    return (parsed && (parsed.kind === 'mock' || parsed.kind === 'contest')) ? parsed : null;
+  } catch (e) { return null; }
+}
+function clearActiveTestMarker(kind) {
+  try {
+    const marker = readActiveTestMarker();
+    if (!kind || !marker || marker.kind === kind) window.sessionStorage.removeItem(ACTIVE_TEST_KEY);
+  } catch (e) { /* ignore */ }
+}
+/* Navigation persist: update only the question index, never overwrite
+   backup answers (render runs before mergeBackupAfterStart on resume). */
+function persistQuestionIndex(kind) {
+  writeActiveTestMarker(kind);
+  try {
+    const t = kind === 'mock' ? state.mockTest : state.test;
+    if (!t) return;
+    const key = kind === 'mock' ? mockBackupKey(t.mockTestId) : TEST_BACKUP_KEY;
+    const backup = readTestBackup(kind, kind === 'mock' ? t.mockTestId : null);
+    if (backup && backup.sessionId === t.sessionId) {
+      backup.questionIndex = kind === 'mock' ? state.mockTestIndex : state.testIndex;
+      backup.savedAt = new Date().toISOString();
+      window.localStorage.setItem(key, JSON.stringify(backup));
+    }
+  } catch (e) { /* ignore */ }
+}
+window.addEventListener('pagehide', () => {
+  if (state.mockTest && !state.mockSubmitted) writeTestBackup('mock');
+  if (state.test && state.testActive && !state.testSubmitted) writeTestBackup('contest');
+});
 
 /* After /start returns the server answers, re-send any backup answers the
    server does not have yet (compare key by key, server wins on conflict),
@@ -1127,7 +1181,8 @@ async function mergeBackupAfterStart(kind) {
     if (isMock) { renderMockQuestion(); updateMockAnsweredCount(); }
     else { renderQuestion(); updateAnsweredCount(); }
   } else {
-    clearTestBackup(kind, isMock ? t.mockTestId : null);
+    // Keep the backup: it carries the question index for refresh resume.
+    writeTestBackup(kind);
   }
 }
 
@@ -1188,7 +1243,7 @@ async function attemptSave(kind, seq) {
     s.pending = false;
     s.attempt = 0;
     setAutosaveNote(kind, 'saved');
-    clearTestBackup(kind, isMock ? t.mockTestId : null);
+    writeTestBackup(kind); // keep question index + marker for refresh
     return;
   }
   // Retry on network failure or a 5xx; a 4xx means there is no test in
@@ -1235,7 +1290,8 @@ async function heartbeatTick(kind) {
 }
 
 /* Resume: the rules view shows a button when an unsubmitted in-progress
-   test exists. Never auto-starts. Clicking calls the existing /start
+   test exists. A refresh mid-test auto-resumes via the session marker
+   (autoResumeActiveTest). Clicking calls the existing /start
    endpoint; beginTest/beginMockTest restore the question index from the
    local backup, and the timer continues from the server endsAt. */
 function latestMockBackup() {
@@ -1277,17 +1333,17 @@ function updateResumeButtons() {
 }
 /* Resume is separate from starting a new test, so it does not require
    the pretest checklist again. */
-async function handleResumeTest() {
+async function handleResumeTest(opts) {
   const btn = $('#resume-test-btn');
   if (btn) { btn.disabled = true; btn.textContent = 'Resuming…'; }
-  primeTestFullscreen('contest');
+  if (!opts || !opts.autoResume) primeTestFullscreen('contest');
   try {
     const { data } = await api('/api/test/start', { method: 'POST', body: JSON.stringify({}) });
     if (data && data.submitted) {
       showResult({ score: data.score, total: data.total || 150, elapsedSeconds: data.elapsedSeconds, prizeDisqualified: data.prizeDisqualified, report: data.report, counts: data.counts, correctCount: data.correctCount, wrongCount: data.wrongCount, blankCount: data.blankCount, scratchUpload: data.scratchUpload });
       return;
     }
-    if (data && data.problems && data.problems.length) { beginTest(data); return; }
+    if (data && data.problems && data.problems.length) { beginTest(data, opts); return; }
     portalShowRules();
   } catch (e) {
     portalShowRules();
@@ -1299,6 +1355,28 @@ function handleResumeMockTest() {
   const backup = latestMockBackup();
   if (!backup) { portalShowRules(); return; }
   startMockTest(backup.id, { resume: true });
+}
+
+/* Portal load after a refresh mid-test: go straight back into the same
+   mock/contest (same question from backup, answers/order/mode/timer
+   from the server session). Contest requires the server to report an
+   in-progress session; mock uses resumeOnly so a stale marker can
+   never create a fresh attempt. Returns true when resuming. */
+function autoResumeActiveTest(test) {
+  const marker = readActiveTestMarker();
+  if (!marker || !document.getElementById('portal-mock-test')) return false;
+  if (marker.username && state.portalStudent && marker.username !== state.portalStudent.username) {
+    clearActiveTestMarker();
+    return false;
+  }
+  if (marker.kind === 'contest') {
+    if (!test || test.status !== 'in-progress') { clearActiveTestMarker('contest'); return false; }
+    handleResumeTest({ autoResume: true });
+    return true;
+  }
+  if (!marker.mockId) { clearActiveTestMarker('mock'); return false; }
+  startMockTest(marker.mockId, { resume: true, autoResume: true });
+  return true;
 }
 
 /* ---------- Feature 2: flagging ---------- */
@@ -2583,6 +2661,7 @@ function portalShowLogin() {
 }
 
 function portalShowRules() {
+  clearActiveTestMarker();
   stopTestFullscreen(true);
   $('#portal-login').classList.add('hidden');
   $('#portal-main').classList.remove('hidden');
@@ -2699,6 +2778,8 @@ function updateStartButton() {
 
 function showResult(result) {
   result = result || {};
+  clearActiveTestMarker('contest');
+  clearTestBackup('contest');
   finishTestFullscreen('contest');
   stopProblemTiming('contest');
   stopTestTimer();
@@ -2911,6 +2992,7 @@ function enterPortal(student, test, scratchUpload) {
     return;
   }
   if (test && test.prizeDisqualified) state.disqualified = true;
+  if (autoResumeActiveTest(test)) return;
   portalShowRules();
   consumePendingMockMode();
 }
@@ -2932,6 +3014,7 @@ async function restorePortalSession() {
 
 async function handlePortalLogout() {
   try { await api('/api/portal/logout', { method: 'POST' }); } catch (e) { /* ignore */ }
+  clearActiveTestMarker();
   state.portalStudent = null;
   state.portalTest = null;
   state.test = null;
@@ -3031,7 +3114,7 @@ async function handleStartTest() {
   }
 }
 
-function beginTest(data) {
+function beginTest(data, opts) {
   const backup = readTestBackup('contest');
   const sameSession = !!(backup && backup.sessionId === data.sessionId);
   state.test = {
@@ -3080,7 +3163,8 @@ function beginTest(data) {
   setupScratchpad('contest');
   restoreScratchpad('contest');
   mergeBackupAfterStart('contest');
-  activateTestFullscreen('contest');
+  writeTestBackup('contest');
+  activateTestFullscreen('contest', { autoResume: !!(opts && opts.autoResume) });
   window.scrollTo(0, 0);
 }
 
@@ -3172,6 +3256,7 @@ function renderQuestion() {
   $('#next-q-btn').disabled = state.testIndex === state.test.problems.length - 1;
   updateNavState();
   updateFlagButton('contest');
+  persistQuestionIndex('contest');
 }
 
 async function selectOption(problem, option) {
@@ -3842,7 +3927,7 @@ function shopCardHtml(p, loggedIn) {
       + '<div class="drill-facts"><span class="drill-fact">' + esc(p.level || '') + '</span><span class="drill-fact">' + (isTrilogy ? '3 books · 60 puzzles' : '20 puzzles') + '</span><span class="drill-fact">Interactive on site</span><span class="drill-fact">Lifetime portal access</span><span class="drill-fact">No download</span><span class="drill-fact">Hints + stars</span></div>'
       + (p.owned ? '<div class="drill-owned">' + (TEST_SITE ? 'Free and unlocked on this test site.' : isTrilogy ? 'You own this puzzle trilogy.' : 'You own this puzzle book.') + '</div>' : '')
       + '<div class="mock-price">' + price + '</div>'
-      + '<div class="mock-action">' + (p.owned ? action : '<a class="btn ghost small" href="/puzzle-book.html?book=' + esc(isTrilogy ? (p.bundleProductIds || [])[0] : p.id) + '">Try Puzzle 1 free</a> ' + action) + '</div></div></article>';
+      + '<div class="mock-action">' + (p.owned || isTrilogy ? action : '<a class="btn ghost small" href="/puzzle-book.html?book=' + esc(p.id) + '">Try Puzzle 1 free</a> ' + action) + '</div></div></article>';
   }
   const DRILL_RANGES = {
     'drill-amc8-number-theory-v2': 'Easy Q1-10 · Medium Q11-30 · Hard Q31-50',
@@ -4303,13 +4388,13 @@ async function startMockTest(id, opts) {
     // if a finished timed attempt left the page in full screen.
     fullscreenTest.optional = true;
     if (fullscreenElementNow()) exitTestFullscreen();
-  } else {
+  } else if (!opts.autoResume) {
     primeTestFullscreen('mock');
   }
   try {
     const { status, data } = await api('/api/mock-tests/' + encodeURIComponent(id) + '/start', {
       method: 'POST',
-      body: JSON.stringify({ timingMode: opts.timingMode === 'untimed' ? 'untimed' : 'timed' }),
+      body: JSON.stringify({ timingMode: opts.timingMode === 'untimed' ? 'untimed' : 'timed', resumeOnly: !!opts.autoResume }),
     });
     if (status === 403 && data && data.error === 'access-expired') {
       const date = data.expiresAt ? fmtAccessDate(data.expiresAt) : '';
@@ -4326,12 +4411,14 @@ async function startMockTest(id, opts) {
     if (data && data.review) { showMockResult(data); return; }
     if (!data || !data.problems || !data.problems.length) {
       cancelPendingTestFullscreen('mock');
+      if (opts.autoResume) { portalShowRules(); return; }
       window.alert('The mock test could not be loaded. Please try again.');
       return;
     }
     beginMockTest(data, opts);
   } catch (e) {
     cancelPendingTestFullscreen('mock');
+    if (opts.autoResume) { portalShowRules(); return; }
     window.alert('Could not reach the server. Please try again.');
   }
 }
@@ -4403,7 +4490,7 @@ function beginMockTest(data, opts) {
       : '<strong>Timed practice: 30 minutes.</strong> No prizes, but scoring matches the contest: correct +5 points on questions 1 to 5, +10 on questions 6 to 10, +15 on questions 11 to 15, blank +1 point, wrong -2.5 points on questions 1 to 5, -5 points on questions 6 to 10, and -7.5 points on questions 11 to 15, maximum 150. The mock opens in full screen when your browser allows it, the countdown stays pinned at the top, and exiting full screen shows a warning. Your score and the correct answers are shown when you submit.';
   }
   if (timingMode === 'untimed' && fullscreenElementNow()) exitTestFullscreen();
-  activateTestFullscreen('mock', { optional: timingMode === 'untimed' });
+  activateTestFullscreen('mock', { optional: timingMode === 'untimed', autoResume: !!(opts && opts.autoResume) });
   window.scrollTo(0, 0);
 }
 
@@ -4575,6 +4662,7 @@ function renderMockQuestion() {
   updateMockNavState();
   syncMockHintEls();
   updateFlagButton('mock');
+  persistQuestionIndex('mock');
 }
 
 async function selectMockOption(problem, option) {
@@ -4626,6 +4714,9 @@ async function submitMockTest(auto) {
 
 function showMockResult(data) {
   data = data || {};
+  clearActiveTestMarker('mock');
+  if (state.mockTest) clearTestBackup('mock', state.mockTest.mockTestId);
+  else if (data.mockTestId) clearTestBackup('mock', data.mockTestId);
   finishTestFullscreen('mock');
   stopProblemTiming('mock');
   stopMockTimer();
