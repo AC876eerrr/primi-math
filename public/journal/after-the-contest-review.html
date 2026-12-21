@@ -30,6 +30,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<style id="journal-answer-style">
+#journal-article details{margin:14px 0;padding:14px 16px;border:1px solid var(--border);border-left:4px solid var(--journal-accent,var(--page-accent));border-radius:12px;background:var(--panel)}
+#journal-article summary{cursor:pointer;font-weight:700;color:var(--journal-accent-text,var(--text))}
+#journal-article details[open] summary{margin-bottom:10px}
+</style>
 </head><body data-page="journal">
 
 <div class="sticky-head">
@@ -74,7 +79,7 @@
         <h1>After the Contest: How to Review Your Mistakes and Actually Improve</h1>
         <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
         <figure class="journal-hero">
-          <img src="/journal/images/journal-hero-1.jpg" alt="A student working through a challenging math problem" loading="lazy">
+          <img src="/journal/images/after-the-contest-review.jpg" alt="A student reviewing contest mistakes with a magnifying glass and rising graph" loading="lazy">
         </figure>
         <p>Most students check their score, feel happy or disappointed for a day, and never look at the problems again. That wastes the most valuable study material you will ever get: problems you personally got wrong, under real pressure, for reasons you can discover.</p>
         <p>A short, honest review after each contest will improve your next score more than a week of random practice.</p>
@@ -90,6 +95,31 @@
         <p>Before reading the official solution, try the problem again with no timer. You will be surprised how many you can now solve. Only then read the solution and compare approaches. The gap between your method and the official method is exactly what you are trying to learn.</p>
         <h2 class="sec-title">Pick One Fix for Next Time</h2>
         <p>Do not try to fix everything. Choose the single most common cause of your misses and make it your focus for the next few weeks. One real fix per contest adds up fast across a year of competing.</p>
+        <h2 class="sec-title">A Worked Review, Start to Finish</h2>
+        <p>Suppose you missed this problem: how many whole numbers from 1 to 30 are multiples of 3 or multiples of 5? During the contest you wrote $10+6=16$, because there are 10 multiples of 3 and 6 multiples of 5. The correct answer is 14. Do not just copy 14 into a notebook. First redo it slowly. Listing gives multiples of 3: $3,6,9,12,15,18,21,24,27,30$, and multiples of 5: $5,10,15,20,25,30$. The numbers 15 and 30 appear in both lists, so they were counted twice. The count is $10+6-2=14$.</p>
+        <p>Now name the bucket. This was not a calculation slip, because $10+6$ really is 16. It was a double counting idea you had not yet made automatic. That distinction matters. Arithmetic drills would not fix it. A better fix is one sentence you can reuse: when two groups overlap, subtract the overlap once. Write that sentence beside the problem, then solve one similar problem the next day without looking. If you can do that, the miss has turned into a tool.</p>
+        <h2 class="sec-title">Try It Yourself</h2>
+        <p>Use these three review drills after your next practice set. Try each one before opening the answer.</p>
+        <ol>
+          <li>You answered 18 for the perimeter of a square with side length 6. What bucket is this, and what is the correct perimeter?
+            <details><summary>Show answer</summary><p>It is most likely a formula slip or a misread, since $6 \times 3=18$ uses three sides. A square has four sides, so the perimeter is $4 \times 6=24$. Your fix is to sketch and tick each side as you count it.</p></details>
+          </li>
+          <li>How many whole numbers from 1 to 20 are multiples of 2 or multiples of 7?
+            <details><summary>Show answer</summary><p>There are 10 multiples of 2 and 2 multiples of 7, namely 7 and 14. Only 14 is in both groups, so the answer is $10+2-1=11$.</p></details>
+          </li>
+          <li>Pick one problem you solved correctly but slowly. Write the first move you wish you had seen sooner. What would you look for next time?
+            <details><summary>Show a sample answer</summary><p>Sample: I expanded everything before noticing a common factor. Next time I will scan for a shared factor before multiplying. Your answer will differ, but it should name a first move, not just say be faster.</p></details>
+          </li>
+        </ol>
+        <h2 class="sec-title">Common Review Mistakes</h2>
+        <ul>
+          <li>Reading the solution first, nodding, and calling that learning.</li>
+          <li>Reviewing only the hardest problem. The medium problem you almost had is often the one closest to becoming points.</li>
+          <li>Writing vague notes like be careful. Name the exact check, such as reread the final question before choosing.</li>
+          <li>Reviewing while still upset. Take a break, eat something, then return with a pencil and a calmer head.</li>
+        </ul>
+        <h2 class="sec-title">A 40 Minute Mini Plan</h2>
+        <p>Spend 5 minutes sorting misses into buckets. Spend 20 minutes redoing the two or three misses that felt closest. Spend 10 minutes reading solutions only for those problems and writing one reusable sentence for each. Spend the final 5 minutes choosing one fix and one practice topic for the week. Parents can help most by asking, which problem taught you the most, instead of starting with the score. Praise the honest bucket and the clear next step.</p>
         <p>Your mistakes are a map of exactly what to practice next. Bring that map to our <a href="/practice.html">practice page</a> and start with your biggest bucket.</p>
         </div>
         <p><a href="/journal.html">Back to the Journal</a></p>

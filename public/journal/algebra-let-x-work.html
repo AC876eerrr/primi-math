@@ -30,6 +30,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<style id="journal-answer-style">
+#journal-article details{margin:14px 0;padding:14px 16px;border:1px solid var(--border);border-left:4px solid var(--journal-accent,var(--page-accent));border-radius:12px;background:var(--panel)}
+#journal-article summary{cursor:pointer;font-weight:700;color:var(--journal-accent-text,var(--text))}
+#journal-article details[open] summary{margin-bottom:10px}
+</style>
 </head><body data-page="journal">
 
 <div class="sticky-head">
@@ -72,9 +77,9 @@
         <div id="journal-article" style="--journal-accent:var(--violet);--journal-accent-text:var(--violet-text)">
         <p class="eyebrow">Math Ideas to Explore</p>
         <h1>Let x Do the Work: A Friendly First Step Into Algebra</h1>
-        <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
+        <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 6 minutes</p>
         <figure class="journal-hero">
-          <img src="/journal/images/journal-hero-5.jpg" alt="A student exploring a new math idea with curiosity" loading="lazy">
+          <img src="/journal/images/algebra-let-x-work.jpg" alt="A student using a glowing x shaped key to open a treasure chest" loading="lazy">
         </figure>
         <p>Word problems scare students because the unknown quantity hides inside a story. Algebra gives you a superpower for exactly this: give the unknown a name, usually x, and let the story turn into an equation.</p>
         <p>Once the equation is written, solving it is usually the easy part.</p>
@@ -89,6 +94,26 @@
         <p>Sometimes the smartest choice is not the final answer but a smaller piece. If a problem involves a number and its double, let x be the smaller number, so the double is $2x$ with no fractions. A clever choice keeps the equation clean.</p>
         <h2 class="sec-title">Always Check in the Story</h2>
         <p>Plug your answer back into the original words, not just the equation. If the story says the total is 26 and your numbers add to 26, you are done. Checking in the story catches translation mistakes, which are far more common than algebra mistakes.</p>
+
+        <h2 class="sec-title">Why Naming Works</h2>
+        <p>A letter lets you calculate with a number before you know it. That sounds like cheating, but it is the whole trick. You can double $x$, add 3 to it, and compare it with a total, all while $x$ is still unknown. The equation records every clue in the story at once, so your memory does not have to juggle them. Instead of guessing pairs, name the simpler quantity and write the other using it. Words like more than, less than, twice, and total become symbols, one phrase at a time. If a phrase feels slippery, test it with a pretend number. If the width were 10 and the length were 3 more than twice the width, the length would be 23, which shows the order is $2x+3$, not $2(x+3)$.</p>
+        <h2 class="sec-title">A Fully Worked Example</h2>
+        <p>A rectangle has perimeter 36 centimeters. Its length is 3 centimeters more than twice its width. Find both side lengths. Let $w$ be the width, because the length is described using the width. Then the length is $2w+3$. Going around the rectangle gives two widths and two lengths, so $2(w+2w+3)=36$. Simplify inside first: $2(3w+3)=36$, so $6w+6=36$. Subtract 6 from both sides to get $6w=30$, then divide by 6 to get $w=5$. The length is $2(5)+3=13$ centimeters. Now check in the story, not just the equation: twice the width plus 3 is $10+3=13$, and the perimeter is $5+13+5+13=36$. Both clues fit, so the answer is complete. Solving found only the width, so finish by finding the length too.</p>
+        <h2 class="sec-title">Try It Yourself</h2>
+        <ol>
+          <li>Five less than four times a number is 35. Find the number. <details><summary>Answer</summary><p>Let the number be $x$. Then $4x-5=35$, so $4x=40$ and $x=10$. Check: four times 10, minus 5, is 35.</p></details></li>
+          <li>Two numbers add to 41. The larger number is 9 more than the smaller number. Find both numbers. <details><summary>Answer</summary><p>Let the smaller number be $x$, so the larger is $x+9$. Then $x+(x+9)=41$, giving $2x=32$ and $x=16$. The numbers are 16 and 25, which add to 41 and differ by 9.</p></details></li>
+          <li>Six identical notebooks and a 4 dollar pen cost 28 dollars in total. How much does one notebook cost? <details><summary>Answer</summary><p>Let one notebook cost $n$ dollars. Then $6n+4=28$, so $6n=24$ and $n=4$. One notebook costs 4 dollars. Check: $6 \times 4+4=28$.</p></details></li>
+        </ol>
+        <h2 class="sec-title">Common Mistakes and Parent Tips</h2>
+        <p>The most common mistake is reversing subtraction: 5 less than $x$ is $x-5$, not $5-x$. Another is naming $x$ without writing what it means, then forgetting whether it was the width, the smaller number, or the price of one item. A third is stopping at $x$ when the question asked for something built from $x$. Parents can help by asking one question only: what does your letter stand for? Then ask the student to read the equation aloud as a sentence and compare it with the story. Let the student translate each phrase out loud.</p>
+        <h2 class="sec-title">Your Algebra Checklist</h2>
+        <ul>
+          <li>Write a sentence naming $x$, with units if there are units.</li>
+          <li>Express every other quantity using $x$.</li>
+          <li>Translate one phrase at a time, then solve by undoing.</li>
+          <li>Answer the exact question asked, then check in the story.</li>
+        </ul>
         <p>Naming the unknown is a habit, not a talent. Build it with our <a href="/shop.html">algebra drills</a>, where word problems are waiting.</p>
         </div>
         <p><a href="/journal.html">Back to the Journal</a></p>

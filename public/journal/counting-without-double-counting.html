@@ -30,6 +30,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<style id="journal-answer-style">
+#journal-article details{margin:14px 0;padding:14px 16px;border:1px solid var(--border);border-left:4px solid var(--journal-accent,var(--page-accent));border-radius:12px;background:var(--panel)}
+#journal-article summary{cursor:pointer;font-weight:700;color:var(--journal-accent-text,var(--text))}
+#journal-article details[open] summary{margin-bottom:10px}
+</style>
 </head><body data-page="journal">
 
 <div class="sticky-head">
@@ -72,9 +77,9 @@
         <div id="journal-article" style="--journal-accent:var(--gold);--journal-accent-text:var(--gold-text)">
         <p class="eyebrow">Math Ideas to Explore</p>
         <h1>Counting Without Double-Counting: The Heart of Combinatorics</h1>
-        <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 5 minutes</p>
+        <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 7 minutes</p>
         <figure class="journal-hero">
-          <img src="/journal/images/journal-hero-3.jpg" alt="A student exploring a new math idea with curiosity" loading="lazy">
+          <img src="/journal/images/counting-without-double-counting.jpg" alt="Students connected by glowing handshake lines above grouped counting tokens" loading="lazy">
         </figure>
         <p>Counting problems ask a deceptively simple question: how many ways? How many outfits, how many paths, how many handshakes. The hard part is never the arithmetic. The hard part is counting everything exactly once.</p>
         <p>Two ideas handle most counting problems you will meet: multiply independent choices, and organize by cases.</p>
@@ -89,6 +94,50 @@
         <p>If 6 people each shake hands with every other person once, how many handshakes happen? Each of the 6 people shakes 5 hands, giving $6 \times 5 = 30$, but every handshake got counted twice, once from each side. Divide by 2 to get 15. Noticing double-counting, and fixing it by dividing, is one of the most useful moves in all of counting.</p>
         <h2 class="sec-title">When in Doubt, Make Cases</h2>
         <p>If a problem has a restriction, split it into cases that do not overlap, count each case, and add. Cases might be based on the first digit, or on whether a particular person is included. Organized cases turn a scary count into several easy ones.</p>
+        <h2 class="sec-title">First Ask: Does Order Matter?</h2>
+        <p>Before you multiply anything, decide what counts as a different outcome. Suppose five students are running for two different jobs, president and vice president. Choosing Ana as president and Ben as vice president is different from choosing Ben as president and Ana as vice president, because the jobs are different. There are 5 choices for president and then 4 choices left for vice president, so there are $5 \times 4 = 20$ outcomes.</p>
+        <p>Now suppose the same five students are choosing a two person committee with no special jobs. The pair Ana and Ben is the same committee as Ben and Ana. The multiplication $5 \times 4 = 20$ counts every committee twice, once in each order. Divide by 2 to get 10 committees. This is the handshake idea again. Each pair was counted from both sides.</p>
+        <p>That one question, does order matter, separates a huge family of problems. Arrangements, rankings, passwords, and numbers usually care about order. Committees, pairs, handshakes, and sets of toppings usually do not. If order does not matter, expect to divide out the extra orders at the end, but only when every outcome was counted the same number of times.</p>
+        <h2 class="sec-title">Handle the Restriction First</h2>
+        <p>Restrictions are easier to respect before you have used up your choices. Here is a full example. How many three digit even numbers can be made using the digits 0, 1, 2, 3, 4, and 5, if no digit may repeat?</p>
+        <p>The word even restricts the units digit, and the phrase three digit restricts the hundreds digit, because it cannot be 0. Those two restrictions interact, so split into cases based on the units digit.</p>
+        <ul>
+          <li><strong>Units digit is 0.</strong> The hundreds digit can be any of 1, 2, 3, 4, or 5, giving 5 choices. Two digits are now used, so 4 digits remain for the tens place. This case gives $5 \times 4 = 20$ numbers.</li>
+          <li><strong>Units digit is 2.</strong> The hundreds digit cannot be 0 and cannot be 2, so it has 4 choices: 1, 3, 4, or 5. Then 4 digits remain for the tens place, including 0. This case gives $4 \times 4 = 16$ numbers.</li>
+          <li><strong>Units digit is 4.</strong> By the same reasoning, the hundreds digit has 4 choices and the tens digit has 4 choices. This case also gives $4 \times 4 = 16$ numbers.</li>
+        </ul>
+        <p>The cases do not overlap, because a number cannot end in two different digits, and together they cover every even number. So add them: $20+16+16=52$. We chose the restricted places first and the free tens place last.</p>
+        <h2 class="sec-title">Count the Opposite When It Is Easier</h2>
+        <p>Phrases like at least one often hide a long list of cases. At least one could mean exactly one, exactly two, exactly three, and so on. The opposite, none, is usually a single case. Count everything, subtract the unwanted none case, and you are done. This is called complementary counting.</p>
+        <p>For example, a club has 8 students, including 2 captains. How many three person committees include at least one captain? First count all committees. Choosing 3 students from 8, with order not mattering, gives $\binom{8}{3}=56$ committees. Now count the committees with no captain. Those must choose all 3 members from the other 6 students, giving $\binom{6}{3}=20$ committees. Subtract: $56-20=36$. So 36 committees include at least one captain.</p>
+        <h2 class="sec-title">When Groups Overlap, Subtract the Overlap Once</h2>
+        <p>Adding is correct only when the groups do not overlap. Suppose 18 students play soccer, 14 play basketball, and 7 play both. How many students play at least one of the two sports? The tempting answer is $18+14=32$, but the 7 students who play both were counted twice, once as soccer players and once as basketball players. Subtract one copy of the overlap: $18+14-7=25$. A quick picture helps. Draw two overlapping circles. The overlap region holds 7 students, the soccer only region holds $18-7=11$, and the basketball only region holds $14-7=7$. Adding the three regions gives $11+7+7=25$, which matches.</p>
+        <p>This pattern is called inclusion-exclusion. Include both groups, then exclude the part you counted twice.</p>
+        <h2 class="sec-title">Test Your Formula on a Tiny Case</h2>
+        <p>Whenever you invent a formula, test it where you can list everything by hand. The handshake count for $n$ people is $\frac{n(n-1)}{2}$. Test it with 2 people. The formula gives $\frac{2 \times 1}{2}=1$, and indeed there is 1 handshake. Test it with 3 people. The formula gives $\frac{3 \times 2}{2}=3$, and the pairs are the first with the second, the first with the third, and the second with the third. Three handshakes. The formula survives both tests.</p>
+        <h2 class="sec-title">Try It Yourself</h2>
+        <p>For each problem, say out loud whether order matters before you calculate. Then try it before opening the answer.</p>
+        <ol>
+          <li>Four runners finish a race with no ties. In how many ways can gold, silver, and bronze medals be awarded?
+            <details><summary>Show answer</summary><p>Order matters, because the medals are different. There are 4 choices for gold, then 3 for silver, then 2 for bronze, giving $4 \times 3 \times 2 = 24$ ways.</p></details>
+          </li>
+          <li>A pizza shop offers 6 toppings. How many ways can you choose exactly 2 different toppings?
+            <details><summary>Show answer</summary><p>Order does not matter, because pepperoni and mushroom is the same pizza as mushroom and pepperoni. Choosing a first topping in 6 ways and a second in 5 ways gives $6 \times 5 = 30$, but each pair was counted twice. Divide by 2 to get 15 ways.</p></details>
+          </li>
+          <li>How many two digit odd numbers can be made from the digits 1, 2, 3, 4, 5, and 6, with no digit repeated?
+            <details><summary>Show answer</summary><p>Handle the restriction first. The units digit must be odd, so it has 3 choices: 1, 3, or 5. Then 5 digits remain for the tens place. The count is $3 \times 5 = 15$ numbers.</p></details>
+          </li>
+        </ol>
+        <h2 class="sec-title">Common Mistakes</h2>
+        <ul>
+          <li>Adding when you should multiply. Add for separate cases joined by or. Multiply for stages joined by and then.</li>
+          <li>Letting cases overlap. If one outcome can land in two of your cases, your total counts it twice.</li>
+          <li>Forgetting that a leading digit cannot be 0. Zero is the most common restriction in digit problems.</li>
+          <li>Dividing to fix double counting when outcomes were not all counted equally often. Check the tiny case first.</li>
+          <li>Answering a bigger number than the total number of possible outcomes. That cannot be right, so recount.</li>
+        </ul>
+        <h2 class="sec-title">A Counting Checklist</h2>
+        <p>Ask five questions in order. What exactly is one outcome? Does order matter? Is there a restriction I should handle first? Would the opposite, none, be easier to count? Can I test my method on a tiny case I can list? Parents can help by asking a child to shrink the problem and list outcomes on paper before reaching for a formula. The list is not busywork. It reveals the structure, and the structure is the whole solution.</p>
         <p>Counting rewards careful organization far more than cleverness. Practice with our <a href="/shop.html">counting and probability drills</a> and watch the patterns click.</p>
         </div>
         <p><a href="/journal.html">Back to the Journal</a></p>

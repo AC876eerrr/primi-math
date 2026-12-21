@@ -30,6 +30,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<style id="journal-answer-style">
+#journal-article details{margin:14px 0;padding:14px 16px;border:1px solid var(--border);border-left:4px solid var(--journal-accent,var(--page-accent));border-radius:12px;background:var(--panel)}
+#journal-article summary{cursor:pointer;font-weight:700;color:var(--journal-accent-text,var(--text))}
+#journal-article details[open] summary{margin-bottom:10px}
+</style>
 </head><body data-page="journal">
 
 <div class="sticky-head">
@@ -72,9 +77,9 @@
         <div id="journal-article" style="--journal-accent:var(--gold);--journal-accent-text:var(--gold-text)">
         <p class="eyebrow">Math Ideas to Explore</p>
         <h1>Probability Starts With Equally Likely Outcomes</h1>
-        <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 5 minutes</p>
+        <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 7 minutes</p>
         <figure class="journal-hero">
-          <img src="/journal/images/journal-hero-1.jpg" alt="A student exploring a new math idea with curiosity" loading="lazy">
+          <img src="/journal/images/probability-equally-likely.jpg" alt="A student counting glowing marbles beside a spinner, dice, and coin" loading="lazy">
         </figure>
         <p>Probability has a reputation for being tricky, but its foundation is friendly. When every outcome is equally likely, probability is just a fraction: the number of outcomes you want, divided by the total number of outcomes.</p>
         <p>Most contest probability problems are really counting problems wearing a probability costume.</p>
@@ -89,6 +94,61 @@
         <p>Flip two fair coins. The chance both land heads is $\frac{1}{2} \times \frac{1}{2} = \frac{1}{4}$, because the four combined outcomes, heads-heads, heads-tails, tails-heads, and tails-tails, are equally likely and only one works. Listing combined outcomes keeps two-step problems honest.</p>
         <h2 class="sec-title">Sometimes Count the Opposite</h2>
         <p>If a problem asks for the probability that something happens at least once, counting directly can be messy. Instead, find the probability it never happens and subtract from 1. This complement trick is one of the most satisfying moves in probability.</p>
+        <h2 class="sec-title">Why "Equally Likely" Does All the Work</h2>
+        <p>The fraction favorable over total only works when every outcome in the total has the same chance of happening. Mathematicians call the full list of possible outcomes the sample space, and the equally likely condition is what makes counting a fair way to measure chance. A fair coin has two equally likely outcomes, a fair die has six, and a well shuffled deck has 52 equally likely cards.</p>
+        <p>Trouble starts when outcomes look similar but are not equally likely. Imagine a bag with 4 red marbles and 6 blue marbles. There are two colors, but the probability of red is not $\frac{1}{2}$, because there are more blue marbles. The individual marbles are equally likely, though, so count those: 4 favorable marbles out of 10 total gives $\frac{4}{10} = \frac{2}{5}$. When the obvious outcomes are not equally likely, break them into smaller pieces that are.</p>
+        <p>The same trap hides in two dice: sums from 2 to 12 are 11 values, but not equally likely ones. A sum of 2 needs only $(1,1)$; a sum of 7 has six pairs. Count pairs, not sums.</p>
+        <h2 class="sec-title">A Worked Example: Two Dice, Sum of at Least 10</h2>
+        <p>Roll two fair dice, one red and one blue. What is the probability that the sum is at least 10?</p>
+        <p>First, count the total outcomes. The red die has 6 possible results, and for each of those, the blue die has 6, so there are $6 \times 6 = 36$ equally likely pairs. Writing pairs as (red, blue) keeps them distinct: $(4,6)$ and $(6,4)$ are different outcomes, because the dice are different colors.</p>
+        <p>Next, list the favorable pairs in order, working through the red die from smallest to largest so nothing is missed or counted twice. Red showing 4 needs blue showing 6: $(4,6)$. Red showing 5 allows blue 5 or 6: $(5,5)$ and $(5,6)$. Red showing 6 allows blue 4, 5, or 6: $(6,4)$, $(6,5)$, and $(6,6)$. Red showing 1, 2, or 3 cannot reach 10 even with blue showing 6, so the list is complete: 6 favorable pairs.</p>
+        <p>Now write the fraction and simplify:</p>
+        <p>$$P(\text{sum at least } 10) = \frac{6}{36} = \frac{1}{6}$$</p>
+        <p>Total first, favorable second, fraction last. That order prevents guessing.</p>
+        <h2 class="sec-title">Three Counting Tools Worth Knowing</h2>
+        <p>Three tools cover most problems. A systematic list fixes one part and runs through the other, as above. A grid puts red results down the side and blue results across the top, turning 36 pairs into 36 cells to mark. Multiplying choices says a step with $a$ ways followed by a step with $b$ ways gives $a \times b$ combined outcomes: 4 shirts with 3 pairs of pants make $4 \times 3 = 12$ outfits.</p>
+        <p>One warning: drawing without putting items back changes the numbers. The second draw from a bag has one fewer marble in it. Problem 3 below is built to catch that error.</p>
+        <h2 class="sec-title">The Complement Trick, in Full</h2>
+        <p>For any event, either it happens or it does not, so the two probabilities add to 1:</p>
+        <p>$$P(\text{event happens}) = 1 - P(\text{event does not happen})$$</p>
+        <p>Flip a fair coin three times. What is the probability of at least one head? Counting directly means adding the cases of exactly one, two, and three heads. The opposite of at least one head is no heads at all: tails every time, with probability $\frac{1}{2} \times \frac{1}{2} \times \frac{1}{2} = \frac{1}{8}$. So the answer is $1 - \frac{1}{8} = \frac{7}{8}$. Whenever a problem says "at least one," think complement first.</p>
+        <h2 class="sec-title">Try It Yourself</h2>
+        <p>Try each on paper before opening the answer.</p>
+        <p><strong>Problem 1.</strong> A bag holds 3 green marbles and 5 yellow marbles. You draw one marble without looking. What is the probability that it is green?</p>
+        <details>
+          <summary>Show answer to Problem 1</summary>
+          <p>The individual marbles are equally likely, and there are $3 + 5 = 8$ of them. Three are green, so the probability is $\frac{3}{8}$. It is not $\frac{1}{2}$, because the two colors are not equally likely.</p>
+        </details>
+        <p><strong>Problem 2.</strong> You roll two fair dice, one red and one blue. What is the probability that the sum is exactly 8?</p>
+        <details>
+          <summary>Show answer to Problem 2</summary>
+          <p>There are $6 \times 6 = 36$ equally likely pairs. The pairs summing to 8 are $(2,6)$, $(3,5)$, $(4,4)$, $(5,3)$, and $(6,2)$: 5 pairs. The probability is $\frac{5}{36}$. Both $(2,6)$ and $(6,2)$ count, since the dice are different colors.</p>
+        </details>
+        <p><strong>Problem 3.</strong> A bag holds 4 red marbles and 2 blue marbles. You draw two marbles, one at a time, without putting the first one back. What is the probability that both are red?</p>
+        <details>
+          <summary>Show answer to Problem 3</summary>
+          <p>The first draw is red with probability $\frac{4}{6}$. After removing one red marble, 3 red remain out of 5 total, so the second draw is red with probability $\frac{3}{5}$. Multiply: $\frac{4}{6} \times \frac{3}{5} = \frac{12}{30} = \frac{2}{5}$. The denominator dropped from 6 to 5 because the first marble was not replaced.</p>
+        </details>
+        <h2 class="sec-title">Common Mistakes to Watch For</h2>
+        <ul>
+          <li><strong>Treating unequal outcomes as equal.</strong> Colors in a bag and sums of two dice are usually not equally likely. Break them into equally likely pieces first.</li>
+          <li><strong>Merging different outcomes.</strong> Heads then tails is not tails then heads. Order matters when steps happen one after another.</li>
+          <li><strong>Forgetting the bag changed.</strong> Without replacement, update both the favorable count and the total count before the second draw.</li>
+          <li><strong>Adding when you should multiply.</strong> Steps that must all happen get multiplied: $\frac{1}{2} \times \frac{1}{2} = \frac{1}{4}$ for two heads. Adding gives 1, which would claim two heads are guaranteed.</li>
+          <li><strong>Skipping the sanity check.</strong> Every probability is between 0 and 1. A fraction bigger than 1 means something was counted wrong.</li>
+        </ul>
+        <h2 class="sec-title">A Note for Parents</h2>
+        <p>Probability is easy to practice at home, because the equipment is already in a drawer: coins, dice, cards, and a bag of colored objects. Before your student computes anything, ask, "What are all the possible outcomes, and are they equally likely?" That one question prevents most errors.</p>
+        <p>Experiments help too. Roll a die 60 times and tally the results: each face should appear about 10 times, but almost never exactly 10. That gap is how randomness behaves in small samples, and it counters the belief that a number is "due." The die has no memory. And when your student is stuck, ask for a list of outcomes instead of handing over a formula. The list usually reveals the fraction on its own.</p>
+        <h2 class="sec-title">Your Probability Checklist</h2>
+        <ul>
+          <li>Are the outcomes equally likely? If not, break them into pieces that are.</li>
+          <li>Count the total outcomes with a list, a grid, or multiplication.</li>
+          <li>Count the favorable outcomes in a fixed order, missing and doubling none.</li>
+          <li>If the problem says "at least one," consider the complement first.</li>
+          <li>Write favorable over total, simplify, and check the result is between 0 and 1.</li>
+        </ul>
+        <p>A three day mini plan: day one, redo the dice example with a sum of at least 9 and check your list against a grid. Day two, solve the three practice problems again without peeking. Day three, invent a bag problem of your own and explain to someone at home why the colors are not equally likely.</p>
         <p>Favorable over total, then simplify. Practice in our <a href="/shop.html">counting and probability drills</a> until the fraction writes itself.</p>
         </div>
         <p><a href="/journal.html">Back to the Journal</a></p>

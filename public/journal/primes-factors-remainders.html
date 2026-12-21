@@ -30,6 +30,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<style id="journal-answer-style">
+#journal-article details{margin:14px 0;padding:14px 16px;border:1px solid var(--border);border-left:4px solid var(--journal-accent,var(--page-accent));border-radius:12px;background:var(--panel)}
+#journal-article summary{cursor:pointer;font-weight:700;color:var(--journal-accent-text,var(--text))}
+#journal-article details[open] summary{margin-bottom:10px}
+</style>
 </head><body data-page="journal">
 
 <div class="sticky-head">
@@ -72,9 +77,9 @@
         <div id="journal-article" style="--journal-accent:var(--gold);--journal-accent-text:var(--gold-text)">
         <p class="eyebrow">Math Ideas to Explore</p>
         <h1>Primes, Factors, and Remainders: Your Number Theory Starter Kit</h1>
-        <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 5 minutes</p>
+        <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 9 minutes</p>
         <figure class="journal-hero">
-          <img src="/journal/images/journal-hero-4.jpg" alt="A student exploring a new math idea with curiosity" loading="lazy">
+          <img src="/journal/images/primes-factors-remainders.jpg" alt="A student arranging glowing prime number gems in a magical workshop" loading="lazy">
         </figure>
         <p>Number theory sounds like a college subject, but its core ideas are simple enough for a curious fourth grader. Primes, factors, and remainders show up in contest after contest, from the first problems to the last.</p>
         <p>If you understand these three ideas well, a whole family of problems stops looking mysterious.</p>
@@ -89,6 +94,53 @@
         <p>Factors of a number pair up. For 36, the pairs are 1 and 36, 2 and 18, 3 and 12, 4 and 9, and 6 and 6. That last pair is special because 36 is a perfect square. Perfect squares always have an odd number of factors, and that single fact solves a surprising number of contest problems about lockers, lights, and switches.</p>
         <h2 class="sec-title">Remainders Follow Patterns</h2>
         <p>When you divide by 5, the only possible remainders are 0, 1, 2, 3, and 4. That tiny list is powerful. Powers of 2 divided by 5 cycle through remainders 2, 4, 3, 1, then repeat. Once you spot a cycle, huge exponents become easy, because you only need to know where you land in the pattern.</p>
+        <h2 class="sec-title">How to Test Whether a Number Is Prime</h2>
+        <p>Guessing is not a method, but there is a short, reliable one. To test a number, you only need to check divisibility by primes up to its square root. If a number splits into two factors, one must be at or below the square root, or their product would be too big. To test 127, note that $11^2 = 121$ and $12^2 = 144$, which means you only need to test the primes 2, 3, 5, 7, and 11. The number 127 is odd, its digits add to $1 + 2 + 7 = 10$ so it is not divisible by 3, it does not end in 0 or 5, $127 = 7 \times 18 + 1$ so 7 does not divide it, and $127 = 11 \times 11 + 6$ so 11 does not divide it either. So 127 is prime, proved, not guessed. Contrast 143, which looks prime but equals $11 \times 13$. Problem writers love impostors like $51 = 3 \times 17$, $87 = 3 \times 29$, and $119 = 7 \times 17$, and often hide them in the choices.</p>
+        <h2 class="sec-title">Prime Factorization Is a Fingerprint</h2>
+        <p>Every whole number bigger than 1 has exactly one prime factorization, apart from order. Written with exponents, hard questions become counting questions. Take $720 = 2^4 \times 3^2 \times 5$. Any factor of 720 is built by choosing how many 2s to include, from 0 to 4, how many 3s, from 0 to 2, and whether to include the 5. That gives $5 \times 3 \times 2 = 30$ choices, so 720 has exactly 30 factors. The pattern: add 1 to each exponent, then multiply. The plus 1 counts choosing zero copies of a prime. It also works backward. For the smallest number with exactly 12 factors, test exponent shapes like $2^{11}$, $2^5 \times 3$, and $2^2 \times 3 \times 5 = 60$, then compare.</p>
+        <p>Factorization also settles greatest common factors and least common multiples. Write $48 = 2^4 \times 3$ and $180 = 2^2 \times 3^2 \times 5$. For the greatest common factor, take the smaller exponent of each shared prime: $2^2 \times 3 = 12$. For the least common multiple, take the larger exponent of every prime that appears: $2^4 \times 3^2 \times 5 = 720$. Check yourself with $48 \times 180 = 12 \times 720 = 8640$: the product of the numbers equals the product of their greatest common factor and least common multiple.</p>
+        <h2 class="sec-title">Divisibility Shortcuts Worth Memorizing</h2>
+        <ul>
+          <li>By 2: the last digit is even. By 5: the last digit is 0 or 5. By 10: the last digit is 0.</li>
+          <li>By 3 or 9: the digit sum is divisible by 3 or 9. For 738, the digit sum is $7 + 3 + 8 = 18$, so 738 is divisible by both 3 and 9.</li>
+          <li>By 4: the last two digits form a number divisible by 4. In 7316, the last two digits make 16, so 7316 is divisible by 4.</li>
+          <li>By 6: divisible by both 2 and 3. By 11: the alternating digit sum is a multiple of 11, as in $121$, where $1 - 2 + 1 = 0$.</li>
+        </ul>
+        <h2 class="sec-title">Worked Example: The Locker Problem</h2>
+        <p>A school has 100 lockers, all closed. Student 1 opens every locker. Student 2 toggles every second locker. Student 3 toggles every third, and so on until student 100 toggles locker 100. Which lockers end open?</p>
+        <p>Locker 36 is toggled by students 1, 2, 3, 4, 6, 9, 12, 18, and 36, exactly its factors. That is 9 toggles, an odd number, so it ends open. Locker 30 has 8 factors, an even number, so it ends closed. A locker ends open exactly when its number has an odd number of factors. Factors pair up, like 2 with 18, except when a factor pairs with itself, which happens exactly for perfect squares. So the open lockers are $1, 4, 9, 16, 25, 36, 49, 64, 81$, and $100$: 10 lockers, found with one idea about pairs.</p>
+        <h2 class="sec-title">Remainder Cycles, One Level Deeper</h2>
+        <p>Remainders shrink huge numbers. For the units digit of $7^{45}$, note that powers of 7 end in 7, 9, 3, 1, then 7 again: a cycle of length 4. Since $45 = 4 \times 11 + 1$, exponent 45 lands where exponent 1 lands, so $7^{45}$ ends in 7. Likewise, powers of 2 divided by 5 leave remainders $2, 4, 3, 1$, so $2^{100}$ leaves remainder 1, because 100 is a multiple of 4 and lands on the last position. Watch two things: where the cycle truly starts, and that a remainder is always smaller than the divisor.</p>
+        <h2 class="sec-title">Try It Yourself</h2>
+        <ol>
+          <li>How many factors does 360 have?</li>
+          <li>Is 221 prime? Prove your answer by testing primes up to its square root.</li>
+          <li>What is the remainder when $3^{50}$ is divided by 4?</li>
+        </ol>
+        <details><summary>Show answers</summary>
+          <p>1. Factor first: $360 = 2^3 \times 3^2 \times 5$, so the number of factors is $(3+1)(2+1)(1+1) = 24$. 2. The square root of 221 is between 14 and 15, so test 2, 3, 5, 7, 11, and 13. It survives until 13, and $221 = 13 \times 17$, so 221 is composite. 3. Powers of 3 divided by 4 leave remainders 3, then 1, then 3, then 1, a cycle of length 2. Exponent 50 is even, so it lands on remainder 1. Equivalently, $3^{50} = 9^{25}$, and 9 leaves remainder 1 when divided by 4.</p>
+        </details>
+        <h2 class="sec-title">Common Mistakes</h2>
+        <ul>
+          <li>Calling 1 prime. It has only one factor, and primes have exactly two.</li>
+          <li>Calling 2 composite because it is even, or calling every odd number prime. Remember 51, 57, 87, 91, 119, 143, and 221.</li>
+          <li>Forgetting the plus 1 when counting factors from exponents.</li>
+          <li>Counting the square root twice in a factor list, or missing it entirely.</li>
+          <li>Starting a remainder cycle at the wrong position, especially when the exponent is a multiple of the cycle length.</li>
+          <li>Reporting a remainder that is larger than the divisor.</li>
+        </ul>
+        <h2 class="sec-title">A 7-Day Mini Plan</h2>
+        <ul>
+          <li>Day 1: list the primes below 100 by crossing out multiples, then memorize those below 50.</li>
+          <li>Day 2: prime factorize ten numbers between 60 and 500, using exponents.</li>
+          <li>Day 3: count factors from exponents, then list the factors to check yourself.</li>
+          <li>Day 4: greatest common factors and least common multiples, with the product check.</li>
+          <li>Day 5: divisibility rules. Test five large numbers by 3, 4, 6, 9, and 11.</li>
+          <li>Day 6: remainder cycles for units digits of powers of 2, 3, 7, and 8.</li>
+          <li>Day 7: redo the locker problem with 50 lockers, then explain it out loud.</li>
+        </ul>
+        <h2 class="sec-title">Tips for Parents</h2>
+        <p>Let your student conjecture before you confirm. Ask "how could you be sure 127 is prime?" Multiplication facts up to $15 \times 15$ pay off here, because spotting $13 \times 17$ is instant only if the facts are automatic. When your student can explain the locker problem in their own words, they truly own the idea.</p>
         <p>Primes, factor pairs, and remainder cycles are worth practicing until they feel automatic. Our <a href="/shop.html">number theory drill packs</a> build exactly these muscles, one problem at a time.</p>
         </div>
         <p><a href="/journal.html">Back to the Journal</a></p>

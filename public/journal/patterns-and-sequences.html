@@ -30,6 +30,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<style id="journal-answer-style">
+#journal-article details{margin:14px 0;padding:14px 16px;border:1px solid var(--border);border-left:4px solid var(--journal-accent,var(--page-accent));border-radius:12px;background:var(--panel)}
+#journal-article summary{cursor:pointer;font-weight:700;color:var(--journal-accent-text,var(--text))}
+#journal-article details[open] summary{margin-bottom:10px}
+</style>
 </head><body data-page="journal">
 
 <div class="sticky-head">
@@ -72,9 +77,9 @@
         <div id="journal-article" style="--journal-accent:var(--gold);--journal-accent-text:var(--gold-text)">
         <p class="eyebrow">Problem-Solving Skills</p>
         <h1>Patterns and Sequences: Small Cases, Big Answers</h1>
-        <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 4 minutes</p>
+        <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 6 minutes</p>
         <figure class="journal-hero">
-          <img src="/journal/images/journal-hero-2.jpg" alt="A student working through a challenging math problem" loading="lazy">
+          <img src="/journal/images/patterns-and-sequences.jpg" alt="A student placing the next glowing tile on a growing pattern staircase" loading="lazy">
         </figure>
         <p>Contest problems love asking about the 100th term of a sequence or the total after many steps. Trying to compute all the way there is a trap. The intended move is almost always the same: compute the first few cases, look at how they change, and find the pattern.</p>
         <p>Small cases are not a shortcut for weak students. They are how strong students start.</p>
@@ -89,6 +94,26 @@
         <p>Organize small cases in a table with two columns: the input and the result. Patterns that are invisible in a paragraph jump out of a table. This works for sequences, geometry counts, games, and almost anything that grows step by step.</p>
         <h2 class="sec-title">Trust, but Verify</h2>
         <p>A pattern from four cases is a guess, not a proof. When you can, test your pattern on one more case you compute directly. If it survives, use it with confidence. If it breaks, you just saved yourself from a wrong answer.</p>
+
+        <h2 class="sec-title">From Pattern to Formula</h2>
+        <p>Spotting that terms grow is only half the job. The real prize is a formula that jumps straight to any term. Start by pairing each term with its position. In the sequence $2, 5, 10, 17, 26$, position 1 gives 2, position 2 gives 5, and position 3 gives 10. Each term is one more than a square: $1^2+1=2$, $2^2+1=5$, $3^2+1=10$, $4^2+1=17$, and $5^2+1=26$. So term $n$ is $n^2+1$, and the 20th term is $20^2+1=401$ without writing eighteen more terms. The differences told the same story, since gaps of 3, 5, 7, and 9 are consecutive odd numbers. When gaps grow steadily, squares are often hiding nearby. When gaps stay constant, the formula is built from multiplication by that gap. When terms multiply by the same number each step, think powers instead.</p>
+        <h2 class="sec-title">A Fully Worked Example</h2>
+        <p>What is $1+3+5+7+\cdots+19$, the sum of the odd numbers up to 19? Compute small cases first. One odd number: $1=1$. Two: $1+3=4$. Three: $1+3+5=9$. Four: $1+3+5+7=16$. The sums are $1, 4, 9, 16$, which are $1^2, 2^2, 3^2, 4^2$. The pattern says the sum of the first $k$ odd numbers is $k^2$. How many odd numbers are there from 1 to 19? They are $1, 3, 5, \ldots, 19$, which is 10 numbers, since 19 is the 10th odd number. So the sum is $10^2=100$. Verify with a fresh case before trusting it: five odd numbers should sum to 25, and indeed $16+9=25$. The pattern survived a case it was not built from, so using it for ten terms is safe.</p>
+        <h2 class="sec-title">Try It Yourself</h2>
+        <ol>
+          <li>The sequence $4, 7, 10, 13, \ldots$ grows by 3 each time. What is the 25th term? <details><summary>Answer</summary><p>From term 1 to term 25 there are 24 jumps of 3, so the 25th term is $4+24 \times 3=4+72=76$. Watch the off by one trap: 25 terms means 24 gaps.</p></details></li>
+          <li>What are the next term and the 12th term of $1, 4, 9, 16, 25, \ldots$? <details><summary>Answer</summary><p>These are squares, so the next term is $6^2=36$ and the 12th term is $12^2=144$.</p></details></li>
+          <li>A colony starts with 3 bacteria and doubles every hour. How many are there after 5 hours? <details><summary>Answer</summary><p>After each hour multiply by 2: $3, 6, 12, 24, 48, 96$. After 5 hours there are $3 \times 2^5=96$ bacteria.</p></details></li>
+        </ol>
+        <h2 class="sec-title">Common Mistakes and Parent Tips</h2>
+        <p>The classic mistakes are counting gaps instead of terms, trusting a pattern from two cases, and forgetting that position 1 is not position 0. Parents can help by asking two questions: what changes each step, and how could you test that guess? A table with position on the left and value on the right makes both questions easier. Praise the table itself. Organizing small cases is the move strong problem solvers make first.</p>
+        <h2 class="sec-title">Your Pattern Checklist</h2>
+        <ul>
+          <li>Build a table of position and value for five or six cases.</li>
+          <li>Check gaps, then gaps of gaps, then ratios.</li>
+          <li>Write a formula using the position $n$.</li>
+          <li>Test the formula on one case you compute directly.</li>
+        </ul>
         <p>Small cases first, pattern second, big answer third. The <a href="/problem-of-the-week.html">Problem of the Week</a> is a great place to practice the habit.</p>
         </div>
         <p><a href="/journal.html">Back to the Journal</a></p>

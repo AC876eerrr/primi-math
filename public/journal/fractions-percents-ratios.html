@@ -30,6 +30,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<style id="journal-answer-style">
+#journal-article details{margin:14px 0;padding:14px 16px;border:1px solid var(--border);border-left:4px solid var(--journal-accent,var(--page-accent));border-radius:12px;background:var(--panel)}
+#journal-article summary{cursor:pointer;font-weight:700;color:var(--journal-accent-text,var(--text))}
+#journal-article details[open] summary{margin-bottom:10px}
+</style>
 </head><body data-page="journal">
 
 <div class="sticky-head">
@@ -72,9 +77,9 @@
         <div id="journal-article" style="--journal-accent:var(--lime);--journal-accent-text:var(--lime-text)">
         <p class="eyebrow">Math Ideas to Explore</p>
         <h1>Fractions, Percents, and Ratios Without the Fear</h1>
-        <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 5 minutes</p>
+        <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 9 minutes</p>
         <figure class="journal-hero">
-          <img src="/journal/images/journal-hero-3.jpg" alt="A student exploring a new math idea with curiosity" loading="lazy">
+          <img src="/journal/images/fractions-percents-ratios.jpg" alt="A fraction pie, percent dial, and ratio balance glowing together" loading="lazy">
         </figure>
         <p>Fractions, percents, and ratios scare students because they look like three different topics. They are really one idea: comparing a part to a whole. Once you see that, problems in all three costumes start to look familiar.</p>
         <p>Contest problems mix these forms on purpose. Fluency means translating between them without thinking hard.</p>
@@ -89,6 +94,46 @@
         <p>Twenty percent is $\frac{20}{100}$, which is $\frac{1}{5}$. Ten percent is a tenth, so finding 10 percent is just moving a decimal point, and 30 percent is three of those. Building percents from 10 percent and 1 percent handles most contest questions quickly and safely.</p>
         <h2 class="sec-title">Ratios Are Recipes</h2>
         <p>A ratio of 3 to 5 means for every 3 of one thing there are 5 of another, 8 parts in total. If the total is 40, each part is 5, so the amounts are 15 and 25. Thinking in parts turns ratio problems into simple division.</p>
+
+        <h2 class="sec-title">One Idea, Said Three Ways</h2>
+        <p>Every fraction, percent, and ratio answers the same question: how does this part compare with that whole? The fraction $\frac{3}{5}$ says the part is 3 out of 5 equal pieces. As a percent, $\frac{3}{5}=\frac{60}{100}$, so the part is 60 percent of the whole. As a ratio, part to whole is 3 to 5, while part to the rest is 3 to 2. Many contest traps live in that distinction. If red counters to blue counters are 3 to 2, then red counters are not $\frac{3}{2}$ of the bag. They are $\frac{3}{3+2}=\frac{3}{5}$ of the bag, because the whole bag has $3+2=5$ parts. Before calculating, always ask: what is the whole here, and is this comparison part to whole or part to part?</p>
+        <p>Fluency comes from a small set of landmarks you should know cold. One half is 50 percent, one quarter is 25 percent, three quarters is 75 percent, one fifth is 20 percent, one tenth is 10 percent, and one third is about $33\frac{1}{3}$ percent. For example, $\frac{7}{20}=\frac{35}{100}$, so it is 35 percent, and $\frac{5}{8}$ is $5 \times 12.5$ percent, or 62.5 percent.</p>
+        <h2 class="sec-title">Working Backward From a Fraction</h2>
+        <p>Problems also run in reverse: you are given a part and must recover the whole. If $\frac{2}{3}$ of a class is 18 students, how many students are in the class? Two parts equal 18, so one part is $18 \div 2=9$, and the whole class is three parts, which is $3 \times 9=27$ students. Backward, divide by the numerator to find one part, then multiply by the denominator to rebuild the whole. A bar sketch makes this visible. Check: $\frac{2}{3}$ of 27 is 18.</p>
+        <h2 class="sec-title">Percent Change and the Moving Whole</h2>
+        <p>Percent change is where the whole quietly moves, and that movement causes the most expensive mistakes. An increase of 20 percent means multiply by $1.20$, because you keep the original 100 percent and add 20 percent more. A decrease of 20 percent means multiply by $0.80$. They also reveal a famous trap: up 20 percent then down 20 percent does not return to the start. Start with 50 dollars. Up 20 percent gives $50 \times 1.20=60$ dollars. Down 20 percent gives $60 \times 0.80=48$ dollars, not 50. The loss is 2 dollars, which is 4 percent of the original price. Whenever two percents appear in one problem, ask what each percent is a percent of. The answer is often different each time.</p>
+        <h2 class="sec-title">A Fully Worked Example: Two Discounts</h2>
+        <p>A jacket costs 80 dollars. It is marked 25 percent off, and at the register an extra 10 percent is taken off the sale price. What do you pay, and what is the total discount percent? Work one step at a time. Twenty five percent off means paying 75 percent, so the sale price is $80 \times 0.75=60$ dollars. The extra 10 percent off means paying 90 percent of 60 dollars, which is $60 \times 0.90=54$ dollars. So you pay 54 dollars. The total saving is $80-54=26$ dollars, and $26 \div 80=0.325$, so the total discount is 32.5 percent, not $25+10=35$ percent. Adding the percents fails because the second discount applies to 60 dollars, not to the original 80. The multiplier view shows it in one line: $0.75 \times 0.90=0.675$, so you pay 67.5 percent of the original price, a discount of 32.5 percent. When discounts stack, multiply the multipliers, never add the percents.</p>
+        <h2 class="sec-title">Ratios That Change</h2>
+        <p>Ratio problems get harder when something is added or removed, because the parts change size or count. Suppose a bag has red and blue marbles in the ratio 5 to 3, with 64 marbles in total. There are $5+3=8$ parts, each part is $64 \div 8=8$ marbles, so there are $5 \times 8=40$ red and $3 \times 8=24$ blue marbles. Now add 8 red marbles. The bag has 48 red and 24 blue, a ratio of 48 to 24, which simplifies to 2 to 1. Notice the method: convert the ratio into actual counts first, make the change, then form the new ratio. Counts first, change second, ratio last. The same order works for mixtures and sharing money.</p>
+        <h2 class="sec-title">Try It Yourself</h2>
+        <ol>
+          <li>In a school, $\frac{3}{5}$ of the students ride the bus. If 240 students ride the bus, how many students are in the school? <details><summary>Answer</summary><p>Three parts equal 240, so one part is $240 \div 3=80$. The whole school is five parts: $5 \times 80=400$ students. Check: $\frac{3}{5}$ of 400 is 240.</p></details></li>
+          <li>A 50 dollar game rises in price by 20 percent, then later falls by 20 percent. What is the final price, and why is it not 50 dollars? <details><summary>Answer</summary><p>The rise gives $50 \times 1.20=60$ dollars. The fall gives $60 \times 0.80=48$ dollars. It is not 50 dollars because the 20 percent fall is taken from 60 dollars, a larger whole than the original 50.</p></details></li>
+          <li>A class has boys and girls in the ratio 4 to 5, with 36 students in total. How many boys and girls are there, and what percent of the class is girls? <details><summary>Answer</summary><p>There are $4+5=9$ parts, each worth $36 \div 9=4$ students. Boys: $4 \times 4=16$. Girls: $5 \times 4=20$. Girls are $\frac{20}{36}=\frac{5}{9}$ of the class, which is about 55.6 percent. Notice the ratio 4 to 5 compares part with part, while $\frac{5}{9}$ compares girls with the whole class.</p></details></li>
+        </ol>
+        <h2 class="sec-title">Common Mistakes</h2>
+        <ul>
+          <li>Adding percents that apply to different wholes, like stacked discounts.</li>
+          <li>Treating a part to part ratio as a fraction of the whole without adding the parts.</li>
+          <li>Finding a percent of the wrong amount, especially after a price has already changed.</li>
+          <li>Simplifying a ratio but forgetting to scale it up to the actual total.</li>
+          <li>Answering with the part when the question asked for the whole, or the other way around.</li>
+        </ul>
+        <p>Each of these mistakes is really the same mistake: losing track of the whole. Naming the whole out loud, every single time, prevents nearly all of them.</p>
+        <h2 class="sec-title">Tips for Parents</h2>
+        <p>Everyday life is full of safe practice that does not feel like homework. At a store, ask what 25 percent off a 40 dollar item would cost, and let your student use the landmark that 25 percent is one quarter. In the kitchen, a recipe for 4 servings that must feed 6 is a ratio problem with dinner at the end. On a receipt, a tip is a percent of a whole you can point to. Keep it short and curious. If stuck, ask: what is the whole here? Praise the translation itself.</p>
+        <h2 class="sec-title">A One Week Mini Plan</h2>
+        <ul>
+          <li>Day 1: memorize the landmarks, halves, quarters, fifths, and tenths as percents.</li>
+          <li>Day 2: practice fractions of quantities, forward and backward, with bar sketches.</li>
+          <li>Day 3: percent of a number using 10 percent and 1 percent building blocks.</li>
+          <li>Day 4: percent increase and decrease with multipliers like $1.20$ and $0.80$.</li>
+          <li>Day 5: ratio sharing problems, always counting total parts first.</li>
+          <li>Day 6: mixed problems where you must choose the costume yourself.</li>
+          <li>Day 7: one timed set, then review every miss by naming the whole.</li>
+        </ul>
+        <p>Ten focused minutes a day beats one long session, because translation speed is a habit.</p>
         <p>One idea, three costumes. Practice translating between them in our <a href="/shop.html">drill packs</a> until it feels automatic.</p>
         </div>
         <p><a href="/journal.html">Back to the Journal</a></p>

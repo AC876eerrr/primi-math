@@ -30,6 +30,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<style id="journal-answer-style">
+#journal-article details{margin:14px 0;padding:14px 16px;border:1px solid var(--border);border-left:4px solid var(--journal-accent,var(--page-accent));border-radius:12px;background:var(--panel)}
+#journal-article summary{cursor:pointer;font-weight:700;color:var(--journal-accent-text,var(--text))}
+#journal-article details[open] summary{margin-bottom:10px}
+</style>
 </head><body data-page="journal">
 
 <div class="sticky-head">
@@ -72,9 +77,9 @@
         <div id="journal-article" style="--journal-accent:var(--coral);--journal-accent-text:var(--coral-text)">
         <p class="eyebrow">Contest Strategy</p>
         <h1>Read It Twice: The Easiest Points in Any Math Contest</h1>
-        <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 3 minutes</p>
+        <p class="muted small">By Anderson, Founder of Primi Math | Estimated reading time: 6 minutes</p>
         <figure class="journal-hero">
-          <img src="/journal/images/journal-hero-3.jpg" alt="A student planning their approach during a timed contest" loading="lazy">
+          <img src="/journal/images/read-the-problem-twice.jpg" alt="A student using a magnifying glass to reread a math problem carefully" loading="lazy">
         </figure>
         <p>Here is a secret from every contest coach: students lose more points to misreading than to hard math. They solve for the wrong quantity, miss the word "not", or forget that the answer must be a whole number. The fix costs almost no time.</p>
         <p>Read every problem twice. Once to understand the story, and once to check exactly what is being asked.</p>
@@ -89,6 +94,34 @@
         <p>Before you move on, ask whether your answer is reasonable. If a problem asks how many students are in a class and you got 250, something went wrong. If it asks for a probability and you got a number bigger than 1, something went wrong. Ten seconds of common sense catches a shocking number of errors.</p>
         <h2 class="sec-title">Circle Units and Conditions</h2>
         <p>Problems love to mix units, like minutes and hours, or to add a condition at the end, like "the answer is a prime number". Circle those details. They are often the difference between the right answer and the tempting wrong answer sitting in the choices.</p>
+        <h2 class="sec-title">A Trap That Catches Almost Everyone</h2>
+        <p>Try this: a straight fence is 60 meters long, and posts are placed every 6 meters, including at both ends. How many posts are needed? The fast answer is $60 \div 6 = 10$, and it is wrong. That division counts the spaces between posts, not the posts themselves. There are 10 spaces, and a row of 10 spaces needs 11 posts, one at each end of every space. The second read is what saves you. It forces you to underline the words "posts" and "both ends" and to ask what the division actually counted. A quick sketch of a shorter fence settles it: a 12 meter fence with posts every 6 meters has posts at 0, 6, and 12 meters, which is 3 posts for 2 spaces. When a problem feels too easy for its position in the contest, that is often a sign that a word like "including," "between," or "remaining" is doing quiet work.</p>
+        <h2 class="sec-title">Try It Yourself</h2>
+        <p>Read each problem twice before computing. Underline what is being asked.</p>
+        <ol>
+          <li>A student reads every page from page 45 through page 78 of a book. How many pages does the student read?</li>
+          <li>A ribbon is 3 meters long. How many whole pieces of length 40 centimeters can be cut from it?</li>
+          <li>Which of these numbers is not a factor of 36: 4, 6, 8, or 9?</li>
+        </ol>
+        <details><summary>Show answers</summary>
+          <p>1. $78 - 45 + 1 = 34$ pages. The plus 1 counts page 45 itself, just like the fence posts. 2. Convert first: 3 meters is 300 centimeters, and $300 \div 40 = 7.5$, so only 7 whole pieces fit. The leftover piece does not count. 3. The answer is 8, because $36 \div 8$ is not a whole number. Notice how the word "not" flips the whole problem.</p>
+        </details>
+        <h2 class="sec-title">Common Mistakes</h2>
+        <ul>
+          <li>Solving for a middle step, such as finding $x$, when the question asks for $2x$ or for $x + 5$.</li>
+          <li>Answering with the tempting number from the choices that matches your first, misread attempt.</li>
+          <li>Ignoring "at least," "at most," "distinct," and "in order," which quietly change what counts.</li>
+          <li>Forgetting to check whether the answer should be a whole number, a fraction, or a probability between 0 and 1.</li>
+        </ul>
+        <h2 class="sec-title">Your 20-Second Checklist</h2>
+        <ul>
+          <li>What exactly is being asked? Say it in your own words.</li>
+          <li>Are the units the same everywhere, or do I need to convert?</li>
+          <li>Is there a "not," "least," "greatest," "except," or "including" hiding in the text?</li>
+          <li>Does my answer have the right size and type?</li>
+        </ul>
+        <h2 class="sec-title">Tips for Parents</h2>
+        <p>When helping with practice, resist explaining the math first. Instead ask your student to read the problem aloud and tell you what it is asking for. If they cannot say it clearly, the problem is reading, not math, and that is good news because it is fast to fix. Praise catches, too. A student who spots their own misread before answering has done something worth celebrating.</p>
         <p>Reading twice feels slow for the first week. Then it becomes automatic, and your score quietly climbs. Try it in your next <a href="/practice.html">practice set</a>.</p>
         </div>
         <p><a href="/journal.html">Back to the Journal</a></p>
