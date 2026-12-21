@@ -54,6 +54,7 @@ const state = {
 /* ---------- Features 1, 2, 4: autosave, flags, server clock ---------- */
 const TEST_BACKUP_KEY = 'ptm-test-backup';
 const SAVE_BACKOFF_MS = [1000, 3000, 10000];
+const SAVE_DEBOUNCE_MS = 2500;
 const saveState = {
   contest: { timer: null, attempt: 0, pending: false, seq: 0 },
   mock: { timer: null, attempt: 0, pending: false, seq: 0 },
@@ -1142,7 +1143,10 @@ function saveAnswers(kind) {
   s.attempt = 0;
   s.pending = true;
   writeTestBackup(kind);
-  attemptSave(kind, s.seq);
+  // Capacity fix: coalesce rapid clicks into one autosave every
+  // 2.5 seconds. Local backup above is immediate; submit sends the
+  // full latest answers itself, so debounce never loses an answer.
+  s.timer = setTimeout(() => attemptSave(kind, s.seq), SAVE_DEBOUNCE_MS);
 }
 function cancelSave(kind) {
   const s = saveState[kind];
@@ -1189,12 +1193,13 @@ async function attemptSave(kind, seq) {
   }
   // Retry on network failure or a 5xx; a 4xx means there is no test in
   // progress, so stop instead of looping.
-  if (res && res.status && res.status < 500) {
+  if (res && res.status && res.status < 500 && res.status !== 429) {
     s.pending = false;
     setAutosaveNote(kind, 'offline');
     return;
   }
-  const delay = SAVE_BACKOFF_MS[Math.min(s.attempt, SAVE_BACKOFF_MS.length - 1)];
+  const baseDelay = SAVE_BACKOFF_MS[Math.min(s.attempt, SAVE_BACKOFF_MS.length - 1)];
+  const delay = Math.round(baseDelay * (0.7 + Math.random() * 0.6)); // jitter: retries do not sync
   s.attempt += 1;
   setAutosaveNote(kind, 'offline');
   s.timer = setTimeout(() => attemptSave(kind, seq), delay);
@@ -2248,7 +2253,7 @@ function startCountdown() {
       $('#cd-hours').textContent = '00';
       $('#cd-mins').textContent = '00';
       $('#cd-secs').textContent = '00';
-      note.textContent = TEST_SITE ? 'Test site: contest can start anytime. Everything is free and unlocked.' : 'Contest day: you may start between 12:00 PM and 8:00 PM CT';
+      note.textContent = TEST_SITE ? 'Test site: contest can start anytime. Everything is free and unlocked.' : 'Contest day: start anytime 12:00 PM to 8:00 PM CT. Your own 30-minute timer starts when you begin and can run past 8:00 PM.';
       note.classList.add('open');
       chip.classList.add('live');
       return;
@@ -2264,7 +2269,7 @@ function startCountdown() {
     $('#cd-hours').textContent = String(hours).padStart(2, '0');
     $('#cd-mins').textContent = String(mins).padStart(2, '0');
     $('#cd-secs').textContent = String(secs).padStart(2, '0');
-    note.textContent = TEST_SITE ? 'Test site: contest can start anytime. Everything is free and unlocked. No parent confirmation needed.' : 'until the next contest · ' + fmtLong(state.settings.contestDate) + ' · start between 12:00 PM and 8:00 PM CT';
+    note.textContent = TEST_SITE ? 'Test site: contest can start anytime. Everything is free and unlocked. No parent confirmation needed.' : 'until the next contest · ' + fmtLong(state.settings.contestDate) + ' · start anytime 12:00 PM to 8:00 PM CT on contest day. Your own 30-minute timer starts when you begin and can run past 8:00 PM.';
   }
   tick();
   if (countdownTimerId) clearInterval(countdownTimerId);
@@ -2666,7 +2671,7 @@ function updatePortalOpensNotice() {
     return;
   }
   notice.innerHTML = '<strong>The contest is on ' + esc(fmtLong(state.settings.contestDate)) + '.</strong> '
-    + 'You may start between 12:00 PM and 8:00 PM CT on contest day. Sign in early, finish the pretest checklist, and test your scratch paper upload before the start window opens.';
+    + 'You can start anytime 12:00 PM to 8:00 PM CT on contest day. Your own 30-minute timer starts when you begin and can run past 8:00 PM. Sign in early, finish the pretest checklist, and test your scratch paper upload before the start window opens.';
   notice.classList.remove('hidden');
 }
 
@@ -2689,7 +2694,7 @@ function updateStartButton() {
   btn.textContent = !registered ? 'Register for this contest first'
     : !confirmed ? 'Start test (waiting for parent email confirmation)'
     : !agreed ? 'Complete the pretest checklist to start'
-    : open ? 'Start test' : 'Start test (start window is 12:00 PM to 8:00 PM CT)';
+    : open ? 'Start test' : 'Start test (start anytime 12:00 PM to 8:00 PM CT)';
 }
 
 function showResult(result) {
@@ -2994,7 +2999,7 @@ async function handleStartTest() {
       } else if (data.error === 'email-not-confirmed') {
         errBox.textContent = TEST_SITE ? 'The contest could not be started on the test site. Please try again.' : 'Your parent has not confirmed their email yet. Ask them to click the confirmation link we emailed them (or resend it from above).';
       } else if (data.error === 'locked') {
-        errBox.textContent = TEST_SITE ? 'The contest could not be started on the test site. Please try again.' : 'The test is locked. On ' + fmtLong(data.contestDate || (state.settings && state.settings.contestDate)) + ', you may start between 12:00 PM and 8:00 PM CT.';
+        errBox.textContent = TEST_SITE ? 'The contest could not be started on the test site. Please try again.' : 'The test is locked. On ' + fmtLong(data.contestDate || (state.settings && state.settings.contestDate)) + ', you can start anytime 12:00 PM to 8:00 PM CT on contest day. Your own 30-minute timer starts when you begin and can run past 8:00 PM.';
       } else {
         errBox.textContent = 'The test could not be started. Please try again.';
       }
@@ -3765,7 +3770,7 @@ function renderReportOffer(wrap, offer) {
   if (btn) btn.addEventListener('click', function () { handleReportBuy(btn.getAttribute('data-report-buy'), btn); });
 }
 
-/* ---------- shop (paid PDFs: drill packs) ---------- */
+/* ---------- shop (interactive drill packs, PDF kept for owners) ---------- */
 function shopPriceLabel(cents) {
   return TEST_SITE ? 'Free on test site' : '$' + (Number(cents || 0) / 100).toFixed(2);
 }
@@ -3787,6 +3792,10 @@ function shopCardHtml(p, loggedIn) {
   if (p.owned && (p.category === 'puzzle-book' || p.category === 'puzzle-book-bundle')) {
     const playIds = p.category === 'puzzle-book-bundle' ? (p.bundleProductIds || []) : [p.id];
     action = playIds.map((bid, i) => '<a class="btn small" href="/puzzle-book.html?book=' + esc(bid) + '">Play Book ' + (i + 1) + '</a>').join(' ');
+  } else if (p.owned && (p.category === 'drill' || p.category === 'free-drill' || p.category === 'drill-bundle')) {
+    const playIds = p.category === 'drill-bundle' ? (p.bundleProductIds || []) : [p.id];
+    action = playIds.map((bid, i) => '<a class="btn small" href="/drill-pack.html?pack=' + esc(bid) + '">Play interactive' + (playIds.length > 1 ? ' ' + (i + 1) : '') + '</a>').join(' ')
+      + ' ' + (p.files || []).map((f) => '<a class="btn ghost small" href="/api/shop/' + esc(p.id) + '/download?file=' + esc(f.key) + '">PDF: ' + esc(f.label) + '</a>').join(' ');
   } else if (p.owned) {
     action = (p.files || []).map((f) => '<a class="btn small" href="/api/shop/' + esc(p.id) + '/download?file=' + esc(f.key) + '">Download: ' + esc(f.label) + '</a>').join(' ');
   } else if (!loggedIn) {
@@ -3842,10 +3851,10 @@ function shopCardHtml(p, loggedIn) {
     + '<div class="drill-art" aria-hidden="true"><span class="drill-symbol">' + subject[2] + '</span><span class="drill-level-seal">' + esc(p.level || 'Drill') + (isBundle ? ' bundle' : '') + '</span></div>'
     + '<div class="drill-card-body"><span class="drill-subject">' + subject[1] + '</span><h3>' + esc(p.title) + '</h3>'
     + '<p class="drill-topics">' + esc(p.description || '') + '</p>'
-    + '<div class="drill-facts"><span class="drill-fact">' + (p.freeSignup ? 'AMC 8 + AMC 10' : p.level === 'AMC 10' ? 'Division 2, grades 7 to 8' : 'Division 1, grades 4 to 6') + '</span><span class="drill-fact">' + (p.freeSignup ? '40 problems' : isBundle ? '4 packs · 200 problems' : '50 problems') + '</span><span class="drill-fact">' + (p.freeSignup ? 'Warm-up to challenge' : DRILL_RANGES[p.id] || 'Easy to hard') + '</span><span class="drill-fact">' + (p.freeSignup ? 'Hints + solutions' : 'Solutions included') + '</span></div>'
+    + '<div class="drill-facts"><span class="drill-fact">' + (p.freeSignup ? 'AMC 8 + AMC 10' : p.level === 'AMC 10' ? 'Division 2, grades 7 to 8' : 'Division 1, grades 4 to 6') + '</span><span class="drill-fact">' + (p.freeSignup ? '40 problems' : isBundle ? '4 packs · 200 problems' : '50 problems') + '</span><span class="drill-fact">' + (p.freeSignup ? 'Warm-up to challenge' : DRILL_RANGES[p.id] || 'Easy to hard') + '</span><span class="drill-fact">Interactive on site</span><span class="drill-fact">Hints + stars + confetti</span><span class="drill-fact">PDF kept for owners</span></div>'
     + (p.owned ? '<div class="drill-owned">' + (TEST_SITE ? 'Free and unlocked on this test site.' : p.freeSignup ? 'Free drill claimed.' : isBundle ? 'You own this bundle.' : 'You own this pack.') + '</div>' : '')
     + '<div class="mock-price">' + price + '</div>'
-    + '<div class="mock-action">' + action + '</div></div></article>';
+    + '<div class="mock-action">' + (p.owned ? action : '<a class="btn ghost small" href="/drill-pack.html?pack=' + esc(isBundle ? (p.bundleProductIds || [])[0] : p.id) + '">Try Problem 1 free</a> ' + action) + '</div></div></article>';
 }
 
 function renderShop(data) {
@@ -3977,7 +3986,7 @@ async function loadMyShop() {
     if (freeDrill && !products.some((p) => p.id === freeDrill.id)) {
       const row = document.createElement('div');
       row.className = 'mock-owned-row';
-      row.innerHTML = '<div><strong>' + esc(freeDrill.title) + '</strong><div class="muted small">Free with signup. 40 problems, hints, and worked solutions.</div></div>'
+      row.innerHTML = '<div><strong>' + esc(freeDrill.title) + '</strong><div class="muted small">Free with signup. 40 interactive problems, hints, stars, and worked solutions. PDF included.</div></div>'
         + '<div><button type="button" class="btn small" data-portal-shop-claim="' + esc(freeDrill.id) + '">Claim free drill</button></div>';
       list.appendChild(row);
       const btn = row.querySelector('[data-portal-shop-claim]');
@@ -3992,7 +4001,10 @@ async function loadMyShop() {
       row.className = 'mock-owned-row';
       const links = (p.category === 'puzzle-book' || p.category === 'puzzle-book-bundle')
         ? (p.category === 'puzzle-book-bundle' ? (p.bundleProductIds || []) : [p.id]).map((bid, i) => '<a class="btn small" href="/puzzle-book.html?book=' + esc(bid) + '">Play Book ' + (i + 1) + '</a>').join(' ')
-        : (p.files || []).map((f) => '<a class="btn small" href="/api/shop/' + esc(p.id) + '/download?file=' + esc(f.key) + '">Download: ' + esc(f.label) + '</a>').join(' ');
+        : (p.category === 'drill' || p.category === 'free-drill' || p.category === 'drill-bundle')
+          ? (p.category === 'drill-bundle' ? (p.bundleProductIds || []) : [p.id]).map((bid, i) => '<a class="btn small" href="/drill-pack.html?pack=' + esc(bid) + '">Play interactive' + (p.category === 'drill-bundle' ? ' ' + (i + 1) : '') + '</a>').join(' ')
+            + ' ' + (p.files || []).map((f) => '<a class="btn ghost small" href="/api/shop/' + esc(p.id) + '/download?file=' + esc(f.key) + '">PDF: ' + esc(f.label) + '</a>').join(' ')
+          : (p.files || []).map((f) => '<a class="btn small" href="/api/shop/' + esc(p.id) + '/download?file=' + esc(f.key) + '">Download: ' + esc(f.label) + '</a>').join(' ');
       row.innerHTML = '<div><strong>' + esc(p.title) + '</strong></div><div>' + links + '</div>';
       list.appendChild(row);
     });
@@ -6291,7 +6303,7 @@ function renderBundles(data) {
         try {
           const choice = $('#bundle-drill-choice', box);
           const { data: out } = await api('/api/bundles/credits/drill/redeem', { method: 'POST', body: JSON.stringify({ productId: choice ? choice.value : '' }) });
-          if (msg) msg.textContent = out && out.ok ? ('Drill pack added: ' + out.title + '. Download it from the portal.') : ((out && out.error) || 'Could not redeem that credit.');
+          if (msg) msg.textContent = out && out.ok ? ('Drill pack added: ' + out.title + '. Play it interactively in the portal. PDF included.') : ((out && out.error) || 'Could not redeem that credit.');
         } catch (e) {
           if (msg) msg.textContent = 'Could not reach the server. Please try again.';
         } finally {
