@@ -2488,3 +2488,20 @@ body.test-focus-mode .christmas-side-snow{display:none!important}
 .trick-signup-cta span{display:block;font-weight:600;margin-top:4px}
 .trick-signup-btn{font-size:1.1rem;padding:14px 26px;white-space:nowrap}
 @media (max-width:560px){.trick-signup-btn{width:100%;text-align:center}}
+
+/* Drill banners everywhere match shop cards: subject gradient + symbol + level seal */
+.drill-banner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,var(--drill),var(--drill2));overflow:hidden;min-height:84px}
+.drill-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 86% 12%,rgba(255,255,255,.5) 0 24px,transparent 25px),radial-gradient(circle at 68% 92%,rgba(255,255,255,.28) 0 36px,transparent 37px)}
+.drill-banner.drill-level-amc10{border-radius:4px}
+.drill-banner.drill-bundle-card{background:linear-gradient(120deg,#FFC53D,#FF5FA2 34%,#8B5CF6 67%,#14D8B8);grid-column:auto}
+.drill-banner .drill-symbol{background:rgba(255,255,255,.94)}
+.drill-banner .drill-level-seal{background:rgba(10,15,30,.86);color:#fff;border-color:rgba(255,255,255,.55)}
+.portal-drill-row{display:block}
+.portal-drill-row .drill-banner{margin-bottom:12px}
+.portal-drill-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+a.btn.drill-play-btn{background:linear-gradient(135deg,var(--drill),var(--drill2));border-color:transparent;color:#111827;font-weight:900;box-shadow:0 5px 0 rgba(0,0,0,.35);transition:transform .15s,filter .15s}
+a.btn.drill-play-btn:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.07)}
+a.btn.drill-play-btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+a.btn.drill-play-btn.drill-counting-probability{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.success-drill-banner{margin:14px 0}
+@media(prefers-reduced-motion:reduce){a.btn.drill-play-btn{transition:none}}
