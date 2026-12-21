@@ -2482,6 +2482,39 @@ async function applySpecialDiagramWorking20261218(updates) {
   ]);
   return true;
 }
+// One-time Dec 21, 2026 diagram fix (Anderson approved Dec 18
+// exception: fix diagrams/working, keep answers): the Dec 21 diagram
+// audit recentered the blocked-point X on Division 1 SPECIAL Q9
+// exactly on the (2, 1) grid intersection. SPECIAL is insert-only
+// frozen, so this updates ONLY the diagram and working_diagram
+// columns of that one already-seeded row from the JSON, once,
+// guarded by a settings marker. Prompt, options, correct answer,
+// working, hint, and topic are not touched. Attempts, purchases,
+// and ownership live in other tables and are never touched.
+// After it runs, SPECIAL is insert-only frozen again.
+const SPECIAL_DIAGRAM_20261221_KEY = 'special_diagram_2026_12_21';
+async function applySpecialDiagram20261221(update) {
+  if (await getSetting(SPECIAL_DIAGRAM_20261221_KEY)) return false;
+  if (!update || update.mockTestId !== 'd1-special' || Number(update.problemNumber) !== 9) return false;
+  const existing = await getOne(
+    'SELECT mock_test_id FROM mock_problems WHERE version = ? AND mock_test_id = ? AND problem_number = ?',
+    [SPECIAL_MOCK_VERSION, 'd1-special', 9]
+  );
+  if (!existing) return false; // not seeded yet; retry next boot, no marker
+  await batch([
+    {
+      sql: `UPDATE mock_problems
+            SET diagram = ?, working_diagram = ?
+            WHERE version = ? AND mock_test_id = ? AND problem_number = ?`,
+      args: [update.diagram || '', update.workingDiagram || '', SPECIAL_MOCK_VERSION, 'd1-special', 9],
+    },
+    {
+      sql: 'INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)',
+      args: [SPECIAL_DIAGRAM_20261221_KEY, 'applied'],
+    },
+  ]);
+  return true;
+}
 // One-time Dec 18, 2026 Division 1 working rewrite (Anderson
 // approved working fixes, answers kept): all 15 Division 1 SPECIAL
 // workings were rewritten as plain short numbered steps for grades
@@ -4239,6 +4272,7 @@ module.exports = {
   insertSpecialMockProblem,
   applySpecialCorrection20261217,
   applySpecialDiagramWorking20261218,
+  applySpecialDiagram20261221,
   applySpecialD1WorkingSteps20261218,
   applySpecialHints20261218,
   grantSpecialMock,
