@@ -959,6 +959,7 @@ async function main() {
     try {
       const corrections = [];
       const diagramWorkingUpdates = [];
+      let specialDiagram20261221 = null;
       const d1WorkingUpdates = [];
       const hintUpdates = [];
       for (const division of ['division-1', 'division-2']) {
@@ -974,6 +975,9 @@ async function main() {
           if ((id === 'd1-special' && Number(prob.problemNumber) === 15) || (id === 'd2-special' && Number(prob.problemNumber) === 3)) {
             corrections.push({ mockTestId: id, problemNumber: Number(prob.problemNumber), prompt: prob.prompt, options: prob.options, correctAnswer: prob.correctAnswer, working: prob.working, diagram: prob.diagram || '', hint: prob.hint || '', topic: prob.topic || '', workingDiagram: prob.workingDiagram || '' });
           }
+          if (id === 'd1-special' && Number(prob.problemNumber) === 9) {
+            specialDiagram20261221 = { mockTestId: id, problemNumber: 9, diagram: prob.diagram || '', workingDiagram: prob.workingDiagram || '' };
+          }
           if ((id === 'd1-special' && Number(prob.problemNumber) === 7) || (id === 'd2-special' && [2, 5, 6, 8, 11, 14, 15].includes(Number(prob.problemNumber)))) {
             diagramWorkingUpdates.push({ mockTestId: id, problemNumber: Number(prob.problemNumber), working: prob.working, diagram: prob.diagram || '', workingDiagram: prob.workingDiagram || '' });
           }
@@ -988,6 +992,9 @@ async function main() {
       }
       if (await db.applySpecialDiagramWorking20261218(diagramWorkingUpdates)) {
         console.log('SPECIAL one-time diagram/working fix applied (Dec 18, 2026): working and diagrams only on D1 Q7 and D2 Q2, Q5, Q6, Q8, Q11, Q14, Q15. SPECIAL is frozen again.');
+      }
+      if (await db.applySpecialDiagram20261221(specialDiagram20261221)) {
+        console.log('SPECIAL one-time diagram fix applied (Dec 21, 2026): diagram only on D1 Q9 blocked point. SPECIAL is frozen again.');
       }
       if (await db.applySpecialD1WorkingSteps20261218(d1WorkingUpdates)) {
         console.log('SPECIAL one-time Division 1 working rewrite applied (Dec 18, 2026): working only on all 15 D1 rows, answers kept. SPECIAL is frozen again.');
