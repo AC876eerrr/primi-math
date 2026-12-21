@@ -3864,7 +3864,7 @@ function shopCardHtml(p, loggedIn) {
     + '<div class="drill-facts"><span class="drill-fact">' + (p.freeSignup ? 'AMC 8 + AMC 10' : p.level === 'AMC 10' ? 'Division 2, grades 7 to 8' : 'Division 1, grades 4 to 6') + '</span><span class="drill-fact">' + (p.freeSignup ? '40 problems' : isBundle ? '4 packs · 200 problems' : '50 problems') + '</span><span class="drill-fact">' + (p.freeSignup ? 'Warm-up to challenge' : DRILL_RANGES[p.id] || 'Easy to hard') + '</span><span class="drill-fact">Interactive on site</span><span class="drill-fact">Hints + stars + confetti</span><span class="drill-fact">No download</span></div>'
     + (p.owned ? '<div class="drill-owned">' + (TEST_SITE ? 'Free and unlocked on this test site.' : p.freeSignup ? 'Free drill claimed.' : isBundle ? 'You own this bundle.' : 'You own this pack.') + '</div>' : '')
     + '<div class="mock-price">' + price + '</div>'
-    + '<div class="mock-action">' + (p.owned ? action : '<a class="btn ghost small" href="/drill-pack.html?pack=' + esc(isBundle ? (p.bundleProductIds || [])[0] : p.id) + '">Try Problem 1 free</a> ' + action) + '</div></div></article>';
+    + '<div class="mock-action">' + (p.owned || isBundle ? action : '<a class="btn ghost small" href="/drill-pack.html?pack=' + esc(p.id) + '">Try Problem 1 free</a> ' + action) + '</div></div></article>';
 }
 
 function renderShop(data) {
