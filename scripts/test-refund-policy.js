@@ -50,6 +50,6 @@ for (const p of htmlFiles('public')) {
   assert(!body.includes('20261219-llc1'), p + ' stale cache bust');
 }
 assert(footerLinks >= 25, 'footer refund links found: ' + footerLinks);
-assert(read('public/shop.html').includes('20261219-holidayart1'), 'shop cache bust');
-assert(read('public/terms.html').includes('20261219-holidayart1'), 'terms cache bust');
+assert(read('public/shop.html').includes('20261221-drillfix'), 'shop cache bust');
+assert(read('public/terms.html').includes('20261221-drillfix'), 'terms cache bust');
 console.log('Refund policy checks passed; footer links: ' + footerLinks);

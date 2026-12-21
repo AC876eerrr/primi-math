@@ -34,7 +34,7 @@ includes(app, "startMockTest(backup.id, { resume: true });", 'resume keeps origi
 includes(app, "'Elapsed time'", 'untimed timer counts up');
 includes(app, 'fullscreenTest.optional', 'untimed fullscreen optional');
 includes(app, '!fullscreenTest.optional && !fullscreenTestSubmitted(kind)', 'no exit warning when untimed');
-includes(portal, '/app.js?v=20261220-puzzleplay1', 'portal app cache bust');
+includes(portal, '/app.js?v=20261221-drillfix', 'portal app cache bust');
 // Shop Take test before the session check finishes must still save the
 // pending mock, or the portal opens with no chooser (Dec 20, 2026 bug).
 includes(app, "if (!state.portalStudent || !document.getElementById('portal-mock-test')) {", 'pending saved before redirect');

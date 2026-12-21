@@ -38,7 +38,7 @@ function staticChecks() {
   assert(shop.includes('Zero Spoilers:</strong> Built-in hints let kids solve tough problems themselves.'), 'story puzzle spoilers bullet');
   assert(shop.indexOf('Why Story Puzzles Work for Contest Prep') < shop.indexOf('id="puzzle-grid"'), 'story puzzle prep section above book grid');
   assert(read('public/styles.css').includes('.puzzle-why-list'), 'story puzzle prep styles');
-  assert(shop.includes('20261220-puzzlestory1'), 'cache bust');
+  assert(shop.includes('20261221-drillfix'), 'cache bust');
   const gradeCopyFiles = [
     'public/app.js', 'public/shop.html', 'public/faq.html', 'public/portal.html',
     'public/puzzle-book.html', 'data/shop-products.json', 'data/puzzle-books.json',
@@ -166,7 +166,7 @@ async function main() {
       assert.equal(b.priceCents, 3499, b.id + ' price');
       assert.equal(b.paymentReady, false, b.id + ' coming soon without link');
       assert.equal(b.owned, false, b.id + ' not owned as guest');
-      assert.equal(b.files.length, 3, b.id + ' 3 interactive books');
+      assert.equal(b.files.length, 0, b.id + ' exposes no downloadable files');
       assert.equal(b.bundleProductIds.length, 3, b.id + ' grants 3 books');
     }
     for (const b of books) {
