@@ -9,6 +9,7 @@
 require('dotenv').config();
 
 const crypto = require('crypto');
+const zlib = require('zlib');
 const fs = require('fs');
 const path = require('path');
 const express = require('express');
@@ -607,8 +608,11 @@ function testSiteHtml(html) {
     [/This page needs a confirmation link from the email we sent\. Ask for a new one from the testing portal\./g, 'This is the test site. No parent confirmation is needed, and the contest can start anytime from the testing portal.'],
     [/Parent email address \(we email the parent to confirm this address, and password resets go here;/g, 'Parent email address (on this test site, no parent confirmation is needed; password resets go here;'],
     // Fixed contest window copy becomes contest anytime in test mode.
-    [/<h4 id="contest-window-heading">Contest start window<\/h4>\s*<p><strong>You may start the contest between 12:00 PM and 8:00 PM CT on contest day\.<\/strong> Once you start, you have 30 minutes\. Please sign in early, finish the checklist below, and test your scratch paper upload before the start window opens\.<\/p>/g, '<h4 id="contest-window-heading">Test site contest access</h4><p><strong>You can start the contest anytime on this test site.</strong> Once you start, you have 30 minutes. Everything is free and unlocked, and no parent confirmation is needed.</p>'],
+    [/<h4 id="contest-window-heading">Contest start window<\/h4>\s*<p><strong>Start anytime 12:00 PM to 8:00 PM CT on contest day\.<\/strong> Your own 30-minute timer starts when you begin and can run past 8:00 PM\. Sign in early and test your scratch upload first\.<\/p>/g, '<h4 id="contest-window-heading">Test site contest access</h4><p><strong>You can start the contest anytime on this test site.</strong> Once you start, you have 30 minutes. Everything is free and unlocked, and no parent confirmation is needed.</p>'],
     [/Start between 12:00 PM and 8:00 PM CT on contest day\./g, 'On this test site, you can start the contest anytime.'],
+    [/Start anytime 12:00 PM to 8:00 PM CT on contest day\. Your own 30-minute timer starts when you begin and can run past 8:00 PM\./g, 'On this test site, you can start the contest anytime. Your own 30-minute timer starts when you begin.'],
+    [/start anytime 12:00 PM to 8:00 PM CT on contest day\. Your own 30-minute timer starts when you begin and can run past 8:00 PM\./g, 'start the contest anytime on this test site. Your own 30-minute timer starts when you begin.'],
+    [/Same start window for everyone: start anytime 12:00 PM to 8:00 PM CT on contest day\./g, 'On this test site, you can start anytime.'],
     [/Start the test between 12:00 PM and 8:00 PM CT on contest day\./g, 'On this test site, you can start the contest anytime.'],
     [/start between 12:00 PM and 8:00 PM CT on contest day/g, 'start anytime on this test site'],
     [/Start the test between 12:00 PM and 8:00 PM CT on contest day/g, 'Start the contest anytime on this test site'],
@@ -855,10 +859,23 @@ function submittedResult(sess, report) {
   };
 }
 
+// Capacity fix: contest problems change only on organizer edit or
+// rollover. Cache per division for 60 seconds and invalidate on edit.
+const contestProblemCache = new Map();
+async function getContestProblems(division) {
+  const key = String(division || '');
+  const hit = contestProblemCache.get(key);
+  if (hit && hit.expiresAt > Date.now()) return JSON.parse(hit.json);
+  const problems = await db.getProblemsByDivision(division);
+  contestProblemCache.set(key, { json: JSON.stringify(problems), expiresAt: Date.now() + 60000 });
+  return problems;
+}
+function invalidateContestProblemCache() { contestProblemCache.clear(); }
+
 // Auto-submit an in-progress session whose time ran out (or a manual submit).
 async function autoSubmit(sess, user, req) {
   const answers = parseAnswersJson(sess.answers_json);
-  const divisionProblems = await db.getProblemsByDivision(
+  const divisionProblems = await getContestProblems(
     user.division || db.divisionForGrade(user.grade)
   );
   const detail = scoreBreakdown(answers, divisionProblems);
@@ -1049,6 +1066,93 @@ async function main() {
     },
     crossOriginEmbedderPolicy: false,
   }));
+
+  // Capacity fix: gzip text responses. Static JS/CSS are cached
+  // compressed in memory by file mtime; API/HTML string sends over
+  // 1 KB are gzipped. Images/PDFs are already compressed formats.
+  const compressedAssetCache = new Map();
+  function sendCompressedAsset(req, res, fileName, contentType) {
+    const filePath = path.join(__dirname, 'public', fileName);
+    let stat;
+    try { stat = fs.statSync(filePath); } catch (_) { return res.status(404).send('Not found'); }
+    const etag = '"' + stat.size + '-' + Math.floor(stat.mtimeMs) + '"';
+    const versioned = Boolean(req.query && req.query.v);
+    res.setHeader('Content-Type', contentType);
+    res.setHeader('ETag', etag);
+    res.setHeader('Cache-Control', versioned ? 'public, max-age=31536000, immutable' : 'public, max-age=3600');
+    res.setHeader('Vary', 'Accept-Encoding');
+    if (req.headers['if-none-match'] === etag) return res.status(304).end();
+    const acceptsGzip = /\bgzip\b/.test(String(req.headers['accept-encoding'] || ''));
+    if (!acceptsGzip) return res.sendFile(filePath);
+    const key = fileName + ':' + stat.size + ':' + Math.floor(stat.mtimeMs);
+    let body = compressedAssetCache.get(key);
+    if (!body) {
+      body = zlib.gzipSync(fs.readFileSync(filePath), { level: 6 });
+      compressedAssetCache.clear();
+      compressedAssetCache.set(key, body);
+    }
+    res.setHeader('Content-Encoding', 'gzip');
+    res.setHeader('Content-Length', String(body.length));
+    return res.end(req.method === 'HEAD' ? undefined : body);
+  }
+  app.get('/app.js', (req, res) => sendCompressedAsset(req, res, 'app.js', 'application/javascript; charset=utf-8'));
+  app.get('/styles.css', (req, res) => sendCompressedAsset(req, res, 'styles.css', 'text/css; charset=utf-8'));
+
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    if (!/\bgzip\b/.test(String(req.headers['accept-encoding'] || ''))) return next();
+    let requestPath = req.path || '/';
+    try { requestPath = decodeURIComponent(requestPath); } catch (_) { return next(); }
+    if (requestPath === '/') requestPath = '/index.html';
+    if (!/\.(html|js|css|svg|txt|xml|json)$/i.test(requestPath)) return next();
+    if (requestPath.startsWith('/shop-files/')) return next();
+    if (TEST_SITE_MODE && /\.html$/i.test(requestPath)) return next();
+    const publicDir = path.join(__dirname, 'public');
+    const filePath = path.resolve(publicDir, '.' + requestPath);
+    if (!filePath.startsWith(publicDir + path.sep)) return next();
+    let stat;
+    try { stat = fs.statSync(filePath); } catch (_) { return next(); }
+    if (!stat.isFile() || stat.size < 1024) return next();
+    const types = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript; charset=utf-8',
+      '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8',
+      '.xml': 'application/xml; charset=utf-8', '.json': 'application/json; charset=utf-8' };
+    const ext = path.extname(filePath).toLowerCase();
+    const etag = '"' + stat.size + '-' + Math.floor(stat.mtimeMs) + '"';
+    res.setHeader('Content-Type', types[ext]);
+    res.setHeader('ETag', etag);
+    res.setHeader('Vary', 'Accept-Encoding');
+    if (ext === '.html') res.setHeader('Cache-Control', 'no-cache');
+    else if (req.query && req.query.v) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    else if (ext === '.js' || ext === '.css') res.setHeader('Cache-Control', 'public, max-age=3600');
+    else res.setHeader('Cache-Control', 'public, max-age=604800');
+    if (req.headers['if-none-match'] === etag) return res.status(304).end();
+    const key = filePath + ':' + stat.size + ':' + Math.floor(stat.mtimeMs);
+    let body = compressedAssetCache.get(key);
+    if (!body) {
+      body = zlib.gzipSync(fs.readFileSync(filePath), { level: 6 });
+      if (compressedAssetCache.size > 80) compressedAssetCache.clear();
+      compressedAssetCache.set(key, body);
+    }
+    res.setHeader('Content-Encoding', 'gzip');
+    res.setHeader('Content-Length', String(body.length));
+    return res.end(req.method === 'HEAD' ? undefined : body);
+  });
+  app.use((req, res, next) => {
+    if (!/\bgzip\b/.test(String(req.headers['accept-encoding'] || ''))) return next();
+    const originalSend = res.send.bind(res);
+    res.send = (body) => {
+      const type = String(res.getHeader('Content-Type') || '');
+      const isText = /text\/|application\/json|application\/javascript|image\/svg|application\/xml/.test(type);
+      if (!isText || res.getHeader('Content-Encoding') || req.method === 'HEAD') return originalSend(body);
+      const buf = Buffer.isBuffer(body) ? body : Buffer.from(String(body == null ? '' : body));
+      if (buf.length < 1024) return originalSend(body);
+      res.setHeader('Content-Encoding', 'gzip');
+      res.setHeader('Vary', 'Accept-Encoding');
+      res.removeHeader('Content-Length');
+      return originalSend(zlib.gzipSync(buf, { level: 6 }));
+    };
+    next();
+  });
   // Reject cross-site state-changing requests when a browser sends an
   // Origin that does not match this host. Stripe webhooks send no Origin
   // and are signature-verified separately.
@@ -1490,8 +1594,7 @@ async function main() {
   app.use(express.json({ limit: '256kb' }));
 
   // ---------- sessions (DB store — never MemoryStore; survives restarts) ----------
-  app.use(
-    session({
+  const sessionMiddleware = session({
       store: createSessionStore(session, db),
       secret: SESSION_SECRET,
       resave: false,
@@ -1502,8 +1605,12 @@ async function main() {
         sameSite: 'lax',
         secure: BASE_URL.startsWith('https://'),
       },
-    })
-  );
+    });
+  // Capacity fix: static files and HTML never need a DB session lookup.
+  app.use((req, res, next) => {
+    if (req.path.startsWith('/api/') || req.path.startsWith('/__test-')) return sessionMiddleware(req, res, next);
+    return next();
+  });
 
   // ---------- rate limiting ----------
   // Only failed attempts count toward the limit, so a whole classroom
@@ -1533,6 +1640,16 @@ async function main() {
     handler: (req, res) => fail(res, 429, 'Too many sponsor claims. Please wait and try again.'),
   });
   app.use('/api/problem-sponsors/claim', sponsorClaimLimiter);
+  const autosaveLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    max: 30,
+    standardHeaders: true,
+    legacyHeaders: false,
+    keyGenerator: (req) => String((req.session && req.session.signupId) || req.ip || 'unknown'),
+    handler: (req, res) => fail(res, 429, 'Autosave is sending too fast. Your answers stay backed up on this device and will retry.'),
+  });
+  app.use('/api/test/answers', autosaveLimiter);
+  app.use('/api/mock-tests/:id/answers', autosaveLimiter);
 
   // ---------- auth helpers ----------
   async function currentUser(req) {
@@ -2177,17 +2294,17 @@ async function main() {
           return res.status(403).json({
             ok: false, error: 'locked', contestDate,
             startWindow: { start: startState.start.toISOString(), end: startState.end.toISOString(), state: startState.state, label: '12:00 PM to 8:00 PM CT' },
-            message: 'You may start the test from 12:00 PM to 8:00 PM CT on contest day. Once you begin, you have 30 minutes.',
+            message: 'Start anytime 12:00 PM to 8:00 PM CT on contest day. Your own 30-minute timer starts when you begin and can run past 8:00 PM.',
           });
         }
         const body = req.body || {};
         if (body.paperReady !== true || body.aloneAgreement !== true) {
           return res.status(400).json({ ok: false, error: 'pretest-checks-required', message: 'Check both boxes before starting: blank paper and pen or pencil ready, and working completely alone without devices, calculators, or help.' });
         }
-        const orderProblems = await db.getProblemsByDivision(req.user.division || db.divisionForGrade(req.user.grade));
+        const orderProblems = await getContestProblems(req.user.division || db.divisionForGrade(req.user.grade));
         sess = await db.createTestSession(req.user.id, now.toISOString(), new Date(now.getTime() + TEST_SECONDS * 1000).toISOString(), ipHash(req), JSON.stringify(randomization.makeOrder(orderProblems)));
       }
-      const divisionProblems = await db.getProblemsByDivision(req.user.division || db.divisionForGrade(req.user.grade));
+      const divisionProblems = await getContestProblems(req.user.division || db.divisionForGrade(req.user.grade));
       const remainingSeconds = Math.max(0, Math.floor((Date.parse(sess.ends_at) - Date.now()) / 1000));
       res.json({
         ok: true, sessionId: sess.id,
@@ -2217,24 +2334,20 @@ async function main() {
       // then auto-submit on expiry, exactly like /submit does: the
       // last answer clicked as time runs out is kept, not dropped.
       const saved = parseAnswersJson(sess.answers_json);
-      const contestProblems = await db.getProblemsByDivision(req.user.division || db.divisionForGrade(req.user.grade));
+      const contestProblems = await getContestProblems(req.user.division || db.divisionForGrade(req.user.grade));
       const incoming = validAnswersOnly(cleanAnswers(req.body && req.body.answers), contestProblems);
       applyAnswers(saved, incoming);
       const savedFlags = parseAnswersJson(sess.flags_json);
       Object.assign(savedFlags, cleanFlags(req.body && req.body.flags));
       // Past the personal 30 minute end, auto-submit merged answers.
       if (Date.parse(sess.ends_at) <= Date.now()) {
-        await db.updateSessionAnswersAndFlags(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags));
         const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
-        await db.updateSessionAnswerTimes(sess.id, JSON.stringify(times));
-      await db.updateSessionProblemTiming(sess.id, JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at)));
+        await db.updateSessionAutosave(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags), JSON.stringify(times), JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at)));
         const done = await autoSubmit({ ...sess, answers_json: JSON.stringify(saved) }, req.user, req);
         return res.json(submittedResult(done, await reportOfferForContest(req.user, done)));
       }
-      await db.updateSessionAnswersAndFlags(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags));
       const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
-      await db.updateSessionAnswerTimes(sess.id, JSON.stringify(times));
-      await db.updateSessionProblemTiming(sess.id, JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at)));
+        await db.updateSessionAutosave(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags), JSON.stringify(times), JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at)));
       res.json({ ok: true, saved: true, serverNow: new Date().toISOString() });
     })
   );
@@ -2297,7 +2410,7 @@ async function main() {
         return fail(res, 400, 'No test in progress.');
       }
       const saved = parseAnswersJson(sess.answers_json);
-      const contestProblems = await db.getProblemsByDivision(req.user.division || db.divisionForGrade(req.user.grade));
+      const contestProblems = await getContestProblems(req.user.division || db.divisionForGrade(req.user.grade));
       const incoming = validAnswersOnly(cleanAnswers(req.body && req.body.answers), contestProblems);
       applyAnswers(saved, incoming);
       const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
@@ -2416,7 +2529,7 @@ async function main() {
       if (!sess || !sess.submitted_at) {
         return fail(res, 404, 'not-submitted');
       }
-      const divisionProblems = await db.getProblemsByDivision(
+      const divisionProblems = await getContestProblems(
         req.user.division || db.divisionForGrade(req.user.grade)
       );
       const answers = parseAnswersJson(sess.answers_json);
@@ -2977,18 +3090,14 @@ async function main() {
       const savedFlags = parseAnswersJson(sess.flags_json);
       Object.assign(savedFlags, cleanFlags(req.body && req.body.flags));
       if (mockSessionExpired(sess)) {
-        await db.updateMockSessionAnswersAndFlags(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags));
         const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
-        await db.updateMockSessionAnswerTimes(sess.id, JSON.stringify(times));
-        await db.updateMockSessionProblemTiming(sess.id, JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at, mockTimingMode(sess) === 'untimed' ? Infinity : TEST_SECONDS)));
+        await db.updateMockSessionAutosave(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags), JSON.stringify(times), JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at, mockTimingMode(sess) === 'untimed' ? Infinity : TEST_SECONDS)));
         const done = await autoSubmitMock({ ...sess, answers_json: JSON.stringify(saved) }, id);
         const problems = await db.getMockProblems(id, sess.version);
         return res.json(mockResultPayload(done, problems, await reportOfferForMock(req.user, done), await db.getScratchForSession('mock', done.id)));
       }
-      await db.updateMockSessionAnswersAndFlags(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags));
       const times = mergeAnswerTimes(sess.answer_times_json, incoming, new Date().toISOString());
-      await db.updateMockSessionAnswerTimes(sess.id, JSON.stringify(times));
-        await db.updateMockSessionProblemTiming(sess.id, JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at, mockTimingMode(sess) === 'untimed' ? Infinity : TEST_SECONDS)));
+        await db.updateMockSessionAutosave(sess.id, JSON.stringify(saved), JSON.stringify(savedFlags), JSON.stringify(times), JSON.stringify(cleanProblemTimes(req.body && req.body.problemTimes, sess.problem_timing_json, sess.started_at, mockTimingMode(sess) === 'untimed' ? Infinity : TEST_SECONDS)));
       res.json({ ok: true, saved: true, serverNow: new Date().toISOString() });
     })
   );
@@ -4861,6 +4970,111 @@ async function main() {
   );
 
 
+
+  // ---------- interactive drill packs (PDF kept for owners) ----------
+  const DRILL_PACKS_FILE = path.join(__dirname, 'data', 'drill-packs.json');
+  const DRILL_DIAGRAMS_FILE = path.join(__dirname, 'data', 'drill-diagrams.json');
+  let drillPacksCache = null; let drillDiagramsCache = null;
+  function readDrillPacks() {
+    if (!drillPacksCache) {
+      try { drillPacksCache = JSON.parse(fs.readFileSync(DRILL_PACKS_FILE, 'utf8')).packs || {}; }
+      catch (_) { drillPacksCache = {}; }
+    }
+    return drillPacksCache;
+  }
+  function readDrillDiagrams() {
+    if (!drillDiagramsCache) {
+      try { drillDiagramsCache = JSON.parse(fs.readFileSync(DRILL_DIAGRAMS_FILE, 'utf8')).diagrams || {}; }
+      catch (_) { drillDiagramsCache = {}; }
+    }
+    return drillDiagramsCache;
+  }
+  async function drillAccess(req, id) {
+    const pack = readDrillPacks()[id] || null;
+    const product = findShopProduct(id);
+    if (!pack || !product || product.retired) return { pack: null, product: null, owned: false };
+    if (TEST_SITE_MODE) return { pack, product, owned: true };
+    const user = await currentUserOptional(req);
+    const owned = user ? (await shopOwnedIdsForUser(user.username)).has(id) : false;
+    return { pack, product, owned };
+  }
+  function drillProblemView(pack, problem, owned) {
+    const base = { n: problem.n, difficulty: problem.difficulty, level: problem.level, subject: problem.subject };
+    if (!owned && problem.n !== 1) return { ...base, locked: true };
+    return { ...base, prompt: problem.prompt, hint: problem.hint,
+      ...(problem.hasDiagram ? { diagramUrl: '/api/drill-packs/' + encodeURIComponent(pack.id) + '/diagram/' + problem.n } : {}) };
+  }
+  app.get('/api/drill-packs/:id', ah(async (req, res) => {
+    const { pack, product, owned } = await drillAccess(req, String(req.params.id));
+    if (!pack) return fail(res, 404, 'Drill pack not found.');
+    res.json({ ok: true, pack: { id: pack.id, title: pack.title, level: pack.level, subject: pack.subject,
+      freeSignup: product.freeSignup === true, owned,
+      problems: pack.problems.map((problem) => drillProblemView(pack, problem, owned)) } });
+  }));
+  app.get('/api/drill-packs/:id/diagram/:n', ah(async (req, res) => {
+    const { pack, owned } = await drillAccess(req, String(req.params.id));
+    if (!pack) return fail(res, 404, 'Drill pack not found.');
+    const n = Number(req.params.n);
+    if (!owned && n !== 1) return fail(res, 403, 'Buy or claim this drill pack to unlock every problem.');
+    const problem = pack.problems.find((x) => x.n === n);
+    const entry = problem && problem.hasDiagram && readDrillDiagrams()[pack.id]
+      ? readDrillDiagrams()[pack.id][String(n)] : null;
+    if (!problem || !entry || typeof entry.base64 !== 'string') return fail(res, 404, 'Drill diagram not found.');
+    const png = Buffer.from(entry.base64, 'base64');
+    const sha256 = crypto.createHash('sha256').update(png).digest('hex');
+    if (png.length !== entry.bytes || sha256 !== entry.sha256 ||
+        png[0] !== 0x89 || png[1] !== 0x50 || png[2] !== 0x4e || png[3] !== 0x47) {
+      return fail(res, 404, 'Drill diagram not found.');
+    }
+    res.setHeader('Cache-Control', 'private, max-age=86400');
+    res.setHeader('Content-Length', String(png.length));
+    res.setHeader('ETag', '"' + sha256 + '"');
+    res.type('png').send(png);
+  }));
+  function drillAnswerValue(raw) {
+    let s = String(raw == null ? '' : raw).trim().toLowerCase()
+      .replace(/\$/g, '').replace(/,/g, '').replace(/°/g, '')
+      .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '(($1)/($2))')
+      .replace(/\\sqrt\{([^{}]+)\}/g, 'sqrt($1)')
+      .replace(/\\pi/g, 'pi').replace(/π/g, 'pi').replace(/√/g, 'sqrt')
+      .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => '^' + '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))
+      .replace(/\s+/g, '').replace(/degrees?$/, '');
+    if (!s || !/^[0-9.+\-*/()^pisqrt]+$/.test(s)) return NaN;
+    s = s.replace(/(\d)(pi|sqrt|\()/g, '$1*$2').replace(/(\))(\d|pi|sqrt|\()/g, '$1*$2')
+      .replace(/(pi)(\d|sqrt|\()/g, '$1*$2').replace(/\^/g, '**')
+      .replace(/pi/g, 'Math.PI').replace(/sqrt/g, 'Math.sqrt');
+    try {
+      const value = Function('"use strict"; return (' + s + ');')();
+      return typeof value === 'number' && Number.isFinite(value) ? value : NaN;
+    } catch (_) { return NaN; }
+  }
+  function drillAnswerMatches(given, problem) {
+    const norm = (v) => String(v == null ? '' : v).trim().toLowerCase().replace(/[$,\s°]/g, '');
+    if (norm(given) === norm(problem.answerText) || norm(given) === norm(problem.answer)) return true;
+    const a = drillAnswerValue(given); const b = drillAnswerValue(problem.answerText);
+    return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) < 1e-8;
+  }
+  app.post('/api/drill-packs/:id/check', ah(async (req, res) => {
+    const { pack, owned } = await drillAccess(req, String(req.params.id));
+    if (!pack) return fail(res, 404, 'Drill pack not found.');
+    const n = Number(req.body && req.body.n);
+    if (!owned && n !== 1) return fail(res, 403, 'Buy or claim this drill pack to unlock every problem.');
+    const problem = pack.problems.find((x) => x.n === n);
+    if (!problem) return fail(res, 404, 'Drill problem not found.');
+    const correct = drillAnswerMatches(req.body && req.body.answer, problem);
+    res.json({ ok: true, correct, solution: correct ? problem.solution : undefined,
+      answerText: correct ? problem.answer : undefined });
+  }));
+  app.post('/api/drill-packs/:id/reveal', ah(async (req, res) => {
+    const { pack, owned } = await drillAccess(req, String(req.params.id));
+    if (!pack) return fail(res, 404, 'Drill pack not found.');
+    const n = Number(req.body && req.body.n);
+    if (!owned && n !== 1) return fail(res, 403, 'Buy or claim this drill pack to unlock every problem.');
+    const problem = pack.problems.find((x) => x.n === n);
+    if (!problem) return fail(res, 404, 'Drill problem not found.');
+    res.json({ ok: true, answerText: problem.answer, solution: problem.solution });
+  }));
+
   // ---------- interactive puzzle books (no PDF download) ----------
   const PUZZLE_BOOKS_FILE = path.join(__dirname, 'data', 'puzzle-books.json');
   function readPuzzleBooks() {
@@ -5058,7 +5272,7 @@ async function main() {
   async function buildContestReport(user, sess) {
     const division = user.division || db.divisionForGrade(user.grade);
     const contestKey = await db.getContestKey();
-    const problems = (await db.getProblemsByDivision(division)).map((p) => ({
+    const problems = (await getContestProblems(division)).map((p) => ({
       number: p.problemNumber,
       prompt: p.prompt,
       options: JSON.parse(p.optionsJson),
@@ -5785,6 +5999,7 @@ async function main() {
           upserted++;
         }
       }
+      invalidateContestProblemCache();
       res.json({ ok: true, upserted, deleted });
     })
   );
@@ -6206,10 +6421,10 @@ async function main() {
       const email = String(c.parentEmail || '').trim().toLowerCase();
       const ips = [c.startIpHash, c.submitIpHash].filter(Boolean);
       let reason = '';
-      if ((c.answeredCount || 0) < 3) reason = 'Fewer than 3 answered questions';
+      if (!((c.score || 0) >= 20)) reason = 'Score below 20 points';
       else if (email && seenEmail.has(email)) reason = 'Duplicate parent email';
       else if (ips.some((ip) => seenIp.has(ip))) reason = 'Duplicate IP address';
-      if (reason) { excluded.push({ username: c.username, grade: c.grade, division: c.division, answeredCount: c.answeredCount, reason }); continue; }
+      if (reason) { excluded.push({ username: c.username, grade: c.grade, division: c.division, answeredCount: c.answeredCount, score: c.score, reason }); continue; }
       if (email) seenEmail.add(email);
       ips.forEach((ip) => seenIp.add(ip));
       eligible.push({ sessionId: c.sessionId, userId: c.userId, username: c.username, grade: c.grade, division: c.division, answeredCount: c.answeredCount, score: c.score });
@@ -6222,7 +6437,7 @@ async function main() {
   }));
   app.post('/api/organizer/raffle/draw', requireOrganizer, ah(async (req, res) => {
     const { eligible, excluded } = raffleEligible(await db.getRaffleCandidates());
-    if (!eligible.length) return fail(res, 400, 'No raffle eligible students yet. A student needs at least 3 answered questions and must pass email and IP deduplication.');
+    if (!eligible.length) return fail(res, 400, 'No raffle eligible students yet. A student needs a score of 20 or more points and must pass email and IP deduplication.');
     const winner = eligible[crypto.randomInt(eligible.length)];
     await db.setSetting('raffle_winner', winner.username);
     res.json({ ok: true, winner, eligible, excluded });
@@ -6478,7 +6693,10 @@ async function main() {
   }
   app.use(express.static(path.join(__dirname, 'public'), {
     setHeaders(res, filePath) {
-      if (/\.(html|js|css)$/i.test(filePath)) res.setHeader('Cache-Control', 'no-cache');
+      if (/\.html$/i.test(filePath)) res.setHeader('Cache-Control', 'no-cache');
+      else if (/\.(js|css)$/i.test(filePath)) res.setHeader('Cache-Control', 'public, max-age=3600');
+      else if (/\.(png|jpg|jpeg|gif|svg|webp|woff2?|ttf)$/i.test(filePath)) res.setHeader('Cache-Control', 'public, max-age=604800');
+      else if (/\.pdf$/i.test(filePath)) res.setHeader('Cache-Control', 'private, no-store');
     },
   }));
 
