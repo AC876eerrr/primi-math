@@ -284,10 +284,10 @@ function findShopBundle(id) {
 }
 
 // ---------- shop product catalog ----------
-// data/shop-products.json is the shop catalog: 8 drill packs and 2
-// all-subject drill bundles for sale, plus retired earlier editions,
-// each with an id, title, description, price in cents, category, and
-// the files a buyer gets (one PDF per pack, four PDFs per bundle).
+// data/shop-products.json is the shop catalog: 8 interactive drill
+// packs, the free sampler, 2 all-subject drill bundles, puzzle books,
+// plus retired earlier editions. Current drills and puzzle books have
+// no downloadable files; only retired editions keep owner files.
 // Read fresh on every request so a catalog edit takes effect
 // without restarting the server. A product id here is the only thing
 // the webhook and the download endpoint will ever trust: unknown ids
@@ -304,7 +304,8 @@ function readShopProducts() {
     const list = raw && Array.isArray(raw.products) ? raw.products : [];
     return list.filter((p) => p && typeof p.id === 'string' && p.id
       && typeof p.title === 'string' && Number.isInteger(p.priceCents) && (p.priceCents > 0 || (p.priceCents === 0 && p.freeSignup === true))
-      && Array.isArray(p.files) && p.files.length
+      && Array.isArray(p.files)
+      && (p.files.length > 0 || (!p.retired && ['drill', 'free-drill', 'drill-bundle', 'puzzle-book', 'puzzle-book-bundle'].includes(p.category)))
       && p.files.every((f) => f && typeof f.key === 'string' && typeof f.file === 'string'
         && /^[^/\\]+$/.test(f.file) && typeof f.label === 'string')
       && (p.bundleProductIds == null || (Array.isArray(p.bundleProductIds) && p.bundleProductIds.length
@@ -319,7 +320,7 @@ function findShopProduct(id) {
 // A drill bundle names the four individual packs it includes. Bundle
 // ownership also counts as owning each included pack, and owning all
 // four packs individually counts as owning the bundle. The webhook
-// records all five rows, but these checks keep downloads working even
+// records all five rows, but these checks keep play access working even
 // if a bundle row was recorded without its expansion rows.
 function shopBundleProductIds(product) {
   return product && Array.isArray(product.bundleProductIds) ? product.bundleProductIds : [];
@@ -576,7 +577,7 @@ function testSiteHtml(html) {
     [/Browse all 20 mock tests, \$2\.99 each, or \$25 per division's 10 tests/g, 'Browse all 20 mock tests, free and unlocked on this test site'],
     [/Full 15-question mock tests, \$2\.99 each\./g, 'Full 15-question mock tests, free and unlocked on this test site.'],
     [/<span class="drill-home-price">\$4\.99<\/span>/g, '<span class="drill-home-price">Free on test site</span>'],
-    [/Every file is yours to keep once you buy it: download it any time from My shop downloads in the testing portal\. Exactly eight drill packs are for sale:/g, 'Download every file free on this test site from My shop downloads in the testing portal. Exactly eight drill packs are available:'],
+    [/Current drill packs, the free Challenge Sampler, and puzzle books are interactive only, with no PDF download\./g, 'On this test site, drill packs and puzzle books are free, unlocked, and interactive only, with no PDF download.'],
     [/<strong>\$4\.99 each, or get all four subjects at one level in a bundle for \$16\.99\.<\/strong>/g, '<strong>Free and unlocked on this test site.</strong>'],
     [/\$2\.99/g, 'free on this test site'],
     [/Packs are \$4\.99 each, or get all four subjects at one level for \$16\.99 in the shop\./g, 'Packs and bundles are free and unlocked on this test site.'],
@@ -4816,19 +4817,29 @@ async function main() {
     })
   );
 
-  // ---------- shop (paid PDFs: drill packs) ----------
-  // The shop sells files, not tests: buying a product grants permanent
-  // download access to its files. Same pattern as the mock tests: the
+  // ---------- shop (interactive drill packs and puzzle books) ----------
+  // Current drill packs, the free sampler, and puzzle books are
+  // interactive only: buying grants portal play access, no download.
+  // Same pattern as the mock tests: the
   // catalog and the Buy buttons come from data/shop-products.json and
   // data/shop-payment-links.json, the buy endpoint redirects to the
   // product's Stripe Payment Link, and ownership is granted ONLY by
   // the Stripe webhook. The confirm endpoint is check-only.
   // Retired products (earlier editions) never appear in the public
   // listing and cannot be bought, but their owners keep mine/download.
-  // Files live in public/shop-files/, but they are NOT freely
+  // Retired files live in public/shop-files/, but they are NOT freely
   // downloadable: the guard below (before express.static) blocks
   // direct /shop-files/* requests from anyone who does not own the
-  // product, so the only way to get a file is the download endpoint.
+  // retired product. Current interactive products expose no files.
+  function isInteractiveOnlyShopProduct(product) {
+    return Boolean(product) && (
+      product.category === 'puzzle-book' || product.category === 'puzzle-book-bundle'
+      || (!product.retired && (product.category === 'drill' || product.category === 'free-drill' || product.category === 'drill-bundle'))
+    );
+  }
+  function shopFilesForClient(product) {
+    return isInteractiveOnlyShopProduct(product) ? [] : (product.files || []).map((f) => ({ key: f.key, label: f.label }));
+  }
   app.get(
     '/api/shop',
     ah(async (req, res) => {
@@ -4849,7 +4860,7 @@ async function main() {
           bundleProductIds: shopBundleProductIds(p),
           freeSignup: p.freeSignup === true,
           priceCents: TEST_SITE_MODE ? 0 : p.priceCents,
-          files: p.files.map((f) => ({ key: f.key, label: f.label })),
+          files: shopFilesForClient(p),
           owned: TEST_SITE_MODE || owned.has(p.id),
           paymentReady: TEST_SITE_MODE || p.freeSignup === true || Boolean(links[p.id]),
         })),
@@ -4868,7 +4879,7 @@ async function main() {
       if (TEST_SITE_MODE) {
         const covered = new Set();
         for (const product of products) shopBundleProductIds(product).forEach((id) => covered.add(id));
-        for (const product of products.filter((p) => !p.retired && !covered.has(p.id))) out.push({ id: product.id, title: product.title, category: product.category, bundleProductIds: shopBundleProductIds(product), purchasedAt: new Date().toISOString(), files: product.files.map((f) => ({ key: f.key, label: f.label })) });
+        for (const product of products.filter((p) => !p.retired && !covered.has(p.id))) out.push({ id: product.id, title: product.title, category: product.category, bundleProductIds: shopBundleProductIds(product), purchasedAt: new Date().toISOString(), files: shopFilesForClient(product) });
         return res.json({ ok: true, products: out });
       }
       const purchaseRows = await db.getShopPurchasesByUsername(req.user.username);
@@ -4881,8 +4892,8 @@ async function main() {
       for (const p of purchaseRows) {
         const product = byId.get(p.product_id);
         if (!product || shownIds.has(product.id)) continue;
-        // A bundle entry already carries all four downloads, so do not
-        // repeat its included packs as separate rows in My downloads.
+        // A bundle entry already carries all four play links, so do not
+        // repeat its included packs as separate rows in My shop items.
         if (bundleCoveredIds.has(product.id) && !shopBundleProductIds(product).length) continue;
         shownIds.add(product.id);
         out.push({
@@ -4891,7 +4902,7 @@ async function main() {
           category: product.category,
           bundleProductIds: shopBundleProductIds(product),
           purchasedAt: p.purchased_at,
-          files: product.files.map((f) => ({ key: f.key, label: f.label })),
+          files: shopFilesForClient(product),
         });
       }
       res.json({ ok: true, products: out });
@@ -4916,7 +4927,7 @@ async function main() {
       }
       res.json({
         ok: true, productId: id, owned: true, alreadyOwned,
-        files: product.files.map((f) => ({ key: f.key, label: f.label })),
+        files: shopFilesForClient(product),
       });
     })
   );
@@ -4965,13 +4976,13 @@ async function main() {
       const product = findShopProduct(id);
       if (!product) return fail(res, 404, 'Shop product not found.');
       const owned = TEST_SITE_MODE || (await shopOwnedIdsForUser(req.user.username)).has(id);
-      res.json({ ok: true, productId: id, owned, files: owned ? product.files.map((f) => ({ key: f.key, label: f.label })) : [] });
+      res.json({ ok: true, productId: id, owned, category: product.category, bundleProductIds: shopBundleProductIds(product), files: owned ? shopFilesForClient(product) : [] });
     })
   );
 
 
 
-  // ---------- interactive drill packs (PDF kept for owners) ----------
+  // ---------- interactive drill packs (no PDF download) ----------
   const DRILL_PACKS_FILE = path.join(__dirname, 'data', 'drill-packs.json');
   const DRILL_DIAGRAMS_FILE = path.join(__dirname, 'data', 'drill-diagrams.json');
   let drillPacksCache = null; let drillDiagramsCache = null;
@@ -5184,8 +5195,9 @@ async function main() {
       const id = String(req.params.id);
       const product = findShopProduct(id);
       if (!product) return fail(res, 404, 'Shop product not found.');
-      if (product.category === 'puzzle-book' || product.category === 'puzzle-book-bundle') {
-        return fail(res, 403, 'Puzzle books are interactive on this site. Play them from the shop or portal, there is no download.');
+      if (isInteractiveOnlyShopProduct(product)) {
+        const kind = (product.category === 'puzzle-book' || product.category === 'puzzle-book-bundle') ? 'Puzzle books' : 'Drill packs';
+        return fail(res, 403, kind + ' are interactive on this site. Play them from the shop or portal, there is no download.');
       }
       if (!TEST_SITE_MODE && !(await shopOwnedIdsForUser(req.user.username)).has(id)) {
         return fail(res, 403, product.freeSignup ? 'Claim this free drill from the shop first.' : 'You do not own this product yet. Buy it from the shop first.');
@@ -6589,8 +6601,8 @@ async function main() {
     const products = readShopProducts();
     const containing = products.filter((p) => p.files.some((f) => f.file === file));
     if (!containing.length) return fail(res, 404, 'File not found.');
-    if (containing.some((p) => p.category === 'puzzle-book' || p.category === 'puzzle-book-bundle')) {
-      return fail(res, 403, 'Puzzle books are interactive on this site. There is no PDF download.');
+    if (containing.some((p) => isInteractiveOnlyShopProduct(p))) {
+      return fail(res, 403, 'Drill packs and puzzle books are interactive on this site. There is no PDF download.');
     }
     const user = await currentUser(req);
     const ownedIds = user ? await shopOwnedIdsForUser(user.username) : new Set();
