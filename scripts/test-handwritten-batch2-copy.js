@@ -10,7 +10,7 @@ function check(name, ok) { if (!ok) { console.error('FAIL', name); fails++; } }
 
 const TIMER = 'Your own 30-minute timer starts when you begin and can run past 8:00 PM.';
 const START = 'Start anytime 12:00 PM to 8:00 PM CT on contest day.';
-const RAFFLE = 'Score 20 or more points. One winner gets one drill pack.';
+const RAFFLE = 'Score 20 or more points. One winner gets one drill pack (worth $4.99).';
 
 // Timing + raffle copy on every listed public surface.
 for (const page of ['index', 'contest', 'faq', 'register', 'portal', 'terms']) {
@@ -70,7 +70,7 @@ const sampleStart = results.indexOf('id="sample-announcement"');
 const sample = sampleStart >= 0 ? results.slice(sampleStart) : '';
 for (const needle of ['SAMPLE ONLY', 'SAMPLE Division 1 top 3', 'SAMPLE Division 2 top 3',
   'sample_prime_1, Grade 6', 'sample_prime_7, Grade 8', 'SAMPLE raffle winner',
-  'Scored 20 or more points and won one drill pack.',
+  'Scored 20 or more points and won one drill pack (worth $4.99).',
   'username and grade only', 'AoPS', 'Brilliant', 'Areteem', 'course gift certificates',
   'sponsor recognition', 'complete PDF solution guide', 'placement XP is added',
   'Gold, Silver, and Bronze certificates']) {
@@ -83,11 +83,11 @@ check('results sample no em/en dash', !/[—–]/.test(sample));
 const parent = read('public/parent-emails.html');
 for (const needle of ['SAMPLE ONLY', 'Parent confirmation', 'Registration details',
   'Registration-open reminder', 'Contest-week reminder', 'Forgot username', 'Password reset',
-  'XP purchase receipt', 'Bundle purchase receipt',
+  'Bundle purchase receipt',
   'Please confirm your email for Primi Math', "You're registered for Primi Math",
   'Registration is open for Primi Math on', 'Primi Math is this Saturday',
   'Your Primi Math username', 'Reset your Primi Math password',
-  'Primi Math XP purchase receipt:', 'Primi Math bundle receipt:',
+  'Primi Math bundle receipt:',
   'No results email currently.', 'organizer-triggered, never automatic',
   'organizer sends it by hand. Not automatic.', TIMER, 'score 20 or more points']) {
   check('parent emails: ' + needle, parent.includes(needle));

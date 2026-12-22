@@ -117,7 +117,7 @@
         </div>
         <div class="shop-panel hidden" role="tabpanel" id="panel-bundles" aria-labelledby="tab-bundles">
         <p class="sec-sub">Bundle packs with variety: mocks, drills, XP, cosmetics, and credits.</p>
-        <ul class="compact-list"><li>Seller: Primi Math LLC.</li><li>Sign in first so everything credits the right student. A parent can pay at Stripe checkout.</li><li>Main and subject bundles: one per student. Seasonal bundles: one each season.</li><li>Mock tests go to your division. Single mocks last 1 month. Champion all 10 last 6 months.</li><li>Drill and score report credits wait below until you choose. Mystery boxes open right away.</li><li>Already own a cosmetic or theme? Its XP value comes back as purchased XP.</li><li>Purchased XP never changes contest score, placement, prizes, or badges.</li></ul>
+        <ul class="compact-list"><li>Seller: Primi Math LLC.</li><li>Sign in first so everything credits the right student. A parent can pay at Stripe checkout.</li><li>Main and subject bundles: one per student. Seasonal bundles: one each season.</li><li>Mock tests go to your division. Single mocks last 1 month. Champion all 10 last 6 months.</li><li>Drill and score report credits wait below until you choose. Mystery boxes open right away.</li><li>Already own a cosmetic or theme? Its XP value comes back as spendable XP.</li><li>Bundle XP never changes contest score, placement, prizes, or badges.</li></ul>
         <div id="bundle-credits" class="portal-section-card hidden"></div>
         <div id="bundle-grid"><p class="muted">Loading bundles…</p></div>
         <p class="muted small" id="bundle-msg" role="status"></p>
@@ -129,7 +129,7 @@
           <div><strong>Your XP</strong><p class="muted" id="xp-shop-status">Sign in to see your balance.</p></div>
           <p id="xp-shop-auth-actions"><a class="btn" href="/portal.html">Sign in</a> <a class="btn ghost" href="/register.html">Register free</a></p>
         </div>
-        <p class="muted small">Earned XP unlocks badges. All XP, earned or purchased, can be spent on cosmetics, mystery boxes, and votes. XP never changes contest score, placement, or prizes.</p>
+        <p class="muted small">Earned XP unlocks badges. All XP can be spent on cosmetics, mystery boxes, and votes. XP never changes contest score, placement, or prizes.</p>
         <div class="xp-group-chips" role="group" aria-label="XP Shop groups">
           <button type="button" class="xp-group-chip" data-xp-group="earn" aria-pressed="false">Earn</button>
           <button type="button" class="xp-group-chip active" data-xp-group="redeem" aria-pressed="true">Redeem</button>
@@ -138,7 +138,6 @@
           <button type="button" class="xp-group-chip" data-xp-group="vote" aria-pressed="false">Vote</button>
           <button type="button" class="xp-group-chip" data-xp-group="mystery" aria-pressed="false">Mystery</button>
           <button type="button" class="xp-group-chip" data-xp-group="badges" aria-pressed="false">Badges</button>
-          <button type="button" class="xp-group-chip" data-xp-group="buy" aria-pressed="false">Buy XP</button>
         </div>
 
         <section class="xp-group hidden" data-xp-section="earn" aria-labelledby="xp-earn-heading">
@@ -147,28 +146,21 @@
             <article class="xp-mini-card"><strong>+20 XP</strong><span>Register for a contest</span><small>Once per contest</small></article>
             <article class="xp-mini-card"><strong>+10 XP</strong><span><a href="/problem-of-the-week.html">Problem of the Week</a></span><small>Correct answer</small></article>
             <article class="xp-mini-card"><strong>+5 XP</strong><span><a href="/trick-of-the-week.html">Trick of the Week</a></span><small>8+ right, once a week</small></article>
-            <article class="xp-mini-card"><strong>+180 XP</strong><span>1st place</span><small>Your division</small></article>
-            <article class="xp-mini-card"><strong>+120 XP</strong><span>2nd place</span><small>Your division</small></article>
-            <article class="xp-mini-card"><strong>+60 XP</strong><span>3rd place</span><small>Your division</small></article>
+            <article class="xp-mini-card"><strong>+180 XP</strong><span>1st place</span><small>Worth $8.97</small></article>
+            <article class="xp-mini-card"><strong>+120 XP</strong><span>2nd place</span><small>Worth $5.98</small></article>
+            <article class="xp-mini-card"><strong>+60 XP</strong><span>3rd place</span><small>Worth $2.99</small></article>
           </div>
-          <p class="muted small">Placement XP lands when results publish. Exact ties share place and XP.</p>
-          <details><summary><strong>Contest prizes</strong></summary><ul class="prize-bullets"><li><strong>1st:</strong> $50 Amazon gift card, 180 XP, $25 AoPS coupon, 6-month Brilliant Premium ($180 value), Gold certificate.</li><li><strong>2nd:</strong> $30 Amazon gift card, 120 XP, Silver certificate.</li><li><strong>3rd:</strong> $20 Amazon gift card, 60 XP, Bronze certificate.</li><li><strong>Raffle:</strong> Score 20 or more points. One winner gets one drill pack.</li><li><strong>Everyone:</strong> Certificate for every participant and 20 XP for registration.</li></ul></details>
+          <p class="muted small">Placement XP lands when results publish. Exact ties share place and XP. XP worth is based on mock tests: 60 XP redeems for one $2.99 mock test, so 1 XP is worth about 5 cents.</p>
+          <details><summary><strong>Contest prizes</strong></summary><ul class="prize-bullets"><li><strong>1st:</strong> $50 Amazon gift card, 180 XP (worth $8.97), $25 AoPS coupon, 6-month Brilliant Premium ($180 value), Gold certificate.</li><li><strong>2nd:</strong> $30 Amazon gift card, 120 XP (worth $5.98), Silver certificate.</li><li><strong>3rd:</strong> $20 Amazon gift card, 60 XP (worth $2.99), Bronze certificate.</li><li><strong>Raffle:</strong> Score 20 or more points. One winner gets one drill pack (worth $4.99).</li><li><strong>Everyone:</strong> Certificate for every participant and 20 XP for registration.</li></ul></details>
         </section>
 
-        <section class="xp-group hidden" data-xp-section="buy" aria-labelledby="xp-buy-heading">
-          <h3 class="mt" id="xp-buy-heading">Buy XP</h3>
-          <p class="muted small">Seller: Primi Math LLC. Sign in first. A parent can pay at Stripe checkout.</p>
-          <div id="xp-buy-deals" class="xp-deal-grid"><p class="muted">Loading XP deals…</p></div>
-          <p class="muted small" id="xp-buy-msg" role="status"></p>
-          <p class="muted small">Earned XP unlocks badges. All XP, earned or purchased, can be spent on cosmetics, mystery boxes, and votes.</p>
-        </section>
 
         <section class="xp-group" data-xp-section="redeem" aria-labelledby="xp-redeem-heading">
           <h3 class="mt" id="xp-redeem-heading">Redeem</h3>
           <div class="xp-mini-grid">
             <article class="xp-mini-card"><strong>15 XP</strong><span>Theme color</span><small>Redeem and equip below</small></article>
-            <article class="xp-mini-card"><strong>60 XP</strong><span>Mock test</span><small>1 month access</small></article>
-            <article class="xp-mini-card"><strong>120 XP</strong><span>Drill pack</span><small>One individual pack</small></article>
+            <article class="xp-mini-card"><strong>60 XP</strong><span>Mock test</span><small>Worth $2.99 · 1 month access</small></article>
+            <article class="xp-mini-card"><strong>120 XP</strong><span>Drill pack</span><small>Worth $4.99 · one individual pack</small></article>
           </div>
           <h4 class="mt">Theme colors · 15 XP</h4>
           <div id="xp-themes"><p class="muted">Sign in to redeem and equip a theme color.</p></div>
@@ -247,6 +239,6 @@
     </div>
   </footer>
 
-<script src="/app.js?v=20261221-banner1"></script>
+<script src="/app.js?v=20261222-noxpbuy"></script>
 </body>
 </html>

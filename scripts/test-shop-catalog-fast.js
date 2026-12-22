@@ -16,11 +16,10 @@ function staticChecks() {
   const sessionStore = read('session-store.js');
   const shop = read('public/shop.html');
   for (const text of [
-    'fallbackMockCatalog', 'fallbackShopCatalog', 'fallbackXpDeals',
+    'fallbackMockCatalog', 'fallbackShopCatalog',
     'fallbackBundles', 'catalogRetryHtml', 'AbortController',
     "api('/api/mock-tests', { timeoutMs: 6000 })",
     "api('/api/shop', { timeoutMs: 6000 })",
-    "api('/api/xp/deals', { timeoutMs: 6000 })",
     "api('/api/bundles', { timeoutMs: 6000 })",
   ]) assert(app.includes(text), 'client ' + text);
   assert(app.indexOf('loadXpDeals();') < app.indexOf('await restorePortalSession();'),
@@ -32,7 +31,7 @@ function staticChecks() {
     'mock catalog does not seed per request');
   assert(sessionStore.includes("finish(new Error('Session lookup timed out')"),
     'slow session lookup never mints a new identity');
-  assert(shop.includes('20261221-drillfix'), 'cache bust');
+  assert(shop.includes('20261221-banner1'), 'cache bust');
 }
 
 async function timedJson(url) {
@@ -71,7 +70,6 @@ async function main() {
     const checks = [
       ['/api/shop', (d) => d.products.length === 19],
       ['/api/mock-tests', (d) => d.tests.length === 20 && d.bundles.length === 2],
-      ['/api/xp/deals', (d) => d.deals.length === 5 && d.signedIn === false],
       ['/api/bundles', (d) => d.bundles.length === 12 && d.signedIn === false],
       ['/api/xp/supporters-wall', (d) => Array.isArray(d.supporters)],
     ];
