@@ -1,11 +1,11 @@
 {
-  "description": "Server seed only. Do not publish: this file contains answers and explanations. Problem of the Week puzzle-book year, mapped in book order onto Mondays starting 2027-02-01. Division 1 comes from Puzzle Book Grades 3-5 and Division 2 from Puzzle Book Grades 6-8. The January 2027 weeks (2027-01-04, 2027-01-11, 2027-01-18, 2027-01-25) are seeded elsewhere and are not in this file. Each problem has a single numeric answer. diagramDescription is null when the prompt needs no picture; otherwise it describes the exact diagram. Flagged clarity-fix problems carry authored choices and an image path under /diagrams/, and every prompt states all data needed to solve without the picture.",
+  "description": "Server seed only. Do not publish: this file contains answers and explanations. Problem of the Week puzzle-book year, mapped in book order onto Mondays starting 2027-02-01. Division 1 comes from Puzzle Book Grades 3-5 and Division 2 from Puzzle Book Grades 6-8. The January 2027 weeks (2027-01-04, 2027-01-11, 2027-01-18, 2027-01-25) are seeded elsewhere and are not in this file. Each problem has a single numeric answer. diagramDescription is null when the prompt needs no picture; otherwise it describes the exact diagram. Flagged clarity-fix problems carry authored choices and an image path under /diagrams/, and every prompt states all data needed to solve without the picture. One extra week, 2028-01-31, was added from the December 21, 2026 puzzle set: Grandma's Secret Scarf for Division 1 and The Snowplow's Cocoa Stops for Division 2.",
   "sourceBooks": {
     "division1": "Puzzle_Book_-_Grades_3-5.pdf",
     "division2": "Puzzle_Book_-_Grades_6-8.pdf"
   },
   "firstWeekStart": "2027-02-01",
-  "weekCount": 52,
+  "weekCount": 53,
   "weeks": [
     {
       "weekStart": "2027-02-01",
@@ -1293,6 +1293,41 @@
         "answer": 8,
         "explanation": "Look for pairs of bar counts that add to 7: 2 + 5, 5 + 2, 3 + 4 and 4 + 3. No digit uses 1 bar, so 6 + 1 is impossible, and 8 uses 7 bars but would need a partner with 0 bars. The digit with 2 bars is 1. The digit with 3 bars is 7. The digit with 4 bars is 4. The digits with 5 bars are 2, 3 and 5. So the numbers are 12, 13, 15, 21, 31, 51, 74 and 47: 8 numbers in all.",
         "diagramDescription": "Digits 0 to 9 drawn in seven-bar style, labeled 6, 2, 5, 5, 4, 5, 6, 3, 7 and 6 bars."
+      }
+    },
+    {
+      "weekStart": "2028-01-31",
+      "division1": {
+        "sourcePuzzleNumber": 53,
+        "title": "Grandma's Secret Scarf",
+        "prompt": "Grandma is weaving a scarf with blue yarn and white yarn. In every square, two yarns cross. You can only see the yarn that is on top.\n\nThe ball above a column shows the color of the yarn going down that column. The ball to the left of a row shows the color of the yarn going across that row. A standing mark (|) means the column yarn is on top, so look up to find its color. A lying mark (-) means the row yarn is on top, so look left to find its color. If the yarn on top is blue, the square is blue. If it is white, the square is white.\n\nB means blue and W means white. The balls above the columns, from left to right, are: W, B, W, W, B, W, W, B, W. The balls to the left of the rows, from top to bottom, are also: W, B, W, W, B, W, W, B, W.\n\nThe marks in the 9 by 9 chart are:\nRow 1: - - - | | | - - -\nRow 2: | - | - | - | - |\nRow 3: - - - | | | - - -\nRow 4: | | | - | - | | |\nRow 5: - | - - - - - | -\nRow 6: | | | - | - | | |\nRow 7: - - - | | | - - -\nRow 8: | - | - | - | - |\nRow 9: - - - | | | - - -\n\nExample: in the first square of the second row, the ball at the left is blue, but the mark is standing, so look up instead. The ball above is white, so that square is white.\n\nHow many squares in the finished scarf are blue?",
+        "choices": [
+          "25",
+          "27",
+          "31",
+          "29",
+          "33"
+        ],
+        "answer": 29,
+        "explanation": "The blue balls are above columns 2, 5 and 8, and to the left of rows 2, 5 and 8. When the column ball and row ball have the same color, the square is that color no matter which mark it has. Counting the blue squares row by row gives 1, 5, 1, 3, 9, 3, 1, 5 and 1. Their sum is 1 + 5 + 1 + 3 + 9 + 3 + 1 + 5 + 1 = 29. The finished picture is a snowflake.",
+        "diagramDescription": "9 by 9 scarf chart. Balls above columns and left of rows are W, B, W, W, B, W, W, B, W. Standing and lying marks exactly as listed in the prompt.",
+        "image": "/diagrams/potw-d1-w53.svg"
+      },
+      "division2": {
+        "sourcePuzzleNumber": 53,
+        "title": "The Snowplow's Cocoa Stops",
+        "prompt": "A snowplow cleared all 25 blocks of a 5 by 5 town. The driver numbered the blocks 1, 2, 3, and so on up to 25, in the order she cleared them. Only the cocoa cups are left on the map.\n\nEach block gets one number, and every number from 1 to 25 is used exactly once. From each block, the plow moved to a block that shares a side with it. It never moved diagonally. The plow could start on any block and end on any block. The driver stopped for cocoa on every prime number: 2, 3, 5, 7, 11, 13, 17, 19 and 23. A block with no cup does not have a prime number.\n\nRows are counted from the top and columns from the left. The 9 cups are at: row 1, column 5; row 2, columns 2, 3 and 4; row 3, columns 3 and 5; row 4, column 2; and row 5, columns 3 and 5.\n\nWhat is the sum of the five numbers on Main Street, the shaded middle row (row 3)?",
+        "choices": [
+          "69",
+          "75",
+          "72",
+          "81",
+          "78"
+        ],
+        "answer": 75,
+        "explanation": "Color the map like a checkerboard with dark corners. There are 13 dark blocks and 12 light blocks, so every odd number is on a dark block and every even number is on a light block. Only one cup is on a light block, at row 2, column 3, so it must be 2, and the plain block above it must be 1. Forcing each next number from the cup pattern and the side-sharing moves gives this one possible map, row by row:\n\n25, 24, 1, 4, 5\n22, 23, 2, 3, 6\n21, 20, 19, 8, 7\n16, 17, 18, 9, 10\n15, 14, 13, 12, 11\n\nEvery cup holds a prime, every plain block holds a non-prime, and each number is next to the one before it. Main Street is the middle row, so its sum is 21 + 20 + 19 + 8 + 7 = 75.",
+        "diagramDescription": "5 by 5 town map with cups at row 1 column 5; row 2 columns 2, 3 and 4; row 3 columns 3 and 5; row 4 column 2; row 5 columns 3 and 5. The middle row is shaded and labeled Main Street.",
+        "image": "/diagrams/potw-d2-w53.svg"
       }
     }
   ]
