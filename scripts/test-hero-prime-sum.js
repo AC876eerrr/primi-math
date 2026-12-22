@@ -1,0 +1,20 @@
+// Guard: homepage hero tags are followed by the first-9-primes sum.
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'public/index.html'), 'utf8');
+const css = fs.readFileSync(path.join(root, 'public/styles.css'), 'utf8');
+const chips = html.indexOf('class="hero-chips"');
+const primeSum = html.indexOf('class="hero-prime-sum"');
+const lede = html.indexOf('class="lede"');
+assert(chips >= 0 && primeSum > chips && lede > primeSum, 'prime sum sits under hero tags');
+assert(html.includes('The first 9 prime numbers sum to 100.'));
+assert(html.includes('💯'));
+assert(html.includes('2 + 3 + 5 + 7 + 11 + 13 + 17 + 19 + 23'));
+assert(html.includes('= 100'));
+assert.equal([2, 3, 5, 7, 11, 13, 17, 19, 23].reduce((a, b) => a + b, 0), 100);
+assert(html.includes('styles.css?v=20261222-prime100'));
+assert(css.includes('.hero-prime-sum{'));
+assert(css.includes('@media(max-width:560px){.hero-prime-sum'));
+console.log('PASS test-hero-prime-sum');

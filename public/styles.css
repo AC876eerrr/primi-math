@@ -1239,6 +1239,11 @@ body.anim-page main{animation:pageFade .22s ease-out}
 .chip-teal{color:var(--subject-algebra-text);border-color:var(--subject-algebra)}
 .chip-gold{color:var(--subject-number-theory-text);border-color:var(--subject-number-theory)}
 .chip-violet{color:var(--subject-counting-text);border-color:var(--subject-counting)}
+.hero-prime-sum{width:fit-content;max-width:calc(100% - 24px);margin:16px auto 20px;padding:12px 20px 13px;border:1px solid color-mix(in srgb,var(--lime) 62%,var(--border));border-radius:999px;background:linear-gradient(120deg,color-mix(in srgb,var(--lime) 14%,transparent),color-mix(in srgb,var(--teal) 10%,transparent),color-mix(in srgb,var(--violet) 12%,transparent)),color-mix(in srgb,var(--panel) 90%,transparent);box-shadow:0 10px 28px rgba(0,0,0,.18),0 0 24px color-mix(in srgb,var(--lime) 16%,transparent);backdrop-filter:blur(6px);animation:chipIn .6s .38s ease-out both}
+.hero-prime-sum-label{display:block;color:var(--muted);font-size:.82rem;font-weight:800;letter-spacing:.12em;line-height:1.35;text-transform:uppercase}
+.hero-prime-sum-equation{display:block;margin-top:3px;color:var(--text);font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.02rem,3.4vw,1.42rem);font-weight:800;letter-spacing:.015em;line-height:1.35;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.hero-prime-sum-total{color:var(--lime-text);white-space:nowrap}
+@media(max-width:560px){.hero-prime-sum{border-radius:24px;padding:11px 15px 12px}.hero-prime-sum-label{font-size:.72rem;letter-spacing:.09em}.hero-prime-sum-equation{font-size:1.08rem}}
 @keyframes chipIn{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
 /* Scroll reveals: visible by default, JS arms the hidden state */
 .reveal-armed{opacity:0;transform:translateY(16px)}
@@ -1283,7 +1288,7 @@ body.anim-page main{animation:pageFade .22s ease-out}
 .trick-demo-result.shown{opacity:1}
 @media(max-width:640px){.typed-wrap{font-size:1.02rem;min-height:2.6em}.trick-demo-line{font-size:1.6rem}}
 @media(prefers-reduced-motion:reduce){
- body.anim-page main,.hero-chip,.typed-caret,.float-symbol,.podium-armed.podium-in .hero-prize-first{animation:none}
+ body.anim-page main,.hero-chip,.hero-prime-sum,.typed-caret,.float-symbol,.podium-armed.podium-in .hero-prize-first{animation:none}
  .float-layer{display:none}
  .reveal-armed{opacity:1;transform:none}
  .podium-armed .hero-prize{opacity:1;transform:none}
@@ -2039,7 +2044,7 @@ html[data-theme="light"] .snow-globe-caption{color:#33566E}
 .snow-globe-snow{will-change:auto;text-shadow:0 1px 2px rgba(20,70,110,.35)}
 .holiday-canvas{contain:strict}
 @media(max-width:900px),(pointer:coarse){
-  .topbar,.site-nav,.hero-chip{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .topbar,.site-nav,.hero-chip,.hero-prime-sum{backdrop-filter:none;-webkit-backdrop-filter:none}
   html:is([data-holiday="christmas"],[data-holiday="winter-blend"]) body .trick-demo{backdrop-filter:none;-webkit-backdrop-filter:none}
   .podium-armed.podium-in .hero-prize-first{animation:none}
   .holiday-scene-symbol{filter:none}
