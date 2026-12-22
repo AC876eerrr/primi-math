@@ -127,7 +127,7 @@ async function xpRewardsLookup() {
     const unlocked = (data.themes || []).filter((t) => t.unlocked && t.id !== 'lime');
     if (result) {
       result.innerHTML = '<p><strong>' + esc(data.studentName || data.username) + '</strong> (@' + esc(data.username) + ') · Grade ' + esc(data.grade) + '</p>'
-        + '<p class="muted small">Earned lifetime XP: <strong>' + data.lifetimeXp + '</strong> · Purchased XP: ' + (data.purchasedXp || 0) + ' · Spent: ' + data.xpSpent + ' · Spendable XP: <strong>' + data.spendableXp + '</strong> · Correct weeks: ' + data.problemsCorrect + '</p>'
+        + '<p class="muted small">Earned lifetime XP: <strong>' + data.lifetimeXp + '</strong> · Bundle XP: ' + (data.purchasedXp || 0) + ' · Spent: ' + data.xpSpent + ' · Spendable XP: <strong>' + data.spendableXp + '</strong> · Correct weeks: ' + data.problemsCorrect + '</p>'
         + '<p class="muted small">Badges earned: ' + (earned.length ? earned.map((b) => esc(b.name) + ' (' + b.threshold + ' XP)').join(', ') : 'none yet') + '</p>'
         + '<p class="muted small">Themes unlocked: ' + (unlocked.length ? unlocked.map((t) => esc(t.name)).join(', ') : 'none yet (lime is the default)') + '</p>'
         + ((data.grants || []).length
@@ -813,7 +813,7 @@ async function loadResults() {
     });
     html += '<p class="muted small">Students whose flag was upheld, marked NO PRIZES in the Standings tab, can never receive a gold, silver or bronze certificate; they are not listed above.</p>';
     html += '<button type="button" class="btn" id="publish-results-btn">' + (published ? 'Republish and award placement XP' : 'Publish results and award placement XP') + '</button> <span class="muted small" id="publish-results-note"></span>';
-    html += '<p class="muted small">Placement XP: 1st 180 XP, 2nd 120 XP, 3rd 60 XP per division. Republishing never double-awards.</p>';
+    html += '<p class="muted small">Placement XP: 1st 180 XP (worth $8.97), 2nd 120 XP (worth $5.98), 3rd 60 XP (worth $2.99) per division. Republishing never double-awards.</p>';
     wrap.innerHTML = html;
     $$('[data-verify-id]', wrap).forEach((vBtn) => {
       vBtn.addEventListener('click', async () => {
@@ -841,7 +841,7 @@ async function loadResults() {
             ? top3.map((r) => (medal[r.place] || r.place) + ': ' + (r.studentName || r.username) + ' (' + formatPoints(r.score) + '/150)').join(', ')
             : 'no top 3 yet');
         }).join('\n');
-        if (!window.confirm('Publish the results for this contest?\n\n' + lines + '\n\nCertificates will appear and placement XP (180/120/60) will be awarded once per student.')) return;
+        if (!window.confirm('Publish the results for this contest?\n\n' + lines + '\n\nCertificates will appear and placement XP (180 XP worth $8.97, 120 XP worth $5.98, 60 XP worth $2.99) will be awarded once per student.')) return;
         btn.disabled = true;
         const note = $('#publish-results-note');
         try {
