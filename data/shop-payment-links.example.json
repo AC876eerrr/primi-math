@@ -5,7 +5,7 @@
 //   cp data/shop-payment-links.example.json data/shop-payment-links.json
 //
 // Puzzle Books (Dec 20, 2026): 6 books at $14.99 each, plus
-// Grades 3 to 5 and Grades 6 to 8 trilogies at $34.99 each.
+// Grades 4 to 6 and Grades 7 to 8 trilogies at $34.99 each.
 // Dad creates one one-off guest-checkout link per book or trilogy with
 // after-payment page https://primimath.com/shop-success.html?product=<id>
 // and adds them to SHOP_PAYMENT_LINKS_JSON. Until then puzzle book
@@ -68,11 +68,6 @@
   "bundle-christmas": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "bundle-pi-day": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "bundle-new-year": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "xp-100": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "xp-250": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "xp-500": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "xp-1000": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
-  "xp-2500": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "puzzle-carnival": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "puzzle-space-station": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
   "puzzle-explorers-island": "https://buy.stripe.com/REPLACE-WITH-REAL-LINK",
