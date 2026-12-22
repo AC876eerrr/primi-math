@@ -1,4 +1,4 @@
-// Checkout return recovery: bundle/XP/drill/mock/report buy buttons
+// Checkout return recovery: bundle/drill/mock/report buy buttons
 // re-enable after Back (bfcache pageshow), focus, visibility return,
 // stale sessionStorage markers, and network errors. Duplicate clicks
 // are blocked while one checkout attempt is pending; server grants
@@ -16,7 +16,7 @@ const db = read('db.js');
 const shop = read('public/shop.html');
 
 // Every checkout handler goes through the shared attempt guard.
-for (const key of ["'bundle:'", "'xp:'", "'drill:'", "'mock:'", "'report:'",
+for (const key of ["'bundle:'", "'drill:'", "'mock:'", "'report:'",
   "'sponsor-problem'", "'sponsor-potw'"]) {
   assert(app.includes('beginCheckoutAttempt(' + key), 'guarded buy handler ' + key);
 }
@@ -26,16 +26,15 @@ for (const text of [
   "document.addEventListener('visibilitychange'",
   'ptm-checkout-pending',
   'loadBundles(true)',
-  'loadXpDeals(true)',
   'loadShop(true)',
   'loadMockShop(true)',
 ]) assert(app.includes(text), 'checkout return ' + text);
 // The old strand-forever shapes are gone.
 assert(!app.includes("btn.disabled = true;\n      const { data: out } = await api('/api/bundles/"),
   'bundle handler no longer disables without recovery');
-assert(!app.includes("btn.disabled = true;\n      const { data: out } = await api('/api/xp/deals/"),
+assert(!app.includes('/api/xp/deals/'),
   'XP handler no longer disables without recovery');
-assert(shop.includes('20261221-drillfix'), 'cache bust');
+assert(shop.includes('20261222-noxpbuy'), 'cache bust');
 
 // Server grant idempotency the retry relies on.
 for (const text of [
@@ -111,7 +110,7 @@ function makeWorld() {
   const attempt = api.beginCheckoutAttempt('bundle:bundle-starter', btn);
   assert(attempt && btn.disabled && btn.textContent === 'Opening checkout…', 'pending disables');
   assert.strictEqual(api.beginCheckoutAttempt('bundle:bundle-starter', btn), null, 'duplicate click blocked');
-  assert.strictEqual(api.beginCheckoutAttempt('xp:xp-100', makeButton('Buy XP')), null, 'second checkout blocked');
+  assert.strictEqual(api.beginCheckoutAttempt('bundle:bundle-starter', makeButton('Buy bundle')), null, 'second checkout blocked');
   // Focus during the buy API request must not re-enable early.
   listeners.focus();
   assert(btn.disabled, 'focus while requesting keeps pending');
@@ -122,7 +121,7 @@ function makeWorld() {
   listeners.pageshow({ persisted: true });
   assert(!btn.disabled && btn.textContent === 'Buy bundle', 'pageshow re-enables with original label');
   assert(!storage.has('ptm-checkout-pending'), 'marker cleared');
-  assert.deepStrictEqual(refreshes, [['mocks', true], ['shop', true], ['xp', true], ['bundles', true], ['profile', true]],
+  assert.deepStrictEqual(refreshes, [['mocks', true], ['shop', true], ['bundles', true], ['profile', true]],
     'signed-in catalogs and credits force-refresh');
   // Retry works after return.
   const retry = api.beginCheckoutAttempt('bundle:bundle-starter', btn);
@@ -135,12 +134,12 @@ function makeWorld() {
 // tab switch back) also resets a navigating attempt.
 {
   const { listeners, buttons, api } = makeWorld();
-  const btn = makeButton('Buy 100 XP');
+  const btn = makeButton('Buy bundle');
   buttons.push(btn);
-  const attempt = api.beginCheckoutAttempt('xp:xp-100', btn);
+  const attempt = api.beginCheckoutAttempt('bundle:bundle-starter', btn);
   api.navigateToCheckout(attempt, 'https://buy.stripe.com/example');
   listeners.focus();
-  assert(!btn.disabled && btn.textContent === 'Buy 100 XP', 'focus return re-enables');
+  assert(!btn.disabled && btn.textContent === 'Buy bundle', 'focus return re-enables');
 }
 
 // Stale marker from an earlier page lifecycle clears on load/focus.

@@ -57,9 +57,9 @@ for (const page of ['public/index.html','public/prizes.html','public/faq.html','
 const app2 = read('public/app.js');
 assert(app2.includes("typed.dataset.typingStarted") && app2.includes('demo-armed') && app2.includes('threshold: 0.1'), 'typing and demo robust init');
 const exactPlacement = [
-  '1st:</strong> $50 Amazon gift card, 180 XP, $25 AoPS coupon, 6-month Brilliant Premium ($180 value), Gold certificate.',
-  '2nd:</strong> $30 Amazon gift card, 120 XP, Silver certificate.',
-  '3rd:</strong> $20 Amazon gift card, 60 XP, Bronze certificate.',
+  '1st:</strong> $50 Amazon gift card, 180 XP (worth $8.97), $25 AoPS coupon, 6-month Brilliant Premium ($180 value), Gold certificate.',
+  '2nd:</strong> $30 Amazon gift card, 120 XP (worth $5.98), Silver certificate.',
+  '3rd:</strong> $20 Amazon gift card, 60 XP (worth $2.99), Bronze certificate.',
 ];
 for (const page of ['public/index.html','public/prizes.html','public/faq.html','public/contest.html','public/results.html','public/register.html','public/sponsorship.html','public/shop.html']) {
   for (const line of exactPlacement) assert(read(page).includes(line), 'exact placement prize in ' + page + ': ' + line);

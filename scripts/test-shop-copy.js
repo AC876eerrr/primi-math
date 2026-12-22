@@ -22,7 +22,7 @@ for (const [s, w] of [[app, 'app'], [server, 'server']]) {
   must(s, 'Your regular contest score is always free.', w + ' free score copy');
 }
 // 7 earned vs purchased XP
-must(shop, 'Earned XP unlocks badges. All XP, earned or purchased, can be spent on cosmetics, mystery boxes, and votes.', 'xp line');
+must(shop, 'Earned XP unlocks badges. All XP can be spent on cosmetics, mystery boxes, and votes.', 'xp line');
 // 8 full 13 badge ladder, real thresholds
 for (const t of ['25 XP', '50 XP', '100 XP', '150 XP', '250 XP', '400 XP', '500 XP', '750 XP', '1,000 XP', '1,500 XP', '2,500 XP', '5,000 XP', '10,000 XP'])
   must(shop, '<strong>' + t + '</strong>', 'badge ladder ' + t);
@@ -31,6 +31,6 @@ mustNot(shop, '3,500 XP', 'badge ladder wrong threshold');
 must(app, 'Champion Bundle ($34.99)', 'champion upsell');
 must(app, 'SPECIAL Mock Test: ', 'free special card');
 must(app, 'data-mock-card-division', 'division card filter');
-// Buy XP chip last
-if (shop.indexOf('data-xp-group="buy"') < shop.indexOf('data-xp-group="badges"')) throw new Error('Buy XP chip not last');
+// Standalone Buy XP deleted Dec 22, 2026
+if (shop.includes('data-xp-group="buy"') || shop.includes('Buy XP')) throw new Error('Buy XP still present');
 console.log('test-shop-copy: all checks passed');

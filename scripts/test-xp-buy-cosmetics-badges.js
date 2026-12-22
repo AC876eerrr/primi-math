@@ -1,4 +1,4 @@
-// Buy XP deals, profile cosmetics, and 13 earned-XP badge tiers.
+// No standalone XP buying; profile cosmetics and 13 earned-XP badge tiers.
 // Usage: node scripts/test-xp-buy-cosmetics-badges.js
 const assert = require('assert');
 const fs = require('fs');
@@ -14,22 +14,15 @@ function staticChecks() {
   const shop = read('public/shop.html');
   const portal = read('public/portal.html');
   const faq = read('public/faq.html');
-  const checklist = read('docs/xp-buy-stripe-checklist.md');
-  for (const [id, xp, cents, label] of [
-    ['xp-100', 100, 499, '$4.99'], ['xp-250', 250, 999, '$9.99'],
-    ['xp-500', 500, 1799, '$17.99'], ['xp-1000', 1000, 2999, '$29.99'],
-    ['xp-2500', 2500, 5999, '$59.99'],
-  ]) {
-    assert(server.includes(`{ id: '${id}', xp: ${xp}, priceCents: ${cents} }`), 'deal ' + id);
-    assert(checklist.includes('`' + id + '`') && checklist.includes(label), 'checklist ' + id);
-    assert(checklist.includes('shop-success.html?product=' + id + '&session_id={CHECKOUT_SESSION_ID}'), 'success URL ' + id);
+  for (const text of ['Buy XP', '/api/xp/deals', 'xpPurchaseEmail']) {
+    assert(!server.includes(text) && !shop.includes(text) && !faq.includes(text), 'standalone XP buying removed: ' + text);
   }
-  for (const text of ['100 XP $4.99', '250 XP $9.99', '500 XP $17.99', '1,000 XP $29.99', '2,500 XP $59.99']) {
-    assert(faq.includes(text), 'faq deal ' + text);
+  for (const text of ['180 XP (worth $8.97)', '120 XP (worth $5.98)', '60 XP (worth $2.99)', 'one drill pack (worth $4.99)']) {
+    assert(shop.includes(text), 'prize worth copy ' + text);
   }
   for (const text of ['Username color 30 XP', 'Avatar frame 45 XP', 'Profile banner 60 XP',
-    'Certificate frame 75 XP', 'never change contest score',
-    'Badges use earned XP only', 'Prime Infinity at 10,000 XP']) {
+    'Competition certificate frame 75 XP', 'never changes contest score',
+    'Earned XP unlocks badges', 'Prime Infinity at 10,000 XP']) {
     assert(shop.includes(text), 'shop copy ' + text);
   }
   assert(portal.includes('id="portal-profile-card"'), 'portal profile card');
@@ -80,7 +73,7 @@ async function jsonFetch(jar, url, options = {}) {
 
 async function main() {
   staticChecks();
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'xp-buy-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'xp-no-buy-'));
   const dbPath = path.join(dir, 'test.db');
   const captureFile = path.join(dir, 'mail.jsonl');
   const port = 3237;
@@ -100,7 +93,6 @@ async function main() {
     ...process.env,
     DB_PATH: dbPath, PORT: String(port), BASE_URL: 'http://localhost:' + port,
     ORGANIZER_PASSWORD: 'org-pass', STRIPE_WEBHOOK_SECRET: 'whsec_test_xp',
-    SHOP_PAYMENT_LINKS_JSON: JSON.stringify({ 'xp-100': 'https://buy.stripe.com/test_xp_100' }),
     EMAIL_CAPTURE_FILE: captureFile,
   };
   delete env.TURSO_DATABASE_URL;
@@ -118,71 +110,26 @@ async function main() {
     await waitFor(base + '/health');
     const jar = cookieJar();
     let r = await jsonFetch(jar, base + '/api/xp/deals');
-    assert.equal(r.data.signedIn, false);
-    assert.deepEqual(r.data.deals.map((d) => [d.id, d.xp, d.priceCents, d.paymentReady]), [
-      ['xp-100', 100, 499, true], ['xp-250', 250, 999, false],
-      ['xp-500', 500, 1799, false], ['xp-1000', 1000, 2999, false],
-      ['xp-2500', 2500, 5999, false],
-    ], 'deal prices and missing links');
-    r = await jsonFetch(jar, base + '/api/xp/deals/xp-100/buy', { method: 'POST', body: '{}' });
-    assert.equal(r.status, 401, 'buy requires sign-in');
+    assert.equal(r.status, 404, 'standalone XP deals route deleted');
     r = await jsonFetch(jar, base + '/api/portal/login', {
       method: 'POST', body: JSON.stringify({ username: 'xp_kid', password: 'pass1234' }),
     });
     assert.equal(r.status, 200, 'login');
-    r = await jsonFetch(jar, base + '/api/xp/deals/xp-250/buy', { method: 'POST', body: '{}' });
-    assert.equal(r.status, 503, 'missing link is coming soon');
-    assert.match(r.data.error, /Coming soon/);
     r = await jsonFetch(jar, base + '/api/xp/deals/xp-100/buy', { method: 'POST', body: '{}' });
-    assert.equal(r.status, 200);
-    assert.ok(r.data.redirectUrl.includes('client_reference_id=xp_kid'), 'username carried to Stripe');
-
-    const stripe = require('stripe')('sk_test_webhook_verify_only');
-    async function webhook(session) {
-      const payload = JSON.stringify({
-        id: 'evt_' + session.id, type: 'checkout.session.completed',
-        data: { object: session },
-      });
-      const signature = stripe.webhooks.generateTestHeaderString({
-        payload, secret: 'whsec_test_xp',
-      });
-      const res = await fetch(base + '/api/stripe/webhook', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'stripe-signature': signature },
-        body: payload,
-      });
-      return { status: res.status, data: await res.json() };
-    }
-    const session = {
-      id: 'cs_test_xp_100', client_reference_id: 'xp_kid',
-      success_url: base + '/shop-success.html?product=xp-100&session_id={CHECKOUT_SESSION_ID}',
-      payment_status: 'paid', amount_total: 499, currency: 'usd',
-    };
-    r = await webhook({ ...session, id: 'cs_test_wrong', amount_total: 100 });
-    assert.equal(r.data.ignored, 'xp-amount-mismatch', 'wrong price never credits');
+    assert.equal(r.status, 404, 'standalone XP buy route deleted');
+    // Existing bundle/legacy spendable XP remains usable; seed it
+    // directly because there is no standalone purchase path anymore.
+    await db.recordXpPurchase(user, 'bundle-test-seed', 100, 'cs_test_bundle_seed');
     r = await jsonFetch(jar, base + '/api/xp/profile');
-    assert.equal(r.data.purchasedXp, 0);
-    r = await webhook(session);
-    assert.equal(r.data.xpCredited, true, 'first webhook credits');
-    r = await webhook(session);
-    assert.equal(r.data.xpCredited, false, 'webhook retry is idempotent');
-    r = await jsonFetch(jar, base + '/api/xp/deals/xp-100/confirm', {
-      method: 'POST', body: JSON.stringify({ sessionId: session.id }),
-    });
-    assert.equal(r.data.credited, true, 'success confirm sees credit');
-    r = await jsonFetch(jar, base + '/api/xp/profile');
-    assert.equal(r.data.lifetimeXp, 20, 'purchased XP excluded from lifetime');
+    assert.equal(r.data.lifetimeXp, 20, 'bundle XP excluded from lifetime');
     assert.equal(r.data.purchasedXp, 100);
-    assert.equal(r.data.spendableXp, 120, 'purchased XP spendable');
+    assert.equal(r.data.spendableXp, 120, 'bundle XP spendable');
     assert.equal(r.data.badges.length, 13, '13 badge tiers');
     assert.equal(r.data.badges[12].name, 'Prime Infinity');
     assert.equal(r.data.badges[12].threshold, 10000);
     assert.equal(r.data.badgeProgress.nextBadge.name, 'Prime Starter');
     assert.equal(r.data.badgeProgress.nextBadge.xpRemaining, 5, 'badge progress earned only');
-    const mail = fs.readFileSync(captureFile, 'utf8').trim().split('\n').map(JSON.parse);
-    assert.equal(mail.length, 1, 'one parent receipt, retry sends none');
-    assert.deepEqual(mail[0].to, ['parent@example.com']);
-    assert.match(mail[0].subject, /100 XP/);
+    assert(!fs.existsSync(captureFile), 'no XP purchase receipt email');
 
     // Cosmetics: redeem, already owned, equip, unequip, insufficient.
     r = await jsonFetch(jar, base + '/api/xp/cosmetics/redeem', {
@@ -236,6 +183,6 @@ async function main() {
     child.kill('SIGTERM');
     fs.rmSync(dir, { recursive: true, force: true });
   }
-  console.log('xp buy, cosmetics, and badge tests passed');
+  console.log('no XP buying, cosmetics, and badge tests passed');
 }
 main().catch((e) => { console.error(e); process.exit(1); });
