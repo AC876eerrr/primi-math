@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" width="720" height="720" role="img" aria-label="Snowplow cocoa stops town map">
+<title>The Snowplow's Cocoa Stops</title>
+<rect x="2" y="2" width="716" height="716" rx="18" fill="#FFFFFF" stroke="#D7E3F0" stroke-width="3"/>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#102A43"/></marker></defs>
+<text x="360" y="46" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#102A43" text-anchor="middle">The town map: 25 blocks, 9 cocoa stops</text>
+<rect x="150" y="95" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<rect x="246" y="95" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<rect x="342" y="95" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<rect x="438" y="95" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<rect x="534" y="95" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<g stroke="#102A43" stroke-width="3" fill="#B9D9F2"><path d="M 564.0 141.0 L 596.0 141.0 L 592.0 159.0 L 568.0 159.0 Z"/><path d="M 596.0 145.0 Q 610.0 149.0 594.0 156.0" fill="none"/></g><path d="M 574.0 121.0 q 5 -7 0 -14 M 586.0 121.0 q 5 -7 0 -14" fill="none" stroke="#334E68" stroke-width="3" stroke-linecap="round"/>
+<rect x="150" y="191" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<rect x="246" y="191" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<g stroke="#102A43" stroke-width="3" fill="#B9D9F2"><path d="M 276.0 237.0 L 308.0 237.0 L 304.0 255.0 L 280.0 255.0 Z"/><path d="M 308.0 241.0 Q 322.0 245.0 306.0 252.0" fill="none"/></g><path d="M 286.0 217.0 q 5 -7 0 -14 M 298.0 217.0 q 5 -7 0 -14" fill="none" stroke="#334E68" stroke-width="3" stroke-linecap="round"/>
+<rect x="342" y="191" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<g stroke="#102A43" stroke-width="3" fill="#B9D9F2"><path d="M 372.0 237.0 L 404.0 237.0 L 400.0 255.0 L 376.0 255.0 Z"/><path d="M 404.0 241.0 Q 418.0 245.0 402.0 252.0" fill="none"/></g><path d="M 382.0 217.0 q 5 -7 0 -14 M 394.0 217.0 q 5 -7 0 -14" fill="none" stroke="#334E68" stroke-width="3" stroke-linecap="round"/>
+<rect x="438" y="191" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<g stroke="#102A43" stroke-width="3" fill="#B9D9F2"><path d="M 468.0 237.0 L 500.0 237.0 L 496.0 255.0 L 472.0 255.0 Z"/><path d="M 500.0 241.0 Q 514.0 245.0 498.0 252.0" fill="none"/></g><path d="M 478.0 217.0 q 5 -7 0 -14 M 490.0 217.0 q 5 -7 0 -14" fill="none" stroke="#334E68" stroke-width="3" stroke-linecap="round"/>
+<rect x="534" y="191" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<rect x="150" y="287" width="96" height="96" fill="#E8EDF2" stroke="#9FB3C8" stroke-width="2"/>
+<rect x="246" y="287" width="96" height="96" fill="#E8EDF2" stroke="#9FB3C8" stroke-width="2"/>
+<rect x="342" y="287" width="96" height="96" fill="#E8EDF2" stroke="#9FB3C8" stroke-width="2"/>
+<g stroke="#102A43" stroke-width="3" fill="#B9D9F2"><path d="M 372.0 333.0 L 404.0 333.0 L 400.0 351.0 L 376.0 351.0 Z"/><path d="M 404.0 337.0 Q 418.0 341.0 402.0 348.0" fill="none"/></g><path d="M 382.0 313.0 q 5 -7 0 -14 M 394.0 313.0 q 5 -7 0 -14" fill="none" stroke="#334E68" stroke-width="3" stroke-linecap="round"/>
+<rect x="438" y="287" width="96" height="96" fill="#E8EDF2" stroke="#9FB3C8" stroke-width="2"/>
+<rect x="534" y="287" width="96" height="96" fill="#E8EDF2" stroke="#9FB3C8" stroke-width="2"/>
+<g stroke="#102A43" stroke-width="3" fill="#B9D9F2"><path d="M 564.0 333.0 L 596.0 333.0 L 592.0 351.0 L 568.0 351.0 Z"/><path d="M 596.0 337.0 Q 610.0 341.0 594.0 348.0" fill="none"/></g><path d="M 574.0 313.0 q 5 -7 0 -14 M 586.0 313.0 q 5 -7 0 -14" fill="none" stroke="#334E68" stroke-width="3" stroke-linecap="round"/>
+<rect x="150" y="383" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<rect x="246" y="383" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<g stroke="#102A43" stroke-width="3" fill="#B9D9F2"><path d="M 276.0 429.0 L 308.0 429.0 L 304.0 447.0 L 280.0 447.0 Z"/><path d="M 308.0 433.0 Q 322.0 437.0 306.0 444.0" fill="none"/></g><path d="M 286.0 409.0 q 5 -7 0 -14 M 298.0 409.0 q 5 -7 0 -14" fill="none" stroke="#334E68" stroke-width="3" stroke-linecap="round"/>
+<rect x="342" y="383" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<rect x="438" y="383" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<rect x="534" y="383" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<rect x="150" y="479" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<rect x="246" y="479" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<rect x="342" y="479" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<g stroke="#102A43" stroke-width="3" fill="#B9D9F2"><path d="M 372.0 525.0 L 404.0 525.0 L 400.0 543.0 L 376.0 543.0 Z"/><path d="M 404.0 529.0 Q 418.0 533.0 402.0 540.0" fill="none"/></g><path d="M 382.0 505.0 q 5 -7 0 -14 M 394.0 505.0 q 5 -7 0 -14" fill="none" stroke="#334E68" stroke-width="3" stroke-linecap="round"/>
+<rect x="438" y="479" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<rect x="534" y="479" width="96" height="96" fill="#FFFFFF" stroke="#9FB3C8" stroke-width="2"/>
+<g stroke="#102A43" stroke-width="3" fill="#B9D9F2"><path d="M 564.0 525.0 L 596.0 525.0 L 592.0 543.0 L 568.0 543.0 Z"/><path d="M 596.0 529.0 Q 610.0 533.0 594.0 540.0" fill="none"/></g><path d="M 574.0 505.0 q 5 -7 0 -14 M 586.0 505.0 q 5 -7 0 -14" fill="none" stroke="#334E68" stroke-width="3" stroke-linecap="round"/>
+<rect x="150" y="95" width="480" height="480" fill="none" stroke="#102A43" stroke-width="4"/>
+<text x="132" y="325" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#102A43" text-anchor="end">Main</text>
+<text x="132" y="353" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#102A43" text-anchor="end">Street</text>
+<line x1="80" y1="369" x2="136" y2="369" stroke="#102A43" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="360" y="640" font-family="Arial, sans-serif" font-size="22" fill="#334E68" text-anchor="middle">A cup means the block number is prime.</text>
+<text x="360" y="675" font-family="Arial, sans-serif" font-size="22" fill="#334E68" text-anchor="middle">Main Street is the shaded middle row.</text>
+</svg>
