@@ -1990,7 +1990,7 @@ html[data-theme="light"] .snow-globe-caption{color:#33566E}
 .hero-prize-bullets{text-align:left;max-width:640px;margin:10px auto}
 @media(max-width:640px){.shop-tabs{flex-wrap:wrap;border-radius:22px}.shop-tab{flex:1 1 30%;font-size:.95rem;padding:11px 6px}}
 
-/* Buy XP, cosmetics, badge progress, portal profile */
+/* Cosmetics, badge progress, portal profile */
 .xp-deal-card,.xp-cosmetic-card{border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--panel-2)}
 .xp-deal-card strong,.xp-cosmetic-card strong{display:block;font-size:1.15rem}
 .xp-cosmetic-card.equipped{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime)}

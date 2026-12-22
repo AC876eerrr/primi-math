@@ -3589,10 +3589,9 @@ function navigateToCheckout(attempt, url) {
   return true;
 }
 function refreshShopAfterCheckout() {
-  if (!$('#bundle-grid') && !$('#xp-buy-deals') && !$('#shop-grid') && !$('#mock-shop-grid')) return;
+  if (!$('#bundle-grid') && !$('#shop-grid') && !$('#mock-shop-grid')) return;
   loadMockShop(true);
   loadShop(true);
-  loadXpDeals(true);
   loadBundles(true);
   if (state.portalStudent) loadXpProfile();
 }
@@ -3652,11 +3651,6 @@ function fallbackShopCatalog() {
     ...p, priceCents: TEST_SITE ? 0 : p.priceCents,
     owned: !!TEST_SITE, paymentReady: !!TEST_SITE || p.freeSignup === true,
   })) };
-}
-function fallbackXpDeals() {
-  return { ok: true, signedIn: !!state.portalStudent, deals: [
-    [100, '$4.99'], [250, '$9.99'], [500, '$17.99'], [1000, '$29.99'], [2500, '$59.99'],
-  ].map(([xp, priceLabel]) => ({ id: 'xp-' + xp, xp, priceLabel: TEST_SITE ? 'Free on test site' : priceLabel, paymentReady: !!TEST_SITE })) };
 }
 function fallbackBundleSeason(id) {
   const seasons = {
@@ -5351,7 +5345,6 @@ async function init() {
      markup, so a signed-in student always saw "Sign in to buy". */
   loadMockShop();
   loadShop();
-  loadXpDeals();
   loadBundles();
   await restorePortalSession();
   loadMockShop();
@@ -5452,7 +5445,7 @@ function initShopTabs() {
   }
   const start = window.location.hash === '#drill-packs' ? 'drill-packs' : (window.location.hash === '#puzzle-books' ? 'puzzle-books' : (window.location.hash === '#bundles' ? 'bundles' : (window.location.hash.startsWith('#xp-shop') ? 'xp-shop' : 'mock-tests')));
   showShopTab(start);
-  const xpGroupMatch = window.location.hash.match(/^#xp-shop-(earn|buy|redeem|cosmetics|seasonal|vote|flex|mystery|badges|supporters)$/);
+  const xpGroupMatch = window.location.hash.match(/^#xp-shop-(earn|redeem|cosmetics|seasonal|vote|flex|mystery|badges|supporters)$/);
   const xpGroupAlias = { flex: 'vote', supporters: 'badges' };
   showXpGroup(xpGroupMatch ? (xpGroupAlias[xpGroupMatch[1]] || xpGroupMatch[1]) : 'redeem');
   applyMockDivisionFilter();
@@ -5905,7 +5898,7 @@ async function fillPortalPotw() {
 
 /* ----- XP profile, badges, themes and rewards -----
    Earn: registration 20 XP, Problem of the Week 10 XP, Trick 5 XP,
-   placement 180/120/60 XP. Spend: theme 15 XP, mock test 60 XP,
+   placement 180 XP (worth $8.97), 120 XP (worth $5.98), 60 XP (worth $2.99). Spend: theme 15 XP, mock test 60 XP,
    drill pack 120 XP. Full details live in the Shop XP tab (/shop.html#xp-shop).
    Theme colors and cosmetics redeem self-serve; mocks and drills
    redeem by email to help@primimath.com. */
@@ -5928,7 +5921,7 @@ function xpBadgeCardHtml(b) {
   const state = b.earned ? 'earned' : 'locked';
   const line = b.earned
     ? 'Earned at ' + b.threshold + ' lifetime earned XP.'
-    : 'Locked. Earn ' + b.threshold + ' lifetime earned XP. Purchased XP does not count.';
+    : 'Locked. Earn ' + b.threshold + ' lifetime earned XP. Bundle XP does not count.';
   return '<div class="xp-badge-card ' + state + '"><div class="xp-badge-art">' + b.svg + '</div>'
     + '<div><strong>' + esc(b.name) + '</strong><div class="muted small">' + esc(b.tagline) + '</div>'
     + '<div class="muted small">' + esc(line) + '</div></div></div>';
@@ -5975,7 +5968,7 @@ function badgeProgressHtml(data) {
     + ' earned XP. ' + p.nextBadge.xpRemaining + ' XP to go. '
     + (p.earnedCount || 0) + ' of ' + (p.totalCount || 13) + ' badges earned.</p>'
     + '<div class="xp-progress" aria-label="Progress to next badge"><span style="width:' + p.nextBadge.progressPercent + '%"></span></div>'
-    + '<p class="muted small">Badges use earned XP only. Purchased XP does not count.</p>';
+    + '<p class="muted small">Badges use earned XP only. Bundle XP does not count.</p>';
 }
 let xpCursorTrailChoice = '';
 let xpCursorTrailLast = 0;
@@ -6291,53 +6284,6 @@ function renderXpThemeVote(data) {
     }
   }));
 }
-function renderXpDeals(data) {
-  const host = $('#xp-buy-deals');
-  if (!host) return;
-  {
-    host.innerHTML = (data.deals || []).map((d) => {
-      const label = !data.signedIn ? 'Sign in to buy' : d.paymentReady ? 'Buy ' + d.xp + ' XP' : 'Coming soon';
-      return '<article class="xp-deal-card"><strong>' + d.xp.toLocaleString() + ' XP</strong>'
-        + '<div class="muted">' + esc(d.priceLabel) + '</div>'
-        + '<button type="button" class="btn small mt" data-xp-buy="' + esc(d.id) + '"' + (data.signedIn && !d.paymentReady ? ' disabled' : '') + '>' + label + '</button></article>';
-    }).join('');
-    const msg = $('#xp-buy-msg');
-    $$('[data-xp-buy]', host).forEach((btn) => btn.addEventListener('click', async () => {
-      if (!state.portalStudent) { window.location.href = '/portal.html'; return; }
-      const attempt = beginCheckoutAttempt('xp:' + btn.dataset.xpBuy, btn);
-      if (!attempt) return;
-      try {
-        const { data: out } = await api('/api/xp/deals/' + encodeURIComponent(btn.dataset.xpBuy) + '/buy', { method: 'POST', body: JSON.stringify({}) });
-        if (!checkoutAttemptCurrent(attempt)) return;
-        if (out && out.ok && out.redirectUrl) { navigateToCheckout(attempt, out.redirectUrl); return; }
-        if (out && out.ok && out.credited) { renderXpProfile(out.profile); if (msg) msg.textContent = 'XP added on the test site.'; }
-        else if (msg) msg.textContent = (out && out.error) || 'Coming soon.';
-      } catch (e) {
-        if (checkoutAttemptCurrent(attempt) && msg) msg.textContent = 'Could not reach the server. Please try again.';
-      } finally {
-        if (!attempt.navigating) finishCheckoutAttempt(attempt);
-      }
-    }));
-  }
-}
-async function loadXpDeals(force) {
-  const host = $('#xp-buy-deals');
-  if (!host) return;
-  if (catalogInFlight.deals && !force) return catalogInFlight.deals;
-  if (!host.querySelector('[data-xp-buy]')) renderXpDeals(fallbackXpDeals());
-  catalogInFlight.deals = (async () => {
-    try {
-      const { data } = await api('/api/xp/deals', { timeoutMs: 6000 });
-      if (!data || !data.ok || !(data.deals || []).length) throw new Error('deals');
-      renderXpDeals(data);
-    } catch (e) {
-      if (!host.querySelector('[data-xp-buy]')) renderXpDeals(fallbackXpDeals());
-      clearCatalogRetry(host); host.insertAdjacentHTML('afterbegin', catalogRetryHtml('deals', 'XP deals'));
-      bindCatalogRetry(host, 'deals', loadXpDeals);
-    } finally { delete catalogInFlight.deals; }
-  })();
-  return catalogInFlight.deals;
-}
 
 function renderBundles(data) {
   const host = $('#bundle-grid');
@@ -6486,13 +6432,13 @@ function renderXpProfile(data) {
   const summary = $('#xp-summary');
   if (summary) {
     summary.textContent = 'Spendable XP: ' + data.spendableXp + '. Earned lifetime XP: ' + data.lifetimeXp
-      + '. Purchased XP: ' + (data.purchasedXp || 0)
+      + '. Bundle XP: ' + (data.purchasedXp || 0)
       + ' (' + data.xpSpent + ' XP spent). Contest XP: ' + (data.contestXp || 0)
       + '. Problem of the Week XP: ' + (data.potwXp || 0) + '. Trick XP: ' + (data.trickXp || 0) + '.';
   }
   const shopStatus = $('#xp-shop-status');
   if (shopStatus) {
-    shopStatus.textContent = 'You have ' + data.spendableXp + ' XP to spend (' + data.lifetimeXp + ' earned lifetime XP, ' + (data.purchasedXp || 0) + ' purchased XP).';
+    shopStatus.textContent = 'You have ' + data.spendableXp + ' XP to spend (' + data.lifetimeXp + ' earned lifetime XP, ' + (data.purchasedXp || 0) + ' bundle XP).';
   }
   const authActions = $('#xp-shop-auth-actions');
   if (authActions) authActions.classList.add('hidden');
@@ -6584,7 +6530,6 @@ function renderXpProfile(data) {
 }
 
 async function loadXpProfile() {
-  loadXpDeals();
   loadBundles();
   const host = $('#xp-profile') || $('#portal-profile-card');
   /* No profile section on this page: still apply the signed-in

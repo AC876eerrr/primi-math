@@ -60,12 +60,6 @@
   var POLL_MS = 3000;
   var tries = 0;
 
-  function showXpReady() {
-    title.textContent = 'XP added!';
-    text.textContent = 'Your purchased XP is in your spendable balance. It never changes contest score, placement, prizes, or badges.';
-    document.getElementById('success-actions-list').innerHTML = '<a class="btn block mt" href="/shop.html#xp-shop">Open XP Shop</a>';
-    document.getElementById('success-actions').classList.remove('hidden');
-  }
   function showReady(data) {
     var box = document.getElementById('success-actions-list');
     box.innerHTML = '';
@@ -118,7 +112,7 @@
 
   function showStillProcessing() {
     title.textContent = 'Still processing';
-    text.textContent = productId.indexOf('xp-') === 0 ? 'Your payment is still being confirmed. Check your XP balance in a few minutes, or email help@primimath.com with your receipt.' : 'Your payment is still being confirmed, check My shop items in a few minutes, or email help@primimath.com with your receipt if it does not appear.';
+    text.textContent = 'Your payment is still being confirmed, check My shop items in a few minutes, or email help@primimath.com with your receipt if it does not appear.';
     document.getElementById('success-actions').classList.remove('hidden');
   }
 
@@ -130,9 +124,8 @@
   }
   function checkOnce() {
     tries++;
-    var isXp = productId.indexOf('xp-') === 0;
     var isBundle = productId.indexOf('bundle-') === 0;
-    fetch(isBundle ? '/api/bundles/' + encodeURIComponent(productId) + '/confirm' : isXp ? '/api/xp/deals/' + encodeURIComponent(productId) + '/confirm' : '/api/shop/' + encodeURIComponent(productId) + '/confirm', {
+    fetch(isBundle ? '/api/bundles/' + encodeURIComponent(productId) + '/confirm' : '/api/shop/' + encodeURIComponent(productId) + '/confirm', {
       method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ sessionId: sessionId })
     })
@@ -150,7 +143,6 @@
           return;
         }
         if (r.data.granted) { showBundleReady(); return; }
-        if (r.data.credited) { showXpReady(); return; }
         if (r.data.owned) {
           showReady(r.data);
           return;
@@ -179,6 +171,6 @@
 })();
 </script>
 <footer style="text-align:center;padding:28px 20px 36px;font-size:.9rem;opacity:.75"><p>© 2026 Primi Math LLC. All rights reserved.</p></footer>
-<script src="/app.js?v=20261221-banner1"></script>
+<script src="/app.js?v=20261222-noxpbuy"></script>
 </body>
 </html>
