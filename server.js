@@ -191,25 +191,8 @@ function readShopLinks() {
   }
 }
 
-// ---------- Buy XP deals (Dec 19, 2026) ----------
-// Server-authoritative XP packs. Dad creates one Stripe Payment Link
-// per deal and adds the URLs to SHOP_PAYMENT_LINKS_JSON under these
-// exact keys. Each link must charge exactly priceCents USD and return
-// to /shop-success.html?product=<id>&session_id={CHECKOUT_SESSION_ID}.
-// Buying requires sign-in first, so client_reference_id carries the
-// student username and XP credits the right account. The webhook
-// checks amount and currency before crediting. Purchased XP is
-// spendable only: no contest score, placement, prize, or badge.
-const XP_PURCHASE_DEALS = [
-  { id: 'xp-100', xp: 100, priceCents: 499 },
-  { id: 'xp-250', xp: 250, priceCents: 999 },
-  { id: 'xp-500', xp: 500, priceCents: 1799 },
-  { id: 'xp-1000', xp: 1000, priceCents: 2999 },
-  { id: 'xp-2500', xp: 2500, priceCents: 5999 },
-];
-function findXpDeal(id) {
-  return XP_PURCHASE_DEALS.find((d) => d.id === id) || null;
-}
+// XP is earned or included in bundles. Standalone XP buying was
+// removed Dec 22, 2026. Existing spendable balances stay usable.
 function moneyLabel(cents) {
   return '$' + (cents / 100).toFixed(2);
 }
@@ -1404,44 +1387,6 @@ async function main() {
       if (/\/shop-success\.html(\?|$)/.test(String(session.success_url || ''))) {
         const shopUsername = String(session.client_reference_id || '').trim();
         const productId = productIdFromSuccessUrl(session.success_url);
-        const xpDeal = productId ? findXpDeal(productId) : null;
-        if (xpDeal) {
-          const xpPaymentStatus = String(session.payment_status || '').trim();
-          if (!shopUsername || !session.id) {
-            console.error('STRIPE WEBHOOK: XP checkout without username/session —', { sessionId: session.id || null });
-            return res.json({ ok: true, received: true, ignored: 'missing-reference' });
-          }
-          if (xpPaymentStatus && !['paid', 'no_payment_required'].includes(xpPaymentStatus)) {
-            return res.json({ ok: true, received: true, ignored: 'xp-not-paid' });
-          }
-          if (Number(session.amount_total) !== xpDeal.priceCents
-            || String(session.currency || '').toLowerCase() !== 'usd') {
-            console.error('STRIPE WEBHOOK: XP checkout amount mismatch —', {
-              deal: xpDeal.id, amountTotal: session.amount_total || null,
-              currency: session.currency || null, expected: xpDeal.priceCents,
-            });
-            return res.json({ ok: true, received: true, ignored: 'xp-amount-mismatch' });
-          }
-          const xpUser = await db.findUserByUsername(shopUsername);
-          if (!xpUser) {
-            console.error('STRIPE WEBHOOK: XP checkout for unknown username —', shopUsername);
-            return res.json({ ok: true, received: true, ignored: 'unknown-user' });
-          }
-          const credited = await db.recordXpPurchase(xpUser, xpDeal.id, xpDeal.xp, session.id);
-          if (credited.inserted && xpUser.parent_email) {
-            const profile = await db.getXpProfile(xpUser.username);
-            await email.sendMail({
-              to: xpUser.parent_email,
-              ...email.xpPurchaseEmail({
-                studentName: xpUser.student_name, username: xpUser.username,
-                xpAmount: xpDeal.xp, priceLabel: moneyLabel(xpDeal.priceCents),
-                spendableXp: profile.spendableXp,
-              }),
-            });
-          }
-          console.log(`STRIPE WEBHOOK: XP deal ${xpDeal.id} ${credited.inserted ? 'credited' : 'already credited'} for ${xpUser.username} (session ${session.id}).`);
-          return res.json({ ok: true, received: true, xpCredited: credited.inserted });
-        }
         const shopBundle = productId ? findShopBundle(productId) : null;
         if (shopBundle) {
           const bundlePaymentStatus = String(session.payment_status || '').trim();
@@ -4018,58 +3963,6 @@ async function main() {
       }
       await db.setActiveThemeForUser(req.user.username, themeId);
       res.json({ ...(await xpProfileFor(req.user.username)), alreadyOwned: result.alreadyOwned });
-    })
-  );
-
-  // Buy XP deals for the Shop XP tab. Public list; buying requires
-  // sign-in so XP credits the right student account. Missing Stripe
-  // link means Coming soon and no charge can happen.
-  app.get(
-    '/api/xp/deals',
-    ah(async (req, res) => {
-      const links = readShopLinks();
-      const user = await currentUserOptional(req);
-      res.json({
-        ok: true,
-        signedIn: !!user,
-        username: user ? user.username : null,
-        deals: XP_PURCHASE_DEALS.map((d) => ({
-          id: d.id, xp: d.xp, priceCents: TEST_SITE_MODE ? 0 : d.priceCents,
-          priceLabel: TEST_SITE_MODE ? 'Free on test site' : moneyLabel(d.priceCents),
-          paymentReady: TEST_SITE_MODE || Boolean(links[d.id]),
-        })),
-      });
-    })
-  );
-  app.post(
-    '/api/xp/deals/:id/buy',
-    requireLogin,
-    ah(async (req, res) => {
-      const deal = findXpDeal(String(req.params.id || ''));
-      if (!deal) return fail(res, 404, 'XP deal not found.');
-      if (TEST_SITE_MODE) {
-        const sessionId = 'test-xp-' + crypto.randomBytes(12).toString('hex');
-        await db.recordXpPurchase(req.user, deal.id, deal.xp, sessionId);
-        return res.json({ ok: true, dealId: deal.id, credited: true, freeTestSite: true, profile: await xpProfileFor(req.user.username) });
-      }
-      const link = readShopLinks()[deal.id];
-      if (!link) return fail(res, 503, 'Coming soon. This XP deal is not open yet.');
-      res.json({ ok: true, dealId: deal.id, redirectUrl: paymentLinkForUser(link, req.user.username) });
-    })
-  );
-  // Check-only after Stripe return. Session id comes from the
-  // success URL placeholder Dad sets on each Payment Link.
-  app.post(
-    '/api/xp/deals/:id/confirm',
-    requireLogin,
-    ah(async (req, res) => {
-      const deal = findXpDeal(String(req.params.id || ''));
-      if (!deal) return fail(res, 404, 'XP deal not found.');
-      const sessionId = String((req.body && req.body.sessionId) || req.query.session_id || '').trim();
-      const credited = sessionId
-        ? await db.hasXpPurchaseSession(req.user.username, sessionId)
-        : false;
-      res.json({ ok: true, dealId: deal.id, credited, profile: credited ? await xpProfileFor(req.user.username) : null });
     })
   );
 
