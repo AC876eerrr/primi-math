@@ -338,7 +338,7 @@
    "division1": {
     "sourcePuzzleNumber": 14,
     "title": "The Square Hunt",
-    "prompt": "A rectangle is made of 3 rows of 4 small squares. Count every square hiding in the picture, big and small. A square can be made of 1 small square, or 4 small squares (2 by 2), or 9 small squares (3 by 3). Squares can overlap each other. Count each different square once, and only count squares, not rectangles that are longer one way.\n\nHow many squares are there in all?",
+    "prompt": "A rectangle is made of 3 rows of 4 small squares. Count every square hiding in the rectangle, big and small. A square can be made of 1 small square, or 4 small squares (2 by 2), or 9 small squares (3 by 3). Squares can overlap each other. Count each different square once, and only count squares, not rectangles that are longer one way.\n\nHow many squares are there in all?",
     "answer": 20,
     "explanation": "1 by 1 squares: 3 × 4 = 12. 2 by 2 squares: 2 rows of positions times 3 columns of positions = 6. 3 by 3 squares: 1 × 2 = 2. Total: 12 + 6 + 2 = 20 squares.",
     "diagramDescription": "Rectangle of 3 rows and 4 columns of small squares."
