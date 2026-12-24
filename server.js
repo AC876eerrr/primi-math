@@ -1101,6 +1101,9 @@ async function main() {
     // routes below (Article of the Week gating); never serve the static
     // files here or gzip clients would bypass the rotation.
     if (requestPath === '/journal.html' || requestPath === '/sitemap.xml' || /^\/journal\/[^/]+\.html$/i.test(requestPath)) return next();
+    // Organizer page is server-gated by session; never serve the public
+    // login file here or a successful login reloads to blank fields.
+    if (requestPath === '/organizer.html') return next();
     if (TEST_SITE_MODE && /\.html$/i.test(requestPath)) return next();
     const publicDir = path.join(__dirname, 'public');
     const filePath = path.resolve(publicDir, '.' + requestPath);
