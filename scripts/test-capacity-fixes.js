@@ -13,6 +13,7 @@ for (const needle of [
   "req.path.startsWith('/api/')",
   "req.path === '/organizer.html'",
   "req.path === '/organizer.js'",
+  "requestPath === '/organizer.html'",
 ]) assert(server.includes(needle), 'server missing ' + needle);
 assert(db.includes('UPDATE test_sessions SET answers_json = ?, flags_json = ?, answer_times_json = ?, problem_timing_json = ?'));
 assert(db.includes('UPDATE mock_sessions SET answers_json = ?, flags_json = ?, answer_times_json = ?, problem_timing_json = ?'));
