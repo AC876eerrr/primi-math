@@ -1582,9 +1582,18 @@ async function main() {
         secure: BASE_URL.startsWith('https://'),
       },
     });
-  // Capacity fix: static files and HTML never need a DB session lookup.
+  // Capacity fix: static files and HTML never need a DB session lookup,
+// except the server-gated organizer page and script. Without the
+// session there, a successful organizer login reloads back to the
+// blank sign-in form because organizerAuthed cannot see the cookie.
   app.use((req, res, next) => {
-    if (req.path.startsWith('/api/') || req.path.startsWith('/__test-')) return sessionMiddleware(req, res, next);
+  if (
+    req.path.startsWith('/api/') ||
+    req.path.startsWith('/__test-') ||
+    req.path === '/organizer' ||
+    req.path === '/organizer.html' ||
+    req.path === '/organizer.js'
+  ) return sessionMiddleware(req, res, next);
     return next();
   });
 
