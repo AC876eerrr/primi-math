@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 430" role="img" aria-label="Three by three chocolate box with row products 108 60 56 and column sums 19 17 9">
+<rect width="560" height="430" fill="#ffffff"/>
+<text x="280" y="30" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#1A2233">The chocolate box (write a digit in each chocolate)</text>
+<rect x="70" y="55" width="330" height="300" rx="18" fill="none" stroke="#1A2233" stroke-width="3"/>
+<rect x="88" y="73" width="88" height="80" rx="14" fill="#FFF0E8" stroke="#E07856" stroke-width="2.5"/>
+<rect x="192" y="73" width="88" height="80" rx="14" fill="#FFF0E8" stroke="#E07856" stroke-width="2.5"/>
+<rect x="296" y="73" width="88" height="80" rx="14" fill="#FFF0E8" stroke="#E07856" stroke-width="2.5"/>
+<text x="418" y="122" font-family="Arial" font-size="22" font-weight="700" fill="#1A2233">× = 108</text>
+<rect x="88" y="169" width="88" height="80" rx="14" fill="#FFF0E8" stroke="#E07856" stroke-width="2.5"/>
+<rect x="192" y="169" width="88" height="80" rx="14" fill="#FFF0E8" stroke="#E07856" stroke-width="2.5"/>
+<rect x="296" y="169" width="88" height="80" rx="14" fill="#FFF0E8" stroke="#E07856" stroke-width="2.5"/>
+<text x="418" y="218" font-family="Arial" font-size="22" font-weight="700" fill="#1A2233">× = 60</text>
+<rect x="88" y="265" width="88" height="80" rx="14" fill="#FFF0E8" stroke="#E07856" stroke-width="2.5"/>
+<rect x="192" y="265" width="88" height="80" rx="14" fill="#FFF0E8" stroke="#E07856" stroke-width="2.5"/>
+<rect x="296" y="265" width="88" height="80" rx="14" fill="#FFF0E8" stroke="#E07856" stroke-width="2.5"/>
+<text x="418" y="314" font-family="Arial" font-size="22" font-weight="700" fill="#1A2233">× = 56</text>
+<text x="418" y="345" font-family="Arial" font-size="14" fill="#6B7A90">row products</text>
+<text x="132" y="390" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">+ = 19</text>
+<text x="236" y="390" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">+ = 17</text>
+<text x="340" y="390" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">+ = 9</text>
+<text x="88" y="418" font-family="Arial" font-size="14" fill="#6B7A90">column sums</text></svg>

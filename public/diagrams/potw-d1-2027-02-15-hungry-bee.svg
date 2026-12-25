@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 430" role="img" aria-label="Hexagonal flower patch with hive in middle and numbered flowers">
+<rect width="540" height="430" fill="#ffffff"/>
+<text x="270" y="28" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700" fill="#1A2233">The flower patch (numbers are nectar)</text>
+<polygon points="232.0,78.0 206.0,123.0 154.0,123.0 128.0,78.0 154.0,33.0 206.0,33.0" fill="#EAF5EF" stroke="#7FA88F" stroke-width="2"/>
+<text x="180" y="85" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">2</text>
+<polygon points="322.0,78.0 296.0,123.0 244.0,123.0 218.0,78.0 244.0,33.0 296.0,33.0" fill="#EAF5EF" stroke="#7FA88F" stroke-width="2"/>
+<text x="270" y="85" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">18</text>
+<polygon points="412.0,78.0 386.0,123.0 334.0,123.0 308.0,78.0 334.0,33.0 386.0,33.0" fill="#EAF5EF" stroke="#7FA88F" stroke-width="2"/>
+<text x="360" y="85" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">11</text>
+<polygon points="187.0,154.0 161.0,199.0 109.0,199.0 83.0,154.0 109.0,109.0 161.0,109.0" fill="#EAF5EF" stroke="#7FA88F" stroke-width="2"/>
+<text x="135" y="161" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">3</text>
+<polygon points="277.0,154.0 251.0,199.0 199.0,199.0 173.0,154.0 199.0,109.0 251.0,109.0" fill="#EAF5EF" stroke="#7FA88F" stroke-width="2"/>
+<text x="225" y="161" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">15</text>
+<polygon points="367.0,154.0 341.0,199.0 289.0,199.0 263.0,154.0 289.0,109.0 341.0,109.0" fill="#EAF5EF" stroke="#7FA88F" stroke-width="2"/>
+<text x="315" y="161" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">6</text>
+<polygon points="457.0,154.0 431.0,199.0 379.0,199.0 353.0,154.0 379.0,109.0 431.0,109.0" fill="#EAF5EF" stroke="#7FA88F" stroke-width="2"/>
+<text x="405" y="161" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">10</text>
+<polygon points="142.0,230.0 116.0,275.0 64.0,275.0 38.0,230.0 64.0,185.0 116.0,185.0" fill="#EAF5EF" stroke="#7FA88F" stroke-width="2"/>
+<text x="90" y="237" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">8</text>
+<polygon points="232.0,230.0 206.0,275.0 154.0,275.0 128.0,230.0 154.0,185.0 206.0,185.0" fill="#EAF5EF" stroke="#7FA88F" stroke-width="2"/>
+<text x="180" y="237" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">4</text>
+<polygon points="322.0,230.0 296.0,275.0 244.0,275.0 218.0,230.0 244.0,185.0 296.0,185.0" fill="#DCE9FF" stroke="#7FA88F" stroke-width="2"/>
+<text x="270" y="228" text-anchor="middle" font-family="Arial" font-size="17" font-weight="800" fill="#1A2233">HIVE</text><text x="270" y="247" text-anchor="middle" font-family="Arial" font-size="13" fill="#1A2233">start</text>
+<polygon points="412.0,230.0 386.0,275.0 334.0,275.0 308.0,230.0 334.0,185.0 386.0,185.0" fill="#EAF5EF" stroke="#7FA88F" stroke-width="2"/>
+<text x="360" y="237" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">16</text>
+<polygon points="502.0,230.0 476.0,275.0 424.0,275.0 398.0,230.0 424.0,185.0 476.0,185.0" fill="#EAF5EF" stroke="#7FA88F" stroke-width="2"/>
+<text x="450" y="237" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">5</text>
+<polygon points="187.0,306.0 161.0,351.0 109.0,351.0 83.0,306.0 109.0,261.0 161.0,261.0" fill="#EAF5EF" stroke="#7FA88F" stroke-width="2"/>
+<text x="135" y="313" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">12</text>
+<polygon points="277.0,306.0 251.0,351.0 199.0,351.0 173.0,306.0 199.0,261.0 251.0,261.0" fill="#EAF5EF" stroke="#7FA88F" stroke-width="2"/>
+<text x="225" y="313" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">17</text>
+<polygon points="367.0,306.0 341.0,351.0 289.0,351.0 263.0,306.0 289.0,261.0 341.0,261.0" fill="#EAF5EF" stroke="#7FA88F" stroke-width="2"/>
+<text x="315" y="313" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">14</text>
+<polygon points="457.0,306.0 431.0,351.0 379.0,351.0 353.0,306.0 379.0,261.0 431.0,261.0" fill="#EAF5EF" stroke="#7FA88F" stroke-width="2"/>
+<text x="405" y="313" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">7</text>
+<polygon points="232.0,382.0 206.0,427.0 154.0,427.0 128.0,382.0 154.0,337.0 206.0,337.0" fill="#EAF5EF" stroke="#7FA88F" stroke-width="2"/>
+<text x="180" y="389" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">13</text>
+<polygon points="322.0,382.0 296.0,427.0 244.0,427.0 218.0,382.0 244.0,337.0 296.0,337.0" fill="#EAF5EF" stroke="#7FA88F" stroke-width="2"/>
+<text x="270" y="389" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">1</text>
+<polygon points="412.0,382.0 386.0,427.0 334.0,427.0 308.0,382.0 334.0,337.0 386.0,337.0" fill="#EAF5EF" stroke="#7FA88F" stroke-width="2"/>
+<text x="360" y="389" text-anchor="middle" font-family="Arial" font-size="21" font-weight="700" fill="#1A2233">9</text>
+</svg>
