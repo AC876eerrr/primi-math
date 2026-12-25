@@ -92,7 +92,7 @@ async function main() {
     'Bundle Kid', 6, 'division-1', 'parent@example.com', '2015-01-01',
     'Test School', 'USA', 'TX', 'bundle_kid', await bcrypt.hash('pass1234', 4)
   );
-  await db.registerForContest(user.id, '2027-02-20'); // 20 earned XP
+  await db.registerForContest(user.id, '2027-02-27'); // 20 earned XP
   // Pre-own username color so Cosmetic Bundle duplicate refunds.
   await db.redeemXpCosmetic('bundle_kid',
     { id: 'username-color:ocean', category: 'username-color', cost: 0 }, 'test');

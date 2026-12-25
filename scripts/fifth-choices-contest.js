@@ -24,7 +24,7 @@ const crypto = require('crypto');
 const { createClient } = require('@libsql/client');
 
 const COLS = ['division', 'problem_number', 'prompt', 'options_json', 'correct_answer', 'working', 'diagram', 'working_diagram'];
-const EXPECTED_CONTEST_KEY = '2027-02-20';
+const EXPECTED_CONTEST_KEY = '2027-02-27';
 
 function arg(name, fallback) {
   const i = process.argv.indexOf(name);

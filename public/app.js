@@ -13,7 +13,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /* The 2027 contest dates, the only ones the schedule shows. Keep in sync
    with CONTEST_DATES in schedule.js. */
-const CONTEST_DATES = ['2027-02-20', '2027-05-15', '2027-09-11'];
+const CONTEST_DATES = ['2027-02-27', '2027-05-15', '2027-09-11'];
 
 const TEST_SITE = !!(document.body && document.body.dataset && document.body.dataset.testSite === '1');
 

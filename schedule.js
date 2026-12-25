@@ -2,13 +2,13 @@
 // No side effects, no I/O. All dates are YYYY-MM-DD strings.
 //
 // Contest dates are set explicitly, three contests a year (triannual).
-// Only the upcoming year, 2027, is listed: Saturday, February 20, 2027,
+// Only the upcoming year, 2027, is listed: Saturday, February 27, 2027,
 // Saturday, May 15, 2027, and Saturday, September 11, 2027. Add the next
 // year's dates here before the last listed contest passes, or rollover
 // after September 11, 2027 will have no next date to advance to.
-// Launch floor: no contest date may ever be before 2027-02-20 (first contest).
+// Launch floor: no contest date may ever be before 2027-02-27 (first contest).
 
-const CONTEST_DATES = ['2027-02-20', '2027-05-15', '2027-09-11'];
+const CONTEST_DATES = ['2027-02-27', '2027-05-15', '2027-09-11'];
 const LAUNCH_FLOOR = CONTEST_DATES[0];
 
 function toDateStr(d) {

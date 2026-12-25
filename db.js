@@ -180,12 +180,12 @@ const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS idx_bundle_credits_username ON bundle_credits(username, kind, status)`,
   // ---- Per-month contest roster (Nov 30, 2026) ----
   // One row per user per contest (contest_key is the contest date,
-  // e.g. '2027-02-20'). Registering for a contest creates a row here;
+  // e.g. '2027-02-27'). Registering for a contest creates a row here;
   // rollover deletes ALL rows here and nothing else about the student.
   // The organizer roster reads from this table.
   // grade_verified: 1 once Anderson has seen grade proof (teacher email,
   // report card or school ID) for this student for this contest.
-  // audit_flagged: 1 when Anderson flags the student for a random audit;
+  // audit_flaggedged: 1 when Anderson flags the student for a random audit;
   // a flagged student needs grade proof before any top-3 certificate
   // publishes, same as an unverified top-3 student.
   `CREATE TABLE IF NOT EXISTS contest_entries (
@@ -193,7 +193,7 @@ const SCHEMA = [
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     contest_key TEXT NOT NULL,
     grade_verified INTEGER NOT NULL DEFAULT 0,
-    audit_flagged INTEGER NOT NULL DEFAULT 0,
+    audit_flaggedged INTEGER NOT NULL DEFAULT 0,
     grade_proof_note TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     UNIQUE (user_id, contest_key)
@@ -326,7 +326,7 @@ const SCHEMA = [
   )`,
   // ---- Detailed Score Reports (contest $4.99 per report; mock included free) ----
   // One purchase covers ONE test: one contest attempt or one mock
-  // attempt. report_key is 'contest-2027-02-20' for a contest report
+  // attempt. report_key is 'contest-2027-02-27' for a contest report
   // or 'mock-d1-m1-2027-02-a42' for mock attempt 42. Purchases are
   // recorded ONLY by the Stripe webhook (POST /api/stripe/webhook),
   // exactly like mock purchases; the confirm endpoint is check-only.
@@ -605,8 +605,8 @@ const POTW_WEEK_1 = {
 
 // ---- mock catalog versions (Dec 2026) ----
 // One mock set per contest: "2026-12" is the December 2026 set,
-// "2027-02" the February 2027 set (sold from Feb 21, 2027, the day after
-// the Feb 20 contest), and so on. The version id is the year-month of
+// "2027-02" the February 2027 set (sold from Feb 28, 2027, the day after
+// the Feb 27 contest), and so on. The version id is the year-month of
 // the contest just held. data/mock-tests/current-version.json names the
 // version currently for sale; the catalog files live in
 // data/mock-tests/<version>/division-N.json. No em/en dashes in any
@@ -730,38 +730,134 @@ async function ensureReady() {
     }
     // Seed default settings (INSERT OR IGNORE keeps existing values).
     await client.execute(
-      "INSERT OR IGNORE INTO settings (key, value) VALUES ('contest_key', '2027-02-20'), ('announcement', ''), ('results_published', '0'), ('pinned_announcement', ''), ('solutions_url', ''), ('hardest_problem_url', '')"
+      "INSERT OR IGNORE INTO settings (key, value) VALUES ('contest_key', '2027-02-27'), ('announcement', ''), ('results_published', '0'), ('pinned_announcement', ''), ('solutions_url', ''), ('hardest_problem_url', '')"
     );
-    // --- Dec 3, 2026 migration: monthly contests -> quarterly, Jan 16 cancelled ---
-    // Contests are now one per quarter (3rd Saturday of February, August,
-    // November only). The January 16, 2027 contest is cancelled; the first
-    // contest is now February 20, 2027. The live DB still has
-    // contest_key '2027-01-16' and its problems table holds the January
-    // problems Anderson edited himself in the organizer, which are now
-    // the February contest problems. If the key stayed '2027-01-16',
-    // the rollover on Jan 17 would fire and DELETE those problems.
-    // So move the key to '2027-02-20' here, before any rollover check
-    // can run. This migration wipes NOTHING: problems, entries, sessions
-    // and users are untouched. Idempotent: after the first run the key
-    // is already '2027-02-20', so the UPDATE changes 0 rows.
-    const moved = await client.execute(
-      "UPDATE settings SET value = '2027-02-20' WHERE key = 'contest_key' AND value = '2027-01-16'"
-    );
-    const movedCount = Number((moved && (moved.rowsAffected ?? moved.changes)) || 0);
-    if (movedCount) console.log('Moved contest_key 2027-01-16 -> 2027-02-20 (January contest cancelled, problems kept).');
-    // --- Dec 3, 2026 migration (evening fix): move contest ENTRIES too ---
-    // The key migration above moved the contest date, but the roster rows
-    // (contest_entries) still said '2027-01-16', so the organizer roster
-    // (which reads entries for the current key) showed 0 students — Ethan
-    // Wang and every other January registrant vanished from the list even
-    // though their accounts were never deleted. Move those rows to
-    // '2027-02-20' so January registrants are now February registrants.
-    // Idempotent: after the first run no rows are left on '2027-01-16'.
-    const movedEntries = await client.execute(
-      "UPDATE contest_entries SET contest_key = '2027-02-20' WHERE contest_key = '2027-01-16'"
-    );
-    const movedEntriesCount = Number((movedEntries && (movedEntries.rowsAffected ?? movedEntries.changes)) || 0);
-    if (movedEntriesCount) console.log(`Moved ${movedEntriesCount} contest ${movedEntriesCount === 1 ? 'entry' : 'entries'} 2027-01-16 -> 2027-02-20 (January registrants now February registrants).`);
+    // --- Feb 27, 2027 migration: first contest moved again ---
+    // Jan 16, 2027 was cancelled for Feb 20, 2027, and the first
+    // contest is now Saturday, February 27, 2027. The live DB may
+    // hold settings.contest_key, contest_entries, sponsor claims,
+    // and registration XP under either old date; move all to
+    // 2027-02-27 on boot. Idempotent. The XP backfill above may
+    // have just created awards under an old key; moving them
+    // below prevents a double 20 XP grant.
+    try {
+      const FEB27 = '2027-02-27';
+      const OLD_KEYS = ['2027-01-16', '2027-02-20'];
+      const movedSettings = await client.execute({
+        sql: "UPDATE settings SET value = ? WHERE " +
+          "key = 'contest_key' AND value IN (?, ?)",
+        args: [FEB27, OLD_KEYS[0], OLD_KEYS[1]],
+      });
+      let movedEntries = 0;
+      let movedSponsors = 0;
+      let movedXp = 0;
+      const entryCols = await client.execute(
+        'PRAGMA table_info(contest_entries)'
+      );
+      const hasAudit = entryCols.rows.some(
+        (r) => r.name === 'audit_flaggedged'
+      );
+      for (const oldKey of OLD_KEYS) {
+        // Merge an old entry into an existing Feb 27 entry for
+        // the same student, preserving verification/audit/created,
+        // then delete the old row (unique key stays intact).
+        const oldOf = (col) =>
+          '(SELECT old.' + col + ' FROM contest_entries old ' +
+          'WHERE old.user_id = contest_entries.user_id ' +
+          'AND old.contest_key = ?)';
+        await client.execute({
+          sql: 'UPDATE contest_entries SET ' +
+            'grade_verified = MAX(grade_verified, ' +
+            'COALESCE(' + oldOf('grade_verified') + ', 0)), ' +
+            'grade_proof_note = CASE WHEN ' +
+            "TRIM(COALESCE(grade_proof_note, '')) <> '' " +
+            'THEN grade_proof_note ELSE COALESCE(' +
+            oldOf('grade_proof_note') + ", '') END, " +
+            (hasAudit
+              ? 'audit_flaggedged = MAX(audit_flaggedged, ' +
+                'COALESCE(' + oldOf('audit_flaggedged') +
+                ', 0)), '
+              : '') +
+            'created_at = MIN(created_at, COALESCE(' +
+            oldOf('created_at') + ', created_at)) ' +
+            'WHERE contest_key = ? AND EXISTS (' +
+            'SELECT 1 FROM contest_entries old WHERE ' +
+            'old.user_id = contest_entries.user_id ' +
+            'AND old.contest_key = ?)',
+          args: hasAudit
+            ? [oldKey, oldKey, oldKey, oldKey, FEB27, oldKey]
+            : [oldKey, oldKey, oldKey, FEB27, oldKey],
+        });
+        await client.execute({
+          sql: 'DELETE FROM contest_entries ' +
+            'WHERE contest_key = ? AND EXISTS (' +
+            'SELECT 1 FROM contest_entries keep WHERE ' +
+            'keep.user_id = contest_entries.user_id ' +
+            'AND keep.contest_key = ?)',
+          args: [oldKey, FEB27],
+        });
+        const entries = await client.execute({
+          sql: 'UPDATE contest_entries SET ' +
+            'contest_key = ? WHERE contest_key = ?',
+          args: [FEB27, oldKey],
+        });
+        movedEntries += Number(entries.rowsAffected || 0);
+        // Sponsor claims move too; a duplicate old pending
+        // claim is expired so the unique pending slot is freed.
+        await client.execute({
+          sql: "UPDATE problem_sponsors SET " +
+            "status = 'expired' WHERE contest_key = ? " +
+            "AND status = 'pending' AND EXISTS (" +
+            'SELECT 1 FROM problem_sponsors keep WHERE ' +
+            'keep.contest_key = ? AND ' +
+            'keep.division = problem_sponsors.division ' +
+            'AND keep.problem_number = ' +
+            'problem_sponsors.problem_number AND ' +
+            "keep.status = 'pending')",
+          args: [oldKey, FEB27],
+        });
+        const sponsors = await client.execute({
+          sql: 'UPDATE problem_sponsors SET ' +
+            'contest_key = ? WHERE contest_key = ?',
+          args: [FEB27, oldKey],
+        });
+        movedSponsors +=
+          Number(sponsors.rowsAffected || 0);
+        // Registration XP: drop old award if Feb 27 award
+        // exists, else move contest_key and award_key.
+        await client.execute({
+          sql: 'DELETE FROM xp_awards WHERE ' +
+            "kind = 'contest-registration' AND " +
+            'contest_key = ? AND EXISTS (' +
+            'SELECT 1 FROM xp_awards keep WHERE ' +
+            "keep.kind = 'contest-registration' AND " +
+            'keep.contest_key = ? AND ' +
+            'keep.user_id = xp_awards.user_id)',
+          args: [oldKey, FEB27],
+        });
+        const xp = await client.execute({
+          sql: 'UPDATE xp_awards SET contest_key = ?, ' +
+            'award_key = REPLACE(award_key, ?, ?) ' +
+            "WHERE kind = 'contest-registration' " +
+            'AND contest_key = ?',
+          args: [FEB27, oldKey, FEB27, oldKey],
+        });
+        movedXp += Number(xp.rowsAffected || 0);
+      }
+      if (movedSettings.rowsAffected ||
+          movedEntries || movedSponsors || movedXp) {
+        console.log('Feb 27, 2027 migration: ' +
+          'settings=' +
+          Number(movedSettings.rowsAffected || 0) +
+          ' entries=' + movedEntries +
+          ' sponsorClaims=' + movedSponsors +
+          ' registrationXpAwards=' + movedXp);
+      }
+    } catch (e) {
+      console.error(
+        'Feb 27, 2027 contest migration skipped ' +
+        '(site still boots):', e.message);
+    }
     // --- Dec 3, 2026 migration (evening fix 3): rebuild test_sessions FK ---
     // ROOT CAUSE of the "no such table: main.signups" delete failures.
     // The live test_sessions table was created when `signups` was the
@@ -1364,7 +1460,7 @@ async function ensureReady() {
     // --- Dec 4, 2026 migration: load February 2027 Set 1 contest problems ---
     // Anderson approved loading Set 1 (from the Dec 4 PDFs:
     // Division1_AMC8_Sets.pdf + Division2_AMC10-AIME_Sets.pdf,
-    // verified 480/480 vs the key) as the February 20, 2027 contest,
+    // verified 480/480 vs the key) as the February 27, 2027 contest,
     // replacing the January set he edited himself in the organizer.
     // Runs ONLY when LOAD_FEBRUARY_2027_SET1=1 is set as an env var
     // (set on the LIVE Render service only, never staging), so staging
@@ -1429,7 +1525,7 @@ async function ensureReady() {
           const { validateProblemFile, loadProblemData } = require('./scripts/seed-problems');
           const check = validateProblemFile(febData);
           if (!check.ok) throw new Error(check.error);
-          if (febData.contestDate !== '2027-02-20') throw new Error('Official artifact contestDate must be 2027-02-20.');
+          if (febData.contestDate !== '2027-02-27') throw new Error('Official artifact contestDate must be 2027-02-27.');
           for (const division of ['division-1', 'division-2']) {
             for (const prob of febData.divisions[division].problems) {
               if (!Array.isArray(prob.options) || prob.options.length !== 5) throw new Error(division + ' problem ' + prob.problemNumber + ' must have exactly 5 options.');
@@ -1497,7 +1593,7 @@ async function ensureReady() {
         const febFile = path.join(__dirname, 'data', 'problems-2027-02.json');
         if (fs.existsSync(febFile)) {
           const febData = JSON.parse(fs.readFileSync(febFile, 'utf8'));
-          if (febData.contestDate !== '2027-02-20') throw new Error('Official workings contestDate must be 2027-02-20.');
+          if (febData.contestDate !== '2027-02-27') throw new Error('Official workings contestDate must be 2027-02-27.');
           const targets = [
             ['division-1', 7], ['division-1', 12], ['division-1', 15],
             ['division-2', 2], ['division-2', 11], ['division-2', 13],
@@ -1537,7 +1633,7 @@ async function ensureReady() {
         const febFile = path.join(__dirname, 'data', 'problems-2027-02.json');
         if (fs.existsSync(febFile)) {
           const febData = JSON.parse(fs.readFileSync(febFile, 'utf8'));
-          if (febData.contestDate !== '2027-02-20') throw new Error('Official diagram contestDate must be 2027-02-20.');
+          if (febData.contestDate !== '2027-02-27') throw new Error('Official diagram contestDate must be 2027-02-27.');
           const targets = [
             ['division-1', 5], ['division-1', 6], ['division-1', 11],
             ['division-2', 4], ['division-2', 8], ['division-2', 10],
@@ -1771,7 +1867,7 @@ async function setSetting(key, value) {
   );
 }
 async function getContestKey() {
-  return (await getSetting('contest_key')) || '2027-02-20';
+  return (await getSetting('contest_key')) || '2027-02-27';
 }
 
 // ---- divisions ----
@@ -1924,7 +2020,7 @@ async function isRegisteredForContest(userId, contestKey) {
 async function getContestEntries(contestKey) {
   return getAll(
     `SELECT u.*, e.created_at AS registered_at,
-            e.grade_verified AS gradeVerified, e.audit_flagged AS auditFlagged,
+            e.grade_verified AS gradeVerified, e.audit_flaggedged AS auditFlagged,
             e.grade_proof_note AS proofNote
      FROM contest_entries e
      JOIN users u ON u.id = e.user_id
@@ -2019,13 +2115,13 @@ async function setGradeVerified(userId, contestKey, verified, note) {
 }
 async function setAuditFlagged(userId, contestKey, flagged) {
   await run(
-    'UPDATE contest_entries SET audit_flagged = ? WHERE user_id = ? AND contest_key = ?',
+    'UPDATE contest_entries SET audit_flaggedged = ? WHERE user_id = ? AND contest_key = ?',
     [flagged ? 1 : 0, userId, contestKey]
   );
 }
 async function getEntryVerification(userId, contestKey) {
   const row = await getOne(
-    'SELECT grade_verified AS gradeVerified, audit_flagged AS auditFlagged, grade_proof_note AS proofNote FROM contest_entries WHERE user_id = ? AND contest_key = ?',
+    'SELECT grade_verified AS gradeVerified, audit_flaggedged AS auditFlagged, grade_proof_note AS proofNote FROM contest_entries WHERE user_id = ? AND contest_key = ?',
     [userId, contestKey]
   );
   return row || { gradeVerified: 0, auditFlagged: 0, proofNote: '' };
@@ -3836,7 +3932,7 @@ async function refreshMockPurchase(username, mockTestId, version) {
 
 // ---- Detailed Score Report purchases (contest $4.99 per report; Dec 2026) ----
 // One purchase covers ONE test (one contest attempt or one mock
-// attempt). report_key is 'contest-2027-02-20' or
+// attempt). report_key is 'contest-2027-02-27' or
 // 'mock-d1-m1-2027-02-a42'. Recorded ONLY by the Stripe webhook.
 // Mock reports are included free with the mock test and never need a
 // row here; the contest flow is the only writer.

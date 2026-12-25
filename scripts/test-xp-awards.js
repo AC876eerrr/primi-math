@@ -57,7 +57,7 @@ async function main() {
     "INSERT INTO users (username, password_hash, student_name, grade, division) VALUES ('existing_kid', 'x', 'Existing Kid', 5, 'division-1')"
   );
   await pre.execute(
-    "INSERT INTO contest_entries (user_id, contest_key) VALUES (1, '2027-02-20')"
+    "INSERT INTO contest_entries (user_id, contest_key) VALUES (1, '2027-02-27')"
   );
   pre.close();
 
@@ -69,8 +69,8 @@ async function main() {
   assert.equal(profile.spendableXp, 20, 'backfill XP is spendable');
 
   // Re-registering for the same contest never double-awards.
-  await db.registerForContest(1, '2027-02-20');
-  await db.registerForContest(1, '2027-02-20');
+  await db.registerForContest(1, '2027-02-27');
+  await db.registerForContest(1, '2027-02-27');
   profile = await db.getXpProfile('existing_kid');
   assert.equal(profile.contestXp, 20, 're-register does not double-award');
 
@@ -118,10 +118,10 @@ async function main() {
       ],
     },
   ];
-  const first = await db.awardContestPlacementXp('2027-02-20', divisions);
+  const first = await db.awardContestPlacementXp('2027-02-27', divisions);
   assert.equal(first.awarded.length, 4, 'four placement awards');
   assert.equal(first.alreadyAwarded.length, 0, 'none already awarded first time');
-  const second = await db.awardContestPlacementXp('2027-02-20', divisions);
+  const second = await db.awardContestPlacementXp('2027-02-27', divisions);
   assert.equal(second.awarded.length, 0, 'republish awards nothing new');
   assert.equal(second.alreadyAwarded.length, 4, 'republish sees existing awards');
   assert.equal((await db.getXpProfile('tie_a')).contestXp, 180, 'tie 1st gets 180');

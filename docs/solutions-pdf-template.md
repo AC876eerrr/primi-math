@@ -41,7 +41,7 @@ Use one predictable name per contest:
 primi-math-solutions-YYYY-MM-DD.pdf
 ```
 
-Example shape only: `primi-math-solutions-2027-02-20.pdf`. Link the PDF from the Solutions section of the results page. Keep older guides linked from the results archive if one exists. Do not overwrite a published guide after announcement day except to fix an error, and note any correction on the results page.
+Example shape only: `primi-math-solutions-2027-02-27.pdf`. Link the PDF from the Solutions section of the results page. Keep older guides linked from the results archive if one exists. Do not overwrite a published guide after announcement day except to fix an error, and note any correction on the results page.
 
 ## Cover page
 
@@ -50,7 +50,7 @@ PRIMI MATH™
 
 Official Solutions
 
-[Contest date, for example Saturday, February 20, 2027]
+[Contest date, for example Saturday, February 27, 2027]
 Division 1 (grades 4 to 6) and Division 2 (grades 7 to 8)
 
 15 problems. 30 minutes. 5 choices per problem.
