@@ -9,7 +9,7 @@ const chips = html.indexOf('class="hero-chips"');
 const primeSum = html.indexOf('class="hero-prime-sum"');
 const lede = html.indexOf('class="lede"');
 assert(chips >= 0 && primeSum > chips && lede > primeSum, 'prime sum sits under hero tags');
-assert(html.includes('The first 9 prime numbers sum to 100.'));
+assert(!html.includes('The first 9 prime numbers sum to 100.'), 'regular-font heading removed'); assert(!html.includes('hero-prime-sum-label'), 'heading label removed, bold equation only');
 assert(html.indexOf('💯') > html.indexOf('= 100'), 'hundred emoji sits after = 100'); assert(!app.includes('prime-ribbon'), 'no prime circles row under hero tags');
 assert(html.includes('2 + 3 + 5 + 7 + 11 + 13 + 17 + 19 + 23'));
 assert(html.includes('= 100'));
