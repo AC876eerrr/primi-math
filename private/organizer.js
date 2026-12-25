@@ -867,10 +867,17 @@ async function loadResults() {
 
 let remindStatsCache = null;
 
+const REMIND_BOX_KEYS = {
+  registration: 'registration',
+  'contest-week': 'week',
+  'contest-day': 'contest-day',
+  results: 'results',
+  'prize-winner': 'prize-winner',
+  certificate: 'certificate',
+};
 function remindBox(type) {
-  return type === 'registration'
-    ? { preview: '#remind-registration-preview', sendBtn: '#remind-registration-send-btn', err: '#remind-registration-error', msg: '#remind-registration-msg' }
-    : { preview: '#remind-week-preview', sendBtn: '#remind-week-send-btn', err: '#remind-week-error', msg: '#remind-week-msg' };
+  const key = REMIND_BOX_KEYS[type] || 'week';
+  return { preview: '#remind-' + key + '-preview', sendBtn: '#remind-' + key + '-send-btn', err: '#remind-' + key + '-error', msg: '#remind-' + key + '-msg' };
 }
 
 async function loadReminders() {
@@ -899,6 +906,22 @@ async function loadReminders() {
     if (regPreviewBtn) regPreviewBtn.disabled = data.types.registration.sent;
     const weekPreviewBtn = $('#remind-week-preview-btn');
     if (weekPreviewBtn) weekPreviewBtn.disabled = data.types['contest-week'].sent;
+    const results = $('#remind-results-contest');
+    if (results && data.types.results) results.textContent = 'for ' + data.types.results.contestDateLong;
+    const resultsStatus = $('#remind-results-status');
+    if (resultsStatus && data.types.results) resultsStatus.textContent = data.types.results.sent ? 'Already sent for this contest.' : 'Not sent yet for this contest.';
+    const resultsPreviewBtn = $('#remind-results-preview-btn');
+    if (resultsPreviewBtn && data.types.results) resultsPreviewBtn.disabled = data.types.results.sent;
+    for (const type of ['contest-day', 'prize-winner', 'certificate']) {
+      const info = data.types[type];
+      if (!info) continue;
+      const contestEl = $('#remind-' + type + '-contest');
+      if (contestEl) contestEl.textContent = 'for ' + info.contestDateLong;
+      const statusEl = $('#remind-' + type + '-status');
+      if (statusEl) statusEl.textContent = info.sent ? 'Already sent for this contest.' : 'Not sent yet for this contest.';
+      const previewBtn = $('#remind-' + type + '-preview-btn');
+      if (previewBtn) previewBtn.disabled = info.sent;
+    }
   } catch (e) {
     if (statsEl) statsEl.textContent = 'Could not load reminder subscribers.';
   }
@@ -929,12 +952,12 @@ async function remindPreview(type) {
     }
     if (previewEl) {
       previewEl.textContent = data.count === 0
-        ? 'Nobody is signed up for reminders yet, so this would send 0 emails.'
-        : 'This will send to ' + data.count + ' active subscriber' + (data.count === 1 ? '' : 's') + '. This can only be sent once for this contest.';
+        ? 'Nobody to send to yet, so this would send 0 emails.'
+        : 'This will send ' + data.count + ' email' + (data.count === 1 ? '' : 's') + '. This can only be sent once for this contest.';
     }
     if (sendBtn && data.count > 0) {
       sendBtn.classList.remove('hidden');
-      sendBtn.textContent = 'Send to ' + data.count + ' subscriber' + (data.count === 1 ? '' : 's');
+      sendBtn.textContent = 'Send ' + data.count + ' email' + (data.count === 1 ? '' : 's');
     }
   } catch (e) {
     if (errBox) { errBox.textContent = (e && e.message) || 'Could not preview this send.'; errBox.classList.add('show'); }
@@ -961,7 +984,7 @@ async function remindSend(type) {
     if (!data || !data.ok) throw new Error((data && data.error) || 'Could not send this reminder.');
     if (sendBtn) sendBtn.classList.add('hidden');
     if (previewEl) previewEl.textContent = '';
-    if (msgBox) msgBox.textContent = 'Sent to ' + data.sent + ' of ' + data.attempted + ' active subscribers.';
+    if (msgBox) msgBox.textContent = 'Sent ' + data.sent + ' of ' + data.attempted + ' emails.';
     await loadReminders();
   } catch (e) {
     if (errBox) { errBox.textContent = (e && e.message) || 'Could not send this reminder.'; errBox.classList.add('show'); }
@@ -973,6 +996,12 @@ function initRemindOrganizer() {
   on('remind-registration-send-btn', 'click', () => remindSend('registration'));
   on('remind-week-preview-btn', 'click', () => remindPreview('contest-week'));
   on('remind-week-send-btn', 'click', () => remindSend('contest-week'));
+  on('remind-results-preview-btn', 'click', () => remindPreview('results'));
+  on('remind-results-send-btn', 'click', () => remindSend('results'));
+  for (const type of ['contest-day', 'prize-winner', 'certificate']) {
+    on('remind-' + type + '-preview-btn', 'click', () => remindPreview(type));
+    on('remind-' + type + '-send-btn', 'click', () => remindSend(type));
+  }
 }
 
 /* Organizer settings */
