@@ -185,7 +185,7 @@ const SCHEMA = [
   // The organizer roster reads from this table.
   // grade_verified: 1 once Anderson has seen grade proof (teacher email,
   // report card or school ID) for this student for this contest.
-  // audit_flaggedged: 1 when Anderson flags the student for a random audit;
+  // audit_flagged: 1 when Anderson flags the student for a random audit;
   // a flagged student needs grade proof before any top-3 certificate
   // publishes, same as an unverified top-3 student.
   `CREATE TABLE IF NOT EXISTS contest_entries (
@@ -193,7 +193,7 @@ const SCHEMA = [
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     contest_key TEXT NOT NULL,
     grade_verified INTEGER NOT NULL DEFAULT 0,
-    audit_flaggedged INTEGER NOT NULL DEFAULT 0,
+    audit_flagged INTEGER NOT NULL DEFAULT 0,
     grade_proof_note TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     UNIQUE (user_id, contest_key)
@@ -232,8 +232,33 @@ const SCHEMA = [
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     reg_reminder_sent_at TEXT,
     contest_week_reminder_sent_at TEXT,
+    results_email_sent_at TEXT,
+    contest_day_email_sent_at TEXT,
+    prize_winner_email_sent_at TEXT,
+    certificate_email_sent_at TEXT,
     unsubscribed_at TEXT
   )`,
+  // Contest-email suppression (Dec 25, 2026): one row per address
+  // that has ever been issued an unsubscribe token for a reminder or
+  // results email, including registered-only parents who are not on
+  // the reminder list. suppressed_at non-NULL blocks BOTH reminder
+  // and results contest emails. It never blocks transactional mail
+  // (confirmation, registration details, username/password, receipts),
+  // which does not consult this table. Re-subscribing for reminders
+  // clears suppressed_at as a fresh explicit opt-in.
+  `CREATE TABLE IF NOT EXISTS email_suppressions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT UNIQUE NOT NULL,
+    unsubscribe_token_hash TEXT,
+    suppressed_at TEXT,
+    source TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_email_suppressions_token
+     ON email_suppressions(unsubscribe_token_hash)`,
+  `CREATE INDEX IF NOT EXISTS idx_email_suppressions_suppressed
+     ON email_suppressions(email, suppressed_at)`,
   // Contest problems are PER DIVISION (2 divisions x 15 problems):
   // division-1 = grades 4-6, division-2 = grades 7-8. Uniqueness is on
   // (division, problem_number). The old per-grade table (grade 3-8) was
@@ -683,6 +708,40 @@ async function ensureReady() {
     for (const stmt of SCHEMA) {
       await client.execute(stmt);
     }
+    // --- Dec 24, 2026 migration: first contest Feb 20 -> Feb 27, 2027 ---
+    // Anderson moved the first contest one week later. Move the current
+    // contest key, registrations, problem-sponsor claims, and registration
+    // XP ledger rows together before the XP backfill below, so existing
+    // registrants stay registered and cannot earn registration XP twice.
+    // Problems, users, sessions, and scores are untouched. Idempotent.
+    await client.execute(
+      "INSERT OR IGNORE INTO settings (key, value) VALUES ('contest_key', '2027-02-27')"
+    );
+    await client.execute(
+      "UPDATE settings SET value = '2027-02-27' WHERE key = 'contest_key' AND value IN ('2027-01-16', '2027-02-20')"
+    );
+    await client.execute(
+      `INSERT OR IGNORE INTO contest_entries
+         (user_id, contest_key, grade_verified, grade_proof_note, audit_flagged, created_at)
+       SELECT user_id, '2027-02-27', grade_verified, grade_proof_note, audit_flagged, created_at
+       FROM contest_entries WHERE contest_key IN ('2027-01-16', '2027-02-20')`
+    );
+    await client.execute(
+      "DELETE FROM contest_entries WHERE contest_key IN ('2027-01-16', '2027-02-20')"
+    );
+    try {
+      await client.execute(
+        "UPDATE OR IGNORE problem_sponsors SET contest_key = '2027-02-27' WHERE contest_key IN ('2027-01-16', '2027-02-20')"
+      );
+      await client.execute(
+        `UPDATE OR IGNORE xp_awards
+         SET contest_key = '2027-02-27',
+             award_key = REPLACE(REPLACE(award_key, '2027-01-16', '2027-02-27'), '2027-02-20', '2027-02-27')
+         WHERE kind = 'contest-registration' AND contest_key IN ('2027-01-16', '2027-02-20')`
+      );
+    } catch (e) {
+      console.error('Feb 27 contest key auxiliary migration skipped (site still boots):', e.message);
+    }
     // Registration XP backfill: every existing contest entry earns
     // the one-time 20 XP for that contest. INSERT OR IGNORE on the
     // unique award key makes this safe on every boot, covers the
@@ -732,156 +791,36 @@ async function ensureReady() {
     await client.execute(
       "INSERT OR IGNORE INTO settings (key, value) VALUES ('contest_key', '2027-02-27'), ('announcement', ''), ('results_published', '0'), ('pinned_announcement', ''), ('solutions_url', ''), ('hardest_problem_url', '')"
     );
-    // --- Feb 27, 2027 migration: first contest moved again ---
-    // Jan 16, 2027 was cancelled for Feb 20, 2027, and the first
-    // contest is now Saturday, February 27, 2027. The live DB may
-    // hold settings.contest_key, contest_entries, sponsor claims,
-    // and registration XP under either old date; move all to
-    // 2027-02-27 on boot. Idempotent. The XP backfill above may
-    // have just created awards under an old key; moving them
-    // below prevents a double 20 XP grant.
-    try {
-      const FEB27 = '2027-02-27';
-      const OLD_KEYS = ['2027-01-16', '2027-02-20'];
-      const movedSettings = await client.execute({
-        sql: "UPDATE settings SET value = ? WHERE " +
-          "key = 'contest_key' AND value IN (?, ?)",
-        args: [FEB27, OLD_KEYS[0], OLD_KEYS[1]],
-      });
-      // Organizer announcement copy lives in settings, not in
-      // the repo, so rewrite any Feb 20 contest date there too.
-      // Suffix-guarded so "February 2027" is never mangled.
-      for (const suffix of [',', '.', ' ', '!', ')', '<']) {
-        await client.execute({
-          sql: 'UPDATE settings SET value = REPLACE(' +
-            'REPLACE(value, ?, ?), ?, ?) ' +
-            "WHERE key IN ('announcement', " +
-            "'pinned_announcement')",
-          args: [
-            'February 20' + suffix,
-            'February 27' + suffix,
-            'Feb 20' + suffix,
-            'Feb 27' + suffix,
-          ],
-        });
-      }
-      await client.execute({
-        sql: 'UPDATE settings SET value = ' +
-          'REPLACE(value, ?, ?) ' +
-          "WHERE key IN ('announcement', " +
-          "'pinned_announcement')",
-        args: ['2027-02-20', '2027-02-27'],
-      });
-      let movedEntries = 0;
-      let movedSponsors = 0;
-      let movedXp = 0;
-      const entryCols = await client.execute(
-        'PRAGMA table_info(contest_entries)'
-      );
-      const hasAudit = entryCols.rows.some(
-        (r) => r.name === 'audit_flaggedged'
-      );
-      for (const oldKey of OLD_KEYS) {
-        // Merge an old entry into an existing Feb 27 entry for
-        // the same student, preserving verification/audit/created,
-        // then delete the old row (unique key stays intact).
-        const oldOf = (col) =>
-          '(SELECT old.' + col + ' FROM contest_entries old ' +
-          'WHERE old.user_id = contest_entries.user_id ' +
-          'AND old.contest_key = ?)';
-        await client.execute({
-          sql: 'UPDATE contest_entries SET ' +
-            'grade_verified = MAX(grade_verified, ' +
-            'COALESCE(' + oldOf('grade_verified') + ', 0)), ' +
-            'grade_proof_note = CASE WHEN ' +
-            "TRIM(COALESCE(grade_proof_note, '')) <> '' " +
-            'THEN grade_proof_note ELSE COALESCE(' +
-            oldOf('grade_proof_note') + ", '') END, " +
-            (hasAudit
-              ? 'audit_flaggedged = MAX(audit_flaggedged, ' +
-                'COALESCE(' + oldOf('audit_flaggedged') +
-                ', 0)), '
-              : '') +
-            'created_at = MIN(created_at, COALESCE(' +
-            oldOf('created_at') + ', created_at)) ' +
-            'WHERE contest_key = ? AND EXISTS (' +
-            'SELECT 1 FROM contest_entries old WHERE ' +
-            'old.user_id = contest_entries.user_id ' +
-            'AND old.contest_key = ?)',
-          args: hasAudit
-            ? [oldKey, oldKey, oldKey, oldKey, FEB27, oldKey]
-            : [oldKey, oldKey, oldKey, FEB27, oldKey],
-        });
-        await client.execute({
-          sql: 'DELETE FROM contest_entries ' +
-            'WHERE contest_key = ? AND EXISTS (' +
-            'SELECT 1 FROM contest_entries keep WHERE ' +
-            'keep.user_id = contest_entries.user_id ' +
-            'AND keep.contest_key = ?)',
-          args: [oldKey, FEB27],
-        });
-        const entries = await client.execute({
-          sql: 'UPDATE contest_entries SET ' +
-            'contest_key = ? WHERE contest_key = ?',
-          args: [FEB27, oldKey],
-        });
-        movedEntries += Number(entries.rowsAffected || 0);
-        // Sponsor claims move too; a duplicate old pending
-        // claim is expired so the unique pending slot is freed.
-        await client.execute({
-          sql: "UPDATE problem_sponsors SET " +
-            "status = 'expired' WHERE contest_key = ? " +
-            "AND status = 'pending' AND EXISTS (" +
-            'SELECT 1 FROM problem_sponsors keep WHERE ' +
-            'keep.contest_key = ? AND ' +
-            'keep.division = problem_sponsors.division ' +
-            'AND keep.problem_number = ' +
-            'problem_sponsors.problem_number AND ' +
-            "keep.status = 'pending')",
-          args: [oldKey, FEB27],
-        });
-        const sponsors = await client.execute({
-          sql: 'UPDATE problem_sponsors SET ' +
-            'contest_key = ? WHERE contest_key = ?',
-          args: [FEB27, oldKey],
-        });
-        movedSponsors +=
-          Number(sponsors.rowsAffected || 0);
-        // Registration XP: drop old award if Feb 27 award
-        // exists, else move contest_key and award_key.
-        await client.execute({
-          sql: 'DELETE FROM xp_awards WHERE ' +
-            "kind = 'contest-registration' AND " +
-            'contest_key = ? AND EXISTS (' +
-            'SELECT 1 FROM xp_awards keep WHERE ' +
-            "keep.kind = 'contest-registration' AND " +
-            'keep.contest_key = ? AND ' +
-            'keep.user_id = xp_awards.user_id)',
-          args: [oldKey, FEB27],
-        });
-        const xp = await client.execute({
-          sql: 'UPDATE xp_awards SET contest_key = ?, ' +
-            'award_key = REPLACE(award_key, ?, ?) ' +
-            "WHERE kind = 'contest-registration' " +
-            'AND contest_key = ?',
-          args: [FEB27, oldKey, FEB27, oldKey],
-        });
-        movedXp += Number(xp.rowsAffected || 0);
-      }
-      if (movedSettings.rowsAffected ||
-          movedEntries || movedSponsors || movedXp) {
-        console.log('Feb 27, 2027 migration: ' +
-          'settings=' +
-          Number(movedSettings.rowsAffected || 0) +
-          ' entries=' + movedEntries +
-          ' sponsorClaims=' + movedSponsors +
-          ' registrationXpAwards=' + movedXp);
-      }
-    } catch (e) {
-      console.error(
-        'Feb 27, 2027 contest migration skipped ' +
-        '(site still boots):', e.message);
-    }
+    // --- Dec 3, 2026 migration: monthly contests -> quarterly, Jan 16 cancelled ---
+    // Contests are now one per quarter (3rd Saturday of February, August,
+    // November only). The January 16, 2027 contest is cancelled; the first
+    // contest is now February 20, 2027. The live DB still has
+    // contest_key '2027-01-16' and its problems table holds the January
+    // problems Anderson edited himself in the organizer, which are now
+    // the February contest problems. If the key stayed '2027-01-16',
+    // the rollover on Jan 17 would fire and DELETE those problems.
+    // So move the key to '2027-02-20' here, before any rollover check
+    // can run. This migration wipes NOTHING: problems, entries, sessions
+    // and users are untouched. Idempotent: after the first run the key
+    // is already '2027-02-20', so the UPDATE changes 0 rows.
+    const moved = await client.execute(
+      "UPDATE settings SET value = '2027-02-20' WHERE key = 'contest_key' AND value = '2027-01-16'"
+    );
+    const movedCount = Number((moved && (moved.rowsAffected ?? moved.changes)) || 0);
+    if (movedCount) console.log('Moved contest_key 2027-01-16 -> 2027-02-20 (January contest cancelled, problems kept).');
+    // --- Dec 3, 2026 migration (evening fix): move contest ENTRIES too ---
+    // The key migration above moved the contest date, but the roster rows
+    // (contest_entries) still said '2027-01-16', so the organizer roster
+    // (which reads entries for the current key) showed 0 students — Ethan
+    // Wang and every other January registrant vanished from the list even
+    // though their accounts were never deleted. Move those rows to
+    // '2027-02-20' so January registrants are now February registrants.
+    // Idempotent: after the first run no rows are left on '2027-01-16'.
+    const movedEntries = await client.execute(
+      "UPDATE contest_entries SET contest_key = '2027-02-20' WHERE contest_key = '2027-01-16'"
+    );
+    const movedEntriesCount = Number((movedEntries && (movedEntries.rowsAffected ?? movedEntries.changes)) || 0);
+    if (movedEntriesCount) console.log(`Moved ${movedEntriesCount} contest ${movedEntriesCount === 1 ? 'entry' : 'entries'} 2027-01-16 -> 2027-02-20 (January registrants now February registrants).`);
     // --- Dec 3, 2026 migration (evening fix 3): rebuild test_sessions FK ---
     // ROOT CAUSE of the "no such table: main.signups" delete failures.
     // The live test_sessions table was created when `signups` was the
@@ -1484,7 +1423,7 @@ async function ensureReady() {
     // --- Dec 4, 2026 migration: load February 2027 Set 1 contest problems ---
     // Anderson approved loading Set 1 (from the Dec 4 PDFs:
     // Division1_AMC8_Sets.pdf + Division2_AMC10-AIME_Sets.pdf,
-    // verified 480/480 vs the key) as the February 27, 2027 contest,
+    // verified 480/480 vs the key) as the February 20, 2027 contest,
     // replacing the January set he edited himself in the organizer.
     // Runs ONLY when LOAD_FEBRUARY_2027_SET1=1 is set as an env var
     // (set on the LIVE Render service only, never staging), so staging
@@ -1726,6 +1665,25 @@ async function ensureReady() {
     // Dec 20, 2026: vote next theme is 5 XP, once per student per
     // Central Time day. vote_day carries the CT date; the partial
     // unique index is the server-side guard against a second vote.
+    const reminderCols = await tableColumns('contest_reminders');
+    for (const col of ['results_email_sent_at', 'contest_day_email_sent_at', 'prize_winner_email_sent_at', 'certificate_email_sent_at']) {
+      if (reminderCols.length && !reminderCols.includes(col)) {
+        await client.execute(`ALTER TABLE contest_reminders ADD COLUMN ${col} TEXT`);
+      }
+    }
+    // Backfill suppression from reminder unsubscribes that predate
+    // email_suppressions, so those addresses also stop receiving the
+    // results email even if they are registered parents. Idempotent:
+    // an existing suppression row keeps its earliest suppressed_at.
+    await client.execute(
+      `INSERT INTO email_suppressions (email, unsubscribe_token_hash, suppressed_at, source)
+       SELECT LOWER(email), unsubscribe_token_hash, unsubscribed_at, 'reminder-unsubscribe-backfill'
+       FROM contest_reminders WHERE unsubscribed_at IS NOT NULL
+       ON CONFLICT(email) DO UPDATE SET
+         suppressed_at = COALESCE(email_suppressions.suppressed_at, excluded.suppressed_at),
+         unsubscribe_token_hash = COALESCE(email_suppressions.unsubscribe_token_hash, excluded.unsubscribe_token_hash),
+         updated_at = datetime('now')`
+    );
     const voteCols = await tableColumns('xp_theme_votes');
     if (voteCols.length && !voteCols.includes('vote_day')) {
       await client.execute('ALTER TABLE xp_theme_votes ADD COLUMN vote_day TEXT');
@@ -2044,7 +2002,7 @@ async function isRegisteredForContest(userId, contestKey) {
 async function getContestEntries(contestKey) {
   return getAll(
     `SELECT u.*, e.created_at AS registered_at,
-            e.grade_verified AS gradeVerified, e.audit_flaggedged AS auditFlagged,
+            e.grade_verified AS gradeVerified, e.audit_flagged AS auditFlagged,
             e.grade_proof_note AS proofNote
      FROM contest_entries e
      JOIN users u ON u.id = e.user_id
@@ -2139,13 +2097,13 @@ async function setGradeVerified(userId, contestKey, verified, note) {
 }
 async function setAuditFlagged(userId, contestKey, flagged) {
   await run(
-    'UPDATE contest_entries SET audit_flaggedged = ? WHERE user_id = ? AND contest_key = ?',
+    'UPDATE contest_entries SET audit_flagged = ? WHERE user_id = ? AND contest_key = ?',
     [flagged ? 1 : 0, userId, contestKey]
   );
 }
 async function getEntryVerification(userId, contestKey) {
   const row = await getOne(
-    'SELECT grade_verified AS gradeVerified, audit_flaggedged AS auditFlagged, grade_proof_note AS proofNote FROM contest_entries WHERE user_id = ? AND contest_key = ?',
+    'SELECT grade_verified AS gradeVerified, audit_flagged AS auditFlagged, grade_proof_note AS proofNote FROM contest_entries WHERE user_id = ? AND contest_key = ?',
     [userId, contestKey]
   );
   return row || { gradeVerified: 0, auditFlagged: 0, proofNote: '' };
@@ -2197,30 +2155,120 @@ async function findUsersByParentEmail(email) {
 // Dedupe by email: re-submitting updates the division and, if the
 // address had unsubscribed, re-activates it, because re-submitting
 // is a fresh explicit opt-in. Never creates a duplicate row.
+function normalizeContestEmail(email) {
+  return String(email || '').trim().toLowerCase();
+}
 async function upsertReminder(email, division) {
+  const normalized = normalizeContestEmail(email);
   const div = division === 'division-1' || division === 'division-2' ? division : null;
   await run(
     `INSERT INTO contest_reminders (email, division) VALUES (?, ?)
      ON CONFLICT(email) DO UPDATE SET
        division = excluded.division,
        unsubscribed_at = NULL`,
-    [email, div]
+    [normalized, div]
   );
-  return getOne('SELECT * FROM contest_reminders WHERE email = ?', [email]);
+  // Re-subscribing is a fresh explicit opt-in to contest emails, so
+  // it also lifts any prior reminder/results suppression.
+  await run(
+    `INSERT INTO email_suppressions (email, suppressed_at, source)
+     VALUES (?, NULL, 'reminder-resubscribe')
+     ON CONFLICT(email) DO UPDATE SET
+       suppressed_at = NULL, source = excluded.source, updated_at = datetime('now')`,
+    [normalized]
+  );
+  return getOne('SELECT * FROM contest_reminders WHERE email = ?', [normalized]);
 }
 async function getActiveReminders() {
   return getAll(
-    "SELECT id, email, division FROM contest_reminders WHERE unsubscribed_at IS NULL ORDER BY created_at ASC"
+    `SELECT r.id, LOWER(r.email) AS email, r.division
+     FROM contest_reminders r
+     WHERE r.unsubscribed_at IS NULL
+       AND NOT EXISTS (
+         SELECT 1 FROM email_suppressions s
+         WHERE s.email = LOWER(r.email) AND s.suppressed_at IS NOT NULL
+       )
+     ORDER BY r.created_at ASC`
   );
+}
+async function getRegisteredParentEmails(contestKey) {
+  return getAll(
+    `SELECT DISTINCT LOWER(u.parent_email) AS email
+     FROM contest_entries e JOIN users u ON u.id = e.user_id
+     WHERE e.contest_key = ? AND u.parent_email IS NOT NULL AND u.parent_email <> ''
+       AND NOT EXISTS (
+         SELECT 1 FROM email_suppressions s
+         WHERE s.email = LOWER(u.parent_email) AND s.suppressed_at IS NOT NULL
+       )
+       AND NOT EXISTS (
+         SELECT 1 FROM contest_reminders r
+         WHERE LOWER(r.email) = LOWER(u.parent_email) AND r.unsubscribed_at IS NOT NULL
+       )
+     ORDER BY email ASC`,
+    [contestKey]
+  );
+}
+
+// Registered students for contest emails 1/3/7 (Dec 25, 2026).
+// contest-day: every registered student. certificate: submitted only.
+// prize-winner filtering happens in server.js from top3 + raffle, and
+// prize mail is transactional, so suppression is reported, not applied
+// there. For contest-day and certificate, suppressed parent emails are
+// excluded here. One row per student; siblings share a parent email
+// and each student gets their own personalized email.
+async function getContestEmailStudents(contestKey, { submittedOnly = false, honorSuppression = true } = {}) {
+  const suppressionClause = honorSuppression ? `
+       AND NOT EXISTS (
+         SELECT 1 FROM email_suppressions s
+         WHERE s.email = LOWER(u.parent_email) AND s.suppressed_at IS NOT NULL
+       )
+       AND NOT EXISTS (
+         SELECT 1 FROM contest_reminders r
+         WHERE LOWER(r.email) = LOWER(u.parent_email) AND r.unsubscribed_at IS NOT NULL
+       )` : '';
+  const submittedClause = submittedOnly
+    ? `AND EXISTS (SELECT 1 FROM test_sessions t WHERE t.signup_id = u.id AND t.submitted_at IS NOT NULL)`
+    : '';
+  return getAll(
+    `SELECT u.id AS userId, u.student_name AS studentName, u.username,
+            u.grade, u.division, LOWER(u.parent_email) AS email
+     FROM contest_entries e JOIN users u ON u.id = e.user_id
+     WHERE e.contest_key = ? AND u.parent_email IS NOT NULL AND u.parent_email <> ''
+       ${submittedClause}
+       ${suppressionClause}
+     ORDER BY u.id ASC`,
+    [contestKey]
+  );
+}
+
+async function isContestEmailSuppressed(email) {
+  const normalized = normalizeContestEmail(email);
+  const row = await getOne(
+    `SELECT 1 AS suppressed FROM email_suppressions
+     WHERE email = ? AND suppressed_at IS NOT NULL
+     UNION ALL
+     SELECT 1 AS suppressed FROM contest_reminders
+     WHERE LOWER(email) = ? AND unsubscribed_at IS NOT NULL
+     LIMIT 1`,
+    [normalized, normalized]
+  );
+  return Boolean(row);
 }
 async function getReminderStats() {
   const total = await getOne('SELECT COUNT(*) AS n FROM contest_reminders');
-  const active = await getOne("SELECT COUNT(*) AS n FROM contest_reminders WHERE unsubscribed_at IS NULL");
+  const activeWhere = `unsubscribed_at IS NULL AND NOT EXISTS (
+    SELECT 1 FROM email_suppressions s
+    WHERE s.email = LOWER(contest_reminders.email) AND s.suppressed_at IS NOT NULL)`;
+  const active = await getOne(`SELECT COUNT(*) AS n FROM contest_reminders WHERE ${activeWhere}`);
   const byDiv = await getAll(
-    "SELECT division, COUNT(*) AS n FROM contest_reminders WHERE unsubscribed_at IS NULL GROUP BY division"
+    `SELECT division, COUNT(*) AS n FROM contest_reminders WHERE ${activeWhere} GROUP BY division`
   );
   const regSent = await getOne('SELECT COUNT(*) AS n FROM contest_reminders WHERE reg_reminder_sent_at IS NOT NULL');
   const weekSent = await getOne('SELECT COUNT(*) AS n FROM contest_reminders WHERE contest_week_reminder_sent_at IS NOT NULL');
+  const resultsSent = await getOne('SELECT COUNT(*) AS n FROM contest_reminders WHERE results_email_sent_at IS NOT NULL');
+  const contestDaySent = await getOne('SELECT COUNT(*) AS n FROM contest_reminders WHERE contest_day_email_sent_at IS NOT NULL');
+  const prizeWinnerSent = await getOne('SELECT COUNT(*) AS n FROM contest_reminders WHERE prize_winner_email_sent_at IS NOT NULL');
+  const certificateSent = await getOne('SELECT COUNT(*) AS n FROM contest_reminders WHERE certificate_email_sent_at IS NOT NULL');
   const byDivision = { 'division-1': 0, 'division-2': 0, unsure: 0 };
   for (const r of byDiv) {
     if (r.division === 'division-1') byDivision['division-1'] = Number(r.n);
@@ -2233,6 +2281,10 @@ async function getReminderStats() {
     byDivision,
     registrationSent: Number((regSent && regSent.n) || 0) > 0,
     contestWeekSent: Number((weekSent && weekSent.n) || 0) > 0,
+    resultsSent: Number((resultsSent && resultsSent.n) || 0) > 0,
+    contestDaySent: Number((contestDaySent && contestDaySent.n) || 0) > 0,
+    prizeWinnerSent: Number((prizeWinnerSent && prizeWinnerSent.n) || 0) > 0,
+    certificateSent: Number((certificateSent && certificateSent.n) || 0) > 0,
   };
 }
 // True once any row carries a sent-at flag for this reminder type, so
@@ -2241,6 +2293,10 @@ async function getReminderStats() {
 const REMINDER_SENT_COLUMNS = {
   registration: 'reg_reminder_sent_at',
   'contest-week': 'contest_week_reminder_sent_at',
+  results: 'results_email_sent_at',
+  'contest-day': 'contest_day_email_sent_at',
+  'prize-winner': 'prize_winner_email_sent_at',
+  certificate: 'certificate_email_sent_at',
 };
 async function reminderAlreadySent(type) {
   const col = REMINDER_SENT_COLUMNS[type];
@@ -2251,28 +2307,67 @@ async function reminderAlreadySent(type) {
 async function markReminderSent(email, type) {
   const col = REMINDER_SENT_COLUMNS[type];
   if (!col) return;
-  await run(`UPDATE contest_reminders SET ${col} = datetime('now') WHERE email = ?`, [email]);
+  await run(`UPDATE contest_reminders SET ${col} = datetime('now') WHERE LOWER(email) = ?`, [normalizeContestEmail(email)]);
 }
-// Generate a fresh unsubscribe token for one subscriber at send time
-// and store only its sha256 hash. Returns the RAW token for the link.
+// Generate a fresh unsubscribe token for ANY contest-email recipient
+// at send time, including a registered-only parent who has no
+// contest_reminders row. The token lives on email_suppressions; the
+// reminder row (when one exists) is kept in sync for legacy links.
+// Only the sha256 hash is stored. Returns the RAW token for the link.
 async function createReminderUnsubscribeToken(email) {
+  const normalized = normalizeContestEmail(email);
   const raw = crypto.randomBytes(32).toString('hex');
-  await run('UPDATE contest_reminders SET unsubscribe_token_hash = ? WHERE email = ?', [hashToken(raw), email]);
+  const tokenHash = hashToken(raw);
+  await run(
+    `INSERT INTO email_suppressions (email, unsubscribe_token_hash, source)
+     VALUES (?, ?, 'contest-email-token')
+     ON CONFLICT(email) DO UPDATE SET
+       unsubscribe_token_hash = excluded.unsubscribe_token_hash,
+       source = excluded.source,
+       updated_at = datetime('now')`,
+    [normalized, tokenHash]
+  );
+  await run(
+    'UPDATE contest_reminders SET unsubscribe_token_hash = ? WHERE LOWER(email) = ?',
+    [tokenHash, normalized]
+  );
   return raw;
 }
-// Unsubscribe by token. Idempotent: clicking again after unsubscribing
-// still reports success. Returns the row, or null for an unknown token.
+// Unsubscribe by token. Sets suppression for reminder AND results
+// contest emails, and mirrors unsubscribed_at on any reminder row.
+// Idempotent: clicking the same valid link again still reports
+// success with already=true. Returns null only for an unknown token.
+// Transactional mail never checks this state.
 async function unsubscribeReminder(rawToken) {
-  const row = await getOne(
-    'SELECT * FROM contest_reminders WHERE unsubscribe_token_hash = ?',
-    [hashToken(rawToken)]
+  const tokenHash = hashToken(rawToken);
+  const suppression = await getOne(
+    'SELECT * FROM email_suppressions WHERE unsubscribe_token_hash = ?',
+    [tokenHash]
   );
-  if (!row) return null;
-  const already = Boolean(row.unsubscribed_at);
-  if (!already) {
-    await run("UPDATE contest_reminders SET unsubscribed_at = datetime('now') WHERE id = ?", [row.id]);
-  }
-  return { email: row.email, already };
+  const reminder = await getOne(
+    'SELECT * FROM contest_reminders WHERE unsubscribe_token_hash = ?',
+    [tokenHash]
+  );
+  if (!suppression && !reminder) return null;
+  const email = normalizeContestEmail((suppression && suppression.email) || reminder.email);
+  const already = Boolean(
+    (suppression && suppression.suppressed_at) || (reminder && reminder.unsubscribed_at)
+  );
+  await run(
+    `INSERT INTO email_suppressions (email, unsubscribe_token_hash, suppressed_at, source)
+     VALUES (?, ?, datetime('now'), 'unsubscribe-link')
+     ON CONFLICT(email) DO UPDATE SET
+       unsubscribe_token_hash = excluded.unsubscribe_token_hash,
+       suppressed_at = COALESCE(email_suppressions.suppressed_at, excluded.suppressed_at),
+       source = excluded.source,
+       updated_at = datetime('now')`,
+    [email, tokenHash]
+  );
+  await run(
+    "UPDATE contest_reminders SET unsubscribed_at = COALESCE(unsubscribed_at, datetime('now')) WHERE LOWER(email) = ?",
+    [email]
+  );
+  return { email, already };
 }
 
 // ---- problems (per division: division-1 / division-2, 15 each) ----
@@ -4370,6 +4465,9 @@ module.exports = {
   consumeEmailToken,
   upsertReminder,
   getActiveReminders,
+  getRegisteredParentEmails,
+  getContestEmailStudents,
+  isContestEmailSuppressed,
   getReminderStats,
   reminderAlreadySent,
   markReminderSent,
