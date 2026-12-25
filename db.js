@@ -748,6 +748,30 @@ async function ensureReady() {
           "key = 'contest_key' AND value IN (?, ?)",
         args: [FEB27, OLD_KEYS[0], OLD_KEYS[1]],
       });
+      // Organizer announcement copy lives in settings, not in
+      // the repo, so rewrite any Feb 20 contest date there too.
+      // Suffix-guarded so "February 2027" is never mangled.
+      for (const suffix of [',', '.', ' ', '!', ')', '<']) {
+        await client.execute({
+          sql: 'UPDATE settings SET value = REPLACE(' +
+            'REPLACE(value, ?, ?), ?, ?) ' +
+            "WHERE key IN ('announcement', " +
+            "'pinned_announcement')",
+          args: [
+            'February 20' + suffix,
+            'February 27' + suffix,
+            'Feb 20' + suffix,
+            'Feb 27' + suffix,
+          ],
+        });
+      }
+      await client.execute({
+        sql: 'UPDATE settings SET value = ' +
+          'REPLACE(value, ?, ?) ' +
+          "WHERE key IN ('announcement', " +
+          "'pinned_announcement')",
+        args: ['2027-02-20', '2027-02-27'],
+      });
       let movedEntries = 0;
       let movedSponsors = 0;
       let movedXp = 0;
