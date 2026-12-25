@@ -1586,17 +1586,17 @@ async function main() {
       },
     });
   // Capacity fix: static files and HTML never need a DB session lookup,
-// except the server-gated organizer page and script. Without the
-// session there, a successful organizer login reloads back to the
-// blank sign-in form because organizerAuthed cannot see the cookie.
+  // except the server-gated organizer page and script. Without the
+  // session there, a successful organizer login reloads back to the
+  // blank sign-in form because organizerAuthed cannot see the cookie.
   app.use((req, res, next) => {
-  if (
-    req.path.startsWith('/api/') ||
-    req.path.startsWith('/__test-') ||
-    req.path === '/organizer' ||
-    req.path === '/organizer.html' ||
-    req.path === '/organizer.js'
-  ) return sessionMiddleware(req, res, next);
+    if (
+      req.path.startsWith('/api/') ||
+      req.path.startsWith('/__test-') ||
+      req.path === '/organizer' ||
+      req.path === '/organizer.html' ||
+      req.path === '/organizer.js'
+    ) return sessionMiddleware(req, res, next);
     return next();
   });
 
@@ -2123,7 +2123,14 @@ async function main() {
   const REMINDER_TYPES = {
     registration: { label: 'Registration open reminder', column: 'reg_reminder_sent_at' },
     'contest-week': { label: 'Contest week reminder', column: 'contest_week_reminder_sent_at' },
+    'contest-day': { label: 'Contest-day morning email', column: 'contest_day_email_sent_at' },
+    results: { label: 'Official results email', column: 'results_email_sent_at' },
+    'prize-winner': { label: 'Prize winner email', column: 'prize_winner_email_sent_at' },
+    certificate: { label: 'Certificate ready email', column: 'certificate_email_sent_at' },
   };
+  // Once-per-contest guard setting per type, so a send to registered
+  // parents (who may have no reminder row) still cannot repeat.
+  const emailSentSetting = (type) => type.replace(/-/g, '_') + '_email_sent_contest';
   function addDaysYMD(dateStr, days) {
     const [y, m, d] = String(dateStr).split('-').map(Number);
     const dt = new Date(Date.UTC(y, m - 1, d + days));
@@ -2170,8 +2177,8 @@ async function main() {
         + '.card{max-width:560px;margin:0 auto;background:#fff;border-radius:14px;padding:32px 28px}'
         + 'h1{color:#070B14;font-size:22px;margin:0 0 12px 0}a{color:#1A2233}</style></head><body><div class="card">'
         + (ok
-          ? '<h1>You are unsubscribed.</h1><p>We will not send any more contest reminders to <strong>' + String(result.email).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</strong>. If you change your mind, just sign up for reminders again on primimath.com.</p>'
-          : '<h1>That unsubscribe link is not valid.</h1><p>It may already have been used or typed wrong. To stop reminders, write to <a href="mailto:help@primimath.com">help@primimath.com</a> and we will remove your address.</p>')
+          ? '<h1>You are unsubscribed.</h1><p>We will not send any more contest emails (reminders, contest-day, results, or certificate) to <strong>' + String(result.email).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</strong>.</p><p>Account emails you ask for or need for a purchase, like password resets, registration details, and receipts, can still arrive. If you change your mind, just sign up for reminders again on primimath.com.</p>'
+          : '<h1>That unsubscribe link is not valid.</h1><p>It may be an old link replaced by a newer email, or it may have been typed wrong. Use the unsubscribe link in the newest Primi Math contest email. To stop contest emails, write to <a href="mailto:help@primimath.com">help@primimath.com</a> and we will remove your address.</p>')
         + '<p><a href="https://primimath.com">Back to Primi Math</a></p></div></body></html>'
       );
     })
@@ -6433,6 +6440,10 @@ async function main() {
         types: {
           registration: { label: REMINDER_TYPES.registration.label, sent: stats.registrationSent, contestDate: nextContestDate, contestDateLong: fmtLongDate(nextContestDate) },
           'contest-week': { label: REMINDER_TYPES['contest-week'].label, sent: stats.contestWeekSent, contestDate, contestDateLong: fmtLongDate(contestDate) },
+          'contest-day': { label: REMINDER_TYPES['contest-day'].label, sent: stats.contestDaySent || (await db.getSetting(emailSentSetting('contest-day'))) === contestDate, contestDate, contestDateLong: fmtLongDate(contestDate) },
+          results: { label: REMINDER_TYPES.results.label, sent: stats.resultsSent || (await db.getSetting('results_email_sent_contest')) === contestDate, contestDate, contestDateLong: fmtLongDate(contestDate) },
+          'prize-winner': { label: REMINDER_TYPES['prize-winner'].label, sent: stats.prizeWinnerSent || (await db.getSetting(emailSentSetting('prize-winner'))) === contestDate, contestDate, contestDateLong: fmtLongDate(contestDate) },
+          certificate: { label: REMINDER_TYPES.certificate.label, sent: stats.certificateSent || (await db.getSetting(emailSentSetting('certificate'))) === contestDate, contestDate, contestDateLong: fmtLongDate(contestDate) },
         },
       });
     })
@@ -6442,26 +6453,69 @@ async function main() {
   // the endpoint only answers how many emails would go out (the
   // confirmation step); with confirm:true it sends. A second send of
   // the same type in the same contest cycle is rejected with 409,
-  // never silently skipped. Unsubscribed addresses are never mailed.
+  // never silently skipped. Suppressed addresses are never mailed:
+  // unsubscribe blocks reminder and results contest emails alike,
+  // including for registered parents, but not transactional mail.
   app.post(
     '/api/organizer/reminders/send',
     requireOrganizer,
     ah(async (req, res) => {
       const type = String((req.body && req.body.type) || '');
       if (!REMINDER_TYPES[type]) return fail(res, 400, 'Unknown reminder type.');
-      if (await db.reminderAlreadySent(type)) {
+      if (await db.reminderAlreadySent(type) || (await db.getSetting(emailSentSetting(type))) === (await db.getContestKey()) || (type === 'results' && (await db.getSetting('results_email_sent_contest')) === (await db.getContestKey()))) {
         return res.status(409).json({
           ok: false,
           alreadySent: true,
           error: `The ${REMINDER_TYPES[type].label.toLowerCase()} was already sent for this contest. Each reminder can only be sent once per contest.`,
         });
       }
-      const recipients = await db.getActiveReminders();
+      const contestDateForRecipients = await db.getContestKey();
+      let recipients = await db.getActiveReminders();
+      // Anderson picks 1/3/7: personalized per-student sends.
+      // contest-day + certificate honor suppression (contest emails);
+      // prize-winner is transactional fulfillment, suppression ignored.
+      if (type === 'contest-day' || type === 'certificate' || type === 'prize-winner') {
+        if ((type === 'prize-winner' || type === 'certificate') && (await db.getSetting('results_published')) !== '1' && !TEST_SITE_MODE) {
+          return fail(res, 400, 'Publish official results first, then send this email.');
+        }
+        let students;
+        if (type === 'contest-day') {
+          students = await db.getContestEmailStudents(contestDateForRecipients);
+        } else if (type === 'certificate') {
+          students = await db.getContestEmailStudents(contestDateForRecipients, { submittedOnly: true });
+        } else {
+          const all = await db.getContestEmailStudents(contestDateForRecipients, { honorSuppression: false });
+          const byUsername = new Map(all.map((st) => [st.username, st]));
+          const winners = new Map();
+          for (const d of await top3PerDivision()) {
+            for (const e of d.top3) {
+              const st = byUsername.get(e.username);
+              if (st) winners.set(st.userId, { ...st, place: e.place, isRaffle: false });
+            }
+          }
+          const raffleUsername = (await db.getSetting('raffle_winner')) || '';
+          const raffleStudent = raffleUsername ? byUsername.get(raffleUsername) : null;
+          if (raffleStudent) {
+            const existing = winners.get(raffleStudent.userId);
+            winners.set(raffleStudent.userId, existing ? { ...existing, isRaffle: true } : { ...raffleStudent, place: null, isRaffle: true });
+          }
+          students = [...winners.values()];
+        }
+        recipients = students.map((st) => ({ email: st.email, division: st.division, student: st }));
+      } else if (type === 'results') {
+        const registered = await db.getRegisteredParentEmails(contestDateForRecipients);
+        const byEmail = new Map(recipients.map((r) => [String(r.email).toLowerCase(), { ...r, reminder: true }]));
+        for (const r of registered) {
+          const key = String(r.email).toLowerCase();
+          if (!byEmail.has(key)) byEmail.set(key, { email: key, division: null, reminder: false });
+        }
+        recipients = [...byEmail.values()];
+      }
       if (!req.body || req.body.confirm !== true) {
         return res.json({ ok: true, needsConfirmation: true, type, count: recipients.length });
       }
       if (!recipients.length) {
-        return fail(res, 400, 'No active reminder subscribers yet, so there is nobody to send to.');
+        return fail(res, 400, 'Nobody to send to for this email yet. Check registrations, submissions, published results, and unsubscribe suppression.');
       }
       const contestDate = await db.getContestKey();
       const nextContestDate = schedule.contestDatesAfter(contestDate, 1)[0] || contestDate;
@@ -6471,14 +6525,64 @@ async function main() {
         const unsubscribeUrl = email.baseUrl() + '/api/reminders/unsubscribe?token=' + token;
         const divisionLabel = r.division === 'division-1' ? 'Division 1 (grades 4 to 6)'
           : r.division === 'division-2' ? 'Division 2 (grades 7 to 8)' : '';
-        const built = email.reminderEmail({
-          type,
-          divisionLabel,
-          contestDateLong: fmtLongDate(contestDate),
-          nextContestDateLong: fmtLongDate(nextContestDate),
-          registrationOpensLong: fmtLongDate(addDaysYMD(contestDate, 1)),
-          unsubscribeUrl,
-        });
+        let built;
+        if (type === 'results') {
+          const divisions = (await top3PerDivision()).map((d) => ({
+            label: d.label,
+            top3: d.top3.map((e) => ({ place: e.place, username: e.username, grade: e.grade })),
+          }));
+          built = email.resultsEmail({
+            contestDateLong: fmtLongDate(contestDate),
+            nextContestDateLong: fmtLongDate(nextContestDate),
+            divisions,
+            raffleWinner: (await db.getSetting('raffle_winner')) || '',
+            solutionsUrl: (await db.getSetting('solutions_url')) || '',
+            hardestProblemUrl: (await db.getSetting('hardest_problem_url')) || '',
+            unsubscribeUrl,
+          });
+        } else if (type === 'contest-day') {
+          built = email.contestDayEmail({
+            studentName: r.student.studentName,
+            username: r.student.username,
+            divisionLabel: divisionLabel || 'Primi Math',
+            contestDateLong: fmtLongDate(contestDate),
+            unsubscribeUrl,
+          });
+        } else if (type === 'prize-winner') {
+          built = email.prizeWinnerEmail({
+            studentName: r.student.studentName,
+            username: r.student.username,
+            grade: r.student.grade,
+            divisionLabel: divisionLabel || 'Primi Math',
+            contestDateLong: fmtLongDate(contestDate),
+            place: r.student.place,
+            isRaffle: Boolean(r.student.isRaffle),
+          });
+        } else if (type === 'certificate') {
+          const user = await db.findUserById(r.student.userId);
+          const cert = user ? await buildCertificate(user) : null;
+          built = email.certificateReadyEmail({
+            studentName: r.student.studentName,
+            username: r.student.username,
+            grade: r.student.grade,
+            divisionLabel: divisionLabel || 'Primi Math',
+            contestDateLong: fmtLongDate(contestDate),
+            nextContestDateLong: fmtLongDate(nextContestDate),
+            place: cert ? cert.place : null,
+            certificateType: cert ? cert.certificateType : 'participant',
+            solutionsUrl: (await db.getSetting('solutions_url')) || '',
+            unsubscribeUrl,
+          });
+        } else {
+          built = email.reminderEmail({
+            type,
+            divisionLabel,
+            contestDateLong: fmtLongDate(contestDate),
+            nextContestDateLong: fmtLongDate(nextContestDate),
+            registrationOpensLong: fmtLongDate(addDaysYMD(contestDate, 1)),
+            unsubscribeUrl,
+          });
+        }
         const result = await email.sendMail({ to: r.email, ...built });
         if (result.sent || result.captured) {
           await db.markReminderSent(r.email, type);
@@ -6490,6 +6594,8 @@ async function main() {
       // If nothing at all went out, leave the flags unset so the
       // organizer can fix mail and try again; a partial send still
       // counts as the one send for this cycle.
+      if (sent > 0) await db.setSetting(emailSentSetting(type), contestDate);
+      if (type === 'results' && sent > 0) await db.setSetting('results_email_sent_contest', contestDate);
       console.log(`Reminder sent: type=${type} sent=${sent} of ${recipients.length} contest=${type === 'registration' ? nextContestDate : contestDate}`);
       res.json({ ok: true, type, sent, attempted: recipients.length, contestDate: type === 'registration' ? nextContestDate : contestDate });
     })
