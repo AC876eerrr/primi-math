@@ -58,6 +58,70 @@ const SCHEMA = [
     active_theme TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   )`,
+
+  // ---- Shared Primi Math parent account + Primi Tricks app (Dec 25, 2026) ----
+  // One parent account (email+password) owns child profiles. Existing
+  // users rows remain the child/student record used by contest, shop, XP.
+  // Creating an account NEVER registers for a contest; contest_entries
+  // is still created only by explicit registration with parent consent.
+  `CREATE TABLE IF NOT EXISTS parent_accounts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT UNIQUE NOT NULL,
+    password_hash TEXT NOT NULL,
+    email_confirmed INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
+  `CREATE TABLE IF NOT EXISTS child_profiles (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    parent_id INTEGER NOT NULL REFERENCES parent_accounts(id) ON DELETE CASCADE,
+    user_id INTEGER UNIQUE NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    nickname TEXT NOT NULL DEFAULT '',
+    pin_hash TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_child_profiles_parent ON child_profiles(parent_id)`,
+  // Short-lived one-time connect codes: app opens web connect page,
+  // parent signs in + approves, app exchanges code. Only hashes stored.
+  `CREATE TABLE IF NOT EXISTS app_connect_codes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    code_hash TEXT UNIQUE NOT NULL,
+    parent_id INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,
+    device_name TEXT NOT NULL DEFAULT '',
+    expires_at TEXT NOT NULL,
+    used_at TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
+  // App sessions: access token (1h) + refresh token (90d), both hashed,
+  // revocable per device. App never stores parent password.
+  `CREATE TABLE IF NOT EXISTS app_sessions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    parent_id INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,
+    device_name TEXT NOT NULL DEFAULT '',
+    access_token_hash TEXT UNIQUE NOT NULL,
+    access_expires_at TEXT NOT NULL,
+    refresh_token_hash TEXT UNIQUE NOT NULL,
+    refresh_expires_at TEXT NOT NULL,
+    revoked_at TEXT,
+    last_used_at TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_app_sessions_user ON app_sessions(user_id)`,
+  `CREATE TABLE IF NOT EXISTS app_progress (
+    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    state_json TEXT NOT NULL DEFAULT '{}',
+    version INTEGER NOT NULL DEFAULT 1,
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
+  // Offline queue idempotency: each client event_id applied once.
+  `CREATE TABLE IF NOT EXISTS app_sync_events (
+    event_id TEXT PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    type TEXT NOT NULL,
+    payload_json TEXT NOT NULL DEFAULT '{}',
+    applied_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
   // ---- XP reward grants (Dec 9, 2026) ----
   // One row per organizer grant: a theme color (costs 15 spendable XP),
   // a mock test (costs 60 spendable XP), or one drill pack (costs
@@ -1979,6 +2043,84 @@ async function awardContestPlacementXp(contestKey, divisions) {
   }
   return { awarded, alreadyAwarded };
 }
+
+// ---- Shared parent account / Primi Tricks app ----
+async function createParentAccount(email,passwordHash){
+  const info=await run('INSERT INTO parent_accounts (email,password_hash) VALUES (?,?)',[String(email).toLowerCase(),passwordHash]);
+  return getOne('SELECT * FROM parent_accounts WHERE id=?',[Number(info.lastInsertRowid)]);
+}
+async function findParentByEmail(email){ return (await getOne('SELECT * FROM parent_accounts WHERE email=?',[String(email||'').toLowerCase()]))||null; }
+async function findParentById(id){ return (await getOne('SELECT * FROM parent_accounts WHERE id=?',[id]))||null; }
+async function setParentConfirmed(id){ await run('UPDATE parent_accounts SET email_confirmed=1 WHERE id=?',[id]); }
+async function linkChildProfile(parentId,userId,nickname){
+  await run('INSERT OR IGNORE INTO child_profiles (parent_id,user_id,nickname) VALUES (?,?,?)',[parentId,userId,String(nickname||'')]);
+  return getOne('SELECT * FROM child_profiles WHERE user_id=?',[userId]);
+}
+async function listChildProfiles(parentId){
+  return getAll(`SELECT c.id AS profileId,c.nickname,u.id AS userId,u.username,u.student_name AS studentName,u.grade,u.division,u.parent_email_confirmed AS parentEmailConfirmed
+    FROM child_profiles c JOIN users u ON u.id=c.user_id WHERE c.parent_id=? ORDER BY c.id`,[parentId]);
+}
+async function childBelongsToParent(parentId,userId){
+  return !!(await getOne('SELECT id FROM child_profiles WHERE parent_id=? AND user_id=?',[parentId,userId]));
+}
+async function createConnectCode(codeHash,parentId,userId,deviceName,expiresAt){
+  await run('INSERT INTO app_connect_codes (code_hash,parent_id,user_id,device_name,expires_at) VALUES (?,?,?,?,?)',[codeHash,parentId,userId,String(deviceName||''),expiresAt]);
+}
+async function consumeConnectCode(codeHash){
+  const row=await getOne('SELECT * FROM app_connect_codes WHERE code_hash=? AND used_at IS NULL AND expires_at>datetime(?)',[codeHash,new Date().toISOString()]);
+  if(!row) return null;
+  const info=await run("UPDATE app_connect_codes SET used_at=datetime('now') WHERE id=? AND used_at IS NULL",[row.id]);
+  return Number(info.rowsAffected||0)>0?row:null;
+}
+async function createAppSession(s){
+  const info=await run(`INSERT INTO app_sessions (parent_id,user_id,device_name,access_token_hash,access_expires_at,refresh_token_hash,refresh_expires_at)
+    VALUES (?,?,?,?,?,?,?)`,[s.parentId,s.userId,s.deviceName||'',s.accessHash,s.accessExpiresAt,s.refreshHash,s.refreshExpiresAt]);
+  return Number(info.lastInsertRowid);
+}
+async function findAppSessionByAccess(hash){
+  return (await getOne('SELECT * FROM app_sessions WHERE access_token_hash=? AND revoked_at IS NULL AND access_expires_at>datetime(?)',[hash,new Date().toISOString()]))||null;
+}
+async function findAppSessionByRefresh(hash){
+  return (await getOne('SELECT * FROM app_sessions WHERE refresh_token_hash=? AND revoked_at IS NULL AND refresh_expires_at>datetime(?)',[hash,new Date().toISOString()]))||null;
+}
+async function rotateAppSession(id,accessHash,accessExpiresAt,refreshHash,refreshExpiresAt){
+  await run("UPDATE app_sessions SET access_token_hash=?,access_expires_at=?,refresh_token_hash=?,refresh_expires_at=?,last_used_at=datetime('now') WHERE id=? AND revoked_at IS NULL",
+    [accessHash,accessExpiresAt,refreshHash,refreshExpiresAt,id]);
+}
+async function revokeAppSession(id){ await run("UPDATE app_sessions SET revoked_at=datetime('now') WHERE id=?",[id]); }
+async function revokeAllAppSessions(parentId,userId){
+  if(userId) await run("UPDATE app_sessions SET revoked_at=datetime('now') WHERE parent_id=? AND user_id=? AND revoked_at IS NULL",[parentId,userId]);
+  else await run("UPDATE app_sessions SET revoked_at=datetime('now') WHERE parent_id=? AND revoked_at IS NULL",[parentId]);
+}
+async function listAppSessions(parentId){
+  return getAll(`SELECT id,user_id AS userId,device_name AS deviceName,created_at AS createdAt,last_used_at AS lastUsedAt,refresh_expires_at AS expiresAt
+    FROM app_sessions WHERE parent_id=? AND revoked_at IS NULL ORDER BY id DESC`,[parentId]);
+}
+async function getAppProgress(userId){
+  const row=await getOne('SELECT state_json,version,updated_at FROM app_progress WHERE user_id=?',[userId]);
+  if(!row) return {state:{},version:0,updatedAt:null};
+  let state={}; try{state=JSON.parse(row.state_json||'{}')}catch(_){}
+  return {state,version:Number(row.version),updatedAt:row.updated_at};
+}
+async function saveAppProgress(userId,state){
+  await run(`INSERT INTO app_progress (user_id,state_json,version,updated_at) VALUES (?,?,1,datetime('now'))
+    ON CONFLICT(user_id) DO UPDATE SET state_json=excluded.state_json,version=app_progress.version+1,updated_at=datetime('now')`,
+    [userId,JSON.stringify(state||{})]);
+  return getAppProgress(userId);
+}
+async function recordSyncEvent(eventId,userId,type,payload){
+  const info=await run('INSERT OR IGNORE INTO app_sync_events (event_id,user_id,type,payload_json) VALUES (?,?,?,?)',
+    [String(eventId),userId,String(type),JSON.stringify(payload||{})]);
+  return Number(info.rowsAffected||0)>0;
+}
+async function awardAppXp(userId,eventId,kind,amount){
+  const user=await findUserById(userId); if(!user) return false;
+  const info=await run(`INSERT OR IGNORE INTO xp_awards (award_key,user_id,username,kind,contest_key,division,place,xp_earned)
+    VALUES (?,?,?,'primi-tricks',?, '',NULL,?)`,
+    ['primi-tricks:'+String(eventId),userId,user.username,String(kind),Math.floor(amount)]);
+  return Number(info.rowsAffected||0)>0;
+}
+
 async function getXpAwards(username) {
   const user = await findUserByUsername(username);
   return getAll(
@@ -3426,7 +3568,7 @@ function potwSeedNormalize(raw) {
     && new Set(options.map((o) => o.trim())).size === 5
   );
   if (!valid) return null;
-  return { weekStart, division, title, image, prompt, options, correctAnswer, solution };
+  return { weekStart, division, title, image, prompt, options, correctAnswer, solution, replacesTitle: String(raw.replacesTitle || '').trim() };
 }
 async function loadPotwPuzzleYearSeed(filePath) {
   const seedPath = filePath
@@ -3482,7 +3624,7 @@ async function loadPotwPuzzleYearSeed(filePath) {
     // Clarity-fix path: future, unsubmitted, same-title rows only.
     // The row id is kept, so sponsor claims by week and any other
     // references stay attached. Submitted rows are never rewritten.
-    if (row.weekStart <= today || String(existing.title || '') !== row.title) {
+    if (row.weekStart <= today || (String(existing.title || '') !== row.title && String(existing.title || '') !== row.replacesTitle)) {
       skipped++;
       continue;
     }
@@ -4444,6 +4586,12 @@ module.exports = {
   divisionForGrade,
   divisionGrades,
   createUser,
+  createParentAccount, findParentByEmail, findParentById, setParentConfirmed,
+  linkChildProfile, listChildProfiles, childBelongsToParent,
+  createConnectCode, consumeConnectCode, createAppSession,
+  findAppSessionByAccess, findAppSessionByRefresh, rotateAppSession,
+  revokeAppSession, revokeAllAppSessions, listAppSessions,
+  getAppProgress, saveAppProgress, recordSyncEvent, awardAppXp,
   findUserById,
   findUserByUsername,
   registerForContest,
