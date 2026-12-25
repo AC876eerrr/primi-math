@@ -38,7 +38,7 @@ async function advanceContest() {
     // Contest reminders: subscribers stay subscribed, but the per-type
     // sent-at flags reset so each reminder type can be sent once for
     // the new contest cycle (Dec 7, 2026).
-    { sql: 'UPDATE contest_reminders SET reg_reminder_sent_at = NULL, contest_week_reminder_sent_at = NULL', args: [] },
+    { sql: 'UPDATE contest_reminders SET reg_reminder_sent_at = NULL, contest_week_reminder_sent_at = NULL, results_email_sent_at = NULL, contest_day_email_sent_at = NULL, prize_winner_email_sent_at = NULL, certificate_email_sent_at = NULL', args: [] },
     { sql: 'UPDATE settings SET value = ? WHERE key = \'contest_key\'', args: [newKey] },
   ]);
   console.log(`Rollover: ${oldKey} -> ${newKey}`);
