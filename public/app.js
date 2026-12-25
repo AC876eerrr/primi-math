@@ -7132,15 +7132,6 @@ document.addEventListener('DOMContentLoaded', initPotw);
     });
 
     var heroInner = document.querySelector('.hero-inner');
-    var chips = document.querySelector('.hero-chips');
-    if (heroInner && chips && !heroInner.querySelector('.prime-ribbon')) {
-      var ribbon = el('div', 'prime-ribbon');
-      ribbon.setAttribute('aria-hidden', 'true');
-      [2, 3, 5, 7, 11, 13, 17, 19, 23, 29].forEach(function (n) {
-        ribbon.appendChild(el('span', '', String(n)));
-      });
-      chips.parentNode.insertBefore(ribbon, chips.nextSibling);
-    }
     if (heroInner && !heroInner.querySelector('.pascal-tree')) {
       var tree = el('div', 'pascal-tree');
       tree.setAttribute('aria-hidden', 'true');
