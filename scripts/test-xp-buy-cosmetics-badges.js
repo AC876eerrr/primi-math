@@ -87,7 +87,7 @@ async function main() {
     'XP Kid', 6, 'division-1', 'parent@example.com', '2015-01-01',
     'Test School', 'USA', 'TX', 'xp_kid', await bcrypt.hash('pass1234', 4)
   );
-  await db.registerForContest(user.id, '2027-02-20'); // 20 earned XP
+  await db.registerForContest(user.id, '2027-02-27'); // 20 earned XP
 
   const env = {
     ...process.env,

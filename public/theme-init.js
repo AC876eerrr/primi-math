@@ -98,7 +98,7 @@
       vars.forEach(function(name,i){root.style.setProperty(name,t[5][i]);});
       root.style.setProperty('--h-early-banner',JSON.stringify(t[1]+': '+t[6]+'.'));
       root.style.setProperty('--h-early-chip',JSON.stringify(t[6]));
-      var contestDates=['2027-02-20','2027-05-15','2027-09-11'];
+      var contestDates=['2027-02-27','2027-05-15','2027-09-11'];
       if((contestDates.indexOf(previewDate||today)!==-1&&!previewId)||/\/organizer\.html$/.test(window.location.pathname))root.classList.add('holiday-calm');
       window.__primiHolidayEarly={id:t[0],name:t[1],level:t[2],date:previewDate||today};
     }else if(active&&!enabled){

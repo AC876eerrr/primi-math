@@ -878,7 +878,7 @@ async function autoSubmit(sess, user, req) {
 // passed the current contest date, wipe the contest data and advance
 // contest_key to the next contest date. Idempotent — running twice changes
 // nothing the second time, and it never runs before the first contest
-// (contest_key starts at 2027-02-20 and schedule.js enforces the floor).
+// (contest_key starts at 2027-02-27 and schedule.js enforces the floor).
 async function maybeRollover() {
   if (TEST_SITE_MODE) return { rolledOver: false, contestDate: await db.getContestKey() };
   return runRollover(schedule.today());
@@ -1491,7 +1491,7 @@ async function main() {
       // ---- Detailed Score Report purchase ($4.99, one generic link) ----
       // Report checkouts land on report-success.html and carry
       // "username|reportKey" in client_reference_id (the buy endpoint
-      // sets it). The report key names one test: contest-2027-02-20 or
+      // sets it). The report key names one test: contest-2027-02-27 or
       // mock-d1-m1-2027-02-a42. Only a completed checkout grants, and
       // only for a real submitted session belonging to that user.
       // Mock reports are included free with the mock test, so a mock
@@ -5160,7 +5160,7 @@ async function main() {
   // Mock reports are INCLUDED with the mock test: gated on mock
   // ownership (db.ownsMockTest), never on a purchase, and never through
   // Stripe. Contest reports are $4.99 each: one purchase covers ONE
-  // contest attempt (reportKey 'contest-2027-02-20'); a mock report
+  // contest attempt (reportKey 'contest-2027-02-27'); a mock report
   // covers one mock attempt ('mock-d1-m1-2027-02-a42'). The offer is
   // shown after a contest or mock test is submitted. Contest buying
   // goes through ONE $4.99 Stripe Payment Link (see readReportLinks);

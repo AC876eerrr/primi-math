@@ -94,7 +94,7 @@ async function main() {
     '2013-01-01', 'Test School', 'USA', 'TX', 'flex_kid', hash);
   const poor = await db.createUser('Poor Kid', 6, 'division-1', 'parent2@example.com',
     '2015-01-01', 'Test School', 'USA', 'TX', 'poor_kid', hash);
-  await db.registerForContest(rich.id, '2027-02-20'); // 20 earned XP
+  await db.registerForContest(rich.id, '2027-02-27'); // 20 earned XP
   await db.recordXpPurchase(rich, 'xp-2500', 10000, 'cs_test_flex_seed');
   // Grandfather: retired items owned before the slim-down stay equipable.
   for (const [id, category] of [
