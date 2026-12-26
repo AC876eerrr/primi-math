@@ -2244,6 +2244,203 @@ async function main() {
     });
   });
 
+
+  // ---------- Shared Primi Math account for Primi Tricks app ----------
+  // One parent account owns child profiles (existing users rows).
+  // App never sees/stores parent password after login/create over HTTPS:
+  // it holds hashed-at-rest access (1h) + refresh (90d) tokens only.
+  // Account creation does NOT register for any contest.
+  const sharedAccount = require('./lib/shared-account');
+  const appAuthLimiter = rateLimit({ windowMs: 60*1000, max: 20, skipSuccessfulRequests: true, standardHeaders: true, legacyHeaders: false,
+    handler: (req,res)=>fail(res,429,'Too many attempts. Please wait a minute and try again.') });
+  const appSyncLimiter = rateLimit({ windowMs: 60*1000, max: 120, standardHeaders: true, legacyHeaders: false,
+    handler: (req,res)=>fail(res,429,'Sync is sending too fast. Progress stays queued on this device.') });
+  app.use('/api/app/account', appAuthLimiter);
+  app.use('/api/app/connect/exchange', appAuthLimiter);
+  app.use('/api/app/sync', appSyncLimiter);
+  app.use('/api/app/progress', appSyncLimiter);
+  const hashToken = (t)=>crypto.createHash('sha256').update(String(t)).digest('hex');
+  const newToken = ()=>crypto.randomBytes(32).toString('base64url');
+  const isoPlus = (ms)=>new Date(Date.now()+ms).toISOString();
+  async function issueAppTokens(parentId,userId,deviceName){
+    const accessToken=newToken(), refreshToken=newToken();
+    const id=await db.createAppSession({parentId,userId,deviceName:String(deviceName||'').slice(0,80),
+      accessHash:hashToken(accessToken),accessExpiresAt:isoPlus(3600e3),
+      refreshHash:hashToken(refreshToken),refreshExpiresAt:isoPlus(90*86400e3)});
+    return {sessionId:id,accessToken,refreshToken,accessExpiresIn:3600,tokenType:'Bearer'};
+  }
+  async function appProfilePayload(parentId,userId){
+    const user=await db.findUserById(userId);
+    const contestDate=await db.getContestKey();
+    const xp=await db.getXpProfile(user.username);
+    const progress=await db.getAppProgress(userId);
+    return { parentId, child: publicStudent(user),
+      parentEmailConfirmed: !!user.parent_email_confirmed,
+      registeredForContest: await db.isRegisteredForContest(userId,contestDate),
+      contestDate, xp:{lifetime:xp.lifetimeXp,spendable:xp.spendableXp},
+      progress: progress.state, progressVersion: progress.version };
+  }
+  async function mergeGuestProgress(userId,guest){
+    if(!guest||typeof guest!=='object') return db.getAppProgress(userId);
+    const cur=await db.getAppProgress(userId);
+    return db.saveAppProgress(userId, sharedAccount.mergeProgress(cur.state,guest));
+  }
+  const requireAppAuth = ah(async(req,res,next)=>{
+    const m=/^Bearer\s+(.+)$/.exec(String(req.headers.authorization||''));
+    const sess=m?await db.findAppSessionByAccess(hashToken(m[1])):null;
+    if(!sess) return fail(res,401,'App session expired. Refresh or sign in again.');
+    req.appSession=sess; next();
+  });
+  // Create same Primi Math account from app. Parent consent required.
+  // Child profile only; NO contest registration, NO registration XP.
+  app.post('/api/app/account/create', ah(async(req,res)=>{
+    const b=req.body||{}, parentEmail=String(b.parentEmail||'').trim().toLowerCase();
+    const password=String(b.password||''), child=b.child||{};
+    const nickname=String(child.nickname||'').trim().slice(0,40), grade=Number(child.grade);
+    if(b.parentConsent!==true) return fail(res,400,'A parent or guardian must approve account creation.');
+    if(!EMAIL_RE.test(parentEmail)) return fail(res,400,'Parent email: please enter a valid email address.');
+    if(password.length<8||password.length>72) return fail(res,400,'Password must be 8-72 characters.');
+    if(!nickname) return fail(res,400,'Child nickname is required.');
+    if(!Number.isInteger(grade)||grade<4||grade>8) return fail(res,400,'Grade must be a whole number from 4 to 8.');
+    if(await db.findParentByEmail(parentEmail)) return fail(res,409,'Account already exists. Sign in instead.');
+    let username=String(child.username||'').trim().toLowerCase();
+    if(username && !USERNAME_RE.test(username)) return fail(res,400,'Username must be 3-20 characters: lowercase letters, numbers, underscores.');
+    if(!username || await db.findUserByUsername(username)) username='player_'+crypto.randomBytes(5).toString('hex');
+    const parent=await db.createParentAccount(parentEmail, await bcrypt.hash(password,10));
+    // Child site password is random; parent controls account. Full legal
+    // name/birthdate/school collected later only if registering contest.
+    const user=await db.createUser(nickname,grade,db.divisionForGrade(grade),parentEmail,'','','','',username,
+      await bcrypt.hash(crypto.randomBytes(32).toString('hex'),4));
+    await db.linkChildProfile(parent.id,user.id,nickname);
+    await mergeGuestProgress(user.id,b.guestProgress);
+    const confirmToken=await db.createEmailToken(user.id,'parent-confirm',24);
+    email.sendMail({to:parentEmail,...email.parentConfirmationEmail({studentName:nickname,
+      confirmUrl:email.baseUrl()+'/confirm-email.html?token='+confirmToken})}).catch(()=>{});
+    const tokens=await issueAppTokens(parent.id,user.id,b.deviceName);
+    res.status(201).json({ok:true,...tokens,profile:await appProfilePayload(parent.id,user.id),
+      registeredForContest:false,note:'Account created. Contest registration is separate.'});
+  }));
+  // Parent login in app: returns child profiles + one-time selection
+  // codes (5 min). App exchanges chosen code; password not stored.
+  app.post('/api/app/account/login', ah(async(req,res)=>{
+    const b=req.body||{}, parent=await db.findParentByEmail(String(b.parentEmail||'').trim().toLowerCase());
+    const ok=parent && await bcrypt.compare(String(b.password||''),parent.password_hash);
+    if(!ok) return fail(res,401,'Wrong parent email or password.');
+    const children=await db.listChildProfiles(parent.id);
+    const out=[];
+    for(const c of children){
+      const code=newToken();
+      await db.createConnectCode(hashToken(code),parent.id,c.userId,b.deviceName,isoPlus(5*60e3));
+      out.push({...c,selectionCode:code,selectionExpiresIn:300});
+    }
+    res.json({ok:true,parentId:parent.id,children:out,registeredForContestNote:'Sign-in does not register for a contest.'});
+  }));
+  // Web connect approval: parent signed in on primimath.com (portal child
+  // session or parent session below) approves app connection.
+  app.post('/api/app/connect/parent-login', ah(async(req,res)=>{
+    const b=req.body||{}, parent=await db.findParentByEmail(String(b.parentEmail||'').trim().toLowerCase());
+    const ok=parent && await bcrypt.compare(String(b.password||''),parent.password_hash);
+    if(!ok) return fail(res,401,'Wrong parent email or password.');
+    await new Promise((resolve,reject)=>req.session.regenerate(e=>e?reject(e):resolve()));
+    req.session.parentId=parent.id;
+    await new Promise((resolve,reject)=>req.session.save(e=>e?reject(e):resolve()));
+    res.json({ok:true,children:await db.listChildProfiles(parent.id)});
+  }));
+  app.post('/api/app/connect/approve', ah(async(req,res)=>{
+    const b=req.body||{}; let parentId=req.session&&req.session.parentId, userId=Number(b.userId||0);
+    if(!parentId){
+      const user=await currentUser(req);
+      if(!user) return fail(res,401,'Sign in on primimath.com first.');
+      userId=user.id;
+      let parent=await db.findParentByEmail(user.parent_email);
+      if(!parent){ parent=await db.createParentAccount(user.parent_email, await bcrypt.hash(crypto.randomBytes(32).toString('hex'),4)); }
+      parentId=parent.id; await db.linkChildProfile(parentId,userId,user.student_name);
+    }
+    if(!userId || !(await db.childBelongsToParent(parentId,userId))) return fail(res,403,'Choose a child profile on this parent account.');
+    const code=newToken();
+    await db.createConnectCode(hashToken(code),parentId,userId,b.deviceName,isoPlus(5*60e3));
+    res.json({ok:true,code,expiresIn:300,deepLink:'primi-tricks://connect?code='+encodeURIComponent(code)});
+  }));
+  app.post('/api/app/connect/exchange', ah(async(req,res)=>{
+    const b=req.body||{}, row=await db.consumeConnectCode(hashToken(String(b.code||'')));
+    if(!row) return fail(res,401,'Connect code expired or already used. Start again.');
+    await mergeGuestProgress(row.user_id,b.guestProgress);
+    const tokens=await issueAppTokens(row.parent_id,row.user_id,b.deviceName||row.device_name);
+    res.json({ok:true,...tokens,profile:await appProfilePayload(row.parent_id,row.user_id)});
+  }));
+  app.post('/api/app/token/refresh', ah(async(req,res)=>{
+    const sess=await db.findAppSessionByRefresh(hashToken(String((req.body||{}).refreshToken||'')));
+    if(!sess) return fail(res,401,'Refresh token expired or revoked. Sign in again.');
+    const accessToken=newToken(), refreshToken=newToken();
+    await db.rotateAppSession(sess.id,hashToken(accessToken),isoPlus(3600e3),hashToken(refreshToken),isoPlus(90*86400e3));
+    res.json({ok:true,sessionId:sess.id,accessToken,refreshToken,accessExpiresIn:3600,tokenType:'Bearer'});
+  }));
+  app.post('/api/app/logout', requireAppAuth, ah(async(req,res)=>{
+    await db.revokeAppSession(req.appSession.id); res.json({ok:true});
+  }));
+  app.get('/api/app/me', requireAppAuth, ah(async(req,res)=>{
+    res.json({ok:true,profile:await appProfilePayload(req.appSession.parent_id,req.appSession.user_id)});
+  }));
+  app.get('/api/app/progress', requireAppAuth, ah(async(req,res)=>{
+    const p=await db.getAppProgress(req.appSession.user_id);
+    const xp=await db.getXpProfile((await db.findUserById(req.appSession.user_id)).username);
+    res.json({ok:true,progress:p.state,version:p.version,xp:{lifetime:xp.lifetimeXp,spendable:xp.spendableXp}});
+  }));
+  app.put('/api/app/progress', requireAppAuth, ah(async(req,res)=>{
+    const cur=await db.getAppProgress(req.appSession.user_id);
+    const merged=sharedAccount.mergeProgress(cur.state,(req.body||{}).progress||{});
+    const saved=await db.saveAppProgress(req.appSession.user_id,merged);
+    res.json({ok:true,progress:saved.state,version:saved.version});
+  }));
+  // Offline queue: events applied once by eventId. XP awards capped by
+  // kind and ledger-idempotent; client balance never trusted.
+  app.post('/api/app/sync', requireAppAuth, ah(async(req,res)=>{
+    const events=Array.isArray((req.body||{}).events)?req.body.events.slice(0,100):[];
+    const results=[];
+    for(const ev of events){
+      const eventId=String(ev.eventId||'').slice(0,120);
+      if(!eventId){ results.push({eventId,applied:false,error:'eventId required'}); continue; }
+      const fresh=await db.recordSyncEvent(eventId,req.appSession.user_id,String(ev.type||'progress'),ev.payload||{});
+      if(fresh && ev.progress) await mergeGuestProgress(req.appSession.user_id,ev.progress);
+      let xpAwarded=false;
+      if(fresh && ev.xpAward && sharedAccount.validateXpAward(ev.xpAward.kind,Number(ev.xpAward.amount))){
+        xpAwarded=await db.awardAppXp(req.appSession.user_id,eventId,ev.xpAward.kind,Number(ev.xpAward.amount));
+      }
+      results.push({eventId,applied:fresh,duplicate:!fresh,xpAwarded});
+    }
+    const p=await db.getAppProgress(req.appSession.user_id);
+    const xp=await db.getXpProfile((await db.findUserById(req.appSession.user_id)).username);
+    res.json({ok:true,results,progress:p.state,version:p.version,xp:{lifetime:xp.lifetimeXp,spendable:xp.spendableXp}});
+  }));
+  // Contest registration is SEPARATE and explicit, every contest.
+  app.get('/api/app/contest', requireAppAuth, ah(async(req,res)=>{
+    const contestDate=await db.getContestKey();
+    res.json({ok:true,contestDate,registered:await db.isRegisteredForContest(req.appSession.user_id,contestDate),
+      note:'Having an account does not register you. Registration is separate.'});
+  }));
+  app.post('/api/app/contest/register', requireAppAuth, ah(async(req,res)=>{
+    const b=req.body||{};
+    if(b.parentConsent!==true) return fail(res,400,'Parent consent is required to register for the contest.');
+    const user=await db.findUserById(req.appSession.user_id);
+    if(!user.parent_email_confirmed) return fail(res,403,'Parent email must be confirmed before contest registration.');
+    const contestDate=await db.getContestKey();
+    await db.registerForContest(user.id,contestDate);
+    res.json({ok:true,registered:true,contestDate,division:user.division});
+  }));
+  // Parent controls on web: list + disconnect app devices.
+  app.get('/api/app/parent/devices', ah(async(req,res)=>{
+    const parentId=req.session&&req.session.parentId;
+    if(!parentId) return fail(res,401,'Parent sign-in required.');
+    res.json({ok:true,devices:await db.listAppSessions(parentId),children:await db.listChildProfiles(parentId)});
+  }));
+  app.post('/api/app/parent/disconnect', ah(async(req,res)=>{
+    const parentId=req.session&&req.session.parentId;
+    if(!parentId) return fail(res,401,'Parent sign-in required.');
+    await db.revokeAllAppSessions(parentId,Number((req.body||{}).userId||0)||null);
+    res.json({ok:true});
+  }));
+  app.get('/connect/primi-tricks', (req,res)=>res.sendFile(path.join(__dirname,'public','connect-primi-tricks.html')));
+
   // ---------- test ----------
   function publicProblems(gradeProblems, orderJson) {
     return randomization.orderedProblems(gradeProblems, orderJson).map((p) => ({
